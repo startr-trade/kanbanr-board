@@ -20,14 +20,16 @@ attributed record, and the board now expects them to happen while work runs (FEA
   1. the body has a trailer line `Agent-Scope: SC-<n> …`;
   2. `projects/<p>/scopes.yaml`, read **at that commit** (`git show <sha>:projects/<p>/scopes.yaml`),
      has that id with `role: build`; `<p>` is the one project every file is under;
-  3. the scope was active at the commit's committer time: `claimed_at` (or `issued_at`) ≤ time <
-     the earlier of `expires_at` and `revoked_at` (RFC 3339, compared as UTC datetimes);
-  4. the subject starts with `update task ` and names `<item>/`, or starts with `test ` and contains
-     ` of <item>/R-` (the subjects kanbanr writes for `task state` and `test`);
+  3. the scope was active at the commit's committer time: `claimed_at` (or `issued_at`), cut to
+     the whole second as a commit's time is, ≤ time < the earlier of `expires_at` and `revoked_at`
+     (RFC 3339, compared as UTC datetimes);
+  4. the subject starts with `update task ` and names `(<item>/`, starts with `test ` and contains
+     ` of <item>/R-`, or is `record <n> test result(s) from a run` (the subjects kanbanr writes for
+     `task state`, `test` and a recorded run);
   5. every file is `projects/<p>/features/<status>/<item>.yaml`, `projects/<p>/activity/*`,
      `projects/<p>/events/*` or `projects/<p>/index.yaml`.
-  The scopes file is read with a minimal parser for the flat list kanbanr writes (`- id:` starts an
-  entry; `key: value` lines; `operations` ignored), so the script keeps no PyYAML dependency.
+  The scopes file is read with PyYAML, which the script already uses for the workflows.
+  Checked against the real board: all 52 scoped agent writes and 12 scope acts so far pass.
 - `def verdict_only(...)` is renamed `allowed_during_run(board, before, after) -> list[str] | None`:
   each new commit must be a verdict (as now) or a scoped write; it returns lines `verdict: <subject>`
   or `SC-004 for FEAT-217: <subject>`; None as now when any is neither or history was rewritten.

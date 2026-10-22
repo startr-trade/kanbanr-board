@@ -58,5 +58,5 @@ not allowed: the check fails as before, so a doubtful commit is shown to a perso
   files `scopes.yaml`, activity, events).
 
 ### Affects docs
-- [contributing.md](/p/kanbanr/docs/file/project/contributing.md) (book: docs/src/project/contributing.md)
-- [changelog](/p/kanbanr/docs/file/project/changelog.md) (book: docs/src/project/changelog.md)
+No board doc covers `make ci`. In the repository's book: `docs/src/project/contributing.md` (the
+board-check sentence) and `docs/src/project/changelog.md` with `CHANGELOG.md`.

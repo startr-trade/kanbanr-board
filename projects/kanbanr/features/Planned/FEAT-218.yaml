@@ -13,5 +13,33 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: make ci's board check lets through an agent's own progress records made under an active scope, for the person running the release gate, so that a sub-agent working meanwhile does not fail the gate
+  goals:
+  - G-0
+  - G-5
+  zachman:
+    what: The board check's rule for commits made during a make ci run
+    how: A commit carrying an Agent-Scope trailer is allowed when its scope, read from the board at that commit, was an active build scope for the one item the commit touches, and it is a task or test update
+    where: scripts/ci_local.py and scripts/tests/test_ci_local.py
+    when: At the end of every make ci run, when the real board has new commits
+    who: The person running the release gate, and the sub-agents working on items meanwhile
+    why: On 22 Oct 2026 the v0.3.0 gate failed 1 of 70 checks on 8 scoped progress writes by the FEAT-217 build agent
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the real board gains commits during make ci, THE SYSTEM SHALL also pass the board check for a commit that carries an Agent-Scope trailer naming a build scope active at the commit's time, updates a task or a test of that scope's item, and touches only that item's file, the activity, the events and the board index, and report each such commit by its scope
+    tests:
+    - name: scripts/tests/test_ci_local.py::test_scoped_agent_writes_pass
+      kind: unit
+      state: planned
+    violates: FEAT-198/R-1
+  - id: R-2
+    kind: functional
+    text: IF a commit made during make ci names a scope that is unknown, revoked or expired at its time, is a design scope, touches another item or any other file, or is not a task or test update, THEN THE SYSTEM SHALL fail the board check as before
+    tests:
+    - name: scripts/tests/test_ci_local.py::test_agent_writes_outside_their_scope_fail
+      kind: unit
+      state: planned
 created_at: 2026-10-22T01:15:31.814050268Z
-updated_at: 2026-10-22T01:15:32.161527409Z
+updated_at: 2026-10-22T13:27:59.850222262Z

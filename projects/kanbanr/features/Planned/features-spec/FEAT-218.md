@@ -51,11 +51,11 @@ not allowed: the check fails as before, so a doubtful commit is shown to a perso
 2. Docs: contributing.md's board-check sentence names agents' scoped writes too; CHANGELOG and its
    book copy under [Unreleased] › Fixed. Depends on 1.
 
-### Open question
-- Should the coordinator's own scope commits made during a run (`issue`, `claim`, `revoke agent
-  scope`, which touch `scopes.yaml`) also pass? They are a person's acts, like verdicts. Proposed:
-  yes, as verdicts (subjects `issue agent scope `, `claim agent scope `, `revoke agent scope `;
-  files `scopes.yaml`, activity, events).
+### Decided (22 Oct 2026, in the session dialog)
+- The coordinator's own scope commits during a run pass as verdicts: subjects starting
+  `issue agent scope `, `claim agent scope ` or `revoke agent scope `, touching only
+  `projects/<p>/scopes.yaml`, activity and events. Added to `VERDICT_SUBJECTS`, with
+  `scopes.yaml` allowed for those subjects only; covered in `test_scoped_agent_writes_pass`.
 
 ### Affects docs
 No board doc covers `make ci`. In the repository's book: `docs/src/project/contributing.md` (the

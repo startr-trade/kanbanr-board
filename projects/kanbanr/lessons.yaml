@@ -1,3 +1,16 @@
+- id: L-42
+  lesson: "A file saved over a spec must be checked non-empty first: a failed export piped to a file still leaves a file, and feature edit accepts it"
+  kind: pitfall
+  at: 2026-11-01T13:52:24.817549283Z
+  from_item: FEAT-216
+  from_retro: SP-001
+  evidence: On 22 Oct 2026 feature show --json returned no JSON, the next step's assert failed, and the chained feature edit blanked FEAT-216's spec; restored from board history
+  tags:
+  - process
+  - board
+  confidence: 0.6
+  last_affirmed: 2026-11-01T13:52:24.817549283Z
+  status: candidate
 - id: L-41
   lesson: "A test that runs the CLI must work in std::env::temp_dir(), never under the repository (target/, CARGO_TARGET_TMPDIR, a worktree): kanbanr walks up to the nearest .kanbanr marker and writes to the real board. Assert the board is the test's own before the first write."
   kind: pitfall

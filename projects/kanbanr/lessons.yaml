@@ -1,3 +1,15 @@
+- id: L-44
+  lesson: "Anything dated at candidate goes stale if the cut comes later: the date belongs to the cut"
+  kind: pitfall
+  at: 2026-11-01T13:52:25.094663674Z
+  from_item: FEAT-212
+  from_retro: SP-001
+  evidence: v0.4.0 was prepared on 22 Oct and cut on 1 Nov; its notes and changelog shipped saying 22 Oct
+  tags:
+  - release
+  confidence: 0.6
+  last_affirmed: 2026-11-01T13:52:25.094663674Z
+  status: candidate
 - id: L-43
   lesson: "A task's completion must match what it names: narrowing a manual check and completing the task hides the gap from every later report"
   kind: pitfall

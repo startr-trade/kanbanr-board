@@ -49,8 +49,14 @@
   branch: release/v0.2.1
 - version: v0.4.0
   name: After 0.3.0
-  state: planned
-  stage: main
+  state: shipped
+  shipped_at: 2026-11-01T13:20:58.984243979Z
+  shipped:
+  - FEAT-216
+  - FEAT-217
+  - FEAT-218
+  notes_doc: releases/v0.4.0.md
+  stage: production
   stages:
   - stage: candidate
     by: Venkatraman B
@@ -58,4 +64,7 @@
   - stage: main
     by: Venkatraman B
     at: 2026-10-22T14:40:32.497868755Z
+  - stage: production
+    by: Venkatraman B
+    at: 2026-11-01T13:20:58.872876462Z
   branch: release/v0.4.0

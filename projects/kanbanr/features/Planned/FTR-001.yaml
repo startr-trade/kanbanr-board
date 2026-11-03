@@ -12,5 +12,35 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: An item's page and feature show say which release shipped it, or that it is not released yet, for anyone reading the item, so that Completed is not mistaken for released
+  goals:
+  - G-1
+  - G-5
+  zachman:
+    what: The item's release state
+    how: Worked out from the item's release and that release's state, shown beside the status
+    where: export.rs, the feature export route, web FeaturePage.tsx
+    when: Whenever an item is read, on a project with releases on
+    who: Anyone reading an item
+    why: "On 1 Nov 2026 the maintainer read a Completed, shipped FEAT-216 as unreleased: nothing on the item said otherwise"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHILE a project works in releases, THE SYSTEM SHALL show on the item's page and in feature show that an item was released in <V>, is planned for <V> and not released yet, or is in no release
+    tests:
+    - name: export::tests::item_says_its_release
+      kind: unit
+      state: planned
+    - name: web::item_release_chip
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHERE a project does not work in releases, THE SYSTEM SHALL show no release line
+    tests:
+    - name: export::tests::no_release_line_without_releases
+      kind: unit
+      state: planned
 created_at: 2026-11-03T13:15:55.43574423Z
-updated_at: 2026-11-03T13:15:55.481208503Z
+updated_at: 2026-11-03T13:15:55.626281778Z

@@ -79,7 +79,8 @@ definition:
     tests:
     - name: "manual: the chapter's steps hold no commands other than the pushes"
       kind: manual
-      state: planned
+      state: green
+      checked_rev: 7dc0f05469544086002be06267289cab30fc6149
   - id: R-4
     kind: functional
     text: THE SYSTEM SHALL list the guides under a Process guides section in the book's table of contents and link them from Working with Claude
@@ -144,4 +145,4 @@ history:
   from: Completed
   to: In Progress
 created_at: 2026-11-03T13:03:52.039176394Z
-updated_at: 2026-11-03T13:24:28.931272536Z
+updated_at: 2026-11-03T13:24:29.373363537Z

@@ -31,13 +31,13 @@ todo_lists:
     changed_at: 2026-11-03T13:09:34.581072362Z
   created_at: 2026-11-03T13:04:33.8932584Z
 definition:
-  statement: A guide to running a project on TOGAF, sprints and releases by talking to Claude, for a person adopting that combination, so that they know what to say, what Claude does and what is theirs to decide
+  statement: A guide to running a project on TOGAF, sprints and releases by talking to Claude and deciding in the monitor, for a person adopting that combination, so that they never need to learn the commands
   goals:
   - G-5
   - G-1
   zachman:
     what: One book chapter covering setup, a sprint, one item through the TOGAF phases, sub-agents, the sprint close and a release
-    how: Written from a real walkthrough on a scratch board, so each command and output in it has been seen
+    how: Written as what you say, what Claude does and what you click, checked against a real walkthrough; commands appear only in a short reference at the end
     where: docs/src/using/togaf-sprints-releases.md, linked from the book's table of contents and from Working with Claude
     when: When someone sets up or runs a project with this combination
     who: A person running a project through Claude
@@ -45,50 +45,36 @@ definition:
   requirements:
   - id: R-1
     kind: functional
-    text: THE SYSTEM SHALL document, step by step from what the person says to Claude, setting up a TOGAF project with sprints and releases, running a sprint, taking an item through the phases, closing the sprint and cutting a release, as it actually behaves
+    text: THE SYSTEM SHALL document, as what the person says to Claude and what Claude then does, setting up a TOGAF project with sprints and releases, running a sprint, taking an item through the phases, closing the sprint and preparing a release, as it actually behaves
     tests:
-    - name: "manual: the chapter's steps run end to end on a scratch board"
+    - name: "manual: a person follows the chapter through Claude, in words alone, on a scratch project"
       kind: manual
-      state: green
-      checked_rev: a31fe168fd6cbd627ff8cf950d99ce884d1b086c
+      state: planned
   - id: R-2
     kind: functional
-    text: THE SYSTEM SHALL state in the guide which decisions are the person's and which actions are Claude's at each step, with every command and output as seen in a real run
+    text: THE SYSTEM SHALL direct the person to the monitor for approvals, sign-offs, promotions and the cut, naming the page and the button, and to the terminal only for pushing
     tests:
-    - name: "manual: every command and output in the chapter was seen in the walkthrough"
+    - name: "manual: every decision in the chapter names its page and button, and each was seen on the monitor"
       kind: manual
-      state: green
-      checked_rev: a31fe168fd6cbd627ff8cf950d99ce884d1b086c
+      state: planned
   - id: R-3
+    kind: functional
+    text: THE SYSTEM SHALL keep commands out of the guide's steps, and list what Claude runs in one reference section at the end
+    tests:
+    - name: "manual: the chapter's steps hold no commands other than the pushes"
+      kind: manual
+      state: planned
+  - id: R-4
     kind: functional
     text: THE SYSTEM SHALL list the guide in the book's table of contents and link it from Working with Claude
     tests:
     - name: "docs.yml build: Every page is in the table of contents"
       kind: integration
       state: green
-      checked_rev: a31fe168fd6cbd627ff8cf950d99ce884d1b086c
   approval:
     by: Venkatraman B
     at: 2026-11-03T13:04:24.035189907Z
     rev: 6be2fcb2771a8f98
-  approvals:
-  - at: 2026-11-03T13:04:24.035189907Z
-    by: Venkatraman B
-    verdict: approved
-    rev: 6be2fcb2771a8f98
-    status: Planned
-  signoffs:
-  - id: design-review
-    by: Venkatraman B
-    at: 2026-11-03T13:04:24.141401888Z
-    rev: 6be2fcb2771a8f98
-    note: given in the session dialog, 3 Nov 2026
-    status: Planned
-  - id: docs-folded
-    by: Venkatraman B
-    at: 2026-11-03T13:05:38.822880036Z
-    rev: 6be2fcb2771a8f98
-    status: In Progress
 history:
 - at: 2026-11-03T13:04:33.62552675Z
   from: Planned
@@ -97,4 +83,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T13:03:52.039176394Z
-updated_at: 2026-11-03T13:11:32.174297704Z
+updated_at: 2026-11-03T13:17:18.275976675Z

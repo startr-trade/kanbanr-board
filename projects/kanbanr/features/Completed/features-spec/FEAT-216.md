@@ -59,8 +59,7 @@ Saving v0.3.0's notes after the stage that moves main left main behind the commi
 - The CLI prints `main_moved` after the save line; the Releases page appends it to "saved: …".
 
 ### kanbanr's own board
-- Add `docs/src/releases/index.md` as a second notes listing (after its "- **[0.2.1](v0.2.1.md)**"
-  line form: entry `- **[{number}]({version}.md)** — {name}`), so the release-notes index lists each
+- Add `docs/src/releases/index.md` as a second notes listing (in the form its other lines take: entry `- **[{number}]({version}.md)** — {name}`), so the release-notes index lists each
   new release; saving v0.3.0's notes then also lists it there.
 
 ### Test plan

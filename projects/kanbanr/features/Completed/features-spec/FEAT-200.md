@@ -339,3 +339,6 @@ impl ItemDiagrams { pub fn load(store: &crate::Store, p: &str, code: &str) -> cr
 9. **Docs and skill.** Depends on: 2–7.
    - Update every page listed under Affects docs, the SKILL.md sections and the changelog.
    - Test: `skill::tests::skill_carries_diagram_guidance` (R-18). `npm run check:docs` must still pass.
+
+## As built: the lint is its own crate
+The lint moved out of `kanbanr-core` into the standalone `mermaid-lint` crate (`api/crates/mermaid-lint`), published beside `ears-classifier`. R-7's tests are named for that crate. Pele accepts `participant end`, so R-7 reports `end` as a message's sender or receiver, not as a declared participant.

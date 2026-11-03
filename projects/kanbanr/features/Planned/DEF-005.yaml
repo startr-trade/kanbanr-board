@@ -12,5 +12,24 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: The board's release document holds the notes that shipped, for anyone reading releases on the board, so that the board and the repository agree
+  goals:
+  - G-6
+  zachman:
+    what: The releases/<V>.md board doc written at the cut
+    how: At the cut, the notes file at the tagged commit replaces the generated text when there is one
+    where: api/crates/kanbanr-core/src/releases.rs promote
+    when: At the cut
+    who: Anyone reading a release on the board or the monitor
+    why: v0.4.0's board doc is the generated requirements list, dated 1 Nov; what shipped is the written notes, dated 22 Oct
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a release with a configured notes file is cut, THE SYSTEM SHALL write that file's text at the tagged commit to the board's release document, and generate it only when there is no such file
+    tests:
+    - name: releases::tests::cut_copies_the_shipped_notes_to_the_board
+      kind: unit
+      state: planned
 created_at: 2026-11-03T13:16:00.384589779Z
-updated_at: 2026-11-03T13:16:00.427838569Z
+updated_at: 2026-11-03T13:16:00.546422673Z

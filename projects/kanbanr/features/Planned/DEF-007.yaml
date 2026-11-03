@@ -12,5 +12,31 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: kanbanr start checks the gate before it makes or switches a branch, for the person starting an item, so that a refused start leaves the checkout as it was
+  goals:
+  - G-5
+  zachman:
+    what: The order of work in kanbanr start
+    how: A read route answers what the gate would refuse; the branch is made only after it passes
+    where: api/crates/kanbanr-cli/src/main.rs run_start, dispatch.rs, store.rs
+    when: On kanbanr start
+    who: The person starting an item, and Claude
+    why: "Found writing DOC-001: start created the branch and switched to it, then the gate refused the move"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: IF the gate refuses a kanbanr start, THEN THE SYSTEM SHALL say what is missing, make no branch and leave the checkout on the branch it was on
+    tests:
+    - name: start_refused_by_its_gate_makes_no_branch
+      kind: integration
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a start is given --override, THE SYSTEM SHALL make the branch and move the item as before
+    tests:
+    - name: start_with_override_still_branches
+      kind: integration
+      state: planned
 created_at: 2026-11-03T13:16:01.975305345Z
-updated_at: 2026-11-03T13:16:02.04965134Z
+updated_at: 2026-11-03T13:16:02.18895197Z

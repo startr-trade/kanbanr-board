@@ -38,7 +38,7 @@ definition:
   zachman:
     what: One book chapter covering setup, a sprint, one item through the TOGAF phases, sub-agents, the sprint close and a release
     how: Written as what you say, what Claude does and what you click, checked against a real walkthrough; commands appear only in a short reference at the end
-    where: docs/src/using/togaf-sprints-releases.md, linked from the book's table of contents and from Working with Claude
+    where: "A new Process guides section of the book: guides/index.md, guides/togaf-with-claude.md and guides/togaf-cli.md, linked from Working with Claude"
     when: When someone sets up or runs a project with this combination
     who: A person running a project through Claude
     why: "The three are documented separately, so a reader cannot tell how they meet: which stage merges, when an item counts as finished, and who decides what"
@@ -66,10 +66,17 @@ definition:
       state: planned
   - id: R-4
     kind: functional
-    text: THE SYSTEM SHALL list the guide in the book's table of contents and link it from Working with Claude
+    text: THE SYSTEM SHALL list the guides under a Process guides section in the book's table of contents and link them from Working with Claude
     tests:
     - name: "docs.yml build: Every page is in the table of contents"
       kind: integration
+      state: green
+  - id: R-5
+    kind: functional
+    text: THE SYSTEM SHALL also document the same project from the command line alone, as a separate guide, with every command and output as seen in a real run
+    tests:
+    - name: "manual: every command and output in the CLI guide was seen in the walkthrough"
+      kind: manual
       state: green
   approval:
     by: Venkatraman B
@@ -83,4 +90,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T13:03:52.039176394Z
-updated_at: 2026-11-03T13:17:18.39854411Z
+updated_at: 2026-11-03T13:17:36.51870189Z

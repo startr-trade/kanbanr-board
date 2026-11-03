@@ -12,5 +12,32 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A move a gate would have refused says so on a project with no charter, for someone who skipped the charter, so that they learn the gates are not being enforced
+  goals:
+  - G-3
+  - G-5
+  zachman:
+    what: Moves on a project with no charter
+    how: check_gate works out what would have failed and returns it as one warning; nothing is refused
+    where: api/crates/kanbanr-core/src/store.rs check_gate, doctor.rs
+    when: On a move on a project with no adopted charter
+    who: Someone who set up gates and no charter
+    why: Writing DOC-001, a TOGAF walkthrough without a charter let every move through with no word
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a move on a project with no charter would have been refused by its gate, THE SYSTEM SHALL allow it and warn what would have been missing and that kanbanr charter set turns the gates on
+    tests:
+    - name: tests::no_charter_warns_what_a_gate_would_refuse
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a move on a project with no charter would have passed its gate, THE SYSTEM SHALL say nothing about the charter
+    tests:
+    - name: tests::no_charter_is_silent_when_the_gate_would_pass
+      kind: unit
+      state: planned
 created_at: 2026-11-03T13:15:58.781058937Z
-updated_at: 2026-11-03T13:15:58.825353966Z
+updated_at: 2026-11-03T13:15:58.986805797Z

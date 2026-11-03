@@ -69,11 +69,11 @@ definition:
     kind: functional
     text: WHEN a spec or markdown doc is written (feature add/edit, doc add, batch feature.add/feature.edit/doc.write), THE SYSTEM SHALL lint every fenced mermaid block and report each finding with file, block number, file line, rule and message.
     tests:
-    - name: diagrams::tests::extracts_mermaid_blocks_with_file_lines
+    - name: mermaid_lint::tests::extracts_mermaid_blocks_with_file_lines
       kind: unit
       state: green
       checked_rev: 4f6048988d74cc96b4617230590b502f8b3b2cd6
-    - name: diagrams::tests::ignores_mermaid_inside_other_fences
+    - name: mermaid_lint::tests::ignores_mermaid_inside_other_fences
       kind: unit
       state: green
       checked_rev: 4f6048988d74cc96b4617230590b502f8b3b2cd6
@@ -109,11 +109,11 @@ definition:
     kind: functional
     text: THE SYSTEM SHALL report an empty block (`empty_block`) and a first significant line naming no diagram type Pele knows (`unknown_type`).
     tests:
-    - name: diagrams::tests::empty_and_unknown_type
+    - name: mermaid_lint::tests::empty_and_unknown_type
       kind: unit
       state: green
       checked_rev: 4f6048988d74cc96b4617230590b502f8b3b2cd6
-    - name: diagrams::tests::lint_cases_fixture
+    - name: mermaid_lint::tests::lint_cases_fixture
       kind: unit
       state: green
       checked_rev: 4f6048988d74cc96b4617230590b502f8b3b2cd6
@@ -121,11 +121,11 @@ definition:
     kind: functional
     text: THE SYSTEM SHALL report a `;` followed by more text inside a sequence message, note or participant alias, or a class relation label (`semicolon_in_text`).
     tests:
-    - name: diagrams::tests::semicolon_in_text
+    - name: mermaid_lint::tests::semicolon_in_text
       kind: unit
       state: green
       checked_rev: 4f6048988d74cc96b4617230590b502f8b3b2cd6
-    - name: diagrams::tests::lint_cases_fixture
+    - name: mermaid_lint::tests::lint_cases_fixture
       kind: unit
       state: green
       checked_rev: 4f6048988d74cc96b4617230590b502f8b3b2cd6
@@ -133,23 +133,23 @@ definition:
     kind: functional
     text: THE SYSTEM SHALL report an unquoted flowchart node, subgraph or edge label containing `" | { } ( ) [ ]` (`label_punctuation`), and a label or quote that is never closed (`unbalanced_label`).
     tests:
-    - name: diagrams::tests::flowchart_label_punctuation
+    - name: mermaid_lint::tests::flowchart_label_punctuation
       kind: unit
       state: green
       checked_rev: 4f6048988d74cc96b4617230590b502f8b3b2cd6
-    - name: diagrams::tests::lint_cases_fixture
+    - name: mermaid_lint::tests::lint_cases_fixture
       kind: unit
       state: green
       checked_rev: 4f6048988d74cc96b4617230590b502f8b3b2cd6
   - id: R-7
     kind: functional
-    text: THE SYSTEM SHALL report `end` used as a flowchart node id, a subgraph id, or a sequence participant (`end_as_id`).
+    text: THE SYSTEM SHALL report `end` used as a flowchart node id, a subgraph id, or a sequence message's sender or receiver (`end_as_id`).
     tests:
-    - name: diagrams::tests::end_is_never_an_id
+    - name: mermaid_lint::tests::end_is_never_an_id
       kind: unit
       state: green
       checked_rev: 4f6048988d74cc96b4617230590b502f8b3b2cd6
-    - name: diagrams::tests::lint_cases_fixture
+    - name: mermaid_lint::tests::lint_cases_fixture
       kind: unit
       state: green
       checked_rev: 4f6048988d74cc96b4617230590b502f8b3b2cd6
@@ -157,11 +157,11 @@ definition:
     kind: functional
     text: THE SYSTEM SHALL report unbalanced subgraph/alt/loop/opt/par/critical/break/rect/box … `end`, misplaced `else`/`and`/`option`, and unbalanced `{}` in state and class diagrams (`unbalanced_block`).
     tests:
-    - name: diagrams::tests::blocks_are_balanced
+    - name: mermaid_lint::tests::blocks_are_balanced
       kind: unit
       state: green
       checked_rev: 4f6048988d74cc96b4617230590b502f8b3b2cd6
-    - name: diagrams::tests::lint_cases_fixture
+    - name: mermaid_lint::tests::lint_cases_fixture
       kind: unit
       state: green
       checked_rev: 4f6048988d74cc96b4617230590b502f8b3b2cd6
@@ -169,11 +169,11 @@ definition:
     kind: functional
     text: THE SYSTEM SHALL report a sequence-diagram line that does not declare or use a participant and is not a note, block keyword or directive (`unknown_statement`).
     tests:
-    - name: diagrams::tests::sequence_lines_are_statements
+    - name: mermaid_lint::tests::sequence_lines_are_statements
       kind: unit
       state: green
       checked_rev: 4f6048988d74cc96b4617230590b502f8b3b2cd6
-    - name: diagrams::tests::lint_cases_fixture
+    - name: mermaid_lint::tests::lint_cases_fixture
       kind: unit
       state: green
       checked_rev: 4f6048988d74cc96b4617230590b502f8b3b2cd6
@@ -189,7 +189,7 @@ definition:
       kind: unit
       state: green
       checked_rev: 4f6048988d74cc96b4617230590b502f8b3b2cd6
-    - name: diagrams::tests::lint_cases_fixture
+    - name: mermaid_lint::tests::lint_cases_fixture
       kind: unit
       state: green
       checked_rev: 4f6048988d74cc96b4617230590b502f8b3b2cd6
@@ -281,7 +281,7 @@ definition:
     kind: nfr
     text: THE SYSTEM SHALL lint 2 MiB of markdown holding 1,000 blocks within 1 s in a debug build.
     tests:
-    - name: diagrams::tests::lint_is_linear
+    - name: mermaid_lint::tests::lint_is_linear
       kind: unit
       state: green
       checked_rev: 4f6048988d74cc96b4617230590b502f8b3b2cd6
@@ -313,24 +313,6 @@ definition:
     by: Venkatraman B
     at: 2026-10-21T10:19:32.966856075Z
     rev: 28d64a104732b0dc
-  approvals:
-  - at: 2026-10-21T10:19:32.966856075Z
-    by: Venkatraman B
-    verdict: approved
-    rev: 28d64a104732b0dc
-    status: Planned
-  signoffs:
-  - id: design-review
-    by: Venkatraman B
-    at: 2026-10-21T10:19:33.051534586Z
-    rev: 28d64a104732b0dc
-    note: "approved by the user in the session dialog, 21 Oct 2026: the drafted design with its recommended answers"
-    status: Planned
-  - id: docs-folded
-    by: Venkatraman B
-    at: 2026-10-21T10:49:19.724325209Z
-    rev: 28d64a104732b0dc
-    status: In Progress
 history:
 - at: 2026-10-21T10:48:05.147982175Z
   from: Planned
@@ -339,4 +321,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-20T08:37:04.774863548Z
-updated_at: 2026-10-21T17:20:07.42051666Z
+updated_at: 2026-11-03T13:16:55.432521973Z

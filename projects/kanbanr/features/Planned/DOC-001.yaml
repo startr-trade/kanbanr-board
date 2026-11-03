@@ -12,5 +12,39 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A guide to running a project on TOGAF, sprints and releases by talking to Claude, for a person adopting that combination, so that they know what to say, what Claude does and what is theirs to decide
+  goals:
+  - G-5
+  - G-1
+  zachman:
+    what: One book chapter covering setup, a sprint, one item through the TOGAF phases, sub-agents, the sprint close and a release
+    how: Written from a real walkthrough on a scratch board, so each command and output in it has been seen
+    where: docs/src/using/togaf-sprints-releases.md, linked from the book's table of contents and from Working with Claude
+    when: When someone sets up or runs a project with this combination
+    who: A person running a project through Claude
+    why: "The three are documented separately, so a reader cannot tell how they meet: which stage merges, when an item counts as finished, and who decides what"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: THE SYSTEM SHALL document, step by step from what the person says to Claude, setting up a TOGAF project with sprints and releases, running a sprint, taking an item through the phases, closing the sprint and cutting a release, as it actually behaves
+    tests:
+    - name: "manual: the chapter's steps run end to end on a scratch board"
+      kind: manual
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL state in the guide which decisions are the person's and which actions are Claude's at each step, with every command and output as seen in a real run
+    tests:
+    - name: "manual: every command and output in the chapter was seen in the walkthrough"
+      kind: manual
+      state: planned
+  - id: R-3
+    kind: functional
+    text: THE SYSTEM SHALL list the guide in the book's table of contents and link it from Working with Claude
+    tests:
+    - name: "docs.yml build: Every page is in the table of contents"
+      kind: integration
+      state: planned
 created_at: 2026-11-03T13:03:52.039176394Z
-updated_at: 2026-11-03T13:03:52.082130113Z
+updated_at: 2026-11-03T13:03:52.274680038Z

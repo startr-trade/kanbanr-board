@@ -1,7 +1,9 @@
 ---
 id: ADR-0014
-status: proposed
+status: accepted
 date: 2026-11-03
+deciders:
+- Venkatraman B
 affects:
 - FTR-003
 - FTR-004
@@ -12,6 +14,7 @@ zachman:
 - What
 - How
 - Where
+decided: 2026-11-03
 ---
 
 # Code intelligence is linked by a contract, and docs follow the code

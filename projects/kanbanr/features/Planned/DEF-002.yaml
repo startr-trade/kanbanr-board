@@ -12,5 +12,24 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A spec file with nothing in it is refused instead of saved, for anyone editing an item, so that a failed export cannot erase a spec
+  goals:
+  - G-0
+  zachman:
+    what: --spec-file on feature add and feature edit
+    how: read_spec refuses a file that is empty or only whitespace, before anything is sent
+    where: api/crates/kanbanr-cli/src/main.rs read_spec
+    when: On every --spec-file
+    who: Anyone editing an item, and Claude
+    why: On 22 Oct 2026 a failed export left an empty file and feature edit blanked FEAT-216's spec
+  requirements:
+  - id: R-1
+    kind: functional
+    text: IF a file given to --spec-file is empty or only whitespace, THEN THE SYSTEM SHALL refuse it, naming the file, and change nothing
+    tests:
+    - name: spec_file_refuses_an_empty_file
+      kind: integration
+      state: planned
 created_at: 2026-11-03T13:15:57.068709859Z
-updated_at: 2026-11-03T13:15:57.110841872Z
+updated_at: 2026-11-03T13:15:57.231753146Z

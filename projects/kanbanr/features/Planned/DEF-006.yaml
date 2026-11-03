@@ -12,5 +12,31 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: The retro says how many proven requirements still have a test open, and tells its two defect lines apart, for anyone reading it, so that its numbers mean what they seem to
+  goals:
+  - G-2
+  zachman:
+    what: The retro's evidence and defect lines
+    how: An additive count beside proven, and clearer wording; proven keeps its meaning
+    where: api/crates/kanbanr-core/src/retro.rs
+    when: On kanbanr retro
+    who: Anyone reading a retrospective
+    why: "SP-001's retro said 56/56 proven with FEAT-216's manual test never run, and defects: 0 beside added as defects: 3"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a retro reports proven requirements, THE SYSTEM SHALL also report how many of them still have a test not green
+    tests:
+    - name: retro::tests::proven_says_how_many_have_a_test_open
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL word the retro so that items added of a defect kind and defects recorded with a cause are told apart
+    tests:
+    - name: retro::tests::defect_lines_are_told_apart
+      kind: unit
+      state: planned
 created_at: 2026-11-03T13:16:01.201792973Z
-updated_at: 2026-11-03T13:16:01.281942507Z
+updated_at: 2026-11-03T13:16:01.410830105Z

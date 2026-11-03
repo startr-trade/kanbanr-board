@@ -72,6 +72,9 @@ definition:
       kind: unit
       state: green
       checked_rev: d5ff24d632f5caebcb600d5bf377713445ca8909
+    - name: saving_notes_moves_main_that_holds_the_release
+      kind: unit
+      state: green
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL let the notes be shown and saved with kanbanr release notes <V>, from a file or an editor
@@ -88,36 +91,13 @@ definition:
       kind: unit
       state: green
       checked_rev: 1b9c615411556162c59c8ab7c4e75814f4eab4d0
-    - name: "manual: v0.3.0's notes rewritten from the Releases page in light and dark"
+    - name: "manual: a candidate's notes edited and saved from the Releases page in light and dark"
       kind: manual
       state: planned
   approval:
     by: Venkatraman B
     at: 2026-10-21T20:03:13.650923379Z
     rev: b5b10d88e67c15f2
-  approvals:
-  - at: 2026-10-21T20:03:13.523154916Z
-    by: Venkatraman B
-    verdict: approved
-    rev: b5b10d88e67c15f2
-    status: Planned
-  - at: 2026-10-21T20:03:13.650923379Z
-    by: Venkatraman B
-    verdict: approved
-    rev: b5b10d88e67c15f2
-    status: Planned
-  signoffs:
-  - id: design-review
-    by: Venkatraman B
-    at: 2026-10-21T20:03:13.7615809Z
-    rev: b5b10d88e67c15f2
-    note: given in the session dialog, 22 Oct 2026
-    status: Planned
-  - id: docs-folded
-    by: Venkatraman B
-    at: 2026-10-21T20:04:16.93770248Z
-    rev: b5b10d88e67c15f2
-    status: In Progress
 history:
 - at: 2026-10-21T20:03:14.0075969Z
   from: Planned
@@ -126,4 +106,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-21T20:02:31.534402216Z
-updated_at: 2026-10-22T14:34:29.985427978Z
+updated_at: 2026-11-03T13:16:55.766320926Z

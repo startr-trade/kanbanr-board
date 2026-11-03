@@ -12,5 +12,24 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: The stability page lists every surface 1.0 would promise and says what holds until then, for anyone relying on kanbanr, so that the promise can be read and checked
+  goals:
+  - G-5
+  zachman:
+    what: docs/src/project/stability.md
+    how: The stale freeze paragraph is replaced; scopes, codes and release stages are placed in the table
+    where: docs/src/project/stability.md and the board's FEAT-150 note
+    when: Before 1.0
+    who: Anyone relying on kanbanr
+    why: The page still says the 0.1.x releases take fixes only, and omits scopes.yaml and the features from 0.2 to 0.4
+  requirements:
+  - id: R-1
+    kind: functional
+    text: THE SYSTEM SHALL document on the stability page every board file, config setting and commit trailer that 1.0 promises, and what holds before 1.0, as it actually behaves
+    tests:
+    - name: "manual: each board file and config key compared with the stability page"
+      kind: manual
+      state: planned
 created_at: 2026-11-03T13:15:59.627667534Z
-updated_at: 2026-11-03T13:15:59.672405422Z
+updated_at: 2026-11-03T13:15:59.797598753Z

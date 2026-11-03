@@ -12,5 +12,28 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: kanbanr check names each manual test not yet run, without failing the check, for the person finishing an item, so that an unrun check is seen before the item is called done
+  goals:
+  - G-2
+  - G-6
+  zachman:
+    what: Manual tests with no result on an item
+    how: A note in check's output and an additive JSON field; readiness and the exit status do not change
+    where: readiness.rs and the CLI check output
+    when: On kanbanr check
+    who: The person finishing an item, and Claude
+    why: FEAT-216's Edit and Save check was never run; check said ready and the item shipped
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN kanbanr check runs on an item with a manual test not green, THE SYSTEM SHALL name that test and its requirement, with the item's readiness and the exit status unchanged
+    tests:
+    - name: readiness::tests::open_manual_tests_are_named
+      kind: unit
+      state: planned
+    - name: check_names_an_open_manual_test
+      kind: integration
+      state: planned
 created_at: 2026-11-03T13:15:57.899405207Z
-updated_at: 2026-11-03T13:15:57.945674869Z
+updated_at: 2026-11-03T13:15:58.073825614Z

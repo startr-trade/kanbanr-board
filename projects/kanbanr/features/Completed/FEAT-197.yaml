@@ -131,9 +131,6 @@ definition:
       kind: unit
       state: green
       checked_rev: a9599172440b23710a6c3c69fcbd5296fdd4da62
-    - name: dispatch
-      kind: unit
-      state: planned
   - id: R-8
     kind: functional
     text: WHERE a stage's gate requires `docs_cover`, optionally narrowed to rule ids, THE SYSTEM SHALL refuse a move into that stage, unless overridden, while the item fails one of those rules as judged at the target stage.
@@ -234,24 +231,6 @@ definition:
     by: Venkatraman B
     at: 2026-10-21T10:19:32.535758125Z
     rev: 61a408e5bc36bdbf
-  approvals:
-  - at: 2026-10-21T10:19:32.535758125Z
-    by: Venkatraman B
-    verdict: approved
-    rev: 61a408e5bc36bdbf
-    status: Planned
-  signoffs:
-  - id: design-review
-    by: Venkatraman B
-    at: 2026-10-21T10:19:32.621567089Z
-    rev: 61a408e5bc36bdbf
-    note: "approved by the user in the session dialog, 21 Oct 2026: the drafted design with its recommended answers"
-    status: Planned
-  - id: docs-folded
-    by: Venkatraman B
-    at: 2026-10-21T12:21:48.580431424Z
-    rev: 61a408e5bc36bdbf
-    status: In Progress
 history:
 - at: 2026-10-21T12:21:06.312700839Z
   from: Planned
@@ -260,4 +239,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-19T15:54:21.985654531Z
-updated_at: 2026-10-21T12:59:27.373360139Z
+updated_at: 2026-11-03T13:16:55.220869485Z

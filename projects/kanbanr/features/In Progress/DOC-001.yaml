@@ -30,6 +30,19 @@ todo_lists:
     state: Completed
     changed_at: 2026-11-03T13:09:34.581072362Z
   created_at: 2026-11-03T13:04:33.8932584Z
+- code: TL-002
+  description: "Rework: conversation and clicks, in a Process guides section"
+  tasks:
+  - key: T1
+    text: "1 guides/togaf-with-claude.md: what you say, what Claude does, which page and button"
+    state: NotStarted
+  - key: T2
+    text: 2 guides/togaf-cli.md moved from the chapter; guides/index.md; the Process guides section in SUMMARY.md; links and changelog
+    state: NotStarted
+  - key: T3
+    text: 3 A person follows the Claude guide in words alone on a scratch project, and every button is seen on the monitor
+    state: NotStarted
+  created_at: 2026-11-03T13:24:28.56026698Z
 definition:
   statement: A guide to running a project on TOGAF, sprints and releases by talking to Claude and deciding in the monitor, for a person adopting that combination, so that they never need to learn the commands
   goals:
@@ -128,4 +141,4 @@ history:
   from: Completed
   to: In Progress
 created_at: 2026-11-03T13:03:52.039176394Z
-updated_at: 2026-11-03T13:19:56.00499514Z
+updated_at: 2026-11-03T13:24:28.560282506Z

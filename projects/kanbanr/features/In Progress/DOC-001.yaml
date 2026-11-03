@@ -56,7 +56,8 @@ definition:
     tests:
     - name: "manual: every command and output in the chapter was seen in the walkthrough"
       kind: manual
-      state: planned
+      state: green
+      checked_rev: a31fe168fd6cbd627ff8cf950d99ce884d1b086c
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL list the guide in the book's table of contents and link it from Working with Claude
@@ -91,4 +92,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T13:03:52.039176394Z
-updated_at: 2026-11-03T13:09:34.710964059Z
+updated_at: 2026-11-03T13:09:34.891100885Z

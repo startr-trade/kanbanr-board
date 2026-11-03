@@ -266,7 +266,7 @@ Also:
     explicit.
 
 ### Affects docs
-- [processes.md](/p/kanbanr/docs/file/docs/src/using/processes.md) (Gates; new Stage roles; Writing your own process)
-- [cli.md](/p/kanbanr/docs/file/docs/src/reference/cli.md) (`process checks`)
-- [architecture overview](/p/kanbanr/docs/file/docs/src/architecture/overview.md) (workflow config)
+- processes.md (`docs/src/using/processes.md`) (Gates; new Stage roles; Writing your own process)
+- cli.md (`docs/src/reference/cli.md`) (`process checks`)
+- architecture overview (`docs/src/architecture/overview.md`) (workflow config)
 - Dependent items: [FEAT-189](/p/kanbanr/feature/FEAT-189), [FEAT-190](/p/kanbanr/feature/FEAT-190), [FEAT-193](/p/kanbanr/feature/FEAT-193); interacts with [FEAT-176](/p/kanbanr/feature/FEAT-176)

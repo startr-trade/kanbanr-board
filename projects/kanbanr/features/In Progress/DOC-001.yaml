@@ -48,7 +48,8 @@ definition:
     tests:
     - name: "manual: the chapter's steps run end to end on a scratch board"
       kind: manual
-      state: planned
+      state: green
+      checked_rev: a31fe168fd6cbd627ff8cf950d99ce884d1b086c
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL state in the guide which decisions are the person's and which actions are Claude's at each step, with every command and output as seen in a real run
@@ -90,4 +91,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T13:03:52.039176394Z
-updated_at: 2026-11-03T13:09:34.58143354Z
+updated_at: 2026-11-03T13:09:34.710964059Z

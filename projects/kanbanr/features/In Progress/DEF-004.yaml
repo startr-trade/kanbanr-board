@@ -49,7 +49,8 @@ definition:
     tests:
     - name: tests::no_charter_is_silent_when_the_gate_would_pass
       kind: unit
-      state: planned
+      state: green
+      checked_rev: d5f0abf050a41a7ce3cac1a613f052467ff3bba6
   approval:
     by: Venkatraman B
     at: 2026-11-03T13:21:48.054691812Z
@@ -71,4 +72,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T13:15:58.781058937Z
-updated_at: 2026-11-04T12:16:48.596856052Z
+updated_at: 2026-11-04T12:16:48.876930283Z

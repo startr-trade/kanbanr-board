@@ -48,14 +48,16 @@ definition:
     tests:
     - name: a_coordinator_worktree_commits_under_the_ordinary_hooks
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 476f05620b07
   - id: R-2
     kind: functional
     text: IF a worktree under .claude/worktrees has a name starting with agent- and no scope bound, THEN THE SYSTEM SHALL refuse its commits and board writes as it does now
     tests:
     - name: an_agent_worktree_without_a_scope_is_still_refused
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 476f05620b07
   - id: R-3
     kind: functional
     text: WHILE a scope is bound to a worktree, THE SYSTEM SHALL enforce that scope whatever the worktree's name
@@ -90,4 +92,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-04T15:54:36.646853204Z
-updated_at: 2026-11-04T17:42:45.480160841Z
+updated_at: 2026-11-04T17:44:03.673533346Z

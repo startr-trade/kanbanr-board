@@ -40,7 +40,8 @@ definition:
     tests:
     - name: shipped_notes_book_links_are_not_broken
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 9310b3957aa29378ed1028874c4d57ad242d664c
   - id: R-2
     kind: functional
     text: WHEN doctor checks a board document under releases/ that names an item the board does not have, THE SYSTEM SHALL still report it
@@ -81,4 +82,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-04T15:15:07.66550694Z
-updated_at: 2026-11-04T17:36:59.560271203Z
+updated_at: 2026-11-04T17:43:53.27905922Z

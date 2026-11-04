@@ -72,7 +72,8 @@ definition:
     tests:
     - name: the_review_queue_lists_finished_work_whose_approval_lapsed
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 9a71ba2014fda3811b929d3e5959cdef51b528dd
     - name: "manual: re-approve a completed item with a lapsed approval on the Review page and see it leave the list"
       kind: manual
       state: planned
@@ -119,4 +120,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243155967Z
-updated_at: 2026-11-04T15:53:40.981950927Z
+updated_at: 2026-11-04T15:53:41.073070398Z

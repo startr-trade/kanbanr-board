@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "`may_be_integrated` in `api/crates/kanbanr-core/src/gitmodel.rs` as above. Test `a_declared_integrate_role_decides_what_is_integrated`: with the integrate role declared on one gate, a status after build that is neither the…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-04T15:15:22.486461401Z
   - key: T2
     text: Use it in `gitdrift::check`'s commit check, `api/crates/kanbanr-core/src/gitdrift.rs`. Test `commits_for_work_past_build_are_not_errors_without_an_integrate_role` in that file's tests, modelled on…
     state: NotStarted
@@ -91,4 +92,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243132979Z
-updated_at: 2026-11-04T15:14:38.150187461Z
+updated_at: 2026-11-04T15:15:22.486461401Z

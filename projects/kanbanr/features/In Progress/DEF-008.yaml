@@ -48,7 +48,8 @@ definition:
     tests:
     - name: redefine_keeps_the_approval_history
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1c6ce2f23e7749753a3666513644212311bb0762
   - id: R-2
     kind: functional
     text: WHEN a definition is replaced by one that carries no sign-offs, THE SYSTEM SHALL keep every earlier sign-off and withdrawal, in order, and read each as lapsed if the content changed
@@ -97,4 +98,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243035138Z
-updated_at: 2026-11-04T15:59:08.351810983Z
+updated_at: 2026-11-04T16:02:42.00607188Z

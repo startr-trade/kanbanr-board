@@ -52,7 +52,8 @@ definition:
     tests:
     - name: feature_show_json_is_the_item
       kind: integration
-      state: planned
+      state: green
+      checked_rev: d1c1842233df655cefcd7accaf546f5223c69c80
   - id: R-2
     kind: functional
     text: WHEN why runs with --json, THE SYSTEM SHALL print one JSON document with the target, where the reference came from, and for each reference its requirements, goal, purpose, decisions and documents; a target with no reference prints the same document with an empty references list
@@ -103,4 +104,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243064648Z
-updated_at: 2026-11-04T15:20:36.027664127Z
+updated_at: 2026-11-04T15:40:15.094301579Z

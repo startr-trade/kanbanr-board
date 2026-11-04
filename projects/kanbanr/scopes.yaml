@@ -402,3 +402,15 @@
   revoked_at: 2026-11-04T15:02:48.487327228Z
   revoked_by: Venkatraman B
   revoked_reason: work reviewed or finished
+- id: SC-028
+  role: build
+  item: DEF-009
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-009-json-is-ignored-by-feature-show-and-why
+  base: 69d2e39642d76eadf8e9991bf8256f20dd778153
+  issued_by: Venkatraman B
+  issued_at: 2026-11-04T15:14:39.864469601Z
+  expires_at: 2026-11-05T15:14:39.864469601Z

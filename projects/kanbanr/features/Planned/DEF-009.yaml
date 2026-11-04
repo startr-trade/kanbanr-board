@@ -12,5 +12,49 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Every read command that takes --json prints JSON, for scripts and Claude that parse it, so that a failed parse of text can no longer blank an item's spec
+  goals:
+  - G-0
+  - G-5
+  zachman:
+    what: The --json output of feature show, why and board; the list of read commands that take the flag
+    how: feature show asks the export route for format=json; why and board build a JSON value from the data they already compute; a test walks the read commands and parses each
+    where: api/crates/kanbanr-cli/src/main.rs (FeatureCmd::Show, run_why, Command::Board, print_board)
+    when: Whenever one of these commands runs with --json
+    who: Scripts, Claude and the maintainer reading the output
+    why: On 22 Oct 2026 a failed parse of feature show output is how FEAT-216's spec got blanked; --json is due to become a stable surface
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN feature show runs with --json, THE SYSTEM SHALL print the item as one JSON document, the same as export --format json
+    tests:
+    - name: feature_show_json_is_the_item
+      kind: integration
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN why runs with --json, THE SYSTEM SHALL print one JSON document with the target, where the reference came from, and for each reference its requirements, goal, purpose, decisions and documents; a target with no reference prints the same document with an empty references list
+    tests:
+    - name: why_json_names_the_requirement_and_goal
+      kind: integration
+      state: planned
+    - name: why_json_without_a_reference_is_empty_not_text
+      kind: integration
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN board runs with --json, THE SYSTEM SHALL print the project and, for each state in board order, its items with code, title and task counts
+    tests:
+    - name: board_json_lists_states_and_items
+      kind: integration
+      state: planned
+  - id: R-4
+    kind: functional
+    text: THE SYSTEM SHALL parse as JSON the output with --json of every read command that takes the flag, except those whose payload is a named format or a document body
+    tests:
+    - name: every_read_command_prints_json_with_the_flag
+      kind: integration
+      state: planned
 created_at: 2026-11-03T14:27:48.243064648Z
-updated_at: 2026-11-03T14:27:48.243076199Z
+updated_at: 2026-11-04T11:51:15.488334571Z

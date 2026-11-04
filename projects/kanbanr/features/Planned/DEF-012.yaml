@@ -12,5 +12,45 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: git doctor leaves alone commits serving an item that has passed its build stage when the workflow has no integrate stage, for anyone running it on such a board, so that a merged item is not reported as not integrated
+  goals:
+  - G-0
+  zachman:
+    what: The finding '<line> has N commits serving <CODE>, which is <status>, not integrated' in git doctor
+    how: When no stage holds the integrate role, a status after the build stage may be integrated and is not reported; items at or before build still are
+    where: api/crates/kanbanr-core/src/gitdrift.rs check, with a helper in gitmodel.rs beside is_integrated
+    when: Every git doctor run and every doctor run with the git model on, on a board whose workflow declares no integrate role
+    who: The maintainer of a board that marks merged work with a stage of its own, and Claude
+    why: On a board whose Migration stage means merged and has no integrate role, 41 errors read 'Migration, not integrated'. The integrate role is never inferred, so the check could not tell merged from unmerged
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN no stage holds the integrate role and an item is at a status after the build stage, THE SYSTEM SHALL NOT report commits on a line serving it as work that is not integrated
+    tests:
+    - name: commits_for_work_past_build_are_not_errors_without_an_integrate_role
+      kind: unit
+      state: planned
+    - name: git_doctor_no_integrate_role_status_past_build_is_clean
+      kind: integration
+      state: planned
+    violates: FEAT-191/R-2
+  - id: R-2
+    kind: functional
+    text: WHEN no stage holds the integrate role and an item is at or before the build stage, THE SYSTEM SHALL still report commits on a line serving it as not integrated
+    tests:
+    - name: commits_for_unintegrated_work_on_a_line_are_errors
+      kind: unit
+      state: green
+    - name: git_doctor_unfinished_commits_on_line
+      kind: integration
+      state: green
+  - id: R-3
+    kind: functional
+    text: WHEN a stage holds the integrate role, THE SYSTEM SHALL judge an item integrated only by that role, as before
+    tests:
+    - name: a_declared_integrate_role_decides_what_is_integrated
+      kind: unit
+      state: planned
 created_at: 2026-11-03T14:27:48.243132979Z
-updated_at: 2026-11-03T14:27:48.243142776Z
+updated_at: 2026-11-04T11:50:18.05229382Z

@@ -17,7 +17,10 @@ depends_on:
 todo_lists:
 - code: TL-001
   description: Implementation tasks from the Design
-  tasks: []
+  tasks:
+  - key: T1
+    text: The book pages; compare each with the 0.5.0 build; build the book
+    state: NotStarted
   created_at: 2026-11-04T17:55:03.96051553Z
 definition:
   statement: The book and the kanbanr skill describe what 0.5.0 does, for readers and for Claude, so that neither is told an older behaviour on the day it ships
@@ -74,4 +77,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-04T17:41:29.462258108Z
-updated_at: 2026-11-04T17:55:03.960518097Z
+updated_at: 2026-11-04T17:55:04.053813385Z

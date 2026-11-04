@@ -522,3 +522,15 @@
   revoked_at: 2026-11-04T16:13:51.50909904Z
   revoked_by: Venkatraman B
   revoked_reason: reviewed
+- id: SC-035
+  role: build
+  item: DEF-016
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-016-doctor-reports-shipped-release-notes-boo
+  base: 2e42d0cfcdfb6823a47f149f8e7cdc55556f6b94
+  issued_by: Venkatraman B
+  issued_at: 2026-11-04T17:36:37.04842012Z
+  expires_at: 2026-11-05T17:36:37.04842012Z

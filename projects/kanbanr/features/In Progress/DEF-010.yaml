@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "`parse_args` and the `main(argv)` change in `scripts/ci_local.py`; the three tests in a new `class CommandLine(unittest.TestCase)` in `scripts/tests/test_ci_local.py`. Each runs the script with `subprocess.run([sys.executable,…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-04T15:15:24.233560871Z
   created_at: 2026-11-04T15:14:35.612537653Z
 definition:
   statement: A --help flag that prints usage, and a refusal of any argument the script does not know, on scripts/ci_local.py for anyone running the release gate, so that asking for help or mistyping a flag never starts a full make ci
@@ -75,4 +76,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243089774Z
-updated_at: 2026-11-04T15:14:36.774515904Z
+updated_at: 2026-11-04T15:15:24.233560871Z

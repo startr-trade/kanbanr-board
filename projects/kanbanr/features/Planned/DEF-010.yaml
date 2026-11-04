@@ -33,7 +33,6 @@ definition:
     - name: help_prints_usage_and_runs_nothing
       kind: unit
       state: planned
-    violates: DEF-010/R-1
   - id: R-2
     kind: functional
     text: IF the script is given any argument other than -h or --help, THEN THE SYSTEM SHALL name the argument, print the usage, exit 2 and run no check
@@ -41,7 +40,6 @@ definition:
     - name: unknown_argument_is_refused_and_runs_nothing
       kind: unit
       state: planned
-    violates: DEF-010/R-2
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL pass the arguments given to scripts/ci-local.sh through to the script unchanged
@@ -49,6 +47,5 @@ definition:
     - name: ci_local_sh_passes_help_through
       kind: unit
       state: planned
-    violates: DEF-010/R-3
 created_at: 2026-11-03T14:27:48.243089774Z
-updated_at: 2026-11-04T11:50:19.676107228Z
+updated_at: 2026-11-04T11:50:42.306902115Z

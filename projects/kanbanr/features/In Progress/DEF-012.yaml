@@ -70,6 +70,7 @@ definition:
     - name: git_doctor_unfinished_commits_on_line
       kind: integration
       state: green
+      checked_rev: 09d841f7d9a2dc89e7d60f800a301aba25e60af5
   - id: R-3
     kind: functional
     text: WHEN a stage holds the integrate role, THE SYSTEM SHALL judge an item integrated only by that role, as before
@@ -104,4 +105,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243132979Z
-updated_at: 2026-11-04T15:32:59.934205377Z
+updated_at: 2026-11-04T15:33:00.093454458Z

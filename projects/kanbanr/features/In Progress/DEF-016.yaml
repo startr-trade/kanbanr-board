@@ -48,7 +48,8 @@ definition:
     tests:
     - name: shipped_notes_still_report_an_unknown_item
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 9310b3957aa29378ed1028874c4d57ad242d664c
   - id: R-3
     kind: functional
     text: WHEN doctor checks a board document outside releases/ with a broken link, THE SYSTEM SHALL still report it as an error
@@ -82,4 +83,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-04T15:15:07.66550694Z
-updated_at: 2026-11-04T17:43:53.27905922Z
+updated_at: 2026-11-04T17:43:53.442617649Z

@@ -13,7 +13,14 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Implementation tasks from the Design
+  tasks:
+  - key: T1
+    text: The field, the wording, both tests; evidence chapter if it quotes these lines; changelog
+    state: NotStarted
+  created_at: 2026-11-04T11:44:32.549733215Z
 definition:
   statement: The retro says how many proven requirements still have a test open, and tells its two defect lines apart, for anyone reading it, so that its numbers mean what they seem to
   goals:
@@ -61,4 +68,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T13:16:01.201792973Z
-updated_at: 2026-11-04T11:44:11.784100073Z
+updated_at: 2026-11-04T11:44:32.549737852Z

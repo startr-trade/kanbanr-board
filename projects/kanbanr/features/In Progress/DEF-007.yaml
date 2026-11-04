@@ -13,7 +13,17 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Implementation tasks from the Design
+  tasks:
+  - key: T1
+    text: Dry run on the move route, with a unit test that nothing changes
+    state: NotStarted
+  - key: T2
+    text: run_start; both integration tests; remove the branch-is-still-created passage from guides/togaf-cli.md; changelog
+    state: NotStarted
+  created_at: 2026-11-04T11:44:32.549740359Z
 definition:
   statement: kanbanr start checks the gate before it makes or switches a branch, for the person starting an item, so that a refused start leaves the checkout as it was
   goals:
@@ -61,4 +71,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T13:16:01.975305345Z
-updated_at: 2026-11-04T11:44:12.358295841Z
+updated_at: 2026-11-04T11:44:32.54974802Z

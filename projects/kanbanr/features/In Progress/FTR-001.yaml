@@ -13,7 +13,20 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Implementation tasks from the Design
+  tasks:
+  - key: T1
+    text: release_line, the export parameter, the route; item_says_its_release, no_release_line_without_releases
+    state: NotStarted
+  - key: T2
+    text: Monitor chip and check script web::item_release_chip
+    state: NotStarted
+  - key: T3
+    text: the-monitor.md and everyday.md say Completed is not released; changelog
+    state: NotStarted
+  created_at: 2026-11-04T11:44:32.549757094Z
 definition:
   statement: An item's page and feature show say which release shipped it, or that it is not released yet, for anyone reading the item, so that Completed is not mistaken for released
   goals:
@@ -65,4 +78,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T13:15:55.43574423Z
-updated_at: 2026-11-04T11:44:13.978399171Z
+updated_at: 2026-11-04T11:44:32.549766113Z

@@ -13,7 +13,14 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Implementation tasks from the Design
+  tasks:
+  - key: T1
+    text: Compare a real project folder and config.yaml's keys with the stability page; edit the page; changelog
+    state: NotStarted
+  created_at: 2026-11-04T11:44:32.549750231Z
 definition:
   statement: The stability page lists every surface 1.0 would promise and says what holds until then, for anyone relying on kanbanr, so that the promise can be read and checked
   goals:
@@ -54,4 +61,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T13:15:59.627667534Z
-updated_at: 2026-11-04T11:44:12.955258013Z
+updated_at: 2026-11-04T11:44:32.549754857Z

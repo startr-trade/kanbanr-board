@@ -13,7 +13,17 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Implementation tasks from the Design
+  tasks:
+  - key: T1
+    text: The promote change and cut_copies_the_shipped_notes_to_the_board; changelog
+    state: NotStarted
+  - key: T2
+    text: Replace releases/v0.3.0.md and v0.4.0.md on the board with the notes at those tags (coordinator)
+    state: NotStarted
+  created_at: 2026-11-04T11:44:32.549723431Z
 definition:
   statement: The board's release document holds the notes that shipped, for anyone reading releases on the board, so that the board and the repository agree
   goals:
@@ -54,4 +64,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T13:16:00.384589779Z
-updated_at: 2026-11-04T11:44:11.22835575Z
+updated_at: 2026-11-04T11:44:32.549731182Z

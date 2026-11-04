@@ -13,7 +13,14 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Implementation tasks from the Design
+  tasks:
+  - key: T1
+    text: The check_gate change and both tests in lib.rs; guides/togaf-cli.md, togaf-with-claude.md and processes.md; changelog
+    state: NotStarted
+  created_at: 2026-11-04T11:44:32.549714661Z
 definition:
   statement: A move a gate would have refused says so on a project with no charter, for someone who skipped the charter, so that they learn the gates are not being enforced
   goals:
@@ -62,4 +69,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T13:15:58.781058937Z
-updated_at: 2026-11-04T11:44:10.697553412Z
+updated_at: 2026-11-04T11:44:32.549720994Z

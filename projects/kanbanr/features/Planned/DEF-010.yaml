@@ -12,5 +12,41 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A --help flag that prints usage, and a refusal of any argument the script does not know, on scripts/ci_local.py for anyone running the release gate, so that asking for help or mistyping a flag never starts a full make ci
+  goals:
+  - G-0
+  zachman:
+    what: The command line of scripts/ci_local.py and scripts/ci-local.sh (make ci)
+    how: main parses sys.argv with argparse before any work; -h/--help prints the usage and exits 0, anything else it does not know exits 2 with the usage, and neither touches the tree, the cache or the board
+    where: scripts/ci_local.py main, scripts/tests/test_ci_local.py
+    when: On every start of the script, before its first step
+    who: The maintainer, and Claude, running make ci or the script directly
+    why: The script read no arguments, so --help began a full make ci, and an agent exploring it started the whole gate
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the script is given -h or --help, THE SYSTEM SHALL print its usage and exit 0 without running any check, building a tree or reading the board
+    tests:
+    - name: help_prints_usage_and_runs_nothing
+      kind: unit
+      state: planned
+    violates: DEF-010/R-1
+  - id: R-2
+    kind: functional
+    text: IF the script is given any argument other than -h or --help, THEN THE SYSTEM SHALL name the argument, print the usage, exit 2 and run no check
+    tests:
+    - name: unknown_argument_is_refused_and_runs_nothing
+      kind: unit
+      state: planned
+    violates: DEF-010/R-2
+  - id: R-3
+    kind: functional
+    text: THE SYSTEM SHALL pass the arguments given to scripts/ci-local.sh through to the script unchanged
+    tests:
+    - name: ci_local_sh_passes_help_through
+      kind: unit
+      state: planned
+    violates: DEF-010/R-3
 created_at: 2026-11-03T14:27:48.243089774Z
-updated_at: 2026-11-03T14:27:48.243098541Z
+updated_at: 2026-11-04T11:50:17.087481552Z

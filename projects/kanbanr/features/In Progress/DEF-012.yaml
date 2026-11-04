@@ -50,7 +50,8 @@ definition:
     tests:
     - name: commits_for_work_past_build_are_not_errors_without_an_integrate_role
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 35c6b66dfbc1fb96d43dca0a9b87066eb03f585f
     - name: git_doctor_no_integrate_role_status_past_build_is_clean
       kind: integration
       state: planned
@@ -99,4 +100,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243132979Z
-updated_at: 2026-11-04T15:26:55.903193422Z
+updated_at: 2026-11-04T15:26:56.071390866Z

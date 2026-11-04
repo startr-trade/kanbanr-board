@@ -149,3 +149,15 @@
   issued_by: Venkatraman B
   issued_at: 2026-11-04T11:44:17.550394956Z
   expires_at: 2026-11-05T11:44:17.550394956Z
+- id: SC-012
+  role: build
+  item: FTR-001
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/FTR-001-an-item-says-which-release-it-shipped-in
+  base: 9933204c4b78287a6304cff61ebd6631271423a3
+  issued_by: Venkatraman B
+  issued_at: 2026-11-04T11:44:17.941885167Z
+  expires_at: 2026-11-05T11:44:17.941885167Z

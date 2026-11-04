@@ -94,7 +94,8 @@ definition:
     tests:
     - name: the_review_queue_lists_finished_work_whose_approval_lapsed
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 9a71ba2014fda3811b929d3e5959cdef51b528dd
   approval:
     by: Venkatraman B
     at: 2026-11-04T15:11:54.503919171Z
@@ -121,4 +122,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243155967Z
-updated_at: 2026-11-04T15:53:41.159319139Z
+updated_at: 2026-11-04T15:53:41.274014799Z

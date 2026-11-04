@@ -15,7 +15,10 @@ depends_on: []
 todo_lists:
 - code: TL-001
   description: add the video to the extension README
-  tasks: []
+  tasks:
+  - key: T1
+    text: "T1: add the Getting started section to editor/vscode/README.md"
+    state: NotStarted
   created_at: 2026-11-04T08:07:32.219760511Z
 definition:
   statement: The extension's README links the 2-minute getting-started video for people who find the extension on Open VSX, so that they can see kanbanr working before they install it
@@ -57,4 +60,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-04T08:05:47.618128987Z
-updated_at: 2026-11-04T08:07:32.219763125Z
+updated_at: 2026-11-04T08:07:32.308136414Z

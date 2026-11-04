@@ -48,7 +48,8 @@ definition:
     tests:
     - name: unknown_argument_is_refused_and_runs_nothing
       kind: unit
-      state: planned
+      state: green
+      checked_rev: c11e05afafce287ff13c68080b1b7dd1e71004bb
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL pass the arguments given to scripts/ci-local.sh through to the script unchanged
@@ -77,4 +78,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243089774Z
-updated_at: 2026-11-04T15:16:00.864043214Z
+updated_at: 2026-11-04T15:16:01.177261176Z

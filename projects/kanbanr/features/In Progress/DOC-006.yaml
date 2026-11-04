@@ -50,7 +50,8 @@ definition:
     tests:
     - name: "manual: each listed statement compared with the behaviour seen on the 0.5.0 build"
       kind: manual
-      state: planned
+      state: green
+      checked_rev: 608306a644373bfc120a0895fc230093532bc5f0
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL tell Claude, in the skill, about the no-charter warning, release redate, the process guides, a named open manual test and the Review page's finished items
@@ -88,4 +89,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-04T17:41:29.462258108Z
-updated_at: 2026-11-04T17:56:00.032863919Z
+updated_at: 2026-11-04T17:56:44.033698641Z

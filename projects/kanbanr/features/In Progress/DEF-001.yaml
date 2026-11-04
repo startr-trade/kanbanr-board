@@ -61,7 +61,8 @@ definition:
     tests:
     - name: releases::tests::cut_plan_warns_of_a_stale_date
       kind: unit
-      state: planned
+      state: green
+      checked_rev: ce8b1332c5903192f2543640a90cc9c3ecaaf52b
   - id: R-3
     kind: functional
     text: WHEN kanbanr release redate runs before the cut, THE SYSTEM SHALL commit today's date onto the release branch, move main with it if main holds the release, and say to push again; once shipped it SHALL refuse
@@ -90,4 +91,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T13:15:56.237214384Z
-updated_at: 2026-11-04T12:14:44.649555032Z
+updated_at: 2026-11-04T12:14:44.846820758Z

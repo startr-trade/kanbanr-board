@@ -13,7 +13,14 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Implementation tasks from the Design
+  tasks:
+  - key: T1
+    text: The skip in `scan_references`, with the three unit tests beside the existing reference tests in `doctor.rs`, each on a temp board with a `releases/v1.0.0.md` or `architecture/x.md` doc. Changelog entry under `### Fixed`. Depends o
+    state: NotStarted
+  created_at: 2026-11-04T17:36:36.461788435Z
 definition:
   statement: doctor leaves a shipped release's board document as it shipped and doesn't report its book links as broken, for anyone reading doctor's errors, so that a real broken link isn't lost among false ones
   goals:
@@ -64,4 +71,4 @@ definition:
     rev: 00c6abc31d3095ca
     status: Planned
 created_at: 2026-11-04T15:15:07.66550694Z
-updated_at: 2026-11-04T17:36:04.940488554Z
+updated_at: 2026-11-04T17:36:36.461797392Z

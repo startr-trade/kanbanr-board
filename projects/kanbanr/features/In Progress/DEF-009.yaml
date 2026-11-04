@@ -31,7 +31,8 @@ todo_lists:
     changed_at: 2026-11-04T15:40:17.219652947Z
   - key: T4
     text: "The sweep test `every_read_command_prints_json_with_the_flag`; changelog entry; a line in the book page that documents `--json` naming the four exempt commands. Depends on: 1, 2, 3."
-    state: NotStarted
+    state: Completed
+    changed_at: 2026-11-04T15:40:17.573072149Z
   created_at: 2026-11-04T15:14:35.612519859Z
 definition:
   statement: Every read command that takes --json prints JSON, for scripts and Claude that parse it, so that a failed parse of text can no longer blank an item's spec
@@ -108,4 +109,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243064648Z
-updated_at: 2026-11-04T15:40:17.219652947Z
+updated_at: 2026-11-04T15:40:17.573072149Z

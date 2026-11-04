@@ -65,3 +65,15 @@
   revoked_at: 2026-10-22T01:15:19.923911396Z
   revoked_by: Venkatraman B
   revoked_reason: FEAT-217 T1-T10 built and reviewed
+- id: SC-005
+  role: build
+  item: DEF-001
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-001-a-release-cut-later-ships-the-date-of-it
+  base: 9933204c4b78287a6304cff61ebd6631271423a3
+  issued_by: Venkatraman B
+  issued_at: 2026-11-04T11:44:15.663275332Z
+  expires_at: 2026-11-05T11:44:15.663275332Z

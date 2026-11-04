@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: The skip in `scan_references`, with the three unit tests beside the existing reference tests in `doctor.rs`, each on a temp board with a `releases/v1.0.0.md` or `architecture/x.md` doc. Changelog entry under `### Fixed`. Depends o
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-04T17:36:56.083033293Z
   created_at: 2026-11-04T17:36:36.461788435Z
 definition:
   statement: doctor leaves a shipped release's board document as it shipped and doesn't report its book links as broken, for anyone reading doctor's errors, so that a real broken link isn't lost among false ones
@@ -75,4 +76,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-04T15:15:07.66550694Z
-updated_at: 2026-11-04T17:36:36.77405805Z
+updated_at: 2026-11-04T17:36:56.083033293Z

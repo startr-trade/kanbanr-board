@@ -12,5 +12,39 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A worktree a person or coordinator makes under .claude/worktrees commits under the ordinary hooks, while an agent's worktree stays refused without its scope, for anyone keeping worktrees in that folder, so that keeping to that location doesn't block the work
+  goals:
+  - G-0
+  - G-5
+  zachman:
+    what: Which worktrees under .claude/worktrees count as an agent's
+    how: under_agent_worktrees also requires the folder's name to start with agent-, the name Claude Code gives an agent's worktree; a worktree with a scope bound to it stays an agent's whatever its name
+    where: api/crates/kanbanr-core/src/agentscope.rs WorktreeFacts::under_agent_worktrees
+    when: On every board write, commit and push from a linked worktree
+    who: The maintainer and a coordinating Claude, resolving a merge or finishing an item in their own worktree
+    why: kanbanr treated every worktree under .claude/worktrees as an agent's, so a coordinator's commit there was refused, and could not be scoped at all once its item had finished
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a commit is made in a worktree under .claude/worktrees whose name does not start with agent- and which has no scope bound, THE SYSTEM SHALL apply the ordinary hooks and no agent scope refusal
+    tests:
+    - name: a_coordinator_worktree_commits_under_the_ordinary_hooks
+      kind: integration
+      state: planned
+  - id: R-2
+    kind: functional
+    text: IF a worktree under .claude/worktrees has a name starting with agent- and no scope bound, THEN THE SYSTEM SHALL refuse its commits and board writes as it does now
+    tests:
+    - name: an_agent_worktree_without_a_scope_is_still_refused
+      kind: integration
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHILE a scope is bound to a worktree, THE SYSTEM SHALL enforce that scope whatever the worktree's name
+    tests:
+    - name: a_bound_scope_holds_whatever_the_worktree_is_called
+      kind: unit
+      state: planned
 created_at: 2026-11-04T15:54:36.646853204Z
-updated_at: 2026-11-04T15:54:36.707449465Z
+updated_at: 2026-11-04T17:25:20.865019211Z

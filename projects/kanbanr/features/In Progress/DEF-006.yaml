@@ -40,14 +40,16 @@ definition:
     tests:
     - name: retro::tests::proven_says_how_many_have_a_test_open
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 9933204c4b78
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL word the retro so that items added of a defect kind and defects recorded with a cause are told apart
     tests:
     - name: retro::tests::defect_lines_are_told_apart
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 9933204c4b78
   approval:
     by: Venkatraman B
     at: 2026-11-03T13:21:52.959547198Z
@@ -69,4 +71,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T13:16:01.201792973Z
-updated_at: 2026-11-04T11:46:53.393139368Z
+updated_at: 2026-11-04T11:51:28.848474906Z

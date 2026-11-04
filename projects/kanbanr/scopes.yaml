@@ -101,3 +101,15 @@
   issued_by: Venkatraman B
   issued_at: 2026-11-04T11:44:16.262366357Z
   expires_at: 2026-11-05T11:44:16.262366357Z
+- id: SC-008
+  role: build
+  item: DEF-004
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-004-without-a-charter-gates-do-nothing-and-s
+  base: 9933204c4b78287a6304cff61ebd6631271423a3
+  issued_by: Venkatraman B
+  issued_at: 2026-11-04T11:44:16.56340287Z
+  expires_at: 2026-11-05T11:44:16.56340287Z

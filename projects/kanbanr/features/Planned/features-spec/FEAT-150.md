@@ -23,3 +23,6 @@ to ship it in 1.0; 1.0 waits for those four items.
 Also before 1.0, decided on 17 Oct 2026: FEAT-176 to FEAT-178 and FEAT-180 to FEAT-185
 (the core refactor, the read-API contract, the standalone monitor, living docs and links, sign-off
 withdrawal, and release stages, patches and monitor actions). FEAT-179 and FEAT-186 too.
+
+## 1.0 waits for the system view
+The maintainer decided on 4 Nov 2026 that 1.0 waits for all of [MS-010](/p/kanbanr/milestone/MS-010). That includes the optional link to katalogr ([FTR-016](/p/kanbanr/feature/FTR-016)), so 1.0 also waits for the contract on katalogr's side.

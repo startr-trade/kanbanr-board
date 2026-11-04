@@ -31,7 +31,8 @@ todo_lists:
     changed_at: 2026-11-04T15:32:59.517949476Z
   - key: T4
     text: "Changelog entry in `docs/src/project/changelog.md`. Depends on: 3."
-    state: NotStarted
+    state: Completed
+    changed_at: 2026-11-04T15:32:59.777301413Z
   created_at: 2026-11-04T15:14:35.612560508Z
 definition:
   statement: git doctor leaves alone commits serving an item that has passed its build stage when the workflow has no integrate stage, for anyone running it on such a board, so that a merged item is not reported as not integrated
@@ -102,4 +103,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243132979Z
-updated_at: 2026-11-04T15:32:59.517949476Z
+updated_at: 2026-11-04T15:32:59.777301413Z

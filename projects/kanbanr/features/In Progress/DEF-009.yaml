@@ -19,8 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "`feature show --json`: the `cli.json` branch in `FeatureCmd::Show`. Test `feature_show_json_is_the_item` (stdout parses; `code` and `specification` equal those of `export --format json`). Depends on: none."
-    state: InProgress
-    changed_at: 2026-11-04T15:15:40.06016589Z
+    state: Completed
+    changed_at: 2026-11-04T15:40:16.536807416Z
   - key: T2
     text: "`why --json`: the structs, `why_answer`, the `run_why` refactor. Tests `why_json_names_the_requirement_and_goal` (annotated file in a temp repository), `why_json_without_a_reference_is_empty_not_text`; the existing why tests…"
     state: InProgress
@@ -108,4 +108,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243064648Z
-updated_at: 2026-11-04T15:40:16.21166846Z
+updated_at: 2026-11-04T15:40:16.536807416Z

@@ -53,7 +53,8 @@ definition:
     tests:
     - name: releases::tests::move_main_redates_the_release
       kind: unit
-      state: planned
+      state: green
+      checked_rev: ce8b1332c5903192f2543640a90cc9c3ecaaf52b
   - id: R-2
     kind: functional
     text: WHEN the cut is planned and the notes or changelog heading are dated before today, THE SYSTEM SHALL warn, naming both dates and the redate command, without refusing the cut
@@ -89,4 +90,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T13:15:56.237214384Z
-updated_at: 2026-11-04T12:14:38.840161268Z
+updated_at: 2026-11-04T12:14:44.649555032Z

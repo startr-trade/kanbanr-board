@@ -12,5 +12,39 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: The book and the kanbanr skill describe what 0.5.0 does, for readers and for Claude, so that neither is told an older behaviour on the day it ships
+  goals:
+  - G-5
+  - G-1
+  zachman:
+    what: The pages and skill sections that still describe behaviour from before 0.5.0
+    how: Each statement is corrected to what 0.5.0 was seen to do, in the page's own voice; guides keep commands out of their conversational steps
+    where: docs/src/using/the-method.md, traceability.md, the-monitor.md, processes.md, docs/src/guides/, skill/kanbanr/SKILL.md
+    when: Before v0.5.0 goes to candidate
+    who: Readers of the book, and Claude through the skill
+    why: A check of the book against 0.5.0's merged items found statements that are no longer true, and no 0.5.0 item had updated the skill
+  requirements:
+  - id: R-1
+    kind: functional
+    text: THE SYSTEM SHALL document, in the book, the no-charter warning, the re-dating at the move to main, why on an uncommitted line, git doctor with no integrate stage, and finished items with a lapsed approval on the Review page, as 0.5.0 behaves
+    tests:
+    - name: "manual: each listed statement compared with the behaviour seen on the 0.5.0 build"
+      kind: manual
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL tell Claude, in the skill, about the no-charter warning, release redate, the process guides, a named open manual test and the Review page's finished items
+    tests:
+    - name: "manual: each listed point found in skill/kanbanr/SKILL.md"
+      kind: manual
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN the book is built, THE SYSTEM SHALL build with no broken internal link in the changed pages
+    tests:
+    - name: "docs.yml build: the book builds with the changed pages"
+      kind: integration
+      state: planned
 created_at: 2026-11-04T17:41:29.462258108Z
-updated_at: 2026-11-04T17:41:29.556881514Z
+updated_at: 2026-11-04T17:43:05.116586064Z

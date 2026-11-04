@@ -19,8 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: The read_spec check; spec_file_refuses_an_empty_file; changelog
-    state: InProgress
-    changed_at: 2026-11-04T11:46:51.661867674Z
+    state: Completed
+    changed_at: 2026-11-04T12:14:13.121286134Z
   created_at: 2026-11-04T11:44:32.549696241Z
 definition:
   statement: A spec file with nothing in it is refused instead of saved, for anyone editing an item, so that a failed export cannot erase a spec
@@ -63,4 +63,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T13:15:57.068709859Z
-updated_at: 2026-11-04T12:14:12.88812428Z
+updated_at: 2026-11-04T12:14:13.121286134Z

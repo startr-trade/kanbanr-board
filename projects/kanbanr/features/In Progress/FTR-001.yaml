@@ -60,7 +60,8 @@ definition:
     tests:
     - name: export::tests::no_release_line_without_releases
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 7b7db30e1b349cd5596a11a9301cffe068132b5a
   approval:
     by: Venkatraman B
     at: 2026-11-03T13:22:14.908089629Z
@@ -82,4 +83,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T13:15:55.43574423Z
-updated_at: 2026-11-04T12:02:41.608775805Z
+updated_at: 2026-11-04T12:02:41.794377292Z

@@ -53,7 +53,8 @@ definition:
     tests:
     - name: the_review_queue_lists_finished_work_whose_approval_lapsed
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 9a71ba2014fda3811b929d3e5959cdef51b528dd
   - id: R-2
     kind: functional
     text: WHEN the review queue is read, THE SYSTEM SHALL keep out a finished item that is currently approved or ratified, one never approved without a recorded bypass, and one in a no-op status
@@ -117,4 +118,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243155967Z
-updated_at: 2026-11-04T15:53:40.787012763Z
+updated_at: 2026-11-04T15:53:40.877667337Z

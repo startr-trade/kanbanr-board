@@ -700,3 +700,19 @@
   detail:
     status: Completed
     terminal: true
+- time: 2026-11-04T17:47:58.380059147Z
+  project: kanbanr
+  kind: feature_completed
+  feature: DEF-017
+  message: feature DEF-017 completed Completed
+  detail:
+    status: Completed
+    terminal: true
+- time: 2026-11-04T17:47:58.428068843Z
+  project: kanbanr
+  kind: dependent_ready
+  feature: DOC-006
+  message: kanbanr:DOC-006 is now ready (dependency kanbanr:DEF-017 completed)
+  detail:
+    ready: kanbanr:DOC-006
+    unblocked_by: kanbanr:DEF-017

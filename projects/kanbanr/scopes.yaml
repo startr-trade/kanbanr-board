@@ -505,3 +505,15 @@
   revoked_at: 2026-11-04T15:57:49.845850123Z
   revoked_by: Venkatraman B
   revoked_reason: merge finished
+- id: SC-034
+  role: build
+  item: DEF-008
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-008-feature-define-erases-sign-offs-and-appr
+  base: c2832e6e05be2bdbd88faddef8199617caff64a9
+  issued_by: Venkatraman B
+  issued_at: 2026-11-04T15:57:50.745907045Z
+  expires_at: 2026-11-05T15:57:50.745907045Z

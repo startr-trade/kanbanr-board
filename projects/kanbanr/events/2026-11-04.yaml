@@ -591,3 +591,19 @@
   message: feature DEF-017 added
   detail:
     status: Planned
+- time: 2026-11-04T15:57:50.303662196Z
+  project: kanbanr
+  kind: feature_completed
+  feature: DEF-009
+  message: feature DEF-009 completed Completed
+  detail:
+    status: Completed
+    terminal: true
+- time: 2026-11-04T15:57:50.344453433Z
+  project: kanbanr
+  kind: dependent_ready
+  feature: DEF-008
+  message: kanbanr:DEF-008 is now ready (dependency kanbanr:DEF-009 completed)
+  detail:
+    ready: kanbanr:DEF-008
+    unblocked_by: kanbanr:DEF-009

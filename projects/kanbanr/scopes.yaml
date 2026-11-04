@@ -137,3 +137,15 @@
   issued_by: Venkatraman B
   issued_at: 2026-11-04T11:44:17.124051141Z
   expires_at: 2026-11-05T11:44:17.124051141Z
+- id: SC-011
+  role: build
+  item: DEF-007
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-007-kanbanr-start-leaves-you-on-a-new-branch
+  base: 9933204c4b78287a6304cff61ebd6631271423a3
+  issued_by: Venkatraman B
+  issued_at: 2026-11-04T11:44:17.550394956Z
+  expires_at: 2026-11-05T11:44:17.550394956Z

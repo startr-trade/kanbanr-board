@@ -12,7 +12,8 @@ release: v0.5.0
 assignee: null
 team: null
 labels: []
-depends_on: []
+depends_on:
+- DEF-009
 todo_lists: []
 definition:
   statement: Redefining an item from a file keeps its sign-offs and approval history, for anyone using feature define, so that a redefinition lapses an agreement instead of erasing the record of who gave it
@@ -56,4 +57,4 @@ definition:
       kind: integration
       state: planned
 created_at: 2026-11-03T14:27:48.243035138Z
-updated_at: 2026-11-04T11:50:42.061178077Z
+updated_at: 2026-11-04T11:50:42.669691949Z

@@ -40,7 +40,8 @@ definition:
     tests:
     - name: help_prints_usage_and_runs_nothing
       kind: unit
-      state: planned
+      state: green
+      checked_rev: c11e05afafce287ff13c68080b1b7dd1e71004bb
   - id: R-2
     kind: functional
     text: IF the script is given any argument other than -h or --help, THEN THE SYSTEM SHALL name the argument, print the usage, exit 2 and run no check
@@ -76,4 +77,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243089774Z
-updated_at: 2026-11-04T15:15:24.233560871Z
+updated_at: 2026-11-04T15:16:00.864043214Z

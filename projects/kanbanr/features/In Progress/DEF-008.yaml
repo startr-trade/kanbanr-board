@@ -65,7 +65,8 @@ definition:
     tests:
     - name: redefine_does_not_double_history_the_file_holds
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1c6ce2f23e7749753a3666513644212311bb0762
   - id: R-4
     kind: functional
     text: WHEN feature define is given a file without history, THE SYSTEM SHALL show the item's approval and sign-offs afterwards in feature show --json
@@ -99,4 +100,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243035138Z
-updated_at: 2026-11-04T16:02:42.093822588Z
+updated_at: 2026-11-04T16:02:42.184184388Z

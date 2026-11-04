@@ -556,3 +556,18 @@
   revoked_at: 2026-11-04T17:47:57.87529769Z
   revoked_by: Venkatraman B
   revoked_reason: reviewed
+- id: SC-037
+  role: build
+  item: DOC-006
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DOC-006-the-book-and-the-skill-catch-up-with-0-5-0
+  base: d7b9c892690052aa97482d0cda7b80406c90d362
+  issued_by: Venkatraman B
+  issued_at: 2026-11-04T17:55:04.341336816Z
+  expires_at: 2026-11-05T01:55:04.341336816Z
+  note: "coordinator: docs catch-up"
+  worktree: .claude/worktrees/doc006
+  claimed_at: 2026-11-04T17:55:04.341336816Z

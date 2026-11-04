@@ -12,5 +12,62 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A Review queue that also lists finished items whose approval lapsed, with the Approve button, for the person who agrees to definitions, so that re-approving finished work needs no terminal
+  goals:
+  - G-3
+  - G-5
+  zachman:
+    what: The review queue (review::pending, GET /projects/{p}/review) and the Review page's list
+    how: pending() also yields an entry for an item in a finished status whose approval_state is Lapsed, marked finished; the page groups it after live work and approves it through the existing approve route
+    where: api/crates/kanbanr-core/src/review.rs, graph.rs; web/src/pages/ReviewPage.tsx, web/src/types.ts
+    when: Whenever the queue is read, by kanbanr review --pending or the monitor, for a finished item whose definition changed after it was approved
+    who: The maintainer who re-approves, and Claude reading the queue
+    why: Re-approving FEAT-197, FEAT-200, FEAT-216 and DOC-001 could not be done on the Review page, which lists open items only; FEAT-078 R-1 excluded all finished items, lapsed ones too
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the review queue is read, THE SYSTEM SHALL list an item in a finished status, other than a no-op disposition, whose approval has lapsed, marked finished, with its status
+    tests:
+    - name: the_review_queue_lists_finished_work_whose_approval_lapsed
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN the review queue is read, THE SYSTEM SHALL keep out a finished item that is currently approved or ratified, one never approved without a recorded bypass, and one in a no-op status
+    tests:
+    - name: the_review_queue_lists_finished_work_whose_approval_lapsed
+      kind: unit
+      state: planned
+    - name: the_review_queue_asks_only_where_agreement_still_matters
+      kind: unit
+      state: green
+  - id: R-3
+    kind: functional
+    text: WHEN the user approves a finished item listed as lapsed on the Review page, THE SYSTEM SHALL record the approval pinned to the definition shown and drop the item from the queue
+    tests:
+    - name: the_review_queue_lists_finished_work_whose_approval_lapsed
+      kind: unit
+      state: planned
+    - name: "manual: re-approve a completed item with a lapsed approval on the Review page and see it leave the list"
+      kind: manual
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN the review queue holds live and finished items, THE SYSTEM SHALL order finished items after live work and before the release question, and label each on the page with its status and a lapsed approval
+    tests:
+    - name: the_review_queue_lists_finished_work_whose_approval_lapsed
+      kind: unit
+      state: planned
+    - name: "manual: the Review page shows a Completed item labelled approval lapsed, below the live items"
+      kind: manual
+      state: planned
+  - id: R-5
+    kind: nfr
+    text: THE SYSTEM SHALL decide which finished items the queue lists from one shared rule in graph.rs, so that the queue and any other surface cannot give different answers
+    tests:
+    - name: the_review_queue_lists_finished_work_whose_approval_lapsed
+      kind: unit
+      state: planned
 created_at: 2026-11-03T14:27:48.243155967Z
-updated_at: 2026-11-03T14:27:48.243164321Z
+updated_at: 2026-11-04T11:50:18.504055278Z

@@ -574,3 +574,16 @@
   revoked_at: 2026-11-04T17:56:44.085914454Z
   revoked_by: Venkatraman B
   revoked_reason: written and checked
+- id: SC-038
+  role: build
+  item: DOC-001
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DOC-001-a-guide-to-running-a-togaf-sprint-and-re
+  base: 783fe88339a56ebb8a46b953c0430ae0370775ce
+  issued_by: Venkatraman B
+  issued_at: 2026-11-05T16:28:32.712234937Z
+  expires_at: 2026-11-05T18:28:32.712234937Z
+  note: commit the staged guide corrections on DOC-001's branch

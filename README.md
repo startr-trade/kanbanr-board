@@ -1,3 +1,39 @@
+# kanbanr's board
+
+This is where [kanbanr](https://github.com/startr-trade/kanbanr) is planned and tracked, using kanbanr itself. The code is in that repository; the reasons behind it are here: why each piece exists, what it must do, how it's proved, and what was decided along the way. The guide is at [startr-trade.github.io/kanbanr](https://startr-trade.github.io/kanbanr/).
+
+## What kanbanr is
+
+kanbanr is a system of record for Claude-driven development: a kanban board of plain YAML and markdown in a git repository. Claude keeps it current as part of doing the work, and you read it in the terminal or a local web monitor.
+
+It ships as one binary, with no database, accounts or server required. The bar is one developer and their Claude on one machine, and sharing happens through a git remote like this one.
+
+## Why it exists
+
+An AI agent doing real project work needs a durable record outside its session. Without one, the plan, the reasoning and the evidence live only in a transcript: they vanish between sessions, can't be reviewed, and work gets built that nobody agreed to.
+
+## What it commits to
+
+| Goal | Commitment |
+|---|---|
+| G-0 | The system stays operable and maintainable. |
+| G-1 | A session recovers the full plan and continues, with no human recap. |
+| G-2 | Every work item records why it exists and how it will be verified. |
+| G-3 | Nothing substantial gets built before its reasoning is agreed. |
+| G-4 | Any line of code can be traced back to the requirement and goal it serves. |
+| G-5 | The tool stays low-friction enough that it is never worth bypassing: getting it, keeping it current, and finding out how it works included. |
+| G-6 | What is installed is what was built, and can be shown to be. |
+
+## What's here
+
+- [`projects/kanbanr/charter.yaml`](projects/kanbanr/charter.yaml): the project's purpose, goals, constraints and what's deliberately out of scope.
+- [`projects/kanbanr/features/`](projects/kanbanr/features/): every work item, with its requirements, design and tests.
+- [`projects/kanbanr/docs/decisions/`](projects/kanbanr/docs/decisions/): why the architecture is the way it is.
+- [`projects/kanbanr/docs/design/`](projects/kanbanr/docs/design/): the architecture overview, data model and design notes.
+- [`projects/kanbanr/docs/releases/`](projects/kanbanr/docs/releases/) and [`docs/retros/`](projects/kanbanr/docs/retros/): what shipped, and what each stretch of work cost and taught.
+
+For where the work stands today, view it as a board below.
+
 <!-- kanbanr:readme:start -->
 # A kanbanr board
 

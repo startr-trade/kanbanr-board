@@ -788,3 +788,16 @@
   note: v0.6.0 build of FTR-026
   worktree: .claude/worktrees/ftr-026
   claimed_at: 2026-11-06T14:05:39.423346352Z
+- id: SC-052
+  role: build
+  item: FTR-023
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/FTR-023-a-changed-design-comes-back-for-sign-off
+  base: 8096453621dcceb97419186c51cee19a3b6c3ddd
+  issued_by: Venkatraman B
+  issued_at: 2026-11-06T14:06:54.013949592Z
+  expires_at: 2026-11-07T14:06:54.013949592Z
+  note: v0.6.0 build of FTR-023, on FTR-018's work

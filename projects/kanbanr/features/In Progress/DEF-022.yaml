@@ -83,7 +83,8 @@ definition:
     tests:
     - name: review::perf::review_on_a_board_with_many_commits_and_doc_refs
       kind: integration
-      state: planned
+      state: red
+      checked_rev: 1138833941f4
     - name: "manual: the Review request on a real board of 2,000 or more commits, before and after, recorded on the item"
       kind: manual
       state: planned
@@ -125,4 +126,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T17:18:32.876933814Z
-updated_at: 2026-11-06T11:55:37.258025551Z
+updated_at: 2026-11-06T12:19:53.871319955Z

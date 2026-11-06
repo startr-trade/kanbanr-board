@@ -76,7 +76,8 @@ definition:
     tests:
     - name: local_mode::where_json_offers_name_and_description_from_the_repository
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 69a5e20177be3ca13bc21c8b686d8615ee20c6cf
     - name: skill_setup_reads_name_and_description_before_asking
       kind: manual
       state: planned
@@ -207,4 +208,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887200543Z
-updated_at: 2026-11-06T12:42:26.722435613Z
+updated_at: 2026-11-06T12:42:26.826306212Z

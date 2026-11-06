@@ -57,7 +57,8 @@ definition:
     tests:
     - name: doctor_warns_only_about_the_current_stage
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 52b07ceb2a4df9b0beab88820a46957457d9abb7
   - id: R-2
     kind: functional
     text: WHEN doctor judges a live item, THE SYSTEM SHALL NOT warn about what only a later stage asks, such as Who and Why for an item at Vision
@@ -117,4 +118,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887291018Z
-updated_at: 2026-11-06T13:46:41.368802722Z
+updated_at: 2026-11-06T13:46:41.465969555Z

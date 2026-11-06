@@ -89,7 +89,8 @@ definition:
     tests:
     - name: tests::a_feature_still_walks_every_togaf_stage
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 1138833941f4
   - id: R-4
     kind: functional
     text: WHEN a path names method parts as off, THE SYSTEM SHALL not ask an item of that kind for those parts, and SHALL still ask every other part and every approval and sign-off the entered stage requires
@@ -178,4 +179,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887114791Z
-updated_at: 2026-11-06T11:46:22.163459847Z
+updated_at: 2026-11-06T12:39:15.298006982Z

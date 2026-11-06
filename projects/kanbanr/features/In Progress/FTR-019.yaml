@@ -74,7 +74,8 @@ definition:
       checked_rev: f24e539f11ab74b7232d904c34dcd57131ec3cae
     - name: local_mode::a_chore_moves_straight_from_vision_to_implementation
       kind: integration
-      state: planned
+      state: green
+      checked_rev: f24e539f11ab74b7232d904c34dcd57131ec3cae
   - id: R-2
     kind: functional
     text: WHEN an item on a path makes its first move off the starting stage, THE SYSTEM SHALL ask the path's own conditions (a statement, goals, requirements in EARS form) as well as the entered stage's gate, so that it records why it exists and how it is verified
@@ -181,4 +182,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887114791Z
-updated_at: 2026-11-06T13:11:50.903900046Z
+updated_at: 2026-11-06T13:11:50.995939077Z

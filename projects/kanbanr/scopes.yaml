@@ -653,3 +653,16 @@
   issued_at: 2026-11-06T11:46:20.477356402Z
   expires_at: 2026-11-07T11:46:20.477356402Z
   note: v0.6.0 build of DEF-022
+- id: SC-043
+  role: build
+  item: FTR-002
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/FTR-002-a-release-stage-can-require-that-the-gat
+  base: 8096453621dcceb97419186c51cee19a3b6c3ddd
+  issued_by: Venkatraman B
+  issued_at: 2026-11-06T11:46:21.084370708Z
+  expires_at: 2026-11-07T11:46:21.084370708Z
+  note: v0.6.0 build of FTR-002

@@ -77,6 +77,7 @@ definition:
     - name: readiness::tests::docs_updated_gate
       kind: unit
       state: green
+      checked_rev: 1138833941f4
   - id: R-4
     kind: functional
     text: IF an item declares a doc that does not exist on the board, THE SYSTEM SHALL report it as a broken reference.
@@ -108,4 +109,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-16T13:41:04.337483199Z
-updated_at: 2026-10-21T10:22:24.971609333Z
+updated_at: 2026-11-06T12:35:36.700194803Z

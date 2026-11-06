@@ -100,7 +100,8 @@ definition:
       checked_rev: 57efe19381ddeb5efc4f3d49384eca44021dce36
     - name: tests::a_reason_lets_a_person_move_it_and_stays_on_the_item
       kind: unit
-      state: red
+      state: green
+      checked_rev: 57efe19381ddeb5efc4f3d49384eca44021dce36
   - id: R-6
     kind: functional
     text: WHEN a release is cut, THE SYSTEM SHALL move its planned items to their end status without asking for a reason
@@ -152,4 +153,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887135337Z
-updated_at: 2026-11-06T12:36:01.755619855Z
+updated_at: 2026-11-06T12:36:01.847888914Z

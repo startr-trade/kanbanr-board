@@ -68,6 +68,7 @@ definition:
     - name: doctor::tests::an_unreconciled_bypass_outlives_the_terminal_gate
       kind: unit
       state: green
+      checked_rev: 1138833941f4
   - id: R-4
     kind: functional
     text: WHEN a ratified definition changes afterwards, THE SYSTEM SHALL lapse the agreement exactly as it lapses an approval, because it no longer covers what was built.
@@ -100,4 +101,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-28T12:24:22.038510663Z
-updated_at: 2026-09-28T18:03:04.421794432Z
+updated_at: 2026-11-06T13:15:47.360519576Z

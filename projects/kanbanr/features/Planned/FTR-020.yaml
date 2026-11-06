@@ -12,7 +12,29 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: "v0.6.0 build: the Design's implementation tasks"
+  tasks:
+  - key: T1
+    text: "T1: "
+    state: NotStarted
+  - key: T2
+    text: "T2: "
+    state: NotStarted
+  - key: T3
+    text: "T3: "
+    state: NotStarted
+  - key: T4
+    text: "T4: "
+    state: NotStarted
+  - key: T5
+    text: "T5: "
+    state: NotStarted
+  - key: T6
+    text: "T6: "
+    state: NotStarted
+  created_at: 2026-11-06T02:44:33.755495926Z
 definition:
   statement: Release stages that each do something, set by default when a project turns releases on, for the developer starting a project so that no stage has to be explained or removed before the first release
   goals:
@@ -102,4 +124,4 @@ definition:
   affects_docs:
   - design/process-as-configuration.md
 created_at: 2026-11-05T16:29:53.887157002Z
-updated_at: 2026-11-06T02:44:33.548532889Z
+updated_at: 2026-11-06T02:44:33.755525668Z

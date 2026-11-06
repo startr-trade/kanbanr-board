@@ -125,7 +125,8 @@ definition:
       checked_rev: 69a5e20177be3ca13bc21c8b686d8615ee20c6cf
     - name: local_mode::sprint_edit_changes_a_planned_sprint
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 69a5e20177be3ca13bc21c8b686d8615ee20c6cf
   - id: R-8
     kind: functional
     text: WHEN a sprint is active or closed, THE SYSTEM SHALL refuse an edit and say the sprint has started, and WHEN an edit gives a date that is not YYYY-MM-DD or an end before the start, THE SYSTEM SHALL refuse it and change nothing
@@ -211,4 +212,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887200543Z
-updated_at: 2026-11-06T12:42:27.31685268Z
+updated_at: 2026-11-06T12:42:27.506755746Z

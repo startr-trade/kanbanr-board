@@ -13,5 +13,120 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A design sign-off pinned to the whole spec it was given on, which comes back to the Review page showing only what changed when any of the spec changes, for the person who signs off designs, so that a design corrected after review is never built unreviewed
+  goals:
+  - G-3
+  - G-5
+  zachman:
+    what: The sign-off record (a hash of the whole spec and a kept copy of its text), the sign-off's currency, the review queue's entries and the Review page's brief
+    how: A sign-off named by a gate that asks for spec sections (design-review) records a hash of the whole spec and keeps its text; any later change to the spec makes the sign-off read changed since sign-off, the item returns to the Review page with a line diff against the kept text, and signing again pins the new text
+    where: api/crates/kanbanr-core/src/models.rs, readiness.rs, review.rs, store.rs, dispatch.rs, config.rs, doctor.rs, export.rs; kanbanr-cli/src/main.rs; web/src/pages/ReviewPage.tsx, web/src/pages/FeaturePage.tsx, web/src/types.ts, web/src/api.ts; skill/kanbanr/SKILL.md; docs/src/guides
+    when: When a sign-off is given, and whenever a gate, the review queue or an item's page judges whether it still stands
+    who: The person who signs off designs; Claude, which writes and corrects designs
+    why: In the TOGAF walkthrough a signed-off design was corrected before the build and the sign-off stood; the person heard only because Claude chose to say so (G-3)
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a sign-off is given whose name a gate lists together with spec sections it requires, THE SYSTEM SHALL record with it a hash of the whole spec, and keep a copy of the spec's text on the board
+    tests:
+    - name: a_design_signoff_pins_the_design_it_was_given_on
+      kind: unit
+      state: planned
+    - name: config::tests::signoff_covers_spec_follows_the_gates_that_ask_for_spec_sections
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN any part of the spec changes after a sign-off that pinned it, THE SYSTEM SHALL treat the sign-off as no longer current and say the spec changed since sign-off
+    tests:
+    - name: readiness::tests::a_changed_spec_lapses_its_signoff
+      kind: unit
+      state: planned
+    - name: a_design_signoff_pins_the_design_it_was_given_on
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN only whitespace at line ends, line endings, or blank lines at the start or end of the spec change, THE SYSTEM SHALL keep the sign-off current
+    tests:
+    - name: readiness::tests::spec_pin_ignores_trailing_whitespace
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN the review queue is read, THE SYSTEM SHALL list an item that has passed the gate asking for a sign-off whose pinned spec changed since it was given, as 'spec_changed', naming the sign-off
+    tests:
+    - name: the_review_queue_brings_back_a_changed_design
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN the review queue lists a sign-off whose pinned spec changed, THE SYSTEM SHALL give a line diff of the spec against the text kept at the last sign-off, and the spec's current text
+    tests:
+    - name: the_review_queue_brings_back_a_changed_design
+      kind: unit
+      state: planned
+    - name: review::tests::line_diff_marks_added_and_removed_lines
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: IF the text kept at the last sign-off is missing, THEN THE SYSTEM SHALL still list the item, say that the earlier text was not kept, and give the spec's current text
+    tests:
+    - name: the_review_queue_brings_back_a_changed_design
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN the Review page shows a sign-off whose pinned spec changed, THE SYSTEM SHALL show only the changed lines with two lines of context, and the whole spec on request
+    tests:
+    - name: "manual: correct one line of a signed-off spec (inside or outside ## Design) and see the item on the Review page with only that change shown"
+      kind: manual
+      state: planned
+  - id: R-8
+    kind: functional
+    text: WHEN the review queue asks for a sign-off that pins the spec, THE SYSTEM SHALL give the spec's current text and its hash, so that the brief shows what the sign-off will cover
+    tests:
+    - name: the_review_queue_brings_back_a_changed_design
+      kind: unit
+      state: planned
+  - id: R-9
+    kind: functional
+    text: IF a sign-off is sent with the hash of the spec text it was shown on and that text has changed since, THEN THE SYSTEM SHALL refuse the sign-off and record nothing
+    tests:
+    - name: dispatch::tests::a_signoff_on_a_design_that_moved_on_is_refused
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: functional
+    text: WHEN a sign-off that pins the spec is given again on the changed text, THE SYSTEM SHALL pin the new text and drop the item from the queue
+    tests:
+    - name: the_review_queue_brings_back_a_changed_design
+      kind: unit
+      state: planned
+  - id: R-11
+    kind: functional
+    text: WHEN an item's page or `kanbanr feature show` lists a sign-off whose pinned spec changed, THE SYSTEM SHALL mark it changed since sign-off
+    tests:
+    - name: export::tests::feature_show_marks_a_design_changed_since_signoff
+      kind: unit
+      state: planned
+    - name: "manual: the item page marks design-review changed since sign-off, with a link to the Review page"
+      kind: manual
+      state: planned
+  - id: R-12
+    kind: functional
+    text: IF a sign-off carries no spec hash, because an older kanbanr recorded it or no gate naming it asks for spec sections, THEN THE SYSTEM SHALL judge it by the definition alone, as before
+    tests:
+    - name: readiness::tests::a_signoff_without_a_spec_pin_is_judged_as_before
+      kind: unit
+      state: planned
+    - name: yaml::tests::board_files_round_trip
+      kind: unit
+      state: planned
+  affects_docs:
+  - design/data-model.md
+  - design/process-as-configuration.md
 created_at: 2026-11-05T16:29:53.887225574Z
-updated_at: 2026-11-05T16:29:54.448085361Z
+updated_at: 2026-11-06T02:44:31.112094967Z

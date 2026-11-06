@@ -118,7 +118,8 @@ definition:
     tests:
     - name: releases::tests::a_patch_from_a_red_tag_files_a_defect_and_supersedes_the_parent
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 609b06a012f9311359b55455b5da6678bd21e03e
     - name: local_mode::release_patch_from_a_failed_tag_result
       kind: integration
       state: planned
@@ -180,4 +181,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-06T02:44:22.337350976Z
-updated_at: 2026-11-06T15:21:04.77236331Z
+updated_at: 2026-11-06T15:21:04.984089885Z

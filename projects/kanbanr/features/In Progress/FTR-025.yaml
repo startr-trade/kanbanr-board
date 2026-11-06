@@ -59,7 +59,7 @@ definition:
     - name: sprints::tests::a_togaf_item_at_migration_is_not_carried_over
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 21b6bea930d7e2c1e232f5f7873930d38221bfcd
   - id: R-2
     kind: functional
     text: WHEN a project applied from a process that declares no sprints or releases switches them on, or names release stages, branches, gates or prepare steps, THE SYSTEM SHALL NOT report its workflow as edited
@@ -123,4 +123,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887310092Z
-updated_at: 2026-11-06T15:02:11.34055885Z
+updated_at: 2026-11-06T15:02:11.489849111Z

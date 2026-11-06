@@ -32,6 +32,9 @@ todo_lists:
     text: "T4: CHANGELOG under Fixed"
     state: Completed
     changed_at: 2026-11-06T15:28:07.581259812Z
+  - key: T5
+    text: "T5: coordinator: regenerate the stale schema and drop its open cross-origin wording; say behind an HTTPS proxy the monitor is for reading (e61bf03, 726259d)"
+    state: NotStarted
   created_at: 2026-11-06T03:08:30.490679825Z
 definition:
   statement: The monitor serves and accepts requests only for its own page and the hosts it is bound to, for the person deciding on it, so that nothing else running in their browser can read the board through it or record a decision
@@ -127,4 +130,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-06T03:07:11.553378824Z
-updated_at: 2026-11-06T19:22:44.926109057Z
+updated_at: 2026-11-06T19:24:25.882364532Z

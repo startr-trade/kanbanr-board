@@ -74,7 +74,8 @@ definition:
       checked_rev: d1f6da725469a7dfd5e5e929f6e5eeb4158bb33d
     - name: releases::tests::gate_passed_holds_on_a_recorded_pass
       kind: unit
-      state: planned
+      state: green
+      checked_rev: d1f6da725469a7dfd5e5e929f6e5eeb4158bb33d
     - name: releases::tests::gate_passed_refuses_without_a_pass
       kind: unit
       state: planned
@@ -170,4 +171,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243206716Z
-updated_at: 2026-11-06T13:08:22.633942219Z
+updated_at: 2026-11-06T13:08:22.770420662Z

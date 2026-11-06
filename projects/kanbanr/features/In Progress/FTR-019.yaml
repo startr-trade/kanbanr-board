@@ -126,7 +126,8 @@ definition:
     tests:
     - name: config::tests::built_in_processes_give_chores_a_lighter_path
       kind: unit
-      state: planned
+      state: green
+      checked_rev: f24e539f11ab74b7232d904c34dcd57131ec3cae
   - id: R-8
     kind: functional
     text: WHEN a board without paths is read, THE SYSTEM SHALL load it unchanged and write no `paths` key, and WHEN processes with and without paths are compared, THE SYSTEM SHALL name a path that differs
@@ -187,4 +188,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887114791Z
-updated_at: 2026-11-06T13:11:51.513274166Z
+updated_at: 2026-11-06T13:11:51.597213713Z

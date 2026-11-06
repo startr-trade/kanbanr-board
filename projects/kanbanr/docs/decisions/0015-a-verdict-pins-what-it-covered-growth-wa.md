@@ -1,6 +1,6 @@
 ---
 id: ADR-0015
-status: proposed
+status: accepted
 date: 2026-11-06
 deciders:
 - Venkatraman B
@@ -14,6 +14,7 @@ zachman:
 - what
 - why
 layer: logical
+decided: 2026-11-06
 ---
 
 # A verdict pins what it covered; growth waits for the next decision

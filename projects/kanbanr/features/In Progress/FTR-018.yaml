@@ -92,7 +92,8 @@ definition:
       checked_rev: 3279f90c316b7cd44acf7946ec27f9016878b4b9
     - name: an_approval_stands_while_the_definition_only_grows
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 3279f90c316b7cd44acf7946ec27f9016878b4b9
   - id: R-3
     kind: functional
     text: WHEN a part the approval recorded is changed or removed, or the definition's content changes with no part added, THE SYSTEM SHALL report the approval as lapsed
@@ -210,4 +211,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887081393Z
-updated_at: 2026-11-06T14:06:13.931044738Z
+updated_at: 2026-11-06T14:06:14.019686672Z

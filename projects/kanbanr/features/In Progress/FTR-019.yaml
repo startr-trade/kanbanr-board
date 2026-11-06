@@ -66,7 +66,8 @@ definition:
     tests:
     - name: config::tests::a_chore_path_skips_stages
       kind: unit
-      state: planned
+      state: green
+      checked_rev: f24e539f11ab74b7232d904c34dcd57131ec3cae
     - name: config::tests::a_chore_cannot_enter_a_stage_off_its_path
       kind: unit
       state: planned
@@ -179,4 +180,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887114791Z
-updated_at: 2026-11-06T12:39:15.298006982Z
+updated_at: 2026-11-06T13:11:50.814061278Z

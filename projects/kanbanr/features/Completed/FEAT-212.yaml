@@ -243,7 +243,7 @@ definition:
     - name: release_flow_as_lived_with_0_2_1
       kind: integration
       state: green
-      checked_rev: 7b361ee2b366388926f85d11eeabfcf29fd84611
+      checked_rev: 1138833941f4
   - id: R-17
     kind: functional
     text: IF a release has no items planned into it, THEN THE SYSTEM SHALL refuse to promote it to any stage, change nothing, and offer no promote button, saying how to plan items in
@@ -251,7 +251,7 @@ definition:
     - name: an_empty_release_cannot_be_promoted
       kind: integration
       state: green
-      checked_rev: 7b361ee2b366388926f85d11eeabfcf29fd84611
+      checked_rev: 1138833941f4
     - name: web::release_button_says_what_it_does
       kind: unit
       state: green
@@ -286,4 +286,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-21T15:00:18.951679311Z
-updated_at: 2026-11-06T15:17:19.286045648Z
+updated_at: 2026-11-06T15:20:44.670331286Z

@@ -55,6 +55,7 @@ definition:
     - name: patch_release_branches_from_parent_tag
       kind: integration
       state: green
+      checked_rev: 1138833941f4
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL show in a patch release's notes its parent release and the items it adds.
@@ -69,6 +70,7 @@ definition:
     - name: patch_release_reports_forward_merge
       kind: integration
       state: green
+      checked_rev: 1138833941f4
   - id: R-4
     kind: functional
     text: WHEN a release is promoted to any stage and has no release branch, THE SYSTEM SHALL first create `release/<VERSION>` from the release's base, so a single-stage process and a skipped first stage both work.
@@ -118,4 +120,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-17T08:15:34.298340055Z
-updated_at: 2026-10-19T17:22:17.245040477Z
+updated_at: 2026-11-06T15:20:44.670273148Z

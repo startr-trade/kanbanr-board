@@ -1,6 +1,6 @@
 ---
 id: ADR-0016
-status: proposed
+status: accepted
 date: 2026-11-06
 deciders:
 - Venkatraman B
@@ -14,6 +14,7 @@ zachman:
 - who
 - how
 layer: logical
+decided: 2026-11-06
 ---
 
 # Verdicts are taken on the monitor, never recorded by Claude

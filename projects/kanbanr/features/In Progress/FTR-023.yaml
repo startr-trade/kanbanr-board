@@ -144,7 +144,7 @@ definition:
     - name: dispatch::tests::a_signoff_on_a_design_that_moved_on_is_refused
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 1728f5252379bb18c7720b9f77b1c40020dd3cb1
   - id: R-10
     kind: functional
     text: WHEN a sign-off that pins the spec is given again on the changed text, THE SYSTEM SHALL pin the new text and drop the item from the queue
@@ -200,4 +200,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887225574Z
-updated_at: 2026-11-06T14:54:24.307158429Z
+updated_at: 2026-11-06T15:08:43.025129501Z

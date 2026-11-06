@@ -88,7 +88,7 @@ definition:
     - name: releases::tests::a_pass_for_another_commit_does_not_count
       kind: unit
       state: green
-      checked_rev: d1f6da725469a7dfd5e5e929f6e5eeb4158bb33d
+      checked_rev: 1138833941f4
   - id: R-3
     kind: functional
     text: IF the promotion itself would add a commit to the release branch, THEN THE SYSTEM SHALL treat gate_passed as not held, because a result cannot cover a commit that does not exist yet
@@ -185,4 +185,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243206716Z
-updated_at: 2026-11-06T13:18:27.20116317Z
+updated_at: 2026-11-06T14:28:48.695081373Z

@@ -62,7 +62,8 @@ definition:
       checked_rev: d1f6da725469a7dfd5e5e929f6e5eeb4158bb33d
     - name: local_mode::gate_record_writes_a_result_and_gate_list_shows_it
       kind: integration
-      state: planned
+      state: green
+      checked_rev: d1f6da725469a7dfd5e5e929f6e5eeb4158bb33d
   - id: R-2
     kind: functional
     text: WHERE a release stage requires gate_passed, WHEN a release is promoted into or past that stage, THE SYSTEM SHALL require the newest result of every gate in commit_gates for the release tip to be passed, and otherwise refuse, naming the gate and what was found
@@ -168,4 +169,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243206716Z
-updated_at: 2026-11-06T13:08:22.421278049Z
+updated_at: 2026-11-06T13:08:22.540481105Z

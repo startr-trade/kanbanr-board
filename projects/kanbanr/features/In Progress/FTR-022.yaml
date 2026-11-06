@@ -106,7 +106,8 @@ definition:
     tests:
     - name: local_mode::setup_asks_once_whether_the_project_has_ci
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 69a5e20177be3ca13bc21c8b686d8615ee20c6cf
   - id: R-6
     kind: functional
     text: WHEN the user first asks to start a sprint or plan an item into a release and none is suitable, THE SYSTEM SHALL ask the sprint's goal and dates (or the release's version and target) at that moment, and only then create it
@@ -210,4 +211,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887200543Z
-updated_at: 2026-11-06T12:42:27.035401733Z
+updated_at: 2026-11-06T12:42:27.147199306Z

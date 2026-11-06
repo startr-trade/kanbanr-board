@@ -65,7 +65,8 @@ definition:
     tests:
     - name: origin::a_write_without_the_token_is_refused
       kind: integration
-      state: red
+      state: green
+      checked_rev: 9189ebe036270649b93509a64eac833d2b6d9e1a
     - name: origin::a_write_from_another_origin_is_refused
       kind: integration
       state: red
@@ -114,4 +115,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-06T03:07:11.553378824Z
-updated_at: 2026-11-06T15:13:56.895974073Z
+updated_at: 2026-11-06T15:13:57.029308194Z

@@ -82,7 +82,8 @@ definition:
       checked_rev: bdb4934cec24b733b7da52598aea1ee56165eda1
     - name: view_daemon::writes_from_the_page_record_a_signoff
       kind: integration
-      state: planned
+      state: green
+      checked_rev: bdb4934cec24b733b7da52598aea1ee56165eda1
   - id: R-5
     kind: functional
     text: WHEN the monitor starts, THE SYSTEM SHALL make a new random token and give it only to its own page
@@ -119,4 +120,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-06T03:07:11.553378824Z
-updated_at: 2026-11-06T15:27:05.630567456Z
+updated_at: 2026-11-06T15:27:05.792718691Z

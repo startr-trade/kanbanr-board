@@ -13,5 +13,112 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Release stages after the tag, each confirmed by the user, and a Releases page that shows the tag's CI result and what to do when it is red, for the developer shipping a release so that an item reaches its last status only when the release is really out
+  goals:
+  - G-1
+  - G-3
+  zachman:
+    what: The cut stage (the stage holding the tag action), the stages after it, the release's tagged and shipped records, the CI result for the tag commit, and a patch release started from a red result
+    how: Promoting into the tag stage tags the commit and records tagged_at, but ships nothing. Each later stage is a confirmation by the user with an optional note; entering the last one ships the release and moves its items to their last status. The page shows the tag's CI result (a recorded gate result), offers Run again or Start a patch release on red, and the next confirmation on green. kanbanr reads no CI server
+    where: "api/crates/kanbanr-core: releases.rs (work_out, promote_with, cut_with, add_patch), releasegates.rs, config.rs; kanbanr-cli main.rs (release promote --note, release patch); web/src/pages/ReleasesPage.tsx, releaseAction.ts"
+    when: After a release is tagged, until its last stage is confirmed
+    who: The developer who watches their CI and confirms each stage, and Claude, which reports where the release is but never confirms
+    why: The cut moved items to Operations and marked the release shipped at the tag, before CI, a test stage or production had said the release works, and a red run after the tag had no path back
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHERE release stages follow the stage that tags, THE SYSTEM SHALL treat the stage holding the tag action as the cut, record tagged_at when it is entered, and leave the release unshipped and its items in place until the last stage is entered
+    tests:
+    - name: releases::tests::the_tag_stage_tags_but_does_not_ship_when_stages_follow
+      kind: unit
+      state: planned
+    - name: releases::tests::items_stay_held_between_the_tag_and_the_last_stage
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a release is promoted into a stage after the cut, THE SYSTEM SHALL record the stage with who confirmed it, when and an optional note of what they checked, and SHALL run no action
+    tests:
+    - name: releases::tests::a_confirmation_records_who_when_and_the_note
+      kind: unit
+      state: planned
+    - name: local_mode::release_promote_note_is_kept_on_the_stage_change
+      kind: integration
+      state: planned
+  - id: R-3
+    kind: functional
+    text: "WHEN the last stage is entered, THE SYSTEM SHALL ship the release: move each planned item whose end gate holds to its end status, write the release notes, record shipped_at, and carry what could not ship"
+    tests:
+    - name: releases::tests::the_last_stage_ships_the_release_and_moves_the_items
+      kind: unit
+      state: planned
+    - name: releases::tests::a_project_whose_tag_stage_is_last_ships_at_the_tag_as_before
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN a release has been tagged and not shipped, THE SYSTEM SHALL show on the Releases page the newest recorded result of the tag gate for the tag commit, with its link and note, or say that none is recorded and offer to record one
+    tests:
+    - name: releases::tests::the_plan_carries_the_tag_result
+      kind: unit
+      state: planned
+    - name: "manual: after a cut with stages following, the Releases page shows the recorded result for the tag, or Record result when there is none"
+      kind: manual
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN the tag's recorded result is failed, THE SYSTEM SHALL offer Run again, which re-reads the board after the user has rerun their CI and recorded the new result, and Start a patch release, and SHALL offer the next stage only after a passed result
+    tests:
+    - name: releases::tests::a_red_tag_result_withholds_the_next_stage
+      kind: unit
+      state: planned
+    - name: "manual: record a failed result for the tag, see Run again and Start a patch release and no confirm button; record a passed one and see the confirm button"
+      kind: manual
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN the user starts a patch release from a failed tag result, THE SYSTEM SHALL file a defect carrying the failed run's link and the user's notes, plan it and the tagged release's items into a new patch release branched from the tag, and mark the tagged release as superseded by it
+    tests:
+    - name: releases::tests::a_patch_from_a_red_tag_files_a_defect_and_supersedes_the_parent
+      kind: unit
+      state: planned
+    - name: local_mode::release_patch_from_a_failed_tag_result
+      kind: integration
+      state: planned
+  - id: R-7
+    kind: functional
+    text: THE SYSTEM SHALL treat a stage confirmation, the tag promotion and Start a patch release as verdicts the user gives on the monitor, which the guard refuses when Claude runs them
+    tests:
+    - name: local_mode::the_guard_refuses_release_confirmation_from_claude
+      kind: integration
+      state: planned
+  - id: R-8
+    kind: functional
+    text: "WHERE a project's stages have no stage after the tag, THE SYSTEM SHALL behave as before: the tag stage is the last, and tagging ships the release"
+    tests:
+    - name: releases::tests::a_project_whose_tag_stage_is_last_ships_at_the_tag_as_before
+      kind: unit
+      state: planned
+    - name: releases::tests::an_older_board_reads_without_change
+      kind: unit
+      state: planned
+  - id: R-9
+    kind: nfr
+    text: THE SYSTEM SHALL name no CI product, git host or workflow file in the stage, page or guide text this item adds
+    iso25010:
+    - Portability
+    scenario:
+      stimulus: A project uses any CI and any git remote
+      environment: The Releases page and the release commands
+      response: The text says your CI, the run and the remote
+      measure: tests::gate_text_names_no_ci_product (FTR-002) also scans this item's strings and finds no product or host name
+    tests:
+    - name: tests::gate_text_names_no_ci_product
+      kind: unit
+      state: planned
+  affects_docs:
+  - design/data-flow.md
+  - design/process-as-configuration.md
 created_at: 2026-11-06T02:44:22.337350976Z
-updated_at: 2026-11-06T02:44:30.093781059Z
+updated_at: 2026-11-06T02:44:57.992593194Z

@@ -13,5 +13,136 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: An approval that stands while a definition only grows, with what was added shown and reviewed at the next decision, for the person who agrees to definitions, so that each approval is read rather than rubber-stamped
+  goals:
+  - G-3
+  - G-5
+  zachman:
+    what: The approval and sign-off records (a hash per part of the definition they covered), the approval state (a new 'extended' state), the review queue's entries and the approved gate
+    how: Each verdict records a hash per part of the definition; a definition that keeps every recorded part unchanged and adds new ones is extended, not lapsed; before the build stage an extended approval passes the approved gate, and the next sign-off, which pins the whole definition, reviews the additions; from the build stage on, additions are a question on the Review page at once
+    where: api/crates/kanbanr-core/src/models.rs, readiness.rs, review.rs, store.rs, doctor.rs, export.rs; web/src/pages/ReviewPage.tsx, web/src/types.ts; skill/kanbanr/SKILL.md; docs/src/guides/*-with-claude.md and *-cli.md
+    when: "Whenever a definition is judged against its approval: a gate is checked, the review queue is read, an item is shown"
+    who: The person who approves definitions and signs off stages; Claude, which reads the queue and grows definitions stage by stage
+    why: In the TOGAF walkthrough three of an item's four approvals lapsed only because answers were added, so the approvals became rubber stamps (G-3, G-5)
+  requirements:
+  - id: R-1
+    kind: functional
+    text: "WHEN a definition is approved, ratified or signed off, THE SYSTEM SHALL record with the verdict a hash of each part of the definition it covered: the statement, each goal, each non-blank Zachman answer, the design doc, the exemption, each requirement and each of its tests, and any key it does not know"
+    tests:
+    - name: models::tests::part_revs_name_every_part_of_a_definition
+      kind: unit
+      state: planned
+    - name: models::tests::part_revs_cover_every_field_content_rev_hashes
+      kind: unit
+      state: planned
+    - name: a_verdict_records_the_parts_it_covered
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a definition changes after its approval only by gaining parts, every part the approval recorded being present and unchanged, THE SYSTEM SHALL report the approval as extended, not lapsed
+    tests:
+    - name: models::tests::adding_parts_extends_an_approval
+      kind: unit
+      state: planned
+    - name: an_approval_stands_while_the_definition_only_grows
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a part the approval recorded is changed or removed, or the definition's content changes with no part added, THE SYSTEM SHALL report the approval as lapsed
+    tests:
+    - name: models::tests::changing_or_removing_an_approved_part_lapses
+      kind: unit
+      state: planned
+    - name: approval_is_pinned_to_content_and_lapses_when_the_definition_changes
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: IF an approval carries no part hashes, because an older kanbanr recorded it, THEN THE SYSTEM SHALL report it lapsed on any change to the definition, as before, and SHALL NOT rewrite it when reading
+    tests:
+    - name: models::tests::an_approval_without_parts_lapses_on_any_change
+      kind: unit
+      state: planned
+    - name: yaml::tests::board_files_round_trip
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN an item enters a stage before the build stage, THE SYSTEM SHALL accept an extended approval where the stage's gate asks for 'approved'
+    tests:
+    - name: readiness::tests::an_extended_approval_passes_a_gate_before_build
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN an item enters the build stage or a later one with an extended approval, THE SYSTEM SHALL accept it only where that stage's gate also asks for a sign-off, and otherwise SHALL refuse the move, naming the additions and asking for the approval again
+    tests:
+    - name: readiness::tests::additions_need_a_decision_before_build
+      kind: unit
+      state: planned
+    - name: local_mode::togaf_item_reaches_implementation_with_one_approval
+      kind: integration
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN a sign-off is given on a definition whose approval is extended, THE SYSTEM SHALL treat the additions as reviewed, so that the approval reads current while the definition stands as signed off
+    tests:
+    - name: models::tests::a_signoff_on_an_extended_definition_reviews_the_additions
+      kind: unit
+      state: planned
+    - name: local_mode::togaf_item_reaches_implementation_with_one_approval
+      kind: integration
+      state: planned
+  - id: R-8
+    kind: functional
+    text: WHEN a sign-off is given on a definition whose approval has lapsed, THE SYSTEM SHALL leave the approval lapsed
+    tests:
+    - name: models::tests::a_signoff_does_not_restore_a_lapsed_approval
+      kind: unit
+      state: planned
+  - id: R-9
+    kind: functional
+    text: WHEN the review queue is read, THE SYSTEM SHALL list an item whose approval is extended and which is at or past its build stage, or whose next gate would refuse the additions, as 'added', with the parts added since the last decision
+    tests:
+    - name: the_review_queue_lists_additions_once_they_need_a_decision
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: functional
+    text: WHEN the review queue is read and an item's approval is extended before its build stage, THE SYSTEM SHALL NOT list it for the additions alone, and SHALL list the parts added with the sign-off its next stage asks for
+    tests:
+    - name: the_review_queue_lists_additions_once_they_need_a_decision
+      kind: unit
+      state: planned
+    - name: the_review_queue_asks_only_where_agreement_still_matters
+      kind: unit
+      state: planned
+  - id: R-11
+    kind: functional
+    text: WHEN the review queue lists an item whose approval lapsed, THE SYSTEM SHALL name each part added, changed and removed since the last decision
+    tests:
+    - name: the_review_queue_lists_additions_once_they_need_a_decision
+      kind: unit
+      state: planned
+  - id: R-12
+    kind: functional
+    text: WHEN the Review page shows an item with parts added or changed since the last decision, THE SYSTEM SHALL show those parts first, marked added or changed, and the unchanged text collapsed
+    tests:
+    - name: "manual: on the Review page, an item that gained How and Where shows only those two as added, with the approved text collapsed"
+      kind: manual
+      state: planned
+  - id: R-13
+    kind: functional
+    text: WHEN a guide for working with Claude or with the CLI explains approvals, THE SYSTEM SHALL say that adding to a definition keeps the approval and is reviewed at the next decision, and that changing or removing approved text lapses it
+    tests:
+    - name: "manual: every *-with-claude.md and *-cli.md guide that explains approvals says additions keep the approval and wait for the next decision, and changes lapse it"
+      kind: manual
+      state: planned
+  affects_docs:
+  - design/data-model.md
+  - design/process-as-configuration.md
 created_at: 2026-11-05T16:29:53.887081393Z
-updated_at: 2026-11-05T16:29:54.11694386Z
+updated_at: 2026-11-06T02:44:30.360618412Z

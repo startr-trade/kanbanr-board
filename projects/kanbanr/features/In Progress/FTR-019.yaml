@@ -102,7 +102,8 @@ definition:
     tests:
     - name: tests::a_chore_path_drops_design_review_and_keeps_approval_and_docs
       kind: unit
-      state: planned
+      state: green
+      checked_rev: f24e539f11ab74b7232d904c34dcd57131ec3cae
   - id: R-5
     kind: functional
     text: WHEN the next stage is listed for an item on a path, THE SYSTEM SHALL list the next stage on its path and the conditions it adds, not the stages the path skips
@@ -184,4 +185,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887114791Z
-updated_at: 2026-11-06T13:11:51.256480023Z
+updated_at: 2026-11-06T13:11:51.341934956Z

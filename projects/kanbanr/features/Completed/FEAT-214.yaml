@@ -73,7 +73,7 @@ definition:
     - name: scope_issue_records_and_prints_the_brief
       kind: integration
       state: green
-      checked_rev: 07e6e9e0d77c7ccdc337bb18e7cf46546eb6e5eb
+      checked_rev: 1138833941f4
   - id: R-2
     kind: functional
     text: WHEN kanbanr scope claim runs in a linked worktree, THE SYSTEM SHALL bind the scope to that worktree on the board and in the worktree's git directory
@@ -81,7 +81,7 @@ definition:
     - name: scope_claim_binds_a_worktree
       kind: integration
       state: green
-      checked_rev: 07e6e9e0d77c7ccdc337bb18e7cf46546eb6e5eb
+      checked_rev: 1138833941f4
   - id: R-3
     kind: functional
     text: IF a board write under a scope is outside its operations or its item, THEN THE SYSTEM SHALL refuse it before anything changes and name the scope and the boundary crossed
@@ -101,7 +101,7 @@ definition:
     - name: scoped_agent_records_task_and_test_but_cannot_move
       kind: integration
       state: green
-      checked_rev: 07e6e9e0d77c7ccdc337bb18e7cf46546eb6e5eb
+      checked_rev: 1138833941f4
   - id: R-4
     kind: functional
     text: IF a board write or commit comes from an agent worktree with no valid scope bound to it, THEN THE SYSTEM SHALL refuse it
@@ -113,7 +113,7 @@ definition:
     - name: agent_worktree_without_scope_is_refused
       kind: integration
       state: green
-      checked_rev: 07e6e9e0d77c7ccdc337bb18e7cf46546eb6e5eb
+      checked_rev: 1138833941f4
     - name: agentscope::tests::a_board_holding_scopes_is_governed_wherever_it_is
       kind: unit
       state: green
@@ -129,7 +129,7 @@ definition:
     - name: scoped_commits_only_on_item_branch
       kind: integration
       state: green
-      checked_rev: 07e6e9e0d77c7ccdc337bb18e7cf46546eb6e5eb
+      checked_rev: 1138833941f4
   - id: R-6
     kind: functional
     text: IF a process in an agent worktree pushes the board or the code, THEN THE SYSTEM SHALL refuse it
@@ -137,7 +137,7 @@ definition:
     - name: scoped_agent_cannot_push_or_sync
       kind: integration
       state: green
-      checked_rev: 07e6e9e0d77c7ccdc337bb18e7cf46546eb6e5eb
+      checked_rev: 1138833941f4
   - id: R-7
     kind: functional
     text: THE SYSTEM SHALL record each write and commit made under a scope as the person, by the agent for its item, in the activity entry, the event, the board commit and the code commit
@@ -145,7 +145,7 @@ definition:
     - name: scoped_writes_are_attributed
       kind: integration
       state: green
-      checked_rev: 07e6e9e0d77c7ccdc337bb18e7cf46546eb6e5eb
+      checked_rev: 1138833941f4
   - id: R-8
     kind: functional
     text: WHEN a scope is revoked or its expiry passes, THE SYSTEM SHALL refuse every further write and commit under it
@@ -157,7 +157,7 @@ definition:
     - name: revoked_and_expired_scopes_refuse
       kind: integration
       state: green
-      checked_rev: 07e6e9e0d77c7ccdc337bb18e7cf46546eb6e5eb
+      checked_rev: 1138833941f4
   - id: R-9
     kind: functional
     text: WHEN a build scope's branch has commits newer than its item's last task change, THE SYSTEM SHALL name them in the Stop hook, git doctor and session start
@@ -169,7 +169,7 @@ definition:
     - name: scope_drift_is_reported
       kind: integration
       state: green
-      checked_rev: 07e6e9e0d77c7ccdc337bb18e7cf46546eb6e5eb
+      checked_rev: 1138833941f4
   - id: R-10
     kind: functional
     text: THE SYSTEM SHALL show each project's scopes and their state on the monitor's item page and Workflow page
@@ -189,7 +189,7 @@ definition:
     - name: main_session_unchanged_with_scopes_on_board
       kind: integration
       state: green
-      checked_rev: 07e6e9e0d77c7ccdc337bb18e7cf46546eb6e5eb
+      checked_rev: 1138833941f4
   - id: R-12
     kind: functional
     text: THE SYSTEM SHALL state in the skill that Claude issues a scope with one command before starting each sub-agent, starts it in its own worktree, and puts the generated brief into its brief
@@ -221,7 +221,7 @@ definition:
     - name: scoped_task_completion_holds_auto_advance
       kind: integration
       state: green
-      checked_rev: 07e6e9e0d77c7ccdc337bb18e7cf46546eb6e5eb
+      checked_rev: 1138833941f4
     - name: store::tests::hold_skips_auto_advance
       kind: unit
       state: green
@@ -256,4 +256,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-21T17:16:38.620410017Z
-updated_at: 2026-10-21T19:54:54.14406866Z
+updated_at: 2026-11-06T12:36:19.516991888Z

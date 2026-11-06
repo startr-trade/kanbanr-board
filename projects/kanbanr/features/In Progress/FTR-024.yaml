@@ -78,7 +78,8 @@ definition:
       checked_rev: b948f49de1e781266a9be2460bdac0bcdc768976
     - name: local_mode::open_check_reports_a_monitor_that_is_down
       kind: integration
-      state: planned
+      state: green
+      checked_rev: b948f49de1e781266a9be2460bdac0bcdc768976
   - id: R-4
     kind: functional
     text: IF Claude runs a command that records or withdraws a verdict (`kanbanr approve`, `ratify`, `unapprove`, `signoff` given or withdrawn, `adr accept`, `adr reject`, `release promote` without --plan, `release cut`, and the confirmation of a stage after the tag) in a folder that keeps a board, THEN THE SYSTEM SHALL refuse it before it runs and name the page where the person decides
@@ -160,4 +161,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887247703Z
-updated_at: 2026-11-06T12:53:55.566528793Z
+updated_at: 2026-11-06T12:53:55.712282572Z

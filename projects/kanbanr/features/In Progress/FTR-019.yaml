@@ -118,7 +118,8 @@ definition:
     tests:
     - name: config::tests::a_bad_path_is_refused_when_the_workflow_is_saved
       kind: unit
-      state: planned
+      state: green
+      checked_rev: f24e539f11ab74b7232d904c34dcd57131ec3cae
   - id: R-7
     kind: functional
     text: WHEN the togaf, scrum, agile and design-control processes are used, THE SYSTEM SHALL give chores a lighter path, and every built-in process SHALL still check clean
@@ -186,4 +187,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887114791Z
-updated_at: 2026-11-06T13:11:51.427722586Z
+updated_at: 2026-11-06T13:11:51.513274166Z

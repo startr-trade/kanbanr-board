@@ -129,7 +129,8 @@ definition:
       state: planned
     - name: local_mode::gates_route_records_what_the_page_posts
       kind: integration
-      state: planned
+      state: green
+      checked_rev: d1f6da725469a7dfd5e5e929f6e5eeb4158bb33d
   - id: R-8
     kind: functional
     text: WHEN Claude runs `kanbanr gate record`, THE SYSTEM SHALL refuse it through the guard hook, as it refuses any verdict, and SHALL never read or record a CI result from a server
@@ -178,4 +179,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243206716Z
-updated_at: 2026-11-06T13:08:23.62473236Z
+updated_at: 2026-11-06T13:08:23.736480333Z

@@ -107,7 +107,8 @@ definition:
       checked_rev: de575cb44e0fafcf1a4d89e4c1b00d911e75653e
     - name: releasegates::tests::an_unknown_check_lists_items_merged
       kind: unit
-      state: planned
+      state: green
+      checked_rev: de575cb44e0fafcf1a4d89e4c1b00d911e75653e
   - id: R-5
     kind: functional
     text: WHEN releases are turned on and the recommended stages are recorded, THE SYSTEM SHALL have the candidate stage require items_merged, and SHALL leave the gates of existing boards unchanged
@@ -165,4 +166,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.88718073Z
-updated_at: 2026-11-06T14:03:57.710494095Z
+updated_at: 2026-11-06T14:03:57.803203071Z

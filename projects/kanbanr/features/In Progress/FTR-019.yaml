@@ -146,7 +146,8 @@ definition:
     tests:
     - name: tests::a_chore_still_needs_the_users_approval_to_start_building
       kind: unit
-      state: planned
+      state: green
+      checked_rev: f24e539f11ab74b7232d904c34dcd57131ec3cae
   - id: R-10
     kind: functional
     text: WHEN the Workflow page or `process show` describes a process with paths, THE SYSTEM SHALL show each kind's stages, the conditions it adds and the method parts it leaves out
@@ -190,4 +191,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887114791Z
-updated_at: 2026-11-06T13:11:51.767329853Z
+updated_at: 2026-11-06T13:11:51.857512786Z

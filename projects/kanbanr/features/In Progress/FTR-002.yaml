@@ -78,7 +78,8 @@ definition:
       checked_rev: d1f6da725469a7dfd5e5e929f6e5eeb4158bb33d
     - name: releases::tests::gate_passed_refuses_without_a_pass
       kind: unit
-      state: planned
+      state: green
+      checked_rev: d1f6da725469a7dfd5e5e929f6e5eeb4158bb33d
     - name: releases::tests::a_pass_for_another_commit_does_not_count
       kind: unit
       state: planned
@@ -171,4 +172,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243206716Z
-updated_at: 2026-11-06T13:08:22.770420662Z
+updated_at: 2026-11-06T13:08:22.890454683Z

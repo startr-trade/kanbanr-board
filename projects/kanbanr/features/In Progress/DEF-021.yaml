@@ -92,7 +92,8 @@ definition:
     tests:
     - name: doctor_ahead_counts_are_not_issues
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 52b07ceb2a4df9b0beab88820a46957457d9abb7
   - id: R-6
     kind: functional
     text: WHEN doctor is run from the command line, THE SYSTEM SHALL print the counts after the warnings in one line per stage, naming `kanbanr check` as the way to see them
@@ -121,4 +122,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887291018Z
-updated_at: 2026-11-06T13:46:41.753661474Z
+updated_at: 2026-11-06T13:46:41.847813059Z

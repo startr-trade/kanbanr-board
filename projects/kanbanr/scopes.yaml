@@ -592,3 +592,18 @@
   revoked_at: 2026-11-05T16:29:40.790610457Z
   revoked_by: Venkatraman B
   revoked_reason: guide corrections committed
+- id: SC-039
+  role: build
+  item: DOC-001
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DOC-001-a-guide-to-running-a-togaf-sprint-and-re
+  base: be0409d14db344333c2a2a73937430dcf81b656c
+  issued_by: Venkatraman B
+  issued_at: 2026-11-06T02:18:53.578778241Z
+  expires_at: 2026-11-06T03:18:53.578778241Z
+  note: "Commit the guide wording change: remote server instead of GitHub"
+  worktree: .claude/worktrees/doc-001
+  claimed_at: 2026-11-06T02:18:53.578778241Z

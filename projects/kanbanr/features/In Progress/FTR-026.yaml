@@ -89,7 +89,7 @@ definition:
     - name: releases::tests::a_project_whose_tag_stage_is_last_ships_at_the_tag_as_before
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 609b06a012f9311359b55455b5da6678bd21e03e
   - id: R-4
     kind: functional
     text: WHEN a release has been tagged and not shipped, THE SYSTEM SHALL show on the Releases page the newest recorded result of the tag gate for the tag commit, with its link and note, or say that none is recorded and offer to record one
@@ -178,4 +178,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-06T02:44:22.337350976Z
-updated_at: 2026-11-06T15:21:04.108847204Z
+updated_at: 2026-11-06T15:21:04.338616619Z

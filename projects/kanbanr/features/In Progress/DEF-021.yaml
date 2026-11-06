@@ -73,7 +73,8 @@ definition:
     tests:
     - name: doctor_counts_what_the_next_stage_asks
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 52b07ceb2a4df9b0beab88820a46957457d9abb7
     - name: doctor_ahead_counts_are_not_issues
       kind: unit
       state: planned
@@ -119,4 +120,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887291018Z
-updated_at: 2026-11-06T13:46:41.563026733Z
+updated_at: 2026-11-06T13:46:41.6578152Z

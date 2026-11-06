@@ -134,7 +134,8 @@ definition:
     tests:
     - name: config::tests::a_board_without_paths_loads_and_saves_unchanged
       kind: unit
-      state: planned
+      state: green
+      checked_rev: f24e539f11ab74b7232d904c34dcd57131ec3cae
     - name: library::tests::diff_names_a_changed_path
       kind: unit
       state: planned
@@ -188,4 +189,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887114791Z
-updated_at: 2026-11-06T13:11:51.597213713Z
+updated_at: 2026-11-06T13:11:51.682188677Z

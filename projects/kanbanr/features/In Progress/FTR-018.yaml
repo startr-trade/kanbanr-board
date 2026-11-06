@@ -136,7 +136,8 @@ definition:
       checked_rev: 3279f90c316b7cd44acf7946ec27f9016878b4b9
     - name: local_mode::togaf_item_reaches_implementation_with_one_approval
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 3279f90c316b7cd44acf7946ec27f9016878b4b9
   - id: R-7
     kind: functional
     text: WHEN a sign-off is given on a definition whose approval is extended, THE SYSTEM SHALL treat the additions as reviewed, so that the approval reads current while the definition stands as signed off
@@ -216,4 +217,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887081393Z
-updated_at: 2026-11-06T14:06:14.540066282Z
+updated_at: 2026-11-06T14:06:14.627868887Z

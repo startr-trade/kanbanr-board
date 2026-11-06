@@ -81,7 +81,7 @@ definition:
     - name: readiness::tests::no_declared_docs_reads_no_history
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 06670933e8cbaad734d7b44b53b0330350ef71e3
   - id: R-4
     kind: nfr
     text: WHEN the review queue is requested on a generated board of 2,500 commits, 70 items naming docs and 470 doc references, THE SYSTEM SHALL answer in at most the budget recorded in this item's measurement, which is set from the 'before' measure at build time
@@ -132,4 +132,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T17:18:32.876933814Z
-updated_at: 2026-11-06T13:08:57.067480054Z
+updated_at: 2026-11-06T13:08:57.163525819Z

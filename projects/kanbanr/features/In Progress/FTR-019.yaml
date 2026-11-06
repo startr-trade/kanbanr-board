@@ -110,7 +110,8 @@ definition:
     tests:
     - name: readiness::tests::next_gates_for_a_chore_follow_its_path
       kind: unit
-      state: planned
+      state: green
+      checked_rev: f24e539f11ab74b7232d904c34dcd57131ec3cae
   - id: R-6
     kind: functional
     text: WHEN a workflow whose path names an unknown stage, a no-op stage, a stage twice, stages out of workflow order, or a first stage other than the default state is saved or checked, THE SYSTEM SHALL refuse it and name the problem
@@ -185,4 +186,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887114791Z
-updated_at: 2026-11-06T13:11:51.341934956Z
+updated_at: 2026-11-06T13:11:51.427722586Z

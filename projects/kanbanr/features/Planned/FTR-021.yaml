@@ -13,5 +13,100 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Release stage conditions for items merged and for an earlier stage passed, for the developer promoting a release so that the release branch is made only from merged work and a recorded stage such as ci cannot be skipped
+  goals:
+  - G-3
+  - G-5
+  zachman:
+    what: "Two release stage conditions: items_merged (a ReleaseCheck) and after (a list of stages on a ReleaseGate), judged in releases::work_out against the board and the release's stage history"
+    how: items_merged holds when every item planned into the release is at the integrate stage or later; after holds when the release's recorded stage changes include a forward entry into each named stage. Both appear in the promotion plan as conditions with a detail and a fix. The recommended candidate stage requires items_merged
+    where: "api/crates/kanbanr-core: releasegates.rs, releases.rs (work_out), dispatch.rs; kanbanr-cli main.rs (config release-stage); web/src/releaseAction.ts, types.ts"
+    when: When a release is promoted or its promotion is planned, by the CLI or the monitor's Releases page
+    who: The developer promoting the release, and Claude advising which stage is next
+    why: On the first TOGAF walkthrough Promote to candidate was offered while items were still in Implementation, the only available condition (items_finished) needed every release sign-off first, and a recorded ci stage was skipped by a named promotion and the release was tagged anyway
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHERE a release stage requires items_merged, WHEN a release is promoted into or past that stage, THE SYSTEM SHALL require every item planned into the release, other than one in a no-op status, to be at the integrate stage or a later status, and otherwise refuse, naming each item that is not and the status it is at
+    tests:
+    - name: releases::tests::items_merged_holds_when_every_planned_item_is_integrated
+      kind: unit
+      state: planned
+    - name: releases::tests::items_merged_refuses_an_item_still_in_implementation
+      kind: unit
+      state: planned
+    - name: releases::tests::items_merged_ignores_an_item_in_a_no_op_status
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHERE a release stage lists earlier stages in after, WHEN a release is promoted into or past it, THE SYSTEM SHALL require the release's stage history to show a forward move into each listed stage, and otherwise refuse, naming the stage not entered and the promotion that enters it
+    tests:
+    - name: releases::tests::after_holds_once_the_named_stage_was_entered
+      kind: unit
+      state: planned
+    - name: releases::tests::a_named_promotion_cannot_jump_over_a_stage_listed_in_after
+      kind: unit
+      state: planned
+    - name: releases::tests::moving_back_to_a_stage_is_not_entering_it
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a promotion is planned, THE SYSTEM SHALL show items_merged and each after stage as conditions with whether they hold, what was found and what to do, without reading the code repository
+    tests:
+    - name: releases::tests::items_merged_and_after_are_judged_without_a_repository
+      kind: unit
+      state: planned
+    - name: local_mode::release_promote_plan_names_the_unmerged_items
+      kind: integration
+      state: planned
+  - id: R-4
+    kind: functional
+    text: IF a release stage names in after a stage that is not one of the project's, or is not earlier than itself, or requires a check this version does not know, THEN THE SYSTEM SHALL refuse the configuration and say why
+    tests:
+    - name: releasegates::tests::after_must_name_an_earlier_stage_of_the_project
+      kind: unit
+      state: planned
+    - name: releasegates::tests::an_unknown_check_lists_items_merged
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN releases are turned on and the recommended stages are recorded, THE SYSTEM SHALL have the candidate stage require items_merged, and SHALL leave the gates of existing boards unchanged
+    tests:
+    - name: config::tests::the_recommended_candidate_requires_items_merged
+      kind: unit
+      state: planned
+    - name: config::tests::existing_gates_gain_no_condition_by_reading
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN a release stage is configured through `kanbanr config release-stage`, the config route or an older binary reads a board that uses them, THE SYSTEM SHALL accept --requires items_merged and --after, show them in `release stages`, and keep the keys an older binary does not know unchanged
+    tests:
+    - name: local_mode::release_stage_accepts_items_merged_and_after
+      kind: integration
+      state: planned
+    - name: releasegates::tests::after_survives_a_round_trip_through_an_older_gate
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN the Releases page shows what a promotion lacks, THE SYSTEM SHALL list an unmet items_merged or after condition, with its fix, even where the monitor has no code repository
+    tests:
+    - name: "manual: on the monitor started outside the project folder, a release with an item in Implementation shows items_merged unmet with the fix, and the button disabled"
+      kind: manual
+      state: planned
+  - id: R-8
+    kind: functional
+    text: THE SYSTEM SHALL describe the two conditions, the new candidate default, and a ci stage held with after, in the process guides, the processes page, the CLI reference and the skill
+    tests:
+    - name: "manual: read the Release stages sections of the TOGAF, agile and Scrum guides and the stage table in processes.md"
+      kind: manual
+      state: planned
+  affects_docs:
+  - design/process-as-configuration.md
 created_at: 2026-11-05T16:29:53.88718073Z
-updated_at: 2026-11-05T16:29:54.340567941Z
+updated_at: 2026-11-06T02:44:33.911395127Z

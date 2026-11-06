@@ -108,7 +108,8 @@ definition:
     tests:
     - name: tests::the_cut_moves_a_held_item_without_a_reason
       kind: unit
-      state: red
+      state: green
+      checked_rev: 57efe19381ddeb5efc4f3d49384eca44021dce36
   - id: R-7
     kind: functional
     text: WHERE the TOGAF process is used, THE SYSTEM SHALL offer no move from Implementation straight to Operations, so that an item passes Migration, where its branch is merged and its docs sign-off is asked
@@ -153,4 +154,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887135337Z
-updated_at: 2026-11-06T12:36:01.847888914Z
+updated_at: 2026-11-06T12:36:01.962981535Z

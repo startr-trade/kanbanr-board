@@ -46,6 +46,7 @@ definition:
     - name: start_branches_where_the_gate_says
       kind: integration
       state: green
+      checked_rev: 1138833941f4
   - id: R-2
     kind: functional
     text: WHEN finish runs, THE SYSTEM SHALL target a terminal status reachable by an allowed transition from the current status.
@@ -77,4 +78,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T17:32:38.854203312Z
-updated_at: 2026-09-29T18:45:11.880129893Z
+updated_at: 2026-11-06T12:26:09.103568951Z

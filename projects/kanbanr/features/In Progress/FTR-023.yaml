@@ -70,7 +70,7 @@ definition:
     - name: config::tests::signoff_covers_spec_follows_the_gates_that_ask_for_spec_sections
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 32d5203fe90a21f5cf83a0b0df77400760d05a3e
   - id: R-2
     kind: functional
     text: WHEN any part of the spec changes after a sign-off that pinned it, THE SYSTEM SHALL treat the sign-off as no longer current and say the spec changed since sign-off
@@ -189,4 +189,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887225574Z
-updated_at: 2026-11-06T14:16:25.436568687Z
+updated_at: 2026-11-06T14:16:25.562439844Z

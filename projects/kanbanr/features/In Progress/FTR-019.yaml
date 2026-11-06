@@ -86,7 +86,8 @@ definition:
       checked_rev: f24e539f11ab74b7232d904c34dcd57131ec3cae
     - name: tests::a_chore_with_a_statement_goals_and_requirements_moves_on
       kind: unit
-      state: planned
+      state: green
+      checked_rev: f24e539f11ab74b7232d904c34dcd57131ec3cae
   - id: R-3
     kind: functional
     text: WHEN an item has a kind with no path, THE SYSTEM SHALL let it walk every stage with every gate exactly as before
@@ -183,4 +184,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887114791Z
-updated_at: 2026-11-06T13:11:51.084702158Z
+updated_at: 2026-11-06T13:11:51.171486414Z

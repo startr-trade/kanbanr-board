@@ -12,7 +12,26 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: "v0.6.0 build: the Design's implementation tasks"
+  tasks:
+  - key: T1
+    text: "T1: Reproduce, red"
+    state: NotStarted
+  - key: T2
+    text: "T2: readiness.rs: NextStage.immediate, NextStage.for_you, the shared immediate_status helper, ProjectReadiness::load"
+    state: NotStarted
+  - key: T3
+    text: "T3: web/src/types.ts, web/src/cardText.ts: the rules in change 4; rewrite web/scripts/check-card-text.mjs cases (named outputs web::card_counts_match_check, web"
+    state: NotStarted
+  - key: T4
+    text: "T4: Regenerate the schema (docs/src/reference/openapi.json, web api types check npm run check:api-types); update the card paragraph of docs/src/using/the-monito"
+    state: NotStarted
+  - key: T5
+    text: "T5: Manual R-5 on a TOGAF board; record the test result"
+    state: NotStarted
+  created_at: 2026-11-06T02:44:54.59950905Z
 definition:
   statement: A board card whose next-stage counts match `kanbanr check`, and that names what is next and who it waits on, for the person reading the board, so that the monitor is never read as wrong
   goals:
@@ -72,4 +91,4 @@ definition:
       kind: manual
       state: planned
 created_at: 2026-11-05T16:29:53.88727197Z
-updated_at: 2026-11-06T02:44:54.407640731Z
+updated_at: 2026-11-06T02:44:54.599529565Z

@@ -63,6 +63,7 @@ definition:
     - name: git_doctor_unmerged_integrated_items
       kind: integration
       state: green
+      checked_rev: 1138833941f4
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL report commits on a line of integration whose item is not at the integrate role or later.
@@ -70,6 +71,7 @@ definition:
     - name: git_doctor_unfinished_commits_on_line
       kind: integration
       state: green
+      checked_rev: 1138833941f4
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL report branches that name no item, and release fixes not merged forward.
@@ -106,4 +108,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-19T04:40:11.082704495Z
-updated_at: 2026-10-20T13:10:35.658418486Z
+updated_at: 2026-11-06T13:17:58.894820272Z

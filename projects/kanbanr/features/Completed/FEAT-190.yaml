@@ -72,6 +72,7 @@ definition:
     - name: integrate_merge_conflict_refused
       kind: integration
       state: green
+      checked_rev: 1138833941f4
   - id: R-3
     kind: functional
     text: WHEN a sprint closes with carry-over, THE SYSTEM SHALL keep the unfinished item branches and merge the next sprint branch into each of them.
@@ -85,7 +86,8 @@ definition:
     tests:
     - name: fixes_forward_merged
       kind: integration
-      state: green
+      state: red
+      checked_rev: 1138833941f4
   approval:
     by: Venkatraman B
     at: 2026-10-19T09:46:07.638987264Z
@@ -104,4 +106,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-19T04:40:11.081894319Z
-updated_at: 2026-10-19T15:12:18.738960416Z
+updated_at: 2026-11-06T13:17:58.894801055Z

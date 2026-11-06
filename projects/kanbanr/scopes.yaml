@@ -773,3 +773,16 @@
   issued_at: 2026-11-06T14:05:20.47829227Z
   expires_at: 2026-11-07T14:05:20.47829227Z
   note: v0.6.0 build of FTR-025
+- id: SC-051
+  role: build
+  item: FTR-026
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/FTR-026-release-stages-can-follow-the-tag-with-t
+  base: 8096453621dcceb97419186c51cee19a3b6c3ddd
+  issued_by: Venkatraman B
+  issued_at: 2026-11-06T14:05:20.951508598Z
+  expires_at: 2026-11-07T14:05:20.951508598Z
+  note: v0.6.0 build of FTR-026

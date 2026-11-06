@@ -154,7 +154,8 @@ definition:
     tests:
     - name: config::tests::the_working_agreement_names_each_kinds_path
       kind: unit
-      state: planned
+      state: green
+      checked_rev: f24e539f11ab74b7232d904c34dcd57131ec3cae
     - name: workflow_page_shows_the_chore_path
       kind: manual
       state: planned
@@ -191,4 +192,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887114791Z
-updated_at: 2026-11-06T13:11:51.857512786Z
+updated_at: 2026-11-06T13:11:51.952005086Z

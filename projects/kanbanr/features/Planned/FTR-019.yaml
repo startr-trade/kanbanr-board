@@ -13,5 +13,115 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A process can give a work kind its own shorter path of stages and lighter conditions, and the built-in processes do so for chores, for a developer doing small maintenance work so that a chore is not forced through stages whose questions do not fit it, while still recording why it exists and how it is verified
+  goals:
+  - G-2
+  - G-5
+  zachman:
+    what: "A per-kind path in a process: the ordered stages an item of that kind passes through, the conditions its first move asks, and the method parts that do not apply to it"
+    how: A new optional `paths` map in the workflow, read by the move check, the next-gate listing and the workflow validator; the built-in processes declare a chore path
+    where: kanbanr-core (config.rs, store.rs, readiness.rs, flow.rs, method.rs, library.rs, the presets), kanbanr-cli (process show), the monitor's Workflow page, the skill and process guides
+    when: Whenever an item of a kind with a path is moved, or its next stage is listed
+    who: A developer and the Claude doing chores on a project run through a phased process
+    why: Two small CI workflow chores took the same seven decisions as a customer-facing feature and had to go through Business Arch first; the stages' questions did not fit, so the answers were padding
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a process declares a path for a kind and an item of that kind is moved, THE SYSTEM SHALL allow it to move only to the next or previous stage on its path, to a no-op disposition, or back to the starting stage, and SHALL refuse any other stage naming the path
+    tests:
+    - name: config::tests::a_chore_path_skips_stages
+      kind: unit
+      state: planned
+    - name: config::tests::a_chore_cannot_enter_a_stage_off_its_path
+      kind: unit
+      state: planned
+    - name: local_mode::a_chore_moves_straight_from_vision_to_implementation
+      kind: integration
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN an item on a path makes its first move off the starting stage, THE SYSTEM SHALL ask the path's own conditions (a statement, goals, requirements in EARS form) as well as the entered stage's gate, so that it records why it exists and how it is verified
+    tests:
+    - name: tests::a_chore_without_a_statement_or_requirement_is_refused_its_first_move
+      kind: unit
+      state: planned
+    - name: tests::a_chore_with_a_statement_goals_and_requirements_moves_on
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN an item has a kind with no path, THE SYSTEM SHALL let it walk every stage with every gate exactly as before
+    tests:
+    - name: tests::a_feature_still_walks_every_togaf_stage
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN a path names method parts as off, THE SYSTEM SHALL not ask an item of that kind for those parts, and SHALL still ask every other part and every approval and sign-off the entered stage requires
+    tests:
+    - name: tests::a_chore_path_drops_design_review_and_keeps_approval_and_docs
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN the next stage is listed for an item on a path, THE SYSTEM SHALL list the next stage on its path and the conditions it adds, not the stages the path skips
+    tests:
+    - name: readiness::tests::next_gates_for_a_chore_follow_its_path
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN a workflow whose path names an unknown stage, a no-op stage, a stage twice, stages out of workflow order, or a first stage other than the default state is saved or checked, THE SYSTEM SHALL refuse it and name the problem
+    tests:
+    - name: config::tests::a_bad_path_is_refused_when_the_workflow_is_saved
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN the togaf, scrum, agile and design-control processes are used, THE SYSTEM SHALL give chores a lighter path, and every built-in process SHALL still check clean
+    tests:
+    - name: config::tests::built_in_processes_give_chores_a_lighter_path
+      kind: unit
+      state: planned
+  - id: R-8
+    kind: functional
+    text: WHEN a board without paths is read, THE SYSTEM SHALL load it unchanged and write no `paths` key, and WHEN processes with and without paths are compared, THE SYSTEM SHALL name a path that differs
+    tests:
+    - name: config::tests::a_board_without_paths_loads_and_saves_unchanged
+      kind: unit
+      state: planned
+    - name: library::tests::diff_names_a_changed_path
+      kind: unit
+      state: planned
+  - id: R-9
+    kind: functional
+    text: WHEN a chore reaches the stage that asks for a release sign-off or an approval, THE SYSTEM SHALL still require that sign-off or approval from the user and SHALL NOT let Claude record it
+    tests:
+    - name: tests::a_chore_still_needs_the_users_approval_to_start_building
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: functional
+    text: WHEN the Workflow page or `process show` describes a process with paths, THE SYSTEM SHALL show each kind's stages, the conditions it adds and the method parts it leaves out
+    tests:
+    - name: config::tests::the_working_agreement_names_each_kinds_path
+      kind: unit
+      state: planned
+    - name: workflow_page_shows_the_chore_path
+      kind: manual
+      state: planned
+  affects_docs:
+  - design/process-as-configuration.md
+  - design/process-library.md
+  - design/data-model.md
+  - src/using/processes.md
+  - src/using/the-method.md
+  - src/guides/togaf-with-claude.md
+  - src/guides/togaf-cli.md
+  - src/guides/scrum-with-claude.md
+  - src/guides/agile-with-claude.md
+  - src/guides/design-control-with-claude.md
+  - src/project/changelog.md
 created_at: 2026-11-05T16:29:53.887114791Z
-updated_at: 2026-11-05T16:29:54.166206559Z
+updated_at: 2026-11-06T02:44:56.114132094Z

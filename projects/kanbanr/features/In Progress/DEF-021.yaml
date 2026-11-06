@@ -65,7 +65,8 @@ definition:
     tests:
     - name: doctor_warns_only_about_the_current_stage
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 52b07ceb2a4df9b0beab88820a46957457d9abb7
   - id: R-3
     kind: functional
     text: WHEN items are waiting for what a later stage asks, THE SYSTEM SHALL report separately, per project and stage, how many items lack how many things at the stage each reaches next, as counts that are not warnings and do not change doctor's exit status
@@ -118,4 +119,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887291018Z
-updated_at: 2026-11-06T13:46:41.465969555Z
+updated_at: 2026-11-06T13:46:41.563026733Z

@@ -127,7 +127,8 @@ definition:
     tests:
     - name: local_mode::signoff_release_says_the_item_waits_for_the_cut
       kind: integration
-      state: red
+      state: green
+      checked_rev: f6601c5b260230ef5f5b18a7651f843f1ece7d1a
   - id: R-9
     kind: functional
     text: THE SYSTEM SHALL describe in the TOGAF, agile and Scrum guides, the processes page and the skill that a sign-off or the last task leaves a planned item in place and that the cut moves it to its end status
@@ -158,4 +159,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887135337Z
-updated_at: 2026-11-06T12:46:36.997070199Z
+updated_at: 2026-11-06T14:03:43.389519057Z

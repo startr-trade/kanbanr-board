@@ -165,7 +165,8 @@ definition:
       checked_rev: 69a5e20177be3ca13bc21c8b686d8615ee20c6cf
     - name: local_mode::release_remove_deletes_an_empty_release
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 69a5e20177be3ca13bc21c8b686d8615ee20c6cf
   - id: R-11
     kind: functional
     text: WHEN the Releases page lists a release that can be removed, THE SYSTEM SHALL offer removing it, and the page SHALL not offer it for a release that cannot
@@ -214,4 +215,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887200543Z
-updated_at: 2026-11-06T12:42:28.494262431Z
+updated_at: 2026-11-06T12:42:28.670099498Z

@@ -113,7 +113,8 @@ definition:
     tests:
     - name: releasegates::tests::a_stage_asking_and_doing_nothing_is_inert
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 1138833941f4
     - name: local_mode::config_release_stage_warns_about_a_stage_that_does_nothing
       kind: integration
       state: planned
@@ -123,7 +124,8 @@ definition:
     tests:
     - name: releasegates::tests::the_stage_view_marks_an_inert_stage
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: "manual: on a board with the four old stages open Releases and see that promoting to test says nothing happens"
       kind: manual
       state: planned
@@ -157,4 +159,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887157002Z
-updated_at: 2026-11-06T15:34:29.941299929Z
+updated_at: 2026-11-06T15:34:45.748791127Z

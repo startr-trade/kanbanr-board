@@ -13,5 +13,101 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: One way to take decisions, on the monitor's Review and Releases pages, with Claude saying what is waiting there and never recording a verdict itself, plan mode kept for setup and process changes, and progress reported as changes rather than events, for the person working a project through Claude, so that decisions are neither interrupted nor taken for them and the conversation stays readable while agents build
+  goals:
+  - G-3
+  - G-5
+  zachman:
+    what: The skill's rules for decisions, plan mode, progress reports and rework; a monitor status check; the PreToolUse guard on verdict commands; the build-scope check for open tasks
+    how: The skill sends every verdict to the Review or Releases page and names what is waiting there; `kanbanr open --check` tells Claude whether a monitor with writes is up; the existing Bash guard refuses approve, ratify, sign-off, withdrawal, ADR verdicts, release promotion, the cut and after-tag stage confirmations run by Claude; a build scope is refused while its item has no open task
+    where: skill/kanbanr/SKILL.md; api/crates/kanbanr-cli/src/main.rs (open, git guard), api/crates/kanbanr-core/src/agentscope.rs; docs/src/guides/*-with-claude.md, docs/src/using/with-claude.md
+    when: Whenever a decision is due, Claude considers plan mode, a background agent or monitor reports progress, or rework starts on an item
+    who: The person who decides; Claude as coordinator; build agents
+    why: In the TOGAF walkthrough decisions arrived three ways, six were rejected or interrupted, plan mode paused a build agent, an approval Claude tried to record was refused midway, status lines repeated 'already reported', and rework ran with no tasks on the board (G-3, G-5)
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a verdict is due (an approval, ratification, sign-off or its withdrawal, an ADR acceptance or rejection, a release promotion or cut, or the confirmation of a stage after the tag), THE SYSTEM SHALL have the skill direct Claude to send it to the Review or Releases page and say in one message what is waiting there, with the page's address, and SHALL NOT have Claude ask for the verdict in a plan or a question
+    tests:
+    - name: skill::tests::skill_sends_decisions_to_the_monitor
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: IF no monitor with writes is running when a verdict is due, THEN THE SYSTEM SHALL have the skill direct Claude to offer to start one with `kanbanr review --ui` in the background, or name the command the person can run in their own terminal, and SHALL NOT have Claude record the verdict
+    tests:
+    - name: skill::tests::skill_sends_decisions_to_the_monitor
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN `kanbanr open --check` is run, THE SYSTEM SHALL report, without opening a browser, the monitor's address, whether it is up, whether it accepts writes, and the Review and Releases page addresses for the project, as text or with --json
+    tests:
+    - name: tests::monitor_status_reads_writes_from_meta
+      kind: unit
+      state: planned
+    - name: local_mode::open_check_reports_a_monitor_that_is_down
+      kind: integration
+      state: planned
+  - id: R-4
+    kind: functional
+    text: IF Claude runs a command that records or withdraws a verdict (`kanbanr approve`, `ratify`, `unapprove`, `signoff` given or withdrawn, `adr accept`, `adr reject`, `release promote` without --plan, `release cut`, and the confirmation of a stage after the tag) in a folder that keeps a board, THEN THE SYSTEM SHALL refuse it before it runs and name the page where the person decides
+    tests:
+    - name: tests::the_guard_refuses_a_verdict_claude_would_record
+      kind: unit
+      state: planned
+    - name: local_mode::the_git_guard_refuses_claude_recording_a_verdict
+      kind: integration
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN Claude runs a kanbanr command that is not a verdict (`kanbanr review --pending`, `release promote --plan`, `signoff --help`, `sprint close`, `release plan`), THE SYSTEM SHALL let it run
+    tests:
+    - name: tests::the_guard_refuses_a_verdict_claude_would_record
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN Claude would enter plan mode, THE SYSTEM SHALL have the skill limit it to the setup interview and to designing or changing the process, and forbid it while a sub-agent is running
+    tests:
+    - name: skill::tests::skill_keeps_plan_mode_for_setup_and_process
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN a background agent, build or monitor reports, THE SYSTEM SHALL have the skill direct Claude to tell the person only what changed (a task landed, a failure, a stall, a decision waiting) and to send no message for a report that repeats one already given
+    tests:
+    - name: skill::tests::skill_reports_changes_not_events
+      kind: unit
+      state: planned
+  - id: R-8
+    kind: functional
+    text: WHEN rework starts on an item, THE SYSTEM SHALL have the skill direct Claude to add it to the item's todo-list before anyone works on it
+    tests:
+    - name: skill::tests::skill_adds_rework_before_starting_it
+      kind: unit
+      state: planned
+  - id: R-9
+    kind: functional
+    text: IF a build scope is issued for an item with no task that is not completed, THEN THE SYSTEM SHALL refuse it, saying to add the work as tasks first
+    tests:
+    - name: agentscope::tests::a_build_scope_needs_an_open_task
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: functional
+    text: WHEN a guide for working with Claude explains how decisions are taken, THE SYSTEM SHALL say they are taken on the Review and Releases pages, that Claude says what is waiting there, and that Claude never records one
+    tests:
+    - name: "manual: every *-with-claude.md guide and docs/src/using/with-claude.md describe decisions on the pages, and none says Claude may ask for a verdict in a question or a plan"
+      kind: manual
+      state: planned
+  - id: R-11
+    kind: functional
+    text: WHEN the person works a TOGAF item from definition to release through Claude with the monitor open, THE SYSTEM SHALL take every verdict on the pages, with no plan mode and no verdict question from Claude
+    tests:
+    - name: "manual: walk one item through the TOGAF guide with the monitor on writes; count verdicts taken in the conversation (expect 0) and plan-mode entries (expect 0)"
+      kind: manual
+      state: planned
 created_at: 2026-11-05T16:29:53.887247703Z
-updated_at: 2026-11-05T16:29:54.499351522Z
+updated_at: 2026-11-06T02:44:31.8038902Z

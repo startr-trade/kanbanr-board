@@ -74,7 +74,8 @@ definition:
     tests:
     - name: tests::monitor_status_reads_writes_from_meta
       kind: unit
-      state: planned
+      state: green
+      checked_rev: b948f49de1e781266a9be2460bdac0bcdc768976
     - name: local_mode::open_check_reports_a_monitor_that_is_down
       kind: integration
       state: planned
@@ -159,4 +160,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887247703Z
-updated_at: 2026-11-06T12:53:55.432894823Z
+updated_at: 2026-11-06T12:53:55.566528793Z

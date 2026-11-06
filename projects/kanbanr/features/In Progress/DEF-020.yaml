@@ -34,7 +34,8 @@ todo_lists:
     changed_at: 2026-11-06T12:51:54.430366013Z
   - key: T5
     text: "T5: Manual R-5 on a TOGAF board; record the test result"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-06T13:09:25.483909705Z
   created_at: 2026-11-06T02:44:54.59950905Z
 definition:
   statement: A board card whose next-stage counts match `kanbanr check`, and that names what is next and who it waits on, for the person reading the board, so that the monitor is never read as wrong
@@ -122,4 +123,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.88727197Z
-updated_at: 2026-11-06T12:52:03.650160306Z
+updated_at: 2026-11-06T13:09:25.484112528Z

@@ -63,7 +63,8 @@ definition:
       checked_rev: 82374041703dfa60fabba290b25daa44e49b9ab8
     - name: local_mode::releases_on_gives_candidate_main_and_tag
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 9b2417439952e60be8af9248ea28165daca3ab02
   - id: R-2
     kind: functional
     text: WHERE a project's cadence says has_ci, THE SYSTEM SHALL have the recommended tag stage also require gate_passed with ci as the commit gate, and WHERE it does not, THE SYSTEM SHALL have tag require only main at the release and pushed; WHEN has_ci is set later on a board whose stages are still exactly the recommended ones, THE SYSTEM SHALL add that requirement, and on any other board SHALL change no gate and say which command adds it
@@ -160,4 +161,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887157002Z
-updated_at: 2026-11-06T15:35:40.307092339Z
+updated_at: 2026-11-06T15:37:07.374118477Z

@@ -63,8 +63,8 @@ definition:
       checked_rev: de575cb44e0fafcf1a4d89e4c1b00d911e75653e
     - name: releases::tests::items_merged_refuses_an_item_still_in_implementation
       kind: unit
-      state: red
-      checked_rev: 1138833941f4
+      state: green
+      checked_rev: de575cb44e0fafcf1a4d89e4c1b00d911e75653e
     - name: releases::tests::items_merged_ignores_an_item_in_a_no_op_status
       kind: unit
       state: green
@@ -161,4 +161,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.88718073Z
-updated_at: 2026-11-06T14:03:56.980667365Z
+updated_at: 2026-11-06T14:03:57.073213447Z

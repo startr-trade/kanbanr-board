@@ -110,7 +110,8 @@ definition:
     tests:
     - name: local_mode::gate_record_refuses_a_pass_on_a_dirty_tree
       kind: integration
-      state: planned
+      state: green
+      checked_rev: d1f6da725469a7dfd5e5e929f6e5eeb4158bb33d
   - id: R-6
     kind: functional
     text: WHERE no stage requires gate_passed and commit_gates is empty, THE SYSTEM SHALL behave as it did before gates existed
@@ -176,4 +177,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243206716Z
-updated_at: 2026-11-06T13:08:23.40419363Z
+updated_at: 2026-11-06T13:08:23.524958152Z

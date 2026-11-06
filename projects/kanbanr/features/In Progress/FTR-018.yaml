@@ -100,7 +100,8 @@ definition:
     tests:
     - name: models::tests::changing_or_removing_an_approved_part_lapses
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 3279f90c316b7cd44acf7946ec27f9016878b4b9
     - name: approval_is_pinned_to_content_and_lapses_when_the_definition_changes
       kind: unit
       state: planned
@@ -211,4 +212,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887081393Z
-updated_at: 2026-11-06T14:06:14.019686672Z
+updated_at: 2026-11-06T14:06:14.106617109Z

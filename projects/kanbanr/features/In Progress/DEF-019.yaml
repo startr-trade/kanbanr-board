@@ -77,7 +77,8 @@ definition:
     tests:
     - name: tests::the_cut_moves_an_item_that_waited_for_it
       kind: unit
-      state: red
+      state: green
+      checked_rev: 57efe19381ddeb5efc4f3d49384eca44021dce36
   - id: R-4
     kind: functional
     text: WHERE a project has releases switched off, or an item is planned into no release or into a release already cut, THE SYSTEM SHALL finish the item on its last task or sign-off as before
@@ -150,4 +151,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887135337Z
-updated_at: 2026-11-06T12:36:01.567576191Z
+updated_at: 2026-11-06T12:36:01.662016818Z

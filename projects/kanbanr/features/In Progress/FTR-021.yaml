@@ -129,7 +129,8 @@ definition:
       checked_rev: de575cb44e0fafcf1a4d89e4c1b00d911e75653e
     - name: releasegates::tests::after_survives_a_round_trip_through_an_older_gate
       kind: unit
-      state: planned
+      state: green
+      checked_rev: de575cb44e0fafcf1a4d89e4c1b00d911e75653e
   - id: R-7
     kind: functional
     text: WHEN the Releases page shows what a promotion lacks, THE SYSTEM SHALL list an unmet items_merged or after condition, with its fix, even where the monitor has no code repository
@@ -167,4 +168,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.88718073Z
-updated_at: 2026-11-06T14:03:57.898212736Z
+updated_at: 2026-11-06T14:03:57.992142421Z

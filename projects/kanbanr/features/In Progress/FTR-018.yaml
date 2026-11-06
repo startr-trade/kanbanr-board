@@ -124,7 +124,8 @@ definition:
     tests:
     - name: readiness::tests::an_extended_approval_passes_a_gate_before_build
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 3279f90c316b7cd44acf7946ec27f9016878b4b9
   - id: R-6
     kind: functional
     text: WHEN an item enters the build stage or a later one with an extended approval, THE SYSTEM SHALL accept it only where that stage's gate also asks for a sign-off, and otherwise SHALL refuse the move, naming the additions and asking for the approval again
@@ -214,4 +215,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887081393Z
-updated_at: 2026-11-06T14:06:14.365801826Z
+updated_at: 2026-11-06T14:06:14.45416078Z

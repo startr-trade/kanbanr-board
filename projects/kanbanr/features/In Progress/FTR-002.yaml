@@ -98,7 +98,8 @@ definition:
     tests:
     - name: test_ci_local.RecordsItsVerdict
       kind: unit
-      state: planned
+      state: green
+      checked_rev: d1f6da725469a7dfd5e5e929f6e5eeb4158bb33d
     - name: test_ci_local.NoPassForADirtyTree
       kind: unit
       state: planned
@@ -174,4 +175,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243206716Z
-updated_at: 2026-11-06T13:08:23.127638023Z
+updated_at: 2026-11-06T13:08:23.256608777Z

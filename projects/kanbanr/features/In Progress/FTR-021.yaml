@@ -84,7 +84,7 @@ definition:
     - name: releases::tests::moving_back_to_a_stage_is_not_entering_it
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: de575cb44e0fafcf1a4d89e4c1b00d911e75653e
   - id: R-3
     kind: functional
     text: WHEN a promotion is planned, THE SYSTEM SHALL show items_merged and each after stage as conditions with whether they hold, what was found and what to do, without reading the code repository
@@ -163,4 +163,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.88718073Z
-updated_at: 2026-11-06T14:03:57.346692101Z
+updated_at: 2026-11-06T14:03:57.436694474Z

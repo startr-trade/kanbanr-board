@@ -122,7 +122,8 @@ definition:
     tests:
     - name: skill::tests::skill_adds_rework_before_starting_it
       kind: unit
-      state: planned
+      state: green
+      checked_rev: b948f49de1e781266a9be2460bdac0bcdc768976
   - id: R-9
     kind: functional
     text: IF a build scope is issued for an item with no task that is not completed, THEN THE SYSTEM SHALL refuse it, saying to add the work as tasks first
@@ -166,4 +167,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887247703Z
-updated_at: 2026-11-06T12:53:56.501018046Z
+updated_at: 2026-11-06T12:53:56.667066963Z

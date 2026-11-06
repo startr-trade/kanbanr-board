@@ -138,7 +138,8 @@ definition:
       checked_rev: f24e539f11ab74b7232d904c34dcd57131ec3cae
     - name: library::tests::diff_names_a_changed_path
       kind: unit
-      state: planned
+      state: green
+      checked_rev: f24e539f11ab74b7232d904c34dcd57131ec3cae
   - id: R-9
     kind: functional
     text: WHEN a chore reaches the stage that asks for a release sign-off or an approval, THE SYSTEM SHALL still require that sign-off or approval from the user and SHALL NOT let Claude record it
@@ -189,4 +190,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887114791Z
-updated_at: 2026-11-06T13:11:51.682188677Z
+updated_at: 2026-11-06T13:11:51.767329853Z

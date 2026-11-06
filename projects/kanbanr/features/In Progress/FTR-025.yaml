@@ -70,7 +70,7 @@ definition:
     - name: library::tests::drift_ignores_a_cadence_the_process_leaves_to_the_project
       kind: unit
       state: green
-      checked_rev: 21b6bea930d7e2c1e232f5f7873930d38221bfcd
+      checked_rev: e93766120001344548e5fba47814f7c1f9a54de7
   - id: R-3
     kind: functional
     text: WHEN the same project's gates, statuses or transitions differ from its process, THE SYSTEM SHALL still report the workflow as edited, whatever its cadence
@@ -130,4 +130,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887310092Z
-updated_at: 2026-11-06T15:02:19.819032378Z
+updated_at: 2026-11-06T15:02:19.985117938Z

@@ -95,7 +95,8 @@ definition:
       checked_rev: de575cb44e0fafcf1a4d89e4c1b00d911e75653e
     - name: local_mode::release_promote_plan_names_the_unmerged_items
       kind: integration
-      state: planned
+      state: green
+      checked_rev: de575cb44e0fafcf1a4d89e4c1b00d911e75653e
   - id: R-4
     kind: functional
     text: IF a release stage names in after a stage that is not one of the project's, or is not earlier than itself, or requires a check this version does not know, THEN THE SYSTEM SHALL refuse the configuration and say why
@@ -163,4 +164,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.88718073Z
-updated_at: 2026-11-06T14:03:57.526775235Z
+updated_at: 2026-11-06T14:03:57.618016102Z

@@ -64,7 +64,7 @@ definition:
     - name: gates::tests::a_result_is_kept_beside_earlier_ones
       kind: unit
       state: green
-      checked_rev: d1f6da725469a7dfd5e5e929f6e5eeb4158bb33d
+      checked_rev: 1138833941f4
     - name: local_mode::gate_record_writes_a_result_and_gate_list_shows_it
       kind: integration
       state: green
@@ -76,7 +76,7 @@ definition:
     - name: gates::tests::newest_result_for_the_commit_decides
       kind: unit
       state: green
-      checked_rev: d1f6da725469a7dfd5e5e929f6e5eeb4158bb33d
+      checked_rev: 1138833941f4
     - name: releases::tests::gate_passed_holds_on_a_recorded_pass
       kind: unit
       state: green
@@ -123,7 +123,7 @@ definition:
     tests:
     - name: releases::tests::no_gate_required_changes_nothing
       kind: unit
-      state: green
+      state: red
       checked_rev: 1138833941f4
   - id: R-7
     kind: functional
@@ -185,4 +185,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243206716Z
-updated_at: 2026-11-06T14:28:48.695081373Z
+updated_at: 2026-11-06T15:31:30.73638736Z

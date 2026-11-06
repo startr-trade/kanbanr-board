@@ -52,7 +52,8 @@ definition:
     tests:
     - name: readiness::tests::card_next_stage_counts_match_check
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: web::card_counts_match_check
       kind: unit
       state: red
@@ -63,7 +64,8 @@ definition:
     tests:
     - name: readiness::tests::card_marks_the_immediate_next_stage
       kind: unit
-      state: red
+      state: green
+      checked_rev: 1138833941f4
     - name: web::card_names_only_the_immediate_stage
       kind: unit
       state: red
@@ -73,7 +75,8 @@ definition:
     tests:
     - name: readiness::tests::card_counts_what_is_the_users
       kind: unit
-      state: red
+      state: green
+      checked_rev: 1138833941f4
     - name: web::card_says_who_it_waits_on
       kind: unit
       state: red
@@ -112,4 +115,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.88727197Z
-updated_at: 2026-11-06T11:45:16.640121089Z
+updated_at: 2026-11-06T12:06:31.397093742Z

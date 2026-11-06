@@ -138,7 +138,7 @@ definition:
     - name: sprints::tests::an_edit_with_bad_dates_changes_nothing
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 69a5e20177be3ca13bc21c8b686d8615ee20c6cf
   - id: R-9
     kind: functional
     text: WHEN a planned sprint holds no item, THE SYSTEM SHALL remove it on request, and WHEN it is started, closed or holds an item, THE SYSTEM SHALL refuse and name why (listing the items it holds)
@@ -212,4 +212,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887200543Z
-updated_at: 2026-11-06T12:42:27.675453456Z
+updated_at: 2026-11-06T12:42:27.859298753Z

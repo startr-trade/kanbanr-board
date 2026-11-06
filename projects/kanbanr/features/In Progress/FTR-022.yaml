@@ -87,7 +87,8 @@ definition:
     tests:
     - name: local_mode::where_names_the_questions_setup_must_ask
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 69a5e20177be3ca13bc21c8b686d8615ee20c6cf
   - id: R-4
     kind: functional
     text: WHEN setup reaches the charter, THE SYSTEM SHALL have Claude draft it from the repository, show it as a draft, and ask for one confirmation of the whole, and the charter SHALL be adopted only on that confirmation
@@ -208,4 +209,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887200543Z
-updated_at: 2026-11-06T12:42:26.826306212Z
+updated_at: 2026-11-06T12:42:26.932818136Z

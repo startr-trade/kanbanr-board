@@ -65,7 +65,8 @@ definition:
     tests:
     - name: tests::finishing_the_last_task_of_a_planned_item_waits_for_the_cut
       kind: unit
-      state: red
+      state: green
+      checked_rev: 57efe19381ddeb5efc4f3d49384eca44021dce36
     - name: tests::a_batch_that_ticks_the_last_task_waits_for_the_cut
       kind: unit
       state: red
@@ -148,4 +149,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887135337Z
-updated_at: 2026-11-06T12:36:01.369644201Z
+updated_at: 2026-11-06T12:36:01.472976368Z

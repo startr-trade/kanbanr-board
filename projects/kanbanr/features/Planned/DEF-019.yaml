@@ -13,5 +13,93 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: An item planned into a release that has not been cut stays where it is, however its last task or sign-off arrives, for the developer reading the board so that Operations ("Released and running") is never shown before anything has shipped
+  goals:
+  - G-1
+  - G-0
+  zachman:
+    what: The auto-advance step run after a task write or a sign-off (Store::auto_advance_on), the release an item is planned into, and the TOGAF preset's transitions
+    how: auto_advance_on holds an item back from its end status while the release it is planned into is not shipped; the cut alone moves it (releases::cut, ship_to). The TOGAF preset loses its direct Implementation to Operations edge
+    where: "api/crates/kanbanr-core: store.rs, readiness.rs (Context), graph.rs, presets/togaf.yaml; docs/src/guides/*; skill/kanbanr/SKILL.md"
+    when: Whenever the last task of an item is completed or a sign-off is recorded on an item whose tasks are all done, on a project with releases switched on
+    who: The developer who signs off `release` and later cuts the release, and Claude reading the board
+    why: On the first TOGAF walkthrough a `release` sign-off moved finished items to Operations 28 minutes before the cut, so the board said "Released and running" about work that had not shipped
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a sign-off is recorded on an item whose tasks are all done and that is planned into a release which has not been cut, THE SYSTEM SHALL leave the item in its status, in every process, and report that it waits for the cut of that release
+    tests:
+    - name: tests::signing_off_a_planned_item_waits_for_the_cut
+      kind: unit
+      state: red
+    violates: FEAT-204/R-1
+  - id: R-2
+    kind: functional
+    text: WHEN the last open task of an item planned into a release that has not been cut is completed, singly or in a batch, THE SYSTEM SHALL leave the item in its status and report that it waits for the cut
+    tests:
+    - name: tests::finishing_the_last_task_of_a_planned_item_waits_for_the_cut
+      kind: unit
+      state: red
+    - name: tests::a_batch_that_ticks_the_last_task_waits_for_the_cut
+      kind: unit
+      state: red
+  - id: R-3
+    kind: functional
+    text: WHEN a release is cut, THE SYSTEM SHALL move each planned item whose work is done and whose end gate holds to its end status, including an item that waited for the cut
+    tests:
+    - name: tests::the_cut_moves_an_item_that_waited_for_it
+      kind: unit
+      state: red
+  - id: R-4
+    kind: functional
+    text: WHERE a project has releases switched off, or an item is planned into no release or into a release already cut, THE SYSTEM SHALL finish the item on its last task or sign-off as before
+    tests:
+    - name: tests::an_item_in_no_release_still_finishes_on_its_last_task
+      kind: unit
+      state: planned
+    - name: tests::auto_advance_respects_the_gate
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: IF a person moves an item planned into a release that has not been cut to an end status, by move, finish, a batch or the monitor, and gives no reason, THEN THE SYSTEM SHALL refuse and say how to proceed; WHEN a reason is given, THE SYSTEM SHALL make the move and keep the reason on the item
+    tests:
+    - name: tests::a_planned_item_cannot_be_moved_to_its_end_without_a_reason
+      kind: unit
+      state: red
+    - name: tests::a_reason_lets_a_person_move_it_and_stays_on_the_item
+      kind: unit
+      state: red
+  - id: R-6
+    kind: functional
+    text: WHEN a release is cut, THE SYSTEM SHALL move its planned items to their end status without asking for a reason
+    tests:
+    - name: tests::the_cut_moves_a_held_item_without_a_reason
+      kind: unit
+      state: red
+  - id: R-7
+    kind: functional
+    text: WHERE the TOGAF process is used, THE SYSTEM SHALL offer no move from Implementation straight to Operations, so that an item passes Migration, where its branch is merged and its docs sign-off is asked
+    tests:
+    - name: config::tests::togaf_has_no_edge_from_implementation_to_operations
+      kind: unit
+      state: red
+  - id: R-8
+    kind: functional
+    text: WHEN an item is held for the cut, THE SYSTEM SHALL name the release and the end status in the held reason shown by the CLI after `task` and `signoff`, in the same words every surface uses
+    tests:
+    - name: local_mode::signoff_release_says_the_item_waits_for_the_cut
+      kind: integration
+      state: red
+  - id: R-9
+    kind: functional
+    text: THE SYSTEM SHALL describe in the TOGAF, agile and Scrum guides, the processes page and the skill that a sign-off or the last task leaves a planned item in place and that the cut moves it to its end status
+    tests:
+    - name: "manual: read the Sign off release rows and the Operations paragraph of togaf-with-claude.md and togaf-cli.md; neither says the sign-off moves the item"
+      kind: manual
+      state: planned
+  affects_docs:
+  - design/data-flow.md
 created_at: 2026-11-05T16:29:53.887135337Z
-updated_at: 2026-11-05T16:29:54.226247486Z
+updated_at: 2026-11-06T02:44:32.435283283Z

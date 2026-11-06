@@ -12,7 +12,38 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: "v0.6.0 build: the Design's implementation tasks"
+  tasks:
+  - key: T1
+    text: "T1: sprint edit"
+    state: NotStarted
+  - key: T2
+    text: "T2: sprint remove"
+    state: NotStarted
+  - key: T3
+    text: "T3: release remove"
+    state: NotStarted
+  - key: T4
+    text: "T4: routes and spec"
+    state: NotStarted
+  - key: T5
+    text: "T5: CLI"
+    state: NotStarted
+  - key: T6
+    text: "T6: setup questions"
+    state: NotStarted
+  - key: T7
+    text: "T7: skill"
+    state: NotStarted
+  - key: T8
+    text: "T8: web"
+    state: NotStarted
+  - key: T9
+    text: "T9: guides and changelog"
+    state: NotStarted
+  created_at: 2026-11-06T02:44:57.221700334Z
 definition:
   statement: Setup that asks only what it cannot read or default and creates no sprint or release before you need one, a sprint that can be edited while unstarted, and removal of an empty unstarted sprint or release, for a developer starting a project with Claude so that the first real request does not leave an empty sprint or release behind
   goals:
@@ -147,4 +178,4 @@ definition:
   - src/reference/openapi.json.md
   - src/project/changelog.md
 created_at: 2026-11-05T16:29:53.887200543Z
-updated_at: 2026-11-06T02:44:57.053924941Z
+updated_at: 2026-11-06T02:44:57.221732903Z

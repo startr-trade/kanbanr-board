@@ -68,7 +68,7 @@ definition:
     - name: releases::tests::items_merged_ignores_an_item_in_a_no_op_status
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: de575cb44e0fafcf1a4d89e4c1b00d911e75653e
   - id: R-2
     kind: functional
     text: WHERE a release stage lists earlier stages in after, WHEN a release is promoted into or past it, THE SYSTEM SHALL require the release's stage history to show a forward move into each listed stage, and otherwise refuse, naming the stage not entered and the promotion that enters it
@@ -161,4 +161,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.88718073Z
-updated_at: 2026-11-06T14:03:57.073213447Z
+updated_at: 2026-11-06T14:03:57.165216945Z

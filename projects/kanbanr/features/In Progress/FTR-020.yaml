@@ -92,7 +92,7 @@ definition:
     - name: config::tests::cadence_write_on_a_board_with_releases_already_on_adds_nothing
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 82374041703dfa60fabba290b25daa44e49b9ab8
   - id: R-4
     kind: functional
     text: WHEN a project's release stages are changed to a list different from the recommended three, while its stage gates are still exactly the recommended ones, THE SYSTEM SHALL drop those untouched gates and take the defaults for the new stages instead of refusing the change
@@ -155,4 +155,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887157002Z
-updated_at: 2026-11-06T15:34:12.998187154Z
+updated_at: 2026-11-06T15:34:13.096754166Z

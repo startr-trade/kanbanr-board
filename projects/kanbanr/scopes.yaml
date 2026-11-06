@@ -880,3 +880,18 @@
   revoked_at: 2026-11-06T19:24:54.785743163Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-055
+  role: build
+  item: FTR-021
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/FTR-021-a-release-stage-can-require-merged-items
+  base: f5c1726500396017531776c56f057a88db1ebb01
+  issued_by: Venkatraman B
+  issued_at: 2026-11-06T19:25:12.201138411Z
+  expires_at: 2026-11-07T03:25:12.201138411Z
+  note: FTR-021 T4 on FTR-020
+  worktree: .claude/worktrees/ftr-021
+  claimed_at: 2026-11-06T19:25:12.201138411Z

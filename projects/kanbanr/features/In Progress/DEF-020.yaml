@@ -56,7 +56,8 @@ definition:
       checked_rev: 8096453621dcceb97419186c51cee19a3b6c3ddd
     - name: web::card_counts_match_check
       kind: unit
-      state: red
+      state: green
+      checked_rev: 8096453621dcceb97419186c51cee19a3b6c3ddd
     violates: FEAT-205/R-2
   - id: R-2
     kind: functional
@@ -115,4 +116,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.88727197Z
-updated_at: 2026-11-06T12:51:53.39831236Z
+updated_at: 2026-11-06T12:51:53.481101962Z

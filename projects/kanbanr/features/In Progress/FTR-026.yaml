@@ -107,7 +107,8 @@ definition:
     tests:
     - name: releases::tests::a_red_tag_result_withholds_the_next_stage
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 609b06a012f9311359b55455b5da6678bd21e03e
     - name: "manual: record a failed result for the tag, see Run again and Start a patch release and no confirm button; record a passed one and see the confirm button"
       kind: manual
       state: planned
@@ -179,4 +180,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-06T02:44:22.337350976Z
-updated_at: 2026-11-06T15:21:04.547983164Z
+updated_at: 2026-11-06T15:21:04.77236331Z

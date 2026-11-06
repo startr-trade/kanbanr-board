@@ -13,5 +13,138 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Setup that asks only what it cannot read or default and creates no sprint or release before you need one, a sprint that can be edited while unstarted, and removal of an empty unstarted sprint or release, for a developer starting a project with Claude so that the first real request does not leave an empty sprint or release behind
+  goals:
+  - G-5
+  - G-1
+  zachman:
+    what: Sprint fields (name, goal, dates, capacity) editable while the sprint is planned; an empty planned sprint or release removable; the setup interview's cadence step
+    how: sprints::edit and sprints::remove, releases::remove, routes and CLI commands for them; the setup question and plan in the skill stop creating a sprint and a release
+    where: kanbanr-core (sprints.rs, releases.rs, dispatch.rs, project.rs setup_questions, openapi.rs), kanbanr-cli (sprint and release commands), skill/kanbanr/SKILL.md, the monitor's Releases page, the process guides
+    when: At setup; whenever a planned sprint's plan changes or one was created by mistake
+    who: A developer setting up a kanbanr project, and the Claude working with them
+    why: A walkthrough's setup asked about 20 questions and made a sprint and release; the next request made another of each because a sprint could not be changed, leaving an empty sprint with overlapping dates and an empty v0.1.0 behind a shipped v1.0.0
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a setup is planned, THE SYSTEM SHALL ask sprints and releases as one question with no follow-up details, and its plan SHALL contain no `sprint add`, no `release add` and no sprint length, rhythm or first version
+    tests:
+    - name: local_mode::setup_cadence_question_asks_no_details
+      kind: integration
+      state: planned
+    - name: skill_setup_plan_creates_no_sprint_or_release
+      kind: manual
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a setup runs in a folder whose README or manifests give a project name and a description, THE SYSTEM SHALL use them and ask only when they are missing or unclear
+    tests:
+    - name: local_mode::where_json_offers_name_and_description_from_the_repository
+      kind: integration
+      state: planned
+    - name: skill_setup_reads_name_and_description_before_asking
+      kind: manual
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN setup needs a commit identity for the board and the repository, THE SYSTEM SHALL ask for it once and apply it to both, never as two questions
+    tests:
+    - name: local_mode::where_names_the_questions_setup_must_ask
+      kind: integration
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN setup reaches the charter, THE SYSTEM SHALL have Claude draft it from the repository, show it as a draft, and ask for one confirmation of the whole, and the charter SHALL be adopted only on that confirmation
+    tests:
+    - name: skill_setup_charter_is_one_confirmation
+      kind: manual
+      state: planned
+    - name: local_mode::setup_asks_the_charter_as_one_confirmation
+      kind: integration
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN a setup is planned with releases on, THE SYSTEM SHALL ask once whether the project has CI and record the answer as `cadence.has_ci` (the flag defined in FTR-020; the name must match), and SHALL NOT ask it when releases are off
+    tests:
+    - name: local_mode::setup_asks_once_whether_the_project_has_ci
+      kind: integration
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN the user first asks to start a sprint or plan an item into a release and none is suitable, THE SYSTEM SHALL ask the sprint's goal and dates (or the release's version and target) at that moment, and only then create it
+    tests:
+    - name: skill_first_sprint_is_made_when_asked_for
+      kind: manual
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN a sprint is planned (not started) and an edit gives a new name, goal, start, length or end, or capacity, THE SYSTEM SHALL change those fields and nothing else
+    tests:
+    - name: sprints::tests::a_planned_sprint_can_be_edited
+      kind: unit
+      state: planned
+    - name: local_mode::sprint_edit_changes_a_planned_sprint
+      kind: integration
+      state: planned
+  - id: R-8
+    kind: functional
+    text: WHEN a sprint is active or closed, THE SYSTEM SHALL refuse an edit and say the sprint has started, and WHEN an edit gives a date that is not YYYY-MM-DD or an end before the start, THE SYSTEM SHALL refuse it and change nothing
+    tests:
+    - name: sprints::tests::a_started_sprint_refuses_edits
+      kind: unit
+      state: planned
+    - name: sprints::tests::an_edit_with_bad_dates_changes_nothing
+      kind: unit
+      state: planned
+  - id: R-9
+    kind: functional
+    text: WHEN a planned sprint holds no item, THE SYSTEM SHALL remove it on request, and WHEN it is started, closed or holds an item, THE SYSTEM SHALL refuse and name why (listing the items it holds)
+    tests:
+    - name: sprints::tests::an_empty_planned_sprint_can_be_removed
+      kind: unit
+      state: planned
+    - name: sprints::tests::a_sprint_with_items_or_a_start_is_not_removed
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: functional
+    text: WHEN a release is planned, has no stage, no branch, no patch and no item planned into it, THE SYSTEM SHALL remove it on request, and WHEN any of those holds, THE SYSTEM SHALL refuse and name which
+    tests:
+    - name: releases::tests::an_empty_unstarted_release_can_be_removed
+      kind: unit
+      state: planned
+    - name: releases::tests::a_release_with_items_a_stage_or_a_patch_is_not_removed
+      kind: unit
+      state: planned
+    - name: local_mode::release_remove_deletes_an_empty_release
+      kind: integration
+      state: planned
+  - id: R-11
+    kind: functional
+    text: WHEN the Releases page lists a release that can be removed, THE SYSTEM SHALL offer removing it, and the page SHALL not offer it for a release that cannot
+    tests:
+    - name: releases_page_offers_remove_only_for_an_empty_unstarted_release
+      kind: manual
+      state: planned
+  - id: R-12
+    kind: functional
+    text: WHEN an existing board has sprints or releases, THE SYSTEM SHALL read and write them exactly as before; the sprint and release files gain no new field
+    tests:
+    - name: sprints::tests::an_edit_keeps_unknown_fields_and_other_sprints
+      kind: unit
+      state: planned
+  affects_docs:
+  - design/data-model.md
+  - src/guides/togaf-with-claude.md
+  - src/guides/togaf-cli.md
+  - src/guides/scrum-with-claude.md
+  - src/guides/scrum-cli.md
+  - src/guides/agile-with-claude.md
+  - src/guides/agile-cli.md
+  - src/reference/cli.md
+  - src/reference/http-api.md
+  - src/reference/openapi.json.md
+  - src/project/changelog.md
 created_at: 2026-11-05T16:29:53.887200543Z
-updated_at: 2026-11-05T16:29:54.392753566Z
+updated_at: 2026-11-06T02:44:56.737858824Z

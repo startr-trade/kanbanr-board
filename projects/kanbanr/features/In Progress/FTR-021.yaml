@@ -117,7 +117,8 @@ definition:
     tests:
     - name: config::tests::the_recommended_candidate_requires_items_merged
       kind: unit
-      state: planned
+      state: green
+      checked_rev: e4c9800affa602fb899e99eb4b6f2ae23d954f5d
     - name: config::tests::existing_gates_gain_no_condition_by_reading
       kind: unit
       state: planned
@@ -170,4 +171,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.88718073Z
-updated_at: 2026-11-06T19:25:47.301505356Z
+updated_at: 2026-11-06T20:22:37.081104309Z

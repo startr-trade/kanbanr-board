@@ -1,6 +1,6 @@
 ---
 id: ADR-0017
-status: proposed
+status: accepted
 date: 2026-11-06
 deciders:
 - Venkatraman B
@@ -16,6 +16,7 @@ zachman:
 - what
 - when
 layer: logical
+decided: 2026-11-06
 ---
 
 # Shipping is recorded as the user's confirmation, and CI results as recorded facts

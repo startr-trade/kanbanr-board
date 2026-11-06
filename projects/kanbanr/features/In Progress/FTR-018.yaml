@@ -156,7 +156,8 @@ definition:
     tests:
     - name: models::tests::a_signoff_does_not_restore_a_lapsed_approval
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 3279f90c316b7cd44acf7946ec27f9016878b4b9
   - id: R-9
     kind: functional
     text: WHEN the review queue is read, THE SYSTEM SHALL list an item whose approval is extended and which is at or past its build stage, or whose next gate would refuse the additions, as 'added', with the parts added since the last decision
@@ -219,4 +220,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887081393Z
-updated_at: 2026-11-06T14:06:14.804352751Z
+updated_at: 2026-11-06T14:06:14.89397853Z

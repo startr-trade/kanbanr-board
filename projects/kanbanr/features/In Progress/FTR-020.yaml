@@ -113,8 +113,8 @@ definition:
     tests:
     - name: releasegates::tests::a_stage_asking_and_doing_nothing_is_inert
       kind: unit
-      state: red
-      checked_rev: 1138833941f4
+      state: green
+      checked_rev: 7681af6546150b12d8f714dfe2b2a9c86a241d7b
     - name: local_mode::config_release_stage_warns_about_a_stage_that_does_nothing
       kind: integration
       state: planned
@@ -159,4 +159,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887157002Z
-updated_at: 2026-11-06T15:34:45.748791127Z
+updated_at: 2026-11-06T15:35:33.048086988Z

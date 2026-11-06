@@ -13,5 +13,70 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Migration counts as done for a sprint in the built-in TOGAF process, and a project's own cadence no longer makes it a different process, for a developer who runs TOGAF with sprints and releases so that sprints close cleanly without changing the process
+  goals:
+  - G-5
+  - G-0
+  zachman:
+    what: "The togaf preset's Migration gate gains done: true; the drift comparison between a project's workflow and its process ignores a cadence the process leaves to the project"
+    how: Mark Migration as a done stage in presets/togaf.yaml (the gate field FEAT-137 added); compare a project against its process with the cadence it chose set aside, in library::drift
+    where: "kanbanr-core: presets/togaf.yaml, library.rs (drift), config.rs (Cadence), sprints.rs and releases.rs read counts_as_done unchanged"
+    when: When a TOGAF project with sprints and releases closes a sprint before its release is cut; whenever drift is read
+    who: A developer using TOGAF with sprints and releases, and the Claude working with them
+    why: Under TOGAF only Operations counts as done, so every such project had to change the process, and that change made it a custom process that gained versions
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the togaf process is applied, THE SYSTEM SHALL count an item at Migration as done for the sprint views, so a closing sprint does not carry it over
+    tests:
+    - name: config::tests::togaf_counts_migration_as_done
+      kind: unit
+      state: planned
+    - name: sprints::tests::a_togaf_item_at_migration_is_not_carried_over
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a project applied from a process that declares no sprints or releases switches them on, or names release stages, branches, gates or prepare steps, THE SYSTEM SHALL NOT report its workflow as edited
+    tests:
+    - name: library::tests::drift_ignores_a_cadence_the_process_leaves_to_the_project
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN the same project's gates, statuses or transitions differ from its process, THE SYSTEM SHALL still report the workflow as edited, whatever its cadence
+    tests:
+    - name: library::tests::drift_still_reports_a_gate_edit_when_cadence_is_on
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN a project applied from a process that declares its own cadence (scrum, agile, or a saved one) is compared with it, THE SYSTEM SHALL report exactly what it reported before, except that release stages, branches, git model, release gates and prepare steps are the project's own and are not an edit
+    tests:
+    - name: library::tests::drift_of_a_process_with_its_own_cadence_is_unchanged
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN a board applied the togaf process before this change, THE SYSTEM SHALL load and run it as it did, and report the new Migration setting only as a newer version of the process, never rewriting the board
+    tests:
+    - name: library::tests::an_older_togaf_project_sees_the_new_preset_as_newer_only
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN the TOGAF guides describe sprints and releases, THE SYSTEM SHALL not tell the reader to change the process to count Migration as done
+    tests:
+    - name: guides_have_no_migration_done_workaround
+      kind: manual
+      state: planned
+  affects_docs:
+  - design/process-as-configuration.md
+  - design/process-library.md
+  - src/guides/togaf-with-claude.md
+  - src/guides/togaf-cli.md
+  - src/using/processes.md
+  - src/project/changelog.md
 created_at: 2026-11-05T16:29:53.887310092Z
-updated_at: 2026-11-05T16:29:54.651379769Z
+updated_at: 2026-11-06T02:44:57.429018914Z

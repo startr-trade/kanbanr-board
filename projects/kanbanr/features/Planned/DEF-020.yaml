@@ -13,5 +13,63 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A board card whose next-stage counts match `kanbanr check`, and that names what is next and who it waits on, for the person reading the board, so that the monitor is never read as wrong
+  goals:
+  - G-1
+  - G-5
+  zachman:
+    what: The next-stage hint on board and milestone cards (web/src/cardText.ts, FeatureCard) and the readiness data behind it (readiness::NextStage, GET /projects/{p}/readiness)
+    how: The server marks which next stage is the immediate one and how many of its gaps are the user's (sign-offs and approval); the card counts every gap `kanbanr check` counts, shows only the immediate stage, and says whether it waits on the user or on Claude
+    where: api/crates/kanbanr-core/src/readiness.rs (NextStage, ProjectReadiness::load); web/src/cardText.ts, web/src/components/bits.tsx, web/src/types.ts, web/scripts/check-card-text.mjs
+    when: Whenever a board or milestone page is shown or refreshed by a live tick
+    who: The maintainer reading the board, and Claude reading the same readiness data
+    why: On 5 Nov 2026 a card said Migration needed 4 when `kanbanr check` showed 6, Operations 1 when it showed 2, and 'waiting for sign-off release' while nothing was waiting on the user; the card read as wrong
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a board card names what an item's next stage needs, THE SYSTEM SHALL count every gap `kanbanr check` lists for that stage, sign-offs included
+    tests:
+    - name: readiness::tests::card_next_stage_counts_match_check
+      kind: unit
+      state: planned
+    - name: web::card_counts_match_check
+      kind: unit
+      state: red
+    violates: FEAT-205/R-2
+  - id: R-2
+    kind: functional
+    text: WHEN a card names what is next, THE SYSTEM SHALL speak only of the stage the item reaches next in the workflow's order, the one the Review page asks sign-offs for, and not of stages it could skip to
+    tests:
+    - name: readiness::tests::card_marks_the_immediate_next_stage
+      kind: unit
+      state: red
+    - name: web::card_names_only_the_immediate_stage
+      kind: unit
+      state: red
+  - id: R-3
+    kind: functional
+    text: WHEN a card names what is next, THE SYSTEM SHALL say whether it waits on the user (a sign-off or an approval) or on Claude (everything else), and SHALL NOT say it waits for a sign-off while other requirements of that stage are unmet
+    tests:
+    - name: readiness::tests::card_counts_what_is_the_users
+      kind: unit
+      state: red
+    - name: web::card_says_who_it_waits_on
+      kind: unit
+      state: red
+  - id: R-4
+    kind: functional
+    text: WHEN readiness is read by a client written for the earlier answer, THE SYSTEM SHALL still return `missing`, `signoffs`, `tasks_open` and `ends` with their earlier meaning, adding fields only
+    tests:
+    - name: readiness::tests::next_stage_names_signoffs_and_open_tasks
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN the user opens the board for an item at Implementation with unmet requirements and a sign-off due at Migration, THE SYSTEM SHALL show the same count as `kanbanr check` for Migration and nothing for Operations
+    tests:
+    - name: "manual: the board card of a TOGAF item at Implementation agrees with kanbanr check"
+      kind: manual
+      state: planned
 created_at: 2026-11-05T16:29:53.88727197Z
-updated_at: 2026-11-05T16:29:54.549168287Z
+updated_at: 2026-11-06T02:44:54.020191833Z

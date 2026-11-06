@@ -117,7 +117,8 @@ definition:
     tests:
     - name: config::tests::togaf_has_no_edge_from_implementation_to_operations
       kind: unit
-      state: red
+      state: green
+      checked_rev: fbf466acf26ab51eca84f1bfac082723bf415bc3
   - id: R-8
     kind: functional
     text: WHEN an item is held for the cut, THE SYSTEM SHALL name the release and the end status in the held reason shown by the CLI after `task` and `signoff`, in the same words every surface uses
@@ -155,4 +156,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887135337Z
-updated_at: 2026-11-06T12:36:02.43789977Z
+updated_at: 2026-11-06T12:46:36.731233389Z

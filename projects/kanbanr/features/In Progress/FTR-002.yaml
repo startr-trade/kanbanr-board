@@ -41,7 +41,8 @@ todo_lists:
     state: NotStarted
   - key: T7
     text: "T7: tests::gate_text_names_no_ci_product; docs, skill, changelog"
-    state: NotStarted
+    state: Completed
+    changed_at: 2026-11-06T13:08:31.945364544Z
   created_at: 2026-11-06T02:44:53.80087324Z
 definition:
   statement: A release stage that requires a CI result recorded as passed on the exact commit, with the result recorded by a person (or by the local `make ci`) and never read from a server, for the developer cutting a release so that the tag is never made on a commit nobody has seen pass
@@ -184,4 +185,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243206716Z
-updated_at: 2026-11-06T13:08:31.813754698Z
+updated_at: 2026-11-06T13:08:31.945364544Z

@@ -13,5 +13,72 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A Review page whose request opens the board's repository once and finds each item's baseline once, for the maintainer whose board keeps growing, so that the page, `kanbanr check` and `doctor` stay fast on a board of thousands of commits
+  goals:
+  - G-5
+  - G-0
+  zachman:
+    what: The docs_updated check (readiness::docs_updated_gaps) and the git history it reads (git::doc_changed_since), as used by the review queue, check, doctor and card readiness
+    how: "One DocHistory per readiness Context: it opens the repository once, walks the history once into a list of (commit time, tree), and memoises each baseline tree, each doc's blob at that baseline and each doc's blob now; the answers are the same as the per-doc walk; the Review page settles live ticks before refetching"
+    where: api/crates/kanbanr-core/src/git.rs, readiness.rs, review.rs; web/src/live.ts, web/src/pages/ReviewPage.tsx
+    when: Whenever the review queue, check, doctor or board readiness is computed for an item whose next stage asks docs_updated
+    who: The maintainer with a long-lived board; the monitor, which repeats the request on every board change
+    why: On 5 Nov 2026 the Review request took 3.4 to 5.7 s on a board with 2,582 commits and 68 items naming docs (0.09 s on kanbanr's own board), and the monitor repeats it on every change
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the docs_updated check judges the docs an item declares, THE SYSTEM SHALL give the same answer for each doc as judging it alone against the newest commit at or before the time the item entered its stage
+    tests:
+    - name: git::tests::shared_history_gives_the_answers_of_the_single_doc_walk
+      kind: unit
+      state: planned
+    - name: git::tests::doc_changed_since_compares_with_the_commit_at_entry
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: nfr
+    text: WHEN one readiness evaluation judges any number of items and declared docs, THE SYSTEM SHALL open the board's repository at most once and walk its history at most once
+    tests:
+    - name: git::tests::shared_history_opens_the_repository_and_walks_once
+      kind: unit
+      state: planned
+    - name: readiness::tests::next_gates_for_many_items_share_one_history
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a board has no item that declares docs, or no gate asks for docs_updated, THE SYSTEM SHALL NOT open the repository or walk its history
+    tests:
+    - name: readiness::tests::no_declared_docs_reads_no_history
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: nfr
+    text: WHEN the review queue is requested on a generated board of 2,500 commits, 70 items naming docs and 470 doc references, THE SYSTEM SHALL answer in at most the budget recorded in this item's measurement, which is set from the 'before' measure at build time
+    tests:
+    - name: review::perf::review_on_a_board_with_many_commits_and_doc_refs
+      kind: integration
+      state: planned
+    - name: "manual: the Review request on a real board of 2,000 or more commits, before and after, recorded on the item"
+      kind: manual
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN the monitor receives several board changes in quick succession, THE SYSTEM SHALL refetch the review queue once after they settle, not once per change
+    tests:
+    - name: web::live_ticks_settle_before_refetch
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN check, doctor, the review queue and board readiness evaluate docs_updated, THE SYSTEM SHALL use the same check, so that they cannot give different answers
+    tests:
+    - name: readiness::tests::docs_updated_gate
+      kind: unit
+      state: planned
+    - name: affects_docs_unknown_and_undeclared_reported
+      kind: unit
+      state: planned
 created_at: 2026-11-05T17:18:32.876933814Z
-updated_at: 2026-11-05T17:18:33.412934872Z
+updated_at: 2026-11-06T02:44:55.472285041Z

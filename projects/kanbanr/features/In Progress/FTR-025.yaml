@@ -74,7 +74,8 @@ definition:
     tests:
     - name: library::tests::drift_still_reports_a_gate_edit_when_cadence_is_on
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 21b6bea930d7e2c1e232f5f7873930d38221bfcd
   - id: R-4
     kind: functional
     text: WHEN a project applied from a process that declares its own cadence (scrum, agile, or a saved one) is compared with it, THE SYSTEM SHALL report exactly what it reported before, except that release stages, branches, git model, release gates and prepare steps are the project's own and are not an edit
@@ -124,4 +125,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887310092Z
-updated_at: 2026-11-06T15:02:11.637403409Z
+updated_at: 2026-11-06T15:02:11.776375169Z

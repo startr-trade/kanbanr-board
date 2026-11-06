@@ -13,5 +13,63 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A doctor that warns only about what an item's current stage asks, and counts separately what later stages will ask, for the person running a healthy project, so that a warning always means something to fix now
+  goals:
+  - G-1
+  - G-5
+  zachman:
+    what: doctor's per-item gap warnings (doctor::scan_definitions, scan_declared_docs) and a new count of what later stages ask
+    how: Judge each live item against its current status's gate (requires and warns) instead of every forward stage; tally what the immediate next stage still lacks per stage into a separate list of counts, outside the warnings
+    where: api/crates/kanbanr-core/src/doctor.rs; api/crates/kanbanr-cli/src/main.rs (run_doctor); skill/kanbanr/SKILL.md; docs/src/using
+    when: Whenever `kanbanr doctor` runs or GET /projects/{p}/doctor is read
+    who: The maintainer running doctor, and Claude reading its output
+    why: On 5 Nov 2026 doctor showed 25 warnings on a healthy TOGAF run, most of them the next stage's requirements on items still at Vision; a warning that fires on everything trains the reader to skip it (lesson L-4, as in DEF-014)
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN doctor judges a live item in a project that declares its gates, THE SYSTEM SHALL warn only about what the gate of the item's current status requires, and what that gate warns about
+    tests:
+    - name: doctor_warns_only_about_the_current_stage
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN doctor judges a live item, THE SYSTEM SHALL NOT warn about what only a later stage asks, such as Who and Why for an item at Vision
+    tests:
+    - name: doctor_warns_only_about_the_current_stage
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN items are waiting for what a later stage asks, THE SYSTEM SHALL report separately, per project and stage, how many items lack how many things at the stage each reaches next, as counts that are not warnings and do not change doctor's exit status
+    tests:
+    - name: doctor_counts_what_the_next_stage_asks
+      kind: unit
+      state: planned
+    - name: doctor_ahead_counts_are_not_issues
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN an item met its current stage's gate and later stopped meeting it, such as an edit that removed a requirement or a doc declared for a gate asking docs_updated, THE SYSTEM SHALL still warn
+    tests:
+    - name: doctor_warns_when_the_current_stage_is_no_longer_met
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN a client reads the doctor report from an earlier release, THE SYSTEM SHALL return the same `issues` fields with the same meaning, and add the counts as a new field that is omitted when empty
+    tests:
+    - name: doctor_ahead_counts_are_not_issues
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN doctor is run from the command line, THE SYSTEM SHALL print the counts after the warnings in one line per stage, naming `kanbanr check` as the way to see them
+    tests:
+    - name: local_mode::doctor_prints_what_later_stages_ask_apart_from_warnings
+      kind: integration
+      state: planned
 created_at: 2026-11-05T16:29:53.887291018Z
-updated_at: 2026-11-05T16:29:54.598262576Z
+updated_at: 2026-11-06T02:44:54.76055615Z

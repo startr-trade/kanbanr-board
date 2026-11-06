@@ -100,7 +100,8 @@ definition:
     tests:
     - name: web::live_ticks_settle_before_refetch
       kind: unit
-      state: planned
+      state: green
+      checked_rev: f10847a1ae4985ec4c2daded06cff02f87d87843
   - id: R-6
     kind: functional
     text: WHEN check, doctor, the review queue and board readiness evaluate docs_updated, THE SYSTEM SHALL use the same check, so that they cannot give different answers
@@ -134,4 +135,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T17:18:32.876933814Z
-updated_at: 2026-11-06T13:08:57.790417279Z
+updated_at: 2026-11-06T13:25:21.752355363Z

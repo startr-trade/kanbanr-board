@@ -45,7 +45,7 @@ definition:
     - name: start_refused_by_its_gate_makes_no_branch
       kind: integration
       state: green
-      checked_rev: ab884243671bb90b32fc4de13f2e91f7128cdff8
+      checked_rev: 1138833941f4
   - id: R-2
     kind: functional
     text: WHEN a start is given --override, THE SYSTEM SHALL make the branch and move the item as before
@@ -53,7 +53,7 @@ definition:
     - name: start_with_override_still_branches
       kind: integration
       state: green
-      checked_rev: ab884243671bb90b32fc4de13f2e91f7128cdff8
+      checked_rev: 1138833941f4
   approval:
     by: Venkatraman B
     at: 2026-11-03T13:21:56.082794839Z
@@ -83,4 +83,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T13:16:01.975305345Z
-updated_at: 2026-11-04T15:14:12.652495551Z
+updated_at: 2026-11-06T13:26:43.774724269Z

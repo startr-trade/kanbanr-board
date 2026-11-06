@@ -71,6 +71,7 @@ definition:
     - name: start_branches_from_integration_line
       kind: integration
       state: green
+      checked_rev: 1138833941f4
   - id: R-3
     kind: functional
     text: WHEN a sprint starts and sprints are on, THE SYSTEM SHALL create `sprint/<SP>` from main, or from the previous unreleased sprint branch.
@@ -78,6 +79,7 @@ definition:
     - name: sprint_start_creates_branch
       kind: integration
       state: green
+      checked_rev: 1138833941f4
   - id: R-4
     kind: functional
     text: THE SYSTEM SHALL refuse commits on main and on lines of integration that are not merges carrying Refs trailers.
@@ -111,4 +113,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-19T04:40:11.0810027Z
-updated_at: 2026-11-06T12:36:19.516755628Z
+updated_at: 2026-11-06T13:26:43.774749085Z

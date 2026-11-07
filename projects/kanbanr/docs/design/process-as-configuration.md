@@ -534,8 +534,9 @@ them:
   kanbanr records that the stage was *entered*; it does not claim that anything passed there.
   `kanbanr config release-stage <stage> --after ci` sets it; `release promote --plan` lists every
   condition.
-- The recommended candidate stage does not require `items_merged`; a project adds it with
-  `kanbanr config release-stage candidate --requires items_merged --on-enter branch,prepare`.
+- The recommended candidate stage requires `items_merged`, so a release is branched only once its
+  items are merged ([FTR-021](/p/kanbanr/feature/FTR-021)). A board that already had release stages keeps
+  its own gates: reading it never adds a condition.
 
 ### Commit gates: a recorded CI result ([FTR-002](/p/kanbanr/feature/FTR-002))
 
@@ -706,6 +707,7 @@ individual approvals.
 - Multi-approver quorum or roles (enterprise RBAC is a charter non-goal).
 - Workflow editing in the monitor (the monitor stays a viewer, except for the verdict buttons).
 - Any claim of ISO compliance.
+
 
 
 

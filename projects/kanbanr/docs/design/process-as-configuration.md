@@ -73,7 +73,10 @@ gates:
   - Recorded with `kanbanr signoff <CODE> <id> [--note …] [--doc path]`, or a button on the
     Review page. The commit identity is required, as for approve.
   - A sign-off pins the definition's `content_rev`, as an approval does, so a later change
-    lapses it.
+    lapses it. A sign-off that sits beside required spec sections (the method's `design-review`)
+    also pins the whole spec, and an approval survives text that is only added; both are described
+    in section 6 ([FTR-018](/p/kanbanr/feature/FTR-018),
+    [FTR-023](/p/kanbanr/feature/FTR-023)).
   - It is audit-grade: the event is appended and never overwritten.
 - **Approvals remember their phase.** An `ApprovalEvent` gains a `status` field recording the
   phase it was given in. Progressive elaboration then leaves a readable trail: approved at
@@ -124,7 +127,9 @@ ADR-0004 forbids. Boards without gates stay at 2 and remain readable by older bi
   - `check --file` evaluates the terminal gate of the effective workflow.
 - **Auto-advance** targets a terminal status allowed from the current one, never a literal
   "Completed", and only fires when that status's gate passes. Otherwise it stays put and the
-  task write reports why.
+  task write reports why. It also does not fire for an item planned into a release that has not
+  shipped: that item ends when the release is cut (see Part 3,
+  [DEF-019](/p/kanbanr/feature/DEF-019)).
 - **doctor** becomes phase-aware: it warns about the gaps for the item's **next** gate, not
   every possible gap. The `warns:` lists feed it too.
 - **Review queue:** it lists items blocked at their next gate for want of `approved` or a
@@ -157,10 +162,16 @@ Presets move to embedded YAML files, `api/crates/kanbanr-core/presets/*.yaml` lo
   | Business Arch | who, what, why, functional requirements (EARS), `approved` | — | — |
   | System Design | how, where, `approved` | NFRs measured, an ADR | — |
   | Implementation | `tests_named`, `approved` | — | `on_enter: branch` |
-  | Migration | `tests_green`, `tasks_done` | — | — |
+  | Migration | `tests_green`, `tasks_done` | — | `done: true` (finished for a sprint) |
   | Operations | — | — | `signoff: release`, terminal |
 
-  It also allows **Implementation → Operations** for items with no migration step.
+  There is no direct **Implementation → Operations** edge: an item reaches Operations from
+  Migration, where the merge and the docs fold-in belong
+  ([DEF-019](/p/kanbanr/feature/DEF-019)). Migration counts as done for the sprint views, because
+  it is where an item is merged and evidenced; Operations is when the release ships it, so closing
+  a sprint before the cut carries only unmerged work
+  ([FTR-025](/p/kanbanr/feature/FTR-025)). A project needs no edit to its process for this.
+  `chore` items take a shorter path (section 7).
 - **`pdca`**: Plan → Do → Check → Act.
   - Do: `approved`, branch.
   - Check: `tests_green`.
@@ -192,6 +203,75 @@ Mermaid export adds each gate as a `note` (read-only; import ignores notes, as n
 - **Docs:** a new chapter, `docs/src/using/processes.md` (presets, gate vocabulary, sign-offs,
   writing your own QMS file, a worked PDCA example). The Zachman/TOGAF section of
   `the-method.md` is updated. ADR-0010 goes into the board's `decisions/`.
+
+### 6. Verdicts that cover what was shown ([FTR-018](/p/kanbanr/feature/FTR-018), [FTR-023](/p/kanbanr/feature/FTR-023))
+
+A progressive definition grows phase by phase, so an approval must not lapse because text was
+added. Every verdict records the text it covered, and the engine tells growth from change.
+
+- **Approval states.** `approval_state()` answers `Missing`, `Current`, `Extended`, `Lapsed` or
+  `Ratified`. `Extended` means approved, and since then the definition has only gained parts: the
+  current parts contain every part the baseline recorded with the same hash, and add at least one.
+  The baseline is the standing approval, or a later given sign-off whose own parts extend it (that
+  sign-off reviewed the additions). Anything else is `Lapsed`, including a record without `parts`.
+  The part keys and their storage are in
+  [Data model](/p/kanbanr/docs/file/design/data-model.md).
+- **Where additions may wait.** `Context.build_onward` holds the statuses from the stage with the
+  `build` role onward; `Context::builds(status)` is true for them, and for every status when no
+  stage has the role. The `approved` check accepts `Extended`, except `readiness::additions_gap`
+  refuses it when the gate is at or past build and asks no sign-off: "text was added to the
+  definition after it was approved (...): approve it again, or have this stage ask for a
+  sign-off". Giving that sign-off, pinned to the current text, reviews the additions. So a TOGAF
+  item needs one approval (Business Arch) and then its sign-offs, not an approval at every phase.
+- **A design sign-off covers the whole spec.** `ProjectConfig::signoff_pins_spec(name)` is true
+  when an effective gate lists the sign-off and also requires spec sections, which for the method
+  is `design-review`. Giving it records `spec_rev` and keeps the text. A sign-off is then current
+  only while both the definition `rev` and the spec still match; the gap reads "sign-off 'X': spec
+  changed". Any later edit to the spec, in the Design or in a section added afterwards, brings the
+  sign-off back, so batching spec edits after the design review keeps the queue short.
+  `FeatureDefinition::signoff_current` still judges the definition alone; `FeatureItem::signoff_current`
+  judges both and is the one to use wherever the spec is loaded.
+- **The review queue** (`review::pending`) lists one entry per item. Its kind is, in order:
+  `unratified`, `lapsed`, `signoff` (the next stage asks one), `spec_changed` (a pinned sign-off's
+  spec moved on and the item has passed the gate asking for it, finished work included),
+  `added` (an `Extended` approval at or past build, or whose next gate would refuse it, or finished
+  work), `release`. An entry carries `changes` (parts added, changed or removed since the baseline),
+  and for a pinned sign-off `spec_rev` and `spec`: the current text, who signed and when, and a
+  line diff against the kept text (`review::line_diff`, an LCS over lines that falls back to
+  all-removed, all-added above 2,000,000 cells). One signature settles both a changed spec and
+  earlier additions, because a sign-off records `rev`, `parts` and `spec_rev` together.
+- **The page shows what it pins.** The Review page sends `rev` and `spec_rev` back with the verdict
+  and the server refuses it if either moved on after it was shown (`shown_rev`, `shown_spec_rev`),
+  naming the item and recording nothing. `kanbanr signoff --spec-rev` is the CLI form.
+- **Failure handling.** The pin is written before the feature file, so a sign-off never points at
+  text that was not kept. A missing pin gives the whole spec instead of a diff. A sign-off without
+  `spec_rev` is judged on the definition alone, as before. The sign-off and the pin are the user's:
+  Claude never records them.
+
+### 7. A lighter path for a kind ([FTR-019](/p/kanbanr/feature/FTR-019))
+
+A process can say that an item of some kind, such as a chore, does not use every stage. The
+shorter route is data in the process (`paths:`, described in
+[Your own process](/p/kanbanr/docs/file/design/process-library.md)), built from the same checks.
+
+- **Moves.** `ProjectConfig::transition_allowed_for(from, to, kind)` is the rule everywhere an item
+  moves: `move`, `finish`, auto-advance, the batch path, `flow` and the release cut's search for an
+  end status. With no path for the kind it is `transition_allowed`. On a path, an item moves only
+  to the previous or next stage on it, to a no-op disposition, or back to the starting stage by the
+  workflow's own edge. An item off its path (its kind was changed, or it sits in a no-op status)
+  keeps the plain transitions, so it is never stranded. `path_between_for` is the shortest chain
+  over that rule. A refusal names the path: "FTR-… is a chore: its path is Vision → Implementation
+  → Migration → Operations".
+- **Questions.** The first move off the starting stage also asks the path's `requires`, so a chore
+  still records why it exists and how it is verified (G-2). `method_off` lists method parts (`design`,
+  `design-review`, `docs`, `docs-folded`, `links`) not asked of the kind; `method::strip_gate`
+  removes them from a copy of the gate that is judged, in the move check and in `next_gates`
+  alike. Approvals and sign-offs the entered stage names, and the TOGAF release sign-off, stay.
+- **Surfacing.** `check`, the readiness endpoint and the review queue use the same rule, so a chore
+  at Vision is told that Implementation is next and what it needs. The working agreement and the
+  Workflow page gain a "Lighter paths" section listing each kind's stages (the skipped ones struck
+  through), extra conditions and omitted parts. The board's columns do not change, and a feature is
+  unaffected.
 
 ## Board items (one batch, milestone MS-007 "Process as configuration", after this is approved)
 
@@ -285,6 +365,13 @@ Commands:
   the carry-over on the sprint and each item, and offers `retro --sprint SP-003`.
 - `kanbanr sprint show SP-003` shows goal, dates, days left, committed vs done points, and a
   text burndown.
+- `kanbanr sprint edit SP-003 [--name] [--goal] [--start] [--length | --end] [--capacity]` changes
+  a sprint that has not started ([FTR-022](/p/kanbanr/feature/FTR-022)). A start moved alone keeps
+  the length; `--length` and `--end` conflict; `--capacity 0` clears it; nothing is written until
+  every field checks. A started or closed sprint is refused, because its dates and goal are what
+  burndown and the retro read: add a sprint instead.
+- `kanbanr sprint remove SP-003` removes a sprint that has not started and holds no item, so no
+  `sprint` field is left pointing at it.
 
 Burndown and velocity are **derived** from the move history the board already keeps (raw data
 kept, reports derived). `retro` gains `--sprint`.
@@ -298,13 +385,17 @@ user chose.
 Commands:
 - `kanbanr release add v1.2.0 --target <date>` creates a planned release.
 - `kanbanr release plan v1.2.0 FEAT-… …` assigns items to it.
-- `kanbanr release cut v1.2.0 [--tag]` ships the planned items that are Done:
+- `kanbanr release cut v1.2.0 [--tag]` ships the planned items that are Done (what makes a release
+shipped, and when, is in Part 3):
   - moves them to the terminal status through its gate;
   - writes release notes from their statements and requirements to the board doc
     `releases/v1.2.0.md`;
   - optionally tags the code repo;
   - carries unfinished planned items to the next planned release, or back to unplanned, and
     records the carry-over.
+- `kanbanr release remove v1.2.0` removes a release that is only planned and holds nothing: no
+  stage entered, no branch, no notes, no item planned into it, no patch of it
+  ([FTR-022](/p/kanbanr/feature/FTR-022)). Each refusal names its reason.
 - `kanbanr feature add --found-in v1.2.0` records feedback against a shipped release.
 
 ### Estimates
@@ -316,22 +407,25 @@ cadence is used only as defaults for setup and `sprint add`.
 ### Kick-starting a project (the setup interview, FEAT-100 skill)
 
 The process step of the interview offers these presets: default, scrum, agile, togaf, pdca,
-design-control, or the team's own file. When a preset uses sprints, it also asks:
-- sprint length (1, 2, 3 or 4 weeks; 2 is the default);
-- the first sprint's start (default: next Monday);
-- capacity in points;
-- release cadence (every sprint, every N sprints, or on demand);
-- the first release's version (default v0.1.0).
+design-control, or the team's own file.
 
-The setup plan then also runs `config workflow --preset scrum`, `sprint add` for Sprint 1,
-`release add v0.1.0`, and writes a **working agreement** doc, `process/working-agreement.md`. That
-doc renders the Definition of Ready and Definition of Done straight from the gates, so it can
-never disagree with what is enforced.
+**As built ([FTR-022](/p/kanbanr/feature/FTR-022)).** Setup asks whether to work in sprints and
+releases, and nothing about their details, and it creates no sprint and no release. The defaults
+apply (14-day sprints, releases on demand), and the first sprint or release is made when the user
+asks for it, with its goal, first day (default next Monday), capacity or version and target known
+by then. The setup plan runs `config workflow --preset scrum`, `config cadence --sprints on|off
+--releases on|off` (and `--has-ci on|off` when releases are on), and writes a **working agreement**
+doc, `process/working-agreement.md`. That doc renders the Definition of Ready and Definition of
+Done straight from the gates, so it can never disagree with what is enforced.
 
 **As built ([FEAT-194](/p/kanbanr/feature/FEAT-194), 21 Oct 2026).** The cadence question is now
 asked for **every** process, not only those that switch sprints on: setup's questions
-(`project::setup_questions`, which `kanbanr where --json` lists) are board, process, cadence, then
-the git identity when git has none. After the answer the plan shows the git model that follows,
+(`project::setup_questions`, which `kanbanr where --json` lists) are board, process, cadence, CI
+only when releases are on ([FTR-022](/p/kanbanr/feature/FTR-022)), the commit identity once for the
+board and the repository together when git has none, then the charter, drafted from the repository
+and confirmed as one question. The name and description are not asked: `where --json` gives
+`suggested_name` and `suggested_description` (the README's first sentence, else the manifest's
+`description`) for Claude to read. After the answer the plan shows the git model that follows,
 from `kanbanr git model --sprints on|off --releases on|off`, which needs no board and gives the
 same model the board will derive once the cadence is applied (`line`, `branch_from`,
 `production_at`, `kanbanr_merges`, `pushes`). The method itself (the build-ready design, the docs
@@ -373,6 +467,152 @@ a personal instruction file restating it is no longer needed.
 - **Monitor:** headless screenshots of the sprint header and burndown, the Releases page, and a
   Gantt with sprints and releases.
 
+## Part 3: release stages, commit gates and the cut
+
+A release moves through **release stages**, a list in `cadence.release_stages`. Each stage has a
+gate in `cadence.release_gates`, the same idea as a status gate: what must hold before the release
+enters it (`requires`, and `after`), and what entering does (`on_enter`). `kanbanr release
+promote <V> [stage]` plans the whole promotion first, refuses with every missing condition, then
+takes the git steps (undone in reverse if one fails) and then writes the board.
+
+- **Actions** (`ReleaseAction`): `branch` makes `release/<V>` from the line of integration;
+  `prepare` commits the version files, changelog heading and notes draft onto it; `move_main`
+  fast-forwards main to the release tip; `tag` tags the tip. Each is placed at one stage.
+- **Checks** (`ReleaseCheck`, the names `--requires` takes): `items_finished`, `prepared`,
+  `main_at_release`, `pushed`, `gate_passed`, `tag_passed` and `items_merged`. An eighth name,
+  `stage_passed`, appears only in a plan, as the row for an `after` condition. `ReleaseCheck::ALL`
+  and each check's one-line meaning feed the unknown-check error, so the list it prints is always
+  the list there is.
+- **Compatibility.** Every field here is additive and an older binary keeps what it does not know
+  through `extra`; an older binary that meets an unknown check name refuses the gate, which is the
+  existing rule for a guardrail that cannot run (ADR-0004).
+
+### Recommended stages ([FTR-020](/p/kanbanr/feature/FTR-020))
+
+A board whose `release_stages` is empty keeps the four stages it always read as (candidate, test,
+staging, production). When releases are turned on and no stages or gates are named, the write
+itself puts the recommended ones in `config.yaml`, where they are visible, editable and versioned
+with the board. Reading a board never writes them (ADR-0005). `Cadence::recommended(has_ci)` builds
+them:
+
+| Stage | Requires | On enter |
+|---|---|---|
+| candidate | — | `branch`, `prepare` |
+| main | `items_finished` | `move_main` |
+| tag (the cut) | `main_at_release`, `pushed`, and `gate_passed` when `has_ci` | `tag` |
+
+- `cadence.has_ci` (`kanbanr config cadence --has-ci on|off`, or `has_ci` on the cadence route) says
+  the project has a CI. Without it `commit_gates` stays empty and the tag does not wait for a
+  result. Setting it on a board that still has exactly the recommended stages rewrites the tag gate
+  and sets `commit_gates: [ci]`. On a board whose stages the project chose, no gate changes and the
+  write returns a note: "no release stage waits for CI. To require it at the tag: ...".
+- Changing `release_stages` on a board whose gates are still the recommended ones clears the gates,
+  so the new stages take the defaults. A gate the project changed makes the board no longer
+  "recommended", so the existing refusal stands.
+- **A stage that does nothing is said so.** A stage before the cut with no `requires`, no `after`
+  and no `on_enter` is *inert* (`ReleaseGate::is_inert`, `Cadence::inert_stages`): promoting to it
+  only records that the release passed it. The cadence and release-stage writes return one
+  `warnings` entry per inert stage configured, worded once in `Cadence::inert_warning`; the CLI
+  prints it as `warning:`, `release stages` marks the row "does nothing", and the Releases page says
+  so on the button. A stage after the cut is a confirmation, never inert.
+
+### Waiting on the items and on earlier stages ([FTR-021](/p/kanbanr/feature/FTR-021))
+
+- **`items_merged`**: every item planned into the release, apart from those in a no-op status, is
+  merged. "Merged" is `gitmodel::is_integrated`: the item is at the stage with the `integrate`
+  role, at the `release` role's stage, or at a non-no-op end status. Moving an item into the
+  integrate stage is what merges its branch when the git model is on, so the check reads the board
+  only and works without a repository. The detail names each item that is behind and the fix names
+  the stage to move it to, or says to plan it into another release.
+- **`after: [stage, ...]`** on a gate: the release has been moved forward into each named stage.
+  It is a gate field, not a check, because a check name takes no argument. `entered_stages` reads
+  the stage changes oldest first: a change into a stage at or after the previous one counts, a move
+  back does not, and a stage a named promotion jumped over leaves no change, so it is never
+  entered. The history is read before the move, so entering the required stage in the same
+  promotion does not count. That is what stops `release promote <V> tag` from jumping over a CI
+  stage. `validate_release_gates` requires each `after` name to be an earlier stage of the project.
+  kanbanr records that the stage was *entered*; it does not claim that anything passed there.
+  `kanbanr config release-stage <stage> --after ci` sets it; `release promote --plan` lists every
+  condition.
+- The recommended candidate stage does not require `items_merged`; a project adds it with
+  `kanbanr config release-stage candidate --requires items_merged --on-enter branch,prepare`.
+
+### Commit gates: a recorded CI result ([FTR-002](/p/kanbanr/feature/FTR-002))
+
+kanbanr never reads a result from a CI server (ADR-0017, proposed). A person looks at their CI and
+records the verdict; the project's own `make ci` records its local run.
+
+- **A result** (`gates::GateResult`) is a name (`ci`, `local`, `security`: lowercase letters, digits,
+  `-`, `_`), one full commit, passed or failed, who and when, a source (`person` or `local`), an
+  optional `http(s)` link to the run and a note. `gates::record` writes it as
+  `gates/<name>/<UTC time>-<sha7>.yaml` in the project folder, a new file per run and never
+  rewritten. `gates::newest(results, name, commit)` is the last result for that exact commit; a
+  result for another commit says nothing.
+- **Which gates a project requires** is `cadence.commit_gates` (`kanbanr config commit-gates ci`;
+  empty clears). `gate_passed` holds when every one of them has a passed result for the release
+  tip. It is refused while `commit_gates` is empty, and a stage after the tag is judged by
+  `tag_passed` instead. For a promotion that makes the preparation commit, the tip does not exist
+  yet, so the condition is not held and says to promote to the preparing stage first and record
+  the result once it is on the branch.
+- **CLI and route.** `kanbanr gate record <name> --passed|--failed [--commit REV] [--url LINK]
+  [--note TEXT]` defaults `--commit` to HEAD and refuses a pass while the working tree has
+  uncommitted changes, since the pass would not be about HEAD. `kanbanr gate list [--name]
+  [--commit]` lists results, newest first. The routes are `GET` and `POST
+  /projects/{p}/gate-results`. The Releases page offers **Record result** beside an unmet
+  `gate_passed` row, fixed to the plan's release tip. Wording says "your CI", never a product.
+- **`make ci` records itself.** After it has judged that the real board did not move,
+  `scripts/ci_local.py` runs `kanbanr gate record local --source local` for the HEAD commit: a
+  failure is always recorded, a pass only on a clean tree. A project that wants its local run
+  required adds `local` to `commit_gates`.
+- **Claude is not the recorder.** A CI verdict is the user's, like a sign-off. The guard entry that
+  refuses `gate record` when Claude runs it depends on
+  [FTR-024](/p/kanbanr/feature/FTR-024) and is not part of this build.
+
+### Stages after the tag ([FTR-026](/p/kanbanr/feature/FTR-026))
+
+Three facts that used to be one are kept apart: **tagged** (the commit carries the version tag, a
+git fact), **confirmed** (a person says a later stage is done, with an optional note) and
+**shipped** (the last stage is confirmed).
+
+- The **cut stage** is the stage holding the `tag` action (`Cadence::cut_index`), not necessarily the
+  last. `effective_release_gates` gives the default `tag` to the last stage only when no declared
+  gate holds it. Stages after the cut can only confirm: a gate there that lists an action is
+  refused, `tag_passed` is allowed only there, and `move_main` after `tag` stays refused. The first
+  stage after the cut with no declared gate gets `requires: [tag_passed]` when `commit_gates` is not
+  empty, with the purpose "Confirm what you checked here". A project with no stage after the tag
+  has the cut last, so tagging ships at once, as every board did before.
+- **Data.** A release gains `tagged_at`, `tag_commit` and `superseded_by`; "tagged, not shipped" is
+  a tagged release still `Planned`. A confirmation is a `StageChange` whose `reason` is the note.
+  `cadence.tag_gate` (`kanbanr config tag-gate <name>`) names the commit gate that judges the tag,
+  else the first of `commit_gates`.
+- **Tag and ship.** `releases::tag_release` records the tag; `releases::ship_release` ships the
+  release (items to their end status through `move_feature_for_cut`, notes, `Shipped`, carry-over).
+  `promote_with` calls the first when the move enters the cut stage and the second when it enters
+  the last stage, both when one move enters both. A failed ship after a successful tag leaves the
+  release tagged and unshipped, a state the page already shows, so the person confirms again.
+- **The tag's result.** `tag_result` is the newest result of the tag gate for `tag_commit` recorded
+  at or after `tagged_at`, so a pass from before the tag does not stand in for a run on the tagged
+  commit. It reads the board only. `tag_passed` holds on a passed result; otherwise it says no
+  result has been recorded since the tag, or that the run failed with its note. The plan carries
+  `confirm`, `ships` and `tag`, and the button reads "Confirm {stage}".
+- **A failed tag.** `kanbanr release add <V> --patch-of <parent> --from-failed-tag [--link URL] [--notes TEXT]` (route
+  `POST /projects/{p}/releases/{v}/patch-from-tag`) works only on a tagged, unshipped release whose
+  tag result is failed. It makes the patch branch from the tag, files a defect "Fix the failed CI
+  run on {parent}" holding the link and notes, plans the defect and every item planned into the
+  parent into the patch, and sets the parent's `superseded_by`. Nothing is written unless the
+  branch is made, and the patch is taken back if a later write fails. `add_patch` accepts a tagged
+  release as a parent. `release_line` reads "Tagged in v1.0.0, not released yet" or "Superseded by
+  v1.0.1".
+- **The Releases page** shows a tagged release's panel: the tag and its recorded result, or "No
+  result recorded since the tag" with **Record result**. On a failed result the confirmation is not
+  offered; **Check again** refetches the plan (no server is contacted) and **Start a patch release**
+  opens the form. On a pass, **Confirm {stage}** takes an optional note. `release promote --note`
+  sends that note.
+- **Items stay held** until the last stage is confirmed, because
+  [DEF-019](/p/kanbanr/feature/DEF-019) reads the release's `Shipped` state (see
+  [Data flow](/p/kanbanr/docs/file/design/data-flow.md)). `Cadence::inert_stages` skips stages after
+  the cut.
+
 ## Delivery order
 
 Each item is merged, tested and usable on its own:
@@ -406,7 +646,10 @@ individual approvals.
 
 - `api/crates/kanbanr-core/src/config.rs`: `ProjectConfig` (+`gates`); presets move out
 - `api/crates/kanbanr-core/src/readiness.rs` (new); `graph.rs` (`is_terminal_status`,
-  `is_live_work`)
+  `is_live_work`, `waits_for_cut`)
+- `api/crates/kanbanr-core/src/releasegates.rs` (release stages, checks, recommended stages),
+  `releases.rs` (`tag_release`, `ship_release`, `entered_stages`, `patch_from_failed_tag`),
+  `gates.rs` (recorded CI results), `review.rs` (the queue and `line_diff`)
 - `api/crates/kanbanr-core/src/store.rs`: `check_start_gate` → gate evaluation in
   `move_feature_on`, `set_workflow` validation, auto-advance (`set_task_state_on`), sign-off
   writes
@@ -463,5 +706,6 @@ individual approvals.
 - Multi-approver quorum or roles (enterprise RBAC is a charter non-goal).
 - Workflow editing in the monitor (the monitor stays a viewer, except for the verdict buttons).
 - Any claim of ISO compliance.
+
 
 

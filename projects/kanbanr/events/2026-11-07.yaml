@@ -84,3 +84,19 @@
   detail:
     status: Completed
     terminal: true
+- time: 2026-11-07T18:32:59.432464996Z
+  project: kanbanr
+  kind: feature_completed
+  feature: DEF-020
+  message: feature DEF-020 completed Completed
+  detail:
+    status: Completed
+    terminal: true
+- time: 2026-11-07T18:32:59.479586989Z
+  project: kanbanr
+  kind: dependent_ready
+  feature: DEF-021
+  message: kanbanr:DEF-021 is now ready (dependency kanbanr:DEF-020 completed)
+  detail:
+    ready: kanbanr:DEF-021
+    unblocked_by: kanbanr:DEF-020

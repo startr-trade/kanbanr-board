@@ -916,3 +916,16 @@
   revoked_at: 2026-11-07T13:38:44.283145431Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-057
+  role: build
+  item: DEF-030
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-030-def-009-s-json-tests-fail-on-windows-the
+  base: 381a0f191fd655fb7edf52c429f2b40648610494
+  issued_by: Venkatraman B
+  issued_at: 2026-11-07T17:22:20.787282531Z
+  expires_at: 2026-11-07T21:22:20.787282531Z
+  note: v0.5.0 Windows CI fix (coordinator)

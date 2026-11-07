@@ -54,10 +54,30 @@ process:
 statuses: [...]
 transitions: {...}
 gates: {...}
+paths: {...}                 # optional: a lighter path for a kind (FTR-019)
 ```
 
 The **content rev** (a hash of everything but the header, as `content_rev` is for definitions)
 is what drift is measured against; the version number is for people.
+
+**Paths** ([FTR-019](/p/kanbanr/feature/FTR-019)). A process may declare, for an item kind such as
+`chore`, a shorter route through its own stages:
+
+```yaml
+paths:
+  chore:
+    stages: [Vision, Implementation, Migration, Operations]
+    requires: [statement, goals, requirements, ears]   # asked, besides the entered stage's gate, of the first move off the start
+    method_off: [design, design-review]                # method parts that do not apply to this kind
+```
+
+`config::check_workflow` refuses a path whose stages are not in the workflow's order, repeat, include
+a no-op status, or do not start at the default state, so the store never holds a bad one. `togaf`,
+`scrum`, `agile` and `design-control` each declare a `chore` path; `default`, `scheduled` and `pdca`
+have no stage a chore would skip. Approvals and sign-offs a stage asks for stay in force on a path.
+The file stays loadable by an older binary, which ignores the key; a process file with `paths`
+needs this version to be checked with `process check`. A process without `paths` hashes exactly as
+before, because an empty map is not written, so adding the feature moves no stored rev.
 
 ### 3. Provenance on the project
 
@@ -75,7 +95,7 @@ rev}`, written when a workflow is applied from a named process (and cleared by
 | `process checks [--json]` | the gate vocabulary: each check's name, what it means, parameters (Zachman columns) — what Claude maps answers onto |
 | `process check <file\|name>` | validate **without applying** (statuses, transitions, gates, checks, Zachman columns), then print the working agreement and diagram |
 | `process save <name> [--from-file F \| --from-project P] [--personal] [--description D]` | write to the library; bump the version when the content changed; a board save is one commit |
-| `process diff [--project P]` | what differs between the project's workflow and the saved version it came from (statuses, transitions, gates) |
+| `process diff [--project P]` | what differs between the project's workflow and the saved version it came from (statuses, transitions, gates, and a line `path '<kind>' differs`, `+ path '<kind>'` or `- path '<kind>'` for each lighter path) |
 | `process update [--project P]` | apply the saved process's current version to the project; refused if a status that still holds items would disappear, naming `config rename-status` as the way through |
 | `config workflow --preset <name>` | now resolves saved processes too, and records provenance |
 
@@ -95,10 +115,30 @@ Core work behind them:
   - "this project uses *our-process* v3; the board has v4 — `kanbanr process diff` /
     `process update`" (a warning);
   - "this project's workflow was edited after it was applied from *our-process* v3" (a warning).
+
+  What counts as an edit is the process's own content, not what the project chose around it
+  ([FTR-025](/p/kanbanr/feature/FTR-025), [FTR-020](/p/kanbanr/feature/FTR-020)). `library::drift`
+  compares the project's workflow with the rev it was applied from, and takes the project's
+  cadence as its own in three ways:
+  - the stages and gates kanbanr wrote when releases were turned on, and the `ci` commit gate and
+    flag written when the project said it has CI, are set aside
+    (`Cadence::without_recommended_defaults`), because the process named none of them;
+  - the cadence's release stages, branches, git model, release gates and prepare steps are set
+    aside (`Cadence::project_facts_cleared`), because they name the project's environments and
+    files; the sprint and release switches and their rhythm stay in the comparison;
+  - when the process as saved declares no cadence at all (`togaf`), a project that only chose its
+    cadence matches the rev of the process with none.
+  A process that does declare a cadence (`scrum`) never gets the last allowance, so a project that
+  deletes its sprints is still reported edited. `process save` still versions a deliberate save of
+  a changed cadence. Nothing is written when drift is judged.
 - **Session start** (the SessionStart summary) mentions an available update in one line, like it
   counts waiting approvals.
 - **Monitor Workflow page**: "Process: *our-process* v3 (board)" and the drift notice.
 - **In-flight items** meet the new gates on their next move; existing approvals stay valid.
+- **A preset change reaches a board only through `process update`.** The `togaf` preset marks
+  Migration `done: true` ([FTR-025](/p/kanbanr/feature/FTR-025)), so an item merged and evidenced
+  there counts as finished for a sprint while Operations stays the release. A board that applied
+  `togaf` earlier keeps its own copy and is told `newer`.
 
 ### 6. The dialogue (skill)
 
@@ -206,3 +246,4 @@ merging. Nothing is pushed.
 - Applying a process change to projects automatically.
 - Editing processes in the monitor (it stays a viewer).
 - Merging two diverged versions of a process; `process diff` shows them, a person decides.
+

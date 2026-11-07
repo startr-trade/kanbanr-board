@@ -12,5 +12,32 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Dependencies with no open advisory for everyone installing v0.5.0, so that the release ships with its supply-chain gate green
+  goals:
+  - G-6
+  - G-0
+  zachman:
+    what: The locked Rust and npm dependencies, the advisory exception list, and the local plugin check
+    how: Update the affected crates and DOMPurify; list the one test-only, unfixable advisory with its reason; make the plugin check fail on errors only
+    where: api/Cargo.lock, web/package-lock.json, api/deny.toml, scripts/ci_local.py
+    when: Before v0.5.0 is promoted to main
+    who: Anyone installing kanbanr, and the person releasing it
+    why: The v0.5.0 release gate failed on advisories published after 0.4.0
+  requirements:
+  - id: R-1
+    kind: functional
+    text: THE SYSTEM SHALL continue to pass every check of the release gate on the release commit
+    tests:
+    - name: make ci (local release gate)
+      kind: integration
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL list every ignored advisory in deny.toml with its reason and the item tracking it
+    tests:
+    - name: cargo deny check
+      kind: integration
+      state: planned
 created_at: 2026-11-07T12:36:10.71379218Z
-updated_at: 2026-11-07T12:36:10.71382053Z
+updated_at: 2026-11-07T12:36:19.134053406Z

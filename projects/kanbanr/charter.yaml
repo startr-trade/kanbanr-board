@@ -4,7 +4,7 @@ purpose: |
   transcript: they vanish between sessions, cannot be reviewed, and work gets built that nobody
   agreed to. kanbanr keeps all of it in plain, git-backed files a human can read, and makes Claude
   keep it current as part of doing the work rather than as an afterthought.
-vision: The board is the project's memory, its reasoning and its evidence — not a status report.
+vision: "The board is the project's memory, its reasoning and its evidence — not a status report. For much software, a disciplined, auditable process is not a luxury or an impediment: it is the entry criterion for being used at all. Agents must meet it, and make meeting it faster."
 goals:
 - id: G-1
   statement: A session recovers the full plan and continues, with no human recap
@@ -29,7 +29,7 @@ goals:
   measure: every published artifact carries a checksum and the commit it was built from; `--version` names that commit; updates are fetched over an authenticated channel, redirects included; and a mismatch refuses rather than warns
 - id: G-7
   statement: Agents keep the engineering discipline organisations are held to, and the work is faster for it, not slower
-  measure: for any release, the evidence an assessor would ask for under the frameworks the project works to (for example ISO 9001, ISO/IEC 27001, ISO/IEC/IEEE 12207, CMMI, Common Criteria, the NIST SSDF, or a regulator's, such as RBI, SEBI or IRDAI) (requirements and their trace, design reviews, verification results, configuration and change records, release records, who decided what) exists as a by-product of the work, with no step done only to produce it; and the decisions a project's process reserves for a person take less of the elapsed time than the building
+  measure: for any release, the evidence an assessor would ask for under the frameworks the project works to (for example ISO 9001, ISO/IEC 27001, ISO/IEC/IEEE 12207, CMMI, Common Criteria, the NIST SSDF, or a sector regulator's in any jurisdiction) (requirements and their trace, design reviews, verification results, configuration and change records, release records, who decided what) exists as a by-product of the work, with no step done only to produce it; and the decisions a project's process reserves for a person take less of the elapsed time than the building
 non_goals:
 - An enterprise/team PM platform — the bar is one developer plus their Claude, on one machine
 - Horizontal scaling, or multiple server instances over one data dir

@@ -13,8 +13,8 @@ goals:
   statement: Every work item records why it exists and how it will be verified
   measure: doctor reports zero definition gaps on items created since the charter was adopted
 - id: G-3
-  statement: Nothing substantial gets built before its reasoning is agreed
-  measure: no item reaches a terminal state having started unapproved without a recorded reason
+  statement: "Nothing substantial gets built before its reasoning is agreed: by a person at the steps the project's process reserves for one, or under a delegation a person recorded, with every delegated decision brought back for review"
+  measure: no item reaches a terminal state having started unapproved without a recorded reason, and every decision taken under a delegation names it and is listed for review
 - id: G-4
   statement: Any line of code can be traced back to the requirement and goal it serves
   measure: "`kanbanr why <file>` answers for code written after the method was adopted"

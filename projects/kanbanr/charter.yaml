@@ -27,11 +27,15 @@ goals:
 - id: G-6
   statement: What is installed is what was built, and can be shown to be
   measure: every published artifact carries a checksum and the commit it was built from; `--version` names that commit; updates are fetched over an authenticated channel, redirects included; and a mismatch refuses rather than warns
+- id: G-7
+  statement: Agents keep the engineering discipline organisations are held to, and the work is faster for it, not slower
+  measure: for any release, the evidence an assessor working to ISO 9001, CMMI, Common Criteria (ALC) or the NIST SSDF would ask for (requirements and their trace, design reviews, verification results, configuration and change records, release records, who decided what) exists as a by-product of the work, with no step done only to produce it; and the decisions a project's process reserves for a person take less of the elapsed time than the building
 non_goals:
 - An enterprise/team PM platform — the bar is one developer plus their Claude, on one machine
 - Horizontal scaling, or multiple server instances over one data dir
 - Multi-server merge-conflict resolution (single push-to-backup is the model)
-- SSO, role hierarchies, enterprise RBAC, audit-compliance tooling
+- SSO, role hierarchies, enterprise RBAC
+- "Certifying, scoring or claiming compliance: kanbanr keeps the evidence frameworks ask for and shows where it is; an assessor and the organisation decide what it proves"
 - A query engine or pagination for tens of thousands of items
 - Two-way sync with any external tracker — kanbanr is the source of truth, mirrors follow
 stakeholders:

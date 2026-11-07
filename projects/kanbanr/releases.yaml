@@ -69,8 +69,34 @@
     at: 2026-11-01T13:20:58.872876462Z
   branch: release/v0.4.0
 - version: v0.5.0
-  state: planned
-  stage: main
+  state: shipped
+  shipped_at: 2026-11-07T18:07:26.964633755Z
+  shipped:
+  - DEF-001
+  - DEF-002
+  - DEF-003
+  - DEF-004
+  - DEF-005
+  - DEF-006
+  - DEF-007
+  - DEF-008
+  - DEF-009
+  - DEF-010
+  - DEF-011
+  - DEF-012
+  - DEF-013
+  - DEF-016
+  - DEF-017
+  - DEF-024
+  - DEF-030
+  - DOC-002
+  - DOC-003
+  - DOC-005
+  - DOC-006
+  - FTR-001
+  - MNT-005
+  notes_doc: releases/v0.5.0.md
+  stage: production
   stages:
   - stage: candidate
     by: Venkatraman B
@@ -82,6 +108,9 @@
     by: Venkatraman B
     at: 2026-11-07T17:30:20.609982617Z
     reason: "again: move_main"
+  - stage: production
+    by: Venkatraman B
+    at: 2026-11-07T18:07:26.823659624Z
   branch: release/v0.5.0
 - version: v0.6.0
   state: planned

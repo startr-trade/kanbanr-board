@@ -65,7 +65,8 @@ definition:
     tests:
     - name: "manual: a person follows the chapter through Claude, in words alone, on a scratch project"
       kind: manual
-      state: planned
+      state: green
+      checked_rev: 381a0f191fd655fb7edf52c429f2b40648610494
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL direct the person to the monitor for approvals, sign-offs, promotions and the cut, naming the page and the button, and to the terminal only for pushing
@@ -153,4 +154,4 @@ history:
   from: Completed
   to: In Progress
 created_at: 2026-11-03T13:03:52.039176394Z
-updated_at: 2026-11-05T16:29:55.275304115Z
+updated_at: 2026-11-07T15:55:01.759704069Z

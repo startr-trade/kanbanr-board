@@ -141,7 +141,8 @@ definition:
       checked_rev: 156e71620d4a75a31202ea1a46073aec83bad6f0
     - name: local_mode::gate_passed_names_the_earlier_commit_it_carries_from
       kind: integration
-      state: red
+      state: green
+      checked_rev: 156e71620d4a75a31202ea1a46073aec83bad6f0
   - id: R-7
     kind: functional
     text: WHILE a release was sent back and has not been cut, THE SYSTEM SHALL refuse to enter the stage that tags until main is at the release tip and the tip is on main's remote-tracking branch, and until the gate passed where the project names commit gates, whatever that stage requires
@@ -196,4 +197,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T17:30:40.825207152Z
-updated_at: 2026-11-08T04:46:50.528534988Z
+updated_at: 2026-11-08T04:46:50.638037709Z

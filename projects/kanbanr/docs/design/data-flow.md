@@ -84,6 +84,33 @@ flowchart LR
 
 The rules are in [Process as configuration](/p/kanbanr/docs/file/design/process-as-configuration.md).
 
+## How drift between the code and its texts is found
+
+When an item's code changes, the texts that describe it may no longer be right
+([FTR-013](/p/kanbanr/feature/FTR-013)). `docdrift.rs` finds them; it reads and never writes.
+
+```mermaid
+flowchart LR
+  C["commits whose Refs: trailer<br/>names the item"] --> N["changed names:<br/>functions, types, flags, routes, files"]
+  L["linked texts: affects_docs, a doc's<br/>items front matter, an ADR's affects,<br/>links in a doc, linked items' specs"] --> F{"names a changed name<br/>and last changed earlier?"}
+  N --> F
+  F -->|yes| X["flag, with its lines"]
+  X --> R["docs-folded Review entry:<br/>Still right, or a correction's code"]
+  X --> M["kanbanr move's merge output"]
+  X --> D["kanbanr drift and its two routes"]
+```
+
+- Names come from the diff, by pattern; documentation files contribute none, and generic words are
+  dropped. A name only in a code span is not matched in prose.
+- The same board and history give the same flags. `kanbanr drift` looks back to the latest shipped
+  release's tag date, else 60 days; `--item` with no `--since` reads all of that item's history.
+- **The sign-off records what was checked.** Signing `docs-folded` needs each flagged text marked
+  `still_right` or `corrected` with the code of a correction item; the monitor does not file that
+  item, Claude does when asked. Without a code repository the check is skipped and the Review entry
+  says so.
+- The two drift routes are internal, not in the published OpenAPI: like `git/doctor`, they refuse
+  without a code repository.
+
 ## How a board file is written
 
 Every write to a board file goes through one function, `atomic::write` ([DEF-025](/p/kanbanr/feature/DEF-025)). It works in four steps:
@@ -209,6 +236,7 @@ flowchart TD
 
 Items: [DEF-026](/p/kanbanr/feature/DEF-026), [DEF-027](/p/kanbanr/feature/DEF-027). Why a guard
 steps aside when it cannot tell: [ADR-0004](/p/kanbanr/docs/file/decisions/0004-a-guardrail-that-cannot-run-steps-aside.md).
+
 
 
 

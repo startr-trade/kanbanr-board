@@ -131,7 +131,8 @@ definition:
       state: planned
     - name: signing_off_docs_folded_needs_each_flagged_text_confirmed_or_corrected
       kind: unit
-      state: planned
+      state: green
+      checked_rev: fbdd5ff72269c98ebc1614745fad7238f58d1640
     - name: "manual: the Review page lists the flagged docs and items, each with Still right and File a correction, and the sign-off button waits for each"
       kind: manual
       state: planned
@@ -199,4 +200,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243534452Z
-updated_at: 2026-11-08T15:54:40.105796706Z
+updated_at: 2026-11-08T15:54:40.240741577Z

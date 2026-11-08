@@ -24,7 +24,7 @@ The user's real ask is not a TOGAF fix. It is that **a process (TOGAF, PDCA, an 
 design-control flow, an organisation's own QMS) should be declarable as data**, guardrails
 included, while kanbanr stays generic.
 
-**Principle (becomes ADR-0010):** *kanbanr owns the checks; the project owns the process.*
+**Principle ([ADR-0010](/p/kanbanr/docs/file/decisions/0010-process-is-configuration-kanbanr-owns-th.md)):** *kanbanr owns the checks; the project owns the process.*
 kanbanr provides a closed, versioned vocabulary of checks it can evaluate from board data, plus
 named sign-offs for anything it can't. A workflow says which checks apply at which status. No
 process semantics are hard-coded, and no user code runs.
@@ -108,7 +108,7 @@ the shared definition.
 
 **Schema:** stamp `schema_version: 3` only when `gates` is non-empty. That way an older binary
 refuses such a board (`SchemaTooNew`) instead of silently ignoring its guardrails, which
-ADR-0004 forbids. Boards without gates stay at 2 and remain readable by older binaries.
+[ADR-0004](/p/kanbanr/docs/file/decisions/0004-a-guardrail-that-cannot-run-steps-aside.md) forbids. Boards without gates stay at 2 and remain readable by older binaries.
 
 ### 3. One engine everywhere
 
@@ -202,7 +202,7 @@ Mermaid export adds each gate as a `note` (read-only; import ignores notes, as n
     check` names what the next phase needs, and that a sign-off is the user's, never Claude's.
 - **Docs:** a new chapter, `docs/src/using/processes.md` (presets, gate vocabulary, sign-offs,
   writing your own QMS file, a worked PDCA example). The Zachman/TOGAF section of
-  `the-method.md` is updated. ADR-0010 goes into the board's `decisions/`.
+  `the-method.md` is updated. [ADR-0010](/p/kanbanr/docs/file/decisions/0010-process-is-configuration-kanbanr-owns-th.md) goes into the board's `decisions/`.
 
 ### 6. Verdicts that cover what was shown ([FTR-018](/p/kanbanr/feature/FTR-018), [FTR-023](/p/kanbanr/feature/FTR-023))
 
@@ -273,7 +273,12 @@ shorter route is data in the process (`paths:`, described in
   through), extra conditions and omitted parts. The board's columns do not change, and a feature is
   unaffected.
 
-## Board items (one batch, milestone MS-007 "Process as configuration", after this is approved)
+## Board items (shipped in milestone [MS-007](/p/kanbanr/milestone/MS-007) "Process as configuration")
+
+This was the plan; it has been built. A is [FEAT-112](/p/kanbanr/feature/FEAT-112), B is [FEAT-113](/p/kanbanr/feature/FEAT-113), C is [FEAT-114](/p/kanbanr/feature/FEAT-114) (with [FEAT-182](/p/kanbanr/feature/FEAT-182)), D is
+[FEAT-115](/p/kanbanr/feature/FEAT-115), E is [FEAT-116](/p/kanbanr/feature/FEAT-116), F is [FEAT-117](/p/kanbanr/feature/FEAT-117), G is [FEAT-118](/p/kanbanr/feature/FEAT-118), and the first defect (H) is [FEAT-111](/p/kanbanr/feature/FEAT-111). [FEAT-188](/p/kanbanr/feature/FEAT-188)
+and [FEAT-193](/p/kanbanr/feature/FEAT-193) added stage roles and made design-before-build the default. The table is kept as the
+record of how the work was cut.
 
 | Item | Scope | Depends on |
 |---|---|---|
@@ -283,12 +288,11 @@ shorter route is data in the process (`paths:`, described in
 | D | Transition targets: `start` via `on_enter: branch`, `finish` via a reachable terminal, auto-advance through gates, `first_active_status` no-op fix | B |
 | E | Presets as data (default, togaf, pdca, design-control), `--preset` / `--from-file` / `--export`, mermaid gate notes, unknown-preset error | B, C |
 | F | Surfacing: `check` next-gate output, phase-aware doctor, review queue sign-offs, monitor readiness endpoint + Workflow page + card chip, CLAUDE.md purposes | A, B, C |
-| G | Skill, docs chapter, ADR-0010, changelog; apply the new togaf preset to the downstream board | E, F |
+| G | Skill, docs chapter, [ADR-0010](/p/kanbanr/docs/file/decisions/0010-process-is-configuration-kanbanr-owns-th.md), changelog; apply the new togaf preset to the downstream board | E, F |
 | H (defect, separate, first) | `kanbanr claude guard` denies writes to files **outside the project repo** (it refused `~/.claude/plans/*.md`, the harness's plan file) and suggests a malformed `notes//home/…` path. It must decide only for paths inside the tracked repo. | — |
 
-Each item gets the house definition (statement, goals, Zachman, EARS requirements with named
-tests), is approved before it starts, and goes on its own branch. Order: H, then A → B → (C, D) →
-E → F → G.
+Each item got the house definition (statement, goals, Zachman, EARS requirements with named
+tests) and its own branch. Order: H, then A → B → (C, D) → E → F → G.
 
 ## Part 2: cadence. Agile and Scrum with sprints and releases
 
@@ -304,7 +308,7 @@ Decided with the user:
 
 **Charter fit.** Sprints and releases here are timeboxing and shipping for one developer plus
 Claude, which serves G-1 and G-5. Team ceremonies, per-person velocity and capacity by assignee
-stay out; they belong to the opt-in team track (MS-005).
+stay out; they belong to the opt-in team track ([MS-005](/p/kanbanr/milestone/MS-005)).
 
 ### Presets: common industry stages
 
@@ -404,10 +408,10 @@ An item gains `points: Option<f64>` beside `estimate_days`. The config gains `es
 points|days` and `cadence: {sprint_length_days, release: per_sprint|every_n|on_demand}`. The
 cadence is used only as defaults for setup and `sprint add`.
 
-### Kick-starting a project (the setup interview, FEAT-100 skill)
+### Kick-starting a project (the setup interview, [FEAT-100](/p/kanbanr/feature/FEAT-100) skill)
 
-The process step of the interview offers these presets: default, scrum, agile, togaf, pdca,
-design-control, or the team's own file.
+The process step of the interview offers these presets: default, scheduled, scrum, agile, togaf, pdca,
+design-control, or the team's own file. The older built-in default (Deferred, Planned, Scheduled, Completed) is the `scheduled` preset.
 
 **As built ([FTR-022](/p/kanbanr/feature/FTR-022)).** Setup asks whether to work in sprints and
 releases, and nothing about their details, and it creates no sprint and no release. The defaults
@@ -441,7 +445,10 @@ a personal instruction file restating it is no longer needed.
   a header with goal, dates, days left, committed vs done points, and a small burndown.
 - **New Releases page:** each release's planned scope, % done, target date and a notes link.
 
-### Part 2 items (milestone MS-008 "Cadence: sprints and releases", after Part 1's B and E)
+### Part 2 items (shipped in milestone [MS-008](/p/kanbanr/milestone/MS-008) "Cadence: sprints and releases")
+
+Built as I is [FEAT-119](/p/kanbanr/feature/FEAT-119), J is [FEAT-120](/p/kanbanr/feature/FEAT-120), K is [FEAT-121](/p/kanbanr/feature/FEAT-121), L is [FEAT-122](/p/kanbanr/feature/FEAT-122) and M is [FEAT-123](/p/kanbanr/feature/FEAT-123). Release stages,
+patch releases and the git model came later ([FEAT-183](/p/kanbanr/feature/FEAT-183) to [FEAT-185](/p/kanbanr/feature/FEAT-185), [FEAT-189](/p/kanbanr/feature/FEAT-189) to [FEAT-191](/p/kanbanr/feature/FEAT-191)).
 
 | Item | Scope | Depends on |
 |---|---|---|
@@ -487,19 +494,20 @@ takes the git steps (undone in reverse if one fails) and then writes the board.
   the list there is.
 - **Compatibility.** Every field here is additive and an older binary keeps what it does not know
   through `extra`; an older binary that meets an unknown check name refuses the gate, which is the
-  existing rule for a guardrail that cannot run (ADR-0004).
+  existing rule for a guardrail that cannot run ([ADR-0004](/p/kanbanr/docs/file/decisions/0004-a-guardrail-that-cannot-run-steps-aside.md)).
 
 ### Recommended stages ([FTR-020](/p/kanbanr/feature/FTR-020))
 
-A board whose `release_stages` is empty keeps the four stages it always read as (candidate, test,
-staging, production). When releases are turned on and no stages or gates are named, the write
-itself puts the recommended ones in `config.yaml`, where they are visible, editable and versioned
-with the board. Reading a board never writes them (ADR-0005). `Cadence::recommended(has_ci)` builds
+The recommended stages are candidate, main and tag. A board that already had release stages keeps
+them, and a board whose `release_stages` is empty still reads as the four stages it always read as
+(candidate, test, staging, production). When releases are turned on and no stages or gates are named,
+the write itself puts the recommended three in `config.yaml`, where they are visible, editable and versioned
+with the board. Reading a board never writes them ([ADR-0005](/p/kanbanr/docs/file/decisions/0005-reading-a-board-never-rewrites-it.md)). `Cadence::recommended(has_ci)` builds
 them:
 
 | Stage | Requires | On enter |
 |---|---|---|
-| candidate | — | `branch`, `prepare` |
+| candidate | `items_merged` ([FTR-021](/p/kanbanr/feature/FTR-021)) | `branch`, `prepare` |
 | main | `items_finished` | `move_main` |
 | tag (the cut) | `main_at_release`, `pushed`, and `gate_passed` when `has_ci` | `tag` |
 
@@ -542,7 +550,7 @@ them:
 
 ### Commit gates: a recorded CI result ([FTR-002](/p/kanbanr/feature/FTR-002))
 
-kanbanr never reads a result from a CI server (ADR-0017, proposed). A person looks at their CI and
+kanbanr never reads a result from a CI server ([ADR-0017](/p/kanbanr/docs/file/decisions/0017-shipping-is-recorded-as-the-user-s-confi.md), accepted). A person looks at their CI and
 records the verdict; the project's own `make ci` records its local run.
 
 - **A result** (`gates::GateResult`) is a name (`ci`, `local`, `security`: lowercase letters, digits,
@@ -579,9 +587,9 @@ records the verdict; the project's own `make ci` records its local run.
   refused naming it. `kanbanr config gate-docs <ENTRY>... [--none]`, route
   `PUT /projects/{p}/config/gate-docs`. The preparation commit a promotion itself would add is never
   covered.
-- **Claude is not the recorder.** A CI verdict is the user's, like a sign-off. The guard entry that
-  refuses `gate record` when Claude runs it depends on
-  [FTR-024](/p/kanbanr/feature/FTR-024) and is not part of this build.
+- **Claude is not the recorder.** A CI verdict is the user's, like a sign-off. The guard refuses
+  `gate record` when Claude runs it ([FTR-002](/p/kanbanr/feature/FTR-002) T6, with [FTR-024](/p/kanbanr/feature/FTR-024)), so
+  Claude is told what is missing and never records it.
 
 ### Stages after the tag ([FTR-026](/p/kanbanr/feature/FTR-026))
 
@@ -630,7 +638,7 @@ git fact), **confirmed** (a person says a later stage is done, with an optional 
   the last stage, `work_out` adds the plan-only condition `merged_items_ship` (on the stage that
   tags, else the last), unless a stage already requires `items_finished`, which refuses every carry.
   `merged_but_carried` lists, from the cut preview and the board alone, each merged item that would
-  carry; the detail reads "FEAT-010 is merged into v1.0.0 but would carry over: <why>" and the fix
+  carry; the detail reads "[FEAT-010](/p/kanbanr/feature/FEAT-010) is merged into v1.0.0 but would carry over: <why>" and the fix
   says to give what it lacks on the Review page (`kanbanr check FEAT-010` lists it) or to plan it
   into another release. A held condition feeds `missing`, so the promotion refuses; an item not done
   or not merged is still carried with its reason. `release cut` called directly has no plan to hold
@@ -638,13 +646,13 @@ git fact), **confirmed** (a person says a later stage is done, with an optional 
   ([ADR-0016](/p/kanbanr/docs/file/decisions/0016-verdicts-are-taken-on-the-monitor-never.md)).
 - **Doctor says what the board knows is untrue** ([DEF-029](/p/kanbanr/feature/DEF-029)), as warnings
   that go away with their cause and write nothing. `releases::stranded` finds an item planned into a
-  shipped release that is at neither an end nor a no-op status: "FEAT-010 is planned into v1.0.0,
+  shipped release that is at neither an end nor a no-op status: "[FEAT-010](/p/kanbanr/feature/FEAT-010) is planned into v1.0.0,
   which shipped on 2026-11-04, but is at Migration: <why>. Give what it lacks, or plan it into a
   coming release" (`<why>` is `ship_to`'s refusal, else "nothing holds it: move it to <end>"); an item
   the cut carried is planned into another release and is not named. `sprints::outside_running_sprint`
   finds a live item planned into an unshipped release, in no sprint, while a sprint runs; doctor says
-  "FEAT-010 is planned into v1.1.0 but into no sprint, and SP-003 is running: kanbanr sprint plan
-  SP-003 FEAT-010", and is silent when no sprint runs. `release plan` (route `POST .../releases/{v}/plan`)
+  "[FEAT-010](/p/kanbanr/feature/FEAT-010) is planned into v1.1.0 but into no sprint, and SP-003 is running: kanbanr sprint plan
+  SP-003 [FEAT-010](/p/kanbanr/feature/FEAT-010)", and is silent when no sprint runs. `release plan` (route `POST .../releases/{v}/plan`)
   adds `not_in_sprint: [{code, sprint}]` to its reply when any of the items it just planned are in
   no sprint, and the CLI prints the same command; nothing plans them into the sprint itself.
   Claude plans an item into the running sprint when it plans it into a release, and leaves the
@@ -695,28 +703,25 @@ Each item is merged, tested and usable on its own:
 
 1. **H**: the docs-guard defect that blocked this plan file.
 2. **Part 1, A → B → (C, D) → E → F → G**: one readiness engine, declarable gates, sign-offs,
-   transition targets, presets as data, surfacing, then skill, docs and ADR-0010. The downstream board moves
+   transition targets, presets as data, surfacing, then skill, docs and [ADR-0010](/p/kanbanr/docs/file/decisions/0010-process-is-configuration-kanbanr-owns-th.md). The downstream board moves
    to the progressive TOGAF preset after E.
 3. **Part 2, I, J, K → L → M**: sprints, releases, points, the Scrum/agile kick-start, cadence
    views.
 
-Every item is recorded on the board before it starts, with the house definition, approved by the
-user, and on its own branch. Approving this plan approves recording them, not skipping their
-individual approvals.
+All of it shipped in this order. Every item was recorded on the board with the house definition,
+approved by the user, and built on its own branch.
 
-## First step after approval: record it on the board (one batch, previewed with `--dry-run`)
+## How the plan was recorded on the board (one batch)
 
 - **Milestones:**
-  - MS-007 "Process as configuration" (depends on MS-006).
-  - MS-008 "Cadence: sprints and releases" (depends on MS-007).
-- **Items:** H in MS-006 as a defect, A–G in MS-007, and I–M in MS-008, with `depends_on` taken
+  - [MS-007](/p/kanbanr/milestone/MS-007) "Process as configuration" (depends on [MS-006](/p/kanbanr/milestone/MS-006)).
+  - [MS-008](/p/kanbanr/milestone/MS-008) "Cadence: sprints and releases" (depends on [MS-007](/p/kanbanr/milestone/MS-007)).
+- **Items:** H in [MS-006](/p/kanbanr/milestone/MS-006) as a defect, A–G in [MS-007](/p/kanbanr/milestone/MS-007), and I–M in [MS-008](/p/kanbanr/milestone/MS-008), with `depends_on` taken
   from the tables above. Each gets the house spec (`## Problem` / `## Behavior` / `## Out of
   scope`) and a full definition: statement, goals, Zachman, and EARS requirements with named
   tests.
-- **This plan** is saved as the board doc `design/process-as-configuration.md`. ADR-0010 is
-  drafted as `proposed` and accepted when G lands.
-- **Approvals:** nothing starts until the user approves it, on the Review page or with
-  `kanbanr approve`. The first asks are **H** and **A**.
+- **This plan** is saved as the board doc `design/process-as-configuration.md`. [ADR-0010](/p/kanbanr/docs/file/decisions/0010-process-is-configuration-kanbanr-owns-th.md) was
+  drafted as `proposed` and accepted when G landed.
 
 ## Critical files
 
@@ -776,12 +781,13 @@ individual approvals.
 ## Out of scope
 
 
-- Team ceremonies, per-person velocity and assignee capacity (the MS-005 team track).
+- Team ceremonies, per-person velocity and assignee capacity (the [MS-005](/p/kanbanr/milestone/MS-005) team track).
 
 - Script or command checks (the user chose sign-offs).
 - Multi-approver quorum or roles (enterprise RBAC is a charter non-goal).
 - Workflow editing in the monitor (the monitor stays a viewer, except for the verdict buttons).
 - Any claim of ISO compliance.
+
 
 
 

@@ -92,7 +92,7 @@ definition:
     - name: docdrift::tests::linked_texts_come_from_affects_front_matter_adr_and_links
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 6d72c0d94aea640ad2b35a637ee69deef54cdb33
   - id: R-3
     kind: functional
     text: WHEN a linked text contains one of the names as a whole token (a config key, check or status name only inside a code span; a subcommand only on a line that says kanbanr) and the text last changed before the commit that changed the name, THE SYSTEM SHALL flag it with the names found and their lines
@@ -193,4 +193,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243534452Z
-updated_at: 2026-11-08T15:18:55.932590593Z
+updated_at: 2026-11-08T15:18:56.058132933Z

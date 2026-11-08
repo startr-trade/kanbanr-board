@@ -34,6 +34,16 @@ through its gates, and not while it is planned into a release that has not shipp
 is and the reason is reported ([DEF-019](/p/kanbanr/feature/DEF-019); see
 [Data flow](/p/kanbanr/docs/file/design/data-flow.md)).
 
+## What a docs-folded sign-off checked
+
+A `docs-folded` sign-off carries `checked: [{target, kind, outcome, correction}]`, one entry per
+text the drift check flagged ([FTR-013](/p/kanbanr/feature/FTR-013)): `kind` is `doc`, `adr` or
+`item`, `outcome` is `still_right` or `corrected`, and a `corrected` entry names the correction
+item's code. A sign-off without `checked` reads as before. The Review entry gains `to_check` (the
+flags) and `drift_skipped` (no code repository); a move that merges a branch reports `drift`. The
+flags themselves (`Name`, `Flag`, `Report` in `docdrift.rs`) are computed per request and never
+stored.
+
 ## What a verdict covers
 
 An approval, a ratification and a sign-off each record the text they were given on, so a later
@@ -110,5 +120,6 @@ A workflow may declare, per item kind, a lighter path through its own stages
 subset of the workflow's statuses in its own order, at least two, no no-op status, the first the
 default state. Neighbours on a path may move to each other whatever `transitions` says. Without
 `paths` nothing is written, so a board without them saves byte for byte as before.
+
 
 

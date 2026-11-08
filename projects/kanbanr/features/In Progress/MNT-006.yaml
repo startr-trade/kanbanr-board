@@ -61,7 +61,8 @@ definition:
       checked_rev: 93f17e8b43329ceabce476dab4f5f3b6f3dc5eb2
     - name: test_ci_local.ImageBuild.test_each_run_refreshes_with_a_new_value
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 93f17e8b43329ceabce476dab4f5f3b6f3dc5eb2
     - name: test_ci_local.ImageBuild.test_the_dockerfile_declares_the_refresh_before_its_package_layer
       kind: unit
       state: planned
@@ -122,4 +123,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T04:37:31.885057588Z
-updated_at: 2026-11-08T14:54:12.720666373Z
+updated_at: 2026-11-08T14:54:12.832766903Z

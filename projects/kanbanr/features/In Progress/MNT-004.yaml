@@ -90,7 +90,8 @@ definition:
       checked_rev: 81b2477c0456a42d50c0a33776ee825f6c76c094
     - name: test_check_supply_chain::NpmTests::npm_install_global_passes
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 81b2477c0456a42d50c0a33776ee825f6c76c094
     - name: dockerfile::image_build_uses_npm_ci
       kind: manual
       state: planned
@@ -185,4 +186,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-06T03:08:49.489386799Z
-updated_at: 2026-11-08T03:34:55.747330341Z
+updated_at: 2026-11-08T03:34:55.93625677Z

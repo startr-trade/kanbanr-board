@@ -13,7 +13,32 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: "v0.6.0 build: the Design's implementation tasks"
+  tasks:
+  - key: T1
+    text: "T1: "
+    state: NotStarted
+  - key: T2
+    text: "T2: "
+    state: NotStarted
+  - key: T3
+    text: "T3: "
+    state: NotStarted
+  - key: T4
+    text: "T4: "
+    state: NotStarted
+  - key: T5
+    text: "T5: "
+    state: NotStarted
+  - key: T6
+    text: "T6: "
+    state: NotStarted
+  - key: T7
+    text: "T7: "
+    state: NotStarted
+  created_at: 2026-11-08T03:06:57.620625383Z
 definition:
   statement: A release that refuses to leave behind merged work and a doctor that names finished-in-release items still unfinished and release items outside the running sprint, for the developer cutting a release so that the board says truly what shipped and who is working on what
   goals:
@@ -91,4 +116,4 @@ definition:
   - design/data-flow.md
   - design/process-as-configuration.md
 created_at: 2026-11-07T12:52:59.05617968Z
-updated_at: 2026-11-08T03:06:57.50802586Z
+updated_at: 2026-11-08T03:06:57.620646555Z

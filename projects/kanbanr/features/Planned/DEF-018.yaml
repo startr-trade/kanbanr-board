@@ -14,5 +14,76 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Take one item out of a sprint, and have a batch refuse a field it does not apply, for anyone replanning a sprint so that the board never says a change happened when it did not
+  goals:
+  - G-5
+  - G-0
+  zachman:
+    what: An item's sprint membership (`FeatureItem.sprint`); the batch operations and the fields each accepts
+    how: A `sprint unplan` command (CLI, core function, one write route) that clears the item's sprint; a batch that refuses any field an operation does not know, naming the operation and the field
+    where: "kanbanr-core: sprints.rs, batch.rs, dispatch.rs; kanbanr-cli: main.rs"
+    when: When someone replans a sprint, or sends a batch with a field the operation does not take
+    who: A developer and their Claude replanning a sprint
+    why: The only way out of a sprint was `sprint close`, which moves every unfinished item at once; and a batch `feature.edit` with `"sprint":""` printed `applied 1 operation(s)` and changed nothing
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN someone names items in `sprint unplan`, THE SYSTEM SHALL clear each item's sprint, leave every other item and the sprint's own record alone, and say which items left which sprint
+    tests:
+    - name: sprints::tests::unplan_takes_an_item_out_of_its_sprint_and_leaves_the_rest
+      kind: unit
+      state: red
+    - name: local_mode::sprint_unplan_removes_one_item_and_says_so
+      kind: integration
+      state: red
+  - id: R-2
+    kind: functional
+    text: IF an item named in `sprint unplan` is in no sprint, THEN THE SYSTEM SHALL say so by name instead of reporting it removed
+    tests:
+    - name: sprints::tests::unplan_names_an_item_that_was_in_no_sprint
+      kind: unit
+      state: red
+  - id: R-3
+    kind: functional
+    text: IF an item named in `sprint unplan` is in a closed sprint, or does not exist, THEN THE SYSTEM SHALL refuse the whole command, name the item and change nothing
+    tests:
+    - name: sprints::tests::unplan_refuses_a_closed_sprint_and_an_unknown_item_before_changing_anything
+      kind: unit
+      state: red
+  - id: R-4
+    kind: functional
+    text: WHEN sprints are off for the project, THE SYSTEM SHALL refuse `sprint unplan` as it refuses `sprint plan`
+    tests:
+    - name: sprints::tests::unplan_needs_sprints_switched_on
+      kind: unit
+      state: red
+  - id: R-5
+    kind: functional
+    text: IF a batch operation carries a field it does not accept, THEN THE SYSTEM SHALL refuse the whole batch, name the operation by position and kind and the field, and write nothing, in a dry run as in a real one
+    tests:
+    - name: batch::tests::an_unknown_field_refuses_the_batch_and_names_it
+      kind: unit
+      state: red
+    - name: dispatch::tests::a_batch_with_an_unknown_field_writes_nothing
+      kind: unit
+      state: red
+    - name: local_mode::batch_feature_edit_with_a_sprint_is_refused_not_applied
+      kind: integration
+      state: red
+  - id: R-6
+    kind: functional
+    text: WHEN a batch is refused for the `sprint` field, THE SYSTEM SHALL say where sprint membership is changed (`kanbanr sprint plan` and `kanbanr sprint unplan`)
+    tests:
+    - name: batch::tests::the_refusal_for_sprint_points_to_sprint_plan_and_unplan
+      kind: unit
+      state: red
+  - id: R-7
+    kind: functional
+    text: WHEN a batch uses only the fields its operations accept, including every shape the skill, the book, the evidence capture and the mirror send, THE SYSTEM SHALL apply it exactly as before
+    tests:
+    - name: batch::tests::every_field_in_the_books_batch_examples_is_still_accepted
+      kind: unit
+      state: red
 created_at: 2026-11-05T05:57:34.147887741Z
-updated_at: 2026-11-08T03:42:00.298477573Z
+updated_at: 2026-11-08T03:47:02.71131603Z

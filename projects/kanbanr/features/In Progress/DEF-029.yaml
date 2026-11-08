@@ -63,7 +63,8 @@ definition:
       checked_rev: 5d2418003ff144adf384ddf9beed58fed50aa8aa
     - name: releases::tests::the_stage_that_ships_holds_a_merged_item_that_would_carry
       kind: unit
-      state: red
+      state: green
+      checked_rev: 5d2418003ff144adf384ddf9beed58fed50aa8aa
     - name: local_mode::release_promote_names_the_merged_item_and_what_it_lacks
       kind: integration
       state: red
@@ -139,4 +140,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T12:52:59.05617968Z
-updated_at: 2026-11-08T03:46:04.844011834Z
+updated_at: 2026-11-08T03:46:04.960707468Z

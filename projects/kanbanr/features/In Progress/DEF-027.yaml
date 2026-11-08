@@ -118,7 +118,7 @@ definition:
     - name: tests::the_guard_keeps_the_coordinator_out_of_agent_worktrees
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 11fc1cf6d37d5ab0b7bf49fdc997359a3211937f
   - id: R-6
     kind: functional
     text: WHEN the capture hook runs, THE SYSTEM SHALL find the board and project from the project folder the hook is registered for, not from the shell's working folder, and SHALL record tracked tests the coordinator's run showed whatever folder it ran in, and only the agent's own item's tests for an agent
@@ -182,4 +182,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T12:52:59.056100539Z
-updated_at: 2026-11-08T03:43:42.462055942Z
+updated_at: 2026-11-08T03:43:42.567771158Z

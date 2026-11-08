@@ -49,6 +49,9 @@ todo_lists:
     text: "T8: "
     state: Completed
     changed_at: 2026-11-08T04:56:44.339719655Z
+  - key: T9
+    text: "T9: integrate with sprint/SP-002 (with DEF-029): merge, resolve, retest (6b0712b)"
+    state: NotStarted
   created_at: 2026-11-08T03:06:58.046513465Z
 definition:
   statement: A release that goes back to candidate when an item is merged into it past candidate, with the steps from there laid out on the Releases page, for the developer cutting a release so that the commit that is tagged is always one that main and the gate have reached
@@ -207,4 +210,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T17:30:40.825207152Z
-updated_at: 2026-11-08T04:58:53.032522063Z
+updated_at: 2026-11-08T06:13:31.256589251Z

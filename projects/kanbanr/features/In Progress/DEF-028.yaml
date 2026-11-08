@@ -111,7 +111,8 @@ definition:
     tests:
     - name: tests::feature_show_names_the_origin_of_each_verdict
       kind: unit
-      state: red
+      state: green
+      checked_rev: 17e20ec5f73dc33116797d6fdf7f6bab722360f0
     - name: "manual: open an item with an approval, a sign-off and a ratification, a release with a confirmed stage and a decision on the monitor and see via monitor, via conversation or via terminal on each; open an item from a v0.5.0 board and see origin unknown"
       kind: manual
       state: planned
@@ -187,4 +188,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T12:52:59.05613104Z
-updated_at: 2026-11-08T04:46:10.970332569Z
+updated_at: 2026-11-08T04:46:11.068384525Z

@@ -4,11 +4,13 @@ How a change moves through kanbanr — rendered live from a Mermaid code block:
 
 ```mermaid
 flowchart LR
-  C["Claude (skill)"] --> CLI["kanbanr CLI<br/>(only writer)"]
+  C["Claude (skill)"] --> CLI["kanbanr CLI<br/>(main writer)"]
   CLI -->|commit| D[("data/ git repo<br/>YAML + markdown")]
   D -->|push / pull| R["git remote<br/>(sharing)"]
-  D -->|read| S["kanbanr serve<br/>read-only"]
+  D -->|read| S["kanbanr serve<br/>read-only by default"]
   S --> UI["React monitor<br/>+ SSE"]
+  UI -.->|"person's decisions<br/>(--allow-writes only)"| S
+  S -.->|write via dispatch| D
 ```
 
 Diagrams can be authored as Mermaid (above) **or** embedded as images (see the Overview), so any
@@ -175,5 +177,6 @@ flowchart TD
 
 Items: [DEF-026](/p/kanbanr/feature/DEF-026), [DEF-027](/p/kanbanr/feature/DEF-027). Why a guard
 steps aside when it cannot tell: [ADR-0004](/p/kanbanr/docs/file/decisions/0004-a-guardrail-that-cannot-run-steps-aside.md).
+
 
 

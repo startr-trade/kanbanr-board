@@ -59,3 +59,13 @@ for it). Before 1.0 is tagged, FEAT-150 records that no stable surface broke dur
 The board format is guarded in code: `schema_version` makes an older binary refuse a newer board.
 
 
+## Amended by DEF-028 (2026-11-08)
+
+The decision above stands. [DEF-028](/p/kanbanr/feature/DEF-028) adds optional keys to the board, and
+they are part of the stable surface from 0.6.0: `origin` on approval events, the standing approval,
+sign-offs and release stage changes, with its four values (`monitor`, `conversation`, `terminal`,
+`delegated`); `shipped_by` and `shipped_origin` on a release; `decided_origin` in a decision's front
+matter; and the `already_recorded` answer of the verdict routes. They are additions, so a minor
+version carries them. A record without `origin` reads as unknown, and a value a newer kanbanr
+writes is kept when an older one writes the record back, with one exception: `StageChange` had no
+`extra` before 0.6.0, so an older binary rewriting `releases.yaml` drops `origin` from stage changes.

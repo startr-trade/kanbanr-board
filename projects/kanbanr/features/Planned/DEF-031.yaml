@@ -13,7 +13,35 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: "v0.6.0 build: the Design's implementation tasks"
+  tasks:
+  - key: T1
+    text: "T1: "
+    state: NotStarted
+  - key: T2
+    text: "T2: "
+    state: NotStarted
+  - key: T3
+    text: "T3: "
+    state: NotStarted
+  - key: T4
+    text: "T4: "
+    state: NotStarted
+  - key: T5
+    text: "T5: "
+    state: NotStarted
+  - key: T6
+    text: "T6: "
+    state: NotStarted
+  - key: T7
+    text: "T7: "
+    state: NotStarted
+  - key: T8
+    text: "T8: "
+    state: NotStarted
+  created_at: 2026-11-08T03:06:58.046513465Z
 definition:
   statement: A release that goes back to candidate when an item is merged into it past candidate, with the steps from there laid out on the Releases page, for the developer cutting a release so that the commit that is tagged is always one that main and the gate have reached
   goals:
@@ -127,4 +155,4 @@ definition:
   - design/data-flow.md
   - design/process-as-configuration.md
 created_at: 2026-11-07T17:30:40.825207152Z
-updated_at: 2026-11-08T03:06:57.928895762Z
+updated_at: 2026-11-08T03:06:58.046533283Z

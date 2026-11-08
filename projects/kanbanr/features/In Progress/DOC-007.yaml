@@ -65,7 +65,8 @@ definition:
     tests:
     - name: test_guides::PipelineTests::every_guide_with_releases_links_the_pipeline_page
       kind: integration
-      state: planned
+      state: green
+      checked_rev: e9fd65d367106e4e0df8a7517407f6de7922ee68
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL provide a guide page that covers starting small, checking what the account's plan allows, taking the release description from kanbanr's notes, running the release workflow without a tag, running each check once per commit, running the product as a person will, and checking CI before the cut, and an example prompt asking Claude to design it
@@ -135,4 +136,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T12:52:59.056154689Z
-updated_at: 2026-11-08T06:16:09.668050948Z
+updated_at: 2026-11-08T06:16:09.828539614Z

@@ -67,6 +67,21 @@ flowchart TD
 Items: [DEF-019](/p/kanbanr/feature/DEF-019), [FTR-026](/p/kanbanr/feature/FTR-026). The gate
 results are described in [Process as configuration](/p/kanbanr/docs/file/design/process-as-configuration.md).
 
+## How a board file is written
+
+Every write to a board file goes through one function, `atomic::write` ([DEF-025](/p/kanbanr/feature/DEF-025)). It works in four steps:
+1. It writes the new text to a temporary file beside the target, named `.<name>.<random>.tmp`.
+2. It flushes that file to disk.
+3. It renames it over the target, which replaces the file in one step.
+4. It flushes the folder.
+
+A reader therefore sees either the old file or the new one, never half of either. A crash or a kill partway through leaves at most a stray temporary file:
+- reading the board ignores it;
+- git ignores it, through the board's `.gitignore`;
+- `kanbanr doctor` names any that are over an hour old, and deletes nothing.
+
+The flush costs about 18 ms a file on ext4. A test guards the rule: it fails if any write to board data takes another path, apart from a named list of exceptions that don't write board data, such as the lock file.
+
 ## Who may write, and through which path
 
 A write reaches the board by one of two paths, and each has its own question about who is asking.
@@ -177,6 +192,7 @@ flowchart TD
 
 Items: [DEF-026](/p/kanbanr/feature/DEF-026), [DEF-027](/p/kanbanr/feature/DEF-027). Why a guard
 steps aside when it cannot tell: [ADR-0004](/p/kanbanr/docs/file/decisions/0004-a-guardrail-that-cannot-run-steps-aside.md).
+
 
 
 

@@ -62,3 +62,30 @@ rather than assuming the hooks caught everything.
 `scm::tests::hooks_install_without_clobbering_what_was_there` asserts the installed hook carries
 its `command -v kanbanr >/dev/null 2>&1 || exit 0` guard; `cli_git_guardrails_in_a_scratch_repo`
 exercises what does refuse and what does not.
+
+
+## Amended by DEF-027 (2026-11-08)
+
+The decision above stands. [DEF-027](/p/kanbanr/feature/DEF-027) changes when the agent scope guard
+steps aside and when it refuses, because the guard had failed in the wrong direction: it judged a
+process by the folder it stood in, so after a scope was revoked the coordinator's own shell, standing
+in the agent's worktree, was refused every command.
+
+- **It steps aside for anyone who is not the agent.** A person at their own terminal (no `CLAUDECODE`
+  in the environment) and the coordinator (a hook call whose payload has no `agent_id`) are never
+  governed by a scope, wherever their shell stands. A dead (revoked or expired) scope no longer
+  refuses a shell in its worktree; only the agent's own hook calls are stopped by it.
+- **It still refuses where it cannot tell.** A process inside Claude Code that is not a hook call
+  cannot say which of the two it is, so a live scope still governs it, as before. Failing open there
+  would let an agent through.
+- **It refuses the coordinator in one new way, and names the way out.** The Bash guard denies a
+  `kanbanr` or `git` command run from inside an agent worktree, and a top-level `cd` into one, with
+  the command that gets out. A command that only leaves is never blocked, so the guard cannot trap
+  anyone.
+- **It refuses to be told otherwise.** An agent may not set or unset `CLAUDECODE` or `KANBANR_CALLER`.
+- **It will not issue what cannot be enforced.** `scope issue` refuses until the hooks that identify
+  the caller are registered; without them a revoke would stop nobody.
+- **A payload it cannot read still passes**, as the decision says.
+
+Compliance: `agentscope::tests::a_person_outside_a_session_is_never_scoped` and
+`a_dead_scope_stops_its_agent_and_frees_every_other_shell`.

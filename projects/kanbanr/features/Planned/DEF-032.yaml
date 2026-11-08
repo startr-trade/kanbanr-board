@@ -13,7 +13,17 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: v0.5.1 patch
+  tasks:
+  - key: T1
+    text: "T1: loopback names on any port, with tests"
+    state: NotStarted
+  - key: T2
+    text: "T2: docs and the 0.5.1 changelog entry"
+    state: NotStarted
+  created_at: 2026-11-08T03:59:09.221420486Z
 definition:
   statement: The monitor answers its own page whatever port it is published on, for anyone running it in a container, so that the documented Docker setup works
   goals:
@@ -46,4 +56,4 @@ definition:
       kind: unit
       state: planned
 created_at: 2026-11-08T03:59:07.757819974Z
-updated_at: 2026-11-08T03:59:08.960503041Z
+updated_at: 2026-11-08T03:59:09.2214394Z

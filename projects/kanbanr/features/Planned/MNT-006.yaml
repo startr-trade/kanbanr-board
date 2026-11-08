@@ -14,5 +14,67 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A local release gate that always rebuilds the image's package layer, accepts a build agent's own test-capture records, and refuses tracked merge leftovers, for the maintainer who runs make ci before a release, so that the gate fails only for real findings and passes only for real reasons
+  goals:
+  - G-6
+  - G-0
+  zachman:
+    what: The local release image build (scripts/ci_local.py, docker/Dockerfile, Makefile), the test-capture hook's board commits (Agent-Scope trailer), and the tracked files of the repository
+    how: The image build passes --pull and a build argument that changes every run, declared just before the Dockerfile's package layer; the capture hook resolves the agent scope from the directory the tool ran in and writes under it, so its commits carry the trailer the gate already recognises; a script, run by make ci and CI, refuses a tracked *.orig or *.rej file
+    where: docker/Dockerfile, scripts/ci_local.py, scripts/check-tracked-files.sh (new), scripts/tests/test_ci_local.py, .github/workflows/ci.yml, Makefile; api/crates/kanbanr-cli/src/main.rs (capture), backend.rs; api/crates/kanbanr-core/src/write.rs, agentscope.rs
+    when: Every make ci run; every test run a build agent makes with the capture hook on
+    who: The maintainer who runs the release gate; the build agents whose progress it records
+    why: "v0.5.1's release gate failed 2 of 72 checks, neither because of the code: a cached apt-get upgrade layer kept an old zlib1g with fixable HIGH findings, and the capture hook's board commits had no Agent-Scope trailer"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the release gate builds the release image locally, THE SYSTEM SHALL pass --pull and a build argument KANBANR_APT_REFRESH whose value differs on every run, and the Dockerfile SHALL declare that argument immediately before the final stage's apt-get upgrade layer and use it there, so that layer is never taken from the cache
+    tests:
+    - name: test_ci_local.ImageBuild.test_the_gate_pulls_and_refreshes_the_package_layer
+      kind: unit
+      state: planned
+    - name: test_ci_local.ImageBuild.test_each_run_refreshes_with_a_new_value
+      kind: unit
+      state: planned
+    - name: test_ci_local.ImageBuild.test_the_dockerfile_declares_the_refresh_before_its_package_layer
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN the test-capture hook records results from a test run made in a build agent's worktree, THE SYSTEM SHALL resolve the agent scope from the directory the tool ran in, keep only that scope's item's results, and commit the board write with that scope's Agent-Scope trailer
+    tests:
+    - name: write::tests::a_write_applied_from_a_directory_is_recorded_under_that_directory_scope
+      kind: unit
+      state: planned
+    - name: agentscope::tests::capture_runs_in_the_directory_the_payload_names
+      kind: unit
+      state: planned
+    - name: local_mode::capture_run_from_another_directory_commits_under_the_scope_of_the_payload_directory
+      kind: integration
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN the board gains a capture record during make ci that carries a build scope's trailer, THE SYSTEM SHALL pass the board check, and WHEN a capture record has no trailer, THE SYSTEM SHALL fail it as before
+    tests:
+    - name: test_ci_local.ScopedWrites.test_a_capture_record_with_the_trailer_passes
+      kind: unit
+      state: planned
+    - name: test_ci_local.ScopedWrites.test_an_unmarked_capture_record_still_fails
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN make ci or CI runs, THE SYSTEM SHALL fail, naming each file, if the repository tracks a file ending in .orig or .rej, and the repository SHALL track none
+    tests:
+    - name: test_check_tracked_files.CheckTrackedFiles.test_a_tracked_orig_or_rej_is_refused_and_named
+      kind: unit
+      state: planned
+    - name: test_check_tracked_files.CheckTrackedFiles.test_untracked_and_ignored_leftovers_and_a_clean_tree_pass
+      kind: unit
+      state: planned
+    - name: "manual: git ls-files on the merged branch lists no .orig or .rej file"
+      kind: manual
+      state: planned
 created_at: 2026-11-08T04:37:31.885057588Z
-updated_at: 2026-11-08T04:37:32.551032823Z
+updated_at: 2026-11-08T05:07:17.220912507Z

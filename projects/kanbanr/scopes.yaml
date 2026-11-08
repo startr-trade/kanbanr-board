@@ -1015,3 +1015,18 @@
   note: v0.6.0 build of MNT-004
   worktree: .claude/worktrees/mnt-004
   claimed_at: 2026-11-08T03:22:42.824310958Z
+- id: SC-063
+  role: build
+  item: FTR-002
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/FTR-002-a-release-stage-can-require-that-the-gat
+  base: d1f6da725469a7dfd5e5e929f6e5eeb4158bb33d
+  issued_by: Venkatraman B
+  issued_at: 2026-11-08T03:30:43.408970284Z
+  expires_at: 2026-11-08T11:30:43.408970284Z
+  note: FTR-002's guard task after integration
+  worktree: .claude/worktrees/ftr-002
+  claimed_at: 2026-11-08T03:30:43.408970284Z

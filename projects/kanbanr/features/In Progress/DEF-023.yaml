@@ -47,7 +47,8 @@ definition:
     tests:
     - name: agentscope::tests::a_bound_scopes_brief_has_no_claim_step
       kind: unit
-      state: red
+      state: green
+      checked_rev: 1138833941f4
     - name: local_mode::scope_issued_with_a_worktree_prints_no_claim_step
       kind: integration
       state: red
@@ -59,6 +60,7 @@ definition:
     - name: agentscope::tests::brief_names_item_branch_and_claim
       kind: unit
       state: green
+      checked_rev: 1138833941f4
     - name: local_mode::scope_issue_records_and_prints_the_brief
       kind: integration
       state: green
@@ -68,7 +70,8 @@ definition:
     tests:
     - name: agentscope::tests::a_bound_scopes_brief_has_no_claim_step
       kind: unit
-      state: red
+      state: green
+      checked_rev: 1138833941f4
   approval:
     by: Venkatraman B
     at: 2026-11-08T03:49:40.357365851Z
@@ -95,4 +98,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-06T02:19:35.988854599Z
-updated_at: 2026-11-08T04:09:29.433887136Z
+updated_at: 2026-11-08T04:12:21.061705248Z

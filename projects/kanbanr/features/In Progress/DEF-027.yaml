@@ -85,7 +85,7 @@ definition:
     - name: tests::the_guard_lets_the_coordinator_run_in_an_agent_worktree
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 11fc1cf6d37d5ab0b7bf49fdc997359a3211937f
   - id: R-3
     kind: functional
     text: WHEN a scope is revoked or its expiry passes, THE SYSTEM SHALL refuse every further call of its agent at once, through the hooks, and SHALL NOT refuse a command from a shell that is not that agent's
@@ -181,4 +181,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T12:52:59.056100539Z
-updated_at: 2026-11-08T03:43:41.954723257Z
+updated_at: 2026-11-08T03:43:42.050151725Z

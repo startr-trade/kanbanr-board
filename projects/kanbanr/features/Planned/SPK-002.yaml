@@ -28,5 +28,83 @@ depends_on:
 - FTR-002
 - FTR-026
 todo_lists: []
+definition:
+  statement: Two recorded walkthroughs of v0.6.0, from an empty folder to a cut release, one on TOGAF and one on agile, with a derived comparison, for the maintainer who decides what the guides recommend to a developer and what to fix before 1.0, so that the recommendation rests on counted decisions, time and confusion rather than on one run's impressions
+  goals:
+  - G-5
+  - G-7
+  - G-3
+  zachman:
+    what: Raw captures of two walkthroughs (Claude Code transcripts, the run boards' events, items, releases and git history, the remote server's refs, tags and CI results, the person's timestamped notes), a decisions table and a metrics table derived from them by a kept script, and a comparison report
+    how: The maintainer puts a build of v0.6.0 first on PATH in the walkthrough shells only and installs its skill as a project skill in each run's code folder, leaving their own kanbanr and skill untouched; they follow one fixed script of prompts and answers twice (TOGAF, then agile) against private repositories on their remote server, recreated before each run, marking confusion and board-versus-truth mismatches as they happen; a script derives every count from the raw files; the report attributes each finding to TOGAF, agile or both and applies a fixed decision rule
+    where: A scratch folder outside every repository ($HOME/walkthroughs/spk-002) holding the build, the two runs' folders and their raw captures; four private repositories on the person's remote server (a code and a board repository per run); the report at notes/developer-path-togaf-vs-agile.md on the kanbanr board
+    when: Once, after DEF-033, FTR-013 and MNT-006 are merged into sprint/SP-002 with the rest of v0.6.0, and before v0.6.0 is promoted to candidate
+    who: The maintainer, who runs both walkthroughs, takes every decision and does every push; Claude, as the developer's assistant in the runs; a low-cost agent, which writes the tools and derives the tables
+    why: The second TOGAF walkthrough spent most of its messages and wall time on process, and nobody can yet say which of its problems belong to TOGAF and which to every process, or which process to recommend to a developer
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the walkthroughs are prepared, THE SYSTEM SHALL put a build of the sprint/SP-002 tip, installed under a scratch prefix, first on PATH in the walkthrough shells only and install its skill as a project skill in each run's code folder, SHALL record in a setup log, before the first run starts, the build's commit as kanbanr --version names it, the skill's checksum, the Claude Code version and model, the checksum of the person's global Claude rules, and the public board's HEAD and status, and SHALL leave the person's installed kanbanr and user skill byte-identical
+    tests:
+    - name: "manual: setup.log names the sprint/SP-002 tip as kanbanr --version's commit, and a run session's which kanbanr and loaded skill are the v0.6.0 ones"
+      kind: manual
+      state: planned
+    - name: "manual: ~/.local/bin/kanbanr and ~/.claude/skills/kanbanr have the same checksums before the first run and after the last"
+      kind: manual
+      state: planned
+    - name: "manual: the public board's HEAD and git status are the same before the first run and after the last"
+      kind: manual
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN each walkthrough runs, THE SYSTEM SHALL follow the same fixed script of prompts and answers from an empty folder until a release is cut, its tag is pushed to the run's own private code repository on the remote server and the sprint is closed, once with the togaf process and once with agile, SHALL push only to that run's code and board repositories, and SHALL keep every raw capture, the remote's refs, tags and CI results among them, as a file listed with its checksum in the run's manifest
+    tests:
+    - name: "manual: each run's fetched remote refs hold the cut release's tag, and its board shows the release shipped and the sprint closed"
+      kind: manual
+      state: planned
+    - name: "manual: sha256sum -c over each run's manifest passes, and the manifest lists the transcripts, the board's history, the notes, the remote refs and the CI results"
+      kind: manual
+      state: planned
+    - name: "manual: the kanbanr repository and the public board gained no push during the runs"
+      kind: manual
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a decision reserved for the person is asked for or taken in a walkthrough, THE SYSTEM SHALL record in the decisions table who asked for it, where it was taken (monitor, conversation or terminal), when it was asked and taken, whether the person was confused by it, and whether the board's claim about it matched what was true
+    tests:
+    - name: "manual: every approval, sign-off, ADR decision, promotion, CI result and cut on each run's board has one decisions.tsv row, and no row lacks a source line in the raw captures"
+      kind: manual
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN both walkthroughs are finished, THE SYSTEM SHALL derive the metrics table from the raw captures alone by a script kept beside them, and running that script again over the same captures SHALL produce the same table
+    tests:
+    - name: "manual: a second run of derive.py over the kept captures reproduces metrics.md and decisions.tsv byte for byte"
+      kind: manual
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN the metrics are derived, THE SYSTEM SHALL publish a report on the kanbanr board under notes/ that gives the metrics for both runs, attributes each finding to TOGAF, agile or both, states the recommendation the fixed decision rule gives, names its limits (the learning effect of running TOGAF first, and the person's own global rules shaping both runs), and lists what remains to fix before 1.0 as links to items, with no person's name, account name, repository name, remote server's name, quotation or home path in it
+    tests:
+    - name: "manual: notes/developer-path-togaf-vs-agile.md has every section of the outline, its Limits section names the learning effect and the global rules' checksum, and each finding cites its run, metric or decisions row"
+      kind: manual
+      state: planned
+    - name: "manual: a privacy read of the report finds no person's name, account name, repository name, remote server's name, quotation or home path"
+      kind: manual
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN a finding meets the spike's defect criteria, THE SYSTEM SHALL propose it as a new defect or documentation item with its evidence, filed only once the person agrees, and the report SHALL link that item or say why it was not filed
+    tests:
+    - name: "manual: every finding the report marks as a defect links an item on the board or gives the reason it was not filed"
+      kind: manual
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN the decision rule recommends a default process for a developer, THE SYSTEM SHALL draft that change as a documentation item, or as edits to DOC-007's guides, planned into v0.6.0 and left for the person to approve
+    tests:
+    - name: "manual: a recommended default has a drafted item or DOC-007 edit planned into v0.6.0, awaiting the person's approval, linked from the report"
+      kind: manual
+      state: planned
 created_at: 2026-11-05T16:29:53.887332902Z
-updated_at: 2026-11-07T18:31:59.270494419Z
+updated_at: 2026-11-08T15:02:13.615216998Z

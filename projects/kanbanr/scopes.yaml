@@ -1048,3 +1048,16 @@
   note: FTR-026's guard task after integration
   worktree: .claude/worktrees/ftr-026
   claimed_at: 2026-11-08T03:30:43.669490578Z
+- id: SC-065
+  role: build
+  item: DEF-029
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-029-shipped-items-stay-in-migration-and-new
+  base: f9002af83e8e71597a87deb0fee8789d9e247d81
+  issued_by: Venkatraman B
+  issued_at: 2026-11-08T03:35:45.471035553Z
+  expires_at: 2026-11-09T03:35:45.471035553Z
+  note: v0.6.0 build of DEF-029

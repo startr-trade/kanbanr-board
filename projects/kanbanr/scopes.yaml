@@ -1108,3 +1108,16 @@
   note: v0.6.0 build of DEF-028
   worktree: .claude/worktrees/def-028
   claimed_at: 2026-11-08T04:00:45.199125001Z
+- id: SC-068
+  role: build
+  item: DEF-031
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-031-a-change-to-a-release-past-candidate-doe
+  base: 17d657fa3095e9e78f4b1b4f4a0c4488db84dedb
+  issued_by: Venkatraman B
+  issued_at: 2026-11-08T04:05:35.595077777Z
+  expires_at: 2026-11-09T04:05:35.595077777Z
+  note: v0.6.0 build of DEF-031, on DEF-029

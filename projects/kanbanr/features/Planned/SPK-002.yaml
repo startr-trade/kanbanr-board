@@ -27,7 +27,62 @@ depends_on:
 - DEF-022
 - FTR-002
 - FTR-026
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: "v0.6.0 build: the Design's implementation tasks"
+  tasks:
+  - key: T1
+    text: "T1: (agent). Create the scratch folder"
+    state: NotStarted
+  - key: T2
+    text: "T2: (agent; heavy, so run it alone and check the load first). Build and install"
+    state: NotStarted
+  - key: T3
+    text: "T3: (person). Prepare the remotes for the TOGAF run"
+    state: NotStarted
+  - key: T4
+    text: "T4: (agent, with the person for one prompt). Check the setup"
+    state: NotStarted
+  - key: T5
+    text: "T5: (agent). Write the tools"
+    state: NotStarted
+  - key: T6
+    text: "T6: (person). Run the TOGAF walkthrough"
+    state: NotStarted
+  - key: T7
+    text: "T7: (agent). Close the TOGAF run"
+    state: NotStarted
+  - key: T8
+    text: "T3: b (person). Prepare the remotes for the agile run"
+    state: NotStarted
+  - key: T9
+    text: "T8: (person). Run the agile walkthrough"
+    state: NotStarted
+  - key: T10
+    text: "T9: (agent). Close the agile run"
+    state: NotStarted
+  - key: T11
+    text: "T10: (agent). Classify the person's messages"
+    state: NotStarted
+  - key: T12
+    text: "T11: (agent). Derive the tables"
+    state: NotStarted
+  - key: T13
+    text: "T12: (agent). Draft the report"
+    state: NotStarted
+  - key: T14
+    text: "T13: (person). Review the report and the proposals"
+    state: NotStarted
+  - key: T15
+    text: "T15: (agent). Check that nothing outside the runs changed"
+    state: NotStarted
+  - key: T16
+    text: "T14: (coordinator, in the kanbanr session; depends on T13 and T15). Publish"
+    state: NotStarted
+  - key: T17
+    text: "T16: (agent). Clean up"
+    state: NotStarted
+  created_at: 2026-11-08T15:02:14.320730166Z
 definition:
   statement: Two recorded walkthroughs of v0.6.0, from an empty folder to a cut release, one on TOGAF and one on agile, with a derived comparison, for the maintainer who decides what the guides recommend to a developer and what to fix before 1.0, so that the recommendation rests on counted decisions, time and confusion rather than on one run's impressions
   goals:
@@ -107,4 +162,4 @@ definition:
       kind: manual
       state: planned
 created_at: 2026-11-05T16:29:53.887332902Z
-updated_at: 2026-11-08T15:02:14.054987781Z
+updated_at: 2026-11-08T15:02:14.320834009Z

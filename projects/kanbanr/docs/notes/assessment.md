@@ -9,7 +9,12 @@ refs:
 
 # Honest assessment — September 2026
 
-*Rewritten after MS-006. The previous version described a tool with no charter, no requirements, no
+> **A dated snapshot, as of 29 September 2026 (after [MS-006](/p/kanbanr/milestone/MS-006)).** Since then the board has grown to nearly 300
+> items (over 250 complete) and 17 architecture decisions (from 6), through [MS-007](/p/kanbanr/milestone/MS-007) to [MS-011](/p/kanbanr/milestone/MS-011): declarable
+> gates, sprints and releases, and verdicts taken on the monitor. Where a finding below has since
+> changed, a note marked *Since* says so. The numbers are not updated.
+
+*Rewritten after [MS-006](/p/kanbanr/milestone/MS-006). The previous version described a tool with no charter, no requirements, no
 evidence and no traceability; its history is in this document's git log. Everything below is
 measured from the board or counted from the source, and where a number is flattering for the wrong
 reason, that is said.*
@@ -49,13 +54,13 @@ tracked tests; a green recorded at an older revision is reported as stale rather
 `kanbanr tests --write` un-proves a requirement whose test no longer exists. There is no path by
 which an agent marks its own work proven.
 
-**The guardrails degrade rather than block** (ADR-0004). The git hooks exit silently without the CLI
+**The guardrails degrade rather than block** ([ADR-0004](/p/kanbanr/docs/file/decisions/0004-a-guardrail-that-cannot-run-steps-aside.md)). The git hooks exit silently without the CLI
 on PATH, `doctor` never fails a write, and only two things are refused — a reference to something
 the board does not have, and a commit naming nothing at all. Both are fixable in the message the
 author is already writing.
 
 **Nine schema additions, zero migrations.** Every new field is optional and skipped when empty, so a
-board written months ago re-serializes byte for byte (ADR-0005). The check is manual and has run on
+board written months ago re-serializes byte for byte ([ADR-0005](/p/kanbanr/docs/file/decisions/0005-reading-a-board-never-rewrites-it.md)). The check is manual and has run on
 every item of this milestone.
 
 ## What is honestly wrong
@@ -73,6 +78,14 @@ worked exactly as designed: the escape is recorded, visible on the board, and re
 The *practice* did not happen. A gate that is always escaped is a gate in name only, and this is the
 most important thing on this page.
 
+*Since this snapshot:* the escape is no longer open. Gates are declared per status and enforced
+([FEAT-113](/p/kanbanr/feature/FEAT-113)), sign-offs are named and pinned to the text they covered
+([FEAT-114](/p/kanbanr/feature/FEAT-114) to [FEAT-117](/p/kanbanr/feature/FEAT-117)), and approvals
+and sign-offs are taken by the person on the monitor, never recorded by Claude
+([FTR-024](/p/kanbanr/feature/FTR-024),
+[ADR-0016](/p/kanbanr/docs/file/decisions/0016-verdicts-are-taken-on-the-monitor-never.md)).
+Whether the practice now holds is for the next assessment to measure.
+
 **The method may still be too heavy for one person.** An item carries a statement, a goal link, six
 Zachman dimensions, and typically five to nine EARS requirements each with tests — for a
 single-developer tool. The author asked whether this was too complicated and was told "yes, in
@@ -81,12 +94,12 @@ not yet been paid for by anyone who did not design it.
 
 **Evidence decays the moment anything is committed.** 45 of 49 requirements currently carry greens
 from an earlier revision, because every commit moves HEAD. The display was fixed so the warning does
-not fire on everything (FEAT-062), but the underlying truth is unchanged: evidence is only as
+not fire on everything ([FEAT-062](/p/kanbanr/feature/FEAT-062)), but the underlying truth is unchanged: evidence is only as
 current as the last full test run, and nothing forces one.
 
 **Flow numbers are thin.** Cycle time reads p50 2 minutes — true, and useless: only items moved by
 hand during the last two sessions carry history, and they were completed in the same sitting. Items
-that finished before FEAT-061 have no transitions at all. The number will mean something in about a
+that finished before [FEAT-061](/p/kanbanr/feature/FEAT-061) have no transitions at all. The number will mean something in about a
 month of ordinary use, and not before.
 
 **Nobody outside has used it.** Every judgement here is the author's, about their own tool, measured
@@ -97,7 +110,7 @@ contributor. Until it is, "a contributor can meet this bar" is a hypothesis.
 
 Against a `TODO.md`: not comparable — this survives sessions, holds reasoning, and enforces a
 contract. Against **Task Master AI** and similar MCP task tools: they have broader agent reach (see
-ADR-0006, which commits to an MCP surface but has not built it) and no equivalent of the approval
+[ADR-0006](/p/kanbanr/docs/file/decisions/0006-mcp-server-interface-both-staged.md), which commits to an MCP surface but has not built it) and no equivalent of the approval
 gate or evidence capture. Against **Linear / Jira / GitHub Projects**: they win on collaboration,
 integrations and polish, and are not trying to solve this problem — none of them asks an agent to
 prove a requirement before calling it done. Against **ADR tooling** (adr-tools, log4brains): those do
@@ -110,6 +123,8 @@ typing, and a need to justify later what was built and why.**
 
 1. **Use the gate.** Review and approve (or reject) the nine pending definitions. If reviewing nine
    is too much work, that is itself the finding, and the bar should drop rather than be bypassed.
+   *Since:* the approval and sign-off gates are enforced ([FEAT-113](/p/kanbanr/feature/FEAT-113) to
+   [FEAT-117](/p/kanbanr/feature/FEAT-117), [FTR-024](/p/kanbanr/feature/FTR-024)).
 2. **Run every new read against the real board before merging it.** Four for four says a fixture
    proves nothing about a report.
 3. **Decide whether full depth is right for every kind of item.** A chore with six dimensions and
@@ -124,3 +139,4 @@ strongest thing that can be said about a tool whose job is to keep its owner hon
 in the machinery; it is that the one practice the machinery exists to enforce has been escaped every
 time so far, by the person it was built for, with a recorded reason. The next honest step is not a
 feature.
+

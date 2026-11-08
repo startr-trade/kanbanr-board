@@ -69,7 +69,7 @@ definition:
     - name: agentscope::tests::brief_names_item_branch_and_claim
       kind: unit
       state: green
-      checked_rev: 07e6e9e0d77c7ccdc337bb18e7cf46546eb6e5eb
+      checked_rev: 1138833941f4
     - name: scope_issue_records_and_prints_the_brief
       kind: integration
       state: green
@@ -89,15 +89,15 @@ definition:
     - name: agentscope::tests::build_scope_allows_only_own_item_task_and_test_states
       kind: unit
       state: green
-      checked_rev: 07e6e9e0d77c7ccdc337bb18e7cf46546eb6e5eb
+      checked_rev: 1138833941f4
     - name: agentscope::tests::design_scope_refuses_every_write
       kind: unit
       state: green
-      checked_rev: 07e6e9e0d77c7ccdc337bb18e7cf46546eb6e5eb
+      checked_rev: 1138833941f4
     - name: agentscope::tests::requested_maps_routes_and_batch_ops
       kind: unit
       state: green
-      checked_rev: 07e6e9e0d77c7ccdc337bb18e7cf46546eb6e5eb
+      checked_rev: 1138833941f4
     - name: scoped_agent_records_task_and_test_but_cannot_move
       kind: integration
       state: green
@@ -109,7 +109,7 @@ definition:
     - name: agentscope::tests::resolve_fails_closed
       kind: unit
       state: green
-      checked_rev: 07e6e9e0d77c7ccdc337bb18e7cf46546eb6e5eb
+      checked_rev: 1138833941f4
     - name: agent_worktree_without_scope_is_refused
       kind: integration
       state: green
@@ -117,7 +117,7 @@ definition:
     - name: agentscope::tests::a_board_holding_scopes_is_governed_wherever_it_is
       kind: unit
       state: green
-      checked_rev: f890e6311735
+      checked_rev: 1138833941f4
   - id: R-5
     kind: functional
     text: IF a commit under a scope is on another branch, does not name the scope's item, or is made under a design, expired or revoked scope, THEN THE SYSTEM SHALL refuse it in the commit guard and the git hooks
@@ -125,7 +125,7 @@ definition:
     - name: agentscope::tests::commit_verdict_scoped
       kind: unit
       state: green
-      checked_rev: 07e6e9e0d77c7ccdc337bb18e7cf46546eb6e5eb
+      checked_rev: 1138833941f4
     - name: scoped_commits_only_on_item_branch
       kind: integration
       state: green
@@ -153,7 +153,7 @@ definition:
     - name: agentscope::tests::scope_state_derives_issued_active_expired_revoked
       kind: unit
       state: green
-      checked_rev: 07e6e9e0d77c7ccdc337bb18e7cf46546eb6e5eb
+      checked_rev: 1138833941f4
     - name: revoked_and_expired_scopes_refuse
       kind: integration
       state: green
@@ -165,7 +165,7 @@ definition:
     - name: agentscope::tests::drift_counts_commits_after_last_task_change
       kind: unit
       state: green
-      checked_rev: 07e6e9e0d77c7ccdc337bb18e7cf46546eb6e5eb
+      checked_rev: 1138833941f4
     - name: scope_drift_is_reported
       kind: integration
       state: green
@@ -256,4 +256,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-21T17:16:38.620410017Z
-updated_at: 2026-11-06T15:33:29.751324135Z
+updated_at: 2026-11-08T03:30:43.576603987Z

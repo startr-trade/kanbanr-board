@@ -68,7 +68,8 @@ definition:
     tests:
     - name: agentscope::tests::a_person_outside_a_session_is_never_scoped
       kind: unit
-      state: red
+      state: green
+      checked_rev: 1138833941f4
     - name: local_mode::a_person_in_an_agent_worktree_can_install_hooks
       kind: integration
       state: red
@@ -78,7 +79,8 @@ definition:
     tests:
     - name: agentscope::tests::a_hook_call_without_agent_id_is_the_coordinator
       kind: unit
-      state: red
+      state: green
+      checked_rev: 1138833941f4
     - name: tests::the_guard_lets_the_coordinator_run_in_an_agent_worktree
       kind: unit
       state: red
@@ -88,7 +90,8 @@ definition:
     tests:
     - name: agentscope::tests::a_dead_scope_stops_its_agent_and_frees_every_other_shell
       kind: unit
-      state: red
+      state: green
+      checked_rev: 1138833941f4
     - name: tests::the_guard_denies_an_agent_whose_scope_is_revoked
       kind: unit
       state: red
@@ -130,7 +133,8 @@ definition:
     tests:
     - name: agentscope::tests::refusals_name_the_way_out_for_someone_who_is_not_the_agent
       kind: unit
-      state: red
+      state: green
+      checked_rev: 1138833941f4
   - id: R-8
     kind: functional
     text: WHEN a scope is issued, THE SYSTEM SHALL refuse it unless the Claude Code hooks that identify the caller (the Bash and Write guards, the capture hook) are registered for the project or the user, and name `kanbanr hooks install`
@@ -172,4 +176,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T12:52:59.056100539Z
-updated_at: 2026-11-08T03:23:21.987934989Z
+updated_at: 2026-11-08T03:30:43.576372469Z

@@ -967,3 +967,16 @@
   note: integrate the FTR-021 chain (DEF-019, FTR-002, FTR-026, FTR-020, FTR-021) with the sprint
   worktree: .claude/worktrees/ftr-021
   claimed_at: 2026-11-08T03:17:36.795028225Z
+- id: SC-060
+  role: build
+  item: DEF-027
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-027-the-coordinator-s-shell-is-trapped-once
+  base: b839bc6a2264d53add0b5126fbccd175f94b4caf
+  issued_by: Venkatraman B
+  issued_at: 2026-11-08T03:22:20.098568195Z
+  expires_at: 2026-11-09T03:22:20.098568195Z
+  note: v0.6.0 build of DEF-027

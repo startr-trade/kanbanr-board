@@ -133,7 +133,8 @@ definition:
       checked_rev: 156e71620d4a75a31202ea1a46073aec83bad6f0
     - name: gates::tests::a_pass_does_not_carry_over_a_code_change
       kind: unit
-      state: red
+      state: green
+      checked_rev: 156e71620d4a75a31202ea1a46073aec83bad6f0
     - name: gates::tests::a_failed_result_never_carries_over
       kind: unit
       state: red
@@ -194,4 +195,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T17:30:40.825207152Z
-updated_at: 2026-11-08T04:46:50.304388595Z
+updated_at: 2026-11-08T04:46:50.416040839Z

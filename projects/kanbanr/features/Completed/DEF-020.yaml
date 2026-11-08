@@ -70,8 +70,8 @@ definition:
     tests:
     - name: readiness::tests::card_marks_the_immediate_next_stage
       kind: unit
-      state: green
-      checked_rev: 8ce671c3b66fa104f2f6e6ff7d65ce41efe4449f
+      state: red
+      checked_rev: 1138833941f4
     - name: web::card_names_only_the_immediate_stage
       kind: unit
       state: green
@@ -82,8 +82,8 @@ definition:
     tests:
     - name: readiness::tests::card_counts_what_is_the_users
       kind: unit
-      state: green
-      checked_rev: 8ce671c3b66fa104f2f6e6ff7d65ce41efe4449f
+      state: red
+      checked_rev: 1138833941f4
     - name: web::card_says_who_it_waits_on
       kind: unit
       state: green
@@ -132,4 +132,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-05T16:29:53.88727197Z
-updated_at: 2026-11-07T18:32:59.286817081Z
+updated_at: 2026-11-08T03:18:51.571070487Z

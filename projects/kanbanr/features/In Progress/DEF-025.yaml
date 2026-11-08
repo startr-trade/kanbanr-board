@@ -125,7 +125,7 @@ definition:
     - name: git::tests::the_board_ignores_leftover_temporary_files
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 32ff5312d436284bc303f2b6f08d6a09e8e726d3
   - id: R-7
     kind: functional
     text: WHEN doctor finds a temporary file of the atomic write older than an hour in a board, THE SYSTEM SHALL report it as a warning that says it is left from an interrupted write and is safe to delete, and SHALL NOT delete or rewrite anything
@@ -162,4 +162,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-06T03:08:48.745389347Z
-updated_at: 2026-11-08T06:30:49.594058759Z
+updated_at: 2026-11-08T06:30:49.70065298Z

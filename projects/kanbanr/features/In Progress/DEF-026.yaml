@@ -131,7 +131,7 @@ definition:
     - name: origin::tests::a_malformed_origin_is_refused_at_start
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 79b294af8d6c978d08d4ccf487b5c7f433765325
   - id: R-10
     kind: functional
     text: THE SYSTEM SHALL describe in SECURITY.md and the monitor docs the non-loopback refusal, the acceptance, and how to take writes through a TLS proxy with KANBANR_ALLOWED_ORIGINS
@@ -162,4 +162,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-06T03:08:49.106936118Z
-updated_at: 2026-11-08T03:25:10.224978565Z
+updated_at: 2026-11-08T03:25:10.383709882Z

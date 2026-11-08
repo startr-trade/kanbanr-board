@@ -64,7 +64,7 @@ definition:
     - name: atomic::tests::a_reader_never_sees_a_partial_file
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 514866baef869f802ab9fa3de29bafd6dcc2ccba
   - id: R-2
     kind: functional
     text: WHEN a write fails or is stopped before the rename, THE SYSTEM SHALL leave the old file unchanged, remove its temporary file when it can, and report the error
@@ -153,4 +153,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-06T03:08:48.745389347Z
-updated_at: 2026-11-08T06:20:06.403866608Z
+updated_at: 2026-11-08T06:20:06.582152792Z

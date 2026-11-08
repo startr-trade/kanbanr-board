@@ -1,6 +1,8 @@
-# FEAT-179 draft (unapplied): skill and docs text
+# FEAT-179 draft (applied): skill and docs text
 
-Apply on the FEAT-179 branch once the item is approved: `git apply`, using the diff below.
+**Applied.** [FEAT-179](/p/kanbanr/feature/FEAT-179) is Completed. The text below now lives in
+`docs/src/using/processes.md` (the design stage section) and in `skill/kanbanr/SKILL.md`. This draft is
+kept as the record of what was proposed; the diff below was applied and is no longer to be applied.
 
 ```diff
 diff --git a/docs/src/using/processes.md b/docs/src/using/processes.md
@@ -74,3 +76,4 @@ index 9bd9a62..080a6e2 100755
  
  When the user asks for work, **enter plan mode** before writing anything. Read the charter and the
 ```
+

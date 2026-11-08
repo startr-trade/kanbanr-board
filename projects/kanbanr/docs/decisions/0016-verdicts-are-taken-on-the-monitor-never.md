@@ -66,3 +66,23 @@ changes to the process.
   `local_mode::the_git_guard_refuses_claude_recording_a_verdict` (FTR-024/R-4, R-5).
 - `skill::tests::skill_sends_decisions_to_the_monitor` (FTR-024/R-1, R-2).
 - The walkthrough check on FTR-024/R-11: no verdict taken in the conversation, no plan-mode entry.
+
+
+## Amended by DEF-028 (2026-11-08)
+
+The decision above stands. [DEF-028](/p/kanbanr/feature/DEF-028) adds that every verdict now says where
+it was taken. Taking verdicts on the monitor removed most doubles, but the person's own terminal
+remains, and three verdicts in the second walkthrough were recorded twice within seconds, once by a
+click and once by Claude on the person's chat answer, with nothing in the data to tell them apart.
+
+- **Decisions record their origin.** Approvals, ratifications, sign-offs and release stage changes carry
+  `origin` (`monitor`, `conversation`, `terminal`, `delegated`); a cut records `shipped_by` and
+  `shipped_origin`; a decision records `decided_origin`. The monitor's server stamps `monitor` itself
+  and ignores any value in the request, so a page cannot claim to be a terminal. The CLI reads
+  `CLAUDECODE`. Older records read as unknown.
+- **A repeat is not recorded.** An approval or sign-off on the same text answers `already_recorded`
+  and writes nothing. This is a check on the record, not a replacement for the guard.
+- **It is a label, not authentication.** It does not prove who decided, and it does not change who may.
+
+Compliance: `origin::tests::the_front_end_names_the_origin_not_the_request` and
+`origin::tests::a_second_identical_approval_records_nothing`.

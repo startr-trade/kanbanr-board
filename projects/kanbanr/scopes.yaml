@@ -980,3 +980,16 @@
   issued_at: 2026-11-08T03:22:20.098568195Z
   expires_at: 2026-11-09T03:22:20.098568195Z
   note: v0.6.0 build of DEF-027
+- id: SC-061
+  role: build
+  item: DEF-026
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-026-the-monitor-takes-writes-on-a-non-local
+  base: b839bc6a2264d53add0b5126fbccd175f94b4caf
+  issued_by: Venkatraman B
+  issued_at: 2026-11-08T03:22:21.052152012Z
+  expires_at: 2026-11-09T03:22:21.052152012Z
+  note: v0.6.0 build of DEF-026

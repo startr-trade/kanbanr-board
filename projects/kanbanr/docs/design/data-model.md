@@ -50,6 +50,39 @@ change can be judged against it.
   keeps them through `extra`. It judges by `rev` alone, so it reads an extended approval as lapsed
   (stricter) but a sign-off on a changed spec as current (laxer, for that binary only).
 
+## Where a verdict was taken
+
+Every verdict says where it was taken ([DEF-028](/p/kanbanr/feature/DEF-028)). The front end that
+receives the request names the origin; the request cannot. It is a label for review, not proof of who
+was at the keyboard, because kanbanr has no accounts
+([ADR-0001](/p/kanbanr/docs/file/decisions/0001-no-accounts.md)).
+
+- **The keys.** `origin` is optional on every `approvals` event, on the standing `approval`, on every
+  `signoffs` entry (given or withdrawn) and on every release `stage` change. A release gains
+  `shipped_by` and `shipped_origin` when it is cut, and a decision records `decided_origin` in its
+  front matter beside `deciders` and `decided`. Each is written only when not empty.
+- **Four values, kept as a string.** `monitor` (a click on the monitor, stamped by its server, never
+  taken from the request), `conversation` (the CLI, when `CLAUDECODE` is set and not empty),
+  `terminal` (the CLI otherwise) and `delegated` (reserved; nothing writes it in 0.6.0). The string is
+  not parsed into an enum, so a value a newer kanbanr writes is read and written back unchanged.
+- **Absent means unknown.** A record written before 0.6.0 has no `origin`, is not back-filled, and
+  reads as "unknown". `--json` is the record itself, so no derived "unknown" is added. `feature show`
+  ends each verdict line with " via the monitor" (or conversation, terminal) or " — origin unknown".
+- **A repeat records nothing.** An approval or ratification is a repeat when the standing approval
+  matches the definition now and the last `approvals` entry has the same verdict and `rev`. A sign-off
+  is a repeat when it is current and the request brings no new `note` or `doc`. Identical means
+  identical to the latest, however long ago; text that changed, or a different verdict in between, is
+  new. The check runs under the board's lock, so a click and a command seconds apart cannot both pass.
+  The answer is the item plus `already_recorded`: `what`, `by`, `at`, `origin` and a `sentence`
+  ("approved by Ada on 2026-11-07 12:26:00 from the monitor"). Nothing is written: no activity entry,
+  no event, no commit. The CLI prints "already <sentence>; nothing recorded" and exits 0. Withdrawals,
+  `unapprove`, decisions, promotions and the cut already refused a repeat; they now say who did it
+  first and from where.
+- **Activity and events** carry the same `origin`, when not empty.
+- **Old boards load unchanged.** All of this is optional and additive. `StageChange` gained the
+  `extra` that every other record has; a kanbanr older than 0.6.0 that rewrites `releases.yaml` drops
+  `origin` from stage changes.
+
 ## Kinds and paths
 
 A workflow may declare, per item kind, a lighter path through its own stages

@@ -14,5 +14,114 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Release and install builds that use only the locked dependencies, with an SBOM and a provenance attestation on every release, and no unmaintained test dependency, for whoever installs or audits kanbanr so that what is installed is what was built, and can be shown to be
+  goals:
+  - G-6
+  - G-0
+  zachman:
+    what: Cargo.lock and package-lock.json as the only source of dependency versions; two CycloneDX SBOM files per release; a build-provenance attestation per release asset and per image; api/deny.toml with no advisory exception
+    how: A repo script (scripts/check_supply_chain.py) fails CI on any unlocked cargo build, any npm install, or a release workflow missing the SBOM and attestation steps; scripts/make-sbom.sh writes the SBOMs; the release and image jobs attest; the Docker smoke test drives the docker CLI directly instead of testcontainers
+    where: Makefile, docker/Dockerfile, .github/workflows/{ci,release}.yml, scripts/, api/crates/kanbanr-cli/tests/integration.rs, api/deny.toml, docs/src/getting-started/installation.md
+    when: Every CI run (the check and an SBOM dry run); every tagged release (SBOMs and attestations); every local build through make
+    who: The maintainer cutting releases, and anyone who installs a release and wants to check it
+    why: "G-6: a build that can resolve newer dependencies than the ones tested, or a release that cannot say what is inside it or where it was built, cannot be shown to be what was built. Fifteen-factor review factors 2 and 5 (SPK-003); MNT-005 left one advisory exception waiting on testcontainers"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN CI, a release, the image build, the Makefile or an installer script runs cargo build, install, test, run, clippy, tree, metadata, publish or chef cook, THE SYSTEM SHALL pass --locked (or --frozen), and WHEN one does not, THE SYSTEM SHALL fail CI naming the file, the line and the command
+    tests:
+    - name: test_check_supply_chain::UnlockedCargoTests::an_unlocked_cargo_build_is_reported
+      kind: integration
+      state: planned
+    - name: test_check_supply_chain::UnlockedCargoTests::locked_and_exempt_commands_pass
+      kind: integration
+      state: planned
+    - name: test_check_supply_chain::RepoTests::this_repository_passes
+      kind: integration
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN the Dockerfile, the Makefile, CI or a release installs the monitor's dependencies, THE SYSTEM SHALL use npm ci against web/package-lock.json, and WHEN a file runs npm install without -g, THE SYSTEM SHALL fail CI
+    tests:
+    - name: test_check_supply_chain::NpmTests::npm_install_is_reported
+      kind: integration
+      state: planned
+    - name: test_check_supply_chain::NpmTests::npm_install_global_passes
+      kind: integration
+      state: planned
+    - name: dockerfile::image_build_uses_npm_ci
+      kind: manual
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a release is published, THE SYSTEM SHALL attach a CycloneDX SBOM of the Rust dependencies and one of the monitor's production npm dependencies, named kanbanr-<tag>.sbom.cargo.cdx.json and kanbanr-<tag>.sbom.npm.cdx.json, listed in the release's SHA256SUMS
+    tests:
+    - name: test_check_supply_chain::SbomTests::a_valid_cyclonedx_file_passes
+      kind: integration
+      state: planned
+    - name: test_check_supply_chain::SbomTests::an_empty_or_wrong_format_sbom_is_rejected
+      kind: integration
+      state: planned
+    - name: test_check_supply_chain::WorkflowTests::release_workflow_builds_and_attaches_sboms
+      kind: integration
+      state: planned
+    - name: release::sboms_listed_in_sha256sums
+      kind: manual
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN a release is published and the repository variable ATTEST_RELEASE is not 'false', THE SYSTEM SHALL record a build-provenance attestation for every release asset and for the pushed image, and WHEN ATTEST_RELEASE is 'false', THE SYSTEM SHALL skip both and say so in the job log
+    tests:
+    - name: test_check_supply_chain::WorkflowTests::attestation_steps_are_pinned_and_switchable
+      kind: integration
+      state: planned
+    - name: release::assets_and_image_verify_against_their_attestation
+      kind: manual
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN the image is pushed, THE SYSTEM SHALL push it with the builder's own SBOM and max-mode provenance attached
+    tests:
+    - name: test_check_supply_chain::WorkflowTests::image_push_carries_sbom_and_provenance
+      kind: integration
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN CI runs, THE SYSTEM SHALL build both SBOMs from the locked dependencies and check each is CycloneDX with at least one component, so a broken SBOM step shows before a tag does
+    tests:
+    - name: ci::supply-chain/The SBOMs build and are valid CycloneDX
+      kind: integration
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN kanbanr's tests run, THE SYSTEM SHALL not depend on testcontainers, the Docker smoke test SHALL drive the docker CLI directly on a loopback port, and api/deny.toml SHALL carry no advisory exception for RUSTSEC-2026-0440
+    tests:
+    - name: integration::tests::host_port_is_read_from_docker_port_output
+      kind: unit
+      state: planned
+    - name: integration::tests::an_unreadable_docker_port_line_is_an_error
+      kind: unit
+      state: planned
+    - name: integration::image_boots_and_serves_the_view
+      kind: manual
+      state: planned
+    - name: ci::supply-chain/cargo deny (licences, bans, sources, advisories)
+      kind: integration
+      state: planned
+  - id: R-8
+    kind: functional
+    text: WHEN a person reads the installation page, THE SYSTEM SHALL tell them how to verify a download against its attestation and where the SBOMs are, and that a release made without attestations says so in its notes
+    tests:
+    - name: docs::installation_explains_verification
+      kind: manual
+      state: planned
+  affects_docs:
+  - src/getting-started/installation.md
+  - src/project/contributing.md
+  - src/architecture/testing.md
+  - src/using/evidence.md
+  - src/project/open-sourcing.md
+  - SECURITY.md
 created_at: 2026-11-06T03:08:49.489386799Z
-updated_at: 2026-11-07T18:31:59.086219152Z
+updated_at: 2026-11-08T03:06:59.009935646Z

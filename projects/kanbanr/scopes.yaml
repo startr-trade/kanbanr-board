@@ -1389,3 +1389,16 @@
   issued_at: 2026-11-08T14:52:35.052856963Z
   expires_at: 2026-11-09T02:52:35.052856963Z
   note: v0.6.0 build MNT-006
+- id: SC-084
+  role: build
+  item: FTR-013
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/FTR-013-a-drift-report-command
+  base: d84e821c5c83e80c565eff69830f7932790c9b17
+  issued_by: Venkatraman B
+  issued_at: 2026-11-08T14:52:35.678680348Z
+  expires_at: 2026-11-09T02:52:35.678680348Z
+  note: v0.6.0 build FTR-013

@@ -99,7 +99,8 @@ definition:
       checked_rev: bf5ce65b36033b239e61501733e71471e6c02aec
     - name: view_daemon::a_verdict_posted_to_the_monitor_is_recorded_as_monitor
       kind: integration
-      state: red
+      state: green
+      checked_rev: 17e20ec5f73dc33116797d6fdf7f6bab722360f0
     - name: local_mode::a_verdict_from_a_terminal_and_one_inside_a_claude_session_differ_in_origin
       kind: integration
       state: red
@@ -184,4 +185,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T12:52:59.05613104Z
-updated_at: 2026-11-08T04:41:44.013707656Z
+updated_at: 2026-11-08T04:46:10.768354846Z

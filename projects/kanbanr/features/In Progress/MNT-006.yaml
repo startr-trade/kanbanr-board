@@ -104,7 +104,8 @@ definition:
     tests:
     - name: test_check_tracked_files.CheckTrackedFiles.test_a_tracked_orig_or_rej_is_refused_and_named
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 790e0b7e13d367f9a17c792a4a19a482a13f3298
     - name: test_check_tracked_files.CheckTrackedFiles.test_untracked_and_ignored_leftovers_and_a_clean_tree_pass
       kind: unit
       state: planned
@@ -132,4 +133,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T04:37:31.885057588Z
-updated_at: 2026-11-08T15:08:23.792515393Z
+updated_at: 2026-11-08T15:08:55.772163219Z

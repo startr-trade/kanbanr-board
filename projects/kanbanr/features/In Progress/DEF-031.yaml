@@ -124,7 +124,8 @@ definition:
       checked_rev: aeca1f0e46e51a29bab160727efcf689810b15b0
     - name: web::release_notes_section_lists_unmentioned_items
       kind: unit
-      state: red
+      state: green
+      checked_rev: c2b3772a79d3c5dada77aa509c0d88e6117907b5
   - id: R-6
     kind: functional
     text: WHERE gate_passed is judged for a release tip with no result of its own, THE SYSTEM SHALL count the newest passed result of the same gate recorded for an earlier commit of the release when every path changed since then matches the project's documentation paths, naming that commit, and SHALL NOT count a failed result, or a result across a change to any other path
@@ -199,4 +200,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T17:30:40.825207152Z
-updated_at: 2026-11-08T04:56:37.511293138Z
+updated_at: 2026-11-08T04:56:37.606590185Z

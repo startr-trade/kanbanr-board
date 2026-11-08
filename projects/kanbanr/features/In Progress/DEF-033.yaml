@@ -95,7 +95,8 @@ definition:
       checked_rev: 1138833941f4
     - name: the_review_queue_says_an_item_changes_no_documents
       kind: unit
-      state: red
+      state: green
+      checked_rev: 77fac0d692d9c6df59791ceb66bc385c064ef894
   - id: R-4
     kind: functional
     text: WHILE the documents of an item are not built, THE SYSTEM SHALL show on kanbanr check, the readiness view and the board card each document still unbuilt and why, and SHALL refuse a docs-folded sign-off request for it, naming them
@@ -156,4 +157,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T04:10:17.249552037Z
-updated_at: 2026-11-08T15:22:08.826011001Z
+updated_at: 2026-11-08T15:22:08.969992718Z

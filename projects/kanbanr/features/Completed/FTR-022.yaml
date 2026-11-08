@@ -134,7 +134,7 @@ definition:
     - name: sprints::tests::a_planned_sprint_can_be_edited
       kind: unit
       state: green
-      checked_rev: 69a5e20177be3ca13bc21c8b686d8615ee20c6cf
+      checked_rev: 1138833941f4
     - name: local_mode::sprint_edit_changes_a_planned_sprint
       kind: integration
       state: green
@@ -146,11 +146,11 @@ definition:
     - name: sprints::tests::a_started_sprint_refuses_edits
       kind: unit
       state: green
-      checked_rev: 69a5e20177be3ca13bc21c8b686d8615ee20c6cf
+      checked_rev: 1138833941f4
     - name: sprints::tests::an_edit_with_bad_dates_changes_nothing
       kind: unit
       state: green
-      checked_rev: 69a5e20177be3ca13bc21c8b686d8615ee20c6cf
+      checked_rev: 1138833941f4
   - id: R-9
     kind: functional
     text: WHEN a planned sprint holds no item, THE SYSTEM SHALL remove it on request, and WHEN it is started, closed or holds an item, THE SYSTEM SHALL refuse and name why (listing the items it holds)
@@ -158,11 +158,11 @@ definition:
     - name: sprints::tests::an_empty_planned_sprint_can_be_removed
       kind: unit
       state: green
-      checked_rev: 69a5e20177be3ca13bc21c8b686d8615ee20c6cf
+      checked_rev: 1138833941f4
     - name: sprints::tests::a_sprint_with_items_or_a_start_is_not_removed
       kind: unit
       state: green
-      checked_rev: 69a5e20177be3ca13bc21c8b686d8615ee20c6cf
+      checked_rev: 1138833941f4
   - id: R-10
     kind: functional
     text: WHEN a release is planned, has no stage, no branch, no patch and no item planned into it, THE SYSTEM SHALL remove it on request, and WHEN any of those holds, THE SYSTEM SHALL refuse and name which
@@ -193,7 +193,7 @@ definition:
     - name: sprints::tests::an_edit_keeps_unknown_fields_and_other_sprints
       kind: unit
       state: green
-      checked_rev: 69a5e20177be3ca13bc21c8b686d8615ee20c6cf
+      checked_rev: 1138833941f4
   approval:
     by: Venkatraman B
     at: 2026-11-06T02:58:05.662819726Z
@@ -225,4 +225,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-05T16:29:53.887200543Z
-updated_at: 2026-11-08T05:59:23.894945883Z
+updated_at: 2026-11-08T06:15:17.542952271Z

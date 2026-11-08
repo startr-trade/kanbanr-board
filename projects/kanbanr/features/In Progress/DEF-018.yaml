@@ -57,7 +57,8 @@ definition:
     tests:
     - name: sprints::tests::unplan_takes_an_item_out_of_its_sprint_and_leaves_the_rest
       kind: unit
-      state: red
+      state: green
+      checked_rev: 1138833941f4
     - name: local_mode::sprint_unplan_removes_one_item_and_says_so
       kind: integration
       state: red
@@ -67,21 +68,24 @@ definition:
     tests:
     - name: sprints::tests::unplan_names_an_item_that_was_in_no_sprint
       kind: unit
-      state: red
+      state: green
+      checked_rev: 1138833941f4
   - id: R-3
     kind: functional
     text: IF an item named in `sprint unplan` is in a closed sprint, or does not exist, THEN THE SYSTEM SHALL refuse the whole command, name the item and change nothing
     tests:
     - name: sprints::tests::unplan_refuses_a_closed_sprint_and_an_unknown_item_before_changing_anything
       kind: unit
-      state: red
+      state: green
+      checked_rev: 1138833941f4
   - id: R-4
     kind: functional
     text: WHEN sprints are off for the project, THE SYSTEM SHALL refuse `sprint unplan` as it refuses `sprint plan`
     tests:
     - name: sprints::tests::unplan_needs_sprints_switched_on
       kind: unit
-      state: red
+      state: green
+      checked_rev: 1138833941f4
   - id: R-5
     kind: functional
     text: IF a batch operation carries a field it does not accept, THEN THE SYSTEM SHALL refuse the whole batch, name the operation by position and kind and the field, and write nothing, in a dry run as in a real one
@@ -139,4 +143,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T05:57:34.147887741Z
-updated_at: 2026-11-08T06:14:47.143226065Z
+updated_at: 2026-11-08T06:15:17.542850569Z

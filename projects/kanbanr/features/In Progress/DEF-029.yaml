@@ -125,7 +125,8 @@ definition:
     tests:
     - name: skill::tests::skill_plans_release_items_into_the_running_sprint
       kind: unit
-      state: red
+      state: green
+      checked_rev: 49aef4bc0cab09645379482634d0dfa09060d653
     - name: "manual: read the Releasing section of togaf-with-claude.md and togaf-cli.md; each says what a held promotion lists and where the sign-off is given"
       kind: manual
       state: planned
@@ -153,4 +154,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T12:52:59.05617968Z
-updated_at: 2026-11-08T04:00:28.565474709Z
+updated_at: 2026-11-08T04:04:45.747579214Z

@@ -1090,3 +1090,16 @@
   revoked_at: 2026-11-08T03:59:57.610778364Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-067
+  role: build
+  item: DEF-028
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-028-a-decision-does-not-record-where-it-was
+  base: 17d657fa3095e9e78f4b1b4f4a0c4488db84dedb
+  issued_by: Venkatraman B
+  issued_at: 2026-11-08T04:00:10.285705078Z
+  expires_at: 2026-11-09T04:00:10.285705078Z
+  note: v0.6.0 build of DEF-028

@@ -122,8 +122,18 @@ definition:
     - name: doctor::tests::a_fresh_temporary_file_is_not_reported
       kind: unit
       state: red
+  approval:
+    by: Venkatraman B
+    at: 2026-11-08T03:14:46.011223658Z
+    rev: f7d20ee0dad0845d
+  approvals:
+  - at: 2026-11-08T03:14:46.011223658Z
+    by: Venkatraman B
+    verdict: approved
+    rev: f7d20ee0dad0845d
+    status: Planned
   affects_docs:
   - design/data-flow.md
   - design/data-model.md
 created_at: 2026-11-06T03:08:48.745389347Z
-updated_at: 2026-11-08T03:06:58.468188564Z
+updated_at: 2026-11-08T03:14:46.011223658Z

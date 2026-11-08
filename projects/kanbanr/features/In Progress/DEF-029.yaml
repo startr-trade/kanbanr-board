@@ -87,7 +87,8 @@ definition:
     tests:
     - name: doctor::tests::doctor_names_an_item_a_shipped_release_left_unfinished
       kind: unit
-      state: red
+      state: green
+      checked_rev: 99f331b79910ecb85d8639a1782635d355c73c0b
     - name: doctor::tests::doctor_is_quiet_about_a_carried_item
       kind: unit
       state: red
@@ -147,4 +148,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T12:52:59.05617968Z
-updated_at: 2026-11-08T03:53:37.583991424Z
+updated_at: 2026-11-08T03:57:25.673796089Z

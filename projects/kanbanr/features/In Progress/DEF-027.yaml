@@ -72,7 +72,8 @@ definition:
       checked_rev: 11fc1cf6d37d5ab0b7bf49fdc997359a3211937f
     - name: local_mode::a_person_in_an_agent_worktree_can_install_hooks
       kind: integration
-      state: red
+      state: green
+      checked_rev: 11fc1cf6d37d5ab0b7bf49fdc997359a3211937f
   - id: R-2
     kind: functional
     text: WHEN a Claude Code hook call carries no agent_id, THE SYSTEM SHALL treat it as the coordinator's and apply no agent scope to it, wherever its working folder is
@@ -180,4 +181,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T12:52:59.056100539Z
-updated_at: 2026-11-08T03:43:41.763813034Z
+updated_at: 2026-11-08T03:43:41.859141587Z

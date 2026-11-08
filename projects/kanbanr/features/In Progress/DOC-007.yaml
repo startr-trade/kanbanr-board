@@ -81,7 +81,8 @@ definition:
     tests:
     - name: test_guides::WordingTests::no_guide_names_a_host
       kind: integration
-      state: planned
+      state: green
+      checked_rev: e9fd65d367106e4e0df8a7517407f6de7922ee68
   - id: R-4
     kind: functional
     text: WHEN a with-Claude guide shows its first item, THE SYSTEM SHALL describe what a person does, not a capability, and say that Claude asks whether the product has a user interface when the technology is chosen
@@ -137,4 +138,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T12:52:59.056154689Z
-updated_at: 2026-11-08T06:16:10.022204448Z
+updated_at: 2026-11-08T06:16:10.236121573Z

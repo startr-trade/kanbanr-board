@@ -87,7 +87,8 @@ definition:
       checked_rev: 6f23446b1e2130bad801a34294cdaad80eecd045
     - name: local_mode::moving_an_item_into_a_tagged_release_is_refused_before_merging
       kind: integration
-      state: red
+      state: green
+      checked_rev: 948b97d6f37685a9904f07abb27b0bc114d2cb18
   - id: R-4
     kind: functional
     text: "WHILE a release sent back by an item has not been cut, THE SYSTEM SHALL show in its plan, on the Releases page and in release promote --plan, the item that sent it back and the steps from candidate in order: update the notes, run the gate again, promote to main, push and wait for CI, cut, keeping only the steps this project's stages have"
@@ -184,4 +185,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T17:30:40.825207152Z
-updated_at: 2026-11-08T04:32:32.486509038Z
+updated_at: 2026-11-08T04:32:32.603612848Z

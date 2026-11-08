@@ -101,7 +101,8 @@ definition:
     tests:
     - name: test_guides::SkillTests::the_skill_asks_the_interface_question
       kind: integration
-      state: planned
+      state: green
+      checked_rev: e9fd65d367106e4e0df8a7517407f6de7922ee68
   - id: R-6
     kind: functional
     text: "WHEN the user asks Claude for CI or a release workflow, THE SYSTEM SHALL have Claude follow the pipeline page's order: small first, the account's limits asked, the release description from kanbanr's notes, and a run without a tag before the cut"
@@ -140,4 +141,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T12:52:59.056154689Z
-updated_at: 2026-11-08T06:16:10.662395575Z
+updated_at: 2026-11-08T06:16:10.851169814Z

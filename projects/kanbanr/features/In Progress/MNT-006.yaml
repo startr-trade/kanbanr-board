@@ -65,7 +65,8 @@ definition:
       checked_rev: 93f17e8b43329ceabce476dab4f5f3b6f3dc5eb2
     - name: test_ci_local.ImageBuild.test_the_dockerfile_declares_the_refresh_before_its_package_layer
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 93f17e8b43329ceabce476dab4f5f3b6f3dc5eb2
   - id: R-2
     kind: functional
     text: WHEN the test-capture hook records results from a test run made in a build agent's worktree, THE SYSTEM SHALL resolve the agent scope from the directory the tool ran in, keep only that scope's item's results, and commit the board write with that scope's Agent-Scope trailer
@@ -123,4 +124,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T04:37:31.885057588Z
-updated_at: 2026-11-08T14:54:12.832766903Z
+updated_at: 2026-11-08T14:54:12.976587023Z

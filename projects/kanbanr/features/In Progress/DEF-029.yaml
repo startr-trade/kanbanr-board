@@ -69,7 +69,8 @@ definition:
       checked_rev: 5d2418003ff144adf384ddf9beed58fed50aa8aa
     - name: local_mode::release_promote_names_the_merged_item_and_what_it_lacks
       kind: integration
-      state: red
+      state: green
+      checked_rev: 381092a9def7d79f57c02d9a5023944a601b5533
   - id: R-2
     kind: functional
     text: WHEN the cut would carry over an item whose work is not done or not merged, THE SYSTEM SHALL carry it with its reason, as before, and SHALL NOT hold the promotion for it
@@ -142,4 +143,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T12:52:59.05617968Z
-updated_at: 2026-11-08T03:46:05.676935709Z
+updated_at: 2026-11-08T03:49:57.45195301Z

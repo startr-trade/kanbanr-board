@@ -86,7 +86,7 @@ definition:
     - name: sprints::tests::unplan_needs_sprints_switched_on
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 6b12eb2c422b1804f28f9b5ae8e93c40222ed5e7
   - id: R-5
     kind: functional
     text: IF a batch operation carries a field it does not accept, THEN THE SYSTEM SHALL refuse the whole batch, name the operation by position and kind and the field, and write nothing, in a dry run as in a real one
@@ -144,4 +144,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T05:57:34.147887741Z
-updated_at: 2026-11-08T06:20:37.294715477Z
+updated_at: 2026-11-08T06:20:37.413743627Z

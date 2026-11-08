@@ -131,7 +131,8 @@ definition:
     tests:
     - name: test_check_supply_chain::WorkflowTests::image_push_carries_sbom_and_provenance
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 81b2477c0456a42d50c0a33776ee825f6c76c094
   - id: R-6
     kind: functional
     text: WHEN CI runs, THE SYSTEM SHALL build both SBOMs from the locked dependencies and check each is CycloneDX with at least one component, so a broken SBOM step shows before a tag does
@@ -190,4 +191,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-06T03:08:49.489386799Z
-updated_at: 2026-11-08T03:34:56.538557242Z
+updated_at: 2026-11-08T03:34:56.712713683Z

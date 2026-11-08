@@ -67,7 +67,8 @@ definition:
       checked_rev: 6f23446b1e2130bad801a34294cdaad80eecd045
     - name: local_mode::moving_an_item_into_a_promoted_release_sends_it_back_to_candidate
       kind: integration
-      state: red
+      state: green
+      checked_rev: 948b97d6f37685a9904f07abb27b0bc114d2cb18
   - id: R-2
     kind: functional
     text: WHEN an item is merged into the branch of a release that is at its first stage, has no stage, or has shipped, or the branch already held the item, THE SYSTEM SHALL change nothing about the release
@@ -183,4 +184,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T17:30:40.825207152Z
-updated_at: 2026-11-08T04:32:26.867871316Z
+updated_at: 2026-11-08T04:32:32.486509038Z

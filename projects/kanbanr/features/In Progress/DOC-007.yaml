@@ -73,7 +73,8 @@ definition:
     tests:
     - name: test_guides::PipelineTests::the_pipeline_page_covers_each_topic
       kind: integration
-      state: planned
+      state: green
+      checked_rev: e9fd65d367106e4e0df8a7517407f6de7922ee68
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL name no remote server, CI service, registry or hosting product in the process guides and the pipeline page, and say 'remote server' where a place to push is meant
@@ -136,4 +137,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T12:52:59.056154689Z
-updated_at: 2026-11-08T06:16:09.828539614Z
+updated_at: 2026-11-08T06:16:10.022204448Z

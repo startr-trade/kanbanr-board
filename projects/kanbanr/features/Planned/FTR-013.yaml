@@ -14,5 +14,112 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Linked docs and items flagged when an item reaches docs-folded or merges, and a drift command for the board, for the person who signs off, so that docs and items that fell behind the code are found as work lands
+  goals:
+  - G-1
+  - G-4
+  zachman:
+    what: The names a change put in the code (flags, routes, environment variables, config keys, check, stage and status names, files), the docs and items linked to the item, and the flags where a linked text names one of them and has not changed since
+    how: Names are read from the diff of the commits that reference the item, by pattern; the linked set is read from affects_docs, front matter, ADR affects and plain links; a linked text is flagged when it contains a name as a whole token and last changed before the commit that changed it; no prose is judged. The Review page lists the flags on the docs-folded sign-off and asks for each to be confirmed or corrected; kanbanr drift lists them for the board
+    where: api/crates/kanbanr-core/src/docdrift.rs (new), docs.rs, signoff in models.rs, store.rs, dispatch.rs, review.rs, gitmodel.rs (merge result); api/crates/kanbanr-cli/src/main.rs; api/crates/kanbanr-server/src/routes.rs; web/src/pages/ReviewPage.tsx, web/src/types.ts, web/src/api.ts
+    when: When an item's docs-folded sign-off is offered, when an item is merged, and whenever kanbanr drift is run
+    who: The person who signs off docs-folded and corrects what is flagged; Claude, which fixes the corrections
+    why: A hand-run check on 3 Nov 2026 found board docs and items that had fallen behind the code, and the user asked for this to be found proactively, as work lands
+  requirements:
+  - id: R-1
+    kind: functional
+    text: "WHEN the names an item changed are read, THE SYSTEM SHALL take them from the diff of the non-merge commits whose Refs trailer names the item, recognised by pattern: long flags, routes, KANBANR_ variables, config keys, check, sign-off, stage and status names, subcommand names, and changed file paths, and SHALL ignore changes to documentation files"
+    tests:
+    - name: docdrift::tests::names_are_read_from_a_diff_by_pattern
+      kind: unit
+      state: planned
+    - name: docdrift::tests::documentation_files_contribute_no_names
+      kind: unit
+      state: planned
+    - name: docdrift::tests::item_changes_come_from_commits_that_reference_the_item
+      kind: integration
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN the docs and items linked to an item are listed, THE SYSTEM SHALL include the docs its affects_docs names, the docs whose front matter items or refs name it, the ADRs whose affects name it, the docs and items whose text links it, and the docs and items its own spec links
+    tests:
+    - name: docdrift::tests::linked_texts_come_from_affects_front_matter_adr_and_links
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a linked text contains one of the names as a whole token (a config key, check or status name only inside a code span; a subcommand only on a line that says kanbanr) and the text last changed before the commit that changed the name, THE SYSTEM SHALL flag it with the names found and their lines
+    tests:
+    - name: docdrift::tests::a_text_naming_a_changed_name_is_flagged_with_its_lines
+      kind: unit
+      state: planned
+    - name: docdrift::tests::a_text_changed_after_the_commit_is_not_flagged
+      kind: unit
+      state: planned
+    - name: docdrift::tests::code_span_only_names_are_not_matched_in_prose
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: "THE SYSTEM SHALL flag by the same input and rule every time and SHALL NOT judge prose: a flag says which text names which changed name, never that the text is wrong"
+    tests:
+    - name: docdrift::tests::the_same_board_and_history_give_the_same_flags
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN the docs-folded sign-off is offered for an item with flags, THE SYSTEM SHALL list each flag on its Review entry and SHALL accept the sign-off only when the request records, for each, that the person confirmed it is still right or filed a correction
+    tests:
+    - name: the_review_entry_lists_the_texts_to_check_when_docs_folded_is_offered
+      kind: unit
+      state: planned
+    - name: signing_off_docs_folded_needs_each_flagged_text_confirmed_or_corrected
+      kind: unit
+      state: planned
+    - name: "manual: the Review page lists the flagged docs and items, each with Still right and File a correction, and the sign-off button waits for each"
+      kind: manual
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN a docs-folded sign-off is given with flags, THE SYSTEM SHALL record on the sign-off each flagged text with its outcome, confirmed or corrected with the correction's code, and SHALL read a sign-off without that field as before
+    tests:
+    - name: models::tests::a_signoff_records_what_was_checked_and_reads_without_it
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN an item is merged by kanbanr, THE SYSTEM SHALL list the flags for it in the move's result, on stderr for the CLI
+    tests:
+    - name: a_merge_reports_the_texts_that_name_what_it_changed
+      kind: unit
+      state: planned
+  - id: R-8
+    kind: functional
+    text: WHEN kanbanr drift runs, THE SYSTEM SHALL list every flag for the items with commits since the chosen date, as text or JSON, grouped by linked text, with the time it was generated
+    tests:
+    - name: local_mode::drift_lists_flags_for_the_board_as_text_and_json
+      kind: integration
+      state: planned
+    - name: the_drift_route_answers_with_the_same_flags_as_the_command
+      kind: unit
+      state: planned
+  - id: R-9
+    kind: functional
+    text: IF no code repository is attached, THEN THE SYSTEM SHALL say the drift check was skipped and why, offer the sign-off as before, and SHALL NOT report no drift
+    tests:
+    - name: the_review_entry_says_the_drift_check_was_skipped_without_a_repository
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: nfr
+    text: THE SYSTEM SHALL answer the drift check for one item in under 2 seconds on a repository of 2,500 commits with 40 linked texts
+    tests:
+    - name: docdrift::perf::one_item_on_a_long_history
+      kind: unit
+      state: planned
+  affects_docs:
+  - design/data-flow.md
+  - design/data-model.md
 created_at: 2026-11-03T14:27:48.243534452Z
-updated_at: 2026-11-08T04:52:35.49630075Z
+updated_at: 2026-11-08T05:07:16.68657987Z

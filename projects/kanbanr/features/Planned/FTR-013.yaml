@@ -13,7 +13,44 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: "v0.6.0 build: the Design's implementation tasks"
+  tasks:
+  - key: T1
+    text: "T1: Names from a diff"
+    state: NotStarted
+  - key: T2
+    text: "T2: Scanning a text"
+    state: NotStarted
+  - key: T3
+    text: "T3: Item changes from the repository"
+    state: NotStarted
+  - key: T4
+    text: "T4: Linked texts"
+    state: NotStarted
+  - key: T5
+    text: "T5: Flags"
+    state: NotStarted
+  - key: T6
+    text: "T6: Sign-off record and route"
+    state: NotStarted
+  - key: T7
+    text: "T7: Review entry"
+    state: NotStarted
+  - key: T8
+    text: "T8: Merge"
+    state: NotStarted
+  - key: T9
+    text: "T9: kanbanr drift, routes, OpenAPI"
+    state: NotStarted
+  - key: T10
+    text: "T10: Web"
+    state: NotStarted
+  - key: T11
+    text: "T11: Skill, guides, changelog"
+    state: NotStarted
+  created_at: 2026-11-08T05:07:17.078889872Z
 definition:
   statement: Linked docs and items flagged when an item reaches docs-folded or merges, and a drift command for the board, for the person who signs off, so that docs and items that fell behind the code are found as work lands
   goals:
@@ -122,4 +159,4 @@ definition:
   - design/data-flow.md
   - design/data-model.md
 created_at: 2026-11-03T14:27:48.243534452Z
-updated_at: 2026-11-08T05:07:16.934081937Z
+updated_at: 2026-11-08T05:07:17.078917527Z

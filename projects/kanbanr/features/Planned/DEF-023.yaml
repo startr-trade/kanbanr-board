@@ -14,5 +14,49 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A brief that tells an agent only what it still has to do, for the coordinator who issues a scope with --worktree, so that the agent is never told to run a claim that is refused
+  goals:
+  - G-3
+  - G-5
+  zachman:
+    what: agentscope::brief, which prints the boundary table and the claim step for `scope issue`, `scope brief` and GET /scopes/{id}/brief
+    how: "The claim step is printed only for a scope bound to no worktree. A bound scope's brief says which worktree it is bound to and that nothing needs claiming. The claim route itself is unchanged: an agent under a live scope still may not claim"
+    where: api/crates/kanbanr-core/src/agentscope.rs (brief), skill/kanbanr/SKILL.md, docs/src/reference/cli.md
+    when: "Whenever a brief is made: at `scope issue` (with or without --worktree) and at `scope brief` after the scope is claimed"
+    who: The coordinator pasting the brief, and the agent reading it
+    why: On 6 Nov 2026 a scope issued with --worktree was bound at once, but its brief still began with the claim step; the agent ran it, was refused (`scope.claim` is not one of its operations), stopped as told and cost a round trip to the coordinator (G-5)
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the brief is made for a scope that is already bound to a worktree, THE SYSTEM SHALL omit the claim command and say which worktree the scope is bound to and that nothing needs claiming
+    tests:
+    - name: agentscope::tests::a_bound_scopes_brief_has_no_claim_step
+      kind: unit
+      state: red
+    - name: local_mode::scope_issued_with_a_worktree_prints_no_claim_step
+      kind: integration
+      state: red
+    violates: FEAT-214/R-1
+  - id: R-2
+    kind: functional
+    text: WHEN the brief is made for a scope bound to no worktree, THE SYSTEM SHALL print the claim command as it does now
+    tests:
+    - name: agentscope::tests::brief_names_item_branch_and_claim
+      kind: unit
+      state: green
+    - name: local_mode::scope_issue_records_and_prints_the_brief
+      kind: integration
+      state: green
+  - id: R-3
+    kind: functional
+    text: WHEN a build scope is already bound, THE SYSTEM SHALL name the branch the worktree is on in the brief, so the agent does not switch it
+    tests:
+    - name: agentscope::tests::a_bound_scopes_brief_has_no_claim_step
+      kind: unit
+      state: red
+  affects_docs:
+  - src/reference/cli.md
+  - src/project/changelog.md
 created_at: 2026-11-06T02:19:35.988854599Z
-updated_at: 2026-11-08T03:42:00.710166552Z
+updated_at: 2026-11-08T03:47:01.487998209Z

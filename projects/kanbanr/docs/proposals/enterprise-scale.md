@@ -18,7 +18,7 @@ refs:
 
 # Proposal: Enterprise-Scale Coordination (multi-project, cross-dependencies)
 
-**Status:** Proposal / handoff for the primary implementation session
+**Status:** Delivered (MS-005). Written as a proposal and handoff before it was built; kept as the record
 **Audience:** the VS Code session working in this repo
 **Goal:** evolve kanbanr from a single-project tracker into a portfolio-scale coordination
 system — many projects, cross-project dependencies, derived "what's ready/blocked", and safe
@@ -49,7 +49,7 @@ The recommendations *layer on top*; they do not replace the store.
 | No ownership | `FeatureItem` has `labels` only; "who" = git commit author | Can't coordinate by owner/team or see workload |
 | Full-project load on **every** op | `store.rs::load` reads every status folder + **every spec `.md`** (`read_features`) | O(N) file reads per mutation |
 | Batch reloads per op | `store.rs::apply_batch` calls `self.add_feature`/`set_feature_attrs`/… each of which calls `self.load(id)` again | A K-op bundle ≈ **K+ full project loads** |
-| Per-mutation commit **and push** | `backend.rs:86-98` → `git::commit_local` + `git::sync_all` every call; **no lock** | Two sessions interleave writes → git divergence; push-per-write is slow |
+| Per-mutation commit **and push** | the write path in `git.rs` (`commit_local`, `sync_all`) as it stood then; **no lock** (see the code for what it does now) | Two sessions interleave writes → git divergence; push-per-write is slow |
 | Query surface is thin | CLI filters by status/milestone only | No filter by label/owner/dep-state, no full-text, no cross-project view |
 
 ---
@@ -175,5 +175,5 @@ concurrent two-session use safe.
 
 ---
 
-_Generated as a recommendation for the primary session. Validate the cited line references against
-HEAD before implementing — they reflect the repo as read during analysis._
+_Generated as a recommendation for the primary session, and since built. Code references name the code as it was read then; see the code for what exists now._
+

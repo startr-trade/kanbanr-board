@@ -110,7 +110,8 @@ definition:
       checked_rev: 10f64fb9b4f06d9984744fedc642c9e64c04837d
     - name: local_mode::release_plan_says_which_items_are_in_no_sprint
       kind: integration
-      state: red
+      state: green
+      checked_rev: 10f64fb9b4f06d9984744fedc642c9e64c04837d
   - id: R-6
     kind: functional
     text: THE SYSTEM SHALL tell Claude, in the skill and the TOGAF guides, to plan an item into the running sprint when it plans it into a release, and to leave the sign-off that holds a merged item to the person
@@ -145,4 +146,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T12:52:59.05617968Z
-updated_at: 2026-11-08T03:53:37.039774624Z
+updated_at: 2026-11-08T03:53:37.166828971Z

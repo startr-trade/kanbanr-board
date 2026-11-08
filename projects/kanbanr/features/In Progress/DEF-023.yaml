@@ -53,7 +53,8 @@ definition:
       checked_rev: ad72f5a8dd0af68cf735fc9d2d5f669712f0149b
     - name: local_mode::scope_issued_with_a_worktree_prints_no_claim_step
       kind: integration
-      state: red
+      state: green
+      checked_rev: fbb6c147b6a67f6a7a42057c08367d22973392e3
     violates: FEAT-214/R-1
   - id: R-2
     kind: functional
@@ -100,4 +101,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-06T02:19:35.988854599Z
-updated_at: 2026-11-08T04:32:07.763902775Z
+updated_at: 2026-11-08T04:32:07.857401458Z

@@ -14,5 +14,107 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A scope that binds the agent it was issued to and not whoever stands in its folder, for the person who works a project through Claude, so that a coordinator's shell is never refused by an agent's scope, a revoke frees it at once, and the test-capture hook keeps recording
+  goals:
+  - G-3
+  - G-5
+  zachman:
+    what: An agent scope's reach (agentscope::resolve and outside_core_refusal), the caller's identity (person, coordinator, agent), the Bash and Write guards, the capture hook's project lookup
+    how: "Work out who is calling: a process outside a Claude Code session is a person, a hook call without agent_id is the coordinator, a hook call with agent_id is that agent. Scopes govern agents only, and a dead scope governs nobody's shell but its agent's hooks. The guard keeps the coordinator out of agent worktrees and names the way out; capture finds its board from the project folder the hook belongs to"
+    where: api/crates/kanbanr-core/src/agentscope.rs, git.rs; api/crates/kanbanr-cli/src/main.rs (run_guard, run_docs_guard, run_capture, scope_gate), backend.rs, hooks.rs; skill/kanbanr/SKILL.md; docs/src/guides/*-with-claude.md
+    when: Whenever a command, hook call or commit runs in or from a folder under .claude/worktrees, while a scope is issued, claimed, revoked or expired
+    who: The coordinator (Claude's main session), build and design agents, and the person at their own terminal
+    why: In the second TOGAF walkthrough, three VS Code restarts, about 45 minutes and nine hand-typed kanbanr test commands all came from Claude's shell standing in a build agent's worktree after the agent's scope was revoked (G-3 holds agents to a scope, G-5 says the tool must not cost more than it saves)
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a kanbanr command or git hook runs outside a Claude Code session, THE SYSTEM SHALL apply no agent scope to it, wherever its working folder is
+    tests:
+    - name: agentscope::tests::a_person_outside_a_session_is_never_scoped
+      kind: unit
+      state: red
+    - name: local_mode::a_person_in_an_agent_worktree_can_install_hooks
+      kind: integration
+      state: red
+  - id: R-2
+    kind: functional
+    text: WHEN a Claude Code hook call carries no agent_id, THE SYSTEM SHALL treat it as the coordinator's and apply no agent scope to it, wherever its working folder is
+    tests:
+    - name: agentscope::tests::a_hook_call_without_agent_id_is_the_coordinator
+      kind: unit
+      state: red
+    - name: tests::the_guard_lets_the_coordinator_run_in_an_agent_worktree
+      kind: unit
+      state: red
+  - id: R-3
+    kind: functional
+    text: WHEN a scope is revoked or its expiry passes, THE SYSTEM SHALL refuse every further call of its agent at once, through the hooks, and SHALL NOT refuse a command from a shell that is not that agent's
+    tests:
+    - name: agentscope::tests::a_dead_scope_stops_its_agent_and_frees_every_other_shell
+      kind: unit
+      state: red
+    - name: tests::the_guard_denies_an_agent_whose_scope_is_revoked
+      kind: unit
+      state: red
+    - name: local_mode::revoking_a_scope_frees_a_shell_standing_in_its_worktree
+      kind: integration
+      state: red
+    violates: FEAT-214/R-8
+  - id: R-4
+    kind: functional
+    text: WHEN the coordinator runs a kanbanr or git command while its shell stands in an agent's worktree, THE SYSTEM SHALL refuse it before it runs, say the shell is in that worktree, and name the way out (`cd` to the project folder, and `git -C <path>` to look inside)
+    tests:
+    - name: tests::the_guard_names_the_way_out_of_an_agent_worktree
+      kind: unit
+      state: red
+  - id: R-5
+    kind: functional
+    text: WHEN the coordinator's command would leave its shell standing in an agent's worktree (a top-level `cd` or `pushd` into one), THE SYSTEM SHALL refuse it and name `git -C <path>`, a subshell `(cd <path> && …)` or the tool's own directory flag instead, and SHALL let the same forms through when they stay in a subshell
+    tests:
+    - name: tests::the_guard_keeps_the_coordinator_out_of_agent_worktrees
+      kind: unit
+      state: red
+  - id: R-6
+    kind: functional
+    text: WHEN the capture hook runs, THE SYSTEM SHALL find the board and project from the project folder the hook is registered for, not from the shell's working folder, and SHALL record tracked tests the coordinator's run showed whatever folder it ran in, and only the agent's own item's tests for an agent
+    tests:
+    - name: tests::capture_finds_its_board_from_the_project_folder
+      kind: unit
+      state: red
+    - name: tests::capture_records_a_coordinators_run_in_a_worktree
+      kind: unit
+      state: red
+    - name: tests::capture_records_only_the_agents_own_item
+      kind: unit
+      state: red
+    violates: FEAT-053/R-4
+  - id: R-7
+    kind: functional
+    text: WHEN a refusal comes from an agent scope or from an agent worktree with no scope, THE SYSTEM SHALL say, besides what the agent does, what the coordinator or the person does to get out of it
+    tests:
+    - name: agentscope::tests::refusals_name_the_way_out_for_someone_who_is_not_the_agent
+      kind: unit
+      state: red
+  - id: R-8
+    kind: functional
+    text: WHEN a scope is issued, THE SYSTEM SHALL refuse it unless the Claude Code hooks that identify the caller (the Bash and Write guards, the capture hook) are registered for the project or the user, and name `kanbanr hooks install`
+    tests:
+    - name: local_mode::scope_issue_needs_the_claude_code_hooks
+      kind: integration
+      state: red
+  - id: R-9
+    kind: functional
+    text: WHEN the skill and the process guides explain handing work to sub-agents, THE SYSTEM SHALL tell the coordinator to stay in the project folder, to use `git -C`, `make -C`, `npm --prefix` or a subshell for anything inside an agent's worktree, and what to do if its shell is already there
+    tests:
+    - name: skill::tests::skill_keeps_the_coordinator_out_of_agent_worktrees
+      kind: unit
+      state: red
+    - name: "manual: read the skill's sub-agent section and the TOGAF guide's Handing work to sub-agents; both say stay in the project folder and use git -C"
+      kind: manual
+      state: planned
+  affects_docs:
+  - decisions/0004-a-guardrail-that-cannot-run-steps-aside.md
+  - design/data-flow.md
 created_at: 2026-11-07T12:52:59.056100539Z
-updated_at: 2026-11-07T18:31:56.146617602Z
+updated_at: 2026-11-08T03:06:56.441871813Z

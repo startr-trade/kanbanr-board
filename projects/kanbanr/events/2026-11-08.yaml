@@ -350,3 +350,19 @@
     by: Venkatraman B
     reason: ""
     status: Planned
+- time: 2026-11-08T03:50:37.12280601Z
+  project: kanbanr
+  kind: feature_completed
+  feature: FTR-002
+  message: feature FTR-002 completed Completed
+  detail:
+    status: Completed
+    terminal: true
+- time: 2026-11-08T03:50:37.174140119Z
+  project: kanbanr
+  kind: dependent_ready
+  feature: FTR-026
+  message: kanbanr:FTR-026 is now ready (dependency kanbanr:FTR-002 completed)
+  detail:
+    ready: kanbanr:FTR-026
+    unblocked_by: kanbanr:FTR-002

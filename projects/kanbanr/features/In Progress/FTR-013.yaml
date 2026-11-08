@@ -166,7 +166,8 @@ definition:
       checked_rev: a64529fa8302b4c12a2944fabdbdccb56f9c4150
     - name: the_drift_route_answers_with_the_same_flags_as_the_command
       kind: unit
-      state: planned
+      state: green
+      checked_rev: a64529fa8302b4c12a2944fabdbdccb56f9c4150
   - id: R-9
     kind: functional
     text: IF no code repository is attached, THEN THE SYSTEM SHALL say the drift check was skipped and why, offer the sign-off as before, and SHALL NOT report no drift
@@ -207,4 +208,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243534452Z
-updated_at: 2026-11-08T16:04:23.188353459Z
+updated_at: 2026-11-08T16:04:23.294459606Z

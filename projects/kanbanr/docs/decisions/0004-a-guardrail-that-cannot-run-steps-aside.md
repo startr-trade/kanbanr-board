@@ -89,3 +89,19 @@ in the agent's worktree, was refused every command.
 
 Compliance: `agentscope::tests::a_person_outside_a_session_is_never_scoped` and
 `a_dead_scope_stops_its_agent_and_frees_every_other_shell`.
+
+
+## Amended by DEF-015 (2026-11-08)
+
+The decision above stands. [DEF-015](/p/kanbanr/feature/DEF-015) makes one rule say what a temporary
+board is, because two layers disagreed: core already let an agent work on a board inside the
+temporary directory, but the Bash guard refused every `--data-dir`, `KANBANR_DATA_DIR=` and
+unresolvable `cd`. `agentscope::is_temporary_board` is now the one test, a board strictly inside the
+system temporary directory that holds no agent scope, and the guard, the agent's brief and
+`is_governed_board` all use it. The guard allows such a board named by a literal path or
+`$TMPDIR/…`, and still refuses a path it cannot resolve, naming the form it accepts. That
+refusal fails closed, as before, because letting an unknown path through would let an agent reach a
+real board. An agent may not assign `TMPDIR`, since the guard reads the temporary directory from it.
+
+Compliance: `agentscope::tests` for `is_temporary_board`, and the guard tests in `kanbanr-cli` for a
+temporary board by literal path and by `$TMPDIR`.

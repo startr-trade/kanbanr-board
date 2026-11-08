@@ -13,7 +13,14 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: "v0.6.0 build: the Design's implementation tasks"
+  tasks:
+  - key: T1
+    text: "T1: The default-preset drift test"
+    state: NotStarted
+  created_at: 2026-11-08T03:47:04.581671997Z
 definition:
   statement: Choosing a cadence or the git model is not read as editing the process, for anyone who applies a process and then turns sprints on, so that `doctor` warns only about real edits to stages, moves or gates and the warning keeps its meaning
   goals:
@@ -48,4 +55,4 @@ definition:
       kind: unit
       state: planned
 created_at: 2026-11-04T11:50:58.694018313Z
-updated_at: 2026-11-08T03:47:04.250125065Z
+updated_at: 2026-11-08T03:47:04.581695962Z

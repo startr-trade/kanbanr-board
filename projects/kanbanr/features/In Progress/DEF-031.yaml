@@ -81,7 +81,8 @@ definition:
     tests:
     - name: releases::tests::a_tagged_unshipped_release_refuses_a_merge
       kind: unit
-      state: red
+      state: green
+      checked_rev: 6f23446b1e2130bad801a34294cdaad80eecd045
     - name: local_mode::moving_an_item_into_a_tagged_release_is_refused_before_merging
       kind: integration
       state: red
@@ -180,4 +181,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T17:30:40.825207152Z
-updated_at: 2026-11-08T04:09:06.721446994Z
+updated_at: 2026-11-08T04:09:06.889527716Z

@@ -120,7 +120,8 @@ definition:
     tests:
     - name: test_check_supply_chain::WorkflowTests::attestation_steps_are_pinned_and_switchable
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 81b2477c0456a42d50c0a33776ee825f6c76c094
     - name: release::assets_and_image_verify_against_their_attestation
       kind: manual
       state: planned
@@ -189,4 +190,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-06T03:08:49.489386799Z
-updated_at: 2026-11-08T03:34:56.368704454Z
+updated_at: 2026-11-08T03:34:56.538557242Z

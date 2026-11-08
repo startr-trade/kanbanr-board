@@ -72,7 +72,8 @@ definition:
     tests:
     - name: releases::tests::an_unfinished_item_is_still_carried_by_the_cut
       kind: unit
-      state: red
+      state: green
+      checked_rev: 5d2418003ff144adf384ddf9beed58fed50aa8aa
   - id: R-3
     kind: functional
     text: WHEN doctor finds an item planned into a release that has shipped and not at an end status, THE SYSTEM SHALL warn, naming the item, the release and its date, the item's status and what holds it, and SHALL NOT warn about an item the cut carried into another release
@@ -137,4 +138,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T12:52:59.05617968Z
-updated_at: 2026-11-08T03:36:09.217585945Z
+updated_at: 2026-11-08T03:46:04.718570628Z

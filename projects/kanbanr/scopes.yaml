@@ -1225,3 +1225,16 @@
   issued_at: 2026-11-08T04:06:59.141408733Z
   expires_at: 2026-11-09T04:06:59.141408733Z
   note: v0.6.0 build of DEF-018
+- id: SC-076
+  role: build
+  item: DEF-032
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-032-the-monitor-refuses-its-own-page-when-it
+  base: 8f44dc3b3978e0789a6c8a84370e4ded6fb31779
+  issued_by: Venkatraman B
+  issued_at: 2026-11-08T04:07:08.64263488Z
+  expires_at: 2026-11-08T16:07:08.64263488Z
+  note: v0.5.1 patch DEF-032

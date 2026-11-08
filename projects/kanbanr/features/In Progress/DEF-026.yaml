@@ -62,7 +62,8 @@ definition:
       checked_rev: 1138833941f4
     - name: origin::writes_on_a_non_local_bind_refuse_to_start
       kind: integration
-      state: red
+      state: green
+      checked_rev: b807938212babef8d8f3c1b7b2af3ad990cb4b4b
   - id: R-2
     kind: functional
     text: WHEN the monitor is started with writes on and a non-loopback bind, and the person passed --allow-remote-writes to serve or set KANBANR_ALLOW_REMOTE_WRITES, THE SYSTEM SHALL start and print a warning that names the address and says that anyone who can reach it can take decisions
@@ -164,4 +165,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-06T03:08:49.106936118Z
-updated_at: 2026-11-08T03:26:40.39753028Z
+updated_at: 2026-11-08T03:26:46.035107491Z

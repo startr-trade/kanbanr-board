@@ -89,7 +89,8 @@ definition:
     tests:
     - name: test_guides::ExampleTests::first_item_prompts_describe_a_person
       kind: integration
-      state: planned
+      state: green
+      checked_rev: e9fd65d367106e4e0df8a7517407f6de7922ee68
     - name: test_guides::ExampleTests::every_with_claude_guide_explains_the_interface_question
       kind: integration
       state: planned
@@ -138,4 +139,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T12:52:59.056154689Z
-updated_at: 2026-11-08T06:16:10.236121573Z
+updated_at: 2026-11-08T06:16:10.449557089Z

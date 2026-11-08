@@ -48,7 +48,8 @@ definition:
       checked_rev: 76ae39e2a96123ef0471bf4780043160f486b60f
     - name: origin::a_published_port_serves_the_page
       kind: integration
-      state: red
+      state: green
+      checked_rev: 76ae39e2a96123ef0471bf4780043160f486b60f
     violates: DEF-024/R-1
   - id: R-2
     kind: functional
@@ -84,4 +85,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T03:59:07.757819974Z
-updated_at: 2026-11-08T04:21:08.279594923Z
+updated_at: 2026-11-08T04:21:08.380271745Z

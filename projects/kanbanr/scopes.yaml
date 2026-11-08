@@ -1376,3 +1376,16 @@
   issued_at: 2026-11-08T14:52:34.340388622Z
   expires_at: 2026-11-09T02:52:34.340388622Z
   note: v0.6.0 build DEF-033
+- id: SC-083
+  role: build
+  item: MNT-006
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/MNT-006-the-release-gate-is-fooled-by-a-cached-i
+  base: d84e821c5c83e80c565eff69830f7932790c9b17
+  issued_by: Venkatraman B
+  issued_at: 2026-11-08T14:52:35.052856963Z
+  expires_at: 2026-11-09T02:52:35.052856963Z
+  note: v0.6.0 build MNT-006

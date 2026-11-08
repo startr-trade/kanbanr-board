@@ -140,7 +140,8 @@ definition:
     tests:
     - name: models::tests::a_signoff_records_what_was_checked_and_reads_without_it
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 65731c1cff73
   - id: R-7
     kind: functional
     text: WHEN an item is merged by kanbanr, THE SYSTEM SHALL list the flags for it in the move's result, on stderr for the CLI
@@ -197,4 +198,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243534452Z
-updated_at: 2026-11-08T15:53:41.587787357Z
+updated_at: 2026-11-08T15:54:29.279464932Z

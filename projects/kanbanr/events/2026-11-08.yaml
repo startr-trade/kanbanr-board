@@ -282,3 +282,19 @@
   detail:
     status: Completed
     terminal: true
+- time: 2026-11-08T03:30:35.254775462Z
+  project: kanbanr
+  kind: feature_completed
+  feature: DEF-019
+  message: feature DEF-019 completed Completed
+  detail:
+    status: Completed
+    terminal: true
+- time: 2026-11-08T03:30:35.309493092Z
+  project: kanbanr
+  kind: dependent_ready
+  feature: FTR-025
+  message: kanbanr:FTR-025 is now ready (dependency kanbanr:DEF-019 completed)
+  detail:
+    ready: kanbanr:FTR-025
+    unblocked_by: kanbanr:DEF-019

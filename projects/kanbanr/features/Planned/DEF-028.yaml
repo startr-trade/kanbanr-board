@@ -14,5 +14,108 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Every verdict on the board recording where it was taken (monitor, conversation, terminal), and a repeat of the same verdict on the same text recording nothing, for the person who decides and the one who reviews what was decided, so that a double decision is seen, can be audited, and is not counted twice
+  goals:
+  - G-3
+  - G-7
+  zachman:
+    what: "The verdict records: approval events, sign-offs (given and withdrawn), ADR decisions, release stage changes (promotion, after-tag confirmation, patch from a failed tag) and the cut; each gains an origin"
+    how: The front end that receives the verdict names its origin (the monitor stamps monitor; the CLI stamps conversation inside a Claude Code session and terminal otherwise); core stores it as a string on the record and refuses to record a verdict identical to the latest one on the same text
+    where: api/crates/kanbanr-core/src/origin.rs (new), models.rs, store.rs, adr.rs, releases.rs, dispatch.rs, write.rs, eventing.rs, activity.rs; kanbanr-server/src/write.rs; kanbanr-cli/src/backend.rs, main.rs; web/src/pages (FeaturePage, ReleasesPage, ReviewPage, AdrPage), types.ts
+    when: "Whenever a verdict is recorded or read: approve, ratify, unapprove, sign-off or its withdrawal, ADR accept or reject, release promote or confirm, patch from a failed tag, cut"
+    who: The person who decides; Claude, which records only what it is permitted to; whoever reviews the board's history afterwards
+    why: The second TOGAF walkthrough found three items approved twice within seconds (a monitor click, then Claude recording the chat answer) and no way to tell a click, an answer and a command apart from the data (G-3 wants the decision to be a person's, G-7 wants who decided what to exist as a by-product)
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN an approval, ratification or withdrawal of an approval, or a sign-off or its withdrawal, is recorded, THE SYSTEM SHALL record its origin (monitor, conversation or terminal) on the record, with who gave it and when
+    tests:
+    - name: origin::tests::an_approval_a_ratification_a_withdrawal_and_a_signoff_record_their_origin
+      kind: unit
+      state: red
+  - id: R-2
+    kind: functional
+    text: WHEN a decision is accepted or rejected, THE SYSTEM SHALL record its origin in the decision's front matter beside who decided and when
+    tests:
+    - name: origin::tests::an_adr_verdict_records_its_origin
+      kind: unit
+      state: red
+  - id: R-3
+    kind: functional
+    text: WHEN a release is promoted, a stage after the tag is confirmed, a patch is started from a failed tag, or a release is cut, THE SYSTEM SHALL record who did it, when, and the origin, on the stage change and, for the cut, on the release
+    tests:
+    - name: origin::tests::a_promotion_a_confirmation_a_patch_and_a_cut_record_their_origin
+      kind: unit
+      state: red
+    - name: origin::tests::a_cut_made_by_promoting_to_the_last_stage_records_the_same_origin
+      kind: unit
+      state: red
+  - id: R-4
+    kind: functional
+    text: "WHEN a verdict arrives at a front end, THE SYSTEM SHALL take its origin from that front end (the monitor's server: monitor; the CLI: conversation when run inside a Claude Code session, else terminal) and SHALL ignore an origin the request itself carries"
+    tests:
+    - name: origin::tests::the_front_end_names_the_origin_not_the_request
+      kind: unit
+      state: red
+    - name: view_daemon::a_verdict_posted_to_the_monitor_is_recorded_as_monitor
+      kind: integration
+      state: red
+    - name: local_mode::a_verdict_from_a_terminal_and_one_inside_a_claude_session_differ_in_origin
+      kind: integration
+      state: red
+  - id: R-5
+    kind: functional
+    text: WHEN an item, a release or a decision is shown, THE SYSTEM SHALL show the origin of each verdict on it, in the monitor, in `feature show`, `release show` and `adr show`, and in their `--json`, reading a record that has none as origin unknown
+    tests:
+    - name: tests::feature_show_names_the_origin_of_each_verdict
+      kind: unit
+      state: red
+    - name: "manual: open an item with an approval, a sign-off and a ratification, a release with a confirmed stage and a decision on the monitor and see via monitor, via conversation or via terminal on each; open an item from a v0.5.0 board and see origin unknown"
+      kind: manual
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN a board written before origin existed is read, THE SYSTEM SHALL read every verdict on it as origin unknown and SHALL leave its files byte-identical
+    tests:
+    - name: origin::tests::an_old_record_reads_as_unknown_and_reading_does_not_rewrite_it
+      kind: unit
+      state: red
+    - name: origin::tests::an_origin_an_older_kanbanr_does_not_know_is_kept_when_it_writes
+      kind: unit
+      state: red
+  - id: R-7
+    kind: functional
+    text: IF a verdict is identical to the latest verdict on the same text (the same approval, ratification or sign-off on an item whose definition has not changed since), THEN THE SYSTEM SHALL record nothing, make no activity entry, event or commit, and answer who recorded it first, when and from where
+    tests:
+    - name: origin::tests::a_second_identical_approval_records_nothing
+      kind: unit
+      state: red
+    - name: origin::tests::a_second_identical_signoff_records_nothing_but_a_new_note_or_doc_does
+      kind: unit
+      state: red
+    - name: origin::tests::the_same_verdict_on_changed_text_is_recorded
+      kind: unit
+      state: red
+    - name: local_mode::a_monitor_click_then_a_command_records_one_approval
+      kind: integration
+      state: red
+  - id: R-8
+    kind: functional
+    text: IF a decision, a promotion, a cut or a withdrawal is asked for a second time and is refused as already done, THEN THE SYSTEM SHALL name in the refusal who recorded the first, when, and from where
+    tests:
+    - name: origin::tests::an_already_done_refusal_names_who_when_and_from_where
+      kind: unit
+      state: red
+  - id: R-9
+    kind: functional
+    text: WHEN a verdict is recorded, THE SYSTEM SHALL carry its origin on the activity entry and on the event it produces
+    tests:
+    - name: origin::tests::the_activity_entry_and_the_event_carry_the_origin
+      kind: unit
+      state: red
+  affects_docs:
+  - design/data-model.md
+  - decisions/0016-verdicts-are-taken-on-the-monitor-never.md
 created_at: 2026-11-07T12:52:59.05613104Z
-updated_at: 2026-11-07T18:31:56.357037154Z
+updated_at: 2026-11-08T03:06:56.885223681Z

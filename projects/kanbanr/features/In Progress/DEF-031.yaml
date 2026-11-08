@@ -47,7 +47,8 @@ todo_lists:
     changed_at: 2026-11-08T04:56:37.741185126Z
   - key: T8
     text: "T8: "
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-08T04:56:37.883061105Z
   created_at: 2026-11-08T03:06:58.046513465Z
 definition:
   statement: A release that goes back to candidate when an item is merged into it past candidate, with the steps from there laid out on the Releases page, for the developer cutting a release so that the commit that is tagged is always one that main and the gate have reached
@@ -200,4 +201,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T17:30:40.825207152Z
-updated_at: 2026-11-08T04:56:37.741185126Z
+updated_at: 2026-11-08T04:56:37.883061105Z

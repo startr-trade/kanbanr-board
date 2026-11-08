@@ -100,7 +100,8 @@ definition:
       checked_rev: 32ff5312d436284bc303f2b6f08d6a09e8e726d3
     - name: atomic_writes::every_listed_exception_still_exists
       kind: integration
-      state: red
+      state: green
+      checked_rev: 32ff5312d436284bc303f2b6f08d6a09e8e726d3
   - id: R-5
     kind: functional
     text: WHEN the atomic write replaces a file, THE SYSTEM SHALL keep the old file's permissions and, when the path is a symbolic link, replace the file it points to and keep the link
@@ -161,4 +162,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-06T03:08:48.745389347Z
-updated_at: 2026-11-08T06:30:49.378246159Z
+updated_at: 2026-11-08T06:30:49.489533678Z

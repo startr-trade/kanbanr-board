@@ -44,7 +44,8 @@ definition:
     tests:
     - name: origin::tests::loopback_names_are_answered_on_any_port
       kind: unit
-      state: red
+      state: green
+      checked_rev: 1138833941f4
     - name: origin::a_published_port_serves_the_page
       kind: integration
       state: red
@@ -55,7 +56,8 @@ definition:
     tests:
     - name: origin::tests::a_foreign_name_is_still_refused_on_the_bound_port
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
   approval:
     by: Venkatraman B
     at: 2026-11-08T04:06:08.123097239Z
@@ -82,4 +84,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T03:59:07.757819974Z
-updated_at: 2026-11-08T04:09:31.796259735Z
+updated_at: 2026-11-08T04:14:17.034127843Z

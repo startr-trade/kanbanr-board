@@ -83,7 +83,8 @@ definition:
       checked_rev: 7972d60a3e4eb9dcac3402ffa3f8a1a2d7b44298
     - name: local_mode::capture_run_from_another_directory_commits_under_the_scope_of_the_payload_directory
       kind: integration
-      state: planned
+      state: green
+      checked_rev: e21e45fdec208d737d4765d1da0102a45a9128d1
   - id: R-3
     kind: functional
     text: WHEN the board gains a capture record during make ci that carries a build scope's trailer, THE SYSTEM SHALL pass the board check, and WHEN a capture record has no trailer, THE SYSTEM SHALL fail it as before
@@ -130,4 +131,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T04:37:31.885057588Z
-updated_at: 2026-11-08T15:04:41.456550197Z
+updated_at: 2026-11-08T15:08:23.424869213Z

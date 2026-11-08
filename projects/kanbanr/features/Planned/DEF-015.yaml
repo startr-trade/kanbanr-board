@@ -14,5 +14,66 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A guard that lets an agent run kanbanr and git on a temporary board, and a brief that says exactly how, for the coordinator who hands work to scoped agents, so that walking a process through on a throwaway board is not refused by the scope that told the agent to do it
+  goals:
+  - G-3
+  - G-5
+  zachman:
+    what: The Bash guard's refusal rules for --data-dir, KANBANR_DATA_DIR, KANBANR_PROJECT and cd/git -C targets (scoped_command_refusal); the temporary-board test (agentscope::is_governed_board); the brief's Tests row
+    how: One rule decides what a temporary board is (a folder under the temporary directory that holds no agent scope) and both the guard and the brief use it. The guard lets an agent name such a board by --data-dir or KANBANR_DATA_DIR (and KANBANR_PROJECT beside it) and still refuses any other. The refusal text and the brief name the temporary directory and the form to use
+    where: api/crates/kanbanr-core/src/agentscope.rs, api/crates/kanbanr-cli/src/main.rs (scoped_command_refusal), skill/kanbanr/SKILL.md, docs/src/using/the-method.md
+    when: Whenever an agent under a scope runs a Bash command that names a data dir or a project, or changes folder before kanbanr or git
+    who: A build or design agent under a scope, and the coordinator who issued it
+    why: Six agents asked to walk a process through on a throwaway board during the v0.5.0 build all stopped at 'git and kanbanr run in this worktree, never from another folder' or 'kanbanr runs on the board and project this worktree names, never another', although their brief allows temporary boards (G-3 holds agents to a scope that must be one they can work within; G-5 says the tool must not cost more than it saves)
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN an agent's command names a data dir (--data-dir or KANBANR_DATA_DIR) that is a temporary board, a folder under the system temporary directory that holds no agent scope, THE SYSTEM SHALL let the command through, and SHALL let KANBANR_PROJECT and --project name any project on that board
+    tests:
+    - name: tests::the_guard_lets_an_agent_use_a_temporary_board
+      kind: unit
+      state: red
+    - name: local_mode::an_agent_walks_a_process_through_on_a_temporary_board
+      kind: integration
+      state: red
+  - id: R-2
+    kind: functional
+    text: IF an agent's command names a data dir that is not a temporary board (the real board, any folder outside the temporary directory, a folder inside it that holds an agent scope, or a path the guard cannot resolve), or names KANBANR_PROJECT with no temporary data dir, THEN THE SYSTEM SHALL refuse it before it runs and say what a temporary board is and the form to use
+    tests:
+    - name: tests::the_guard_still_refuses_a_real_board_for_an_agent
+      kind: unit
+      state: red
+    - name: tests::a_copy_of_the_board_that_holds_scopes_is_not_temporary
+      kind: unit
+      state: red
+    violates: FEAT-214/R-3
+  - id: R-3
+    kind: functional
+    text: WHEN an agent changes folder before kanbanr or git, or points git at a folder, THE SYSTEM SHALL allow its worktree and any folder under the temporary directory, resolving a leading $TMPDIR or ${TMPDIR}, and SHALL name both places in the refusal for any other folder
+    tests:
+    - name: tests::the_guard_resolves_tmpdir_and_names_where_an_agent_may_work
+      kind: unit
+      state: red
+  - id: R-4
+    kind: functional
+    text: WHEN the brief is printed, THE SYSTEM SHALL state in its Tests row what a temporary board is and the form to name one, from the same rule the guard uses
+    tests:
+    - name: agentscope::tests::the_brief_says_what_a_temporary_board_is
+      kind: unit
+      state: red
+    violates: FEAT-214/R-1
+  - id: R-5
+    kind: functional
+    text: THE SYSTEM SHALL decide whether a folder is a temporary board in one function of the core, used by the guard, the brief and the board-governing check
+    tests:
+    - name: agentscope::tests::a_temporary_board_is_one_rule
+      kind: unit
+      state: red
+  affects_docs:
+  - design/data-flow.md
+  - decisions/0004-a-guardrail-that-cannot-run-steps-aside.md
+  - src/using/the-method.md
+  - src/project/changelog.md
 created_at: 2026-11-04T11:50:59.069546196Z
-updated_at: 2026-11-08T03:41:59.939114613Z
+updated_at: 2026-11-08T03:47:00.68576019Z

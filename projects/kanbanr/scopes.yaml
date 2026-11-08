@@ -1309,3 +1309,18 @@
   revoked_at: 2026-11-08T06:13:31.512174953Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-079
+  role: build
+  item: DEF-018
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-018-an-item-can-t-be-taken-out-of-a-sprint-a
+  base: ee8697114391e160d7e7c159613fc07a5cb79e23
+  issued_by: Venkatraman B
+  issued_at: 2026-11-08T06:13:47.140266587Z
+  expires_at: 2026-11-09T06:13:47.140266587Z
+  note: DEF-018 rest after DEF-029
+  worktree: .claude/worktrees/def-018
+  claimed_at: 2026-11-08T06:13:47.140266587Z

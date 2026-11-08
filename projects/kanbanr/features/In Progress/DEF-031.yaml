@@ -63,7 +63,7 @@ definition:
     - name: releases::tests::send_back_returns_a_promoted_release_to_its_first_stage_and_records_the_item
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 6f23446b1e2130bad801a34294cdaad80eecd045
     - name: local_mode::moving_an_item_into_a_promoted_release_sends_it_back_to_candidate
       kind: integration
       state: red
@@ -180,4 +180,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T17:30:40.825207152Z
-updated_at: 2026-11-08T04:08:59.309819853Z
+updated_at: 2026-11-08T04:09:06.531342306Z

@@ -178,7 +178,7 @@ definition:
     - name: readiness::tests::every_check_is_listed_with_a_description
       kind: unit
       state: green
-      checked_rev: a9599172440b23710a6c3c69fcbd5296fdd4da62
+      checked_rev: 1138833941f4
     - name: readiness::tests::the_guides_check_table_matches_process_checks
       kind: unit
       state: green
@@ -186,7 +186,7 @@ definition:
     - name: readiness::tests::docs_cover_reads_and_narrows
       kind: unit
       state: green
-      checked_rev: a9599172440b23710a6c3c69fcbd5296fdd4da62
+      checked_rev: 1138833941f4
   - id: R-13
     kind: functional
     text: IF coverage cannot be evaluated after a write, THEN THE SYSTEM SHALL keep the write and its normal output.
@@ -277,4 +277,4 @@ history:
   from: Completed
   to: Completed
 created_at: 2026-10-19T15:54:21.985654531Z
-updated_at: 2026-11-06T15:29:53.514814587Z
+updated_at: 2026-11-08T06:01:10.548977791Z

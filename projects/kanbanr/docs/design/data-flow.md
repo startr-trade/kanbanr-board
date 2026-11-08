@@ -157,6 +157,8 @@ flowchart TD
   An agent may not set or unset `CLAUDECODE` or `KANBANR_CALLER`. The docs guard skips its agent
   block for the coordinator. The refusal texts for a dead or unbound scope end with a sentence for a
   reader who is not the agent.
+- **An agent may work on a temporary board** ([DEF-015](/p/kanbanr/feature/DEF-015)). One rule decides what that is: `agentscope::is_temporary_board` names a board inside the temporary directory (`$TMPDIR`, else `/tmp`, the directory itself included) that holds no scopes. The guard, the CLI and the brief all use it. A real board, or a copy that holds scopes, is still refused, and a board whose `projects` folder can't be read counts as governed, so the check fails closed. The guard resolves `$TMPDIR` in a command, and refuses a command that sets `TMPDIR`, `KANBANR_DATA_DIR` or `KANBANR_PROJECT` itself.
+- **A scope bound to a worktree has no claim step** ([DEF-023](/p/kanbanr/feature/DEF-023)). Its brief says it is already bound and names the worktree and, for a build scope, the branch.
 - **The capture hook finds its board from the project folder.** It uses `CLAUDE_PROJECT_DIR`, then
   the payload's `cwd`, then the process folder, and reads the `.kanbanr` marker there for the data
   folder and project. Flags and `KANBANR_DATA_DIR` / `KANBANR_PROJECT` still win. The revision
@@ -173,4 +175,5 @@ flowchart TD
 
 Items: [DEF-026](/p/kanbanr/feature/DEF-026), [DEF-027](/p/kanbanr/feature/DEF-027). Why a guard
 steps aside when it cannot tell: [ADR-0004](/p/kanbanr/docs/file/decisions/0004-a-guardrail-that-cannot-run-steps-aside.md).
+
 

@@ -1324,3 +1324,16 @@
   note: DEF-018 rest after DEF-029
   worktree: .claude/worktrees/def-018
   claimed_at: 2026-11-08T06:13:47.140266587Z
+- id: SC-080
+  role: build
+  item: DEF-025
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-025-a-crash-while-kanbanr-writes-can-leave-a
+  base: bf6c9cb1571023288f5b2eb7690b2f75f1b03dc8
+  issued_by: Venkatraman B
+  issued_at: 2026-11-08T06:13:47.583529122Z
+  expires_at: 2026-11-09T06:13:47.583529122Z
+  note: v0.6.0 build of DEF-025

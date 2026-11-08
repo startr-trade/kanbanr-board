@@ -14,5 +14,38 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Choosing a cadence or the git model is not read as editing the process, for anyone who applies a process and then turns sprints on, so that `doctor` warns only about real edits to stages, moves or gates and the warning keeps its meaning
+  goals:
+  - G-5
+  - G-0
+  zachman:
+    what: The comparison of a project's workflow with the process it was applied from (`library::drift`), and the `doctor` warning built on it
+    how: Compare the project's workflow with its source three ways, so a cadence the process leaves to the project is set aside; a real change to stages, moves or gates still differs (built under FTR-025)
+    where: "kanbanr-core: library.rs (`drift`), doctor.rs (the warning)"
+    when: Every `kanbanr doctor` run and every `GET /projects/{p}/process`
+    who: Anyone who picks a process at setup and then turns on sprints, releases or the git model
+    why: A warning that fires on a normal setup choice teaches people to skip it (lesson L-4)
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a project applied from a process that declares no cadence (default, TOGAF) turns on sprints, releases, release stages or the git model, THE SYSTEM SHALL report its workflow as unedited by `doctor` and `process drift`
+    tests:
+    - name: library::tests::drift_ignores_a_cadence_the_process_leaves_to_the_project
+      kind: unit
+      state: planned
+    - name: library::tests::drift_ignores_a_cadence_chosen_on_the_default_process
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a project's stages, moves or gates differ from the process it was applied from, THE SYSTEM SHALL report its workflow as edited whatever its cadence
+    tests:
+    - name: library::tests::drift_still_reports_a_gate_edit_when_cadence_is_on
+      kind: unit
+      state: planned
+    - name: library::tests::drift_of_a_process_with_its_own_cadence_is_unchanged
+      kind: unit
+      state: planned
 created_at: 2026-11-04T11:50:58.694018313Z
-updated_at: 2026-11-08T03:41:59.525131477Z
+updated_at: 2026-11-08T03:47:03.793918642Z

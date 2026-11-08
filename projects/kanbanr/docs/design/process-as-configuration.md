@@ -248,6 +248,26 @@ added. Every verdict records the text it covered, and the engine tells growth fr
   `spec_rev` is judged on the definition alone, as before. The sign-off and the pin are the user's:
   Claude never records them.
 
+### 7. A sign-off waits for the work it confirms ([DEF-033](/p/kanbanr/feature/DEF-033))
+
+A gate's checks decide whether a move may pass; a named sign-off a person gives confirms work
+the checks can't see. For `docs-folded` that work is the item's documents, so the sign-off is
+**offered only once they are built** (`docsbuilt.rs`):
+
+1. every board doc in the definition's `affects_docs` has changed since the item entered its
+   current stage (the `docs_updated` gate's own result, reused);
+2. every repository path the Design lists under `### Affects docs` has changed on the item's
+   branch against the line it merges into (read with `coderepo::changed_files`);
+3. every task that writes docs is complete. A docs task is one whose text names a listed document,
+   a path under `docs/`, or `CHANGELOG.md`, `SECURITY.md` or `README.md`.
+
+An item with no documents at all is offered the sign-off once it has at least one task and all are
+complete, and its Review entry says "changes no documents". An unreadable repository holds the
+sign-off and says why. `NextGate.signoffs_held` names each held sign-off with what it waits for;
+`kanbanr check`, the Review page and `kanbanr signoff` all read it, and the sign-off route refuses
+a held sign-off, naming the unbuilt documents. A `docs-folded` already recorded stays recorded and
+counts (ADR-0005): the rule decides what is offered, not what was given.
+
 ### 7. A lighter path for a kind ([FTR-019](/p/kanbanr/feature/FTR-019))
 
 A process can say that an item of some kind, such as a chore, does not use every stage. The
@@ -787,6 +807,7 @@ approved by the user, and built on its own branch.
 - Multi-approver quorum or roles (enterprise RBAC is a charter non-goal).
 - Workflow editing in the monitor (the monitor stays a viewer, except for the verdict buttons).
 - Any claim of ISO compliance.
+
 
 
 

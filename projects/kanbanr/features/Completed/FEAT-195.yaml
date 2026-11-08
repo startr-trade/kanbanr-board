@@ -57,6 +57,7 @@ definition:
     - name: board_outside_the_fence_is_refused
       kind: integration
       state: green
+      checked_rev: 1138833941f4
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL run every test with the board fence set to the system temporary directory, and every test scratch folder inside it.
@@ -89,4 +90,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-19T11:33:53.206681562Z
-updated_at: 2026-10-19T13:22:04.412795727Z
+updated_at: 2026-11-08T03:50:43.665485301Z

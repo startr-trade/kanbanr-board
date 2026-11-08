@@ -13,7 +13,35 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: "v0.6.0 build: the Design's implementation tasks"
+  tasks:
+  - key: T1
+    text: "T1: The origin type and the fields"
+    state: NotStarted
+  - key: T2
+    text: "T2: The store and core take the origin"
+    state: NotStarted
+  - key: T3
+    text: "T3: The duplicate check and the sentences"
+    state: NotStarted
+  - key: T4
+    text: "T4: Dispatch and the write recipe"
+    state: NotStarted
+  - key: T5
+    text: "T5: The front ends"
+    state: NotStarted
+  - key: T6
+    text: "T6: Showing it"
+    state: NotStarted
+  - key: T7
+    text: "T7: OpenAPI and contract"
+    state: NotStarted
+  - key: T8
+    text: "T8: Docs, skill and CHANGELOG"
+    state: NotStarted
+  created_at: 2026-11-08T03:06:57.197807528Z
 definition:
   statement: Every verdict on the board recording where it was taken (monitor, conversation, terminal), and a repeat of the same verdict on the same text recording nothing, for the person who decides and the one who reviews what was decided, so that a double decision is seen, can be audited, and is not counted twice
   goals:
@@ -118,4 +146,4 @@ definition:
   - design/data-model.md
   - decisions/0016-verdicts-are-taken-on-the-monitor-never.md
 created_at: 2026-11-07T12:52:59.05613104Z
-updated_at: 2026-11-08T03:06:57.081862775Z
+updated_at: 2026-11-08T03:06:57.197828565Z

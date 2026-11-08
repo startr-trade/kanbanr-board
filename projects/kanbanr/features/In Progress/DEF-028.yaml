@@ -63,7 +63,7 @@ definition:
     - name: origin::tests::an_approval_a_ratification_a_withdrawal_and_a_signoff_record_their_origin
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: bf5ce65b36033b239e61501733e71471e6c02aec
   - id: R-2
     kind: functional
     text: WHEN a decision is accepted or rejected, THE SYSTEM SHALL record its origin in the decision's front matter beside who decided and when
@@ -178,4 +178,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T12:52:59.05613104Z
-updated_at: 2026-11-08T04:19:35.666903156Z
+updated_at: 2026-11-08T04:30:44.479363751Z

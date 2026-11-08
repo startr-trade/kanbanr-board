@@ -1030,3 +1030,18 @@
   note: FTR-002's guard task after integration
   worktree: .claude/worktrees/ftr-002
   claimed_at: 2026-11-08T03:30:43.408970284Z
+- id: SC-064
+  role: build
+  item: FTR-026
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/FTR-026-release-stages-can-follow-the-tag-with-t
+  base: 609b06a012f9311359b55455b5da6678bd21e03e
+  issued_by: Venkatraman B
+  issued_at: 2026-11-08T03:30:43.669490578Z
+  expires_at: 2026-11-08T11:30:43.669490578Z
+  note: FTR-026's guard task after integration
+  worktree: .claude/worktrees/ftr-026
+  claimed_at: 2026-11-08T03:30:43.669490578Z

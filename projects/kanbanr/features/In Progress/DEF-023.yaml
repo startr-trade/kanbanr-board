@@ -67,6 +67,7 @@ definition:
     - name: local_mode::scope_issue_records_and_prints_the_brief
       kind: integration
       state: green
+      checked_rev: fbb6c147b6a67f6a7a42057c08367d22973392e3
   - id: R-3
     kind: functional
     text: WHEN a build scope is already bound, THE SYSTEM SHALL name the branch the worktree is on in the brief, so the agent does not switch it
@@ -101,4 +102,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-06T02:19:35.988854599Z
-updated_at: 2026-11-08T04:32:07.857401458Z
+updated_at: 2026-11-08T04:32:07.952815183Z

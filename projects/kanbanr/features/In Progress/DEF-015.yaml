@@ -59,7 +59,8 @@ definition:
       checked_rev: 9a723aa9da5f76162f82f1578dad56c1555e6dce
     - name: local_mode::an_agent_walks_a_process_through_on_a_temporary_board
       kind: integration
-      state: red
+      state: green
+      checked_rev: 9a723aa9da5f76162f82f1578dad56c1555e6dce
   - id: R-2
     kind: functional
     text: IF an agent's command names a data dir that is not a temporary board (the real board, any folder outside the temporary directory, a folder inside it that holds an agent scope, or a path the guard cannot resolve), or names KANBANR_PROJECT with no temporary data dir, THEN THE SYSTEM SHALL refuse it before it runs and say what a temporary board is and the form to use
@@ -122,4 +123,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-04T11:50:59.069546196Z
-updated_at: 2026-11-08T04:40:46.802581852Z
+updated_at: 2026-11-08T04:40:46.903246031Z

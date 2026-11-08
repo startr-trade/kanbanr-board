@@ -103,7 +103,8 @@ definition:
       checked_rev: 17e20ec5f73dc33116797d6fdf7f6bab722360f0
     - name: local_mode::a_verdict_from_a_terminal_and_one_inside_a_claude_session_differ_in_origin
       kind: integration
-      state: red
+      state: green
+      checked_rev: 17e20ec5f73dc33116797d6fdf7f6bab722360f0
   - id: R-5
     kind: functional
     text: WHEN an item, a release or a decision is shown, THE SYSTEM SHALL show the origin of each verdict on it, in the monitor, in `feature show`, `release show` and `adr show`, and in their `--json`, reading a record that has none as origin unknown
@@ -185,4 +186,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T12:52:59.05613104Z
-updated_at: 2026-11-08T04:46:10.768354846Z
+updated_at: 2026-11-08T04:46:10.870020155Z

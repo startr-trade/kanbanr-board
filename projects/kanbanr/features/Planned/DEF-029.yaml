@@ -14,5 +14,81 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A release that refuses to leave behind merged work and a doctor that names finished-in-release items still unfinished and release items outside the running sprint, for the developer cutting a release so that the board says truly what shipped and who is working on what
+  goals:
+  - G-1
+  - G-0
+  zachman:
+    what: The cut and the final stage's plan (release::work_out, cut_preview, ship_to), a new implicit plan condition merged_items_ship, doctor's release and sprint scans, and the output of release plan
+    how: The stage that tags and the stage that ships refuse while an item whose code is merged into the release would be carried because its end gate fails, naming each item and what it lacks. Doctor names an item planned into a shipped release that is not at an end status, and a live item planned into an unshipped release but into no sprint while a sprint runs. release plan says which of the items it just planned are in no sprint.
+    where: "api/crates/kanbanr-core: releases.rs, releasegates.rs, sprints.rs, doctor.rs, dispatch.rs; kanbanr-cli main.rs; web/src/releaseAction.ts, types.ts; skill/kanbanr/SKILL.md; docs/src/guides/togaf-*.md"
+    when: When a promotion enters the stage that tags or the stage that ships is planned or made; whenever doctor runs; whenever items are planned into a release
+    who: The developer who cuts the release and signs off its items, and Claude, who plans items into releases and sprints
+    why: On a second TOGAF walkthrough, items shipped in a cut still stood in Migration for 13 hours, three later ones still do, and items planned into a release during a running sprint were left out of the sprint until the user asked
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a promotion that enters the stage that tags, or the stage that ships, is planned or made, and an item planned into the release has its code merged but would be carried over because its end gate does not hold, THE SYSTEM SHALL hold the promotion, naming each such item, what it lacks and how to proceed
+    tests:
+    - name: releases::tests::the_stage_that_tags_holds_a_merged_item_that_would_carry
+      kind: unit
+      state: red
+    - name: releases::tests::the_stage_that_ships_holds_a_merged_item_that_would_carry
+      kind: unit
+      state: red
+    - name: local_mode::release_promote_names_the_merged_item_and_what_it_lacks
+      kind: integration
+      state: red
+  - id: R-2
+    kind: functional
+    text: WHEN the cut would carry over an item whose work is not done or not merged, THE SYSTEM SHALL carry it with its reason, as before, and SHALL NOT hold the promotion for it
+    tests:
+    - name: releases::tests::an_unfinished_item_is_still_carried_by_the_cut
+      kind: unit
+      state: red
+  - id: R-3
+    kind: functional
+    text: WHEN doctor finds an item planned into a release that has shipped and not at an end status, THE SYSTEM SHALL warn, naming the item, the release and its date, the item's status and what holds it, and SHALL NOT warn about an item the cut carried into another release
+    tests:
+    - name: doctor::tests::doctor_names_an_item_a_shipped_release_left_unfinished
+      kind: unit
+      state: red
+    - name: doctor::tests::doctor_is_quiet_about_a_carried_item
+      kind: unit
+      state: red
+  - id: R-4
+    kind: functional
+    text: WHEN doctor finds, while a sprint is running, a live item planned into a release that has not shipped and into no sprint, THE SYSTEM SHALL warn, naming the item, the release, the sprint and the command that plans it in
+    tests:
+    - name: doctor::tests::doctor_names_a_release_item_missing_from_the_running_sprint
+      kind: unit
+      state: red
+    - name: doctor::tests::doctor_is_quiet_when_no_sprint_runs
+      kind: unit
+      state: red
+  - id: R-5
+    kind: functional
+    text: WHEN items are planned into a release while a sprint is running, THE SYSTEM SHALL say, in the same reply, which of them are in no sprint and the command that plans them in, and SHALL NOT plan them into the sprint itself
+    tests:
+    - name: sprints::tests::planning_into_a_release_names_items_outside_the_running_sprint
+      kind: unit
+      state: red
+    - name: local_mode::release_plan_says_which_items_are_in_no_sprint
+      kind: integration
+      state: red
+  - id: R-6
+    kind: functional
+    text: THE SYSTEM SHALL tell Claude, in the skill and the TOGAF guides, to plan an item into the running sprint when it plans it into a release, and to leave the sign-off that holds a merged item to the person
+    tests:
+    - name: skill::tests::skill_plans_release_items_into_the_running_sprint
+      kind: unit
+      state: red
+    - name: "manual: read the Releasing section of togaf-with-claude.md and togaf-cli.md; each says what a held promotion lists and where the sign-off is given"
+      kind: manual
+      state: planned
+  affects_docs:
+  - design/data-flow.md
+  - design/process-as-configuration.md
 created_at: 2026-11-07T12:52:59.05617968Z
-updated_at: 2026-11-07T18:31:56.557095645Z
+updated_at: 2026-11-08T03:06:57.315798078Z

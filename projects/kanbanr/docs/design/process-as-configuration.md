@@ -479,8 +479,10 @@ takes the git steps (undone in reverse if one fails) and then writes the board.
   `prepare` commits the version files, changelog heading and notes draft onto it; `move_main`
   fast-forwards main to the release tip; `tag` tags the tip. Each is placed at one stage.
 - **Checks** (`ReleaseCheck`, the names `--requires` takes): `items_finished`, `prepared`,
-  `main_at_release`, `pushed`, `gate_passed`, `tag_passed` and `items_merged`. An eighth name,
-  `stage_passed`, appears only in a plan, as the row for an `after` condition. `ReleaseCheck::ALL`
+  `main_at_release`, `pushed`, `gate_passed`, `tag_passed` and `items_merged`. Two more names
+  appear only in a plan and cannot be declared on a stage: `stage_passed`, the row for an `after`
+  condition, and `merged_items_ship` ([DEF-029](/p/kanbanr/feature/DEF-029), below).
+  `ReleaseCheck::ALL`
   and each check's one-line meaning feed the unknown-check error, so the list it prints is always
   the list there is.
 - **Compatibility.** Every field here is additive and an older binary keeps what it does not know
@@ -565,6 +567,18 @@ records the verdict; the project's own `make ci` records its local run.
   `scripts/ci_local.py` runs `kanbanr gate record local --source local` for the HEAD commit: a
   failure is always recorded, a pass only on a clean tree. A project that wants its local run
   required adds `local` to `commit_gates`.
+- **A pass carries across a documentation-only change** ([DEF-031](/p/kanbanr/feature/DEF-031)).
+  Results stay exact-commit, but when the release tip has no result of its own, `gates::carried`
+  takes the newest result of that gate for an ancestor commit when it passed and every path changed
+  since (`coderepo::changed_paths`, a tree diff with no checkout) counts as documentation
+  (`gates::is_docs_path`). The held detail names it: "ci passed on abc1234 (recorded by Ada L,
+  2026-11-04); only documentation changed since (2 file(s))". A failed newest result, or a change to
+  any other path, gives the ordinary "no recorded result". `cadence.gate_docs` sets what counts: unset
+  means `docs/` and `*.md`, an empty list means nothing does; an entry is a folder ending in `/`, a
+  suffix starting `*`, or an exact path, and an empty entry, one with `..` or one starting `/` is
+  refused naming it. `kanbanr config gate-docs <ENTRY>... [--none]`, route
+  `PUT /projects/{p}/config/gate-docs`. The preparation commit a promotion itself would add is never
+  covered.
 - **Claude is not the recorder.** A CI verdict is the user's, like a sign-off. The guard entry that
   refuses `gate record` when Claude runs it depends on
   [FTR-024](/p/kanbanr/feature/FTR-024) and is not part of this build.
@@ -609,10 +623,71 @@ git fact), **confirmed** (a person says a later stage is done, with an optional 
   offered; **Check again** refetches the plan (no server is contacted) and **Start a patch release**
   opens the form. On a pass, **Confirm {stage}** takes an optional note. `release promote --note`
   sends that note.
+- **Merged work is held, not carried** ([DEF-029](/p/kanbanr/feature/DEF-029)). `ship_release`
+  still carries what `ship_to` refuses, which is right for work that is not done. It is wrong for an
+  item whose code is already merged (`gitmodel::is_integrated`, not a no-op status): the tag holds
+  it, the notes of the release it left do not. So when a promotion enters the stage that tags, or
+  the last stage, `work_out` adds the plan-only condition `merged_items_ship` (on the stage that
+  tags, else the last), unless a stage already requires `items_finished`, which refuses every carry.
+  `merged_but_carried` lists, from the cut preview and the board alone, each merged item that would
+  carry; the detail reads "FEAT-010 is merged into v1.0.0 but would carry over: <why>" and the fix
+  says to give what it lacks on the Review page (`kanbanr check FEAT-010` lists it) or to plan it
+  into another release. A held condition feeds `missing`, so the promotion refuses; an item not done
+  or not merged is still carried with its reason. `release cut` called directly has no plan to hold
+  and keeps carrying. Only the person's sign-offs fill a gate
+  ([ADR-0016](/p/kanbanr/docs/file/decisions/0016-verdicts-are-taken-on-the-monitor-never.md)).
+- **Doctor says what the board knows is untrue** ([DEF-029](/p/kanbanr/feature/DEF-029)), as warnings
+  that go away with their cause and write nothing. `releases::stranded` finds an item planned into a
+  shipped release that is at neither an end nor a no-op status: "FEAT-010 is planned into v1.0.0,
+  which shipped on 2026-11-04, but is at Migration: <why>. Give what it lacks, or plan it into a
+  coming release" (`<why>` is `ship_to`'s refusal, else "nothing holds it: move it to <end>"); an item
+  the cut carried is planned into another release and is not named. `sprints::outside_running_sprint`
+  finds a live item planned into an unshipped release, in no sprint, while a sprint runs; doctor says
+  "FEAT-010 is planned into v1.1.0 but into no sprint, and SP-003 is running: kanbanr sprint plan
+  SP-003 FEAT-010", and is silent when no sprint runs. `release plan` (route `POST .../releases/{v}/plan`)
+  adds `not_in_sprint: [{code, sprint}]` to its reply when any of the items it just planned are in
+  no sprint, and the CLI prints the same command; nothing plans them into the sprint itself.
+  Claude plans an item into the running sprint when it plans it into a release, and leaves the
+  sign-off that holds a merged item to the person.
 - **Items stay held** until the last stage is confirmed, because
   [DEF-019](/p/kanbanr/feature/DEF-019) reads the release's `Shipped` state (see
   [Data flow](/p/kanbanr/docs/file/design/data-flow.md)). `Cadence::inert_stages` skips stages after
   the cut.
+
+### A change to a release past candidate ([DEF-031](/p/kanbanr/feature/DEF-031))
+
+A change to a release returns it to a state from which the process is followed again.
+
+- **Sent back.** Moving an item into the integrate stage merges its branch into its line, which for an
+  item planned into an unshipped release is `release/<V>`. `gitmodel::move_item` (it now takes `by`)
+  first calls `releases::open_for_merge`; after a real merge (not `already`) it calls
+  `releases::send_back`. When the release is past its first stage (`cadence.stages()[0]`) and not
+  tagged, it returns to that stage with one more `StageChange` carrying the new additive key `item`
+  (the code that sent it back), `by`, `at` and a reason that names the item and lists the steps. The
+  move reply carries `release_sent_back: {version, from, to, item, steps}` (and `Moved.sent_back`),
+  and the CLI prints where the release is and the steps. Nothing is changed for a release at its
+  first stage, without a stage, or shipped. A failed send-back leaves the merge and the move done
+  and puts the command that does it by hand in the reply's note. It is automatic, not a verdict: no
+  sign-off is recorded and Claude confirms no stage.
+- **Tagged, unshipped: refused.** A tag names one commit, so a merge into the branch of a release
+  that is tagged and not shipped is refused before anything changes, naming the tag and
+  `kanbanr release patch <V>` (on the Releases page, Start a patch release).
+- **The steps are shown.** The plan carries `returned: {item, by, at, from, steps}` while the release
+  has not been cut again (`open_return`), on the Releases page as a panel above the one button and in
+  `release promote --plan` and `release stages`. `returned_steps` keeps only what the project's stages
+  have, in order: update the notes (a notes path is set), run the gate again (`commit_gates`),
+  promote to the stage holding `move_main`, push and wait for CI, cut. Saving the notes moves main
+  as before and does not send the release back.
+- **The cut is guarded.** For a returned release, entering the stage that tags also requires
+  `main_at_release` and `pushed` (when some stage moves main) and `gate_passed` (when `commit_gates`
+  is set), added to the stage's own `requires`, never replacing them.
+- **Notes name the gaps.** `ReleaseNotes.unmentioned` lists the items planned into the release (not
+  no-op) whose code the notes do not contain as a whole code (`DEF-03` is not found in `DEF-030`);
+  empty once shipped. The Releases page shows "Not mentioned yet: ..." beside the notes and
+  `kanbanr release notes <V>` prints it.
+
+Everything is additive and derived except the one `StageChange.item` key; reading never rewrites
+([ADR-0005](/p/kanbanr/docs/file/decisions/0005-reading-a-board-never-rewrites-it.md)).
 
 ## Delivery order
 
@@ -707,6 +782,7 @@ individual approvals.
 - Multi-approver quorum or roles (enterprise RBAC is a charter non-goal).
 - Workflow editing in the monitor (the monitor stays a viewer, except for the verdict buttons).
 - Any claim of ISO compliance.
+
 
 
 

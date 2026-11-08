@@ -70,7 +70,7 @@ definition:
     - name: sprints::tests::unplan_names_an_item_that_was_in_no_sprint
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 6b12eb2c422b1804f28f9b5ae8e93c40222ed5e7
   - id: R-3
     kind: functional
     text: IF an item named in `sprint unplan` is in a closed sprint, or does not exist, THEN THE SYSTEM SHALL refuse the whole command, name the item and change nothing
@@ -144,4 +144,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T05:57:34.147887741Z
-updated_at: 2026-11-08T06:20:37.061524957Z
+updated_at: 2026-11-08T06:20:37.180852523Z

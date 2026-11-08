@@ -646,3 +646,19 @@
   detail:
     status: Completed
     terminal: true
+- time: 2026-11-08T06:05:45.327447227Z
+  project: kanbanr
+  kind: feature_completed
+  feature: FTR-025
+  message: feature FTR-025 completed Completed
+  detail:
+    status: Completed
+    terminal: true
+- time: 2026-11-08T06:05:45.376556981Z
+  project: kanbanr
+  kind: dependent_ready
+  feature: SPK-002
+  message: kanbanr:SPK-002 is now ready (dependency kanbanr:FTR-025 completed)
+  detail:
+    ready: kanbanr:SPK-002
+    unblocked_by: kanbanr:FTR-025

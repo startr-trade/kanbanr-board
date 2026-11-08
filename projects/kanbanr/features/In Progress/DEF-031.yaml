@@ -74,7 +74,7 @@ definition:
     - name: releases::tests::send_back_leaves_a_candidate_a_shipped_release_and_a_release_without_a_stage
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 6f23446b1e2130bad801a34294cdaad80eecd045
   - id: R-3
     kind: functional
     text: IF an item would be merged into the branch of a release that has been tagged and has not shipped, THEN THE SYSTEM SHALL refuse the move before merging or changing anything, naming the tag and the patch release that takes the change
@@ -180,4 +180,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T17:30:40.825207152Z
-updated_at: 2026-11-08T04:09:06.531342306Z
+updated_at: 2026-11-08T04:09:06.721446994Z

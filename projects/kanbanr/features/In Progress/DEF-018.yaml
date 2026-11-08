@@ -109,7 +109,8 @@ definition:
     tests:
     - name: batch::tests::every_field_in_the_books_batch_examples_is_still_accepted
       kind: unit
-      state: red
+      state: green
+      checked_rev: ee8697114391e160d7e7c159613fc07a5cb79e23
   approval:
     by: Venkatraman B
     at: 2026-11-08T03:49:34.60662774Z
@@ -136,4 +137,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T05:57:34.147887741Z
-updated_at: 2026-11-08T04:35:36.322446057Z
+updated_at: 2026-11-08T04:35:36.430438098Z

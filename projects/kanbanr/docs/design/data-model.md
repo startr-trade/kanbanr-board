@@ -5,15 +5,26 @@ Everything is human-readable files under `data/projects/<name>/`:
 | File | Holds |
 |------|-------|
 | `config.yaml` | statuses, allowed transitions, displayed/no-op states, and the lighter `paths` a kind may take ([FTR-019](/p/kanbanr/feature/FTR-019)) |
-| `features/FEAT-*.yaml` | a feature item: spec, status, milestone, todo-lists, fields |
+| `features/<Status>/<CODE>.yaml` | an item's metadata, filed under its status folder (`Planned/`, `In Progress/`, `Completed/`); the code's prefix says its kind (`FEAT-`, `DEF-`, `FTR-`) |
+| `features/<Status>/features-spec/<CODE>.md` | the item's specification, beside its metadata; both move together when the status changes |
 | `milestones/MS-*.yaml` | a milestone and its `depends_on` (a DAG) |
 | `sprints.yaml` | the sprints; one that has not started can be edited or removed, one that has is a record ([FTR-022](/p/kanbanr/feature/FTR-022)) |
 | `releases.yaml` | the releases; one that is only planned and holds nothing can be removed ([FTR-022](/p/kanbanr/feature/FTR-022)) |
 | `pins/<CODE>/<rev>.md` | the text of a spec as a design sign-off saw it, named by its hash and written once ([FTR-023](/p/kanbanr/feature/FTR-023)) |
-| `activity.yaml` | the per-project changelog (newest first) |
+| `activity/<date>.yaml` | the per-project changelog, one file per day, appended in order |
+| `events/<date>.yaml` | the notification event log, one file per day |
+| `charter.yaml` | purpose, goals, non-goals and stakeholders; absent means no charter |
+| `lessons.yaml` | what the project learned, with confidence that decays |
+| `scopes.yaml` | the agent scopes issued, oldest first, never trimmed |
+| `gates/<name>/<time>-<sha7>.yaml` | one recorded gate result (a CI verdict on a commit), a new file per run and never rewritten ([FTR-002](/p/kanbanr/feature/FTR-002)) |
+
+The full tree, with the optional side files, is in the book's on-disk layout reference.
 
 A **feature item** is an epic: a markdown specification plus one or more persistent **todo-lists**
-whose tasks are tri-state. When every task is done the feature auto-advances to Completed.
+whose tasks are tri-state. When every task is done the item advances to its end status, but only
+through its gates, and not while it is planned into a release that has not shipped: it stays where it
+is and the reason is reported ([DEF-019](/p/kanbanr/feature/DEF-019); see
+[Data flow](/p/kanbanr/docs/file/design/data-flow.md)).
 
 ## What a verdict covers
 
@@ -91,3 +102,4 @@ A workflow may declare, per item kind, a lighter path through its own stages
 subset of the workflow's statuses in its own order, at least two, no no-op status, the first the
 default state. Neighbours on a path may move to each other whatever `transitions` says. Without
 `paths` nothing is written, so a board without them saves byte for byte as before.
+

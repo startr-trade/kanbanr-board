@@ -20,6 +20,14 @@ Everything is human-readable files under `data/projects/<name>/`:
 
 The full tree, with the optional side files, is in the book's on-disk layout reference.
 
+Every one of these files is **replaced, never edited in place**: kanbanr writes the new content to
+`.<name>.<pid>.<n>.tmp` in the same folder, syncs it and renames it over the old file, so a reader
+sees the whole old file or the whole new one ([DEF-025](/p/kanbanr/feature/DEF-025); see
+[How a board file is written](/p/kanbanr/docs/file/design/data-flow.md)). A file's permissions are
+kept, and a symbolic link is written through. A temporary file left by an interrupted write is not
+board data: reads skip it, the board's `.gitignore` keeps it out of commits, and `kanbanr doctor`
+reports one older than an hour as safe to delete, without deleting it.
+
 A **feature item** is an epic: a markdown specification plus one or more persistent **todo-lists**
 whose tasks are tri-state. When every task is done the item advances to its end status, but only
 through its gates, and not while it is planned into a release that has not shipped: it stays where it
@@ -102,4 +110,5 @@ A workflow may declare, per item kind, a lighter path through its own stages
 subset of the workflow's statuses in its own order, at least two, no no-op status, the first the
 default state. Neighbours on a path may move to each other whatever `transitions` says. Without
 `paths` nothing is written, so a board without them saves byte for byte as before.
+
 

@@ -139,7 +139,8 @@ definition:
       checked_rev: 3c70cd36ad99f52c1cb1d099540f724d6b2f2d9d
     - name: tests::capture_records_only_the_agents_own_item
       kind: unit
-      state: red
+      state: green
+      checked_rev: 3c70cd36ad99f52c1cb1d099540f724d6b2f2d9d
     violates: FEAT-053/R-4
   - id: R-7
     kind: functional
@@ -191,4 +192,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T12:52:59.056100539Z
-updated_at: 2026-11-08T03:59:19.20787939Z
+updated_at: 2026-11-08T03:59:19.372781836Z

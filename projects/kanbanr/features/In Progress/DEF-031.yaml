@@ -117,7 +117,8 @@ definition:
       checked_rev: aeca1f0e46e51a29bab160727efcf689810b15b0
     - name: releases::tests::an_item_code_inside_a_longer_code_is_not_mentioned
       kind: unit
-      state: red
+      state: green
+      checked_rev: aeca1f0e46e51a29bab160727efcf689810b15b0
     - name: web::release_notes_section_lists_unmentioned_items
       kind: unit
       state: red
@@ -191,4 +192,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T17:30:40.825207152Z
-updated_at: 2026-11-08T04:42:36.465801663Z
+updated_at: 2026-11-08T04:42:36.576946433Z

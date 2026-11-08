@@ -1069,3 +1069,18 @@
   note: v0.6.0 build of DEF-029
   worktree: .claude/worktrees/def-029
   claimed_at: 2026-11-08T03:35:58.902800581Z
+- id: SC-066
+  role: build
+  item: FTR-023
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/FTR-023-a-changed-design-comes-back-for-sign-off
+  base: 1728f5252379bb18c7720b9f77b1c40020dd3cb1
+  issued_by: Venkatraman B
+  issued_at: 2026-11-08T03:50:47.177966256Z
+  expires_at: 2026-11-08T11:50:47.177966256Z
+  note: integrate the FTR-023 chain (FTR-018, FTR-023) with the sprint
+  worktree: .claude/worktrees/ftr-023
+  claimed_at: 2026-11-08T03:50:47.177966256Z

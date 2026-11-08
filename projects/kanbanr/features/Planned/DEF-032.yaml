@@ -12,5 +12,36 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: The monitor answers its own page whatever port it is published on, for anyone running it in a container, so that the documented Docker setup works
+  goals:
+  - G-0
+  - G-5
+  zachman:
+    what: The monitor's host check for loopback names
+    how: Accept localhost, 127.0.0.1 and [::1] on any port; keep every other name exact
+    where: api/crates/kanbanr-server/src/origin.rs
+    when: On every request to a running monitor
+    who: Anyone running the monitor in a container or behind a port mapping
+    why: v0.5.0 refuses every page when the bound port is published as another, as docker-compose does
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a request names localhost, 127.0.0.1 or [::1] on any port, THE SYSTEM SHALL answer it as the monitor's own
+    tests:
+    - name: origin::tests::loopback_names_are_answered_on_any_port
+      kind: unit
+      state: red
+    - name: origin::a_published_port_serves_the_page
+      kind: integration
+      state: red
+    violates: DEF-024/R-1
+  - id: R-2
+    kind: functional
+    text: WHEN a request names any other host that is not the bound address or an allowed host, THE SYSTEM SHALL still refuse it with 403
+    tests:
+    - name: origin::tests::a_foreign_name_is_still_refused_on_the_bound_port
+      kind: unit
+      state: planned
 created_at: 2026-11-08T03:59:07.757819974Z
-updated_at: 2026-11-08T03:59:07.75785822Z
+updated_at: 2026-11-08T03:59:08.285072945Z

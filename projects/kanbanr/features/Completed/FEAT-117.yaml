@@ -47,8 +47,8 @@ definition:
     tests:
     - name: check_names_what_the_next_stage_needs
       kind: integration
-      state: red
-      checked_rev: 22102589b4f9
+      state: green
+      checked_rev: 1138833941f4
   - id: R-2
     kind: functional
     text: WHILE an item is live, THE SYSTEM SHALL have doctor report only the gaps of its next gate and that gate's warns.
@@ -80,4 +80,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T17:32:38.85486231Z
-updated_at: 2026-09-30T17:55:47.492869864Z
+updated_at: 2026-11-08T15:42:52.197756378Z

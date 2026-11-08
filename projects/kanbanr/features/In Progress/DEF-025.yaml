@@ -73,11 +73,11 @@ definition:
     - name: atomic::tests::a_failed_write_leaves_the_old_file_and_no_temporary_file
       kind: unit
       state: green
-      checked_rev: 514866baef869f802ab9fa3de29bafd6dcc2ccba
+      checked_rev: 1138833941f4
     - name: atomic::tests::a_missing_folder_is_an_error_and_makes_nothing
       kind: unit
       state: green
-      checked_rev: 514866baef869f802ab9fa3de29bafd6dcc2ccba
+      checked_rev: 1138833941f4
   - id: R-3
     kind: functional
     text: WHEN the store saves an item, its spec, a document, a restored document, or any other board file, THE SYSTEM SHALL save it through the atomic write
@@ -156,4 +156,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-06T03:08:48.745389347Z
-updated_at: 2026-11-08T06:23:29.126778799Z
+updated_at: 2026-11-08T06:25:05.492814629Z

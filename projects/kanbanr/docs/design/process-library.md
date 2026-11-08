@@ -17,7 +17,7 @@ The user wants:
 - a personal folder too, for carrying a process to another board;
 - when a saved process changes, projects using it are **told** (doctor) and change **only on
   request**;
-- all of it **before 1.0**, lifting FEAT-150's "new features wait for 1.x".
+- all of it **before 1.0**, lifting [FEAT-150](/p/kanbanr/feature/FEAT-150)'s "new features wait for 1.x".
 
 ## Design
 
@@ -84,7 +84,7 @@ before, because an empty map is not written, so adding the feature moves no stor
 `ProjectConfig` gains an optional `process: {name, library: board|personal|builtin, version,
 rev}`, written when a workflow is applied from a named process (and cleared by
 `--from-file`/flags that don't name one). Older binaries keep it untouched through `extra`
-(FEAT-151), so **no schema bump**.
+([FEAT-151](/p/kanbanr/feature/FEAT-151)), so **no schema bump**.
 
 ### 4. Commands (a new `kanbanr process` group; `config workflow` keeps working)
 
@@ -170,10 +170,10 @@ preset names.
 
 ### 7. Decision record and 1.0
 
-- **ADR-0013 (proposed, accepted when the last item lands):** *Shared processes are board data.*
+- **[ADR-0013](/p/kanbanr/docs/file/decisions/0013-shared-processes-are-board-data.md) (accepted):** *Shared processes are board data.*
   They travel with the board's git remote like everything else; there is no separate process
   server or registry; the personal folder exists only to carry a process between boards.
-- **FEAT-150** is amended: its "Out of scope: new features wait for 1.x" gains "except the process
+- **[FEAT-150](/p/kanbanr/feature/FEAT-150)** is amended: its "Out of scope: new features wait for 1.x" gains "except the process
   library (FEAT-…), decided 5 Oct 2026", and it depends on the new items. Editing it lapses its
   approval, so it comes back for re-approval.
 - **Stability policy** (`docs/src/project/stability.md`): the process file format, the board's
@@ -182,18 +182,20 @@ preset names.
   been used before it is promised. This surface would be days old at 1.0. If you want, 1.0 can
   label it "new in 1.0" in the stability policy, to be promised stable from 1.1.
 
-## Board items (one batch after approval, milestone MS-009, each with the house definition)
+## Board items (shipped in milestone [MS-009](/p/kanbanr/milestone/MS-009), each with the house definition)
+
+This was the plan; it has been built. A is [FEAT-168](/p/kanbanr/feature/FEAT-168), B is [FEAT-169](/p/kanbanr/feature/FEAT-169), C is [FEAT-170](/p/kanbanr/feature/FEAT-170) and D is [FEAT-171](/p/kanbanr/feature/FEAT-171).
+They were released in v0.1.7 ([FEAT-175](/p/kanbanr/feature/FEAT-175)).
 
 | Item | Scope | Depends on |
 |---|---|---|
 | A | `validate_workflow` extracted; `Check::ALL` + descriptions; `process checks`, `process check`; docs check table generated-and-compared | — |
 | B | Libraries (board, personal, built-in) and the resolver; the file header; `process list/show/save`; `--preset` resolves saved names; provenance on `ProjectConfig`; routes | A |
 | C | Drift: `process diff`, `process update`, `scan_process_drift`, the session-start line, the monitor Workflow page's process line | B |
-| D | Skill dialogue (setup interview c. Process, and "change our process"); docs (`processes.md`: "Designing a process with Claude", "Saving and sharing processes"; `with-claude.md`); ADR-0013; CHANGELOG; stability policy entry | B, C |
-| FEAT-150 | amended as above, re-approved, depends on A–D | A–D |
+| D | Skill dialogue (setup interview c. Process, and "change our process"); docs (`processes.md`: "Designing a process with Claude", "Saving and sharing processes"; `with-claude.md`); [ADR-0013](/p/kanbanr/docs/file/decisions/0013-shared-processes-are-board-data.md); CHANGELOG; stability policy entry | B, C |
+| [FEAT-150](/p/kanbanr/feature/FEAT-150) | amended as above, re-approved, depends on A–D | A–D |
 
-Order: A → B → C → D. Each is approved before it starts, on its own branch, with `make ci` before
-merging. Nothing is pushed.
+Built in the order A → B → C → D, each on its own branch.
 
 ## Critical files
 
@@ -230,7 +232,7 @@ merging. Nothing is pushed.
     `rename-status`;
   - `process check` on a bad file exits non-zero and changes nothing on the board (`git status`
     clean).
-- **The guardrail seen failing (ADR-0008):** reintroduce a second validator path or drop the drift
+- **The guardrail seen failing ([ADR-0008](/p/kanbanr/docs/file/decisions/0008-a-guardrail-asserts-the-property-not-the.md)):** reintroduce a second validator path or drop the drift
   scan, and watch the tests go red.
 - **Walkthrough with a real Claude session** in a scratch folder (created and checked in its own
   step, lesson L-37): design "our process" through the dialogue, save it to the board, start a
@@ -246,4 +248,5 @@ merging. Nothing is pushed.
 - Applying a process change to projects automatically.
 - Editing processes in the monitor (it stays a viewer).
 - Merging two diverged versions of a process; `process diff` shows them, a person decides.
+
 

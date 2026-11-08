@@ -1186,3 +1186,16 @@
   note: integrate FTR-025 with the sprint
   worktree: .claude/worktrees/ftr-025
   claimed_at: 2026-11-08T04:06:57.343511862Z
+- id: SC-073
+  role: build
+  item: DEF-023
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-023-a-scope-issued-with-worktree-tells-its-a
+  base: 07c5a2bfa192523046f446357f5c6168e47b454d
+  issued_by: Venkatraman B
+  issued_at: 2026-11-08T04:06:57.772907128Z
+  expires_at: 2026-11-09T04:06:57.772907128Z
+  note: v0.6.0 build of DEF-023

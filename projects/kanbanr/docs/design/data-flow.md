@@ -67,6 +67,23 @@ flowchart TD
 Items: [DEF-019](/p/kanbanr/feature/DEF-019), [FTR-026](/p/kanbanr/feature/FTR-026). The gate
 results are described in [Process as configuration](/p/kanbanr/docs/file/design/process-as-configuration.md).
 
+## When the docs-folded sign-off is offered
+
+An item's documents are built before a person is asked to confirm them
+([DEF-033](/p/kanbanr/feature/DEF-033)). The answer is computed per request, from the board, the
+item's spec and the code repository; nothing is stored.
+
+```mermaid
+flowchart LR
+  B["board docs in affects_docs<br/>changed since stage entry"] --> H{"all built?"}
+  R["repository docs in the Design's<br/>Affects docs, changed on the branch"] --> H
+  T["docs tasks complete"] --> H
+  H -->|yes| O["Review page and check<br/>offer docs-folded"]
+  H -->|no| N["held: signoffs_held names<br/>what is still unbuilt"]
+```
+
+The rules are in [Process as configuration](/p/kanbanr/docs/file/design/process-as-configuration.md).
+
 ## How a board file is written
 
 Every write to a board file goes through one function, `atomic::write` ([DEF-025](/p/kanbanr/feature/DEF-025)). It works in four steps:
@@ -192,6 +209,7 @@ flowchart TD
 
 Items: [DEF-026](/p/kanbanr/feature/DEF-026), [DEF-027](/p/kanbanr/feature/DEF-027). Why a guard
 steps aside when it cannot tell: [ADR-0004](/p/kanbanr/docs/file/decisions/0004-a-guardrail-that-cannot-run-steps-aside.md).
+
 
 
 

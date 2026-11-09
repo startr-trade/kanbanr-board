@@ -12,5 +12,35 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A docs_updated check that compares a declared doc with the newest board commit made at or before the item entered its stage, even when several commits share that second, for the person relying on the gate to hold an item whose docs were not updated, so that the gate never reports a doc as changed when it was not
+  goals:
+  - G-2
+  - G-0
+  zachman:
+    what: "The board's doc history: the commit list DocHistory walks to pick the baseline a declared doc is compared against"
+    how: walk_commits sorts by time and topology (git2 Sort::TIME | Sort::TOPOLOGICAL), so of commits with the same whole-second time a child always comes before its parent and the baseline lookup takes the newest; the test-only single-walk reference sorts the same way
+    where: api/crates/kanbanr-core/src/git.rs (walk_commits, doc_changed_since_single_walk, tests)
+    when: Every evaluation of the docs_updated check, and every docs-folded offer that reuses it (DEF-033)
+    who: Anyone moving an item through a gate that lists docs_updated
+    why: "readiness::tests::docs_updated_gate failed about one run in three on sprint/SP-002 (8 Nov 2026): the board's initial commit and its next commit had the same second, libgit2 walked the parent first, the empty initial tree became the baseline, and the unchanged doc read as changed, so the gate passed when it should have blocked"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN several board commits have the same commit time, THE SYSTEM SHALL take the newest of them, by ancestry, as the baseline for judging whether a declared doc changed since an item entered its stage
+    tests:
+    - name: git::tests::the_baseline_is_the_newest_of_commits_made_in_the_same_second
+      kind: unit
+      state: planned
+    - name: readiness::tests::docs_updated_gate
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL judge a doc's change the same way in DocHistory and in its single-walk reference, including for commits that share a second
+    tests:
+    - name: git::tests::doc_history_agrees_with_the_single_walk_on_same_second_commits
+      kind: unit
+      state: planned
 created_at: 2026-11-09T13:34:45.115507504Z
-updated_at: 2026-11-09T13:34:45.183553906Z
+updated_at: 2026-11-09T13:34:45.464893364Z

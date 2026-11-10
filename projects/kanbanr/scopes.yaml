@@ -1435,3 +1435,16 @@
   revoked_at: 2026-11-10T07:26:21.933477523Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-086
+  role: build
+  item: DEF-036
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-036-a-release-s-notes-are-lost-when-the-proj
+  base: 0e1446506c7e007c083e3fb3071602ade869c7a9
+  issued_by: Venkatraman B
+  issued_at: 2026-11-10T07:27:15.281135375Z
+  expires_at: 2026-11-10T19:27:15.281135375Z
+  note: v0.6.0 build DEF-036

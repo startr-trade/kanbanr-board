@@ -114,9 +114,8 @@ was at the keyboard, because kanbanr has no accounts
 
 ## Where a release's notes are read (DEF-036)
 
-A release's notes are found by one resolver, used by the Releases page, `kanbanr release notes`,
-the prepared-check, redate and the shipped copy. It tries refs and paths in order and takes the
-first file found:
+The Releases page, `kanbanr release notes` and a notes edit find a release's notes through one
+resolver, which tries refs and paths in order and takes the first file found:
 
 - **Refs:** a shipped release at its tag, then its branch, then main; an unshipped one at its
   branch.
@@ -124,7 +123,8 @@ first file found:
   template, then each earlier `release_prepare.notes` from the board's history of the project's
   `config.yaml`, newest first.
 
-A miss names every path and ref it tried. Reads never write; the path is recorded only when the
+A miss names every path and ref it tried. The prepared-check, redate and the board's shipped copy
+read the recorded `notes_path` when there is one, else the current template. Reads never write; the path is recorded only when the
 notes are first written (the prepare stage, or `release notes --file/--edit`). An older kanbanr keeps
 `notes_path` through the release's `extra`.
 

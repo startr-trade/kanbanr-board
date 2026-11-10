@@ -23,7 +23,8 @@ todo_lists:
     changed_at: 2026-11-10T03:26:53.85143804Z
   - key: T2
     text: "T2: Changelog and loop check"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-10T03:26:54.384100379Z
   created_at: 2026-11-09T13:34:45.689324272Z
 definition:
   statement: A docs_updated check that compares a declared doc with the newest board commit made at or before the item entered its stage, even when several commits share that second, for the person relying on the gate to hold an item whose docs were not updated, so that the gate never reports a doc as changed when it was not
@@ -81,4 +82,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-09T13:34:45.115507504Z
-updated_at: 2026-11-10T03:26:53.85143804Z
+updated_at: 2026-11-10T03:26:54.384100379Z

@@ -1453,3 +1453,16 @@
   revoked_at: 2026-11-10T07:44:53.064783055Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-087
+  role: build
+  item: DEF-037
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-037-kanbanr-drift-s-since-a-date-depends-on
+  base: c086c939cd0c5751c145c91f9bd0d430745a0790
+  issued_by: Venkatraman B
+  issued_at: 2026-11-10T15:44:09.884317302Z
+  expires_at: 2026-11-11T03:44:09.884317302Z
+  note: v0.6.0 build DEF-037

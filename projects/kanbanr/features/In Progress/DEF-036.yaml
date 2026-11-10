@@ -71,7 +71,7 @@ definition:
     - name: releases::tests::a_shipped_release_is_read_at_its_tag_then_main
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: f2bca9a3b1484d09bf6e5f261539d00572f07fcc
   - id: R-3
     kind: functional
     text: WHEN a release recorded before notes paths were recorded is read, THE SYSTEM SHALL find its notes at any path the notes setting has named in the board's history
@@ -109,4 +109,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-09T13:44:53.447586267Z
-updated_at: 2026-11-10T07:44:34.899638105Z
+updated_at: 2026-11-10T07:44:35.006737508Z

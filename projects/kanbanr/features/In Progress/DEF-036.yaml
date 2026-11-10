@@ -37,6 +37,9 @@ todo_lists:
     text: "T5: Docs and changelog"
     state: Completed
     changed_at: 2026-11-10T07:39:34.217308074Z
+  - key: T6
+    text: "T6: Regenerate openapi.json for Release.notes_path"
+    state: NotStarted
   created_at: 2026-11-10T03:09:08.967426236Z
 definition:
   statement: Release notes read at the path each release's notes were written to, whatever the notes path is configured as today, for the maintainer who changes where notes live and still needs every earlier release's notes on the Releases page and from kanbanr release notes, so that no release's shipped notes are ever reported as unwritten
@@ -109,4 +112,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-09T13:44:53.447586267Z
-updated_at: 2026-11-10T07:44:35.206395941Z
+updated_at: 2026-11-10T07:44:53.158575125Z

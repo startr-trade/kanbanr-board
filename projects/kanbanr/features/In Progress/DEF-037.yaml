@@ -43,7 +43,8 @@ definition:
     tests:
     - name: docdrift::tests::a_bare_since_date_starts_at_the_start_of_that_day
       kind: unit
-      state: red
+      state: green
+      checked_rev: f174310
     - name: docdrift::tests::item_changes_come_from_commits_that_reference_the_item
       kind: unit
       state: green
@@ -70,4 +71,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-10T05:15:39.073009322Z
-updated_at: 2026-11-10T15:46:28.14074274Z
+updated_at: 2026-11-10T15:51:20.89090119Z

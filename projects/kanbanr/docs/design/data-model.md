@@ -9,7 +9,7 @@ Everything is human-readable files under `data/projects/<name>/`:
 | `features/<Status>/features-spec/<CODE>.md` | the item's specification, beside its metadata; both move together when the status changes |
 | `milestones/MS-*.yaml` | a milestone and its `depends_on` (a DAG) |
 | `sprints.yaml` | the sprints; one that has not started can be edited or removed, one that has is a record ([FTR-022](/p/kanbanr/feature/FTR-022)) |
-| `releases.yaml` | the releases; one that is only planned and holds nothing can be removed ([FTR-022](/p/kanbanr/feature/FTR-022)) |
+| `releases.yaml` | the releases; one that is only planned and holds nothing can be removed ([FTR-022](/p/kanbanr/feature/FTR-022)). Each release records `notes_path`, the code-repository path its notes were first written to, and is read there from then on, whatever the notes setting says later ([DEF-036](/p/kanbanr/feature/DEF-036)) |
 | `pins/<CODE>/<rev>.md` | the text of a spec as a design sign-off saw it, named by its hash and written once ([FTR-023](/p/kanbanr/feature/FTR-023)) |
 | `activity/<date>.yaml` | the per-project changelog, one file per day, appended in order |
 | `events/<date>.yaml` | the notification event log, one file per day |
@@ -111,6 +111,22 @@ was at the keyboard, because kanbanr has no accounts
 - **Old boards load unchanged.** All of this is optional and additive. `StageChange` gained the
   `extra` that every other record has; a kanbanr older than 0.6.0 that rewrites `releases.yaml` drops
   `origin` from stage changes.
+
+## Where a release's notes are read (DEF-036)
+
+A release's notes are found by one resolver, used by the Releases page, `kanbanr release notes`,
+the prepared-check, redate and the shipped copy. It tries refs and paths in order and takes the
+first file found:
+
+- **Refs:** a shipped release at its tag, then its branch, then main; an unshipped one at its
+  branch.
+- **Paths:** the recorded `notes_path`; for a release recorded before 0.6.0, the current notes
+  template, then each earlier `release_prepare.notes` from the board's history of the project's
+  `config.yaml`, newest first.
+
+A miss names every path and ref it tried. Reads never write; the path is recorded only when the
+notes are first written (the prepare stage, or `release notes --file/--edit`). An older kanbanr keeps
+`notes_path` through the release's `extra`.
 
 ## Kinds and paths
 

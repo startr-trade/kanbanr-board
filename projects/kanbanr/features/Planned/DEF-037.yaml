@@ -12,5 +12,29 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A since-date for drift and item changes that means the start of that day, whenever it is run, for the maintainer who reads kanbanr drift and signs docs-folded, so that a commit made on that day is always in the window and the result does not change with the hour
+  goals:
+  - G-4
+  - G-0
+  zachman:
+    what: The --since value docdrift passes to git log for an item's changes and the board's changes
+    how: A bare YYYY-MM-DD is expanded to the start of that day with an explicit time and offset before it reaches git; a value with a time passes as given
+    where: api/crates/kanbanr-core/src/docdrift.rs (item_changes, board_changes, valid_since, tests); kanbanr drift --help in api/crates/kanbanr-cli/src/main.rs
+    when: Every kanbanr drift run, every drift lookback from the latest release's tag date, every docs-folded offer that lists item changes
+    who: A maintainer reading drift flags or signing docs-folded
+    why: git reads --since=2026-11-04 as that date at the current time of day; the FTR-013 test expecting one commit since 2026-11-04 failed every morning on 10 Nov 2026 and passed in the evening
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a since value is a bare date, THE SYSTEM SHALL include every commit made from the start of that day, whatever the time of day the command runs
+    tests:
+    - name: docdrift::tests::a_bare_since_date_starts_at_the_start_of_that_day
+      kind: unit
+      state: red
+    - name: docdrift::tests::item_changes_come_from_commits_that_reference_the_item
+      kind: unit
+      state: red
+    violates: FTR-013/R-1
 created_at: 2026-11-10T05:15:39.073009322Z
-updated_at: 2026-11-10T05:15:39.142315929Z
+updated_at: 2026-11-10T05:15:39.296078961Z

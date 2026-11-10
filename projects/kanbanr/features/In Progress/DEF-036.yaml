@@ -79,7 +79,7 @@ definition:
     - name: releases::tests::a_release_with_no_recorded_path_is_found_at_an_earlier_configured_path
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: f2bca9a3b1484d09bf6e5f261539d00572f07fcc
   - id: R-4
     kind: functional
     text: WHEN no notes are found for a release, THE SYSTEM SHALL name every path and ref it looked at, and SHALL NOT say nothing has written them while a notes file for that version exists at one of them
@@ -109,4 +109,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-09T13:44:53.447586267Z
-updated_at: 2026-11-10T07:44:35.006737508Z
+updated_at: 2026-11-10T07:44:35.10599217Z

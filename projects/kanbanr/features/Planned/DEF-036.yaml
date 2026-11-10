@@ -12,5 +12,50 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Release notes read at the path each release's notes were written to, whatever the notes path is configured as today, for the maintainer who changes where notes live and still needs every earlier release's notes on the Releases page and from kanbanr release notes, so that no release's shipped notes are ever reported as unwritten
+  goals:
+  - G-6
+  - G-0
+  zachman:
+    what: "A release's notes path: recorded on the release when its notes are first written, and the notes text read from that path"
+    how: Record the path on the release (releases.yaml) when notes are first written by release notes --file/--edit or the prepare stage; read a release at its recorded path, a shipped one at its tag; a release recorded before this change falls back to its tag, then the paths the config has named in its history; a miss at every path names the paths tried
+    where: api/crates/kanbanr-core/src/releases.rs (notes_target, release_notes, the prepare stage), the Release record in releases.yaml, the Releases page's notes block
+    when: Every read of a release's notes (Releases page, kanbanr release notes), and every first write of them
+    who: A maintainer whose project changed kanbanr config release-prepare --notes after earlier releases
+    why: On 9 Nov 2026 a project moved its notes from docs/releases/{version}.md to docs/src/releases/{version}.md; afterwards v0.1.0's and v0.1.1's notes failed to show with 'nothing has written v0.1.1's notes yet', though they were on release/v0.1.1 at the old path
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the configured notes path changes after a release's notes were written, THE SYSTEM SHALL still show that release's notes from the path they were written to, saying where they are
+    tests:
+    - name: releases::tests::notes_are_read_at_the_path_they_were_written_to_after_the_path_changes
+      kind: unit
+      state: red
+    - name: release_notes_survive_a_notes_path_change
+      kind: integration
+      state: red
+    violates: FEAT-216/R-1
+  - id: R-2
+    kind: functional
+    text: WHEN a shipped release's notes are read, THE SYSTEM SHALL read them at its tag, and only if they are not there look on main at the configured path
+    tests:
+    - name: releases::tests::a_shipped_release_is_read_at_its_tag_then_main
+      kind: unit
+      state: red
+  - id: R-3
+    kind: functional
+    text: WHEN a release recorded before notes paths were recorded is read, THE SYSTEM SHALL find its notes at any path the notes setting has named in the board's history
+    tests:
+    - name: releases::tests::a_release_with_no_recorded_path_is_found_at_an_earlier_configured_path
+      kind: unit
+      state: red
+  - id: R-4
+    kind: functional
+    text: WHEN no notes are found for a release, THE SYSTEM SHALL name every path and ref it looked at, and SHALL NOT say nothing has written them while a notes file for that version exists at one of them
+    tests:
+    - name: releases::tests::missing_notes_name_every_path_tried
+      kind: unit
+      state: red
 created_at: 2026-11-09T13:44:53.447586267Z
-updated_at: 2026-11-09T13:44:53.55782441Z
+updated_at: 2026-11-10T03:05:13.887670311Z

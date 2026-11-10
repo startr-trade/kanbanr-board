@@ -13,7 +13,26 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: "v0.6.0 build: the Design's implementation tasks"
+  tasks:
+  - key: T1
+    text: "T1: Record the path"
+    state: NotStarted
+  - key: T2
+    text: "T2: History reader"
+    state: NotStarted
+  - key: T3
+    text: "T3: One resolver"
+    state: NotStarted
+  - key: T4
+    text: "T4: Integration test"
+    state: NotStarted
+  - key: T5
+    text: "T5: Docs and changelog"
+    state: NotStarted
+  created_at: 2026-11-10T03:09:08.967426236Z
 definition:
   statement: Release notes read at the path each release's notes were written to, whatever the notes path is configured as today, for the maintainer who changes where notes live and still needs every earlier release's notes on the Releases page and from kanbanr release notes, so that no release's shipped notes are ever reported as unwritten
   goals:
@@ -70,4 +89,4 @@ definition:
     rev: 10a08cac4235ee5d
     status: Planned
 created_at: 2026-11-09T13:44:53.447586267Z
-updated_at: 2026-11-10T03:09:08.6155557Z
+updated_at: 2026-11-10T03:09:08.967448366Z

@@ -74,7 +74,7 @@ definition:
     - name: releases::tests::send_back_returns_a_promoted_release_to_its_first_stage_and_records_the_item
       kind: unit
       state: green
-      checked_rev: 6f23446b1e2130bad801a34294cdaad80eecd045
+      checked_rev: 1138833941f4
     - name: local_mode::moving_an_item_into_a_promoted_release_sends_it_back_to_candidate
       kind: integration
       state: green
@@ -122,7 +122,7 @@ definition:
     - name: releases::tests::notes_list_the_items_they_do_not_mention
       kind: unit
       state: green
-      checked_rev: aeca1f0e46e51a29bab160727efcf689810b15b0
+      checked_rev: 1138833941f4
     - name: releases::tests::an_item_code_inside_a_longer_code_is_not_mentioned
       kind: unit
       state: green
@@ -166,11 +166,11 @@ definition:
     - name: releases::tests::saving_notes_moves_main_that_holds_the_release
       kind: unit
       state: green
-      checked_rev: 948b97d6f37685a9904f07abb27b0bc114d2cb18
+      checked_rev: 1138833941f4
     - name: releases::tests::saving_notes_does_not_send_the_release_back
       kind: unit
       state: green
-      checked_rev: 948b97d6f37685a9904f07abb27b0bc114d2cb18
+      checked_rev: 1138833941f4
   - id: R-9
     kind: functional
     text: THE SYSTEM SHALL describe in the TOGAF guides and the skill that a merge into a promoted release returns it to candidate and what the person does from there, and that Claude reports it and confirms no stage
@@ -214,4 +214,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-07T17:30:40.825207152Z
-updated_at: 2026-11-08T06:20:31.610241536Z
+updated_at: 2026-11-10T07:36:22.669446185Z

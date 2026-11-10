@@ -45,7 +45,8 @@ definition:
     tests:
     - name: git::tests::the_baseline_is_the_newest_of_commits_made_in_the_same_second
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 794b753ae4a54e1266bc336cee1478ac55d34cf0
     - name: readiness::tests::docs_updated_gate
       kind: unit
       state: planned
@@ -82,4 +83,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-09T13:34:45.115507504Z
-updated_at: 2026-11-10T03:26:54.384100379Z
+updated_at: 2026-11-10T05:24:55.624244316Z

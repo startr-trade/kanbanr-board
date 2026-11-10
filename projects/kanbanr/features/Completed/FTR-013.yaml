@@ -93,8 +93,8 @@ definition:
       checked_rev: 65731c1cff73
     - name: docdrift::tests::item_changes_come_from_commits_that_reference_the_item
       kind: integration
-      state: green
-      checked_rev: 65731c1cff73
+      state: red
+      checked_rev: 1138833941f4
   - id: R-2
     kind: functional
     text: WHEN the docs and items linked to an item are listed, THE SYSTEM SHALL include the docs its affects_docs names, the docs whose front matter items or refs name it, the ADRs whose affects name it, the docs and items whose text links it, and the docs and items its own spec links
@@ -218,4 +218,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T14:27:48.243534452Z
-updated_at: 2026-11-09T13:19:09.258918157Z
+updated_at: 2026-11-10T04:59:11.601004905Z

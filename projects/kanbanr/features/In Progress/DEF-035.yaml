@@ -57,7 +57,8 @@ definition:
     tests:
     - name: git::tests::doc_history_agrees_with_the_single_walk_on_same_second_commits
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 794b753ae4a54e1266bc336cee1478ac55d34cf0
   approval:
     by: Venkatraman B
     at: 2026-11-09T13:48:15.510745163Z
@@ -84,4 +85,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-09T13:34:45.115507504Z
-updated_at: 2026-11-10T05:24:55.785220213Z
+updated_at: 2026-11-10T05:24:55.970602305Z

@@ -13,7 +13,17 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: "v0.6.0 build: the Design's implementation tasks"
+  tasks:
+  - key: T1
+    text: "T1: Day-start since"
+    state: NotStarted
+  - key: T2
+    text: "T2: Help, docs and changelog"
+    state: NotStarted
+  created_at: 2026-11-10T07:27:03.699882417Z
 definition:
   statement: A since-date for drift and item changes that means the start of that day, whenever it is run, for the maintainer who reads kanbanr drift and signs docs-folded, so that a commit made on that day is always in the window and the result does not change with the hour
   goals:
@@ -39,4 +49,4 @@ definition:
       state: red
     violates: FTR-013/R-1
 created_at: 2026-11-10T05:15:39.073009322Z
-updated_at: 2026-11-10T07:27:03.536406416Z
+updated_at: 2026-11-10T07:27:03.699893678Z

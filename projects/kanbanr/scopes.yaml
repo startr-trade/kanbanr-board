@@ -1482,3 +1482,16 @@
   issued_at: 2026-11-11T03:36:40.868337105Z
   expires_at: 2026-11-11T15:36:40.868337105Z
   note: "T1, T2, T5: scratch folder, scratch-prefix build, tools"
+- id: SC-089
+  role: build
+  item: FTR-032
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/FTR-032-the-board-s-sprint-filter-can-show-items
+  base: 7e4a48c01da9a85b5538614b8873ce307ba9ea7d
+  issued_by: Venkatraman B
+  issued_at: 2026-11-11T10:05:12.004766479Z
+  expires_at: 2026-11-11T14:05:12.004766479Z
+  note: "coordinator builds inline: T1-T3"

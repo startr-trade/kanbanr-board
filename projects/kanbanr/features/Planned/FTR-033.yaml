@@ -14,7 +14,7 @@ labels: []
 depends_on: []
 todo_lists: []
 definition:
-  statement: A practice profile of stack and engineering questions, asked at setup or at the first design that needs each, for the developer setting up and building a project with Claude, so that every technical choice is asked once, recorded as the right kind (NFR, constraint or ADR, non-goal, practice) and changed only on request
+  statement: A project-level engineering baseline, built from a practice profile of stack and engineering questions asked at setup or at the first design that needs each, accepted by the person as a whole and changed only by accepted revisions, for the developer setting up and building a project with Claude, so that project-wide technical choices are made once, held in one place every item builds on, and never buried in one item's requirements
   goals:
   - G-2
   - G-3
@@ -44,12 +44,22 @@ definition:
       state: planned
   - id: R-3
     kind: functional
-    text: WHEN an area is answered, THE SYSTEM SHALL record the answer as the kinds its option names (charter constraint or non-goal, ADR, nfr requirement, practice), each linked back to the area
+    text: WHEN an area is answered, THE SYSTEM SHALL record the answer in the project's baseline, not in an item, as the kinds its option names (nfr, constraint with its ADR, non-goal, practice), as a proposed revision that takes effect only when the person accepts it on the monitor
     tests:
-    - name: "profile: an answer is recorded as each kind its option names"
+    - name: "baseline: an answer becomes a proposed revision, in effect only once the person accepts it"
       kind: unit
       state: planned
+    - name: "baseline: Claude's acceptance of a revision is refused"
+      kind: integration
+      state: planned
   - id: R-4
+    kind: functional
+    text: WHEN an item's design touches a baseline entry, THE SYSTEM SHALL require the design to name it with a test or a reason, and SHALL flag at design review a design that contradicts an accepted entry
+    tests:
+    - name: "readiness: a design touching a baseline entry without naming it is not ready"
+      kind: unit
+      state: planned
+  - id: R-5
     kind: functional
     text: WHEN a saved profile a project follows changes, THE SYSTEM SHALL report it in doctor and the session-start summary and SHALL change the project's areas only on request, never overwriting an answer already given
     tests:
@@ -57,4 +67,4 @@ definition:
       kind: integration
       state: planned
 created_at: 2026-11-11T12:41:49.064067778Z
-updated_at: 2026-11-11T12:42:37.639641621Z
+updated_at: 2026-11-11T12:42:37.80122431Z

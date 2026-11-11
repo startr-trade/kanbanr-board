@@ -118,8 +118,12 @@
   name: The system view
   state: planned
 - version: v0.5.1
-  state: planned
-  stage: main
+  state: shipped
+  shipped_at: 2026-11-11T03:58:26.71288431Z
+  shipped:
+  - DEF-032
+  notes_doc: releases/v0.5.1.md
+  stage: production
   stages:
   - stage: candidate
     by: Venkatraman B
@@ -128,5 +132,8 @@
   - stage: main
     by: Venkatraman B
     at: 2026-11-11T03:45:34.159539094Z
+  - stage: production
+    by: Venkatraman B
+    at: 2026-11-11T03:58:26.366826993Z
   branch: release/v0.5.1
   parent: v0.5.0

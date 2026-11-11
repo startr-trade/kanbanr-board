@@ -12,5 +12,34 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: An Unscheduled choice in the board's Sprint filter, for the person planning a sprint on the monitor, so that the work still waiting for a sprint can be seen apart from the work already planned
+  goals:
+  - G-5
+  zachman:
+    what: "The board page's Sprint filter: a choice that shows only the items with no sprint"
+    how: A third kind of filter value beside all and a sprint code; the board's columns, counts and paging read the filtered items as they do for a sprint
+    where: web/src/pages/BoardPage.tsx; a web check script beside the other check:* scripts; docs/src/using/the-monitor.md
+    when: Whenever the board page is open on a project that uses sprints
+    who: The person planning sprints on the monitor
+    why: All items includes items already planned into a sprint, so nothing shows only the unplanned work (raised 11 Nov 2026)
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the person chooses Unscheduled in the board's Sprint filter on a project that uses sprints, THE SYSTEM SHALL show only the items that are in no sprint, in their status columns, with the column counts and paging taken from those items
+    tests:
+    - name: "web check: the Unscheduled filter keeps only items with no sprint"
+      kind: unit
+      state: red
+    - name: "manual: on a sprint project's board, Unscheduled shows only items with no sprint, and All items still shows every item"
+      kind: manual
+      state: red
+  - id: R-2
+    kind: functional
+    text: WHILE a project does not use sprints, THE SYSTEM SHALL show the board without a Sprint filter, as before
+    tests:
+    - name: "web check: a project without sprints shows no Sprint filter"
+      kind: unit
+      state: red
 created_at: 2026-11-11T10:03:01.500123867Z
-updated_at: 2026-11-11T10:03:01.500123867Z
+updated_at: 2026-11-11T10:03:01.86167928Z

@@ -12,5 +12,33 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A docs-folded sign-off that asks the person only to sign, for the person reviewing on the monitor, so that checking docs against the code stays Claude's work and the sign-off never waits on a form the person cannot answer
+  goals:
+  - G-3
+  - G-5
+  - G-4
+  zachman:
+    what: The texts to check under an item's docs-folded sign-off, and who settles them
+    how: Claude confirms or corrects each text, recorded as FTR-013 requires, before the sign-off is offered; the Review page shows the sign-off only when none is left, and otherwise says what is left and that Claude settles it
+    where: The Review page (web/src/pages/ReviewPage.tsx), the readiness and review routes, skill/kanbanr/SKILL.md, docs/src/using/the-monitor.md and living-docs.md
+    when: Each time an item reaches its docs-folded sign-off
+    who: The person who signs; Claude, who folds the design into the docs
+    why: In SPK-002's TOGAF run (11 Nov 2026) the person met a form of four texts, each needing a tick or a defect code, and a disabled button with no reason, twice
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHILE an item has a text to check that is neither confirmed nor settled by a correction, THE SYSTEM SHALL not offer the person its docs-folded sign-off, and SHALL say on the Review page which texts are left and that Claude settles them
+    tests:
+    - name: "web check: the Review page shows no sign-off form while texts are left to check"
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN Claude confirms a text as still right or settles it with a filed correction, THE SYSTEM SHALL record which, by whom and at which revision, and the docs-folded sign-off SHALL then need nothing from the person but the sign-off
+    tests:
+    - name: "manual: on a walkthrough board, an item with drifted docs reaches docs-folded with nothing for the person to fill in"
+      kind: manual
+      state: planned
 created_at: 2026-11-11T12:28:03.258631634Z
-updated_at: 2026-11-11T12:28:03.336289928Z
+updated_at: 2026-11-11T12:28:03.476071974Z

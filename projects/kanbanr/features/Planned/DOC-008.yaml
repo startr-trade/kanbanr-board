@@ -12,5 +12,32 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Process guides and a skill that take a developer from a request for a screen to a cut release without guessing, for the developer following a guide with Claude, so that style, the push order and recording CI are each asked or shown at the step that needs them
+  goals:
+  - G-5
+  - G-3
+  zachman:
+    what: The TOGAF, agile and delivery-pipeline guides and the skill
+    how: A style question before any screen is built; one numbered push → CI → record → promote/cut → tag path; the Record result form shown where the Cut needs it; no kanbanr write command handed to the person for a decision
+    where: docs/src/guides/togaf-with-claude.md, agile-with-claude.md, delivery-pipeline.md, skill/kanbanr/SKILL.md
+    when: Every walkthrough of a guide
+    who: A developer following a guide; Claude
+    why: "SPK-002's TOGAF run (11 Nov 2026): no style question, an unclear push/promote order, and a Cut button whose missing CI result the person could not find"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a developer asks Claude for a screen, THE SYSTEM SHALL have Claude ask about its look and styling before building it, as the guides and the skill say
+    tests:
+    - name: "manual: the agile walkthrough's first screen request gets a style question"
+      kind: manual
+      state: planned
+  - id: R-2
+    kind: functional
+    text: "WHEN a guide reaches a release, THE SYSTEM SHALL give one ordered path: push main, CI, record the result on the Releases page, promote or cut, push the tag, showing the Record result form where the Cut needs it"
+    tests:
+    - name: "manual: the agile walkthrough reaches its cut with no question about push order or the Record result form"
+      kind: manual
+      state: planned
 created_at: 2026-11-11T12:28:04.289964726Z
-updated_at: 2026-11-11T12:28:04.344300364Z
+updated_at: 2026-11-11T12:28:04.489629251Z

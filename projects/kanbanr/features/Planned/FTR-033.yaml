@@ -12,5 +12,48 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A practice profile of stack and engineering questions, asked at setup or at the first design that needs each, for the developer setting up and building a project with Claude, so that every technical choice is asked once, recorded as the right kind (NFR, constraint or ADR, non-goal, practice) and changed only on request
+  goals:
+  - G-2
+  - G-3
+  - G-5
+  - G-7
+  zachman:
+    what: Practice profiles (areas, questions, options, what each answer records and adds) and a project's answers
+    how: Profiles are YAML in three libraries (built-in, board, personal) like saved processes; setup asks the setup areas in one dialog with detected answers prefilled; a design that first touches an area asks it; answers become charter constraints and non-goals, ADRs, nfr requirements and practices; profile changes are reported and adopted on request
+    where: kanbanr-core (profile model, resolver, validation, answers), the CLI's profile commands, doctor and the session-start summary, the skill's setup interview and design step, the monitor's Workflow or Profile page, docs/src/using
+    when: At setup, at each design that first touches an unanswered area, when an answer changes, and when a profile changes
+    who: The developer who answers and accepts; Claude, who asks, drafts and records; a team sharing a board profile
+    why: SPK-002's TOGAF run (11 Nov 2026) missed style, TLS, proxy and registry questions; the maintainer asked for stack and practice questions, kept as data a team can change
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a project is set up, THE SYSTEM SHALL ask each setup area its profile lists that the folder does not already answer, at most four questions a dialog with the recommended option first and a decide-later option, and SHALL show every answer and where it will be recorded in the setup plan
+    tests:
+    - name: "manual: a walkthrough's setup asks the open setup areas once and its plan shows where each answer is recorded"
+      kind: manual
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a design first touches an area that is not answered, THE SYSTEM SHALL ask that area's question before the design is offered for review, and SHALL never ask an answered area again
+    tests:
+    - name: "manual: a walkthrough's first screen and first table each get their area's question, once"
+      kind: manual
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN an area is answered, THE SYSTEM SHALL record the answer as the kinds its option names (charter constraint or non-goal, ADR, nfr requirement, practice), each linked back to the area
+    tests:
+    - name: "profile: an answer is recorded as each kind its option names"
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN a saved profile a project follows changes, THE SYSTEM SHALL report it in doctor and the session-start summary and SHALL change the project's areas only on request, never overwriting an answer already given
+    tests:
+    - name: "profile: a changed profile is reported and adopted only on request, answers kept"
+      kind: integration
+      state: planned
 created_at: 2026-11-11T12:41:49.064067778Z
-updated_at: 2026-11-11T12:41:49.064067778Z
+updated_at: 2026-11-11T12:41:49.223016977Z

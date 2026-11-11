@@ -1469,3 +1469,16 @@
   revoked_at: 2026-11-10T15:44:19.512776796Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-088
+  role: build
+  item: SPK-002
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/SPK-002-compare-a-developer-s-path-to-a-release
+  base: 7e4a48c01da9a85b5538614b8873ce307ba9ea7d
+  issued_by: Venkatraman B
+  issued_at: 2026-11-11T03:36:40.868337105Z
+  expires_at: 2026-11-11T15:36:40.868337105Z
+  note: "T1, T2, T5: scratch folder, scratch-prefix build, tools"

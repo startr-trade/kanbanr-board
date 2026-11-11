@@ -45,7 +45,8 @@ definition:
     tests:
     - name: "web check: the Unscheduled filter keeps only items with no sprint"
       kind: unit
-      state: red
+      state: green
+      checked_rev: f2b4061
     - name: "manual: on a sprint project's board, Unscheduled shows only items with no sprint, and All items still shows every item"
       kind: manual
       state: red
@@ -77,4 +78,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-11T10:03:01.500123867Z
-updated_at: 2026-11-11T10:05:11.493365488Z
+updated_at: 2026-11-11T10:07:24.184079459Z

@@ -22,7 +22,7 @@ definition:
   zachman:
     what: The TOGAF, agile and delivery-pipeline guides and the skill
     how: A style question before any screen is built; one numbered push → CI → record → promote/cut → tag path; the Record result form shown where the Cut needs it; no kanbanr write command handed to the person for a decision
-    where: docs/src/guides/togaf-with-claude.md, agile-with-claude.md, delivery-pipeline.md, skill/kanbanr/SKILL.md
+    where: docs/src/guides/togaf-with-claude.md, agile-with-claude.md, delivery-pipeline.md (its first rule), skill/kanbanr/SKILL.md
     when: Every walkthrough of a guide
     who: A developer following a guide; Claude
     why: "SPK-002's TOGAF run (11 Nov 2026): no style question, an unclear push/promote order, and a Cut button whose missing CI result the person could not find"
@@ -41,5 +41,12 @@ definition:
     - name: "manual: the agile walkthrough reaches its cut with no question about push order or the Record result form"
       kind: manual
       state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a guide has Claude design a project's CI and release pipelines, THE SYSTEM SHALL have Claude propose separate stages that can each be rerun alone, with artifacts passed between them, caches keyed on the lock files and saved from main only, timeouts, and the speed-ups for the project's stack, and SHALL keep the first pipeline small by its platforms and checks, not by merging stages
+    tests:
+    - name: "manual: the agile walkthrough's proposed pipeline has separate rerunnable stages and stack caching"
+      kind: manual
+      state: planned
 created_at: 2026-11-11T12:28:04.289964726Z
-updated_at: 2026-11-11T12:45:50.006872338Z
+updated_at: 2026-11-11T12:45:50.159955073Z

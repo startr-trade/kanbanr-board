@@ -13,7 +13,20 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (wave 2, from the Design's implementation tasks)
+  tasks:
+  - key: T1
+    text: "F1: One next-step sentence"
+    state: NotStarted
+  - key: T2
+    text: "F2: CLI output and tests"
+    state: NotStarted
+  - key: T3
+    text: "F3: Skill, guides, changelog"
+    state: NotStarted
+  created_at: 2026-11-12T14:31:00.310694468Z
 definition:
   statement: Release fixes brought forward into the line by Claude, for the developer who decides on the monitor and pushes, so that a local merge never becomes a command the person has to run
   goals:
@@ -53,4 +66,4 @@ definition:
     rev: 58c5ec9421d8c299
     status: Planned
 created_at: 2026-11-12T10:24:27.079814293Z
-updated_at: 2026-11-12T14:31:00.109644303Z
+updated_at: 2026-11-12T14:31:00.310707551Z

@@ -12,5 +12,54 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Evidence for each decision on the monitor prepared by Claude through the CLI and confirmed by the person with one click, for the developer taking sign-offs, promotions, CI results and ratifications, so that no decision asks them to type what Claude already knows, and the verdict is still theirs
+  goals:
+  - G-5
+  - G-3
+  - G-2
+  zachman:
+    what: "Prepared records: a sign-off's note and checked docs, a promotion's what-you-checked, a CI gate result (gate, commit, run link, conclusion), an override's ratification, each with its sources and preparer"
+    how: Claude writes a prepared record with the CLI; the monitor shows it filled in beside the decision's button; the person's click (optionally after edits) makes the record as the person; the verdict commands stay refused to Claude
+    where: kanbanr-core (prepared records beside sign-offs, gates and ratifications), the CLI, the server's write routes, web/src/pages/ReviewPage.tsx and ReleasesPage.tsx, skill/kanbanr/SKILL.md, the guides
+    when: Before Claude tells the person a decision waits on the monitor
+    who: Claude, who prepares; the person, who confirms, edits or rejects
+    why: In SPK-002's agile run (12 Nov 2026) the person met a form at nearly every decision and asked four times for Claude to fill them; at the cut Claude had the CI run's link and result yet asked the person to type them
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN Claude has evidence for a decision that waits on the person (a sign-off, a promotion, a CI gate result or a ratification), THE SYSTEM SHALL let Claude record it with the CLI as a prepared record that names its sources and is marked as prepared by Claude
+    tests:
+    - name: "prepared: Claude records a prepared CI result with its run link, commit and conclusion"
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHILE a decision has a prepared record, THE SYSTEM SHALL show it filled in on the monitor beside the decision's button, with its sources as links, and SHALL let the person edit or reject it before confirming
+    tests:
+    - name: "web check: a prepared record shows filled in beside its button, with its sources"
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN the person confirms a prepared record on a write-enabled monitor, THE SYSTEM SHALL make the decision's record as the person, keeping what Claude prepared and what the person changed
+    tests:
+    - name: "server: confirming a prepared record makes the person's record and keeps the prepared one"
+      kind: integration
+      state: planned
+  - id: R-4
+    kind: functional
+    text: IF Claude tries to confirm a prepared record or make the decision itself, THEN THE SYSTEM SHALL refuse it, as it refuses Claude the verdict today
+    tests:
+    - name: "prepared: Claude's confirmation of a prepared record is refused"
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN a decision waits on the monitor, THE SYSTEM SHALL have Claude prepare its record first and SHALL never have Claude clear a check by editing the texts it flags (skill)
+    tests:
+    - name: "manual: in a walkthrough, every sign-off, promotion and CI result is taken with one click and nothing typed"
+      kind: manual
+      state: planned
 created_at: 2026-11-12T10:24:24.061742737Z
-updated_at: 2026-11-12T10:24:24.061742737Z
+updated_at: 2026-11-12T10:24:24.210775819Z

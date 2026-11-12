@@ -59,7 +59,13 @@ definition:
     kind: functional
     text: WHILE an item has a text to check that is neither confirmed nor settled by a correction, THE SYSTEM SHALL not offer the person its docs-folded sign-off, and SHALL say on the Review page which texts are left and that Claude settles them
     tests:
-    - name: "web check: the Review page shows no sign-off form while texts are left to check"
+    - name: web::texts_to_check
+      kind: unit
+      state: planned
+    - name: review::tests::the_review_entry_lists_only_the_texts_left_and_what_claude_settled
+      kind: unit
+      state: planned
+    - name: the_review_entry_lists_the_texts_to_check_when_docs_folded_is_offered
       kind: unit
       state: planned
   - id: R-2
@@ -68,6 +74,21 @@ definition:
     tests:
     - name: "manual: on a walkthrough board, an item with drifted docs reaches docs-folded with nothing for the person to fill in"
       kind: manual
+      state: planned
+    - name: prepared::tests::claude_settling_a_text_records_which_by_whom_and_at_which_revision
+      kind: unit
+      state: planned
+    - name: prepared::tests::a_text_not_flagged_cannot_be_settled
+      kind: unit
+      state: planned
+    - name: prepared::tests::a_settlement_stops_covering_a_flag_when_a_new_commit_names_it
+      kind: unit
+      state: planned
+    - name: signing_off_docs_folded_takes_the_texts_claude_settled
+      kind: unit
+      state: planned
+    - name: models::tests::a_checked_text_records_who_settled_it_and_at_which_revision
+      kind: unit
       state: planned
   approval:
     by: Venkatraman B
@@ -95,4 +116,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-11T12:28:03.258631634Z
-updated_at: 2026-11-12T12:57:29.12637822Z
+updated_at: 2026-11-12T12:58:18.365065486Z

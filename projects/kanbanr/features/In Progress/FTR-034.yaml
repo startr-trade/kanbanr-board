@@ -122,7 +122,7 @@ definition:
     - name: releases::tests::a_confirmed_prepared_promotion_records_what_was_checked
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 18a7e0a7745881c2914c246f285d8bbc6c5f5713
   - id: R-4
     kind: functional
     text: IF Claude tries to confirm a prepared record or make the decision itself, THEN THE SYSTEM SHALL refuse it, as it refuses Claude the verdict today
@@ -172,4 +172,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-12T10:24:24.061742737Z
-updated_at: 2026-11-12T13:16:11.035640057Z
+updated_at: 2026-11-12T13:16:11.181255235Z

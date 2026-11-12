@@ -30,11 +30,17 @@ definition:
     kind: functional
     text: WHEN a fix integrates into a release branch and the line lacks it, THE SYSTEM SHALL have Claude bring it forward and report the merge, and SHALL name the person only to push (skill and next-step text)
     tests:
-    - name: "local_mode: the move's next step names git forward for Claude, not the person"
-      kind: integration
-      state: planned
     - name: "manual: in a walkthrough, a release fix reaches the line with no command run by the person"
       kind: manual
+      state: planned
+    - name: local_mode::the_moves_next_step_names_git_forward_for_claude_not_the_person
+      kind: integration
+      state: planned
+    - name: local_mode::a_forward_that_conflicts_changes_nothing
+      kind: integration
+      state: planned
+    - name: skill::tests::skill_has_claude_bring_a_release_fix_forward
+      kind: unit
       state: planned
   approval:
     by: Venkatraman B
@@ -47,4 +53,4 @@ definition:
     rev: 58c5ec9421d8c299
     status: Planned
 created_at: 2026-11-12T10:24:27.079814293Z
-updated_at: 2026-11-12T12:40:34.39047493Z
+updated_at: 2026-11-12T14:30:38.686513724Z

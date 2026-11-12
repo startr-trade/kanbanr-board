@@ -31,21 +31,24 @@ definition:
     kind: functional
     text: WHEN a release is promoted to candidate, THE SYSTEM SHALL fill its changelog section from the project's unreleased entries, else from the draft notes, and SHALL keep an empty Unreleased heading
     tests:
-    - name: release::tests::candidate_fills_the_changelog_section
+    - name: releases::tests::candidate_fills_the_changelog_section
+      kind: unit
+      state: planned
+    - name: releaseprep::tests::a_changelog_section_is_found_filled_and_bounded
       kind: unit
       state: planned
   - id: R-2
     kind: functional
     text: IF there is nothing to put in the section, THEN THE SYSTEM SHALL say so and SHALL not write an empty section
     tests:
-    - name: release::tests::candidate_reports_an_empty_changelog_section
+    - name: releases::tests::candidate_reports_an_empty_changelog_section
       kind: unit
       state: planned
   - id: R-3
     kind: functional
     text: WHEN the notes of a release under test are edited, THE SYSTEM SHALL let the changelog section be updated in the same change, with no fix item
     tests:
-    - name: "local_mode: release notes and the changelog section are updated together"
+    - name: local_mode::release_notes_and_the_changelog_section_are_updated_together
       kind: integration
       state: planned
   approval:
@@ -59,4 +62,4 @@ definition:
     rev: 817df812c810ef1a
     status: Planned
 created_at: 2026-11-12T10:24:26.28950015Z
-updated_at: 2026-11-12T12:40:29.284380743Z
+updated_at: 2026-11-12T14:30:38.480074579Z

@@ -21,7 +21,7 @@ definition:
   - G-5
   - G-7
   zachman:
-    what: A project's decision mode, delegations (which verdicts, which process steps, which items or milestone, until when), and decisions taken under a delegation
+    what: A project's decision mode (monitor or delegated; conversation mode is FTR-035), delegations (which verdicts, which process steps, which items or milestone, until when), and decisions taken under a delegation
     how: The person records the mode and any delegation; Claude may take a delegated verdict, which names its delegation and goes on a review list for the person to keep or undo; outside a delegation the verdict stays the person's; switching modes lists what waits in the new place
     where: kanbanr-core (config, decisions, the guard), the CLI, the server's write routes, the Review page, skill/kanbanr/SKILL.md, the setup interview, docs/src/using
     when: At setup (proposed defaults per process), whenever the person changes the mode or a delegation, and at every decision
@@ -30,7 +30,7 @@ definition:
   requirements:
   - id: R-1
     kind: functional
-    text: "THE SYSTEM SHALL let the person choose, per project, where decisions are taken: on the monitor, in the conversation, or delegated, and SHALL refuse a decision taken anywhere else"
+    text: THE SYSTEM SHALL let the person choose, per project, whether decisions are taken on the monitor or also delegated, SHALL accept the person's own terminal in either mode, and SHALL refuse a decision taken anywhere else through Claude
     tests:
     - name: "decisions: a decision outside the project's mode is refused"
       kind: unit
@@ -67,4 +67,4 @@ definition:
       kind: manual
       state: planned
 created_at: 2026-11-07T12:52:59.05620061Z
-updated_at: 2026-11-12T10:28:31.799193875Z
+updated_at: 2026-11-12T12:40:34.519231036Z

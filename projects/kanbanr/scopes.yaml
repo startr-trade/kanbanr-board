@@ -1500,3 +1500,16 @@
   revoked_at: 2026-11-11T10:07:28.85753201Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-090
+  role: build
+  item: FTR-034
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/FTR-034-claude-prepares-each-decision-s-evidence
+  base: 6d520c60bdf48cc160428975db6e5bd6f5c8fddc
+  issued_by: Venkatraman B
+  issued_at: 2026-11-12T12:43:01.733500093Z
+  expires_at: 2026-11-13T12:43:01.733500093Z
+  note: v0.6.0 wave 1 build FTR-034

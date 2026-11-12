@@ -13,7 +13,26 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (wave 2, from the Design's implementation tasks)
+  tasks:
+  - key: T1
+    text: "C1: Section helpers"
+    state: NotStarted
+  - key: T2
+    text: "C2: Candidate fills, or says why not; `prepared` needs content"
+    state: NotStarted
+  - key: T3
+    text: "C3: Notes and section in one save"
+    state: NotStarted
+  - key: T4
+    text: "C4: Monitor shows the section"
+    state: NotStarted
+  - key: T5
+    text: "C5: Skill, docs, changelog"
+    state: NotStarted
+  created_at: 2026-11-12T14:30:59.938937209Z
 definition:
   statement: A changelog section that Promote to candidate fills from what the release ships, and that can be updated alongside the notes, for the developer preparing a release, so that no release needs a fix item just to fill its changelog
   goals:
@@ -62,4 +81,4 @@ definition:
     rev: 817df812c810ef1a
     status: Planned
 created_at: 2026-11-12T10:24:26.28950015Z
-updated_at: 2026-11-12T14:30:59.74214462Z
+updated_at: 2026-11-12T14:30:59.938963548Z

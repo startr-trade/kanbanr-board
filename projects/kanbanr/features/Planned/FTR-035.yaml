@@ -12,5 +12,35 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A conversation decision mode, where the person's answer to Claude's question becomes the record through a one-time pass, for the developer who would rather decide in chat than on the monitor, so that a decision is taken in one place, the conversation, and still provably theirs
+  goals:
+  - G-3
+  - G-5
+  zachman:
+    what: Conversation mode, one-time passes, and the question and answer kept with each record
+    how: A PostToolUse hook on AskUserQuestion writes a pass when the person picks an approving option in a tagged question; the verdict carries the pass; core accepts a conversation verdict in that mode only with a matching, unexpired, unused pass
+    where: kanbanr-cli hooks and verdict commands, kanbanr-core decisions and models, skill/kanbanr/SKILL.md, docs/src/using
+    when: Whenever a project in conversation mode takes a decision
+    who: The person, who answers; Claude, who asks and records
+    why: "Split from FTR-028 on 12 Nov 2026: it needs a spike into the hook payload and does not help clear the backlog"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the person chooses an approving option in a question Claude tagged with a verdict, THE SYSTEM SHALL make a one-time pass matched to the project, item, verdict and revision, which expires after 15 minutes
+    tests:
+    - name: "decisions: an approving answer makes a matching one-time pass"
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHILE a project is in conversation mode, THE SYSTEM SHALL accept a verdict from Claude only with a matching unused pass, SHALL keep the question and answer with the record, and SHALL refuse Claude making a pass
+    tests:
+    - name: "decisions: a conversation verdict needs a matching pass and keeps the question and answer"
+      kind: unit
+      state: planned
+    - name: "manual: in a walkthrough in conversation mode, an approval given in chat is recorded with no monitor click"
+      kind: manual
+      state: planned
 created_at: 2026-11-12T12:40:34.664447235Z
-updated_at: 2026-11-12T12:40:34.664447235Z
+updated_at: 2026-11-12T12:40:34.810948734Z

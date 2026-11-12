@@ -71,28 +71,58 @@ definition:
     kind: functional
     text: WHEN Claude has evidence for a decision that waits on the person (a sign-off, a promotion, a CI gate result or a ratification), THE SYSTEM SHALL let Claude record it with the CLI as a prepared record that names its sources and is marked as prepared by Claude
     tests:
-    - name: "prepared: Claude records a prepared CI result with its run link, commit and conclusion"
+    - name: prepared::tests::claude_records_a_prepared_ci_result_with_its_run_link_commit_and_conclusion
       kind: unit
+      state: planned
+    - name: prepared::tests::a_prepared_record_needs_a_source_and_known_fields
+      kind: unit
+      state: planned
+    - name: prepared::tests::sources_are_links_or_board_references_only
+      kind: unit
+      state: planned
+    - name: local_mode::prepare_gate_records_a_prepared_result_and_list_shows_it
+      kind: integration
       state: planned
   - id: R-2
     kind: functional
     text: WHILE a decision has a prepared record, THE SYSTEM SHALL show it filled in on the monitor beside the decision's button, with its sources as links, and SHALL let the person edit or reject it before confirming
     tests:
-    - name: "web check: a prepared record shows filled in beside its button, with its sources"
+    - name: web::prepared
       kind: unit
       state: planned
   - id: R-3
     kind: functional
     text: WHEN the person confirms a prepared record on a write-enabled monitor, THE SYSTEM SHALL make the decision's record as the person, keeping what Claude prepared and what the person changed
     tests:
-    - name: "server: confirming a prepared record makes the person's record and keeps the prepared one"
+    - name: confirming_a_prepared_record_makes_the_persons_record_and_keeps_the_prepared_one
       kind: integration
+      state: planned
+    - name: prepared::tests::confirming_each_kind_makes_the_same_record_as_its_verdict_route
+      kind: unit
+      state: planned
+    - name: prepared::tests::only_a_kinds_editable_fields_can_be_changed_and_each_change_is_kept
+      kind: unit
+      state: planned
+    - name: prepared::tests::rejecting_keeps_the_record_and_makes_no_verdict
+      kind: unit
+      state: planned
+    - name: prepared::tests::a_newer_record_supersedes_an_open_one_and_a_decided_one_reads_stale
+      kind: unit
+      state: planned
+    - name: releases::tests::a_confirmed_prepared_promotion_records_what_was_checked
+      kind: unit
       state: planned
   - id: R-4
     kind: functional
     text: IF Claude tries to confirm a prepared record or make the decision itself, THEN THE SYSTEM SHALL refuse it, as it refuses Claude the verdict today
     tests:
-    - name: "prepared: Claude's confirmation of a prepared record is refused"
+    - name: prepared::tests::claudes_confirmation_of_a_prepared_record_is_refused
+      kind: unit
+      state: planned
+    - name: origin::tests::claude_is_refused_every_verdict_and_a_person_none
+      kind: unit
+      state: planned
+    - name: the_guard_refuses_a_verdict_claude_would_record
       kind: unit
       state: planned
   - id: R-5
@@ -128,4 +158,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-12T10:24:24.061742737Z
-updated_at: 2026-11-12T12:47:37.623335276Z
+updated_at: 2026-11-12T12:58:19.829922841Z

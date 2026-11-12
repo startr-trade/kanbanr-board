@@ -13,7 +13,17 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (wave 2, from the Design's implementation tasks)
+  tasks:
+  - key: T1
+    text: "S1: gates/ is part of the layout"
+    state: NotStarted
+  - key: T2
+    text: "S2: Layout docs and changelog"
+    state: NotStarted
+  created_at: 2026-11-12T14:30:58.122266835Z
 definition:
   statement: A doctor that knows the gates folder kanbanr writes, for the person reading doctor's warnings, so that recording a CI result never produces a stray-folder warning
   goals:
@@ -45,4 +55,4 @@ definition:
     rev: 3a476f2ae2392055
     status: Planned
 created_at: 2026-11-11T12:28:02.916680634Z
-updated_at: 2026-11-12T14:30:57.952608831Z
+updated_at: 2026-11-12T14:30:58.122278157Z

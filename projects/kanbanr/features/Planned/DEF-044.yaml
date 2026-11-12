@@ -12,5 +12,39 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A changelog section that Promote to candidate fills from what the release ships, and that can be updated alongside the notes, for the developer preparing a release, so that no release needs a fix item just to fill its changelog
+  goals:
+  - G-5
+  - G-6
+  zachman:
+    what: The version's section in CHANGELOG.md on the release branch
+    how: Candidate moves the [Unreleased] entries under the dated heading, else writes them from the draft notes' sections; an edit of the notes on the release branch can update the section too; an empty result is reported, not written
+    where: kanbanr-core release preparation (changelog and notes), the CLI's release commands, docs/src/using
+    when: At Promote to candidate, and when the notes are edited on the release branch
+    who: The developer releasing; Claude, who writes the notes
+    why: "SPK-002's agile run (12 Nov 2026): candidate wrote an empty 0.1.0 section, and filling it took a whole fix item"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a release is promoted to candidate, THE SYSTEM SHALL fill its changelog section from the project's unreleased entries, else from the draft notes, and SHALL keep an empty Unreleased heading
+    tests:
+    - name: release::tests::candidate_fills_the_changelog_section
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: IF there is nothing to put in the section, THEN THE SYSTEM SHALL say so and SHALL not write an empty section
+    tests:
+    - name: release::tests::candidate_reports_an_empty_changelog_section
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN the notes of a release under test are edited, THE SYSTEM SHALL let the changelog section be updated in the same change, with no fix item
+    tests:
+    - name: "local_mode: release notes and the changelog section are updated together"
+      kind: integration
+      state: planned
 created_at: 2026-11-12T10:24:26.28950015Z
-updated_at: 2026-11-12T10:24:26.350240039Z
+updated_at: 2026-11-12T10:24:26.563078269Z

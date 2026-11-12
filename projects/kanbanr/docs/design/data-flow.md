@@ -111,6 +111,71 @@ flowchart LR
 - The two drift routes are internal, not in the published OpenAPI: like `git/doctor`, they refuse
   without a code repository.
 
+## How a decision's evidence is prepared and confirmed
+
+Claude fills in the evidence; the person takes the decision
+([FTR-034](/p/kanbanr/feature/FTR-034), [ADR-0018](/p/kanbanr/docs/file/decisions/0018-claude-prepares-a-decision-s-evidence-th.md)). Preparing changes no gate and no verdict.
+
+```mermaid
+flowchart TD
+  P["kanbanr prepare<br/>signoff / promotion / gate / ratify"] --> W["prepared/&lt;id&gt;.yaml<br/>written once, by Claude"]
+  W --> L["GET prepared:<br/>open, stale or superseded"]
+  L --> M["monitor panel, filled in<br/>beside the decision's one button"]
+  M -->|Confirm, or Edit then Confirm| G{"origin::verdict_refusal<br/>(ConfirmPrepared, taker)"}
+  G -->|Claude| X["refused"]
+  G -->|person| E["prepared::expand:<br/>the verdict's own request"]
+  E --> V["the verdict's own route,<br/>as the person, every check made"]
+  V --> R["prepared/&lt;id&gt;.resolved.yaml<br/>confirmed, with each field changed"]
+  M -->|Reject| J["prepared/&lt;id&gt;.resolved.yaml<br/>rejected, nothing else changes"]
+```
+
+- **Prepare.** `kanbanr prepare` (`signoff`, `promotion`, `gate`, `ratify`) posts to
+  `POST /projects/{p}/prepared`. `prepared::prepare` checks the kind, the subject, the fields' names
+  and types, and that there is at least one source. It then checks the kind's own rules: the item
+  and sign-off exist; a release exists and has not shipped; a gate name and a 40-character commit;
+  a bypass still to ratify. It writes the file and prints the page where it waits. The front end stamps the
+  record's `origin`, and `by` is `Claude` when that origin is `conversation`.
+- **Show.** `GET /projects/{p}/prepared` lists records with their derived state, newest first. A
+  record is shown only while it is open: `prepared::still_waiting` asks the board whether the
+  decision still waits as it was prepared (the sign-off not given, the definition or the release tip
+  unchanged, no newer gate result for the commit, the release not yet at that stage). The Review and
+  Releases pages show the panel in place of the plain form, or, for a promotion, in place of the main
+  button. Each record also names the command a person types in their own terminal instead.
+- **Confirm.** `POST /projects/{p}/prepared/{id}/confirm` goes through `write::apply_as`, never
+  `dispatch`. There the guard runs first, then `prepared::expand` turns the record, with any edits
+  (only the kind's editable fields, each kept as a change), into the body of the verdict's own route:
+  sign-off, ratify, gate result or promote. That request is then stamped and run as any direct
+  verdict is, so every check of that route still applies and the verdict is the person's, by the
+  board's identity. The answer is then written as `prepared/<id>.resolved.yaml`, in the same commit.
+  A repeat that records nothing (`already_recorded`) writes no answer. If writing the answer fails,
+  the verdict stands, the answer says so in `warnings`, and the record reads stale.
+- **Reject.** `POST /projects/{p}/prepared/{id}/reject` with `{by, reason?}` writes the answer and
+  nothing else. The record is kept.
+- **Newer and stale.** A newer open record for the same kind and subject marks the older one
+  `superseded`. A decision taken another way, or one that moved on, makes the record `stale`. Neither
+  is rewritten or removed.
+
+### The one guard on who may take a verdict
+
+`kanbanr_core::origin::verdict_refusal(verdict, taker)` is the one place that decides whether a taker
+may take a verdict. `origin::verdict_of_command` names the verdict a command line would record, and
+`Taker::of_origin` names the taker: `conversation` and `delegated` are Claude, `monitor` and `terminal`
+are the person. Today it refuses Claude every verdict and a person none.
+
+- **The hook** asks it for the command a Claude session runs (the PreToolUse guard), and keeps its
+  message's page address.
+- **The write path** asks it for confirming and rejecting a prepared record: in `write::apply_as`,
+  and again in `prepared::expand` and `prepared::reject` so no caller can skip it.
+- **Verdict routes.** `origin::is_verdict_route` now also names the two prepared answer routes and
+  `POST /projects/{p}/gate-results`; `origin::stamps_origin` adds `POST .../prepared`, whose body is
+  stamped but is not a verdict.
+- **Only the new verdicts go through the write path for now.** The existing routes are still
+  guarded by the hook alone. [FTR-028](/p/kanbanr/feature/FTR-028) adds the decision context as a third
+  argument, and puts every verdict behind this guard.
+
+It is honest labelling, not authentication ([ADR-0001](/p/kanbanr/docs/file/decisions/0001-no-accounts.md)); the
+write guard below stays the boundary for the monitor.
+
 ## How a board file is written
 
 Every write to a board file goes through one function, `atomic::write` ([DEF-025](/p/kanbanr/feature/DEF-025)). It works in four steps:
@@ -236,6 +301,7 @@ flowchart TD
 
 Items: [DEF-026](/p/kanbanr/feature/DEF-026), [DEF-027](/p/kanbanr/feature/DEF-027). Why a guard
 steps aside when it cannot tell: [ADR-0004](/p/kanbanr/docs/file/decisions/0004-a-guardrail-that-cannot-run-steps-aside.md).
+
 
 
 

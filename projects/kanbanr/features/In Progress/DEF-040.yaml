@@ -58,18 +58,33 @@ definition:
     kind: functional
     text: WHILE an item has a manual test that is not green, THE SYSTEM SHALL list it on the Review page with its requirement and the check to make
     tests:
-    - name: "web check: the Review page lists manual tests waiting for a person"
+    - name: web::manual_tests
+      kind: unit
+      state: planned
+    - name: manual::tests::waiting_lists_manual_tests_not_green_with_their_requirement
       kind: unit
       state: planned
   - id: R-2
     kind: functional
     text: WHEN the person records a manual test as passed or failed on a write-enabled monitor, THE SYSTEM SHALL record it as kanbanr test does, as that person, and SHALL refuse the same record from Claude
     tests:
-    - name: "server: a manual result recorded from the monitor matches kanbanr test's record"
-      kind: integration
-      state: planned
     - name: "manual: on a walkthrough board, a manual test is recorded from the Review page with no terminal command"
       kind: manual
+      state: planned
+    - name: a_manual_result_recorded_from_the_monitor_matches_kanbanr_tests_record
+      kind: integration
+      state: planned
+    - name: write::tests::a_manual_result_from_claude_is_refused
+      kind: unit
+      state: planned
+    - name: manual::tests::a_manual_result_is_kept_with_who_when_and_the_note
+      kind: unit
+      state: planned
+    - name: prepared::tests::a_manual_result_stated_in_conversation_is_prepared_and_confirmed_by_the_person
+      kind: unit
+      state: planned
+    - name: evidence::tests::capture_never_records_a_manual_test
+      kind: unit
       state: planned
   approval:
     by: Venkatraman B
@@ -97,4 +112,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-11T12:28:03.622634765Z
-updated_at: 2026-11-12T12:47:05.98636253Z
+updated_at: 2026-11-12T12:58:19.094423714Z

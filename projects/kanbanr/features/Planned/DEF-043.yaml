@@ -12,5 +12,40 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Tests that can say they are checked after main is pushed or at the cut, overrides that always come to the person for ratification, and releases that never ship untested items unseen, for the developer releasing with Claude, so that checks needing a push neither block the release nor get skipped
+  goals:
+  - G-2
+  - G-3
+  - G-6
+  zachman:
+    what: A test's stage (when it can be checked), overrides awaiting ratification, a release's untested items
+    how: A test names the stage it is checked at; Promote to main skips such tests and the named stage requires them; an override from Claude is queued for ratification and blocks the release until ratified; untested items at the cut need the person's explicit acceptance, which the notes record
+    where: kanbanr-core (requirements and tests, readiness, release stages, overrides), the CLI, the Review and Releases pages, skill/kanbanr/SKILL.md
+    when: At Promote to main, at the cut, and whenever Claude moves an item with an override
+    who: The developer who pushes, ratifies and cuts; Claude, who moves items
+    why: "SPK-002's agile run (12 Nov 2026): CI checks needing a push blocked Promote to main; FEAT-005 shipped with three checks unrun, and its override never came for ratification"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHERE a test says it is checked after main is pushed or at the cut, THE SYSTEM SHALL not hold Promote to main for it, and SHALL hold the stage it names until it is green
+    tests:
+    - name: "release: a test checked after push does not hold main but holds the cut"
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN Claude moves an item with an override, THE SYSTEM SHALL list the override on the Review page for the person to ratify, and SHALL not ship the item until it is ratified
+    tests:
+    - name: "readiness: an override from Claude waits for ratification and holds the cut"
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: IF a release would ship an item with a test not yet run, THEN THE SYSTEM SHALL refuse the cut unless the person accepts it, and SHALL name the untested requirements in the release notes
+    tests:
+    - name: "release: the cut is refused for an item with an unrun test unless the person accepts it"
+      kind: unit
+      state: planned
 created_at: 2026-11-12T10:24:25.53162963Z
-updated_at: 2026-11-12T10:24:25.590599447Z
+updated_at: 2026-11-12T10:24:25.747307621Z

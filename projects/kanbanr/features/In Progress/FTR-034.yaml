@@ -101,7 +101,8 @@ definition:
     tests:
     - name: web::prepared
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 7927aeb76e7a6e1b0cbf53c704ab409a722789ab
   - id: R-3
     kind: functional
     text: WHEN the person confirms a prepared record on a write-enabled monitor, THE SYSTEM SHALL make the decision's record as the person, keeping what Claude prepared and what the person changed
@@ -179,4 +180,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-12T10:24:24.061742737Z
-updated_at: 2026-11-12T13:27:07.82319289Z
+updated_at: 2026-11-12T13:28:08.052481602Z

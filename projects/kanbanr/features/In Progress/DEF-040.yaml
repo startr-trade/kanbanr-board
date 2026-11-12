@@ -64,7 +64,8 @@ definition:
       state: planned
     - name: manual::tests::waiting_lists_manual_tests_not_green_with_their_requirement
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 7510e7b3488e88a95a7a40d13084b63d62d9902f
   - id: R-2
     kind: functional
     text: WHEN the person records a manual test as passed or failed on a write-enabled monitor, THE SYSTEM SHALL record it as kanbanr test does, as that person, and SHALL refuse the same record from Claude
@@ -114,4 +115,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-11T12:28:03.622634765Z
-updated_at: 2026-11-12T13:01:37.902387936Z
+updated_at: 2026-11-12T13:01:38.080234215Z

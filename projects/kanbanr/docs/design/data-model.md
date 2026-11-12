@@ -16,7 +16,8 @@ Everything is human-readable files under `data/projects/<name>/`:
 | `charter.yaml` | purpose, goals, non-goals and stakeholders; absent means no charter |
 | `lessons.yaml` | what the project learned, with confidence that decays |
 | `scopes.yaml` | the agent scopes issued, oldest first, never trimmed |
-| `gates/<name>/<time>-<sha7>.yaml` | one recorded gate result (a CI verdict on a commit), a new file per run and never rewritten ([FTR-002](/p/kanbanr/feature/FTR-002)) |
+| `gates/<name>/<time>-<sha7>.yaml` | one recorded gate result (a CI verdict on a commit), a new file per run and never rewritten ([FTR-002](/p/kanbanr/feature/FTR-002)); it records its `origin` ([FTR-034](/p/kanbanr/feature/FTR-034)) |
+| `prepared/<id>.yaml`, `prepared/<id>.resolved.yaml` | a prepared record, and the person's answer to it; two files, each written once ([FTR-034](/p/kanbanr/feature/FTR-034)) |
 
 The full tree, with the optional side files, is in the book's on-disk layout reference.
 
@@ -86,7 +87,7 @@ receives the request names the origin; the request cannot. It is a label for rev
 was at the keyboard, because kanbanr has no accounts
 ([ADR-0001](/p/kanbanr/docs/file/decisions/0001-no-accounts.md)).
 
-- **The keys.** `origin` is optional on every `approvals` event, on the standing `approval`, on every
+- **The keys.** `origin` is optional on every `approvals` event, on every gate result, on the standing `approval`, on every
   `signoffs` entry (given or withdrawn) and on every release `stage` change. A release gains
   `shipped_by` and `shipped_origin` when it is cut, and a decision records `decided_origin` in its
   front matter beside `deciders` and `decided`. Each is written only when not empty.
@@ -107,10 +108,50 @@ was at the keyboard, because kanbanr has no accounts
   no event, no commit. The CLI prints "already <sentence>; nothing recorded" and exits 0. Withdrawals,
   `unapprove`, decisions, promotions and the cut already refused a repeat; they now say who did it
   first and from where.
+- **Gate results too** ([FTR-034](/p/kanbanr/feature/FTR-034)). A `GateResult` has an optional `origin`, stamped as for the others and left out when empty. A result recorded before it reads as unknown.
 - **Activity and events** carry the same `origin`, when not empty.
 - **Old boards load unchanged.** All of this is optional and additive. `StageChange` gained the
   `extra` that every other record has; a kanbanr older than 0.6.0 that rewrites `releases.yaml` drops
   `origin` from stage changes.
+
+## Prepared records
+
+Claude prepares the evidence for a decision, and the person confirms it
+([FTR-034](/p/kanbanr/feature/FTR-034)). A prepared record is evidence, never a decision: it changes
+no gate, no readiness and no verdict record. Why it is built this way:
+[ADR-0018](/p/kanbanr/docs/file/decisions/0018-claude-prepares-a-decision-s-evidence-th.md).
+
+- **Two files, each written once.** `prepared/<id>.yaml` is the record as Claude prepared it.
+  `prepared/<id>.resolved.yaml` is the person's answer. Neither is rewritten. The id is
+  `<YYYYMMDDTHHMMSSZ>-<kind>` from the time it was prepared, with `-2`, `-3` when taken. A newer record
+  never replaces an older one; every one is kept. Both are written by `atomic::write`.
+- **The record** (`Prepared` in `prepared.rs`): `id`, `kind`, `subject`, `fields`, `sources`, `by`,
+  `origin`, `at` and `rev`. `by` is `Claude` when it was prepared in the conversation. `origin` is
+  stamped by the front end, as for every verdict ([DEF-028](/p/kanbanr/feature/DEF-028)). `rev` is what it
+  was prepared against: the definition's revision, the release branch's tip, or the commit.
+- **The kind decides the rest.** `kind` is kept as a string, so a kind a newer kanbanr adds is listed
+  by an older one as an unknown kind, not a parse error. Four kinds exist:
+
+  | Kind | Subject | Fields (all editable) | `rev` |
+  |------|---------|----------------------|-------|
+  | `signoff` | `item`, `signoff` | `note`, `doc` | the definition's |
+  | `promotion` | `release`, `stage` | `checked` (required) | the release branch's tip |
+  | `gate-result` | `gate`, `commit` | `passed` (required), `url`, `note` | the commit |
+  | `ratification` | `item` | `reason` (required) | the definition's |
+
+- **Sources.** One to twenty entries of `{label, url}`. A `url` is empty, `http(s)://` with no user
+  info, or a board reference: `doc:<path>`, `item:<CODE>` or `commit:<sha>`. Anything else, such as
+  `javascript:`, is refused. A label is at most 200 characters, a text field at most 4000.
+- **The answer** (`Resolution`): `verdict` (`confirmed` or `rejected`), `by`, `origin`, `at`, `changed`,
+  `reason` and `made`. `changed` holds a `{field, prepared, confirmed}` entry for each field the person
+  edited before confirming, so both values are kept. `reason` is a rejection's optional reason. `made`
+  names the verdict route a confirmation used, and is empty on a rejection.
+- **The state is derived, never stored.** When listed, a record is `open`, `confirmed`, `rejected`,
+  `superseded` (a newer open record has the same kind and subject), `stale` (the decision no longer
+  waits, or moved on since it was prepared) or `unknown_kind`. Reading writes nothing
+  ([ADR-0005](/p/kanbanr/docs/file/decisions/0005-reading-a-board-never-rewrites-it.md)). A stale record offers no button.
+- **Old boards load unchanged.** The folder is absent until something is prepared. Every record and
+  answer keeps keys it does not know through `extra`.
 
 ## Where a release's notes are read (DEF-036)
 
@@ -136,6 +177,7 @@ A workflow may declare, per item kind, a lighter path through its own stages
 subset of the workflow's statuses in its own order, at least two, no no-op status, the first the
 default state. Neighbours on a path may move to each other whatever `transitions` says. Without
 `paths` nothing is written, so a board without them saves byte for byte as before.
+
 
 
 

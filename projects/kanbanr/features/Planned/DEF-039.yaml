@@ -13,7 +13,32 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (wave 1, from the Design's implementation tasks)
+  tasks:
+  - key: T1
+    text: "T0: Put FTR-013 R-5's new wording to the person (coordinator; R-5 reworded 12 Nov 2026, awaiting re-approval)"
+    state: NotStarted
+  - key: T2
+    text: "D1: `Checked` gains fields"
+    state: NotStarted
+  - key: T3
+    text: "D2: The `text-check` kind"
+    state: NotStarted
+  - key: T4
+    text: "D3: The sign-off takes settlements"
+    state: NotStarted
+  - key: T5
+    text: "D4: Review entry and check"
+    state: NotStarted
+  - key: T6
+    text: "D5: Review page and web check"
+    state: NotStarted
+  - key: T7
+    text: "D6: Skill, docs, changelog"
+    state: NotStarted
+  created_at: 2026-11-12T12:41:15.879488568Z
 definition:
   statement: A docs-folded sign-off that asks the person only to sign, for the person reviewing on the monitor, so that checking docs against the code stays Claude's work and the sign-off never waits on a form the person cannot answer
   goals:
@@ -53,4 +78,4 @@ definition:
     rev: 78cc4bb4c04aacf1
     status: Planned
 created_at: 2026-11-11T12:28:03.258631634Z
-updated_at: 2026-11-12T12:41:15.741705556Z
+updated_at: 2026-11-12T12:41:15.8795301Z

@@ -13,7 +13,44 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (wave 1, from the Design's implementation tasks)
+  tasks:
+  - key: T1
+    text: "T1: The guard"
+    state: NotStarted
+  - key: T2
+    text: "T2: Model and storage"
+    state: NotStarted
+  - key: T3
+    text: "T3: Preparing"
+    state: NotStarted
+  - key: T4
+    text: "T4: Listing"
+    state: NotStarted
+  - key: T5
+    text: "T5: Confirming and rejecting"
+    state: NotStarted
+  - key: T6
+    text: "T6: CLI"
+    state: NotStarted
+  - key: T7
+    text: "T7: Server test"
+    state: NotStarted
+  - key: T8
+    text: "T8: Web model and panel"
+    state: NotStarted
+  - key: T9
+    text: "T9: Pages"
+    state: NotStarted
+  - key: T10
+    text: "T10: Web check"
+    state: NotStarted
+  - key: T11
+    text: "T11: Skill, docs, ADR draft, changelog"
+    state: NotStarted
+  created_at: 2026-11-12T12:41:15.356469828Z
 definition:
   statement: Evidence for each decision on the monitor prepared by Claude through the CLI and confirmed by the person with one click, for the developer taking sign-offs, promotions, CI results and ratifications, so that no decision asks them to type what Claude already knows, and the verdict is still theirs
   goals:
@@ -74,4 +111,4 @@ definition:
     rev: 868a362dc3b8527c
     status: Planned
 created_at: 2026-11-12T10:24:24.061742737Z
-updated_at: 2026-11-12T12:41:15.216130027Z
+updated_at: 2026-11-12T12:41:15.356500188Z

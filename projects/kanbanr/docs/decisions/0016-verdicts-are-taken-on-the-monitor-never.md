@@ -86,3 +86,6 @@ click and once by Claude on the person's chat answer, with nothing in the data t
 
 Compliance: `origin::tests::the_front_end_names_the_origin_not_the_request` and
 `origin::tests::a_second_identical_approval_records_nothing`.
+
+
+**Amended by [FTR-034](/p/kanbanr/feature/FTR-034) (12 Nov 2026),** see [ADR-0018](/p/kanbanr/docs/file/decisions/0018-claude-prepares-a-decision-s-evidence-th.md): the decision stands. Claude now prepares each verdict's evidence, and the person confirms it with one click. One guard in core, `origin::verdict_refusal`, decides who may take a verdict.

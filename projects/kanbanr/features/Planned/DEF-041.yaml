@@ -34,11 +34,33 @@ definition:
     - name: readiness::tests::a_working_stage_waits_for_the_sprint_to_start
       kind: unit
       state: planned
+    - name: tests::a_first_move_waits_for_a_started_sprint
+      kind: unit
+      state: planned
   - id: R-2
     kind: functional
     text: WHILE a sprint's start date is in the future, THE SYSTEM SHALL show and report it as planned, not active
     tests:
     - name: sprints::tests::a_sprint_before_its_start_date_is_planned
+      kind: unit
+      state: planned
+    - name: sprints::tests::starting_a_sprint_before_its_first_day_starts_it_today
+      kind: unit
+      state: planned
+    - name: doctor::tests::a_sprint_started_before_its_first_day_is_reported
+      kind: unit
+      state: planned
+    - name: dispatch::tests::the_sprint_list_reports_a_future_sprint_as_planned
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN Claude asks for a new sprint's first day, THE SYSTEM SHALL recommend today unless the person names another day (skill)
+    tests:
+    - name: sprints::tests::a_sprint_can_start_today
+      kind: unit
+      state: planned
+    - name: SkillTests.the_skill_recommends_a_sprint_starting_today
       kind: unit
       state: planned
   approval:
@@ -52,4 +74,4 @@ definition:
     rev: f5fa0306fd208fec
     status: Planned
 created_at: 2026-11-11T12:28:03.964933302Z
-updated_at: 2026-11-12T10:24:28.123442658Z
+updated_at: 2026-11-12T14:30:37.762296143Z

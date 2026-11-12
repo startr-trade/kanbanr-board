@@ -12,5 +12,32 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Setup that turns the git model on when sprints or releases are chosen, and built-in processes whose every path reaches the integrate stage, for the developer setting up a project with Claude, so that finished items merge into the line without anyone noticing a missing switch
+  goals:
+  - G-5
+  - G-0
+  zachman:
+    what: The git model setting written at setup, and the paths of the built-in processes
+    how: Setup's plan runs the command that sets the git model from the cadence answer; the agile preset's chore path gains the integrate stage; a check over the built-in presets finds any path that skips it
+    where: skill/kanbanr/SKILL.md (setup), kanbanr-core config presets, the CLI's setup commands, docs/src/using
+    when: At setup, and whenever a built-in process is applied
+    who: The developer setting up; Claude, who runs the setup plan
+    why: "SPK-002's agile run (12 Nov 2026): the git model was off after setup with sprints and releases on, and agile chores could not merge before the cut"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a project is set up with sprints or releases on, THE SYSTEM SHALL turn the git model on with those settings, and the setup plan SHALL show it
+    tests:
+    - name: "local_mode: setup with sprints and releases on leaves the git model on"
+      kind: integration
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL give every path of each built-in process with releases a stage that integrates, so a chore merges into the line before the release is cut
+    tests:
+    - name: config::tests::every_built_in_path_reaches_the_integrate_stage
+      kind: unit
+      state: planned
 created_at: 2026-11-12T10:24:24.743899054Z
-updated_at: 2026-11-12T10:24:24.801829249Z
+updated_at: 2026-11-12T10:24:24.974963415Z

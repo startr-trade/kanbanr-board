@@ -73,31 +73,43 @@ definition:
     kind: functional
     text: THE SYSTEM SHALL let the person choose, per project, whether decisions are taken on the monitor or also delegated, SHALL accept the person's own terminal in either mode, and SHALL refuse a decision taken anywhere else through Claude
     tests:
-    - name: "decisions: a decision outside the project's mode is refused"
+    - name: decisions::tests::a_decision_outside_the_projects_mode_is_refused
       kind: unit
+      state: planned
+    - name: local_mode::a_verdict_from_a_claude_session_is_refused_by_core
+      kind: integration
       state: planned
   - id: R-2
     kind: functional
     text: WHEN the person records a delegation naming verdicts, process steps, items or a milestone, and an end date, THE SYSTEM SHALL let Claude take those verdicts within it, and SHALL refuse Claude the same verdict outside it or after it ends
     tests:
-    - name: "decisions: a delegated verdict is accepted within the delegation and refused outside it"
+    - name: decisions::tests::a_delegated_verdict_is_accepted_within_the_delegation_and_refused_outside_it
       kind: unit
       state: planned
-    - name: "decisions: Claude cannot record or widen a delegation"
+    - name: decisions::tests::claude_cannot_record_or_widen_a_delegation
+      kind: unit
+      state: planned
+    - name: decisions::tests::under_from_a_terminal_is_refused
+      kind: unit
+      state: planned
+    - name: tests::the_guard_refuses_claude_managing_decisions
       kind: unit
       state: planned
   - id: R-3
     kind: functional
     text: WHEN Claude takes a verdict under a delegation, THE SYSTEM SHALL record which delegation it used and SHALL list the decision for the person to keep or undo
     tests:
-    - name: "server: delegated decisions are listed on the Review page to keep or undo"
+    - name: decisions::tests::a_delegated_verdict_records_its_delegation
+      kind: unit
+      state: planned
+    - name: decisions_routes::delegated_decisions_are_listed_on_the_review_page_to_keep_or_undo
       kind: integration
       state: planned
   - id: R-4
     kind: functional
     text: WHEN the decision mode changes, THE SYSTEM SHALL list everything waiting for a decision in its new place
     tests:
-    - name: "decisions: switching mode lists the waiting decisions in the new place"
+    - name: decisions::tests::switching_mode_lists_the_waiting_decisions_in_the_new_place
       kind: unit
       state: planned
   - id: R-5
@@ -106,6 +118,12 @@ definition:
     tests:
     - name: "manual: a walkthrough's setup proposes delegations for its process and the person accepts them"
       kind: manual
+      state: planned
+    - name: decisions::tests::setup_proposes_defaults_for_each_process
+      kind: unit
+      state: planned
+    - name: skill::tests::skill_proposes_delegations_at_setup
+      kind: unit
       state: planned
   approval:
     by: Venkatraman B
@@ -133,4 +151,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T12:52:59.05620061Z
-updated_at: 2026-11-12T12:48:02.428541193Z
+updated_at: 2026-11-12T12:58:20.433796574Z

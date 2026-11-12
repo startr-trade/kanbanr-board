@@ -74,7 +74,8 @@ definition:
     tests:
     - name: prepared::tests::claude_records_a_prepared_ci_result_with_its_run_link_commit_and_conclusion
       kind: unit
-      state: planned
+      state: green
+      checked_rev: a7b4265e2948ffdaa9e706e5ccc487f611ba7278
     - name: prepared::tests::a_prepared_record_needs_a_source_and_known_fields
       kind: unit
       state: planned
@@ -159,4 +160,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-12T10:24:24.061742737Z
-updated_at: 2026-11-12T13:02:31.189615366Z
+updated_at: 2026-11-12T13:05:14.078771686Z

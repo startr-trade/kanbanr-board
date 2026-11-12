@@ -58,7 +58,7 @@ definition:
     - name: tests::the_guard_lets_an_agent_use_a_temporary_board
       kind: unit
       state: green
-      checked_rev: 9a723aa9da5f76162f82f1578dad56c1555e6dce
+      checked_rev: 1138833941f4
     - name: local_mode::an_agent_walks_a_process_through_on_a_temporary_board
       kind: integration
       state: green
@@ -70,7 +70,7 @@ definition:
     - name: tests::the_guard_still_refuses_a_real_board_for_an_agent
       kind: unit
       state: green
-      checked_rev: 9a723aa9da5f76162f82f1578dad56c1555e6dce
+      checked_rev: 1138833941f4
     - name: tests::a_copy_of_the_board_that_holds_scopes_is_not_temporary
       kind: unit
       state: green
@@ -83,7 +83,7 @@ definition:
     - name: tests::the_guard_resolves_tmpdir_and_names_where_an_agent_may_work
       kind: unit
       state: green
-      checked_rev: 9a723aa9da5f76162f82f1578dad56c1555e6dce
+      checked_rev: 1138833941f4
   - id: R-4
     kind: functional
     text: WHEN the brief is printed, THE SYSTEM SHALL state in its Tests row what a temporary board is and the form to name one, from the same rule the guard uses
@@ -133,4 +133,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-04T11:50:59.069546196Z
-updated_at: 2026-11-08T04:54:12.354119859Z
+updated_at: 2026-11-12T12:56:56.881720917Z

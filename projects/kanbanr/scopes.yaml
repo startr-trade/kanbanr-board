@@ -1526,3 +1526,16 @@
   issued_at: 2026-11-12T12:43:01.951853061Z
   expires_at: 2026-11-13T12:43:01.951853061Z
   note: v0.6.0 wave 1 build FTR-028
+- id: SC-092
+  role: build
+  item: DEF-040
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-040-a-manual-test-result-can-be-recorded-onl
+  base: 6d520c60bdf48cc160428975db6e5bd6f5c8fddc
+  issued_by: Venkatraman B
+  issued_at: 2026-11-12T12:43:02.199888444Z
+  expires_at: 2026-11-13T12:43:02.199888444Z
+  note: v0.6.0 wave 1 build DEF-040

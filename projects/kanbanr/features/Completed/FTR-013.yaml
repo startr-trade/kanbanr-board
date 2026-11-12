@@ -129,7 +129,7 @@ definition:
       checked_rev: 1138833941f4
   - id: R-5
     kind: functional
-    text: WHEN the docs-folded sign-off is offered for an item with flags, THE SYSTEM SHALL list each flag on its Review entry and SHALL accept the sign-off only when the request records, for each, that the person confirmed it is still right or filed a correction
+    text: WHEN the docs-folded sign-off is offered for an item with flags, THE SYSTEM SHALL list each flag on its Review entry, and SHALL accept the sign-off only when each flag is settled by a check Claude recorded (still right, with why, or a filed correction) or by the request
     tests:
     - name: the_review_entry_lists_the_texts_to_check_when_docs_folded_is_offered
       kind: unit
@@ -139,7 +139,7 @@ definition:
       kind: unit
       state: green
       checked_rev: fbdd5ff72269c98ebc1614745fad7238f58d1640
-    - name: "manual: the Review page lists the flagged docs and items, each with Still right and File a correction, and the sign-off button waits for each"
+    - name: "manual: the Review page lists the texts left, says Claude settles them, and offers the sign-off once none is left"
       kind: manual
       state: planned
   - id: R-6
@@ -218,4 +218,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T14:27:48.243534452Z
-updated_at: 2026-11-10T15:46:28.140834362Z
+updated_at: 2026-11-12T12:40:44.187075886Z

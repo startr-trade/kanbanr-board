@@ -31,8 +31,14 @@ definition:
     kind: functional
     text: WHEN a project is set up with sprints or releases on, THE SYSTEM SHALL turn the git model on with those settings, and the setup plan SHALL show it
     tests:
-    - name: "local_mode: setup with sprints and releases on leaves the git model on"
+    - name: local_mode::setup_with_sprints_and_releases_on_leaves_the_git_model_on
       kind: integration
+      state: planned
+    - name: config::tests::the_first_cadence_choice_turns_the_git_model_on
+      kind: unit
+      state: planned
+    - name: dispatch::tests::applying_a_process_keeps_the_git_model_on
+      kind: unit
       state: planned
   - id: R-2
     kind: functional
@@ -52,4 +58,4 @@ definition:
     rev: 96249e7900b9b5f8
     status: Planned
 created_at: 2026-11-12T10:24:24.743899054Z
-updated_at: 2026-11-12T12:40:13.675659922Z
+updated_at: 2026-11-12T14:30:38.103695597Z

@@ -12,5 +12,27 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Release fixes brought forward into the line by Claude, for the developer who decides on the monitor and pushes, so that a local merge never becomes a command the person has to run
+  goals:
+  - G-5
+  zachman:
+    what: kanbanr git forward after a fix merges into a release branch
+    how: The skill has Claude run git forward when the move says it is needed and report the merge; a conflict stops with nothing changed and is reported; pushing stays the person's
+    where: skill/kanbanr/SKILL.md, the move's next-step text in kanbanr-core, docs/src/using
+    when: After a fix integrates into a release branch
+    who: Claude, who runs it; the person, who is told
+    why: "SPK-002's agile run (12 Nov 2026): the person was handed kanbanr git forward, a local merge, and ran it"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a fix integrates into a release branch and the line lacks it, THE SYSTEM SHALL have Claude bring it forward and report the merge, and SHALL name the person only to push (skill and next-step text)
+    tests:
+    - name: "local_mode: the move's next step names git forward for Claude, not the person"
+      kind: integration
+      state: planned
+    - name: "manual: in a walkthrough, a release fix reaches the line with no command run by the person"
+      kind: manual
+      state: planned
 created_at: 2026-11-12T10:24:27.079814293Z
-updated_at: 2026-11-12T10:24:27.159448835Z
+updated_at: 2026-11-12T10:24:27.370799212Z

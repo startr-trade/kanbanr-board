@@ -76,3 +76,6 @@ verdict if any has moved on.
   `the_review_queue_brings_back_a_changed_design` (FTR-023/R-1, R-4).
 - `dispatch::tests::a_signoff_on_a_design_that_moved_on_is_refused` (FTR-023/R-9): a verdict never
   covers text other than what was shown.
+
+
+**Also ([DEF-046](/p/kanbanr/feature/DEF-046), 13 Nov 2026):** a docs-folded sign-off also pins the item's branch tips (`branch_heads`). A commit after it lapses the sign-off, as a definition change lapses an approval.

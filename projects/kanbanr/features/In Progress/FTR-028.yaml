@@ -120,7 +120,8 @@ definition:
     tests:
     - name: decisions::tests::switching_mode_lists_the_waiting_decisions_in_the_new_place
       kind: unit
-      state: planned
+      state: green
+      checked_rev: bf97252580ff0db4c9683baf1c29a2045be9ea7e
   - id: R-5
     kind: functional
     text: WHEN a project is set up, THE SYSTEM SHALL propose a decision mode and default delegations for its process, and the setup plan SHALL show them for the person to accept
@@ -170,4 +171,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T12:52:59.05620061Z
-updated_at: 2026-11-13T05:46:18.55690207Z
+updated_at: 2026-11-13T05:53:55.266677034Z

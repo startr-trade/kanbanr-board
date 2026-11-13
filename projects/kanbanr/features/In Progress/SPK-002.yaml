@@ -105,7 +105,7 @@ definition:
   zachman:
     what: Raw captures of two walkthroughs (Claude Code transcripts, the run boards' events, items, releases and git history, the remote server's refs, tags and CI results, the person's timestamped notes), a decisions table and a metrics table derived from them by a kept script, and a comparison report
     how: The maintainer puts a build of v0.6.0 first on PATH in the walkthrough shells only and installs its skill as a project skill in each run's code folder, leaving their own kanbanr and skill untouched; they follow one fixed script of prompts and answers twice (TOGAF, then agile) against private repositories on their remote server, recreated before each run, marking confusion and board-versus-truth mismatches as they happen; a script derives every count from the raw files; the report attributes each finding to TOGAF, agile or both and applies a fixed decision rule
-    where: A scratch folder outside every repository ($HOME/walkthroughs/spk-002) holding the build, the two runs' folders and their raw captures; four private repositories on the person's remote server (a code and a board repository per run); the report at notes/developer-path-togaf-vs-agile.md on the kanbanr board
+    where: A scratch folder outside every repository holding the build, the two runs' folders and their raw captures; four private repositories on the person's remote server (a code and a board repository per run); the report at notes/developer-path-togaf-vs-agile.md on the kanbanr board
     when: Once, after DEF-033, FTR-013 and MNT-006 are merged into sprint/SP-002 with the rest of v0.6.0, and before v0.6.0 is promoted to candidate
     who: The maintainer, who runs both walkthroughs, takes every decision and does every push; Claude, as the developer's assistant in the runs; a low-cost agent, which writes the tools and derives the tables
     why: The second TOGAF walkthrough spent most of its messages and wall time on process, and nobody can yet say which of its problems belong to TOGAF and which to every process, or which process to recommend to a developer
@@ -200,4 +200,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887332902Z
-updated_at: 2026-11-13T14:59:59.639406195Z
+updated_at: 2026-11-13T15:00:12.265743715Z

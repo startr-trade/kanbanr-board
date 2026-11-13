@@ -30,14 +30,23 @@ definition:
     kind: functional
     text: WHEN a release is cut, THE SYSTEM SHALL show it as tagged, not shipped, until a passed result is recorded for the workflow its tag started
     tests:
-    - name: "releases: a cut release reads as tagged until its tag workflow passes"
+    - name: releases::tests::a_cut_release_reads_as_tagged_until_its_tag_workflow_passes
+      kind: unit
+      state: planned
+    - name: releases::tests::a_tag_stage_that_is_last_waits_only_when_a_gate_judges_the_tag
+      kind: unit
+      state: planned
+    - name: releases::tests::a_passed_result_from_before_the_tag_or_for_another_commit_does_not_ship
+      kind: unit
+      state: planned
+    - name: releases::tests::the_awaiting_plan_ships_by_promote_when_the_result_is_passed
       kind: unit
       state: planned
   - id: R-2
     kind: functional
     text: IF the tag workflow result is recorded as failed, THEN THE SYSTEM SHALL keep the release tagged and name the patch release as the way on
     tests:
-    - name: "releases: a failed tag workflow keeps the release tagged and names a patch"
+    - name: releases::tests::a_failed_tag_workflow_keeps_the_release_tagged_and_names_a_patch
       kind: unit
       state: planned
   approval:
@@ -51,4 +60,4 @@ definition:
     rev: ebbe9ffeae7f6055
     status: Planned
 created_at: 2026-11-13T14:58:03.63688479Z
-updated_at: 2026-11-13T15:00:02.037581999Z
+updated_at: 2026-11-13T15:10:11.194529991Z

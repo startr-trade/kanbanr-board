@@ -12,5 +12,25 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Release tests whose setup says the git model is off, for the maintainer relying on the release gate, so that DEF-042's new default does not break tests about something else
+  goals:
+  - G-0
+  - G-6
+  zachman:
+    what: The release tests' board helper
+    how: The helper sends git_model false with the releases choice
+    where: api/crates/kanbanr-core/src/releases.rs (tests)
+    when: Every run of the release tests
+    who: The maintainer; build agents
+    why: On 13 Nov 2026 a bisect found DEF-042 broke promote_fetches_and_works_offline through the helper's cadence choice
+  requirements:
+  - id: R-1
+    kind: functional
+    text: THE SYSTEM SHALL pass every release test whose setup chooses releases with the git model off, after DEF-042's change to the first cadence choice
+    tests:
+    - name: releases::tests::promote_fetches_and_works_offline
+      kind: unit
+      state: planned
 created_at: 2026-11-13T13:41:29.884270651Z
-updated_at: 2026-11-13T13:41:29.942907347Z
+updated_at: 2026-11-13T13:41:30.096026889Z

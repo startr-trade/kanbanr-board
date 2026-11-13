@@ -23,7 +23,8 @@ todo_lists:
     changed_at: 2026-11-13T13:51:46.108152025Z
   - key: T2
     text: "R2: the same fix for five local_mode release tests that fail on the sprint line (promote_plan_changes_nothing, patch_release_reports_forward_merge, promote_production_cuts_tags_merges, promote_candidate_creates_branch, release_plan_says_which_items_are_in_no_sprint)"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-13T14:03:29.790555557Z
   created_at: 2026-11-13T13:41:30.630968435Z
 definition:
   statement: Release tests whose setup says the git model is off, for the maintainer relying on the release gate, so that DEF-042's new default does not break tests about something else
@@ -72,4 +73,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-13T13:41:29.884270651Z
-updated_at: 2026-11-13T14:03:24.766365614Z
+updated_at: 2026-11-13T14:03:29.790555557Z

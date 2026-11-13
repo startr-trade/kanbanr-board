@@ -1725,3 +1725,16 @@
   note: merge sprint/SP-002 into DEF-043
   worktree: .claude/worktrees/def-043
   claimed_at: 2026-11-13T08:30:13.452220465Z
+- id: SC-103
+  role: build
+  item: MNT-008
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/MNT-008-a-readiness-test-fails-under-load
+  base: 50aebc3bb5018381f2134058d05154563fe4d14e
+  issued_by: Venkatraman B
+  issued_at: 2026-11-13T09:08:48.281520775Z
+  expires_at: 2026-11-14T09:08:48.281520775Z
+  note: v0.6.0 build MNT-008

@@ -12,5 +12,25 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: One walkthrough on the installed v0.6.0 that runs its open manual checks and a TOGAF setup with Claude asking its own questions, for the maintainer deciding on 1.0, so that what v0.6.0 claims is seen working by a person
+  goals:
+  - G-6
+  - G-7
+  zachman:
+    what: The six open manual tests of v0.6.0 and a TOGAF setup run
+    how: SPK-002 tools in a fresh scratch folder; the person runs the checks; Claude records them only as prepared results the person confirms
+    where: A scratch walkthrough folder; the board (results and a summary)
+    when: After v0.6.0 is installed
+    who: The maintainer; Claude
+    why: v0.6.0 notes list six unrun manual checks; SPK-002 R8
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN v0.6.0 is installed, THE SYSTEM SHALL have each of its six open manual tests run by the person in a walkthrough and recorded from the monitor
+    tests:
+    - name: "manual: the six v0.6.0 manual tests are recorded green from the monitor"
+      kind: manual
+      state: planned
 created_at: 2026-11-13T14:58:06.483179229Z
-updated_at: 2026-11-13T14:58:06.483179229Z
+updated_at: 2026-11-13T14:58:06.759856062Z

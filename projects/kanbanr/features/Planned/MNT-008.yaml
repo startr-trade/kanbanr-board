@@ -33,7 +33,7 @@ definition:
     tests:
     - name: readiness::tests::next_gate_holds_docs_folded_and_names_the_unbuilt_documents
       kind: unit
-      state: green
+      state: red
       checked_rev: 1138833941f4
   approval:
     by: Venkatraman B
@@ -46,4 +46,4 @@ definition:
     rev: 1dd0a84701790b42
     status: Planned
 created_at: 2026-11-13T05:44:53.17701648Z
-updated_at: 2026-11-13T08:29:23.818814551Z
+updated_at: 2026-11-13T08:59:17.798183389Z

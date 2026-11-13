@@ -84,6 +84,13 @@ gates:
 - **Override:** `--override "<reason>"` (`--unapproved` stays as an alias) lets a blocked move
   through. The reason goes into the move's `Transition` history entry, and into
   `started_unapproved` when the missing check was `approved`, so ratify keeps working.
+- **An override says where it was made, and Claude's waits to be ratified** ([DEF-043](/p/kanbanr/feature/DEF-043)). The
+  `Transition` gains `origin` (`monitor`, `conversation`, `terminal` or `delegated`), stamped by the
+  front end on the move and batch routes and written only on a move with an override. A Claude
+  override (`conversation` or `delegated`) stays open until the person ratifies it on the Review
+  page. While open it is a `bypass` gap ("override not ratified") and it holds Promote to main and
+  the cut. A move with no origin, which is every older move and every move the person made, is never
+  open. See [Data flow](/p/kanbanr/docs/file/design/data-flow.md).
 
 ### 2. Legacy synthesis: no board changes behaviour
 
@@ -387,6 +394,8 @@ gates.
 **Gate vocabulary additions** (in `readiness.rs`): `estimated` (points or days, per the project's
 unit), `in_sprint`, `in_release`, `released`.
 
+`in_sprint` holds only for a sprint that has started. See the next section.
+
 ### Sprints (new `projects/<id>/sprints.yaml`, the charter side-file pattern)
 
 A sprint is `{code: SP-001, name, goal, start, end, capacity, state: planned|active|closed,
@@ -397,7 +406,9 @@ Commands:
   defaults from the project's cadence.
 - `kanbanr sprint plan SP-003 FEAT-… …` assigns items and warns when committed points exceed
   capacity.
-- `kanbanr sprint start SP-003` makes it the active sprint. Only one is active at a time.
+- `kanbanr sprint start SP-003` makes it the active sprint. Only one is active at a time. A sprint
+  dated to begin later starts today instead: the dates move to today and the length is kept
+  ([DEF-041](/p/kanbanr/feature/DEF-041)). `sprint add` and `sprint edit` take `--start today` as well as a date.
 - `kanbanr sprint close SP-003 [--carry-to SP-004|backlog]` moves unfinished items on, records
   the carry-over on the sprint and each item, and offers `retro --sprint SP-003`.
 - `kanbanr sprint show SP-003` shows goal, dates, days left, committed vs done points, and a
@@ -412,6 +423,40 @@ Commands:
 
 Burndown and velocity are **derived** from the move history the board already keeps (raw data
 kept, reports derived). `retro` gains `--sprint`.
+
+### Work starts in a sprint that has started ([DEF-041](/p/kanbanr/feature/DEF-041))
+
+A sprint dated in the future must not be a running sprint, and work must not move past the
+starting stage before there is one.
+
+- **A rule kanbanr adds, beside the method's.** `ProjectConfig::first_move_requires(kind, to)`
+  gives what the first move off the starting stage asks on top of the target's own gate: the kind
+  path's conditions when `to` is on the path, and `in_sprint` when sprints are on, `to` is a
+  working stage and the workflow never asks for `in_sprint` anywhere (`asks_in_sprint`: a gate's
+  `requires` or `warns`, or a path's `requires`). The move check and `next_gates` both call it, so
+  `check`, `doctor` and the move refuse and say the same thing. It covers every process, saved ones
+  included, with no preset change and no drift. Scrum and agile already ask at In Progress, so
+  nothing is added for them. With sprints off it asks nothing.
+- **A future sprint reads as planned and is never rewritten.** `Sprint::state_on(today)` reads a
+  stored `Active` sprint whose first day is ahead as `Planned`. `active_on(sprints, today)` and
+  `active` use it, and `as_of` gives the copies the show routes print. Reading a board never
+  rewrites it ([ADR-0005](/p/kanbanr/docs/file/decisions/0005-reading-a-board-never-rewrites-it.md)).
+  A start that does not parse keeps the stored state.
+- **`in_sprint` says which gap it is.** `Context` carries `sprints_off` and `sprint_starts`. An item
+  planned into a sprint that has not started gets "sprint not started" with its first day and
+  `kanbanr sprint start <SP>`. Otherwise the older "not in the sprint" and "no active sprint"
+  gaps stand.
+- **`sprint start` starts today.** `sprints::start_on` moves a sprint dated ahead to today and
+  keeps its length, then says so. A sprint dated in the past keeps its dates. `first_day` accepts
+  `today` as well as `YYYY-MM-DD`, in `sprint add` and `sprint edit`. "Today" is UTC.
+- **Doctor names a sprint started early.** `scan_sprints_started_early` warns about a sprint
+  stored `Active` whose first day is ahead, and names `kanbanr sprint start <SP>` as the way out.
+  It writes nothing, and goes when the sprint starts.
+- **Unchanged.** `sprint edit` and `sprint remove` keep their rule: they refuse a sprint that has
+  started ([FTR-022](/p/kanbanr/feature/FTR-022)). The skill and the guides tell Claude to start
+  the sprint today.
+
+Item: [DEF-041](/p/kanbanr/feature/DEF-041). The stored fields are in [Data model](/p/kanbanr/docs/file/design/data-model.md).
 
 ### Releases (new `projects/<id>/releases.yaml`)
 
@@ -521,7 +566,8 @@ takes the git steps (undone in reverse if one fails) and then writes the board.
 - **Checks** (`ReleaseCheck`, the names `--requires` takes): `items_finished`, `prepared`,
   `main_at_release`, `pushed`, `gate_passed`, `tag_passed` and `items_merged`. Two more names
   appear only in a plan and cannot be declared on a stage: `stage_passed`, the row for an `after`
-  condition, and `merged_items_ship` ([DEF-029](/p/kanbanr/feature/DEF-029), below).
+  condition, and `merged_items_ship` ([DEF-029](/p/kanbanr/feature/DEF-029), below). Two more are
+  plan-only too, `later_tests_green` and `untested_accepted` ([DEF-043](/p/kanbanr/feature/DEF-043), below).
   `ReleaseCheck::ALL`
   and each check's one-line meaning feed the unknown-check error, so the list it prints is always
   the list there is.
@@ -695,6 +741,49 @@ git fact), **confirmed** (a person says a later stage is done, with an optional 
   [Data flow](/p/kanbanr/docs/file/design/data-flow.md)). `Cadence::inert_stages` skips stages after
   the cut.
 
+### Tests that need a push, and shipping untested work ([DEF-043](/p/kanbanr/feature/DEF-043))
+
+Some checks need main pushed, a tag or a stage that comes later, so the item's own gate cannot
+wait for them and Promote to main must not either.
+
+- **A test says when it can be checked.** `TestRef.at` is empty at the item's gates, `pushed`,
+  `cut`, or the name of a release stage. `readiness`'s `tests_green` ignores a requirement whose
+  not-green tests all have an `at`, so the item moves on and the release stage it names waits.
+  `at` is part of the definition, so changing it lapses an approval. `set_feature_definition`
+  refuses an `at` when releases are off, and one that is not `pushed`, `cut` or a stage of the
+  project (`check_test_stages`).
+- **Which stage waits.** `Cadence::stage_for_check(at)`: empty gives none; `cut` gives the stage
+  holding the tag; `pushed` gives the first stage whose gate requires `pushed`, else the cut's; a
+  stage name gives that stage; a name that is no longer a stage gives the cut's.
+- **`later_tests_green`.** In `work_out`, a forward promotion into a stage other than the cut
+  holds while any test of the release's items (not no-ops) that is not green, in a requirement
+  with no green test, is checked at that stage or before it. The detail names each, as
+  "FEAT-005 R-2 (name) is checked at main and is not green". The condition carries the
+  `CODE/R-n` list in the new `PlanCondition.refs`. After the cut, only tests waiting for a stage
+  past the cut count, since the cut's own are the person's to accept.
+- **`untested_accepted`, at the cut.** `releases::untested(project, codes, cut_stage)` lists the
+  requirements of the items that ship that have tests and none green, apart from those whose
+  not-green tests all wait for a stage after the cut. When there are any, the plan holds until the
+  person accepts exactly that list. `cut_as` and the promote route take `accept_untested`
+  (`CODE/R-n`); an acceptance that differs from the list does not hold. The Releases page offers
+  the acceptance, and the check never lets Claude supply it
+  ([ADR-0016](/p/kanbanr/docs/file/decisions/0016-verdicts-are-taken-on-the-monitor-never.md),
+  [ADR-0017](/p/kanbanr/docs/file/decisions/0017-shipping-is-recorded-as-the-user-s-confi.md)
+  read; the acceptance is part of the person's cut).
+- **It is recorded and named.** The accepted list goes on the `StageChange` as
+  `accepted_untested`, and the notes gain a "Not verified in this release" section
+  (`not_verified_section`) with each requirement's text and the tests not run. Nothing is added
+  when none was accepted.
+- **An open override holds the item.** `ship_to` refuses an item with an open Claude override
+  ("its override waits for the person to ratify on the Review page"), finished or not. So the cut
+  preview shows it as not shipping, and the checks that read `ship_to` (`items_finished`,
+  `merged_items_ship`) hold Promote to main until it is ratified.
+- **Plan-only, and the check lists agree.** Neither check is in `ReleaseCheck::ALL`, and neither
+  can be declared on a stage; the plan works them out after the declared ones.
+  `release promote --plan` and `feature show` ("checked after main is pushed") show them.
+
+Item: [DEF-043](/p/kanbanr/feature/DEF-043). Where the override is stamped and ratified: [Data flow](/p/kanbanr/docs/file/design/data-flow.md).
+
 ### A change to a release past candidate ([DEF-031](/p/kanbanr/feature/DEF-031))
 
 A change to a release returns it to a state from which the process is followed again.
@@ -820,11 +909,3 @@ approved by the user, and built on its own branch.
 - Multi-approver quorum or roles (enterprise RBAC is a charter non-goal).
 - Workflow editing in the monitor (the monitor stays a viewer, except for the verdict buttons).
 - Any claim of ISO compliance.
-
-
-
-
-
-
-
-

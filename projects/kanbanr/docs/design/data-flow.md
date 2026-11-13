@@ -91,6 +91,23 @@ flowchart LR
 - A forward is not a verdict, so the monitor's rule is unchanged
   ([ADR 0016](/p/kanbanr/docs/file/decisions/0016-verdicts-are-taken-on-the-monitor-never.md)).
 
+## What Promote to candidate writes on the release branch
+
+The prepare action that makes `release/<V>` ([FEAT-212](/p/kanbanr/feature/FEAT-212)) commits the version,
+the dated changelog heading and draft notes on the branch. Since [DEF-044](/p/kanbanr/feature/DEF-044) it
+also fills the version's changelog section:
+
+- **What goes in.** An empty `## [N]` section is filled from the items that ship, under fixed
+  headings: a defect or bug goes under Fixed, a chore under Changed, the rest under Added. An empty
+  `[Unreleased]` heading is kept above it.
+- **Nothing to put in.** When nothing ships, the section is not written and the action says why. The
+  release's `prepared` check counts an empty section as not prepared.
+- **Changed later.** `kanbanr release notes <V> --changelog FILE` (or the `changelog` field of the notes
+  route) commits the section together with the notes, in one commit on the release branch, so filling
+  or rewording it needs no fix item.
+- **On the monitor.** The Releases page shows the section read-only beside the notes, or says there is
+  none. Claude rewrites it when asked.
+
 ## When the docs-folded sign-off is offered
 
 An item's documents are built before a person is asked to confirm them
@@ -331,6 +348,7 @@ flowchart TD
 
 Items: [DEF-026](/p/kanbanr/feature/DEF-026), [DEF-027](/p/kanbanr/feature/DEF-027). Why a guard
 steps aside when it cannot tell: [ADR-0004](/p/kanbanr/docs/file/decisions/0004-a-guardrail-that-cannot-run-steps-aside.md).
+
 
 
 

@@ -75,8 +75,8 @@ definition:
       checked_rev: 51776a1d1272603ce6bc06b41383d244037c115e
     - name: store::tests::a_checked_at_value_must_name_a_release_stage
       kind: unit
-      state: red
-      checked_rev: 1138833941f4
+      state: green
+      checked_rev: 51776a1d1272603ce6bc06b41383d244037c115e
   - id: R-2
     kind: functional
     text: WHEN Claude moves an item with an override, THE SYSTEM SHALL list the override on the Review page for the person to ratify, and SHALL not ship the item until it is ratified
@@ -120,4 +120,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-12T10:24:25.53162963Z
-updated_at: 2026-11-13T06:51:36.489496019Z
+updated_at: 2026-11-13T06:51:36.682472242Z

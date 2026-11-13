@@ -30,14 +30,41 @@ definition:
     kind: functional
     text: WHILE a flag on a text is open, THE SYSTEM SHALL keep it open after any edit to that text until a check settles it, and SHALL show the edit and its diff on the Review entry
     tests:
-    - name: "docdrift: an edit to a flagged text leaves the flag open and is shown"
+    - name: docdrift::tests::an_edit_to_a_flagged_text_leaves_the_flag_open_and_is_shown
+      kind: unit
+      state: planned
+    - name: docdrift::tests::a_text_written_after_the_change_is_not_flagged
+      kind: unit
+      state: planned
+    - name: docdrift::tests::a_move_between_status_folders_is_not_an_edit
+      kind: unit
+      state: planned
+    - name: docdrift::tests::unreadable_history_falls_back_to_the_old_rule
+      kind: unit
+      state: planned
+    - name: prepared::tests::a_settlement_covers_the_edits_it_saw_and_a_later_edit_reopens_the_flag
+      kind: unit
+      state: planned
+    - name: prepared::tests::a_settlement_made_before_this_version_covers_a_flag_with_no_edits
+      kind: unit
+      state: planned
+    - name: models::tests::a_checked_text_records_the_edits_it_rested_on
+      kind: unit
+      state: planned
+    - name: web::drift_edits_shown
       kind: unit
       state: planned
   - id: R-2
     kind: functional
     text: IF Claude edits another item approved specification outside a proposed change, THEN THE SYSTEM SHALL refuse the edit
     tests:
-    - name: "write: Claude is refused an edit to another item approved spec"
+    - name: write::tests::claude_is_refused_an_edit_to_another_items_approved_spec
+      kind: unit
+      state: planned
+    - name: write::tests::an_edit_to_the_current_items_own_spec_or_an_unapproved_items_spec_is_allowed
+      kind: unit
+      state: planned
+    - name: write::tests::with_no_current_item_no_spec_edit_is_refused
       kind: unit
       state: planned
   approval:
@@ -51,4 +78,4 @@ definition:
     rev: fddecd88fb26b69a
     status: Planned
 created_at: 2026-11-13T14:58:04.388126076Z
-updated_at: 2026-11-13T15:00:04.462067607Z
+updated_at: 2026-11-13T15:10:12.463490595Z

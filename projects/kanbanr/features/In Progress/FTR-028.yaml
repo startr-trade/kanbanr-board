@@ -104,8 +104,8 @@ definition:
       checked_rev: 647eafef0d1fc4198575b8cb7e52bdcbdb0d82bf
     - name: tests::the_guard_refuses_claude_managing_decisions
       kind: unit
-      state: red
-      checked_rev: 1138833941f4
+      state: green
+      checked_rev: 636b6f0f5a8947230d557af2cc630f15736c88c9
   - id: R-3
     kind: functional
     text: WHEN Claude takes a verdict under a delegation, THE SYSTEM SHALL record which delegation it used and SHALL list the decision for the person to keep or undo
@@ -174,4 +174,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T12:52:59.05620061Z
-updated_at: 2026-11-13T06:00:10.075332806Z
+updated_at: 2026-11-13T06:01:18.965955542Z

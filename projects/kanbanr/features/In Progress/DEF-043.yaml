@@ -89,7 +89,8 @@ definition:
       checked_rev: ad868c6b819e9cb3452a8d61fd64507d5ec82db8
     - name: local_mode::an_override_inside_a_claude_session_records_its_origin
       kind: integration
-      state: planned
+      state: green
+      checked_rev: ad868c6b819e9cb3452a8d61fd64507d5ec82db8
   - id: R-3
     kind: functional
     text: IF a release would ship an item with a test not yet run, THEN THE SYSTEM SHALL refuse the cut unless the person accepts it, and SHALL name the untested requirements in the release notes
@@ -123,4 +124,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-12T10:24:25.53162963Z
-updated_at: 2026-11-13T07:03:59.260109739Z
+updated_at: 2026-11-13T07:03:59.381109748Z

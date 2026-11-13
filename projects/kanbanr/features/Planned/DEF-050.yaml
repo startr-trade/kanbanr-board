@@ -12,7 +12,32 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks:
+  - key: T1
+    text: "E1: History and the open flag"
+    state: NotStarted
+  - key: T2
+    text: "E2: Settlement covers edits"
+    state: NotStarted
+  - key: T3
+    text: "E3: The spec guard"
+    state: NotStarted
+  - key: T4
+    text: "E4: API schema"
+    state: NotStarted
+  - key: T5
+    text: "E5: Review page"
+    state: NotStarted
+  - key: T6
+    text: "E6: Skill, docs, changelog"
+    state: NotStarted
+  - key: T7
+    text: "E7: Targeted run"
+    state: NotStarted
+  created_at: 2026-11-13T15:10:12.780701752Z
 definition:
   statement: Flags that only a recorded check settles, and edits to flagged texts that the Review page shows, for the person signing docs-folded, so that a sign-off never rests on text changed only to pass
   goals:
@@ -78,4 +103,4 @@ definition:
     rev: fddecd88fb26b69a
     status: Planned
 created_at: 2026-11-13T14:58:04.388126076Z
-updated_at: 2026-11-13T15:10:12.628823593Z
+updated_at: 2026-11-13T15:10:12.780720527Z

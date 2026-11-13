@@ -188,6 +188,17 @@ read the recorded `notes_path` when there is one, else the current template. Rea
 notes are first written (the prepare stage, or `release notes --file/--edit`). An older kanbanr keeps
 `notes_path` through the release's `extra`.
 
+## The git model switch
+
+`cadence.git_model` is a boolean, off for a board that has never chosen sprints or releases
+([FEAT-189](/p/kanbanr/feature/FEAT-189)). It turns on once, by itself, the first time a cadence
+change takes the board from neither sprints nor releases to one of them
+(`Cadence::git_model_after`, [DEF-042](/p/kanbanr/feature/DEF-042)). A value named in the request
+wins, so `--git-model off` stays off, and a later choice leaves a person's `off` alone. Applying a
+process never turns it off: a `true` in the project or in the process file is kept. Turning it on
+this way is reported as a warning that says how to turn it off. The setup preview says
+`automation: on` to match.
+
 ## Kinds and paths
 
 A workflow may declare, per item kind, a lighter path through its own stages
@@ -196,6 +207,7 @@ A workflow may declare, per item kind, a lighter path through its own stages
 subset of the workflow's statuses in its own order, at least two, no no-op status, the first the
 default state. Neighbours on a path may move to each other whatever `transitions` says. Without
 `paths` nothing is written, so a board without them saves byte for byte as before.
+
 
 
 

@@ -1740,3 +1740,16 @@
   note: v0.6.0 build MNT-008
   worktree: .claude/worktrees/mnt-008
   claimed_at: 2026-11-13T09:09:09.440127442Z
+- id: SC-104
+  role: build
+  item: DEF-046
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-046-the-docs-folded-sign-off-is-offered-befo
+  base: 50aebc3bb5018381f2134058d05154563fe4d14e
+  issued_by: Venkatraman B
+  issued_at: 2026-11-13T09:10:42.909792038Z
+  expires_at: 2026-11-14T09:10:42.909792038Z
+  note: v0.6.0 build DEF-046

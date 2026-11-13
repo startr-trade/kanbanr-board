@@ -66,7 +66,7 @@ definition:
     tests:
     - name: promote_candidate_creates_branch
       kind: integration
-      state: red
+      state: green
       checked_rev: 1138833941f4
   - id: R-3
     kind: functional
@@ -74,7 +74,7 @@ definition:
     tests:
     - name: promote_production_cuts_tags_merges
       kind: integration
-      state: red
+      state: green
       checked_rev: 1138833941f4
   - id: R-4
     kind: functional
@@ -108,4 +108,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-17T08:15:34.298296598Z
-updated_at: 2026-11-13T13:57:14.254408356Z
+updated_at: 2026-11-13T14:09:48.867224751Z

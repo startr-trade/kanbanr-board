@@ -12,5 +12,33 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A docs-folded sign-off that can be given only once the item is built and its docs are folded, and that lapses when the code changes after it, for the person signing on the monitor, so that the sign-off always confirms the docs match what was built
+  goals:
+  - G-2
+  - G-3
+  - G-6
+  zachman:
+    what: When the docs-folded sign-off is offered and when it lapses
+    how: readiness offers docs-folded only when the item's tasks are Completed and its declared docs changed since it entered its stage; the sign-off route refuses it otherwise; a sign-off older than the branch's newest commit reads as lapsed
+    where: kanbanr-core readiness.rs, review.rs, the sign-off route, web/src/pages/ReviewPage.tsx
+    when: Whenever an item reaches the stage holding docs-folded
+    who: The person who signs; Claude, who builds and folds
+    why: On 13 Nov 2026 the Review page offered docs-folded for three items still being built, and the maintainer signed them
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHILE an item has a build task not Completed or its declared docs are unchanged since it entered its stage, THE SYSTEM SHALL not offer its docs-folded sign-off and SHALL refuse one, naming what is missing
+    tests:
+    - name: "readiness: docs-folded is not offered while tasks are open or docs unchanged"
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN the item's branch gets a commit after its docs-folded sign-off, THE SYSTEM SHALL treat the sign-off as lapsed
+    tests:
+    - name: "readiness: a docs-folded sign-off lapses when the branch moves on"
+      kind: unit
+      state: planned
 created_at: 2026-11-13T05:44:52.039186932Z
-updated_at: 2026-11-13T05:44:52.107756769Z
+updated_at: 2026-11-13T05:44:52.356239069Z

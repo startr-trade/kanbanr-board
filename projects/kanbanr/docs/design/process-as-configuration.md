@@ -292,6 +292,19 @@ shorter route is data in the process (`paths:`, described in
   Workflow page gain a "Lighter paths" section listing each kind's stages (the skipped ones struck
   through), extra conditions and omitted parts. The board's columns do not change, and a feature is
   unaffected.
+- **Every built-in path reaches the integrate stage ([DEF-042](/p/kanbanr/feature/DEF-042)).** The
+  stage with the `integrate` role is where an item's branch merges into its line. A chore that
+  skipped it merged only at the cut. So the agile chore path is Plan, Develop, Test, Review,
+  Released (it skips Design only), and the design-control chore path adds Validation (it skips
+  Inputs and Review). The agile chore keeps its `docs-folded` sign-off at Review
+  ([FTR-028](/p/kanbanr/feature/FTR-028) delegates it there). A test,
+  `every_built_in_path_reaches_the_integrate_stage`, holds every preset to this.
+- **A custom path that skips it is warned about, not refused.**
+  `ProjectConfig::paths_skipping_integrate` lists the kinds whose path never enters the integrate
+  stage. `process check` prints `warning:` lines (and a `warnings` array with `--json`), and
+  `config workflow` (file, process and edit forms) prints them through the same release-warning
+  output: "the chore path never enters Review, where items merge into their line: with releases
+  on, a chore merges only at the cut". The file still loads.
 
 ## Board items (shipped in milestone [MS-007](/p/kanbanr/milestone/MS-007) "Process as configuration")
 
@@ -807,6 +820,7 @@ approved by the user, and built on its own branch.
 - Multi-approver quorum or roles (enterprise RBAC is a charter non-goal).
 - Workflow editing in the monitor (the monitor stays a viewer, except for the verdict buttons).
 - Any claim of ISO compliance.
+
 
 
 

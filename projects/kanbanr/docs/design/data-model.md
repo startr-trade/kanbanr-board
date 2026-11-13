@@ -18,6 +18,7 @@ Everything is human-readable files under `data/projects/<name>/`:
 | `scopes.yaml` | the agent scopes issued, oldest first, never trimmed |
 | `gates/<name>/<time>-<sha7>.yaml` | one recorded gate result (a CI verdict on a commit), a new file per run and never rewritten ([FTR-002](/p/kanbanr/feature/FTR-002)); it records its `origin` ([FTR-034](/p/kanbanr/feature/FTR-034)) |
 | `prepared/<id>.yaml`, `prepared/<id>.resolved.yaml` | a prepared record, and the person's answer to it; two files, each written once ([FTR-034](/p/kanbanr/feature/FTR-034)) |
+| `manual/<time>-<CODE>-<R-n>.yaml` | one manual test result: who checked it, when, from where (`monitor` or `terminal`), the commit it was checked at and any note; a new file per result and never rewritten, beside the test's state on the item ([DEF-040](/p/kanbanr/feature/DEF-040)) |
 
 The full tree, with the optional side files, is in the book's on-disk layout reference.
 
@@ -114,6 +115,24 @@ was at the keyboard, because kanbanr has no accounts
   `extra` that every other record has; a kanbanr older than 0.6.0 that rewrites `releases.yaml` drops
   `origin` from stage changes.
 
+
+## Manual test results
+
+A manual test says a person checked something, so kanbanr keeps who did it beside the test's state
+([DEF-040](/p/kanbanr/feature/DEF-040)).
+
+- **One file per result, written once.** `manual/<YYYYMMDDTHHMMSSZ>-<CODE>-<R-n>.yaml` holds `code`,
+  `requirement`, `test`, `state` (`green` or `red`), `by`, `at`, and, when known, `origin`, `checked_rev`,
+  `note` (at most 4000 characters) and `prepared` (the prepared record it was confirmed from). Unknown
+  keys are kept through `extra`. Nothing new goes on the item's `TestRef`, so no approval lapses.
+- **The test's state is set as `kanbanr test` sets it.** The result file is written first; if setting
+  the state fails, the file is removed.
+- **Only a person records one.** A manual result is a verdict: `origin::verdict_refusal` refuses it from
+  Claude through the tests route and through `batch`. Claude can prepare one instead (the `manual-test`
+  kind, [FTR-034](/p/kanbanr/feature/FTR-034)), which the person confirms on the Review page.
+- **What waits.** `GET /projects/{p}/manual-tests` lists every manual test not green on an item outside a
+  no-op status, live work first, with its requirement and the newest kept result.
+
 ## Prepared records
 
 Claude prepares the evidence for a decision, and the person confirms it
@@ -177,6 +196,7 @@ A workflow may declare, per item kind, a lighter path through its own stages
 subset of the workflow's statuses in its own order, at least two, no no-op status, the first the
 default state. Neighbours on a path may move to each other whatever `transitions` says. Without
 `paths` nothing is written, so a board without them saves byte for byte as before.
+
 
 
 

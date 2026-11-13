@@ -67,6 +67,30 @@ flowchart TD
 Items: [DEF-019](/p/kanbanr/feature/DEF-019), [FTR-026](/p/kanbanr/feature/FTR-026). The gate
 results are described in [Process as configuration](/p/kanbanr/docs/file/design/process-as-configuration.md).
 
+## Who runs the forward merge
+
+A fix made on `release/<V>` is also needed on the line of integration. The forward merge brings it
+there ([FEAT-190](/p/kanbanr/feature/FEAT-190)). kanbanr does not do it by itself: every merge
+stays one command with its own output. It names the step for Claude, not the person
+([DEF-045](/p/kanbanr/feature/DEF-045)).
+
+```mermaid
+flowchart LR
+  M["move into the integrate stage<br/>of a release item, or a cut"] --> N["forward_next:<br/>one sentence"]
+  D["kanbanr git doctor<br/>(drift warning)"] --> N
+  N --> C["Claude runs<br/>kanbanr git forward V"]
+  C --> L["local merge into the line<br/>nothing pushed"]
+```
+
+- `gitmodel::forward_step(version, line)` words it: "next, for Claude: bring release/V into LINE
+  with `kanbanr git forward V` - a local merge, nothing is pushed; a conflict stops it with
+  nothing changed". The move reply carries it as `forward_next` beside `forward_needed`; the cut
+  carries it when it leaves commits the line lacks; the drift warning uses it too.
+- Claude forwards right after a fix lands on a release and right after a cut. The person is not
+  asked to run it. A conflict stops the forward with nothing changed and is reported to the person.
+- A forward is not a verdict, so the monitor's rule is unchanged
+  ([ADR 0016](/p/kanbanr/docs/file/decisions/0016-verdicts-are-taken-on-the-monitor-never.md)).
+
 ## When the docs-folded sign-off is offered
 
 An item's documents are built before a person is asked to confirm them
@@ -301,6 +325,7 @@ flowchart TD
 
 Items: [DEF-026](/p/kanbanr/feature/DEF-026), [DEF-027](/p/kanbanr/feature/DEF-027). Why a guard
 steps aside when it cannot tell: [ADR-0004](/p/kanbanr/docs/file/decisions/0004-a-guardrail-that-cannot-run-steps-aside.md).
+
 
 
 

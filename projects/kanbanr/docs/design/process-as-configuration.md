@@ -265,8 +265,14 @@ the checks can't see. For `docs-folded` that work is the item's documents, so th
    current stage (the `docs_updated` gate's own result, reused);
 2. every repository path the Design lists under `### Affects docs` has changed on the item's
    branch against the line it merges into (read with `coderepo::changed_files`);
-3. every task that writes docs is complete. A docs task is one whose text names a listed document,
-   a path under `docs/`, or `CHANGELOG.md`, `SECURITY.md` or `README.md`.
+3. every task on the item is complete, code tasks as well as docs tasks
+   ([DEF-046](/p/kanbanr/feature/DEF-046));
+4. every board doc linked under the Design's `### Affects docs` has changed since the item entered
+   its stage, as for `affects_docs` (DEF-046).
+
+When the sign-off is given it records the item's branch tips (`branch_heads`). A commit on the
+branch after that lapses it: the Review page, `kanbanr check` and the gated move all say so, and a
+fresh sign-off can then be given (DEF-046).
 
 An item with no documents at all is offered the sign-off once it has at least one task and all are
 complete, and its Review entry says "changes no documents". An unreadable repository holds the
@@ -909,3 +915,4 @@ approved by the user, and built on its own branch.
 - Multi-approver quorum or roles (enterprise RBAC is a charter non-goal).
 - Workflow editing in the monitor (the monitor stays a viewer, except for the verdict buttons).
 - Any claim of ISO compliance.
+

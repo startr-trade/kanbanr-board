@@ -139,7 +139,8 @@ definition:
       state: planned
     - name: decisions::tests::setup_proposes_defaults_for_each_process
       kind: unit
-      state: planned
+      state: green
+      checked_rev: a9ec7e2de4acf2b8146620615e060acd9278e483
     - name: skill::tests::skill_proposes_delegations_at_setup
       kind: unit
       state: planned
@@ -179,4 +180,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-07T12:52:59.05620061Z
-updated_at: 2026-11-13T06:41:16.680977113Z
+updated_at: 2026-11-13T06:51:06.186269079Z

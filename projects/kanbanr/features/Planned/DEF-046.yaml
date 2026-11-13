@@ -13,7 +13,35 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks:
+  - key: T1
+    text: "H1: Linked board docs"
+    state: NotStarted
+  - key: T2
+    text: "H2: Shared unchanged-doc loop"
+    state: NotStarted
+  - key: T3
+    text: "H3: The heads field"
+    state: NotStarted
+  - key: T4
+    text: "H4: Built and folded"
+    state: NotStarted
+  - key: T5
+    text: "H5: Record the heads"
+    state: NotStarted
+  - key: T6
+    text: "H6: The lapse"
+    state: NotStarted
+  - key: T7
+    text: "H7: Review says why"
+    state: NotStarted
+  - key: T8
+    text: "H8: Docs, skill, changelog"
+    state: NotStarted
+  created_at: 2026-11-13T09:06:35.534591626Z
 definition:
   statement: A docs-folded sign-off that can be given only once the item is built and its docs are folded, and that lapses when the code changes after it, for the person signing on the monitor, so that the sign-off always confirms the docs match what was built
   goals:
@@ -74,4 +102,4 @@ definition:
     rev: 80535023a5d617b5
     status: Planned
 created_at: 2026-11-13T05:44:52.039186932Z
-updated_at: 2026-11-13T09:06:35.330743705Z
+updated_at: 2026-11-13T09:06:35.53461867Z

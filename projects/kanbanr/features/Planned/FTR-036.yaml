@@ -30,14 +30,29 @@ definition:
     kind: functional
     text: THE SYSTEM SHALL show on every monitor page the kanbanr version and commit the monitor runs
     tests:
-    - name: "web check: the header shows the running version and commit"
+    - name: web::check_build_info_header_shows_the_running_version_and_commit
       kind: unit
       state: planned
   - id: R-2
     kind: functional
     text: WHEN the board was last written by a newer kanbanr than the monitor runs, THE SYSTEM SHALL show a warning naming both versions
     tests:
-    - name: "server: the meta route reports a newer writer than the running monitor"
+    - name: web::check_build_info_the_warning_names_both_versions
+      kind: unit
+      state: planned
+    - name: writer::tests::newer_compares_versions_then_commit_ancestry
+      kind: unit
+      state: planned
+    - name: writer::tests::stamping_only_moves_the_record_forward
+      kind: unit
+      state: planned
+    - name: writer::tests::writer_yaml_round_trips_and_keeps_unknown_fields
+      kind: unit
+      state: planned
+    - name: writer::tests::descends_reads_the_code_repository
+      kind: unit
+      state: planned
+    - name: local_mode::a_board_write_stamps_the_writer
       kind: integration
       state: planned
   approval:
@@ -51,4 +66,4 @@ definition:
     rev: c38870fe5ebae857
     status: Planned
 created_at: 2026-11-13T09:06:34.247149379Z
-updated_at: 2026-11-13T09:08:02.893007095Z
+updated_at: 2026-11-13T11:41:55.493349093Z

@@ -1779,3 +1779,16 @@
   note: merge sprint/SP-002 into FTR-028
   worktree: .claude/worktrees/ftr-028
   claimed_at: 2026-11-13T13:43:10.252487733Z
+- id: SC-106
+  role: build
+  item: DEF-048
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-048-a-release-test-assumes-the-git-model-sta
+  base: 035415a266b99c37f80423d1ff62d7c5c94b7805
+  issued_by: Venkatraman B
+  issued_at: 2026-11-13T13:45:40.95321925Z
+  expires_at: 2026-11-13T21:45:40.95321925Z
+  note: v0.6.0 build DEF-048

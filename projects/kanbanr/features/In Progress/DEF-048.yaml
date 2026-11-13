@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "R1: Keep the git model off in the release test helper"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-13T13:45:57.554820773Z
   created_at: 2026-11-13T13:41:30.630968435Z
 definition:
   statement: Release tests whose setup says the git model is off, for the maintainer relying on the release gate, so that DEF-042's new default does not break tests about something else
@@ -62,4 +63,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-13T13:41:29.884270651Z
-updated_at: 2026-11-13T13:45:40.746934002Z
+updated_at: 2026-11-13T13:45:57.554820773Z

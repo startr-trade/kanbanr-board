@@ -8,7 +8,7 @@ Everything is human-readable files under `data/projects/<name>/`:
 | `features/<Status>/<CODE>.yaml` | an item's metadata, filed under its status folder (`Planned/`, `In Progress/`, `Completed/`); the code's prefix says its kind (`FEAT-`, `DEF-`, `FTR-`) |
 | `features/<Status>/features-spec/<CODE>.md` | the item's specification, beside its metadata; both move together when the status changes |
 | `milestones/MS-*.yaml` | a milestone and its `depends_on` (a DAG) |
-| `sprints.yaml` | the sprints; one that has not started can be edited or removed, one that has is a record ([FTR-022](/p/kanbanr/feature/FTR-022)) |
+| `sprints.yaml` | the sprints; one that has not started can be edited or removed, one that has is a record ([FTR-022](/p/kanbanr/feature/FTR-022)). A sprint stored `active` whose first day is ahead reads as planned. Starting it moves its dates to today and keeps its length; nothing else rewrites a sprint's dates ([DEF-041](/p/kanbanr/feature/DEF-041)) |
 | `releases.yaml` | the releases; one that is only planned and holds nothing can be removed ([FTR-022](/p/kanbanr/feature/FTR-022)). Each release records `notes_path`, the code-repository path its notes were first written to, and is read there from then on, whatever the notes setting says later ([DEF-036](/p/kanbanr/feature/DEF-036)) |
 | `pins/<CODE>/<rev>.md` | the text of a spec as a design sign-off saw it, named by its hash and written once ([FTR-023](/p/kanbanr/feature/FTR-023)) |
 | `activity/<date>.yaml` | the per-project changelog, one file per day, appended in order |
@@ -217,9 +217,27 @@ subset of the workflow's statuses in its own order, at least two, no no-op statu
 default state. Neighbours on a path may move to each other whatever `transitions` says. Without
 `paths` nothing is written, so a board without them saves byte for byte as before.
 
+## When a test can be checked, and where an override was made ([DEF-043](/p/kanbanr/feature/DEF-043))
 
+Three optional keys, each written only when not empty, so a board without them saves byte for byte
+as before.
 
+- **`TestRef.at`.** On a requirement's test: empty (checked at the item's gates), `pushed`, `cut`,
+  or the name of a release stage. It says when the test can be run, so a stage that comes later
+  waits for it and the item's own gate does not. Unlike a manual result, it is part of the
+  definition: changing it changes `content_rev` and `part_revs`, so an approval lapses. It is
+  checked on save: releases must be on, and the value `pushed`, `cut` or a stage of the project.
+  A stage renamed later leaves a value that reads as the cut's stage.
+- **`Transition.origin`.** On a history entry: `monitor`, `conversation`, `terminal` or `delegated`,
+  as in "Where a verdict was taken". It is set only on a move that has an `override`, stamped by
+  the front end on the move and batch routes. Every move before this has none. A Claude override
+  (`conversation` or `delegated`) with no ratification after it is *open*.
+- **`StageChange.accepted_untested`.** On a release's stage change at the cut: the requirements the
+  person accepted shipping with no green test, as `CODE/R-n`. The notes name them under "Not
+  verified in this release".
 
+`PlanCondition` (the release plan) also gains `refs`: the `CODE/R-n` a condition is about, empty
+for the others.
 
-
-
+A kanbanr older than this keeps the three keys through `extra` and writes them back, but would not
+apply them. Read with the flow in [Data flow](/p/kanbanr/docs/file/design/data-flow.md).

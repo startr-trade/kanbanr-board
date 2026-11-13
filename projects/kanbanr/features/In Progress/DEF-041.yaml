@@ -82,10 +82,12 @@ definition:
       checked_rev: f0b0018c04d573558ed59d7fc9ba53f8bc035bf3
     - name: doctor::tests::a_sprint_started_before_its_first_day_is_reported
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: dispatch::tests::the_sprint_list_reports_a_future_sprint_as_planned
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
   - id: R-3
     kind: functional
     text: WHEN Claude asks for a new sprint's first day, THE SYSTEM SHALL recommend today unless the person names another day (skill)
@@ -123,4 +125,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-11T12:28:03.964933302Z
-updated_at: 2026-11-13T06:53:27.601627711Z
+updated_at: 2026-11-13T07:03:01.460192572Z

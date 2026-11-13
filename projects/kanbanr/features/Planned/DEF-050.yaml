@@ -12,5 +12,32 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Flags that only a recorded check settles, and edits to flagged texts that the Review page shows, for the person signing docs-folded, so that a sign-off never rests on text changed only to pass
+  goals:
+  - G-2
+  - G-3
+  zachman:
+    what: Edits to a flagged text while its flag is open
+    how: The drift flag notes later edits to its target; the Review entry shows them with the diff; only a check settles the flag; Claude edits to another item approved spec are refused outside a proposed change
+    where: kanbanr-core docdrift.rs, prepared.rs (text-check), the spec write route, the Review page
+    when: While an item has open texts to check
+    who: Claude, who checks; the person, who signs
+    why: "SPK-002 agile run (12 Nov 2026): flags were cleared by editing docs and another item spec"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHILE a flag on a text is open, THE SYSTEM SHALL keep it open after any edit to that text until a check settles it, and SHALL show the edit and its diff on the Review entry
+    tests:
+    - name: "docdrift: an edit to a flagged text leaves the flag open and is shown"
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: IF Claude edits another item approved specification outside a proposed change, THEN THE SYSTEM SHALL refuse the edit
+    tests:
+    - name: "write: Claude is refused an edit to another item approved spec"
+      kind: unit
+      state: planned
 created_at: 2026-11-13T14:58:04.388126076Z
-updated_at: 2026-11-13T14:58:04.466867242Z
+updated_at: 2026-11-13T14:58:04.660361588Z

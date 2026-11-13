@@ -46,6 +46,15 @@ flags) and `drift_skipped` (no code repository); a move that merges a branch rep
 flags themselves (`Name`, `Flag`, `Report` in `docdrift.rs`) are computed per request and never
 stored.
 
+**Claude settles the texts, not the person** ([DEF-039](/p/kanbanr/feature/DEF-039)). Claude settles each
+flag with a prepared record of kind `text-check` (`kanbanr prepare text`, [FTR-034](/p/kanbanr/feature/FTR-034)):
+still right, with why, or a correction naming an item on the board. The sign-off takes those
+settlements, so the person signs with nothing to fill in. A `checked` entry now also records `by`,
+`origin`, `at`, `rev` (the newest commit of the change it was checked against), `text_changed_at`,
+`why` and `prepared` (the record's id); each is optional, so older entries read as before. A
+settlement stops covering a flag when a newer commit names the same text. A person can still send
+`checked` with the request from their own terminal.
+
 ## What a verdict covers
 
 An approval, a ratification and a sign-off each record the text they were given on, so a later
@@ -207,6 +216,7 @@ A workflow may declare, per item kind, a lighter path through its own stages
 subset of the workflow's statuses in its own order, at least two, no no-op status, the first the
 default state. Neighbours on a path may move to each other whatever `transitions` says. Without
 `paths` nothing is written, so a board without them saves byte for byte as before.
+
 
 
 

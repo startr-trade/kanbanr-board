@@ -1,7 +1,9 @@
 ---
 id: ADR-0019
-status: proposed
+status: accepted
 date: 2026-11-13
+deciders:
+- Venkatraman B
 affects:
 - FTR-028
 - FTR-034
@@ -15,6 +17,7 @@ zachman:
 - who
 - how
 layer: logical
+decided: 2026-11-13
 ---
 
 # Decisions are taken where the project chooses, and Claude decides only under a delegation a person granted

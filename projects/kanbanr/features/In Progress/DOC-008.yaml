@@ -87,7 +87,8 @@ definition:
       checked_rev: 406d5cf7385ab0c197e50c177dc331408f54e5c9
     - name: SkillTests.the_skill_keeps_remote_ci_on_the_release
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 406d5cf7385ab0c197e50c177dc331408f54e5c9
   - id: R-3
     kind: functional
     text: WHEN a guide has Claude design a project's CI and release pipelines, THE SYSTEM SHALL have Claude propose separate stages that can each be rerun alone, with artifacts passed between them, caches keyed on the lock files and saved from main only, timeouts, and the speed-ups for the project's stack, and SHALL keep the first pipeline small by its platforms and checks, not by merging stages
@@ -130,4 +131,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-11T12:28:04.289964726Z
-updated_at: 2026-11-13T07:00:12.620031156Z
+updated_at: 2026-11-13T07:00:12.785719378Z

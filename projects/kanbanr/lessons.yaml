@@ -1,3 +1,17 @@
+- id: L-45
+  lesson: "A test that compares a doc with stage entry commits the doc before the item enters its stage: commit times are whole seconds"
+  kind: pitfall
+  at: 2026-11-13T11:41:07.4363903Z
+  from_item: MNT-008
+  evidence: readiness::tests::next_gate_holds_docs_folded_and_names_the_unbuilt_documents failed under load on 12 and 13 Nov 2026; a 1100 ms sleep in the old fixture order made it fail every run; committing first made it pass 50/50 under --test-threads 16
+  tags:
+  - tests
+  - git
+  goals:
+  - G-0
+  confidence: 0.6
+  last_affirmed: 2026-11-13T11:41:07.4363903Z
+  status: candidate
 - id: L-44
   lesson: "Anything dated at candidate goes stale if the cut comes later: the date belongs to the cut"
   kind: pitfall

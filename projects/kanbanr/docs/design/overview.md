@@ -24,3 +24,6 @@ The workspace (`api/Cargo.toml`) has five crates:
 The image above is stored as a binary asset in the data folder (`design/architecture.png`) and
 served by the view daemon — markdown image embedding works for any local diagram or screenshot.
 
+
+
+- **Where decisions are taken** ([FTR-028](/p/kanbanr/feature/FTR-028), [ADR-0019](/p/kanbanr/docs/file/decisions/0019-decisions-are-taken-where-the-project-ch.md)): on the monitor by default, or delegated by the person for chosen sign-offs, each delegated decision reviewed afterwards.

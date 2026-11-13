@@ -66,7 +66,8 @@ definition:
       checked_rev: 51ca441cfc26231f5ba9f97382b7b63a109f4b90
     - name: ExampleTests.every_with_claude_guide_explains_the_style_question
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 51ca441cfc26231f5ba9f97382b7b63a109f4b90
   - id: R-2
     kind: functional
     text: "WHEN a guide reaches a release, THE SYSTEM SHALL give one ordered path: push main, CI, record the result on the Releases page, promote or cut, push the tag, showing the Record result form where the Cut needs it"
@@ -125,4 +126,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-11T12:28:04.289964726Z
-updated_at: 2026-11-13T06:52:34.931488712Z
+updated_at: 2026-11-13T06:52:35.238432672Z

@@ -87,7 +87,8 @@ definition:
     tests:
     - name: sprints::tests::a_sprint_can_start_today
       kind: unit
-      state: planned
+      state: green
+      checked_rev: f0b0018c04d573558ed59d7fc9ba53f8bc035bf3
     - name: SkillTests.the_skill_recommends_a_sprint_starting_today
       kind: unit
       state: planned
@@ -117,4 +118,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-11T12:28:03.964933302Z
-updated_at: 2026-11-13T06:48:25.392240335Z
+updated_at: 2026-11-13T06:48:25.56674862Z

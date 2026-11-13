@@ -62,7 +62,7 @@ definition:
     - name: releases::tests::notes_are_read_at_the_path_they_were_written_to_after_the_path_changes
       kind: unit
       state: green
-      checked_rev: f2bca9a3b1484d09bf6e5f261539d00572f07fcc
+      checked_rev: 1138833941f4
     - name: release_notes_survive_a_notes_path_change
       kind: integration
       state: green
@@ -91,7 +91,7 @@ definition:
     - name: releases::tests::missing_notes_name_every_path_tried
       kind: unit
       state: green
-      checked_rev: f2bca9a3b1484d09bf6e5f261539d00572f07fcc
+      checked_rev: 1138833941f4
   approval:
     by: Venkatraman B
     at: 2026-11-10T03:06:08.804191753Z
@@ -121,4 +121,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-09T13:44:53.447586267Z
-updated_at: 2026-11-10T15:44:09.219569357Z
+updated_at: 2026-11-13T05:47:34.264517235Z

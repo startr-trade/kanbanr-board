@@ -63,7 +63,8 @@ definition:
       state: planned
     - name: tests::a_first_move_waits_for_a_started_sprint
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
   - id: R-2
     kind: functional
     text: WHILE a sprint's start date is in the future, THE SYSTEM SHALL show and report it as planned, not active
@@ -119,4 +120,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-11T12:28:03.964933302Z
-updated_at: 2026-11-13T06:49:48.391207185Z
+updated_at: 2026-11-13T06:50:47.16733952Z

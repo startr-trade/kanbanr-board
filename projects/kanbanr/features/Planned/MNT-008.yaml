@@ -12,5 +12,25 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A readiness test that gives the same result under load as alone, for the maintainer running the release gate, so that a red gate always means a real failure
+  goals:
+  - G-0
+  - G-6
+  zachman:
+    what: readiness::tests::next_gate_holds_docs_folded_and_names_the_unbuilt_documents
+    how: Find and remove its dependence on timing or shared state
+    where: api/crates/kanbanr-core/src/readiness.rs and its test helpers
+    when: Every run of the core tests
+    who: The maintainer; build agents
+    why: It failed under load during two builds on 12 and 13 Nov 2026 and passed alone
+  requirements:
+  - id: R-1
+    kind: nfr
+    text: THE SYSTEM SHALL give the same result for the readiness tests under parallel load as when run alone, over 50 consecutive runs
+    tests:
+    - name: readiness::tests::next_gate_holds_docs_folded_and_names_the_unbuilt_documents
+      kind: unit
+      state: planned
 created_at: 2026-11-13T05:44:53.17701648Z
-updated_at: 2026-11-13T05:44:53.260132319Z
+updated_at: 2026-11-13T05:44:53.507195504Z

@@ -66,14 +66,16 @@ definition:
     tests:
     - name: promote_candidate_creates_branch
       kind: integration
-      state: green
+      state: red
+      checked_rev: 1138833941f4
   - id: R-3
     kind: functional
     text: WHEN a release is promoted to production, THE SYSTEM SHALL cut it, tag the code repository with its version, and merge the release branch into the main branch.
     tests:
     - name: promote_production_cuts_tags_merges
       kind: integration
-      state: green
+      state: red
+      checked_rev: 1138833941f4
   - id: R-4
     kind: functional
     text: IF the release branch cannot merge cleanly into the main branch, THE SYSTEM SHALL refuse the production promotion and change nothing.
@@ -106,4 +108,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-17T08:15:34.298296598Z
-updated_at: 2026-10-19T10:30:16.67122426Z
+updated_at: 2026-11-13T13:57:14.254408356Z

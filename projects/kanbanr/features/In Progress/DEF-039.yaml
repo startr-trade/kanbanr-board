@@ -74,7 +74,8 @@ definition:
       checked_rev: 8f4f388fd2b7f56f8d79030a535647279cec3b9b
     - name: the_review_entry_lists_the_texts_to_check_when_docs_folded_is_offered
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 8f4f388fd2b7f56f8d79030a535647279cec3b9b
   - id: R-2
     kind: functional
     text: WHEN Claude confirms a text as still right or settles it with a filed correction, THE SYSTEM SHALL record which, by whom and at which revision, and the docs-folded sign-off SHALL then need nothing from the person but the sign-off
@@ -138,4 +139,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-11T12:28:03.258631634Z
-updated_at: 2026-11-13T05:50:48.321496869Z
+updated_at: 2026-11-13T05:50:55.772542855Z

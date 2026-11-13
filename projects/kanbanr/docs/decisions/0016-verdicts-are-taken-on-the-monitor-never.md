@@ -89,3 +89,5 @@ Compliance: `origin::tests::the_front_end_names_the_origin_not_the_request` and
 
 
 **Amended by [FTR-034](/p/kanbanr/feature/FTR-034) (12 Nov 2026),** see [ADR-0018](/p/kanbanr/docs/file/decisions/0018-claude-prepares-a-decision-s-evidence-th.md): the decision stands. Claude now prepares each verdict's evidence, and the person confirms it with one click. One guard in core, `origin::verdict_refusal`, decides who may take a verdict.
+
+**Also amended by [DEF-040](/p/kanbanr/feature/DEF-040) (13 Nov 2026):** a manual test result is a verdict too. It is recorded by the person on the Review page, or confirmed there from a record Claude prepared; Claude is refused it.

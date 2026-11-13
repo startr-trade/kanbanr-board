@@ -1,7 +1,9 @@
 ---
 id: ADR-0018
-status: proposed
+status: accepted
 date: 2026-11-12
+deciders:
+- Venkatraman B
 affects:
 - FTR-034
 - FTR-024
@@ -16,6 +18,7 @@ zachman:
 - who
 - how
 layer: logical
+decided: 2026-11-13
 ---
 
 # Claude prepares a decision's evidence; the person confirms it

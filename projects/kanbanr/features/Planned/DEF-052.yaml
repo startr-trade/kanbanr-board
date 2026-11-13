@@ -12,5 +12,38 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A release gate that passes on v0.6.0's own candidate wherever it is run, for the maintainer releasing from a Claude session, so that a red gate means a real failure
+  goals:
+  - G-6
+  - G-0
+  zachman:
+    what: Three view_daemon tests and two gaps in the local gate script
+    how: Test setups keep the git model off and spawn kanbanr without Claude-session variables; ci_local.py classifies the sprint-filter step and stands in for vars.ATTEST_RELEASE
+    where: api/crates/kanbanr-cli/tests/view_daemon.rs, scripts/ci_local.py
+    when: Every run of make ci
+    who: The maintainer
+    why: The v0.6.0 candidate's release gate on 13 Nov 2026
+  requirements:
+  - id: R-1
+    kind: functional
+    text: THE SYSTEM SHALL pass the view_daemon suite whether or not it runs inside a Claude session, after DEF-042's git model default
+    tests:
+    - name: release_plan_route_matches_promote
+      kind: integration
+      state: planned
+    - name: monitor_promote_matches_cli
+      kind: integration
+      state: planned
+    - name: release_notes_route_reads_and_saves_with_the_daemons_repository
+      kind: integration
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL classify every workflow step and evaluate every vars value the local release gate meets
+    tests:
+    - name: "ci_local: every step is classified and every vars value has a local stand-in"
+      kind: unit
+      state: planned
 created_at: 2026-11-13T15:17:33.855419056Z
-updated_at: 2026-11-13T15:17:33.931506558Z
+updated_at: 2026-11-13T15:17:34.11045389Z

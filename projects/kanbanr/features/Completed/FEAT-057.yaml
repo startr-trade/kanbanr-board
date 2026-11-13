@@ -78,16 +78,16 @@ definition:
       checked_rev: 1138833941f4
     - name: cli_trace_and_why_follow_the_chain_in_both_directions
       kind: e2e
-      state: green
-      checked_rev: 82db7e446596
+      state: red
+      checked_rev: 1138833941f4
   - id: R-4
     kind: functional
     text: WHEN asked why a line of code exists, THE SYSTEM SHALL answer from the annotation on it or the trailer of the commit that wrote it, printing the chain from requirement to goal to purpose, and SHALL say plainly when the line carries no reference at all.
     tests:
     - name: cli_trace_and_why_follow_the_chain_in_both_directions
       kind: e2e
-      state: green
-      checked_rev: 82db7e446596
+      state: red
+      checked_rev: 1138833941f4
   - id: R-5
     kind: functional
     text: IF a commit references a document or a decision that does not exist, THEN THE SYSTEM SHALL reject the commit and name what it could not find.
@@ -98,8 +98,8 @@ definition:
       checked_rev: 82db7e446596
     - name: cli_trace_and_why_follow_the_chain_in_both_directions
       kind: e2e
-      state: green
-      checked_rev: 82db7e446596
+      state: red
+      checked_rev: 1138833941f4
   - id: R-6
     kind: functional
     text: WHILE a decision is superseded, THE SYSTEM SHALL report the items and requirements still resting on it.
@@ -144,4 +144,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-24T18:45:46.410955975Z
-updated_at: 2026-11-08T06:01:10.548942371Z
+updated_at: 2026-11-13T05:36:09.128510491Z

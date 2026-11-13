@@ -12,5 +12,32 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Merged and finished-agent branches cleaned up after one confirmation, for the person closing a sprint, so that leftovers take one answer, not one per branch
+  goals:
+  - G-5
+  - G-0
+  zachman:
+    what: Merged item branches and finished agents worktree branches
+    how: A local tidy command lists and deletes merged ones after one confirmation; scope revoke deletes its merged agent branch; the skill asks once, in a dialog
+    where: kanbanr-cli git commands, agentscope.rs, skill/kanbanr/SKILL.md
+    when: At sprint close and when a scope is revoked
+    who: The person, who confirms once; Claude, who runs it
+    why: "SPK-002 agile run: 12 branches asked about one by one, 6 agent branches left"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a sprint closes, THE SYSTEM SHALL list merged item branches and finished agents branches and delete them locally after one confirmation, and SHALL never delete an unmerged branch or touch the remote
+    tests:
+    - name: "local_mode: git tidy deletes merged branches after one confirmation and keeps unmerged ones"
+      kind: integration
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a build scope is revoked and its agent branch is merged, THE SYSTEM SHALL delete that branch
+    tests:
+    - name: "agentscope: revoking a scope deletes its merged agent branch"
+      kind: unit
+      state: planned
 created_at: 2026-11-13T14:58:05.120618538Z
-updated_at: 2026-11-13T14:58:05.203561568Z
+updated_at: 2026-11-13T14:58:05.409133681Z

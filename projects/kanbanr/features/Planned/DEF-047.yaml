@@ -12,5 +12,25 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A docs_updated gate that also reads the board docs a design links under Affects docs, for the person relying on the gate, so that an item cannot pass it with the docs its design names unchanged
+  goals:
+  - G-2
+  - G-4
+  zachman:
+    what: The docs the docs_updated gate checks
+    how: The gate takes the declared affects_docs plus the board docs linked under the Design's Affects docs, and names any that is unchanged since the item entered its stage
+    where: kanbanr-core readiness.rs and docsbuilt.rs
+    when: Every move through a gate listing docs_updated
+    who: The person; Claude, who folds the docs
+    why: "Found designing DEF-046 on 13 Nov 2026: items with an empty affects_docs passed the gate with their linked docs unchanged"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a move passes through a gate listing docs_updated, THE SYSTEM SHALL also require each board doc linked under the item's Design Affects docs to have changed since the item entered its stage, and SHALL name each one that has not
+    tests:
+    - name: "readiness: docs_updated reads the board docs linked under Affects docs"
+      kind: unit
+      state: planned
 created_at: 2026-11-13T09:06:33.558144581Z
-updated_at: 2026-11-13T09:06:33.626979612Z
+updated_at: 2026-11-13T09:06:33.845276676Z

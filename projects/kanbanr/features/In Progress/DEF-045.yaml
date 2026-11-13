@@ -50,7 +50,8 @@ definition:
       state: planned
     - name: local_mode::the_moves_next_step_names_git_forward_for_claude_not_the_person
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 1987cd5818bc1240f20840bf9e084bbd60f9ef7c
     - name: local_mode::a_forward_that_conflicts_changes_nothing
       kind: integration
       state: planned
@@ -83,4 +84,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-12T10:24:27.079814293Z
-updated_at: 2026-11-13T05:34:05.372765065Z
+updated_at: 2026-11-13T05:36:37.383674942Z

@@ -111,19 +111,57 @@ also fills the version's changelog section:
 ## When the docs-folded sign-off is offered
 
 An item's documents are built before a person is asked to confirm them
-([DEF-033](/p/kanbanr/feature/DEF-033)). The answer is computed per request, from the board, the
-item's spec and the code repository; nothing is stored.
+([DEF-033](/p/kanbanr/feature/DEF-033), [DEF-046](/p/kanbanr/feature/DEF-046)), and the sign-off
+lapses when the code moves on after it. The answer is computed per request, from the board, the
+item's spec and the code repository. Only the branch tips a sign-off recorded are stored.
 
 ```mermaid
 flowchart LR
-  B["board docs in affects_docs<br/>changed since stage entry"] --> H{"all built?"}
+  K["every task Completed"] --> H{"built and folded?"}
+  B["board docs in affects_docs or linked<br/>under Affects docs, changed since<br/>stage entry"] --> H
   R["repository docs in the Design's<br/>Affects docs, changed on the branch"] --> H
-  T["docs tasks complete"] --> H
   H -->|yes| O["Review page and check<br/>offer docs-folded"]
   H -->|no| N["held: signoffs_held names<br/>what is still unbuilt"]
+  O --> S["signed: the item's branch tips<br/>are recorded"]
+  S --> L{"a branch tip differs<br/>from the record?"}
+  L -->|yes| A["lapsed: asked again once<br/>built and folded"]
+  L -->|no| G["sign-off stands"]
 ```
 
-The rules are in [Process as configuration](/p/kanbanr/docs/file/design/process-as-configuration.md).
+**Held while unbuilt.** `docsbuilt::evaluate` holds the offer, and the sign-off route refuses it,
+while any of these is true. Each is named in the same sentence by the route, the Review page and
+`kanbanr check` ("not built and folded").
+
+- A task on any of the item's todo-lists is not Completed ("task T2 is not complete", or "writes docs
+  and is not complete" for a task that names a listed document, a path under `docs/` or a top-level
+  file such as `CHANGELOG.md`). An item with no tasks and no listed documents is held with "it has no
+  tasks, so nothing shows any work was done".
+- A board doc in `affects_docs`, or linked under the spec's `Affects docs` as a page of this board's
+  docs (`/p/<project>/docs/file/<path>`, any `#fragment` or `?query` cut), has not changed since the
+  item entered its stage. A link to another project, an item or a milestone is not a doc. A linked
+  doc that is not on the board is named as such.
+- A repository doc the Design lists under `Affects docs` has not changed on the item's branch.
+
+The `docs_updated` gate still reads `affects_docs` only, so no move that passed before is refused by
+the links. Only the offer reads them. The rules are in
+[Process as configuration](/p/kanbanr/docs/file/design/process-as-configuration.md).
+
+**It lapses when the branch moves on.** A `docs-folded` sign-off given with the code repository
+records `branch_heads`, the full tip of each of the item's branches (`docsbuilt::branch_heads`). A
+later reading compares tips, never commit times (`docsbuilt::moved_on`): a branch whose tip differs,
+or that is new, lapses it. Then:
+
+- `next_gates` asks for `docs-folded` again with the gap "sign-off 'docs-folded' lapsed", and the
+  Review entry carries `signoff_lapsed`, which the Review page shows above the sign-off. The offer
+  itself still waits for the item to be built and folded.
+- `kanbanr check` and a gated move read the same lapse through `signoff_gaps_in`. A move made through
+  the code repository (`gitmodel::move_item`) is refused until the sign-off is given again. A move
+  made without it (the release cut, a batch, an automatic advance) cannot see the lapse and judges as
+  before.
+- A lapsed sign-off is given again like a first one; the new record holds the new tips.
+- No lapse is shown, and the sign-off stands, when the record holds no tips (an older kanbanr, or
+  given without the repository), when the repository cannot be read, or for a recorded branch that
+  has since been deleted.
 
 **Texts to check are Claude's** ([DEF-039](/p/kanbanr/feature/DEF-039)). When the drift check flags texts
 that name what the item changed, Claude settles each one with a `text-check` prepared record. The
@@ -204,24 +242,98 @@ flowchart TD
 
 ### The one guard on who may take a verdict
 
-`kanbanr_core::origin::verdict_refusal(verdict, taker)` is the one place that decides whether a taker
-may take a verdict. `origin::verdict_of_command` names the verdict a command line would record, and
-`Taker::of_origin` names the taker: `conversation` and `delegated` are Claude, `monitor` and `terminal`
-are the person. Today it refuses Claude every verdict and a person none.
+`kanbanr_core::origin::verdict_refusal(verdict, taker, ctx)` is the one place that decides whether a
+taker may take a verdict. `origin::verdict_of_command` names the verdict a command line would record,
+`origin::verdict_of_route` the verdict a route records, and `Taker::of_origin` names the taker:
+`conversation` and `delegated` are Claude, `monitor` and `terminal` are the person.
 
-- **The hook** asks it for the command a Claude session runs (the PreToolUse guard), and keeps its
-  message's page address.
-- **The write path** asks it for confirming and rejecting a prepared record: in `write::apply_as`,
-  and again in `prepared::expand` and `prepared::reject` so no caller can skip it.
-- **Verdict routes.** `origin::is_verdict_route` now also names the two prepared answer routes and
-  `POST /projects/{p}/gate-results`; `origin::stamps_origin` adds `POST .../prepared`, whose body is
-  stamped but is not a verdict.
-- **Only the new verdicts go through the write path for now.** The existing routes are still
-  guarded by the hook alone. [FTR-028](/p/kanbanr/feature/FTR-028) adds the decision context as a third
-  argument, and puts every verdict behind this guard.
+`ctx` is the `DecisionContext` ([FTR-028](/p/kanbanr/feature/FTR-028)): the project's `decisions.yaml` (mode and delegations), the
+project, the route with its body, the front end's own origin label and the time. Without it every
+verdict is the person's, and Claude is refused all of them: that is the hook's view, which reads no
+board. With it, the guard applies the table below (`decisions::authorize`, a private helper of the
+guard, not a second entry point).
 
-It is honest labelling, not authentication ([ADR-0001](/p/kanbanr/docs/file/decisions/0001-no-accounts.md)); the
-write guard below stays the boundary for the monitor.
+- **The hook** asks it, with no context, for the command a Claude session runs (the PreToolUse guard),
+  and keeps its message's page address. It is the early, friendly refusal. It also refuses the
+  commands, file edits and monitor-token use that would get around the guard: `decisions mode`,
+  `grant` and `review`; unsetting `CLAUDECODE` or `KANBANR_CALLER`; any use of the monitor's page
+  token; any write to `decisions.yaml`. An agent under a scope is refused `--under`: only the
+  coordinator acts under a delegation.
+- **The write path is the authority.** `write::apply_as` asks it with the context, for every verdict
+  route and every person-only route, under the board's write lock. A revoke and a delegated verdict
+  are therefore ordered, and a verdict that loses to a revoke is refused. A manual test's result is
+  refused to Claude through the tests route and through `batch`; a `batch` carries no delegation, so
+  each approval in it is judged as a direct one.
+- **The manual test refusal** (DEF-040) is a case in the guard: never Claude's, in any mode, and no
+  delegation covers it.
+- **Verdict routes.** `origin::is_verdict_route` names the verdict routes, the two prepared answer
+  routes, `POST /projects/{p}/gate-results` and the person-only decisions routes;
+  `origin::stamps_origin` adds `POST .../prepared`, whose body is stamped but is not a verdict.
+
+**Who may take what**
+
+| Origin | `monitor` mode | `delegated` mode |
+|---|---|---|
+| monitor | allowed | allowed |
+| terminal | allowed | allowed |
+| conversation, no `--under` | refused | refused; the message names a delegation that covers it, if any |
+| conversation, `--under DLG-n` | refused ("not in delegated mode") | allowed if DLG-n covers it; recorded as `delegated`, by `Claude` |
+| terminal or monitor, with `--under` | refused ("`--under` is Claude's") | refused, the same |
+
+`conversation` mode is not built ([FTR-035](/p/kanbanr/feature/FTR-035)); setting it is refused.
+
+The **person-only routes** are the mode, a grant, a review, and the answer to a prepared record
+(confirm, reject). They accept the monitor and the terminal in every mode, so the person cannot lock
+themselves out, and refuse Claude always. A delegation covers an item verdict only while it is
+granted, not ended or revoked, and the verdict, the item's status, code, kind and milestone all match
+its non-empty selectors.
+
+**From proposal to review**
+
+1. **Propose.** Claude (or setup, with `decisions defaults`) records a delegation. It is inert. The
+   defaults cover forward moves only: a delegation's `steps` are the statuses with a move into a
+   later status whose gate asks for the sign-off, and a move back into the gate is left out (decided
+   by the maintainer, 13 Nov 2026).
+2. **Grant.** The person grants it on the Review page or in their own terminal, with the `rev` they
+   saw. Only a grant that kanbanr wrote in a committed file is honoured.
+3. **Take under it.** Claude runs `approve`, `ratify` or `signoff` with `--under DLG-n`. The guard
+   checks the delegation; the write path then rewrites the body (`origin: delegated`, `by: Claude`,
+   `delegation: DLG-n`) before dispatch and adds the commit trailers.
+4. **Keep or undo.** The decision is on the Review page's list of delegated decisions. Keeping records
+   a review. Undoing runs the existing withdrawal as the person, with the reason "undone on review of
+   a delegated decision", then records the review, both in one commit.
+
+**When an item has moved back.** Claude asks the person before deciding or changing anything for an
+item that has moved to an earlier stage, even when a delegation would cover it. This is the skill's
+rule, not a check in the guard: the default delegations do not name the step a back-move leaves
+from, so they do not cover it, but a wider delegation the person grants can.
+
+**Switching mode.** Setting the mode appends to `modes` and answers with everything waiting for a
+decision, each with its place: `monitor` (with the Review page address), or `delegated` (with the
+delegation that covers it). A repeat of the standing mode records nothing and still lists them.
+
+**What this guarantees, and what it does not.** Claude runs the CLI as the same operating-system user
+as the person, and can read every file they can. kanbanr has no accounts
+([ADR-0001](/p/kanbanr/docs/file/decisions/0001-no-accounts.md)); the origin is an honest label, not
+authentication.
+
+- Warned, never blocked: `kanbanr release promote --plan` lists each delegated decision on an item
+  planned into the release that is not yet kept or undone, and the Releases page shows the same
+  lines beside its promote button (`releases::delegated_waiting`, run when the plan is worked out).
+  The promotion still goes ahead. Nothing is listed when the decisions file cannot be read.
+- Guaranteed: no kanbanr command or route run from a Claude session can change the mode, grant a
+  delegation or review a decision, whatever front end it uses. A delegated verdict is always recorded
+  as `delegated`, names its delegation and is listed for review.
+- Guarded by the hooks, when installed: unsetting `CLAUDECODE`, editing `decisions.yaml`, and using
+  the monitor's page token with a tool such as `curl`. These are scans of the command's words
+  ([ADR-0004](/p/kanbanr/docs/file/decisions/0004-a-guardrail-that-cannot-run-steps-aside.md)).
+- Detected afterwards: `--under` from a terminal origin is refused as a sign the environment was
+  altered; a grant kanbanr did not write is not honoured; every delegated decision waits for review.
+- Not guaranteed: that a `terminal` verdict was typed by the person, or that a process running as the
+  same user never forges a commit. This keeps Claude to its delegations by kanbanr's own commands and
+  hooks and makes each departure visible. It is not a security boundary against a hostile process.
+
+Why: [ADR-0019](/p/kanbanr/docs/file/decisions/0019-decisions-are-taken-where-the-project-ch.md), which amends [ADR-0016](/p/kanbanr/docs/file/decisions/0016-verdicts-are-taken-on-the-monitor-never.md). The write guard below stays the boundary for the monitor.
 
 ## How a board file is written
 
@@ -395,3 +507,4 @@ flowchart TD
   [ADR-0017](/p/kanbanr/docs/file/decisions/0017-shipping-is-recorded-as-the-user-s-confi.md)).
 
 Item: [DEF-043](/p/kanbanr/feature/DEF-043). The checks are in [Process as configuration](/p/kanbanr/docs/file/design/process-as-configuration.md); the keys in [Data model](/p/kanbanr/docs/file/design/data-model.md).
+

@@ -108,6 +108,12 @@ flowchart LR
 
 The rules are in [Process as configuration](/p/kanbanr/docs/file/design/process-as-configuration.md).
 
+**Texts to check are Claude's** ([DEF-039](/p/kanbanr/feature/DEF-039)). When the drift check flags texts
+that name what the item changed, Claude settles each one with a `text-check` prepared record. The
+Review entry and `kanbanr check` list only the texts still left, and say Claude settles them; the
+sign-off button is offered once none is left, and what Claude settled shows collapsed as "Checked by
+Claude (N)". Signing records those settlements in the sign-off's `checked` list.
+
 ## How drift between the code and its texts is found
 
 When an item's code changes, the texts that describe it may no longer be right
@@ -325,6 +331,7 @@ flowchart TD
 
 Items: [DEF-026](/p/kanbanr/feature/DEF-026), [DEF-027](/p/kanbanr/feature/DEF-027). Why a guard
 steps aside when it cannot tell: [ADR-0004](/p/kanbanr/docs/file/decisions/0004-a-guardrail-that-cannot-run-steps-aside.md).
+
 
 
 

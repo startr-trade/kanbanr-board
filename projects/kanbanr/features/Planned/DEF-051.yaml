@@ -12,7 +12,32 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks:
+  - key: T1
+    text: "B1: Delete helper and constant"
+    state: NotStarted
+  - key: T2
+    text: "B2: Candidates"
+    state: NotStarted
+  - key: T3
+    text: "B3: Routes"
+    state: NotStarted
+  - key: T4
+    text: "B4: CLI"
+    state: NotStarted
+  - key: T5
+    text: "B5: Record the agent branch"
+    state: NotStarted
+  - key: T6
+    text: "B6: Revoke deletes it"
+    state: NotStarted
+  - key: T7
+    text: "B7: Skill, docs, changelog"
+    state: NotStarted
+  created_at: 2026-11-13T15:10:12.232919159Z
 definition:
   statement: Merged and finished-agent branches cleaned up after one confirmation, for the person closing a sprint, so that leftovers take one answer, not one per branch
   goals:
@@ -66,4 +91,4 @@ definition:
     rev: 47c1fe3079f65899
     status: Planned
 created_at: 2026-11-13T14:58:05.120618538Z
-updated_at: 2026-11-13T15:10:12.039636354Z
+updated_at: 2026-11-13T15:10:12.232950172Z

@@ -12,5 +12,31 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Guides that recommend agile for a new project and say how a patch release starts, for a developer choosing a process with Claude, so that the default follows the walkthrough evidence and patches hold no surprise
+  goals:
+  - G-5
+  zachman:
+    what: The guides index, the setup interview recommendation, the release guides
+    how: Agile is the recommended first option with the SPK-002 report linked; a patch starting at candidate is stated in each release guide
+    where: docs/src/guides, docs/src/using, skill/kanbanr/SKILL.md
+    when: At setup and when releasing a patch
+    who: A developer setting up or releasing
+    why: SPK-002 recommendation (reading A, 13 Nov 2026) and finding R6
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a project is set up, THE SYSTEM SHALL recommend agile as the first process option and link the walkthrough report (skill and guides)
+    tests:
+    - name: SkillTests.the_skill_recommends_agile_first
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL say in each release guide that a patch release starts at candidate when it is created
+    tests:
+    - name: ExampleTests.every_release_guide_says_a_patch_starts_as_a_candidate
+      kind: unit
+      state: planned
 created_at: 2026-11-13T14:58:05.793212323Z
-updated_at: 2026-11-13T14:58:05.864517184Z
+updated_at: 2026-11-13T14:58:06.052451424Z

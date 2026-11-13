@@ -349,12 +349,49 @@ flowchart TD
 Items: [DEF-026](/p/kanbanr/feature/DEF-026), [DEF-027](/p/kanbanr/feature/DEF-027). Why a guard
 steps aside when it cannot tell: [ADR-0004](/p/kanbanr/docs/file/decisions/0004-a-guardrail-that-cannot-run-steps-aside.md).
 
+## When a Claude override is ratified, and what the cut does with untested work ([DEF-043](/p/kanbanr/feature/DEF-043))
 
+A move past a gate with `--override` is Claude's to make and the person's to answer. Until they
+do, the board shows it and the release waits.
 
+```mermaid
+flowchart TD
+  M["move with --override"] --> O["front end stamps origin<br/>on the move and batch routes"]
+  O --> H["Transition: override, origin"]
+  H --> Q{"origin conversation or delegated,<br/>no ratified event after it?"}
+  Q -->|no| N["nothing to ask<br/>(person's own, or no origin)"]
+  Q -->|yes| P["open override"]
+  P --> R["Review page asks;<br/>bypass gap 'override not ratified'"]
+  P --> S["ship_to refuses:<br/>cut preview 'does not ship',<br/>Promote to main waits"]
+  R -->|"person ratifies"| C["ratified event closes it"]
+  C --> N
+  U["release cut"] --> L{"a shipping requirement<br/>with tests, none green?"}
+  L -->|no| K["cut"]
+  L -->|yes| A{"person accepts exactly<br/>that list?"}
+  A -->|no| X["refused: names the list"]
+  A -->|yes| K
+  K --> Z["StageChange.accepted_untested;<br/>notes: Not verified in this release"]
+```
 
+- **The origin is stamped, not asked.** `origin::from_body` names where a move came from, as for a
+  verdict. The move and batch routes now take it, and `move_feature_gated_as` writes it on the
+  history entry only when there is an override.
+- **Open means unanswered.** `readiness::open_overrides` lists the entries with an override reason
+  and origin `conversation` or `delegated`, made after the newest approval event whose verdict is
+  `ratified`. An entry with no origin is never open, so an older board gains no queue. The
+  person's own override from the terminal or the monitor is their decision already.
+- **It is asked and it holds.** The Review queue entry gains `overrides` and reads as unratified
+  while any is open, even on an item that is live or finished. The `bypass` check gives a gap for
+  each, on an agreed item (an unagreed one is asked by "started without approval"). `ship_to` refuses
+  an item with one, so the cut preview and the plan's finished and merged checks hold the release.
+  Ratifying closes them all and the item ships.
+- **The cut asks about untested work.** `releases::untested` lists what ships with tests and none
+  green. The plan's `untested_accepted` holds until the person accepts exactly that list, and
+  `cut_as` refuses otherwise. Tests that wait for a stage after the cut are not on it. The
+  acceptance goes on the `StageChange` and the notes. Earlier stages hold on `later_tests_green`
+  instead, for tests checked there or before.
+- **Verdicts stay the person's.** The acceptance is part of the person's cut, so no decision record
+  changes ([ADR-0016](/p/kanbanr/docs/file/decisions/0016-verdicts-are-taken-on-the-monitor-never.md),
+  [ADR-0017](/p/kanbanr/docs/file/decisions/0017-shipping-is-recorded-as-the-user-s-confi.md)).
 
-
-
-
-
-
+Item: [DEF-043](/p/kanbanr/feature/DEF-043). The checks are in [Process as configuration](/p/kanbanr/docs/file/design/process-as-configuration.md); the keys in [Data model](/p/kanbanr/docs/file/design/data-model.md).

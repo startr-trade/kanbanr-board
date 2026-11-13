@@ -12,5 +12,32 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A monitor that shows the kanbanr it runs and warns when the board was written by a newer kanbanr, for the person taking decisions on it, so that no decision is taken under rules older than the ones the work was built for
+  goals:
+  - G-6
+  - G-3
+  zachman:
+    what: The monitor's own version and commit, and the newest kanbanr that wrote the board
+    how: The meta route carries the running version and commit; the page header shows them; when the board's recorded writer version is newer, a warning names both
+    where: kanbanr-server meta route, kanbanr-core board metadata, web/src (header)
+    when: Every page load
+    who: The person on the monitor
+    why: On 13 Nov 2026 a 0.5.0 monitor took sign-offs that the newer rules on the sprint line would have held
+  requirements:
+  - id: R-1
+    kind: functional
+    text: THE SYSTEM SHALL show on every monitor page the kanbanr version and commit the monitor runs
+    tests:
+    - name: "web check: the header shows the running version and commit"
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN the board was last written by a newer kanbanr than the monitor runs, THE SYSTEM SHALL show a warning naming both versions
+    tests:
+    - name: "server: the meta route reports a newer writer than the running monitor"
+      kind: integration
+      state: planned
 created_at: 2026-11-13T09:06:34.247149379Z
-updated_at: 2026-11-13T09:06:34.247149379Z
+updated_at: 2026-11-13T09:06:34.429204194Z

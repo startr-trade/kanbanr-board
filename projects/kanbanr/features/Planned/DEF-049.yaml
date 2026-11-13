@@ -12,5 +12,32 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A release that reads as shipped only once the workflow its tag started has passed, for the person releasing, so that the board never claims a release is out when its publishing failed
+  goals:
+  - G-6
+  - G-2
+  zachman:
+    what: A release state between the cut and shipped, and the tag workflow result that ends it
+    how: The cut leaves a release tagged; a recorded passed result for the tag workflow ships it; a failed one keeps it tagged and names the patch path
+    where: kanbanr-core releases and gates, the Releases page, item pages, the skill
+    when: From the cut until the tag workflow result is recorded
+    who: The person, who confirms the result; Claude, who prepares it
+    why: "SPK-002 TOGAF run: v0.1.0 read as shipped while its release workflow had failed (sev1)"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a release is cut, THE SYSTEM SHALL show it as tagged, not shipped, until a passed result is recorded for the workflow its tag started
+    tests:
+    - name: "releases: a cut release reads as tagged until its tag workflow passes"
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: IF the tag workflow result is recorded as failed, THEN THE SYSTEM SHALL keep the release tagged and name the patch release as the way on
+    tests:
+    - name: "releases: a failed tag workflow keeps the release tagged and names a patch"
+      kind: unit
+      state: planned
 created_at: 2026-11-13T14:58:03.63688479Z
-updated_at: 2026-11-13T14:58:03.712855192Z
+updated_at: 2026-11-13T14:58:03.896992875Z

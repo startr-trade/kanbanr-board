@@ -1710,3 +1710,18 @@
   note: v0.6.0 wave 2 build DOC-008
   worktree: .claude/worktrees/doc-008
   claimed_at: 2026-11-13T06:51:39.024461297Z
+- id: SC-102
+  role: build
+  item: DEF-043
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-043-checks-that-need-a-push-block-promote-to
+  base: 90f236ea325542f2990293897c11410b66c08ee7
+  issued_by: Venkatraman B
+  issued_at: 2026-11-13T08:30:13.452220465Z
+  expires_at: 2026-11-13T16:30:13.452220465Z
+  note: merge sprint/SP-002 into DEF-043
+  worktree: .claude/worktrees/def-043
+  claimed_at: 2026-11-13T08:30:13.452220465Z

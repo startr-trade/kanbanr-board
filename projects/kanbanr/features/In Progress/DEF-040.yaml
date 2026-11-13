@@ -65,7 +65,8 @@ definition:
     tests:
     - name: web::manual_tests
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 00869fd7a805b6f5eb6f359e476c5729342d8475
     - name: manual::tests::waiting_lists_manual_tests_not_green_with_their_requirement
       kind: unit
       state: green
@@ -133,4 +134,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-11T12:28:03.622634765Z
-updated_at: 2026-11-13T05:27:36.134410042Z
+updated_at: 2026-11-13T05:36:07.327981714Z

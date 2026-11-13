@@ -78,7 +78,8 @@ definition:
       state: planned
     - name: PipelineTests.every_release_path_records_ci_before_the_cut
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 3a21b458cd8854c6b982efa4b0270073f64c7fba
     - name: SkillTests.the_skill_hands_no_write_command_for_a_decision
       kind: unit
       state: planned
@@ -127,4 +128,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-11T12:28:04.289964726Z
-updated_at: 2026-11-13T06:52:40.004551633Z
+updated_at: 2026-11-13T06:53:11.654466213Z

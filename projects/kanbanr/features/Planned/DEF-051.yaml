@@ -30,14 +30,29 @@ definition:
     kind: functional
     text: WHEN a sprint closes, THE SYSTEM SHALL list merged item branches and finished agents branches and delete them locally after one confirmation, and SHALL never delete an unmerged branch or touch the remote
     tests:
-    - name: "local_mode: git tidy deletes merged branches after one confirmation and keeps unmerged ones"
+    - name: local_mode::git_tidy_deletes_merged_branches_after_one_confirmation_and_keeps_unmerged_ones
+      kind: integration
+      state: planned
+    - name: gitdrift::tests::tidy_lists_finished_merged_item_branches_and_merged_agent_branches_only
+      kind: unit
+      state: planned
+    - name: coderepo::tests::delete_merged_branch_refuses_an_unmerged_or_checked_out_branch
+      kind: unit
+      state: planned
+    - name: local_mode::sprint_close_says_when_merged_branches_can_go
       kind: integration
       state: planned
   - id: R-2
     kind: functional
     text: WHEN a build scope is revoked and its agent branch is merged, THE SYSTEM SHALL delete that branch
     tests:
-    - name: "agentscope: revoking a scope deletes its merged agent branch"
+    - name: agentscope::tests::revoking_a_scope_deletes_its_merged_agent_branch
+      kind: unit
+      state: planned
+    - name: agentscope::tests::revoking_a_scope_keeps_an_unmerged_agent_branch
+      kind: unit
+      state: planned
+    - name: agentscope::tests::claim_records_the_agent_branch_only_for_a_worktree_agent_name
       kind: unit
       state: planned
   approval:
@@ -51,4 +66,4 @@ definition:
     rev: 47c1fe3079f65899
     status: Planned
 created_at: 2026-11-13T14:58:05.120618538Z
-updated_at: 2026-11-13T15:00:06.481048154Z
+updated_at: 2026-11-13T15:10:11.872675099Z

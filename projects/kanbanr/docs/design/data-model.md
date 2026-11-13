@@ -19,6 +19,7 @@ Everything is human-readable files under `data/projects/<name>/`:
 | `gates/<name>/<time>-<sha7>.yaml` | one recorded gate result (a CI verdict on a commit), a new file per run and never rewritten ([FTR-002](/p/kanbanr/feature/FTR-002)); it records its `origin` ([FTR-034](/p/kanbanr/feature/FTR-034)) |
 | `prepared/<id>.yaml`, `prepared/<id>.resolved.yaml` | a prepared record, and the person's answer to it; two files, each written once ([FTR-034](/p/kanbanr/feature/FTR-034)) |
 | `manual/<time>-<CODE>-<R-n>.yaml` | one manual test result: who checked it, when, from where (`monitor` or `terminal`), the commit it was checked at and any note; a new file per result and never rewritten, beside the test's state on the item ([DEF-040](/p/kanbanr/feature/DEF-040)) |
+| `decisions.yaml` | where the project's decisions are taken (`monitor` or `delegated`), the delegations the person granted, and the person's review of each decision taken under one; appended to, never rewritten ([FTR-028](/p/kanbanr/feature/FTR-028)) |
 
 The full tree, with the optional side files, is in the book's on-disk layout reference.
 
@@ -54,6 +55,17 @@ settlements, so the person signs with nothing to fill in. A `checked` entry now 
 `why` and `prepared` (the record's id); each is optional, so older entries read as before. A
 settlement stops covering a flag when a newer commit names the same text. A person can still send
 `checked` with the request from their own terminal.
+
+**The sign-off remembers the code it was given for** ([DEF-046](/p/kanbanr/feature/DEF-046)). A
+`docs-folded` sign-off given with the code repository carries `branch_heads`: a map from each of the
+item's branch names to its full tip sha at signing. It is written only when it has entries and is
+absent from a record an older kanbanr wrote or one given without the repository. A later commit on any
+of those branches lapses the sign-off; a record without the field is never judged by branches
+([ADR-0005](/p/kanbanr/docs/file/decisions/0005-reading-a-board-never-rewrites-it.md)). It is known
+to the struct, so an older kanbanr keeps it in `extra` and writes it back. The Review entry gains
+`signoff_lapsed`, the sentence naming the branch, derived and never stored. The pin extends the idea in
+[ADR-0015](/p/kanbanr/docs/file/decisions/0015-a-verdict-pins-what-it-covered-growth-wa.md) to the
+branch. The rule is in [Data flow](/p/kanbanr/docs/file/design/data-flow.md).
 
 ## What a verdict covers
 
@@ -103,7 +115,7 @@ was at the keyboard, because kanbanr has no accounts
   front matter beside `deciders` and `decided`. Each is written only when not empty.
 - **Four values, kept as a string.** `monitor` (a click on the monitor, stamped by its server, never
   taken from the request), `conversation` (the CLI, when `CLAUDECODE` is set and not empty),
-  `terminal` (the CLI otherwise) and `delegated` (reserved; nothing writes it in 0.6.0). The string is
+  `terminal` (the CLI otherwise) and `delegated` (Claude, under a delegation the person granted; see [Decisions and delegations](#decisions-and-delegations)). The string is
   not parsed into an enum, so a value a newer kanbanr writes is read and written back unchanged.
 - **Absent means unknown.** A record written before 0.6.0 has no `origin`, is not back-filled, and
   reads as "unknown". `--json` is the record itself, so no derived "unknown" is added. `feature show`
@@ -124,6 +136,60 @@ was at the keyboard, because kanbanr has no accounts
   `extra` that every other record has; a kanbanr older than 0.6.0 that rewrites `releases.yaml` drops
   `origin` from stage changes.
 
+
+## Decisions and delegations
+
+A project chooses where its decisions are taken, and may let Claude take some of them for a time
+([FTR-028](/p/kanbanr/feature/FTR-028), [ADR-0019](/p/kanbanr/docs/file/decisions/0019-decisions-are-taken-where-the-project-ch.md)). The choice lives in one file, `projects/<id>/decisions.yaml`. No file means `monitor`.
+
+- **Three lists, only appended to.** Nothing is deleted or edited. Every entry keeps `by`, `at` and
+  `origin` (`monitor` or `terminal`: the person's own front ends).
+  - `modes`: the history. The mode is the last entry's, `monitor` when the list is empty. Two values
+    can be recorded: `monitor` and `delegated`. `conversation` is not built ([FTR-035](/p/kanbanr/feature/FTR-035)), and setting it
+    is refused.
+  - `delegations`: `id` (`DLG-001`, in order), `verdicts` (`approve`, `ratify` or `signoff:<name>`),
+    `steps`, `items`, `kinds`, `milestone`, `all`, `until`, `note`, and three stamps: `proposed`,
+    `granted` (with the `rev` it pinned) and `revoked` (with a reason). A stamp is absent until it
+    happens. An empty selector means any. `steps` are the statuses the item is in when the verdict is
+    taken; for a sign-off, every status with a move into a later status whose gate asks for it (the
+    default delegations list only these forward moves, 13 Nov 2026). An item with
+    no kind counts as a `feature`.
+  - `reviews`: the person's answer to a delegated decision, `kept` or `undone`, with `by`, `at`,
+    `origin` and a reason. A decision is named `<CODE>/<approve|ratify|signoff>/<name or ->/<time of
+    the record>`.
+- **A grant is pinned.** A delegation's `rev` is a hash of its verdicts, steps, items, kinds,
+  milestone, end and note. A grant must carry the `rev` the person saw, so a changed proposal cannot
+  be granted by mistake. A granted delegation is never edited: a wider or longer one is a new
+  proposal.
+- **Limits.** A delegation names items, kinds or a milestone, or says `all: true`. It has an end,
+  later than now and at most 90 days ahead (14 by default). It can name only `approve`, `ratify` and
+  sign-offs some gate of the project asks for. Release verdicts, withdrawals, ADR verdicts and the
+  decisions routes can never be delegated.
+- **Items that moved back.** A delegation holds no state for them. The skill tells Claude to ask the
+  person before deciding or changing anything for an item that has moved to an earlier stage.
+- **A warning, not a field.** A release plan lists each `delegated` record on an item planned into
+  the release that has no `reviews` entry yet. Nothing is stored for it; it is worked out when the
+  plan is read.
+- **State is derived.** A delegation reads as `proposed`, `granted`, `ended` (its end has passed) or
+  `revoked`. Switching the mode back to `monitor` suspends every delegation without touching it.
+- **The records name their delegation.** An `approvals` event, a standing `approval` and a `signoffs`
+  entry gain an optional `delegation` (`DLG-001`), written only when the record's `origin` is
+  `delegated`. Its `by` is `Claude`. The commit also carries `Kanbanr-Origin: delegated` and
+  `Kanbanr-Delegation: DLG-001` trailers.
+- **A grant must have gone through kanbanr.** A delegation is honoured only when `decisions.yaml` has
+  no uncommitted change and the first commit showing it granted carries a `Kanbanr-Origin` trailer of
+  `monitor` or `terminal`. A grant written into the file by hand is not honoured; the Review page
+  shows it as not granted through kanbanr. This catches a careless edit. It does not stop a process
+  running as the same user from writing a commit with that trailer: kanbanr has no accounts
+  ([ADR-0001](/p/kanbanr/docs/file/decisions/0001-no-accounts.md)).
+- **A file that does not parse** is never rewritten
+  ([ADR-0005](/p/kanbanr/docs/file/decisions/0005-reading-a-board-never-rewrites-it.md)). Decisions
+  that need it (a delegated verdict, the mode, a grant, a review) are refused with the parse error.
+  Ordinary verdicts are judged as `monitor` mode.
+- **Old boards load unchanged.** The file is new, so an older kanbanr never reads it. The `delegation`
+  field rides in `extra` on an older kanbanr, which writes it back. An older kanbanr on a delegated
+  board behaves as `monitor`, which refuses Claude more, not less. Every struct keeps keys it does not
+  know through `extra`.
 
 ## Manual test results
 
@@ -241,3 +307,4 @@ for the others.
 
 A kanbanr older than this keeps the three keys through `extra` and writes them back, but would not
 apply them. Read with the flow in [Data flow](/p/kanbanr/docs/file/design/data-flow.md).
+

@@ -1806,3 +1806,16 @@
   revoked_at: 2026-11-13T14:13:53.675758848Z
   revoked_by: Venkatraman B
   revoked_reason: merged
+- id: SC-107
+  role: build
+  item: DEF-052
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-052-the-v0-6-0-release-gate-fails-on-test-se
+  base: 199bc9cf2b38719f3101eadbce80b3c8c23437f6
+  issued_by: Venkatraman B
+  issued_at: 2026-11-13T18:29:10.349265487Z
+  expires_at: 2026-11-14T18:29:10.349265487Z
+  note: Q1 view_daemon setups; Q2 ci_local.py classification and vars stand-in

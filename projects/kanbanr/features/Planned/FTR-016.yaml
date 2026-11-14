@@ -32,6 +32,9 @@ todo_lists:
   - key: T5
     text: "T5: web/src/types.ts (DocViews, DocViewBlock, BlockView, KatalogrState, PositionRef), web/src/api.ts (getDocViews(id, path), getKatalogr(id)), web/src/docViews.ts (pure: caption, saidFor, pairBlocks, webViewFor), web/src/…"
     state: NotStarted
+  - key: T6
+    text: "T6: katalogr/snapshot.rs, releases.rs (Release.snapshot, Promoted.snapshot; in promote_with, inside if w.plan.cut right after tag_release succeeds, the call to snapshot_at_tag with the reloaded tag_commit, then the record…"
+    state: NotStarted
   created_at: 2026-11-14T19:40:21.20502981Z
 definition:
   statement: An optional link to katalogr, for the person and Claude reading a project's docs, so that generated system views are drawn from the code index at the current position and kept per release, while kanbanr works fully without one
@@ -190,4 +193,4 @@ definition:
   - design/data-flow.md
   - decisions/0014-code-intelligence-is-linked-by-a-contrac.md
 created_at: 2026-11-03T14:27:48.243604913Z
-updated_at: 2026-11-14T19:40:22.200707128Z
+updated_at: 2026-11-14T19:40:22.450297514Z

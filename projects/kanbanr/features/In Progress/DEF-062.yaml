@@ -22,7 +22,8 @@ todo_lists:
     changed_at: 2026-11-14T14:29:22.809198807Z
   - key: T2
     text: The fix branch's CI run is green on Linux, macOS and Windows (the person pushes the branch and starts it)
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-14T14:29:31.418741785Z
   created_at: 2026-11-14T14:23:34.911604983Z
 definition:
   statement: Tests and a board watcher that hold on macOS and Windows as on Linux, for the maintainer releasing kanbanr, so that CI on main passes on every system
@@ -84,4 +85,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T14:21:32.608895235Z
-updated_at: 2026-11-14T14:29:31.310092736Z
+updated_at: 2026-11-14T14:29:31.419037555Z

@@ -13,7 +13,11 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks: []
+  created_at: 2026-11-14T19:40:32.570480795Z
 definition:
   statement: A pipeline that follows the shared Rust CI practices — the same checks locally as in CI, test tiers, cache, timeout and build-environment settings, one pinned toolchain, Windows-safe paths — for the maintainer, so that a push is judged in less runner time and disk, a hung test fails within the hour, and a unix-only API or a verbatim Windows path is caught before it costs a run on the hosted runners
   goals:
@@ -124,4 +128,4 @@ definition:
   - design/pipeline.md
   - design/overview.md
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-14T19:40:31.979745647Z
+updated_at: 2026-11-14T19:40:32.570484944Z

@@ -23,6 +23,9 @@ todo_lists:
   - key: T2
     text: "T2: api/crates/kanbanr-core/src/catalog.rs (new), presets/catalog.yaml (new), lib.rs: Level, SourceKind, Source, Row, Catalog, QUESTIONS, PERSPECTIVES, GENERATORS, PROTECTIONS, starter, parse, problems, load, save, init,…"
     state: NotStarted
+  - key: T3
+    text: "T3: catalog.rs: SourceState, ProtectionStatus, RowStatus, Cell, CatalogStatus, status, views_changed; the source-state rules, the protection table, the gap rule, fixed read order, docs_read. Tests catalog::tests::status_i…"
+    state: NotStarted
   created_at: 2026-11-14T19:40:15.496492735Z
 definition:
   statement: A content catalog and the project's facts, for the developer and Claude setting up and keeping a project's system view, so that what the project must document is a checked list by question and perspective, derived from what the project is, rather than a notation chosen by habit
@@ -164,4 +167,4 @@ definition:
   - design/data-model.md
   - design/overview.md
 created_at: 2026-11-03T14:27:48.243344775Z
-updated_at: 2026-11-14T19:40:16.077877288Z
+updated_at: 2026-11-14T19:40:16.402075361Z

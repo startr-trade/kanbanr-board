@@ -1894,3 +1894,18 @@
   revoked_at: 2026-11-14T11:09:04.563243182Z
   revoked_by: Venkatraman B
   revoked_reason: reissued bound to the worktree
+- id: SC-112
+  role: build
+  item: DOC-001
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DOC-001-a-guide-to-running-a-togaf-sprint-and-re
+  base: 1389289b635b380905344cfc17b651630cf841fe
+  issued_by: Venkatraman B
+  issued_at: 2026-11-14T11:09:04.601792586Z
+  expires_at: 2026-11-15T11:09:04.601792586Z
+  note: "guide: auto mode needs a permission rule for a delegated sign-off (short check, 14 Nov)"
+  worktree: .claude/worktrees/doc-001-guide
+  claimed_at: 2026-11-14T11:09:04.601792586Z

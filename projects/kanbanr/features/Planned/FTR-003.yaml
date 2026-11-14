@@ -39,6 +39,9 @@ todo_lists:
   - key: T7
     text: "T7: src/position.rs: position::tests::read_position_10k_files_within_budget (budget from SPK-001's result; asserts budget × 2 when the recorded load average is above 4), position::tests::view_id_under_100_microseconds (R-…"
     state: NotStarted
+  - key: T8
+    text: "T8: Remove examples/spike_view.rs and tools/spike/view-at-a-position.sh (keep views::proof and its test); api/crates/kanbanr-cli/tests/local_mode.rs: cli_position_and_view_docs_repeat_at_main_a_branch_and_uncommitted (R-8…"
+    state: NotStarted
   created_at: 2026-11-14T19:40:11.305027196Z
 definition:
   statement: A position (a commit plus a hash of uncommitted changes) and a view ID that kanbanr computes byte-identically with katalogr, for the person and the two tools so that a view answered by either can be compared, repeated and trusted at any position
@@ -217,4 +220,4 @@ definition:
   - design/data-model.md
   - decisions/0014-code-intelligence-is-linked-by-a-contrac.md
 created_at: 2026-11-03T14:27:48.243275136Z
-updated_at: 2026-11-14T19:40:13.217963789Z
+updated_at: 2026-11-14T19:40:13.413298336Z

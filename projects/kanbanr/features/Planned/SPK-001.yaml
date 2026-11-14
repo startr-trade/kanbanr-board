@@ -38,6 +38,9 @@ todo_lists:
   - key: T7
     text: "T7: src/position.rs: position::tests::read_position_10k_files_is_measured (R-6), printing the median milliseconds and the load average; also time one read of this repository and note both in the result doc. Depends on T2."
     state: NotStarted
+  - key: T8
+    text: "T8: Board doc notes/SPK-001-view-at-a-position.md (written with kanbanr doc), sections: what was built, the proof transcript (T6's output), the numbers (T7), the shared-file outcome, the line-ending case, the submodule ga…"
+    state: NotStarted
   created_at: 2026-11-14T19:40:35.590727205Z
 definition:
   statement: A proof that one view is exact at any position (main, a branch, uncommitted), with the same view ID on repeat runs, for the maintainer and FTR-003 so that the system-view milestone rests on a reading of git that has been shown to match katalogr byte for byte
@@ -149,4 +152,4 @@ definition:
   - notes/SPK-001-view-at-a-position.md
   - decisions/0014-code-intelligence-is-linked-by-a-contrac.md
 created_at: 2026-11-03T14:27:48.243235058Z
-updated_at: 2026-11-14T19:40:37.222893229Z
+updated_at: 2026-11-14T19:40:37.418703382Z

@@ -1,0 +1,16 @@
+id: 20261114T182630Z-manual-test
+kind: manual-test
+subject:
+  item: SPK-002
+  requirement: R-1
+  test: "manual: setup.log names the sprint/SP-002 tip as kanbanr --version's commit, and a run session's which kanbanr and loaded skill are the v0.6.0 ones"
+fields:
+  state: green
+  note: setup.log names 7e4a48c01da9, sprint/SP-002's tip from 11 Nov 09:05 to 12 Nov 15:58; both run transcripts print kanbanr 0.5.1 (7e4a48c01da9) and load the skill from the run's own claude-config/skills/kanbanr, whose 10 files are blob-identical to skill/kanbanr at 7e4a48c
+  checked_rev: 7e4a48c01da9a85b5538614b8873ce307ba9ea7d
+sources:
+- label: "raw files checked 14 Nov 2026: setup.log lines 1-2, both run transcripts lines 30 and 47, git reflog of sprint/SP-002"
+by: Claude
+origin: conversation
+at: 2026-11-14T18:26:30.492958556Z
+rev: 7e4a48c01da9a85b5538614b8873ce307ba9ea7d

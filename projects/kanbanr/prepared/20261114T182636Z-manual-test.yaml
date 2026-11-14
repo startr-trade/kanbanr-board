@@ -1,0 +1,16 @@
+id: 20261114T182636Z-manual-test
+kind: manual-test
+subject:
+  item: SPK-002
+  requirement: R-6
+  test: "manual: every finding the report marks as a defect links an item on the board or gives the reason it was not filed"
+fields:
+  state: green
+  note: each links DEF-038 to DEF-045, DOC-008, FTR-033, FTR-034, or the proposals filed as DEF-049 and DEF-050 (report lines 191-192); F14-F16 give the reason none was filed; every linked item exists
+  checked_rev: 7e4a48c01da9a85b5538614b8873ce307ba9ea7d
+sources:
+- label: report findings F1-F16 checked against the board on 14 Nov 2026
+by: Claude
+origin: conversation
+at: 2026-11-14T18:26:36.572282912Z
+rev: 7e4a48c01da9a85b5538614b8873ce307ba9ea7d

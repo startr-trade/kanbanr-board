@@ -17,7 +17,10 @@ depends_on:
 todo_lists:
 - code: TL-001
   description: Build (from the Design's implementation tasks)
-  tasks: []
+  tasks:
+  - key: T1
+    text: "T1: src/position.rs, src/error.rs: PositionAnswer, ChangedPath, position_answer, Resolved, resolve_position, CoreError::PositionUnavailable (Display as the CLI text above). Tests views::tests::at_a_clean_commit_answers_fr…"
+    state: NotStarted
   created_at: 2026-11-14T19:40:11.305027196Z
 definition:
   statement: A position (a commit plus a hash of uncommitted changes) and a view ID that kanbanr computes byte-identically with katalogr, for the person and the two tools so that a view answered by either can be compared, repeated and trusted at any position
@@ -196,4 +199,4 @@ definition:
   - design/data-model.md
   - decisions/0014-code-intelligence-is-linked-by-a-contrac.md
 created_at: 2026-11-03T14:27:48.243275136Z
-updated_at: 2026-11-14T19:40:11.305029821Z
+updated_at: 2026-11-14T19:40:11.588043212Z

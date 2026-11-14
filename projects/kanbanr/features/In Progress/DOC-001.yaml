@@ -55,6 +55,9 @@ todo_lists:
   - key: T2
     text: "Delegation: setup proposes DLG-001; grant on the Review page, then set Mode to delegated and click Change"
     state: NotStarted
+  - key: T3
+    text: "Releasing: release-prepare (notes, changelog, version files) is set before the first Promote to candidate; ask Claude to configure it when the first release is planned"
+    state: NotStarted
   created_at: 2026-11-14T06:57:47.020906732Z
 definition:
   statement: A guide to running a project on TOGAF, sprints and releases by talking to Claude and deciding in the monitor, for a person adopting that combination, so that they never need to learn the commands
@@ -165,4 +168,4 @@ history:
   from: Completed
   to: In Progress
 created_at: 2026-11-03T13:03:52.039176394Z
-updated_at: 2026-11-14T06:57:47.225153498Z
+updated_at: 2026-11-14T06:57:47.319779175Z

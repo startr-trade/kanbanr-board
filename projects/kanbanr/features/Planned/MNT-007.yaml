@@ -26,6 +26,9 @@ todo_lists:
   - key: T3
     text: "T2: ci.yml, release.yml, docker/Dockerfile: the env block, timeouts, rust-cache shared-key/save-if, explicit toolchain: \"1.98.1\", FROM rust:1.98.1-slim-trixie, release concurrency group, buildx cache-from/cache-to. Makes…"
     state: NotStarted
+  - key: T4
+    text: "T3: scripts/test.sh; ci.yml Test step (taiki-e/install-action with tool: cargo-nextest, shell: bash, run: ../scripts/test.sh); Makefile test and help; api/crates/kanbanr-core/src/evidence.rs parse_results: nextest lines,…"
+    state: NotStarted
   created_at: 2026-11-14T19:40:32.570480795Z
 definition:
   statement: A pipeline that follows the shared Rust CI practices — the same checks locally as in CI, test tiers, cache, timeout and build-environment settings, one pinned toolchain, Windows-safe paths — for the maintainer, so that a push is judged in less runner time and disk, a hung test fails within the hour, and a unix-only API or a verbatim Windows path is caught before it costs a run on the hosted runners
@@ -137,4 +140,4 @@ definition:
   - design/pipeline.md
   - design/overview.md
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-14T19:40:33.264441719Z
+updated_at: 2026-11-14T19:40:33.496092389Z

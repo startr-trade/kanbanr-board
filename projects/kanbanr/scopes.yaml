@@ -1930,3 +1930,31 @@
   revoked_at: 2026-11-14T13:00:04.128367181Z
   revoked_by: Venkatraman B
   revoked_reason: DEF-059 merged
+- id: SC-114
+  role: build
+  item: DEF-062
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-062-five-v0-6-0-tests-fail-on-macos-and-wind
+  base: 97672e7b8e72424106dc9c1d5166468a877e4aa6
+  issued_by: Venkatraman B
+  issued_at: 2026-11-14T14:23:27.935603108Z
+  expires_at: 2026-11-15T14:23:27.935603108Z
+  note: macOS and Windows test fixes
+- id: SC-115
+  role: build
+  item: DEF-062
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-062-five-v0-6-0-tests-fail-on-macos-and-wind
+  base: 97672e7b8e72424106dc9c1d5166468a877e4aa6
+  issued_by: Venkatraman B
+  issued_at: 2026-11-14T14:23:31.753116315Z
+  expires_at: 2026-11-15T14:23:31.753116315Z
+  note: macOS and Windows test fixes
+  worktree: .claude/worktrees/def-062
+  claimed_at: 2026-11-14T14:23:31.753116315Z

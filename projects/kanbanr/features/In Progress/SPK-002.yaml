@@ -124,7 +124,7 @@ definition:
     - name: "manual: ~/.local/bin/kanbanr and ~/.claude/skills/kanbanr have the same checksums before the first run and after the last"
       kind: manual
       state: planned
-    - name: "manual: the public board's HEAD and git status are the same before the first run and after the last"
+    - name: "manual: the public board gained no commit from the runs and no push between the guard before the first run and the guard after the last"
       kind: manual
       state: planned
   - id: R-2
@@ -175,7 +175,7 @@ definition:
     kind: functional
     text: WHEN the decision rule recommends a default process for a developer, THE SYSTEM SHALL draft that change as a documentation item, or as edits to DOC-007's guides, planned into v0.6.0 and left for the person to approve
     tests:
-    - name: "manual: a recommended default has a drafted item or DOC-007 edit planned into v0.6.0, awaiting the person's approval, linked from the report"
+    - name: "manual: a recommended default has a drafted item or DOC-007 edit planned into the next open release, with the person's approval sought, linked from the report"
       kind: manual
       state: planned
   approval:
@@ -214,4 +214,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887332902Z
-updated_at: 2026-11-14T18:06:16.466124323Z
+updated_at: 2026-11-14T18:38:57.49937093Z

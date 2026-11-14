@@ -25,6 +25,9 @@ todo_lists:
   - key: T2
     text: "T2: Repository doc reads. repodocs.rs (new): RepoDoc, read, read_bytes, RepoTree, tree, blob_id; coderepo.rs: read_blob_bytes (with read_blob as its wrapper), ls_tree_paths. Tests, written first: repodocs::tests::a_do…"
     state: NotStarted
+  - key: T3
+    text: "T3: Record the commits. models.rs: Transition.merge_commit, FeatureItem::merge_commit; store.rs: record_merge_commit; sprints.rs: Sprint.closed_commit, close_at; gitmodel.rs: move_item records after the move (note on…"
+    state: NotStarted
   created_at: 2026-11-14T19:41:09.939575147Z
 definition:
   statement: Documentation read at a chosen position, for the person reading an item, sprint, release or main in the monitor and for doctor and sign-offs, so that the version shown, checked and signed is the one that belongs to that position
@@ -169,4 +172,4 @@ definition:
   - design/overview.md
   - design/data-flow.md
 created_at: 2026-11-03T14:27:48.243319086Z
-updated_at: 2026-11-14T19:41:10.568928573Z
+updated_at: 2026-11-14T19:41:10.852554817Z

@@ -1964,3 +1964,18 @@
   revoked_at: 2026-11-14T15:02:37.730396126Z
   revoked_by: Venkatraman B
   revoked_reason: DEF-062 merged
+- id: SC-116
+  role: build
+  item: DEF-049
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: fix/DEF-049-a-release-reads-as-shipped-before-its-ta
+  base: 6a973c690bb2a0909aae0b8e1f5a75e867cec7f1
+  issued_by: Venkatraman B
+  issued_at: 2026-11-14T18:08:36.398955527Z
+  expires_at: 2026-11-15T18:08:36.398955527Z
+  note: "Wave 1 of v0.7.0: build the Design's task list as written; design questions come back to the coordinator"
+  worktree: .claude/worktrees/def-049
+  claimed_at: 2026-11-14T18:08:36.398955527Z

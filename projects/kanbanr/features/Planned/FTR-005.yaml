@@ -20,6 +20,9 @@ todo_lists:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/facts.rs (new), lib.rs (pub mod facts;): Facts, VOCABULARY, problems, normalized, content_rev, load, save as specified; save validates, normalises, stamps set_at, writes facts.yaml through…"
     state: NotStarted
+  - key: T2
+    text: "T2: api/crates/kanbanr-core/src/catalog.rs (new), presets/catalog.yaml (new), lib.rs: Level, SourceKind, Source, Row, Catalog, QUESTIONS, PERSPECTIVES, GENERATORS, PROTECTIONS, starter, parse, problems, load, save, init,…"
+    state: NotStarted
   created_at: 2026-11-14T19:40:15.496492735Z
 definition:
   statement: A content catalog and the project's facts, for the developer and Claude setting up and keeping a project's system view, so that what the project must document is a checked list by question and perspective, derived from what the project is, rather than a notation chosen by habit
@@ -161,4 +164,4 @@ definition:
   - design/data-model.md
   - design/overview.md
 created_at: 2026-11-03T14:27:48.243344775Z
-updated_at: 2026-11-14T19:40:15.742761904Z
+updated_at: 2026-11-14T19:40:16.077877288Z

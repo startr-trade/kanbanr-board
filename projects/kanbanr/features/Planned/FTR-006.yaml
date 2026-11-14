@@ -32,6 +32,9 @@ todo_lists:
   - key: T5
     text: "T5: review.rs: SystemBaselineRow, ReviewEntry.system_baseline_rows and views_changed, SystemBaselineReview (filled by the GET …/catalog/baseline route in T4); doctor.rs: unknown affects_views (Error), affects_views withou…"
     state: NotStarted
+  - key: T6
+    text: "T6: kanbanr-cli/src/main.rs: CatalogCmd::Baseline(SystemBaselineCmd::{Show | Init | Accept {note}}), PrepareCmd::SystemBaseline {note, sources}, FeatureCmd::Design {template, kind}, feature show prints Views changed, defi…"
+    state: NotStarted
   created_at: 2026-11-14T19:40:18.61217908Z
 definition:
   statement: A system baseline accepted before the first build, with design kept at system, component and item levels and each item's design scaled to its kind and naming the views it changes, for the developer and Claude building a project, so that no code starts on a system nobody has designed and every change says what it does to the system's picture
@@ -166,4 +169,4 @@ definition:
   - design/overview.md
   - design/process-as-configuration.md
 created_at: 2026-11-03T14:27:48.243367992Z
-updated_at: 2026-11-14T19:40:19.644268083Z
+updated_at: 2026-11-14T19:40:19.863223428Z

@@ -13,7 +13,11 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks: []
+  created_at: 2026-11-14T19:40:28.373799144Z
 definition:
   statement: A reconciliation of the board's test evidence against the code — every recorded result whose test is not defined under that name, every green at a revision that never held the test, every named test that has never run, the open manual checks per item and per release, and the finished items with no definition — for the maintainer, so that a green on the board is a test that exists and ran, and the manual load is seen before it grows
   goals:
@@ -103,4 +107,4 @@ definition:
   affects_docs:
   - design/data-flow.md
 created_at: 2026-11-03T14:27:48.243177075Z
-updated_at: 2026-11-14T19:40:27.984642411Z
+updated_at: 2026-11-14T19:40:28.37380214Z

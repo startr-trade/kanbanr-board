@@ -1912,3 +1912,16 @@
   revoked_at: 2026-11-14T11:39:57.532631541Z
   revoked_by: Venkatraman B
   revoked_reason: DOC-001 merged
+- id: SC-113
+  role: build
+  item: DEF-059
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-059-a-sprint-s-release-branches-from-the-pre
+  base: e0520af79e56985def621e008aca4056fde52dd7
+  issued_by: Venkatraman B
+  issued_at: 2026-11-14T11:41:10.075435263Z
+  expires_at: 2026-11-15T11:41:10.075435263Z
+  note: "release_base: a sprint whose work main has counts as shipped"

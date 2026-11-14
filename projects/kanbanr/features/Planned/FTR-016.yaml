@@ -20,6 +20,9 @@ todo_lists:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/katalogr/mod.rs, katalogr/query.rs, fixtures/contract/query-block-v1.md, fixtures/contract/views-v1.json (copied from katalogr's int/contract line, byte for byte), lib.rs (pub mod katalogr)…"
     state: NotStarted
+  - key: T2
+    text: "T2: dispatch.rs (PUT …/docs/content and the doc.write op of batch.rs: a with_query_block_warnings(body, &problems) beside with_diagram_warnings, adding query_block_warnings), doctor.rs (\"Query blocks\" section), kanbanr-cl…"
+    state: NotStarted
   created_at: 2026-11-14T19:40:21.20502981Z
 definition:
   statement: An optional link to katalogr, for the person and Claude reading a project's docs, so that generated system views are drawn from the code index at the current position and kept per release, while kanbanr works fully without one
@@ -178,4 +181,4 @@ definition:
   - design/data-flow.md
   - decisions/0014-code-intelligence-is-linked-by-a-contrac.md
 created_at: 2026-11-03T14:27:48.243604913Z
-updated_at: 2026-11-14T19:40:21.397183673Z
+updated_at: 2026-11-14T19:40:21.596993293Z

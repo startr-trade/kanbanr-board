@@ -12,5 +12,24 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A kanbanr built in a git worktree that names the commit it was built from, for anyone checking an install, so that --version is true after the worktree moves
+  goals:
+  - G-6
+  zachman:
+    what: The commit stamp build.rs writes into the binary
+    how: build.rs watches the paths git reports for HEAD and its refs (git rev-parse --git-path), which also work in a linked worktree
+    where: api/crates/kanbanr-cli/build.rs
+    when: Every build in a worktree after its HEAD moves
+    who: The maintainer and build agents, who build in worktrees
+    why: On 14 Nov 2026 a rebuilt walkthrough binary named the previous commit
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a build runs in a git worktree whose HEAD has moved since the last build THE SYSTEM SHALL stamp the binary with the new commit
+    tests:
+    - name: build_in_a_worktree_stamps_the_moved_head
+      kind: integration
+      state: planned
 created_at: 2026-11-14T07:26:51.87474608Z
-updated_at: 2026-11-14T07:26:51.934786473Z
+updated_at: 2026-11-14T07:26:52.110070495Z

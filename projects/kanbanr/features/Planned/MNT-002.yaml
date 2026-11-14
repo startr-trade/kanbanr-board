@@ -17,7 +17,10 @@ depends_on:
 todo_lists:
 - code: TL-001
   description: Build (from the Design's implementation tasks)
-  tasks: []
+  tasks:
+  - key: T1
+    text: "M1: The move and the build. git mv docs/src docs/guide; docs/book.toml (src = \"guide\", edit-url-template → …/docs/guide/{path}, verified on one built page's \"Suggest an edit\" link); .github/workflows/docs.yml (src = \"…"
+    state: NotStarted
   created_at: 2026-11-14T19:41:15.67240978Z
 definition:
   statement: The product guide at docs/guide and the system representation at docs/system, for the maintainer and the readers of the published book, so that both branch with the code without a published URL or an older release's patch path changing
@@ -97,4 +100,4 @@ definition:
   affects_docs:
   - design/overview.md
 created_at: 2026-11-03T14:27:48.243298163Z
-updated_at: 2026-11-14T19:41:15.672413053Z
+updated_at: 2026-11-14T19:41:15.879180531Z

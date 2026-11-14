@@ -23,6 +23,9 @@ todo_lists:
   - key: T2
     text: "T2: api/crates/kanbanr-core/src/passes.rs (new), lib.rs (pub mod passes;), git.rs (pub fn git_dir(dir: &Path) -> PathBuf unless a helper exists; a .git file's gitdir: line is followed): TTL_MINUTES, DIR, Tag, parse_tag, t…"
     state: NotStarted
+  - key: T3
+    text: "T3: api/crates/kanbanr-core/src/models.rs (Heard; heard: Option<Heard> on Approval, ApprovalEvent, Signoff), store.rs (trailing heard: Option<&Heard> on approve_feature_as, ratify_feature_as, signoff_feature_checked_as, s…"
+    state: NotStarted
   created_at: 2026-11-14T19:40:25.326211904Z
 definition:
   statement: A conversation decision mode, where the person's answer to Claude's question becomes the record through a one-time pass, for the developer who would rather decide in chat than on the monitor, so that a decision is taken in one place, the conversation, and still provably theirs
@@ -97,4 +100,4 @@ definition:
   - design/overview.md
   - decisions/0019-decisions-are-taken-where-the-project-ch.md
 created_at: 2026-11-12T12:40:34.664447235Z
-updated_at: 2026-11-14T19:40:25.752477618Z
+updated_at: 2026-11-14T19:40:26.031983885Z

@@ -14,5 +14,69 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Releases listed newest first by version, a stage button that names the release and the stage and asks before it acts, and a command that steps a mistaken stage back while nothing is pushed or tagged, for the person promoting releases, so that a click lands on the release they mean and a wrong one is undone by a command, not by hand
+  goals:
+  - G-5
+  - G-3
+  zachman:
+    what: The order of releases on the Releases page, in `kanbanr release list` (text and `--json`) and GET /projects/{p}/releases; the plan's button text; an inline confirmation before a direct promotion; `kanbanr release undo <V>` and the stage change it records
+    how: "`releases::report_all` sorts by a version key, newest first, unparsable versions after in insertion order; `work_out` names the release in `plan.button`; `releaseAction` gives the page the question to ask and the page acts only on the second press; `releases::undo_stage` records a move back to the previous stage (or to none), deletes the release branch only when every commit on it is kanbanr's own, and refuses a tagged, pushed or main-moving stage"
+    where: api/crates/kanbanr-core/src/releases.rs, dispatch.rs, origin.rs; api/crates/kanbanr-cli/src/main.rs (release list, release undo); web/src/releaseAction.ts, web/src/pages/ReleasesPage.tsx, web/scripts/check-release-confirm.mjs; skill/kanbanr/SKILL.md; docs/guide/using/the-monitor.md, docs/guide/reference/cli.md
+    when: Whenever releases are listed; on every press of a release's button on a write-enabled monitor; when the person undoes the newest stage change of an unshipped release
+    who: The person who promotes and cuts releases (the only one who may promote or undo); Claude, which reads the list and the plan and is refused the undo as it is refused the promotion
+    why: "8 Nov 2026: Promote was clicked on v0.6.0 instead of v0.5.1, which sat below it in insertion order; the click acted at once; v0.6.0 was undone by hand (a board commit reverted, the prepared branch deleted) because no command steps a release back"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN releases are listed (the Releases page, `kanbanr release list`, `kanbanr release list --json`, GET /projects/{p}/releases), THE SYSTEM SHALL order them newest first by version, with a pre-release before the release it precedes, and a version that does not parse after those that do, in the order they were added
+    tests:
+    - name: releases::tests::releases_are_listed_newest_first_by_version
+      kind: unit
+      state: red
+    - name: local_mode::release_list_prints_newest_first
+      kind: integration
+      state: red
+  - id: R-2
+    kind: functional
+    text: "THE SYSTEM SHALL name the release and the stage in a promotion plan's `button` and so on every release button and in the sent-back steps: `Promote v0.6.0 to candidate`, `Cut v0.6.0`, `Confirm production: ship v0.6.0`, `Promote v0.6.0 to main again`, `Move v0.6.0 back to candidate`"
+    tests:
+    - name: releases::tests::the_plan_button_names_the_release_and_the_stage
+      kind: unit
+      state: red
+    violates: FEAT-212/R-12
+  - id: R-3
+    kind: functional
+    text: WHEN the person presses a release's button on a write-enabled monitor for a promotion that has no prepared record and no note to give, THE SYSTEM SHALL show the question `<button text>?` with a button of the same text and Cancel, SHALL act only on the second press, and SHALL change nothing on Cancel; a prepared record's confirmation (FTR-034) and a confirmation after the tag (FTR-026) keep their one labelled press
+    tests:
+    - name: web::release_button_names_the_release_and_asks_first
+      kind: unit
+      state: red
+    - name: "walkthrough: a release button asks before it acts, Cancel changes nothing, and the second press promotes the release it names"
+      kind: walkthrough
+      state: planned
+  - id: R-4
+    kind: functional
+    text: "WHEN `kanbanr release undo <V> --reason <why>` runs for a release that is not shipped or superseded, whose newest stage change is a promotion by a person, with no tag named `<V>` in the repository, no `move_main` or `tag` action on the stages that change entered, and the release branch on no remote, THE SYSTEM SHALL record a stage change back to the stage before it (or to no stage) that names the stage undone, delete the release branch only when every commit on it beyond its base is one kanbanr wrote (`Release <V>: …`) and it is checked out nowhere, and otherwise SHALL refuse and change nothing, naming why"
+    tests:
+    - name: releases::tests::undo_steps_the_newest_stage_back_and_deletes_a_branch_only_kanbanr_wrote
+      kind: unit
+      state: red
+    - name: releases::tests::undo_refuses_a_tagged_pushed_or_main_moving_stage_and_a_foreign_commit
+      kind: unit
+      state: red
+    - name: local_mode::release_undo_steps_a_mistaken_candidate_back_from_the_cli
+      kind: integration
+      state: red
+  - id: R-5
+    kind: functional
+    text: IF Claude runs `kanbanr release undo` or posts POST /projects/{p}/releases/{v}/undo, THEN THE SYSTEM SHALL refuse it as it refuses `release promote`, and the stage change an undo records SHALL carry its origin
+    tests:
+    - name: origin::tests::release_undo_is_a_verdict_refused_to_claude
+      kind: unit
+      state: red
+  affects_docs:
+  - design/data-flow.md
+  - design/data-model.md
 created_at: 2026-11-08T14:48:59.876747942Z
-updated_at: 2026-11-14T18:18:10.907120603Z
+updated_at: 2026-11-14T19:40:07.71950814Z

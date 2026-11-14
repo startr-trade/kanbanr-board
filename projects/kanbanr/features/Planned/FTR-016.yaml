@@ -14,5 +14,161 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: An optional link to katalogr, for the person and Claude reading a project's docs, so that generated system views are drawn from the code index at the current position and kept per release, while kanbanr works fully without one
+  goals:
+  - G-4
+  - G-7
+  - G-5
+  zachman:
+    what: Fenced `katalogr-query` blocks in board docs; live views (Mermaid, positions, exactness, view ID) read from `katalogr api`; one stored snapshot folder per release under `docs/releases/<V>/views/`; a katalogr status read; the shared contract files `views-v1.json` and `query-block-v1.md`
+    how: kanbanr-core parses the shared block grammar with katalogr absent; the daemon asks `GET /api/v1/meta` and `GET /api/v1/views/<op>?at=<position>&consistency=wait` by capability name and returns per block what the monitor draws with Pele through its sanitiser; the promotion that tags a release (the cut, FTR-026) runs `katalogr view snapshot --docs <board docs> --at <tag commit> --out <tmp>` and stores the folder in that promotion's own board commit; every absence or refusal is a plain sentence per block, never an error
+    where: api/crates/kanbanr-core/src/katalogr/{mod,query,client,docviews,snapshot,fake}.rs; dispatch.rs (routes `GET /projects/{p}/docs/views`, `GET /projects/{p}/katalogr`); releases.rs (`Release.snapshot`, the step after the cut); doctor.rs; kanbanr-server routes.rs (`reads_code_repo`); kanbanr-cli main.rs (`katalogr status`, `serve --katalogr-url`, promote output); web Markdown.tsx, DocPage.tsx, ReleasesPage.tsx, docViews.ts, check-katalogr.mjs; fixtures under api/crates/kanbanr-core/fixtures/contract/
+    when: When a doc page holding a block opens in the monitor; when a doc is written and when doctor runs; when a release is tagged (the cut), with its notes section added when it ships; on `kanbanr katalogr status`
+    who: The person and Claude reading a project's docs; Claude writing query blocks into docs; the person checking which repos a snapshot names before pushing a public board
+    why: "Generated views need a code index, and kanbanr must work fully without one (ADR-0014): the two tools share one set of diagrams through a versioned contract, checked by capability name, outside the 1.0 promise until used"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: THE SYSTEM SHALL read a fenced `katalogr-query` block as the shared file `query-block-v1.md` defines it, accepting every block the file marks valid and rejecting every block it marks invalid with its line and reason, with katalogr absent.
+    tests:
+    - name: katalogr::query::tests::the_shared_query_block_file_is_accepted_and_rejected_as_marked
+      kind: unit
+      state: planned
+    - name: katalogr::query::tests::query_blocks_are_found_with_their_lines_and_not_inside_other_fences
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a markdown doc is written (doc add, batch doc.write) or `kanbanr doctor` runs, THE SYSTEM SHALL report each query block that does not parse with its doc, line and reason, and complete the write.
+    tests:
+    - name: dispatch::tests::a_doc_write_reports_bad_query_blocks_and_still_writes
+      kind: unit
+      state: planned
+    - name: doctor::tests::doctor_lists_bad_query_blocks
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN the monitor opens a doc holding query blocks, THE SYSTEM SHALL ask the katalogr API for each block at the current position, through the daemon, and return per block the Mermaid, the positions it reflects, whether it is exact and its view ID when exact.
+    tests:
+    - name: katalogr::docviews::tests::doc_views_ask_each_block_at_the_position_and_keep_the_answer
+      kind: unit
+      state: planned
+    - name: view_daemon::the_doc_views_route_answers_through_a_fake_katalogr
+      kind: integration
+      state: planned
+  - id: R-4
+    kind: functional
+    text: THE SYSTEM SHALL decide what katalogr can do from the capability names in `GET /api/v1/meta` (`views`, `web-view`), never from a version number, and ignore fields it does not know.
+    tests:
+    - name: katalogr::client::tests::capabilities_are_read_by_name_and_unknown_fields_are_ignored
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: IF katalogr is absent, too old (no `/api/v1/meta` or no `views` capability) or answers 409 position-unavailable, THEN THE SYSTEM SHALL say so plainly per block, keep the block's source as written, and carry on.
+    tests:
+    - name: katalogr::client::tests::an_absent_or_older_katalogr_is_reported_plainly
+      kind: unit
+      state: planned
+    - name: katalogr::docviews::tests::a_position_no_context_holds_names_the_missing_position
+      kind: unit
+      state: planned
+    - name: web::doc_views_show_source_when_katalogr_is_absent
+      kind: integration
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN the daemon answers a view, THE SYSTEM SHALL draw its Mermaid with the pinned Pele through the sanitiser and show the position, the view ID, whether it is exact and the query source.
+    tests:
+    - name: web::doc_views_draw_with_pele_and_show_position_and_id
+      kind: integration
+      state: planned
+    - name: "manual: a doc with a structure block reads as one figure: diagram, position, exact or not, source"
+      kind: manual
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN a release is tagged (the promotion into the stage holding the tag action, FTR-026) with the code repository at hand and `katalogr` on PATH, THE SYSTEM SHALL run `katalogr view snapshot --docs <board docs> --at <tag commit> --out <tmp>` and store the folder under `docs/releases/<V>/views/` with the release's record, in the same board commit as the tag.
+    tests:
+    - name: releases::tests::the_cut_stores_a_katalogr_snapshot_in_the_cut_commit
+      kind: unit
+      state: planned
+    - name: local_mode::a_cut_with_a_stub_katalogr_saves_the_snapshot_and_names_its_repos
+      kind: integration
+      state: planned
+  - id: R-8
+    kind: functional
+    text: IF katalogr is not on PATH, the code repository or the tag is absent, or the snapshot fails or exceeds its time budget, THEN THE SYSTEM SHALL complete the promotion, record why no snapshot was saved, and warn, never block.
+    tests:
+    - name: releases::tests::a_cut_without_katalogr_ships_and_records_why_there_is_no_snapshot
+      kind: unit
+      state: planned
+    - name: releases::tests::a_snapshot_that_fails_or_times_out_leaves_the_cut_whole
+      kind: unit
+      state: planned
+    - name: local_mode::a_cut_without_katalogr_ships_with_a_warning
+      kind: integration
+      state: planned
+  - id: R-9
+    kind: functional
+    text: THE SYSTEM SHALL store no absolute path in a snapshot and show the repos the snapshot names, on the Releases page and in the promote output, so they can be checked before the board is pushed.
+    tests:
+    - name: releases::tests::a_stored_snapshot_holds_no_absolute_path_and_lists_its_repos
+      kind: unit
+      state: planned
+    - name: web::releases_page_names_the_snapshot_repos
+      kind: integration
+      state: planned
+  - id: R-10
+    kind: functional
+    text: "THE SYSTEM SHALL build, test and run every scenario with katalogr absent: no test or walkthrough needs a katalogr binary or server, the client is tested against the shared files `views-v1.json` and `query-block-v1.md`, and `kanbanr katalogr status` says plainly that katalogr is not running."
+    tests:
+    - name: katalogr::client::tests::the_shared_views_file_parses_as_a_view_answer
+      kind: unit
+      state: planned
+    - name: local_mode::kanbanr_works_with_no_katalogr_anywhere
+      kind: integration
+      state: planned
+    - name: "walkthrough: a doc with a query block shows its source and says katalogr is not running"
+      kind: walkthrough
+      state: planned
+  - id: R-11
+    kind: nfr
+    text: WHERE katalogr answers a view from its store, THE SYSTEM SHALL add at most 50 ms per block in the daemon over katalogr's own answer, and WHERE katalogr is absent, THE SYSTEM SHALL say so within 300 ms per doc.
+    iso25010:
+    - Performance efficiency
+    scenario:
+      stimulus: A doc page with up to 20 query blocks opens
+      environment: Loopback, idle machine, a fake katalogr answering stored bodies; then a closed port
+      response: Each block is answered, or the absence is reported once for the doc
+      measure: katalogr::client::tests::an_absent_katalogr_is_detected_within_the_connect_budget (300 ms) and katalogr::docviews::tests::a_stored_view_costs_the_daemon_at_most_fifty_milliseconds (50 ms per block over the fake's answer, median of 20)
+    tests:
+    - name: katalogr::client::tests::an_absent_katalogr_is_detected_within_the_connect_budget
+      kind: unit
+      state: planned
+    - name: katalogr::docviews::tests::a_stored_view_costs_the_daemon_at_most_fifty_milliseconds
+      kind: unit
+      state: planned
+  - id: R-12
+    kind: nfr
+    text: "THE SYSTEM SHALL keep the katalogr routes, fields and files outside the 1.0 stability promise until the link has been used: the routes are internal, not in the published OpenAPI document, and the stability page says so."
+    iso25010:
+    - Maintainability
+    scenario:
+      stimulus: The katalogr contract changes before kanbanr 1.0
+      environment: The published read API and the stability page
+      response: No public route or documented field has to change
+      measure: "katalogr::tests::the_link_is_outside_the_stability_promise: public_routes() has no katalogr path and docs/guide/project/stability.md lists the link under Not covered"
+    tests:
+    - name: katalogr::tests::the_link_is_outside_the_stability_promise
+      kind: unit
+      state: planned
+  affects_docs:
+  - design/overview.md
+  - design/data-model.md
+  - design/data-flow.md
+  - decisions/0014-code-intelligence-is-linked-by-a-contrac.md
 created_at: 2026-11-03T14:27:48.243604913Z
-updated_at: 2026-11-14T18:18:08.935319353Z
+updated_at: 2026-11-14T19:40:20.506222203Z

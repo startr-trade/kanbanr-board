@@ -16,5 +16,147 @@ depends_on:
 - FTR-003
 - MNT-002
 todo_lists: []
+definition:
+  statement: Documentation read at a chosen position, for the person reading an item, sprint, release or main in the monitor and for doctor and sign-offs, so that the version shown, checked and signed is the one that belongs to that position
+  goals:
+  - G-1
+  - G-4
+  - G-7
+  zachman:
+    what: A pick (main, the working tree, an item, a sprint, a release or a commit) resolved to a PositionRef (FTR-003); repository docs read at it from git objects, or from disk for the working tree; the merge commit of an item and the closing commit of a sprint; a sign-off's position and the blob of each repository doc it read; doctor's check of repository doc links at the item's position
+    how: picks::resolve turns a pick into one commit from what the board recorded (merge_commit, closed_commit, tag_commit) and the repository's refs; repodocs reads with git ls-tree and cat-file, never a checkout; the monitor carries ?at=<pick> on repository doc links and every doc page shows a banner naming the path, the position, the source, and a doc missing there
+    where: kanbanr-core picks.rs and repodocs.rs (new), coderepo.rs, gitmodel.rs, sprints.rs, models.rs, store.rs, docsbuilt.rs, dispatch.rs, doctor.rs, refs.rs, openapi.rs; kanbanr-server routes.rs; kanbanr-cli main.rs (doc show --at); web PositionPicker, RepoDocPage, DocPage, FeaturePage, Markdown, position.ts; the skill and the guide
+    when: Every repository doc page and every spec link to one; every integrate move and sprint close; every sign-off given with the code repository; every doctor run
+    who: The person reading and signing; Claude, whose specs link repository docs; doctor
+    why: "ADR-0014: docs live with the code and branch with it while the board does not; a link that shows main's version for an item still on its branch, or a sign-off that cannot say which doc version it covered, breaks G-4 and G-7"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a person picks a position (main, the working tree, an item, a sprint, a release or a commit), THE SYSTEM SHALL resolve it to one commit, with the uncommitted-changes hash for the working tree, and say what it resolved it from
+    tests:
+    - name: picks::tests::an_item_resolves_to_its_merge_commit_then_its_branch_tip
+      kind: unit
+      state: planned
+    - name: picks::tests::a_closed_sprint_resolves_to_its_closing_commit_and_a_running_one_to_its_branch
+      kind: unit
+      state: planned
+    - name: picks::tests::a_release_resolves_to_its_tag_commit_or_its_branch
+      kind: unit
+      state: planned
+    - name: picks::tests::main_and_the_working_tree_resolve_and_the_working_tree_carries_the_dirty_hash
+      kind: unit
+      state: planned
+    - name: picks::tests::an_unresolvable_pick_says_why
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a repository doc is read at a position, THE SYSTEM SHALL read it from git objects at that commit, or from disk only for the working tree, and SHALL leave every branch and the working tree unchanged
+    tests:
+    - name: repodocs::tests::a_doc_is_read_from_git_at_a_commit_with_nothing_checked_out
+      kind: unit
+      state: planned
+    - name: repodocs::tests::a_doc_at_the_working_tree_is_read_from_disk_and_says_so
+      kind: unit
+      state: planned
+    - name: repodocs::tests::a_path_outside_the_repository_is_refused
+      kind: unit
+      state: planned
+    - name: view_daemon::repo_doc_routes_answer_at_a_position_and_say_what_they_read
+      kind: integration
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHILE a doc page is shown, THE SYSTEM SHALL say which path it read, at which position, and whether from git, from disk or from the board
+    tests:
+    - name: web::position
+      kind: unit
+      state: planned
+    - name: "manual: the banner on a doc page is understood without explanation"
+      kind: manual
+      state: planned
+  - id: R-4
+    kind: functional
+    text: IF a doc is not in the repository at the picked position, THEN THE SYSTEM SHALL say so, naming the position, and whether main has it
+    tests:
+    - name: repodocs::tests::a_doc_missing_at_a_position_says_so_and_whether_main_has_it
+      kind: unit
+      state: planned
+    - name: web::position
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN an item is integrated by a merge, THE SYSTEM SHALL record the merge commit on that transition; and WHEN a sprint closes with its branch in the repository, THE SYSTEM SHALL record the closing commit on the sprint
+    tests:
+    - name: gitmodel::tests::integrating_an_item_records_its_merge_commit_on_the_transition
+      kind: unit
+      state: planned
+    - name: gitmodel::tests::closing_a_sprint_records_its_closing_commit
+      kind: unit
+      state: planned
+    - name: coderepo::tests::merge_commit_for_finds_the_merge_naming_the_item
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN doctor runs with the code repository, THE SYSTEM SHALL check each repository doc link in a spec at that item's position and report one that is not there; IF no repository is available, THEN it SHALL say once that repository links were not checked
+    tests:
+    - name: refs::tests::a_relative_link_under_docs_is_a_repository_doc
+      kind: unit
+      state: planned
+    - name: doctor::tests::a_repository_link_is_checked_at_the_items_position
+      kind: unit
+      state: planned
+    - name: doctor::tests::repository_links_are_not_checked_without_a_repository_and_doctor_says_so_once
+      kind: unit
+      state: planned
+    - name: local_mode::doctor_checks_repository_links_at_the_items_position
+      kind: integration
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN a sign-off is given with the code repository, THE SYSTEM SHALL record the position it read the item's repository docs at and the blob of each one it found there
+    tests:
+    - name: dispatch::tests::a_signoff_given_with_the_repository_records_its_position_and_each_docs_blob
+      kind: unit
+      state: planned
+    - name: models::tests::a_signoff_without_a_position_reads_back_unchanged
+      kind: unit
+      state: planned
+    - name: web::position
+      kind: unit
+      state: planned
+  - id: R-8
+    kind: functional
+    text: WHEN a spec links a repository doc, THE SYSTEM SHALL open it at the item's position from the item page, and `kanbanr doc show <path> --at <pick>` SHALL print it at that position, headed with what it read
+    tests:
+    - name: local_mode::doc_show_at_reads_a_repository_doc_at_an_item_a_sprint_a_release_and_main
+      kind: integration
+      state: planned
+    - name: web::position
+      kind: unit
+      state: planned
+    - name: "walkthrough: a doc opened from an item, a sprint, a release and main shows the version each position holds"
+      kind: walkthrough
+      state: planned
+  - id: R-9
+    kind: nfr
+    text: IF a read at a position fails (a git error, a bad path, an unreadable repository), THEN THE SYSTEM SHALL answer with the reason and change nothing
+    iso25010:
+    - Reliability
+    scenario:
+      stimulus: a repository doc read with a path outside the repository, at a commit the repository lacks, or while git refuses
+      environment: the monitor or CLI started in the project folder, with branches and a working tree that may be dirty
+      response: an error naming the path, the position and git's reason; no branch moves, no file changes, no checkout
+      measure: "zero: the tests compare `git for-each-ref` output and `git status --porcelain` before and after each failing read (repodocs::tests::a_failed_read_changes_nothing_and_names_the_reason)"
+    tests:
+    - name: repodocs::tests::a_failed_read_changes_nothing_and_names_the_reason
+      kind: unit
+      state: planned
+  affects_docs:
+  - design/data-model.md
+  - design/overview.md
+  - design/data-flow.md
 created_at: 2026-11-03T14:27:48.243319086Z
-updated_at: 2026-11-14T18:18:09.304736913Z
+updated_at: 2026-11-14T19:40:13.832571854Z

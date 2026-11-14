@@ -153,7 +153,7 @@ findings only with automation on (local_mode.rs).
 - **Q2.** Should drift errors make `kanbanr doctor` exit non-zero (and so fail `make ci`)?
   Decided: yes for errors, as the other doctor errors do; warnings never fail.
 - **Q3.** Report merged branches of finished items at all? They are harmless clutter.
-  Decided: yes, as warnings; they are the only reminder to delete them (FEAT-190 Q3).
+  Decided: yes, as warnings; they were the only reminder to delete them until DEF-051 added `kanbanr git tidy`, which lists and (with `--yes`) deletes them, and the hint after `kanbanr sprint close` (FEAT-190 Q3).
 
 ### Affects docs
 - [FEAT-176](/p/kanbanr/feature/FEAT-176), [FEAT-183](/p/kanbanr/feature/FEAT-183),

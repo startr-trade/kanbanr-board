@@ -1,0 +1,23 @@
+id: 20261114T192325Z-text-check
+kind: text-check
+subject:
+  item: DEF-047
+  target: item:MNT-008
+fields:
+  outcome: confirmed
+  why: MNT-008 states the fixture rule (commit the doc before the item enters its stage, or move after next_second); DEF-047's new fixture linked_docs_board follows it and nothing in MNT-008 describes the docs_updated gate; the flag comes from DEF-047's test-plan link; read 15 Nov 2026
+  covers:
+    text_changed_at: 2026-11-13T19:12:48+05:30
+    commits:
+    - e4def325f86868f03ccb9427ececf054e88dcb42
+    - 00740b8f1ee022b30caf58fbeeef770f98aae191
+    - 39e8a8262fce1621de8b2325e302a16e12ce288c
+sources:
+- label: A readiness test fails under load
+  url: item:MNT-008
+- label: DEF-047 change
+  url: commit:39e8a8262fce1621de8b2325e302a16e12ce288c
+by: Claude
+origin: conversation
+at: 2026-11-14T19:23:25.558121185Z
+rev: 39e8a8262fce1621de8b2325e302a16e12ce288c

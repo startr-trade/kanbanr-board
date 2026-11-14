@@ -77,7 +77,8 @@ definition:
       checked_rev: 94b123c
     - name: local_mode::sprint_close_says_when_merged_branches_can_go
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 94b123c
   - id: R-2
     kind: functional
     text: WHEN a build scope is revoked and its agent branch is merged, THE SYSTEM SHALL delete that branch
@@ -120,4 +121,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-13T14:58:05.120618538Z
-updated_at: 2026-11-14T18:37:12.159001882Z
+updated_at: 2026-11-14T18:37:12.539140764Z

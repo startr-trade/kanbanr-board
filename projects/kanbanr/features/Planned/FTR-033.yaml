@@ -23,6 +23,9 @@ todo_lists:
   - key: T2
     text: "P2: Detection, touches and ask. profile.rs: Detect matching (Path, Text, and Fact over [FTR-005](/p/kanbanr/feature/FTR-005)'s facts::load) and the bounded walk, detect, touches (with docdrift::name_on_line made pub(c…"
     state: NotStarted
+  - key: T3
+    text: "P3: The baseline record. baseline.rs: types, load/save, adopt, Revision::rev/state, area_status, in_force, propose, accept, withdraw, accepted_through_kanbanr, adr_of, design_text, baseline_section, touched, contradic…"
+    state: NotStarted
   created_at: 2026-11-14T19:41:12.783539549Z
 definition:
   statement: A project-level engineering baseline, built from a practice profile of stack and engineering questions asked at setup or at the first design that needs each, accepted by the person as a whole and changed only by accepted revisions, for the developer setting up and building a project with Claude, so that project-wide technical choices are made once, held in one place every item builds on, and never buried in one item's requirements
@@ -124,4 +127,4 @@ definition:
   - design/process-library.md
   - design/data-model.md
 created_at: 2026-11-11T12:41:49.064067778Z
-updated_at: 2026-11-14T19:41:13.316499424Z
+updated_at: 2026-11-14T19:41:13.586175425Z

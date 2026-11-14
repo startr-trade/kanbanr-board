@@ -1,0 +1,16 @@
+id: 20261114T182634Z-manual-test
+kind: manual-test
+subject:
+  item: SPK-002
+  requirement: R-4
+  test: "manual: a second run of derive.py over the kept captures reproduces metrics.md and decisions.tsv byte for byte"
+fields:
+  state: green
+  note: re-run at the original folder with outputs redirected through a private mount namespace, so nothing in the folder changed; decisions.tsv, metrics.md and metrics.json byte-identical to the kept results
+  checked_rev: 7e4a48c01da9a85b5538614b8873ce307ba9ea7d
+sources:
+- label: tools/derive.py and derive_analysis.py re-run 14 Nov 2026 over the kept captures; outputs compared with cmp
+by: Claude
+origin: conversation
+at: 2026-11-14T18:26:34.699604396Z
+rev: 7e4a48c01da9a85b5538614b8873ce307ba9ea7d

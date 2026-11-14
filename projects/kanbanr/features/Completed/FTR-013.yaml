@@ -73,7 +73,7 @@ definition:
   - G-4
   zachman:
     what: The names a change put in the code (flags, routes, environment variables, config keys, check, stage and status names, files), the docs and items linked to the item, and the flags where a linked text names one of them and has not changed since
-    how: Names are read from the diff of the commits that reference the item, by pattern; the linked set is read from affects_docs, front matter, ADR affects and plain links; a linked text is flagged when it contains a name as a whole token and last changed before the commit that changed it; no prose is judged. The Review page lists the flags on the docs-folded sign-off and asks for each to be confirmed or corrected; kanbanr drift lists them for the board
+    how: Names are read from the diff of the commits that reference the item, by pattern; the linked set is read from affects_docs, front matter, ADR affects and plain links; a linked text is flagged when it contains a name as a whole token and held it when the commit that changed it was made; the flag stays open until a recorded check covers the commit and any later edits (DEF-050); no prose is judged. The Review page lists the flags on the docs-folded sign-off and asks for each to be confirmed or corrected; kanbanr drift lists them for the board
     where: api/crates/kanbanr-core/src/docdrift.rs (new), docs.rs, signoff in models.rs, store.rs, dispatch.rs, review.rs, gitmodel.rs (merge result); api/crates/kanbanr-cli/src/main.rs; api/crates/kanbanr-server/src/routes.rs; web/src/pages/ReviewPage.tsx, web/src/types.ts, web/src/api.ts
     when: When an item's docs-folded sign-off is offered, when an item is merged, and whenever kanbanr drift is run
     who: The person who signs off docs-folded and corrects what is flagged; Claude, which fixes the corrections
@@ -105,7 +105,7 @@ definition:
       checked_rev: 1138833941f4
   - id: R-3
     kind: functional
-    text: WHEN a linked text contains one of the names as a whole token (a config key, check or status name only inside a code span; a subcommand only on a line that says kanbanr) and the text last changed before the commit that changed the name, THE SYSTEM SHALL flag it with the names found and their lines
+    text: WHEN a linked text contains one of the names as a whole token (a config key, check or status name only inside a code span; a subcommand only on a line that says kanbanr) and held that name when the commit that changed it was made, THE SYSTEM SHALL flag it with the names found and their lines, and SHALL keep the flag open through later edits to the text until a recorded check covers the commit and those edits (DEF-050)
     tests:
     - name: docdrift::tests::a_text_naming_a_changed_name_is_flagged_with_its_lines
       kind: unit
@@ -212,9 +212,6 @@ definition:
     at: 2026-11-09T13:16:36.891673595Z
     rev: e1aa9c693b22bf31
     status: In Progress
-  affects_docs:
-  - design/data-flow.md
-  - design/data-model.md
 history:
 - at: 2026-11-08T14:52:35.402243903Z
   from: Planned
@@ -223,4 +220,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T14:27:48.243534452Z
-updated_at: 2026-11-14T19:00:47.316569041Z
+updated_at: 2026-11-14T19:23:55.211879729Z

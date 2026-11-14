@@ -1,3 +1,18 @@
+- id: L-46
+  lesson: "A test that compares file paths compares resolved paths or components, never a prefix or a '/'-joined string, and a Unix-only case is marked #[cfg(unix)]: make ci runs on Linux only, so macOS (/private/var) and Windows (\\, RUNNER~1, no drive on /x) first show up on the hosted runners after main is pushed"
+  kind: pitfall
+  at: 2026-11-14T14:22:06.546143579Z
+  from_item: DEF-062
+  evidence: v0.6.0 CI on main (run 43599320480, 14 Nov 2026) failed five tests on macOS and Windows that passed the 85-check make ci on Linux
+  tags:
+  - testing
+  - ci
+  - portability
+  goals:
+  - G-0
+  confidence: 0.6
+  last_affirmed: 2026-11-14T14:22:06.546143579Z
+  status: candidate
 - id: L-45
   lesson: "A test that compares a doc with stage entry commits the doc before the item enters its stage: commit times are whole seconds"
   kind: pitfall

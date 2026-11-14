@@ -29,6 +29,9 @@ todo_lists:
   - key: T4
     text: "T4: katalogr/docviews.rs, dispatch.rs (routes GET /projects/{p}/docs/views?path= and GET /projects/{p}/katalogr; read_media_type stays JSON), kanbanr-server/src/routes.rs (reads_code_repo + the two paths), kanbanr-server/…"
     state: NotStarted
+  - key: T5
+    text: "T5: web/src/types.ts (DocViews, DocViewBlock, BlockView, KatalogrState, PositionRef), web/src/api.ts (getDocViews(id, path), getKatalogr(id)), web/src/docViews.ts (pure: caption, saidFor, pairBlocks, webViewFor), web/src/…"
+    state: NotStarted
   created_at: 2026-11-14T19:40:21.20502981Z
 definition:
   statement: An optional link to katalogr, for the person and Claude reading a project's docs, so that generated system views are drawn from the code index at the current position and kept per release, while kanbanr works fully without one
@@ -187,4 +190,4 @@ definition:
   - design/data-flow.md
   - decisions/0014-code-intelligence-is-linked-by-a-contrac.md
 created_at: 2026-11-03T14:27:48.243604913Z
-updated_at: 2026-11-14T19:40:21.993495183Z
+updated_at: 2026-11-14T19:40:22.200707128Z

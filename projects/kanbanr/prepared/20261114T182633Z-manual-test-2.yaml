@@ -1,0 +1,16 @@
+id: 20261114T182633Z-manual-test-2
+kind: manual-test
+subject:
+  item: SPK-002
+  requirement: R-3
+  test: "manual: every approval, sign-off, ADR decision, promotion, CI result and cut on each run's board has one decisions.tsv row, and no row lacks a source line in the raw captures"
+fields:
+  state: green
+  note: togaf 14 approvals, 16 sign-offs, 3 ADR decisions, 4 promotions, 2 cuts, 2 CI results; agile 9, 7, 3, 2, 1, 1; 42 and 24 rows; 0 verdicts without a row, 0 rows without a source; all 124 source references resolve to existing lines
+  checked_rev: 7e4a48c01da9a85b5538614b8873ce307ba9ea7d
+sources:
+- label: records counted on runs/*/raw/board against decisions.tsv on 14 Nov 2026; derive.py counters in metrics.md lines 54-55
+by: Claude
+origin: conversation
+at: 2026-11-14T18:26:33.949174082Z
+rev: 7e4a48c01da9a85b5538614b8873ce307ba9ea7d

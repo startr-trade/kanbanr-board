@@ -14,5 +14,126 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A walkthrough that runs itself through `kanbanr walkthrough`, for the maintainer who accepts a release, so that a guide's runs are checked on every release without the person's hours, and the person's own check shrinks to what only a person can judge
+  goals:
+  - G-5
+  - G-6
+  - G-7
+  - G-2
+  zachman:
+    what: A runbook format (prompts, an answer policy, the decision and the offer each step expects, pushes, check markers); a driver for the developer's Claude Code session; a scripted person acting through the monitor's write routes; the run's captures, truth checks and derived tables; one batch of prepared results
+    how: "`kanbanr walkthrough run <runbook>` starts the scratch project's monitor, drives `claude -p` over stream-json with the project skill loaded and the person's own config isolated, answers every question from the runbook's policy and logs it, takes each step's decision on the fenced scratch board through `/write` routes and checks the offer the guide names, snapshots transcript, board, monitor log, screenshots, remote refs and CI results under a manifest, derives the tables, and prepares the observed checks as one batch the person confirms with one click"
+    where: kanbanr-cli `walkthrough/` (runbook, driver, person, capture, truth), kanbanr-core (prepared batches, the `walkthrough` test kind in check and evidence), the Review page (batch confirmation), runbooks as board docs under `walkthroughs/`, docs/src/project
+    when: Before a release candidate's sign-off and on request; the person's short check follows a run
+    who: The maintainer, who starts a run and confirms its batch; Claude, who drafts runbooks and files findings only after the person agrees; other projects on a board, which bring their own runbooks
+    why: SPK-002 and DOC-001 cost the person 3–4 hours a run, the fixed script broke at every unexpected question, and 74 manual checks were open on 14 Nov 2026
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a run starts, THE SYSTEM SHALL refuse to start unless the run's project and board are inside KANBANR_BOARD_FENCE and its remotes are the run's own, and SHALL write setup.log naming the installed kanbanr and its commit, the skill's tree checksum, the Claude Code version, the model and the checksums of the person's rules
+    tests:
+    - name: walkthrough::guard::tests::a_board_outside_the_fence_refuses_to_start
+      kind: unit
+      state: planned
+    - name: walkthrough::guard::tests::setup_log_names_binary_skill_model_and_rules
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN Claude asks a question during a run, THE SYSTEM SHALL answer it from the runbook's policy, else the recommended option, else the first option, SHALL log the question, its options, the pick and which policy chose it, and SHALL never stop the run for a question
+    tests:
+    - name: walkthrough::answer::tests::runbook_then_recommended_then_first
+      kind: unit
+      state: planned
+    - name: walkthrough::answer::tests::a_question_in_text_is_answered_like_a_dialog
+      kind: unit
+      state: planned
+    - name: "walkthrough: every question asked in a run has one row in questions.tsv"
+      kind: integration
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a runbook step names a decision, THE SYSTEM SHALL take it as the scripted person through the monitor's write route on the fenced board, SHALL check that the offer the guide names is present first, and SHALL record a finding, not a stop, when the offer is absent or the board's claim differs from the truth it fetched
+    tests:
+    - name: walkthrough::person::tests::a_missing_offer_is_a_finding_and_the_run_goes_on
+      kind: unit
+      state: planned
+    - name: walkthrough::person::tests::a_decision_goes_through_the_write_route_as_the_scripted_person
+      kind: unit
+      state: planned
+    - name: walkthrough::truth::tests::a_shipped_claim_without_a_tag_or_a_passed_run_is_a_mismatch
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN a run ends, THE SYSTEM SHALL keep every raw capture (transcript, board bundle and copy, monitor log, screenshots, remote refs and tags, CI results, questions.tsv, prepared.tsv, truth.txt, setup.log) under a manifest of checksums, and SHALL derive decisions.tsv and metrics.md from the captures alone so that a second derive is byte-identical
+    tests:
+    - name: walkthrough::capture::tests::the_manifest_lists_every_capture_and_verifies
+      kind: unit
+      state: planned
+    - name: walkthrough::derive::tests::a_second_derive_over_the_fixture_is_byte_identical
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN a run's checks are recorded, THE SYSTEM SHALL prepare them on the target board as one batch naming the run, and the Review page SHALL let the person confirm or reject the whole batch with one click, or one result alone
+    tests:
+    - name: prepared::tests::a_batch_of_results_is_confirmed_or_rejected_at_once
+      kind: unit
+      state: planned
+    - name: web::check_review_page_offers_one_click_for_a_batch
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN a definition names a test of kind walkthrough, THE SYSTEM SHALL count it as automated evidence in check, drift and the retro once a run has recorded it, and SHALL never ask the person to run it by hand
+    tests:
+    - name: evidence::tests::a_walkthrough_test_is_automated_evidence_not_a_manual_check
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN both guide runbooks (TOGAF and agile) are run on the installed kanbanr with no person present, THE SYSTEM SHALL complete each from an empty folder to a cut release with zero stops, and SHALL prepare the eight v0.6.0 walkthrough checks as one batch
+    tests:
+    - name: "walkthrough: the togaf and agile runbooks complete headlessly with zero stops and prepare the eight v0.6.0 checks"
+      kind: walkthrough
+      state: planned
+  - id: R-8
+    kind: nfr
+    text: WHERE a run is started with a budget, THE SYSTEM SHALL stop the developer's session at that budget and record the stop as a finding, and a full guide run SHALL finish within 3 hours of wall time on the maintainer's machine
+    iso25010:
+    - Performance efficiency
+    - Reliability
+    scenario:
+      stimulus: a run reaches its --budget-usd or its wall-time limit
+      environment: the maintainer's machine, one run at a time, the scratch monitor on a loopback port
+      response: the session is ended, the captures are snapshotted as for a normal end, the run's findings name the stop
+      measure: a fake-claude integration run stops within one turn of the budget; the first real run's wall time, recorded in its setup.log, is under 3 hours
+    tests:
+    - name: "walkthrough: a run past its budget stops within one turn and still snapshots"
+      kind: integration
+      state: planned
+  - id: R-9
+    kind: functional
+    text: WHEN the person wants to take the decisions themselves, THE SYSTEM SHALL run with --pause-at-decisions, waiting at each decision step until the person has acted on the monitor, and SHALL otherwise behave the same
+    tests:
+    - name: walkthrough::person::tests::pause_at_decisions_waits_for_the_board_to_change
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: functional
+    text: WHILE a run is in progress, THE SYSTEM SHALL write nothing outside the run's folder, its scratch board, its own remotes and the target board's prepared records, and SHALL refuse a push to any other remote
+    tests:
+    - name: walkthrough::guard::tests::a_push_to_a_remote_that_is_not_the_runs_is_refused
+      kind: unit
+      state: planned
+    - name: "walkthrough: a fake-claude run leaves the public board and the kanbanr repository untouched"
+      kind: integration
+      state: planned
+  affects_docs:
+  - design/components/walkthrough.md
+  - design/overview.md
+  - design/data-model.md
 created_at: 2026-11-14T18:17:39.097588586Z
-updated_at: 2026-11-14T18:17:40.790923721Z
+updated_at: 2026-11-14T18:53:12.756650381Z

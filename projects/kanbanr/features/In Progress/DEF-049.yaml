@@ -63,7 +63,7 @@ definition:
     - name: releases::tests::a_tag_stage_that_is_last_waits_only_when_a_gate_judges_the_tag
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: f079486
     - name: releases::tests::a_passed_result_from_before_the_tag_or_for_another_commit_does_not_ship
       kind: unit
       state: planned
@@ -103,4 +103,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-13T14:58:03.63688479Z
-updated_at: 2026-11-14T18:16:59.368513713Z
+updated_at: 2026-11-14T18:16:59.948998045Z

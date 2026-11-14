@@ -12,5 +12,32 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A first release Claude prepares before the person is asked to promote it, for a person releasing through Claude, so that the candidate has its notes, changelog and pipeline and no override is made on a gap already closed
+  goals:
+  - G-5
+  - G-3
+  zachman:
+    what: The skill's steps at a project's first release, before an override, and for chores Claude files
+    how: "SKILL.md: release-prepare and a CHANGELOG chore when the first release is planned; a pipeline item when setup records CI; kanbanr check again before an override; the chore questions"
+    where: skill/kanbanr/SKILL.md
+    when: Planning a first release; any override; filing a chore
+    who: The person releasing, and Claude
+    why: The DOC-001 walkthrough on 14 Nov 2026
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a project's first release is planned THE SYSTEM SHALL have Claude propose release-prepare and, where setup recorded CI, a pipeline item, before it names Promote to candidate
+    tests:
+    - name: "skill: the first release proposes release-prepare and the pipeline"
+      kind: manual
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN Claude is about to override a gate THE SYSTEM SHALL have it run kanbanr check again first
+    tests:
+    - name: "skill: an override follows a fresh check"
+      kind: unit
+      state: planned
 created_at: 2026-11-14T06:57:45.630341299Z
-updated_at: 2026-11-14T06:57:45.688765573Z
+updated_at: 2026-11-14T06:57:45.833727776Z

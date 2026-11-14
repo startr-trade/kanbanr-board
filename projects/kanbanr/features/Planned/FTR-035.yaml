@@ -13,7 +13,11 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks: []
+  created_at: 2026-11-14T19:40:25.326211904Z
 definition:
   statement: A conversation decision mode, where the person's answer to Claude's question becomes the record through a one-time pass, for the developer who would rather decide in chat than on the monitor, so that a decision is taken in one place, the conversation, and still provably theirs
   goals:
@@ -87,4 +91,4 @@ definition:
   - design/overview.md
   - decisions/0019-decisions-are-taken-where-the-project-ch.md
 created_at: 2026-11-12T12:40:34.664447235Z
-updated_at: 2026-11-14T19:40:24.904595362Z
+updated_at: 2026-11-14T19:40:25.326214623Z

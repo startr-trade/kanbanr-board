@@ -14,5 +14,137 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A system baseline accepted before the first build, with design kept at system, component and item levels and each item's design scaled to its kind and naming the views it changes, for the developer and Claude building a project, so that no code starts on a system nobody has designed and every change says what it does to the system's picture
+  goals:
+  - G-3
+  - G-2
+  - G-4
+  - G-7
+  zachman:
+    what: "A system baseline (the catalog's system-level rows, each source pinned by content revision at the person's acceptance), a system_system_baseline_accepted gate check, a Design skeleton per item kind with a design_sections check, and affects_views: the catalog rows an item's design changes"
+    how: A YAML side file beside the catalog, written at init and appended at each acceptance; acceptance is a person's verdict on the monitor (Claude prepares it); the method's new system-baseline part puts the check on the build role of every built-in process, so new projects carry it and existing ones opt in; the views an item changes are derived from its affects_docs and named row ids; a design-review entry lists the baseline rows the item changes with their pinned revisions, for FTR-007 to compare
+    where: kanbanr-core systembaseline.rs and design.rs (new), readiness.rs, method.rs, models.rs, origin.rs, prepared.rs, review.rs, dispatch.rs; the CLI's catalog baseline and feature design commands; the Review, Catalog and item pages; the skill; docs/guide/using/processes.md and living-docs.md
+    when: At setup after the catalog (init), before the first item enters the build role (acceptance), at each design-review and build gate, and whenever the baseline is read
+    who: The person, who accepts the baseline and signs off designs; Claude, who drafts the system docs, prepares the acceptance and writes designs; a build agent that reads the skeleton for its kind
+    why: Build can start today with no system design, and the Design gate only checks that a section has content (the maintainer, 3 Nov 2026)
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN kanbanr catalog catalog baseline init runs, THE SYSTEM SHALL write projects/<id>/system-baseline.yaml listing the catalog's system-level rows that apply, switch the method's system-baseline part on for the project, and SHALL refuse when the project has no catalog or already has a baseline
+    tests:
+    - name: systembaseline::tests::init_lists_the_applying_system_rows_and_needs_a_catalog
+      kind: unit
+      state: planned
+    - name: local_mode::baseline_init_turns_the_build_gate_on
+      kind: integration
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN the person accepts the system baseline, THE SYSTEM SHALL append who, when, from where, a note and the content revision of every applying system row's source at that moment, and SHALL refuse the acceptance while an applying system row with a written source has none, naming the rows
+    tests:
+    - name: systembaseline::tests::acceptance_pins_each_source_and_is_refused_while_a_row_has_none
+      kind: unit
+      state: planned
+    - name: system_baseline::accepting_the_system_baseline_on_the_monitor_records_the_person_and_the_pins
+      kind: integration
+      state: planned
+  - id: R-3
+    kind: functional
+    text: IF Claude tries to accept the system baseline, from the conversation or under any delegation, THEN THE SYSTEM SHALL refuse it and name kanbanr prepare system-baseline as the way
+    tests:
+    - name: origin::tests::claude_is_refused_every_verdict_and_a_person_none
+      kind: unit
+      state: planned
+    - name: prepared::tests::a_prepared_system_baseline_confirms_into_the_acceptance_route_and_goes_stale_when_a_source_changes
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHERE a stage's gate requires system_baseline_accepted, THE SYSTEM SHALL refuse entry until the project's system baseline has been accepted at least once, SHALL name kanbanr catalog catalog baseline init when the project has none, and SHALL warn, not refuse, when a pinned source changed since the acceptance
+    tests:
+    - name: readiness::tests::system_system_baseline_accepted_gate
+      kind: unit
+      state: planned
+    - name: tests::the_first_build_waits_for_the_system_baseline
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: THE SYSTEM SHALL add system_baseline_accepted to the build role's gate of every built-in process through the method's system-baseline part, so a new project carries it, and SHALL leave an existing project's gates unchanged until kanbanr catalog catalog baseline init or kanbanr config method --on system-baseline
+    tests:
+    - name: method::tests::the_system_baseline_part_lands_on_the_build_role_and_leaves_an_existing_config_alone
+      kind: unit
+      state: planned
+    - name: method::tests::remove_all_restores_the_bare_preset
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN the system baseline is read, THE SYSTEM SHALL derive its state (not initialised, awaiting acceptance, accepted, or changed since) and, when changed, name each row whose source differs from its pinned revision, storing nothing
+    tests:
+    - name: systembaseline::tests::state_is_derived_and_names_the_changed_rows
+      kind: unit
+      state: planned
+    - name: tests::the_system_baseline_route_answers_with_the_same_state_as_the_command
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: THE SYSTEM SHALL carry a Design skeleton per item kind, printed by kanbanr feature design --template --kind <kind>, and a check design_sections that passes when the spec's Design holds the subsections that kind asks for, listed in the check vocabulary and the guide's table
+    tests:
+    - name: design::tests::every_kind_has_a_skeleton_whose_headings_are_its_required_sections
+      kind: unit
+      state: planned
+    - name: readiness::tests::design_sections_gate_scales_by_kind
+      kind: unit
+      state: planned
+    - name: readiness::tests::the_guides_check_table_matches_process_checks
+      kind: unit
+      state: planned
+  - id: R-8
+    kind: functional
+    text: WHEN an item's definition names catalog rows in affects_views or its design names docs in affects_docs or under Affects docs, THE SYSTEM SHALL derive the catalog views the item changes and show them on feature show, the item page and the Review page, and SHALL report in doctor a row id the catalog does not have
+    tests:
+    - name: catalog::tests::views_changed_are_derived_from_docs_and_named_rows
+      kind: unit
+      state: planned
+    - name: doctor::tests::unknown_affects_views_reported
+      kind: unit
+      state: planned
+    - name: models::tests::affects_views_round_trips_and_does_not_lapse_approval
+      kind: unit
+      state: planned
+  - id: R-9
+    kind: functional
+    text: WHEN a design-review sign-off is offered for an item, THE SYSTEM SHALL list on its Review entry the system baseline rows the item changes, each with the revision the baseline pins and the source's revision now
+    tests:
+    - name: review::tests::the_design_review_entry_names_the_system_baseline_rows_the_item_changes
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: functional
+    text: WHEN the monitor shows a project with a system baseline, THE SYSTEM SHALL show its state on the Catalog page's system rows, an acceptance card on the Review page while it awaits acceptance or a prepared acceptance is open, and the views an item changes on its page
+    tests:
+    - name: web::system_baseline
+      kind: unit
+      state: planned
+    - name: "walkthrough: a new project's first build waits until the system baseline is accepted on the Review page, then proceeds"
+      kind: walkthrough
+      state: planned
+    - name: "manual: the Review page's acceptance card tells the person what accepting the system baseline commits them to"
+      kind: manual
+      state: planned
+  - id: R-11
+    kind: functional
+    text: THE SYSTEM SHALL state in the skill the setup order (facts, engineering baseline, catalog, draft the system docs, catalog baseline init, acceptance on the monitor), that a design uses its kind's skeleton and names the views it changes, and that Claude prepares the acceptance and never records it
+    tests:
+    - name: design::tests::the_skill_names_the_setup_order_and_each_kinds_skeleton
+      kind: unit
+      state: planned
+  affects_docs:
+  - design/data-model.md
+  - design/overview.md
+  - design/process-as-configuration.md
 created_at: 2026-11-03T14:27:48.243367992Z
-updated_at: 2026-11-14T18:18:10.093661196Z
+updated_at: 2026-11-14T19:40:18.003422744Z

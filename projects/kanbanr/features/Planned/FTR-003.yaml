@@ -27,6 +27,9 @@ todo_lists:
   - key: T3
     text: "T3: src/views.rs: docs_view_live with the one retry and the not-exact answer; a #[cfg(test)] hook between the position read and the file reads for the test. Tests views::tests::a_file_changed_during_the_read_gives_no_id (…"
     state: NotStarted
+  - key: T4
+    text: "T4: src/dispatch.rs, src/error.rs, kanbanr-server/src/routes.rs: the two GET routes (query parameters root, max-nodes, at through query_param; only_params refuses any other key); CoreError::PositionUnavailable with its Di…"
+    state: NotStarted
   created_at: 2026-11-14T19:40:11.305027196Z
 definition:
   statement: A position (a commit plus a hash of uncommitted changes) and a view ID that kanbanr computes byte-identically with katalogr, for the person and the two tools so that a view answered by either can be compared, repeated and trusted at any position
@@ -205,4 +208,4 @@ definition:
   - design/data-model.md
   - decisions/0014-code-intelligence-is-linked-by-a-contrac.md
 created_at: 2026-11-03T14:27:48.243275136Z
-updated_at: 2026-11-14T19:40:12.144980507Z
+updated_at: 2026-11-14T19:40:12.453793453Z

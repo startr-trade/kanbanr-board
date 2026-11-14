@@ -16,7 +16,10 @@ depends_on: []
 todo_lists:
 - code: TL-001
   description: Build (from the Design's implementation tasks)
-  tasks: []
+  tasks:
+  - key: T1
+    text: "T1: api/crates/kanbanr-core/Cargo.toml, src/lib.rs, src/position.rs: sha2 = \"0.10\"; PositionRef (text, parse, at_commit, is_clean, short, serde, cfg_attr(schema)), PositionError, blob_id (git2 Oid::hash_object), dirty_has…"
+    state: NotStarted
   created_at: 2026-11-14T19:40:35.590727205Z
 definition:
   statement: A proof that one view is exact at any position (main, a branch, uncommitted), with the same view ID on repeat runs, for the maintainer and FTR-003 so that the system-view milestone rests on a reading of git that has been shown to match katalogr byte for byte
@@ -128,4 +131,4 @@ definition:
   - notes/SPK-001-view-at-a-position.md
   - decisions/0014-code-intelligence-is-linked-by-a-contrac.md
 created_at: 2026-11-03T14:27:48.243235058Z
-updated_at: 2026-11-14T19:40:35.590729903Z
+updated_at: 2026-11-14T19:40:35.801267205Z

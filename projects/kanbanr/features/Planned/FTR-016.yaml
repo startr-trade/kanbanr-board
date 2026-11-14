@@ -13,7 +13,11 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks: []
+  created_at: 2026-11-14T19:40:21.20502981Z
 definition:
   statement: An optional link to katalogr, for the person and Claude reading a project's docs, so that generated system views are drawn from the code index at the current position and kept per release, while kanbanr works fully without one
   goals:
@@ -171,4 +175,4 @@ definition:
   - design/data-flow.md
   - decisions/0014-code-intelligence-is-linked-by-a-contrac.md
 created_at: 2026-11-03T14:27:48.243604913Z
-updated_at: 2026-11-14T19:40:20.817763949Z
+updated_at: 2026-11-14T19:40:21.20503316Z

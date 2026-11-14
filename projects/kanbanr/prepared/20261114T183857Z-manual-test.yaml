@@ -1,0 +1,16 @@
+id: 20261114T183857Z-manual-test
+kind: manual-test
+subject:
+  item: SPK-002
+  requirement: R-1
+  test: "manual: the public board gained no commit from the runs and no push between the guard before the first run and the guard after the last"
+fields:
+  state: green
+  note: "673 commits between the two guards, all the coordinator session's own board bookkeeping under projects/kanbanr; none touch the run projects; no push: the public board's remote main is unchanged since 5 Nov"
+  checked_rev: 7e4a48c01da9a85b5538614b8873ce307ba9ea7d
+sources:
+- label: guard-before/after board-head lines and the public board's git log read 14 Nov 2026; reworded on 15 Nov with the person's agreement
+by: Claude
+origin: conversation
+at: 2026-11-14T18:38:57.867260444Z
+rev: 7e4a48c01da9a85b5538614b8873ce307ba9ea7d

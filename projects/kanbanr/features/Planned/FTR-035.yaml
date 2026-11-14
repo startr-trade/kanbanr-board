@@ -38,6 +38,9 @@ todo_lists:
   - key: T7
     text: "T7: web/src/pages/ReviewPage.tsx (the <option value=\"conversation\">, the read-only text kanbanr decisions mode <monitor|delegated|conversation>), web/src/types.ts (if T3 did not), and npm run check green (the existing che…"
     state: NotStarted
+  - key: T8
+    text: "T8: Skill, docs, ADR draft, changelog: skill/kanbanr/SKILL.md (the conversation-mode paragraph under \"Agreement before work\", the qualified FTR-024 rule 4, the command reference rows kanbanr decisions question <approve|ra…"
+    state: NotStarted
   created_at: 2026-11-14T19:40:25.326211904Z
 definition:
   statement: A conversation decision mode, where the person's answer to Claude's question becomes the record through a one-time pass, for the developer who would rather decide in chat than on the monitor, so that a decision is taken in one place, the conversation, and still provably theirs
@@ -112,4 +115,4 @@ definition:
   - design/overview.md
   - decisions/0019-decisions-are-taken-where-the-project-ch.md
 created_at: 2026-11-12T12:40:34.664447235Z
-updated_at: 2026-11-14T19:40:27.114477681Z
+updated_at: 2026-11-14T19:40:27.321434741Z

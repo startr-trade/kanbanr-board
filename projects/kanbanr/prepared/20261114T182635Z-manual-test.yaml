@@ -1,0 +1,16 @@
+id: 20261114T182635Z-manual-test
+kind: manual-test
+subject:
+  item: SPK-002
+  requirement: R-5
+  test: "manual: notes/developer-path-togaf-vs-agile.md has every section of the outline, its Limits section names the learning effect and the global rules' checksum, and each finding cites its run, metric or decisions row"
+fields:
+  state: green
+  note: Limits names the learning effect and the four rule checksums, equal to setup.log lines 17-20 and guard-before lines 5-8; all 16 finding rows carry a run and an evidence cell
+  checked_rev: 7e4a48c01da9a85b5538614b8873ce307ba9ea7d
+sources:
+- label: "board report read 14 Nov 2026: sections 1-11, Limits, and the 16 finding rows"
+by: Claude
+origin: conversation
+at: 2026-11-14T18:26:35.332971804Z
+rev: 7e4a48c01da9a85b5538614b8873ce307ba9ea7d

@@ -55,7 +55,7 @@ definition:
   - G-3
   zachman:
     what: The cut stage (the stage holding the tag action), the stages after it, the release's tagged and shipped records, the CI result for the tag commit, and a patch release started from a red result
-    how: Promoting into the tag stage tags the commit and records tagged_at, but ships nothing. Each later stage is a confirmation by the user with an optional note; entering the last one ships the release and moves its items to their last status. The page shows the tag's CI result (a recorded gate result), offers Run again or Start a patch release on red, and the next confirmation on green. kanbanr reads no CI server
+    how: Promoting into the tag stage tags the commit and records tagged_at, but ships nothing. Each later stage is a confirmation by the user with an optional note; entering the last one ships the release and moves its items to their last status; when the tag stage is last and a gate judges the tag, the tag's passed result ships it instead (DEF-049). The page shows the tag's CI result (a recorded gate result), offers Run again or Start a patch release on red, and the next confirmation on green. kanbanr reads no CI server
     where: "api/crates/kanbanr-core: releases.rs (work_out, promote_with, cut_with, add_patch), releasegates.rs, config.rs; kanbanr-cli main.rs (release promote --note, release patch); web/src/pages/ReleasesPage.tsx, releaseAction.ts"
     when: After a release is tagged, until its last stage is confirmed
     who: The developer who watches their CI and confirms each stage, and Claude, which reports where the release is but never confirms
@@ -141,7 +141,7 @@ definition:
       checked_rev: 034d14aae5a656c24ff82b152c7c25f6e6d2d91a
   - id: R-8
     kind: functional
-    text: "WHERE a project's stages have no stage after the tag, THE SYSTEM SHALL behave as before: the tag stage is the last, and tagging ships the release"
+    text: "WHERE a project's stages have no stage after the tag and no gate judges the tag, THE SYSTEM SHALL behave as before: tagging ships the release; WHERE a gate judges the tag, THE SYSTEM SHALL leave the release tagged until a passed result for the tag's commit is recorded, which ships it (DEF-049)"
     tests:
     - name: releases::tests::a_project_whose_tag_stage_is_last_ships_at_the_tag_as_before
       kind: unit
@@ -187,9 +187,6 @@ definition:
     at: 2026-11-08T03:14:23.018525854Z
     rev: 4ba3d9a23145b000
     status: In Progress
-  affects_docs:
-  - design/data-flow.md
-  - design/process-as-configuration.md
 history:
 - at: 2026-11-06T14:05:20.778631024Z
   from: Planned
@@ -198,4 +195,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-06T02:44:22.337350976Z
-updated_at: 2026-11-08T15:18:22.828079625Z
+updated_at: 2026-11-14T19:23:55.916684011Z

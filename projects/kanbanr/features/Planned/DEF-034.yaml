@@ -16,7 +16,10 @@ depends_on: []
 todo_lists:
 - code: TL-001
   description: Build (from the Design's implementation tasks)
-  tasks: []
+  tasks:
+  - key: T1
+    text: "T1: api/crates/kanbanr-core/src/releases.rs, api/crates/kanbanr-cli/src/self_update.rs: pub struct VersionKey, pub fn version_key, pub fn newest_first, called at the end of report_all; self_update compares kanbanr_core::r…"
+    state: NotStarted
   created_at: 2026-11-14T19:40:08.354311247Z
 definition:
   statement: Releases listed newest first by version, a stage button that names the release and the stage and asks before it acts, and a command that steps a mistaken stage back while nothing is pushed or tagged, for the person promoting releases, so that a click lands on the release they mean and a wrong one is undone by a command, not by hand
@@ -83,4 +86,4 @@ definition:
   - design/data-flow.md
   - design/data-model.md
 created_at: 2026-11-08T14:48:59.876747942Z
-updated_at: 2026-11-14T19:40:08.354313551Z
+updated_at: 2026-11-14T19:40:08.624211109Z

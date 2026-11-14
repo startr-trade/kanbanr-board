@@ -1,0 +1,16 @@
+id: 20261114T182631Z-manual-test-2
+kind: manual-test
+subject:
+  item: SPK-002
+  requirement: R-2
+  test: "manual: each run's fetched remote refs hold the cut release's tag, and its board shows the release shipped and the sprint closed"
+fields:
+  state: green
+  note: togaf refs hold v0.1.0 and v0.1.1, agile holds v0.1.0; each run's board says the release shipped and SP-001 closed; truth.txt release and sprint checks OK
+  checked_rev: 7e4a48c01da9a85b5538614b8873ce307ba9ea7d
+sources:
+- label: runs/*/raw/remote-refs.txt, remote-tags.txt, board/releases.yaml, board/sprints.yaml and truth.txt read 14 Nov 2026
+by: Claude
+origin: conversation
+at: 2026-11-14T18:26:31.611625192Z
+rev: 7e4a48c01da9a85b5538614b8873ce307ba9ea7d

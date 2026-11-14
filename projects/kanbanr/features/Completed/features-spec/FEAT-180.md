@@ -9,7 +9,7 @@ The method, for any project:
 
 Scope:
 - **Skill guidance.** At the design stage, the spec names the component docs and views the item affects (`affects_docs`). Completing the item folds its design into them. A milestone ends with an architecture compliance review.
-- **A gate check `docs_updated`.** It passes when every doc the item declares it affects has been changed since the item entered its current stage, judged from the board's history.
+- **A gate check `docs_updated`.** It passes when every doc the item declares in `affects_docs`, and every board doc its Design links under Affects docs that is not marked `unchanged` on its line, has changed since the item entered its current stage (DEF-047), judged from the board's history.
 - **Docs.** A chapter on living architecture documentation.
 
 ## Revision (2026-10-16): the links are the dependency list
@@ -20,7 +20,7 @@ Scope:
 
 ### Summary
 An item's definition can list the board docs it affects, in `affects_docs`. A gate check,
-`docs_updated`, passes when each of those docs has changed since the item entered its current
+`docs_updated`, passes when each of those docs, and each board doc the Design links under Affects docs (DEF-047), has changed since the item entered its current
 stage. "Changed" is judged from the board's git history: the doc's content now, compared with its
 content in the last board commit at or before the time the item entered the stage. The skill
 carries the method:
@@ -82,7 +82,7 @@ The algorithm:
     board".
   - **No history** (a warning): "cannot tell whether docs changed: the board is not a git
     repository".
-  - **Nothing declared**: the check passes vacuously, and a warning says "declares no docs it
+  - **Nothing declared and nothing linked**: the check passes vacuously (an item that declares none but links docs is judged on the links and gets no warning, DEF-047), and a warning says "declares no docs it
     affects". Q2 asks whether that should fail instead.
 - **Laziness.** `Condition::reads_doc_history()` is true for `docs_updated`. When a project's gates
   ask for it, `Context` gains `doc_changes: BTreeMap<(String /*code*/, String /*path*/), Option<bool>>`,

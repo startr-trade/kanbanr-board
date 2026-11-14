@@ -30,6 +30,9 @@ todo_lists:
   - key: T4
     text: "M4: docs/system. docs/system/README.md: what belongs there (component docs as built, views, katalogr-query blocks), front matter convention to come with [FTR-016](/p/kanbanr/feature/FTR-016), read at a position by [FT…"
     state: NotStarted
+  - key: T5
+    text: "M5: The patch path fallback. releaseprep.rs: pub enum Need { File, Dir }, pub fn resolve_on_branch(repo: &Path, tip: &str, candidates: &[String], need: Need) -> Option<(String, usize)> (one coderepo::git(root, [\"ls-tr…"
+    state: NotStarted
   created_at: 2026-11-14T19:41:15.67240978Z
 definition:
   statement: The product guide at docs/guide and the system representation at docs/system, for the maintainer and the readers of the published book, so that both branch with the code without a published URL or an older release's patch path changing
@@ -109,4 +112,4 @@ definition:
   affects_docs:
   - design/overview.md
 created_at: 2026-11-03T14:27:48.243298163Z
-updated_at: 2026-11-14T19:41:16.651797394Z
+updated_at: 2026-11-14T19:41:16.886434001Z

@@ -28,6 +28,9 @@ todo_lists:
   - key: T3
     text: "T3: Record the commits. models.rs: Transition.merge_commit, FeatureItem::merge_commit; store.rs: record_merge_commit; sprints.rs: Sprint.closed_commit, close_at; gitmodel.rs: move_item records after the move (note on…"
     state: NotStarted
+  - key: T4
+    text: "T4: A sign-off records what it read. models.rs: Signoff.position, Signoff.docs_read; store.rs: signoff_feature_located_as (the pinned form delegates); docsbuilt.rs: docs_read_at; dispatch.rs sign-off route: resolve th…"
+    state: NotStarted
   created_at: 2026-11-14T19:41:09.939575147Z
 definition:
   statement: Documentation read at a chosen position, for the person reading an item, sprint, release or main in the monitor and for doctor and sign-offs, so that the version shown, checked and signed is the one that belongs to that position
@@ -172,4 +175,4 @@ definition:
   - design/overview.md
   - design/data-flow.md
 created_at: 2026-11-03T14:27:48.243319086Z
-updated_at: 2026-11-14T19:41:10.852554817Z
+updated_at: 2026-11-14T19:41:11.101573483Z

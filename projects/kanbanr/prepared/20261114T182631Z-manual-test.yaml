@@ -1,0 +1,16 @@
+id: 20261114T182631Z-manual-test
+kind: manual-test
+subject:
+  item: SPK-002
+  requirement: R-1
+  test: "manual: ~/.local/bin/kanbanr and ~/.claude/skills/kanbanr have the same checksums before the first run and after the last"
+fields:
+  state: green
+  note: binary sha256 edb21da2…, skill link, target and tree sha256 95fa69e4… identical before and after; the diff touches only the settings and board-head lines
+  checked_rev: 7e4a48c01da9a85b5538614b8873ce307ba9ea7d
+sources:
+- label: "build/guard-before.txt and guard-after.txt compared 14 Nov 2026: lines 1-4 identical"
+by: Claude
+origin: conversation
+at: 2026-11-14T18:26:31.087774806Z
+rev: 7e4a48c01da9a85b5538614b8873ce307ba9ea7d

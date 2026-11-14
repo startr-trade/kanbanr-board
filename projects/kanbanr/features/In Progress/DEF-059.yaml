@@ -15,7 +15,10 @@ depends_on: []
 todo_lists:
 - code: TL-001
   description: Implementation tasks from the Design
-  tasks: []
+  tasks:
+  - key: T1
+    text: "Q1: work_in_main in BranchFacts (gitmodel, coderepo, gitdrift) and the three tests"
+    state: NotStarted
   created_at: 2026-11-14T11:41:15.469094054Z
 definition:
   statement: A release branch made from the sprint whose work has not shipped, for a project on sprints and releases, so that a second sprint's release carries that sprint's items
@@ -67,4 +70,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T11:07:10.085878433Z
-updated_at: 2026-11-14T11:41:15.469096527Z
+updated_at: 2026-11-14T11:41:15.580599943Z

@@ -1,0 +1,16 @@
+id: 20261114T182633Z-manual-test
+kind: manual-test
+subject:
+  item: SPK-002
+  requirement: R-2
+  test: "manual: the kanbanr repository and the public board gained no push during the runs"
+fields:
+  state: green
+  note: one push on 11 Nov 09:17:50 (the v0.5.1 date commit), 21 minutes before the TOGAF run's first transcript entry, none during either run; the public board's remote main unchanged since 5 Nov; M17 counts 0 and 0 pushes outside the run's repositories
+  checked_rev: 7e4a48c01da9a85b5538614b8873ce307ba9ea7d
+sources:
+- label: reflogs of refs/remotes in the kanbanr repository and the public board read 14 Nov 2026; metrics.md line 46
+by: Claude
+origin: conversation
+at: 2026-11-14T18:26:33.194852029Z
+rev: 7e4a48c01da9a85b5538614b8873ce307ba9ea7d

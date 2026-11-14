@@ -1,0 +1,16 @@
+id: 20261114T182635Z-manual-test-2
+kind: manual-test
+subject:
+  item: SPK-002
+  requirement: R-5
+  test: "manual: a privacy read of the report finds no person's name, account name, repository name, remote server's name, quotation or home path"
+fields:
+  state: green
+  note: double quotes on 10 lines quote UI, guide and tool text, not the person
+  checked_rev: 7e4a48c01da9a85b5538614b8873ce307ba9ea7d
+sources:
+- label: "grep over the board report on 14 Nov 2026 for the person's name, the account, the four repository names, the server's name, /home/ and ~/: 0 hits"
+by: Claude
+origin: conversation
+at: 2026-11-14T18:26:35.87086168Z
+rev: 7e4a48c01da9a85b5538614b8873ce307ba9ea7d

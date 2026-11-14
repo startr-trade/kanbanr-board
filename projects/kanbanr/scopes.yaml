@@ -1878,3 +1878,16 @@
   revoked_at: 2026-11-14T07:20:07.569930034Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-111
+  role: build
+  item: DOC-001
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DOC-001-a-guide-to-running-a-togaf-sprint-and-re
+  base: 1389289b635b380905344cfc17b651630cf841fe
+  issued_by: Venkatraman B
+  issued_at: 2026-11-14T11:08:54.59067248Z
+  expires_at: 2026-11-15T11:08:54.59067248Z
+  note: "guide: auto mode needs a permission rule for a delegated sign-off (short check, 14 Nov)"

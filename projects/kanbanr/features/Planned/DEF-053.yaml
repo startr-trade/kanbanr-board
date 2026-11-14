@@ -12,5 +12,39 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A board whose README names and links the project it tracks, for someone who opens the board on its remote server, so that they see whose plan it is before they see the tool that keeps it
+  goals:
+  - G-5
+  - G-4
+  zachman:
+    what: The board README's heading and project lines, and a code repository recorded on each project
+    how: Setup records the code folder's git remote on the project; the generated README leads with the project and links its repository; kanbanr is named as the tool below
+    where: api/crates/kanbanr-core/src/boardreadme.rs, config.rs (ProjectConfig), the setup interview in skill/kanbanr/SKILL.md, kanbanr project edit
+    when: "Whenever the board's README is generated: setup, project init or edit, and kanbanr claude sync"
+    who: Readers of a board on its remote server, and the person who set it up
+    why: "The DOC-001 walkthrough on 14 Nov 2026: the README read as a board about kanbanr"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the board's README is generated THE SYSTEM SHALL name the board's projects in its heading and link each project's recorded code repository
+    tests:
+    - name: readme_leads_with_the_project_and_links_its_repository
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a project is set up in a folder with a git remote THE SYSTEM SHALL record that remote as the project's code repository
+    tests:
+    - name: setup_records_the_code_folders_remote_as_the_repository
+      kind: integration
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHERE a board has a remote and a project has no recorded repository THE SYSTEM SHALL name the project in doctor with the command to add one
+    tests:
+    - name: doctor_names_a_project_with_no_repository
+      kind: unit
+      state: planned
 created_at: 2026-11-14T06:53:25.306344267Z
-updated_at: 2026-11-14T06:53:25.381595671Z
+updated_at: 2026-11-14T06:53:25.531296643Z

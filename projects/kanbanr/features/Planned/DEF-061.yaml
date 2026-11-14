@@ -12,5 +12,24 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Test results read from a Vitest 5 run, for a project with a JavaScript front end, so that its passing tests count as evidence without a workaround
+  goals:
+  - G-2
+  zachman:
+    what: The test-output parser behind kanbanr capture
+    how: The Vitest line pattern accepts a trailing duration
+    where: The capture parser in kanbanr-core
+    when: Every captured test run of a project that uses Vitest 5
+    who: Claude, whose test runs the hook captures, and the person reading the evidence
+    why: On 14 Nov 2026 a passing Vitest 5 run recorded nothing, and Claude had to strip durations by hand
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a captured run prints Vitest 5 result lines ending in a duration THE SYSTEM SHALL record each test's result under its name without the duration
+    tests:
+    - name: capture_reads_vitest5_lines_with_durations
+      kind: unit
+      state: planned
 created_at: 2026-11-14T11:07:32.340716213Z
-updated_at: 2026-11-14T11:07:32.405035858Z
+updated_at: 2026-11-14T11:07:32.55770989Z

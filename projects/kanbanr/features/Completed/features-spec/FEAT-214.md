@@ -249,7 +249,7 @@ pub fn drift_issues(store: &Store, id: &str, root: &Path, now: &str) -> Vec<doct
 2. **Writes that do not go through `write::apply`.**
    - `main.rs` gets `fn command_access(cmd: &Command) -> Access { Read | Core | Hook | Outside(&'static str) }`. It is an exhaustive `match` with **no wildcard arms**, including the subcommand enums, so a new command will not compile until it is classified.
    - `fn scope_gate(cli)` runs at the top of `run()`. When `agent_context(cwd)` is Some, it refuses `Outside` commands with M11.
-   - `Outside` covers: `Init`, `Identity`, `SelfUpdate`, `Skill` and `Editor` install, `Hooks` install/uninstall, `Process` save/update, `Serve` with `allow_writes`, `Sync`, `Remote` add/remove, `Migrate`, `Index`, `Events` test, `Claude` sync, `Mirror` writes, `Start`, `Finish`, and `Git` `InstallHooks`/`UninstallHooks`/`Forward`.
+   - `Outside` covers: `Init`, `Identity`, `SelfUpdate`, `Skill` and `Editor` install, `Hooks` install/uninstall, `Process` save/update, `Serve` with `allow_writes`, `Sync`, `Remote` add/remove, `Migrate`, `Index`, `Events` test, `Claude` sync, `Mirror` writes, `Start`, `Finish`, and `Git` `InstallHooks`/`UninstallHooks`/`Forward`/`Tidy` (DEF-051: `kanbanr git tidy` deletes local branches outside the board's write path).
    - The `Backend` methods named in the components table repeat the check, as a second line.
 3. **Pushing.**
    - `git::sync_all` (the only board push, used by `push_pending` and the daemon's `sync`) returns a failure without pushing when `agent_context(cwd)` is Some.
@@ -308,7 +308,7 @@ kanbanr git check-push             # the pre-push hook
 - `GET /projects/:p/scopes/drift`: needs `repo`.
 - `POST /projects/:p/scopes` with `{role, item, hours?, note?, worktree?}`: needs `repo`.
 - `POST /projects/:p/scopes/:id/claim`, where `repo` is the worktree root.
-- `POST /projects/:p/scopes/:id/revoke` with `{reason}`.
+- `POST /projects/:p/scopes/:id/revoke` with `{reason}`; when a repository is at hand it also deletes the scope's merged `agent_branch` (recorded by `claim` since DEF-051) and answers `branch_deleted`; an unmerged, checked-out or missing branch is left and the revoke never fails for it.
 - `POST /projects/:p/scopes/:id/renew` with `{hours}`.
 
 `commit_message` gains: `issue agent scope {id} ({role}, {item})`, `claim agent scope {id}`, `revoke agent scope {id}: {reason}`, `renew agent scope {id}`. The daemon serves the GETs through `read_passthrough` with no wiring needed.

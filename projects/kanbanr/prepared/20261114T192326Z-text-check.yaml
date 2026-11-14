@@ -1,0 +1,21 @@
+id: 20261114T192326Z-text-check
+kind: text-check
+subject:
+  item: DEF-050
+  target: item:SPK-002
+fields:
+  outcome: confirmed
+  why: SPK-002's spec speaks of verdicts, pushes, the fixed script and defect criteria; no statement in it describes drift flags, text checks, settlements or spec edits (finding F12 lives in the report doc); the flag comes only from DEF-050's link; read 15 Nov 2026
+  covers:
+    text_changed_at: 2026-11-15T00:08:57+05:30
+    commits:
+    - 16f0226ec463a837f7b3a9c9709356fd4b782ab3
+sources:
+- label: "Compare a developer's path to a release: TOGAF and agile"
+  url: item:SPK-002
+- label: DEF-050 change
+  url: commit:16f0226ec463a837f7b3a9c9709356fd4b782ab3
+by: Claude
+origin: conversation
+at: 2026-11-14T19:23:26.367638171Z
+rev: 16f0226ec463a837f7b3a9c9709356fd4b782ab3

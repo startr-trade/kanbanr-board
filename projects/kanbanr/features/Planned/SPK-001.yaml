@@ -20,6 +20,9 @@ todo_lists:
   - key: T1
     text: "T1: api/crates/kanbanr-core/Cargo.toml, src/lib.rs, src/position.rs: sha2 = \"0.10\"; PositionRef (text, parse, at_commit, is_clean, short, serde, cfg_attr(schema)), PositionError, blob_id (git2 Oid::hash_object), dirty_has…"
     state: NotStarted
+  - key: T2
+    text: "T2: src/coderepo.rs, src/position.rs: git_raw; raw_bytes; WorkingState; read_position by the six steps above. Tests position::tests::staging_alone_changes_nothing, untracked_counts_ignored_does_not, deleted_uses_dash, mod…"
+    state: NotStarted
   created_at: 2026-11-14T19:40:35.590727205Z
 definition:
   statement: A proof that one view is exact at any position (main, a branch, uncommitted), with the same view ID on repeat runs, for the maintainer and FTR-003 so that the system-view milestone rests on a reading of git that has been shown to match katalogr byte for byte
@@ -131,4 +134,4 @@ definition:
   - notes/SPK-001-view-at-a-position.md
   - decisions/0014-code-intelligence-is-linked-by-a-contrac.md
 created_at: 2026-11-03T14:27:48.243235058Z
-updated_at: 2026-11-14T19:40:35.801267205Z
+updated_at: 2026-11-14T19:40:36.08929108Z

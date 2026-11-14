@@ -12,5 +12,43 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Tests and a board watcher that hold on macOS and Windows as on Linux, for the maintainer releasing kanbanr, so that CI on main passes on every system
+  goals:
+  - G-0
+  zachman:
+    what: Five tests that compare paths, and the monitor's board watcher
+    how: Paths are compared after resolving them (dunce), or by components; Unix-only cases are marked so; the watcher watches and strips the resolved folder
+    where: kanbanr-server watcher.rs; kanbanr-cli local_mode.rs and main.rs tests; kanbanr-core manual.rs test
+    when: Every CI run on macOS and Windows, and a monitor watching a board under a linked folder on macOS
+    who: The maintainer, and anyone running the monitor on macOS
+    why: CI on main for v0.6.0 failed on macOS and Windows on 14 Nov 2026
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN CI runs the workspace tests on Linux, macOS or Windows THE SYSTEM SHALL pass the path-comparing tests on each
+    tests:
+    - name: gates_route_records_what_the_page_posts
+      kind: integration
+      state: planned
+    - name: a_manual_result_is_kept_with_who_when_and_the_note
+      kind: unit
+      state: planned
+    - name: the_guard_resolves_tmpdir_and_names_where_an_agent_may_work
+      kind: unit
+      state: planned
+    - name: the_guard_still_refuses_a_real_board_for_an_agent
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a board file under a linked folder is replaced THE SYSTEM SHALL send the monitor a change event for its project
+    tests:
+    - name: an_atomic_write_still_fires_a_change_event
+      kind: unit
+      state: planned
+    - name: a_board_under_a_linked_folder_still_fires_a_change_event
+      kind: unit
+      state: planned
 created_at: 2026-11-14T14:21:32.608895235Z
-updated_at: 2026-11-14T14:21:32.678739669Z
+updated_at: 2026-11-14T14:21:32.86754185Z

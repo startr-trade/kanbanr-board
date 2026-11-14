@@ -78,7 +78,7 @@ definition:
     - name: releases::tests::the_awaiting_plan_ships_by_promote_when_the_result_is_passed
       kind: unit
       state: green
-      checked_rev: 1d29829
+      checked_rev: 43f4eba
   - id: R-2
     kind: functional
     text: IF the tag workflow result is recorded as failed, THEN THE SYSTEM SHALL keep the release tagged and name the patch release as the way on
@@ -113,4 +113,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-13T14:58:03.63688479Z
-updated_at: 2026-11-14T19:03:04.20863772Z
+updated_at: 2026-11-14T19:21:03.154939512Z

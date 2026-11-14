@@ -42,6 +42,9 @@ todo_lists:
   - key: T8
     text: "T8: Remove examples/spike_view.rs and tools/spike/view-at-a-position.sh (keep views::proof and its test); api/crates/kanbanr-cli/tests/local_mode.rs: cli_position_and_view_docs_repeat_at_main_a_branch_and_uncommitted (R-8…"
     state: NotStarted
+  - key: T9
+    text: "T9: Skill, docs, changelog: skill/kanbanr/SKILL.md (\"Positions and views\" in the command reference), docs/guide/reference/cli.md, docs/guide/reference/http-api.md, docs/guide/architecture/overview.md, docs/guide/project/s…"
+    state: NotStarted
   created_at: 2026-11-14T19:40:11.305027196Z
 definition:
   statement: A position (a commit plus a hash of uncommitted changes) and a view ID that kanbanr computes byte-identically with katalogr, for the person and the two tools so that a view answered by either can be compared, repeated and trusted at any position
@@ -220,4 +223,4 @@ definition:
   - design/data-model.md
   - decisions/0014-code-intelligence-is-linked-by-a-contrac.md
 created_at: 2026-11-03T14:27:48.243275136Z
-updated_at: 2026-11-14T19:40:13.413298336Z
+updated_at: 2026-11-14T19:40:13.618038876Z

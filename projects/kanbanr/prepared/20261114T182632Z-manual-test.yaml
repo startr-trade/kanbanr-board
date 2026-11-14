@@ -1,0 +1,16 @@
+id: 20261114T182632Z-manual-test
+kind: manual-test
+subject:
+  item: SPK-002
+  requirement: R-2
+  test: "manual: sha256sum -c over each run's manifest passes, and the manifest lists the transcripts, the board's history, the notes, the remote refs and the CI results"
+fields:
+  state: green
+  note: "both manifests list the transcripts, board.git.bundle and board/, notes.tsv (empty: notes were typed into Claude and reconstructed outside the manifest), remote-refs.txt, remote-tags.txt and ci-runs.json; manifest sums match the report's section 11"
+  checked_rev: 7e4a48c01da9a85b5538614b8873ce307ba9ea7d
+sources:
+- label: "sha256sum -c MANIFEST.sha256 run 14 Nov 2026 from each raw folder: 73 OK (togaf), 56 OK (agile), 0 failed"
+by: Claude
+origin: conversation
+at: 2026-11-14T18:26:32.334069277Z
+rev: 7e4a48c01da9a85b5538614b8873ce307ba9ea7d

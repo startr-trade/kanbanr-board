@@ -21,6 +21,9 @@ todo_lists:
   - key: T1
     text: "T1: src/position.rs, src/error.rs: PositionAnswer, ChangedPath, position_answer, Resolved, resolve_position, CoreError::PositionUnavailable (Display as the CLI text above). Tests views::tests::at_a_clean_commit_answers_fr…"
     state: NotStarted
+  - key: T2
+    text: "T2: src/git.rs, src/views.rs: head_commit (libgit2), project_facts (reads facts::load from [FTR-005](/p/kanbanr/feature/FTR-005)), snapshot_warning; facts_version as in SPK-001. Tests views::tests::facts_cover_board_commi…"
+    state: NotStarted
   created_at: 2026-11-14T19:40:11.305027196Z
 definition:
   statement: A position (a commit plus a hash of uncommitted changes) and a view ID that kanbanr computes byte-identically with katalogr, for the person and the two tools so that a view answered by either can be compared, repeated and trusted at any position
@@ -199,4 +202,4 @@ definition:
   - design/data-model.md
   - decisions/0014-code-intelligence-is-linked-by-a-contrac.md
 created_at: 2026-11-03T14:27:48.243275136Z
-updated_at: 2026-11-14T19:40:11.588043212Z
+updated_at: 2026-11-14T19:40:11.82092593Z

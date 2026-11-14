@@ -36,6 +36,15 @@ definition:
     - name: "manual: a walkthrough's setup asks the open setup areas once and its plan shows where each answer is recorded"
       kind: manual
       state: planned
+    - name: profile::tests::ask_lists_the_setup_areas_the_folder_does_not_answer_recommended_first_in_dialogs_of_four
+      kind: unit
+      state: planned
+    - name: local_mode::profile_ask_json_prefills_detected_answers_and_changes_nothing
+      kind: integration
+      state: planned
+    - name: project::tests::setup_questions_name_the_baseline_after_the_charter
+      kind: unit
+      state: planned
   - id: R-2
     kind: functional
     text: WHEN a design first touches an area that is not answered, THE SYSTEM SHALL ask that area's question before the design is offered for review, and SHALL never ask an answered area again
@@ -43,29 +52,53 @@ definition:
     - name: "manual: a walkthrough's first screen and first table each get their area's question, once"
       kind: manual
       state: planned
+    - name: readiness::tests::design_review_is_held_while_the_design_touches_an_area_the_baseline_has_not_answered
+      kind: unit
+      state: planned
+    - name: baseline::tests::an_answered_area_is_never_asked_again_and_a_deferred_one_is_asked_at_the_next_design_that_touches_it
+      kind: unit
+      state: planned
   - id: R-3
     kind: functional
     text: WHEN an area is answered, THE SYSTEM SHALL record the answer in the project's baseline, not in an item, as the kinds its option names (nfr, constraint with its ADR, non-goal, practice), as a proposed revision that takes effect only when the person accepts it on the monitor
     tests:
-    - name: "baseline: an answer becomes a proposed revision, in effect only once the person accepts it"
+    - name: baseline::tests::an_answer_becomes_a_proposed_revision_in_effect_only_once_the_person_accepts_it
       kind: unit
       state: planned
-    - name: "baseline: Claude's acceptance of a revision is refused"
+    - name: local_mode::baseline_accept_from_a_claude_session_is_refused_by_core
       kind: integration
+      state: planned
+    - name: baseline::tests::accepting_a_revision_writes_each_constraints_adr_and_supersedes_what_it_replaces
+      kind: unit
+      state: planned
+    - name: web::baseline_page_shows_areas_and_accepts_a_revision
+      kind: unit
       state: planned
   - id: R-4
     kind: functional
     text: WHEN an item's design touches a baseline entry, THE SYSTEM SHALL require the design to name it with a test or a reason, and SHALL flag at design review a design that contradicts an accepted entry
     tests:
-    - name: "readiness: a design touching a baseline entry without naming it is not ready"
+    - name: readiness::tests::a_design_touching_a_baseline_entry_without_naming_it_is_not_ready
+      kind: unit
+      state: planned
+    - name: readiness::tests::a_design_that_names_another_option_of_an_answered_area_is_flagged_at_design_review
+      kind: unit
+      state: planned
+    - name: baseline::tests::the_baseline_section_names_entries_with_a_test_or_a_reason
       kind: unit
       state: planned
   - id: R-5
     kind: functional
     text: WHEN a saved profile a project follows changes, THE SYSTEM SHALL report it in doctor and the session-start summary and SHALL change the project's areas only on request, never overwriting an answer already given
     tests:
-    - name: "profile: a changed profile is reported and adopted only on request, answers kept"
+    - name: local_mode::profile_update_is_reported_and_adopted_only_on_request_with_answers_kept
       kind: integration
+      state: planned
+    - name: doctor::tests::doctor_reports_a_newer_profile_and_its_new_areas
+      kind: unit
+      state: planned
+    - name: profile::tests::a_profile_name_resolves_board_then_personal_then_builtin_and_save_versions_a_change
+      kind: unit
       state: planned
   approval:
     by: Venkatraman B
@@ -77,5 +110,8 @@ definition:
     verdict: approved
     rev: 2ee59e51b66e1393
     status: Planned
+  affects_docs:
+  - design/process-library.md
+  - design/data-model.md
 created_at: 2026-11-11T12:41:49.064067778Z
-updated_at: 2026-11-14T18:18:10.417859117Z
+updated_at: 2026-11-14T19:40:23.57188118Z

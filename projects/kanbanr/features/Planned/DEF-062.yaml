@@ -19,7 +19,7 @@ definition:
   - G-0
   zachman:
     what: Five tests that compare paths, and the monitor's board watcher
-    how: Paths are compared after resolving them (dunce), or by components; Unix-only cases are marked so; the watcher watches and strips the resolved folder
+    how: Paths are compared after resolving them (std canonicalize), or by components; Unix-only cases are marked so; the watcher watches and strips the resolved folder
     where: kanbanr-server watcher.rs; kanbanr-cli local_mode.rs and main.rs tests; kanbanr-core manual.rs test
     when: Every CI run on macOS and Windows, and a monitor watching a board under a linked folder on macOS
     who: The maintainer, and anyone running the monitor on macOS
@@ -52,4 +52,4 @@ definition:
       kind: unit
       state: planned
 created_at: 2026-11-14T14:21:32.608895235Z
-updated_at: 2026-11-14T14:21:54.049911047Z
+updated_at: 2026-11-14T14:21:54.209999919Z

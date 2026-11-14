@@ -62,7 +62,8 @@ definition:
     tests:
     - name: releases::tests::a_cut_release_reads_as_tagged_until_its_tag_workflow_passes
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1d29829
     - name: releases::tests::a_tag_stage_that_is_last_waits_only_when_a_gate_judges_the_tag
       kind: unit
       state: green
@@ -107,4 +108,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-13T14:58:03.63688479Z
-updated_at: 2026-11-14T18:57:53.770200284Z
+updated_at: 2026-11-14T18:57:54.419262287Z

@@ -113,8 +113,64 @@
     at: 2026-11-07T18:07:26.823659624Z
   branch: release/v0.5.0
 - version: v0.6.0
-  state: planned
-  stage: main
+  state: shipped
+  shipped_at: 2026-11-14T16:23:53.691441972Z
+  shipped:
+  - DEF-014
+  - DEF-015
+  - DEF-018
+  - DEF-019
+  - DEF-020
+  - DEF-021
+  - DEF-022
+  - DEF-023
+  - DEF-025
+  - DEF-026
+  - DEF-027
+  - DEF-028
+  - DEF-029
+  - DEF-031
+  - DEF-033
+  - DEF-035
+  - DEF-036
+  - DEF-037
+  - DEF-038
+  - DEF-039
+  - DEF-040
+  - DEF-041
+  - DEF-042
+  - DEF-043
+  - DEF-044
+  - DEF-045
+  - DEF-046
+  - DEF-048
+  - DEF-052
+  - DEF-054
+  - DEF-055
+  - DEF-059
+  - DEF-062
+  - DOC-001
+  - DOC-007
+  - DOC-008
+  - FTR-002
+  - FTR-013
+  - FTR-018
+  - FTR-019
+  - FTR-020
+  - FTR-021
+  - FTR-022
+  - FTR-023
+  - FTR-024
+  - FTR-025
+  - FTR-026
+  - FTR-028
+  - FTR-032
+  - FTR-034
+  - MNT-004
+  - MNT-006
+  - MNT-008
+  notes_doc: releases/v0.6.0.md
+  stage: production
   stages:
   - stage: candidate
     by: Venkatraman B
@@ -126,6 +182,9 @@
     by: Venkatraman B
     at: 2026-11-14T15:03:54.775047994Z
     reason: "again: move_main"
+  - stage: production
+    by: Venkatraman B
+    at: 2026-11-14T16:23:53.142979885Z
   branch: release/v0.6.0
 - version: v0.7.0
   name: The system view

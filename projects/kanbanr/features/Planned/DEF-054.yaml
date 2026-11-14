@@ -12,5 +12,28 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: An override Claude makes on a move that merges an item, recorded with where it was made, for the person releasing, so that it waits for their ratification as DEF-043 promises
+  goals:
+  - G-3
+  - G-6
+  zachman:
+    what: The origin recorded on a gated move in a git-model project
+    how: gitmodel::move_item passes its origin to the store on the integrating path, as it already does on the other path
+    where: api/crates/kanbanr-core/src/gitmodel.rs
+    when: Every move into an integrate stage in a git-model project
+    who: The person, who ratifies Claude's overrides
+    why: "The DOC-001 walkthrough on 14 Nov 2026: four overrides shipped without ratification"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a move into an integrate stage is made with an override THE SYSTEM SHALL record the move's origin, so that an override from a Claude session waits for ratification
+    tests:
+    - name: git_model_override_waits_for_ratification
+      kind: unit
+      state: planned
+    - name: git_model_move_records_its_origin
+      kind: unit
+      state: planned
 created_at: 2026-11-14T06:57:44.6534189Z
-updated_at: 2026-11-14T06:57:44.710178515Z
+updated_at: 2026-11-14T06:57:44.853771793Z

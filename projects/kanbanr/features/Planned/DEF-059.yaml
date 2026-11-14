@@ -12,5 +12,34 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A release branch made from the sprint whose work has not shipped, for a project on sprints and releases, so that a second sprint's release carries that sprint's items
+  goals:
+  - G-0
+  zachman:
+    what: The branch release/<V> is made from, and the base of a new sprint branch
+    how: A sprint branch counts as shipped when main has every non-merge commit on it, so merges that bring a release forward no longer keep it unreleased
+    where: api/crates/kanbanr-core/src/gitmodel.rs, coderepo.rs (branch_facts), gitdrift.rs
+    when: Promote to candidate, and starting a sprint, after an earlier release was brought forward into a closed sprint
+    who: The person promoting a release, and Claude previewing it
+    why: On 14 Nov 2026 the scratch project's v0.2.0 would have been branched from the closed sprint SP-001 and shipped without FEAT-006
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN every non-merge commit on a closed sprint's branch is in main THE SYSTEM SHALL make the next release branch from the active sprint's branch, not from the closed sprint's
+    tests:
+    - name: branch_facts_counts_a_forwarded_sprint_as_shipped
+      kind: integration
+      state: planned
+    - name: release_base_skips_a_closed_sprint_whose_work_shipped
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHILE a closed sprint's branch has a non-merge commit main lacks THE SYSTEM SHALL make the next release branch from that sprint's branch
+    tests:
+    - name: release_base_keeps_a_closed_sprint_with_unshipped_work
+      kind: unit
+      state: planned
 created_at: 2026-11-14T11:07:10.085878433Z
-updated_at: 2026-11-14T11:07:10.145715583Z
+updated_at: 2026-11-14T11:07:10.294919597Z

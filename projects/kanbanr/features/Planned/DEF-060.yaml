@@ -12,5 +12,24 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A delegation that Claude can use under Claude Code's auto mode, for a person who granted one, so that a decision they delegated is taken without their click
+  goals:
+  - G-5
+  zachman:
+    what: The permission rule that lets Claude run a delegated kanbanr command in auto mode
+    how: Setup or claude sync proposes, or writes, an allow rule for the delegated commands once a delegation is granted
+    where: The CLI's setup and claude sync, the skill, and the guides
+    when: When the person grants a delegation and the project is in delegated mode
+    who: The person, who grants delegations, and Claude, who takes the decisions
+    why: On 14 Nov 2026 auto mode denied Claude's docs-folded sign-off under DLG-001 as undermining oversight
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a delegation is granted and the project is in delegated mode THE SYSTEM SHALL offer the Claude Code permission rule that lets Claude run the delegated command
+    tests:
+    - name: granted_delegation_offers_its_permission_rule
+      kind: integration
+      state: planned
 created_at: 2026-11-14T11:07:31.822959565Z
-updated_at: 2026-11-14T11:07:31.883509302Z
+updated_at: 2026-11-14T11:07:32.045073665Z

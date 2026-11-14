@@ -26,6 +26,9 @@ todo_lists:
   - key: T3
     text: "T3: api/crates/kanbanr-core/src/models.rs (Heard; heard: Option<Heard> on Approval, ApprovalEvent, Signoff), store.rs (trailing heard: Option<&Heard> on approve_feature_as, ratify_feature_as, signoff_feature_checked_as, s…"
     state: NotStarted
+  - key: T4
+    text: "T4: api/crates/kanbanr-core/src/decisions.rs (Authorized::Heard, authorize's conversation rows and its pass parameter, set_mode), origin.rs (DecisionContext.pass, verdict_refusal passes it through), write.rs (judge loads…"
+    state: NotStarted
   created_at: 2026-11-14T19:40:25.326211904Z
 definition:
   statement: A conversation decision mode, where the person's answer to Claude's question becomes the record through a one-time pass, for the developer who would rather decide in chat than on the monitor, so that a decision is taken in one place, the conversation, and still provably theirs
@@ -100,4 +103,4 @@ definition:
   - design/overview.md
   - decisions/0019-decisions-are-taken-where-the-project-ch.md
 created_at: 2026-11-12T12:40:34.664447235Z
-updated_at: 2026-11-14T19:40:26.031983885Z
+updated_at: 2026-11-14T19:40:26.270144698Z

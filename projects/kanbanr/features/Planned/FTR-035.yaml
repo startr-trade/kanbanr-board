@@ -22,7 +22,7 @@ definition:
   zachman:
     what: Conversation mode, one-time passes, and the question and answer kept with each record
     how: A PostToolUse hook on AskUserQuestion writes a pass when the person picks an approving option in a tagged question; the verdict carries the pass; core accepts a conversation verdict in that mode only with a matching, unexpired, unused pass
-    where: kanbanr-cli hooks and verdict commands, kanbanr-core decisions and models, skill/kanbanr/SKILL.md, docs/src/using
+    where: kanbanr-cli hooks and verdict commands, kanbanr-core decisions and models, skill/kanbanr/SKILL.md, docs/guide/using
     when: Whenever a project in conversation mode takes a decision
     who: The person, who answers; Claude, who asks and records
     why: "Split from FTR-028 on 12 Nov 2026: it needs a spike into the hook payload and does not help clear the backlog"
@@ -31,14 +31,41 @@ definition:
     kind: functional
     text: WHEN the person chooses an approving option in a question Claude tagged with a verdict, THE SYSTEM SHALL make a one-time pass matched to the project, item, verdict and revision, which expires after 15 minutes
     tests:
-    - name: "decisions: an approving answer makes a matching one-time pass"
+    - name: passes::tests::an_approving_answer_makes_a_matching_one_time_pass
       kind: unit
+      state: planned
+    - name: passes::tests::a_tag_is_read_by_its_tokens_and_nothing_else
+      kind: unit
+      state: planned
+    - name: hooks::tests::install_registers_the_ask_user_question_hook
+      kind: unit
+      state: planned
+    - name: local_mode::decisions_heard_makes_a_pass_and_the_verdict_uses_it_once
+      kind: integration
       state: planned
   - id: R-2
     kind: functional
     text: WHILE a project is in conversation mode, THE SYSTEM SHALL accept a verdict from Claude only with a matching unused pass, SHALL keep the question and answer with the record, and SHALL refuse Claude making a pass
     tests:
-    - name: "decisions: a conversation verdict needs a matching pass and keeps the question and answer"
+    - name: decisions::tests::a_conversation_verdict_needs_a_matching_pass_and_keeps_the_question_and_answer
+      kind: unit
+      state: planned
+    - name: decisions::tests::leaving_conversation_mode_drops_every_pass
+      kind: unit
+      state: planned
+    - name: models::tests::the_question_and_answer_survive_an_older_reader
+      kind: unit
+      state: planned
+    - name: tests::the_guard_refuses_claude_making_a_pass
+      kind: unit
+      state: planned
+    - name: tests::the_docs_guard_refuses_writing_a_pass
+      kind: unit
+      state: planned
+    - name: local_mode::decisions_question_prints_the_tagged_question_only_in_conversation_mode
+      kind: integration
+      state: planned
+    - name: skill::tests::skill_asks_for_a_verdict_only_in_conversation_mode_with_the_boards_question
       kind: unit
       state: planned
     - name: "manual: in a walkthrough in conversation mode, an approval given in chat is recorded with no monitor click"
@@ -54,5 +81,10 @@ definition:
     verdict: approved
     rev: ea00b88a77ea87a0
     status: Planned
+  affects_docs:
+  - design/data-model.md
+  - design/data-flow.md
+  - design/overview.md
+  - decisions/0019-decisions-are-taken-where-the-project-ch.md
 created_at: 2026-11-12T12:40:34.664447235Z
-updated_at: 2026-11-14T18:18:10.637184711Z
+updated_at: 2026-11-14T19:40:24.616990946Z

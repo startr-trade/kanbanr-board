@@ -23,6 +23,9 @@ todo_lists:
   - key: T2
     text: "T2: evidence.rs: plan_reconciliation, Reconciliation and row types, batch, render; plan_stale_tests as an adapter; tests a_vanished_result_lists_its_revision_and_a_likely_rename (R-2), a_green_at_a_revision_that_lacks_the…"
     state: NotStarted
+  - key: T3
+    text: "T3: api/crates/kanbanr-cli/src/main.rs: GitLocator (batched git grep -f, cat-file, merge-base, rev-list, the walk_for fallback), run_tests over the planner (text, --json, --write); integration tests local_mode::tests_loca…"
+    state: NotStarted
   created_at: 2026-11-14T19:40:28.373799144Z
 definition:
   statement: A reconciliation of the board's test evidence against the code — every recorded result whose test is not defined under that name, every green at a revision that never held the test, every named test that has never run, the open manual checks per item and per release, and the finished items with no definition — for the maintainer, so that a green on the board is a test that exists and ran, and the manual load is seen before it grows
@@ -113,4 +116,4 @@ definition:
   affects_docs:
   - design/data-flow.md
 created_at: 2026-11-03T14:27:48.243177075Z
-updated_at: 2026-11-14T19:40:28.857173378Z
+updated_at: 2026-11-14T19:40:29.152346545Z

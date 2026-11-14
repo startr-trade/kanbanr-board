@@ -13,7 +13,11 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks: []
+  created_at: 2026-11-14T18:53:36.685296677Z
 definition:
   statement: A walkthrough that runs itself through `kanbanr walkthrough`, for the maintainer who accepts a release, so that a guide's runs are checked on every release without the person's hours, and the person's own check shrinks to what only a person can judge
   goals:
@@ -136,4 +140,4 @@ definition:
   - design/overview.md
   - design/data-model.md
 created_at: 2026-11-14T18:17:39.097588586Z
-updated_at: 2026-11-14T18:53:13.604703734Z
+updated_at: 2026-11-14T18:53:36.685301503Z

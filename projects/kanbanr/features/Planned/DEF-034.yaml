@@ -38,6 +38,9 @@ todo_lists:
   - key: T7
     text: "T7: The walkthrough step: add a step to the agile runbook (walkthroughs/agile.md, a board doc of [FTR-037](/p/kanbanr/feature/FTR-037)) whose check: names walkthrough: a release button asks before it acts, Cancel changes…"
     state: NotStarted
+  - key: T8
+    text: "T8: Skill, docs, changelog: skill/kanbanr/SKILL.md release role (undo sentence; release undo in the command list after release remove), docs/guide/using/the-monitor.md \"Release actions\" (Promote bullet rewritten: order, n…"
+    state: NotStarted
   created_at: 2026-11-14T19:40:08.354311247Z
 definition:
   statement: Releases listed newest first by version, a stage button that names the release and the stage and asks before it acts, and a command that steps a mistaken stage back while nothing is pushed or tagged, for the person promoting releases, so that a click lands on the release they mean and a wrong one is undone by a command, not by hand
@@ -104,4 +107,4 @@ definition:
   - design/data-flow.md
   - design/data-model.md
 created_at: 2026-11-08T14:48:59.876747942Z
-updated_at: 2026-11-14T19:40:10.204933286Z
+updated_at: 2026-11-14T19:40:10.405493088Z

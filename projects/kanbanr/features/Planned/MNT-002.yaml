@@ -36,6 +36,9 @@ todo_lists:
   - key: T6
     text: "M6: Board config and the layout test. With the person's knowledge, kanbanr config release-prepare --changelog-copy docs/guide/project/changelog.md --notes 'docs/guide/releases/{version}.md' --notes-listing 'docs/guide…"
     state: NotStarted
+  - key: T7
+    text: "M7: Changelog, skill, docs. CHANGELOG.md Unreleased, Changed: \"The product guide moved from docs/src to docs/guide, and docs/system holds the system representation; published pages keep their URLs, and a patch of an o…"
+    state: NotStarted
   created_at: 2026-11-14T19:41:15.67240978Z
 definition:
   statement: The product guide at docs/guide and the system representation at docs/system, for the maintainer and the readers of the published book, so that both branch with the code without a published URL or an older release's patch path changing
@@ -115,4 +118,4 @@ definition:
   affects_docs:
   - design/overview.md
 created_at: 2026-11-03T14:27:48.243298163Z
-updated_at: 2026-11-14T19:41:17.179025376Z
+updated_at: 2026-11-14T19:41:17.438202726Z

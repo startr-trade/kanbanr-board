@@ -14,5 +14,114 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A pipeline that follows the shared Rust CI practices — the same checks locally as in CI, test tiers, cache, timeout and build-environment settings, one pinned toolchain, Windows-safe paths — for the maintainer, so that a push is judged in less runner time and disk, a hung test fails within the hour, and a unix-only API or a verbatim Windows path is caught before it costs a run on the hosted runners
+  goals:
+  - G-0
+  - G-6
+  zachman:
+    what: ci.yml, release.yml, a new deps.yml (the dependency tier), rust-toolchain.toml, docker/Dockerfile, scripts/ci_local.py, scripts/test.sh (new), scripts/tests/test_pipeline_practices.py (new archtests), the Makefile, the capture hook's parser, and the path-handling sites the Windows audit names
+    how: Archtests over the workflow YAML hold each adopted practice; one test script serves CI, make test and make ci; the dependency-only proofs move to a workflow that runs on dependency and toolchain changes, nightly, on demand and from the release; heavy local steps take the machine's build lock and a memory cap when the tools exist; each practice not adopted is recorded in the spec with its reason
+    where: .github/workflows/{ci,release,deps}.yml, scripts/ci_local.py, scripts/test.sh, scripts/tests/test_pipeline_practices.py, scripts/tests/test_ci_local.py, Makefile, rust-toolchain.toml, docker/Dockerfile, api/crates/kanbanr-core/src/{evidence,atomic,git,yaml}.rs, api/crates/kanbanr-cli/src/self_update.rs, docs/guide/project/contributing.md, board doc design/pipeline.md
+    when: Every push to main and pull request (tier 1); when Cargo.lock, a Cargo.toml, rust-toolchain.toml, api/.cargo, api/deny.toml or a package lock changes, nightly, on demand and before a release builds (tier 2); every `make ci` and `make test`
+    who: The maintainer who pushes and releases; Claude, which runs make ci and the tests and whose capture hook records their results
+    why: "8 Nov 2026: the practices collected from the Rust projects' pipelines; kanbanr's gaps cost runner time and disk, let a hung test hold a runner for six hours, and let a unix-only API or a verbatim path reach the hosted runners first (L-46, DEF-062)"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: THE SYSTEM SHALL continue to run every CI check that can run off GitHub through `make ci` on a clean copy of the tracked tree, with every `run:` step of every workflow, deps.yml included, classified in scripts/ci_local.py
+    tests:
+    - name: test_ci_local.WorkflowsAreClassified.test_ci_local_every_step_is_classified_and_every_vars_value_has_a_local_stand_in
+      kind: integration
+      state: green
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL set `CARGO_INCREMENTAL=0`, `CARGO_PROFILE_DEV_DEBUG=0` and `CARGO_PROFILE_TEST_DEBUG=0` on every job that compiles Rust in ci.yml, release.yml and deps.yml, and SHALL give every such job `timeout-minutes` of 60 and every other job one of at most 30
+    tests:
+    - name: test_pipeline_practices.BuildEnvironment.test_every_compiling_job_sets_the_ci_build_environment
+      kind: unit
+      state: red
+    - name: test_pipeline_practices.Timeouts.test_every_job_has_a_timeout_and_compiling_jobs_get_sixty_minutes
+      kind: unit
+      state: red
+  - id: R-3
+    kind: functional
+    text: "THE SYSTEM SHALL save the rust-cache only from main (`save-if: ${{ github.ref == 'refs/heads/main' }}`) under a `shared-key` per runner image in ci.yml, and the release SHALL use a `shared-key` of its own per target, so a pull request restores main's cache and never saves its own"
+    tests:
+    - name: test_pipeline_practices.Cache.test_rust_cache_saves_only_from_main_under_a_shared_key
+      kind: unit
+      state: red
+  - id: R-4
+    kind: functional
+    text: "THE SYSTEM SHALL run the workspace tests through one script, scripts/test.sh, used by ci.yml's Test step, `make test` and so `make ci`: cargo-nextest with `--no-fail-fast` when it is installed, `cargo test --no-fail-fast` otherwise, doctests through `cargo test --doc` in either case, and `CARGO_BUILD_JOBS` passed as `--build-jobs`; and the capture hook SHALL read nextest's `PASS`/`FAIL` lines, cargo test's integration binaries (from their `Running tests/<file>.rs` header) and unittest's `-v` lines as the board's test names (`module::tests::name`, `file::name`, `test_file.Class.test_name`)"
+    tests:
+    - name: test_pipeline_practices.Tests.test_ci_make_test_and_make_ci_run_the_one_test_script
+      kind: unit
+      state: red
+    - name: evidence::tests::nextest_output_is_read_as_the_boards_test_names
+      kind: unit
+      state: red
+    - name: evidence::tests::cargo_test_integration_and_unittest_output_are_read_as_the_boards_test_names
+      kind: unit
+      state: red
+    - name: local_mode::capture_records_results_from_a_nextest_run
+      kind: integration
+      state: red
+  - id: R-5
+    kind: functional
+    text: WHEN `make ci` runs a step that builds or tests Rust, builds the monitor or builds the image, THE SYSTEM SHALL run it under `flock ~/.cache/heavy-build.lock` and `systemd-run --user --scope -p MemoryMax=<cap>` when those tools exist, with `CARGO_BUILD_JOBS` defaulting to the machine's CPUs minus two, and SHALL run it plainly when they do not
+    tests:
+    - name: test_ci_local.HeavySteps.test_heavy_steps_take_the_lock_and_the_memory_cap_when_the_tools_exist
+      kind: unit
+      state: red
+    - name: test_ci_local.HeavySteps.test_heavy_steps_run_plainly_without_flock_or_systemd_run
+      kind: unit
+      state: red
+  - id: R-6
+    kind: functional
+    text: THE SYSTEM SHALL run the proofs only a dependency or toolchain change can affect — cargo deny, cargo audit, npm audit, the locked-build and clean-install check, the SBOM build, the TLS-backend check and a `cargo check --locked --workspace --all-targets` on the declared `rust-version` — in deps.yml, triggered by a change to api/Cargo.lock, any Cargo.toml, rust-toolchain.toml, api/.cargo/**, api/deny.toml, web or editor package files or deps.yml itself, nightly, on `workflow_dispatch`, and from release.yml before anything is built; and ci.yml SHALL hold none of them
+    tests:
+    - name: test_pipeline_practices.Tiers.test_dependency_proofs_run_on_dependency_changes_nightly_on_demand_and_at_release
+      kind: unit
+      state: red
+    - name: test_pipeline_practices.Tiers.test_ci_yml_holds_no_dependency_only_proof
+      kind: unit
+      state: red
+  - id: R-7
+    kind: functional
+    text: "THE SYSTEM SHALL name one toolchain: every `dtolnay/rust-toolchain` step in the workflows passes `toolchain:` equal to rust-toolchain.toml's channel (the MSRV job alone passes api/Cargo.toml's `rust-version`), and docker/Dockerfile's builder image names that exact version"
+    tests:
+    - name: test_pipeline_practices.Toolchain.test_every_workflow_and_the_dockerfile_name_the_pinned_toolchain
+      kind: unit
+      state: red
+  - id: R-8
+    kind: functional
+    text: THE SYSTEM SHALL strip the `\\?\` prefix from every canonicalized path before it is joined with a relative path or shown (atomic.rs's symlink case, git.rs's workdir and path resolution, self_update's executable path), SHALL build every stored or reported path from `components()` joined with `/`, SHALL write a path with backslashes into YAML so that it reads back unchanged, and SHALL keep every unix-only API (`std::os::unix`, `PermissionsExt`, `symlink`) behind `#[cfg(unix)]` or `cfg!(unix)` outside tests
+    tests:
+    - name: atomic::tests::a_symlinked_target_is_resolved_without_a_verbatim_prefix
+      kind: unit
+      state: red
+    - name: git::tests::a_path_inside_the_workdir_is_relative_and_slash_joined_without_a_verbatim_prefix
+      kind: unit
+      state: red
+    - name: yaml::tests::a_path_with_backslashes_round_trips
+      kind: unit
+      state: red
+    - name: test_pipeline_practices.Portability.test_unix_only_apis_are_behind_cfg_unix
+      kind: unit
+      state: red
+  - id: R-9
+    kind: functional
+    text: "THE SYSTEM SHALL give release.yml a concurrency group of its own that never cancels a run in progress, and SHALL build the release image with a BuildKit cache (`cache-from`/`cache-to: type=gha`, one scope) so the cooked dependency layer is reused across releases while MNT-006's package-layer refresh still applies"
+    tests:
+    - name: test_pipeline_practices.Release.test_the_release_has_its_own_concurrency_group_and_a_layer_cache
+      kind: unit
+      state: red
+    - name: test_ci_local.ImageBuild.test_the_dockerfile_declares_the_refresh_before_its_package_layer
+      kind: unit
+      state: green
+  affects_docs:
+  - design/pipeline.md
+  - design/overview.md
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-14T18:18:11.263494898Z
+updated_at: 2026-11-14T19:40:31.600707629Z

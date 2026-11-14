@@ -14,5 +14,114 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A proof that one view is exact at any position (main, a branch, uncommitted), with the same view ID on repeat runs, for the maintainer and FTR-003 so that the system-view milestone rests on a reading of git that has been shown to match katalogr byte for byte
+  goals:
+  - G-1
+  - G-4
+  - G-3
+  zachman:
+    what: The CD-2 position (commit plus dirty hash) of a checkout; a file and a file list read at that position with nothing checked out; the CD-3 view ID; one generated view (the docs tree at a position) and one written doc shown at three positions; the proof table; a result doc
+    how: git plumbing lists the HEAD tree, untracked files and staged-new paths; every tracked file's raw bytes are hashed in-process as a git blob and compared with its HEAD blob id; untracked files are hashed; the sorted lines are SHA-256'd (CD-2). A file at a position comes from the commit's objects, or from disk only while its blob id still matches. The view ID is the SHA-256 of the sorted-key compact JSON of CD-3. The proof script builds a scratch repo and runs the example binary twice at each position
+    where: api/crates/kanbanr-core/src/position.rs (new), views.rs (new; the docs view and the proof table), coderepo.rs (one raw-stdout helper), examples/spike_view.rs (new, not shipped), tools/spike/view-at-a-position.sh (new), fixtures/contract/position-v1.json (copied from katalogr), board doc notes/SPK-001-view-at-a-position.md
+    when: Before any other MS-010 item is built; the proof script runs once on the final code and its transcript goes into the result doc
+    who: The maintainer, who reads the result and decides FTR-003's open points; Claude, who builds and runs it; katalogr, whose shared test file it must satisfy
+    why: "Everything in MS-010 rests on one view being exact at any position; it is the riskiest part, so it comes first (ADR-0014 compliance: SPK-001 proves the position view before the rest is built)"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: THE SYSTEM SHALL compute a checkout's position as chain decision CD-2 defines it (HEAD commit plus the SHA-256 of the sorted `<path>\0<raw blob id or ->\n` lines of every path whose raw worktree bytes differ from HEAD and every untracked, not ignored path), so that every case of the shared file `fixtures/contract/position-v1.json`, built with real git, gives exactly its expected text, cold and on a second read
+    tests:
+    - name: position::tests::shared_file_cases_match
+      kind: integration
+      state: planned
+    - name: position::tests::shared_file_covers_required_cases
+      kind: unit
+      state: planned
+    - name: position::tests::hash_matches_spec_vector
+      kind: unit
+      state: planned
+    - name: position::tests::staging_alone_changes_nothing
+      kind: integration
+      state: planned
+    - name: position::tests::untracked_counts_ignored_does_not
+      kind: integration
+      state: planned
+    - name: position::tests::deleted_uses_dash
+      kind: integration
+      state: planned
+    - name: position::tests::mode_change_does_not_count
+      kind: integration
+      state: planned
+    - name: position::tests::unborn_head_has_no_commit
+      kind: integration
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a file or a file list is asked for at a position, THE SYSTEM SHALL answer from the commit's objects for a clean path and from disk for an uncommitted path only while its raw blob id still equals the one the position recorded, SHALL say a path deleted or absent at that position is absent, and SHALL check nothing out
+    tests:
+    - name: position::tests::read_at_serves_commit_disk_and_deleted
+      kind: integration
+      state: planned
+    - name: position::tests::read_at_refuses_a_moved_file
+      kind: integration
+      state: planned
+    - name: position::tests::tree_at_lists_the_position_not_the_disk
+      kind: integration
+      state: planned
+  - id: R-3
+    kind: functional
+    text: THE SYSTEM SHALL compute the view ID of chain decision CD-3 (`v1-` plus the first 32 hex of the SHA-256 of the compact, key-sorted JSON `{"facts","positions","query":{"args","op"},"view_format":1}`) byte-identical to katalogr's for the same inputs, as the shared vector `v1-096ec1a42f3e9b74ae0f0348152caeb2` shows
+    tests:
+    - name: position::tests::view_id_matches_the_shared_vector
+      kind: unit
+      state: planned
+    - name: position::tests::text_roundtrip
+      kind: unit
+      state: planned
+    - name: position::tests::bad_text_is_error
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN the spike's view (the markdown docs under a folder at a position, with each file's blob id, size and Mermaid block count) is generated twice at one position with one board commit, THE SYSTEM SHALL give identical bytes and the same view ID; and WHEN the position differs (a commit on a branch, or an uncommitted edit), THE SYSTEM SHALL give a different ID
+    tests:
+    - name: views::tests::docs_view_repeats_and_moves_with_position
+      kind: integration
+      state: planned
+    - name: views::tests::docs_view_mermaid_passes_the_lint
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN the proof script runs, THE SYSTEM SHALL show one written doc and the generated view at main, at a branch and at an uncommitted position, each with its position text and view ID, and SHALL show that a second run at each position repeats the bytes and the ID
+    tests:
+    - name: views::tests::the_proof_table_shows_three_positions_each_repeating
+      kind: integration
+      state: planned
+  - id: R-6
+    kind: nfr
+    text: WHERE a checkout holds 10,000 tracked files, THE SYSTEM SHALL read its position within a budget set by this spike's measurement, proposed at 200 ms warm on an idle machine
+    iso25010:
+    - Performance efficiency
+    scenario:
+      stimulus: one position read of a clean checkout, warm file cache
+      environment: release build, idle machine, a generated 10,000-file repository under the temporary directory, load average recorded beside the number
+      response: the position is returned and the elapsed time printed
+      measure: milliseconds per read, recorded by position::tests::read_position_10k_files_is_measured in the result doc; the proposed 200 ms budget is confirmed or revised there, and FTR-003 takes the decided value
+    tests:
+    - name: position::tests::read_position_10k_files_is_measured
+      kind: integration
+      state: planned
+  - id: R-7
+    kind: functional
+    text: "THE SYSTEM SHALL leave a written result that says whether FTR-003 can build on this reading of git: the measured cost, the shared-file outcome, the line-ending case, the submodule gap, and the recommendation on a stat cache"
+    tests:
+    - name: "manual: the result doc answers FTR-003's open points well enough to start it"
+      kind: manual
+      state: planned
+  affects_docs:
+  - notes/SPK-001-view-at-a-position.md
+  - decisions/0014-code-intelligence-is-linked-by-a-contrac.md
 created_at: 2026-11-03T14:27:48.243235058Z
-updated_at: 2026-11-14T18:06:47.925585486Z
+updated_at: 2026-11-14T19:40:34.747499846Z

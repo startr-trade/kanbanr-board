@@ -23,6 +23,9 @@ todo_lists:
   - key: T2
     text: "T2: api/crates/kanbanr-core/Cargo.toml, api/Cargo.lock, src/lib.rs, src/repoform.rs (new): RepoForm exactly as in Public signatures and the FFI paragraph. Add libgit2-sys = { version = \"0.18\", default-features = false } b…"
     state: NotStarted
+  - key: T3
+    text: "T3: src/position.rs: raw_bytes returns (bytes, is_link); add stored_id (rules 1–2); read_position's per-path id goes through stored_id, still on one thread for now (read_state(root, repo, 1) with the conversion count), tr…"
+    state: NotStarted
   created_at: 2026-11-15T17:53:03.303790484Z
 definition:
   statement: A position that compares each working file in its repository form, after git's to-git conversion, for the person and the two tools reading one checkout, so that a checkout with line-ending conversion reads clean where katalogr's contract says clean and both tools give it the same position and view ID
@@ -126,4 +129,4 @@ definition:
   - design/data-model.md
   - decisions/0014-code-intelligence-is-linked-by-a-contrac.md
 created_at: 2026-11-15T17:19:33.854031862Z
-updated_at: 2026-11-15T17:53:03.766786287Z
+updated_at: 2026-11-15T17:53:03.981214639Z

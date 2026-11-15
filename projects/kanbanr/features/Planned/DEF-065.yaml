@@ -20,6 +20,9 @@ todo_lists:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/claude.rs: add pub fn docs_guard_suggestion(path: &str, cwd: &Path, fallback_root: &Path) -> Option<String> as described; in board_path_for, after the relative string is built, strip a lead…"
     state: NotStarted
+  - key: T2
+    text: "T2: api/crates/kanbanr-cli/src/main.rs run_docs_guard: replace the board_path_for(path, &root, &cwd) call with kanbanr_core::claude::docs_guard_suggestion(path, &cwd, &root), guarded by a case-insensitive .md/.markdown ex…"
+    state: NotStarted
   created_at: 2026-11-15T08:44:59.195382422Z
 definition:
   statement: A Claude docs guard that judges a written file by the git top level of the folder the file is in, for build agents working in linked worktrees, so that the book, the changelog and the skill are not refused there
@@ -64,4 +67,4 @@ definition:
       state: red
     violates: FEAT-111/R-2
 created_at: 2026-11-15T08:34:15.380583262Z
-updated_at: 2026-11-15T08:44:59.457417445Z
+updated_at: 2026-11-15T08:44:59.712538718Z

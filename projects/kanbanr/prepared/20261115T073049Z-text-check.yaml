@@ -1,0 +1,22 @@
+id: 20261115T073049Z-text-check
+kind: text-check
+subject:
+  item: SPK-001
+  target: item:FTR-016
+fields:
+  outcome: corrected
+  correction: SPK-001
+  covers:
+    text_changed_at: 2026-11-15T08:16:24+05:30
+    commits:
+    - c8fd413e84a301ffc09e385789c1e98b1e8e7c7e
+sources:
+- label: FTR-016's KatalogrView held a serde ViewQuery; position::ViewQuery has no serde derives as built, the serialisable form is views::ViewQueryJson; corrected in three places
+- label: An optional link to katalogr
+  url: item:FTR-016
+- label: SPK-001 change
+  url: commit:c8fd413e84a301ffc09e385789c1e98b1e8e7c7e
+by: Claude
+origin: conversation
+at: 2026-11-15T07:30:49.707367162Z
+rev: c8fd413e84a301ffc09e385789c1e98b1e8e7c7e

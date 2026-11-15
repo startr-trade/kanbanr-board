@@ -1,0 +1,25 @@
+id: 20261115T102425Z-text-check
+kind: text-check
+subject:
+  item: FTR-003
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: MNT-002 renames docs/src to docs/guide later; FTR-003's note names it for that reason; nothing in MNT-002 describes positions or views; read 15 Nov 2026
+  covers:
+    text_changed_at: 2026-11-15T08:16:45+05:30
+    commits:
+    - 5b10b2d7abb83f9c61bfa7b21d161023a8845370
+    - 8c723015fea4eaab4a8edce4599628f28c5feb09
+    - 7bd507dd5fe49a1da499d7b14e2fcd3d7b686b6a
+    - efea05da399321137d80f4ee96cac93517619816
+    - 001ef3551a369e50618a80aea6c91dc71f20e3ac
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: FTR-003 change
+  url: commit:001ef3551a369e50618a80aea6c91dc71f20e3ac
+by: Claude
+origin: conversation
+at: 2026-11-15T10:24:25.069801358Z
+rev: 001ef3551a369e50618a80aea6c91dc71f20e3ac

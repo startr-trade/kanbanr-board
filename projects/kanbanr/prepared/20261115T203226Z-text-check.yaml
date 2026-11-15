@@ -1,0 +1,30 @@
+id: 20261115T203226Z-text-check
+kind: text-check
+subject:
+  item: FTR-037
+  target: doc:design/components/walkthrough.md
+fields:
+  outcome: corrected
+  correction: FTR-037
+  covers:
+    text_changed_at: 2026-11-15T20:32:41+05:30
+    commits:
+    - 50a655fcaa522ad1f2c401cfa43a14b13f42bb95
+    - 050c43a1e72207b413a6f66c41700c8df40e3350
+    - 748241c9c6e8e88ca940eaf10b514fb95e59f84b
+    - 0b07713e8499365c2b61437d45d87e95ad05c20c
+    - 66049e6993a83678e46404e638faad37d3ba65bc
+    - 0c2a0117e021243abb3c361f98c7f838ce74cbbd
+    - 74c211e29820649f7e01b83206c921f2c4ae7d6c
+    - ab54a529cdfc4ff8d27aa7cf4d00a03d32a8b50c
+    - df4cd773885eea56734836b2f51f2fcb1d63c813
+sources:
+- label: "As built after T16-T23: the answer order and limits, run bin/ on PATH, background waits, merged and not-measured checks, walkthrough-kind tests recorded directly"
+- label: Walkthroughs that run themselves
+  url: doc:design/components/walkthrough.md
+- label: FTR-037 change
+  url: commit:df4cd773885eea56734836b2f51f2fcb1d63c813
+by: Claude
+origin: conversation
+at: 2026-11-15T20:32:26.880493166Z
+rev: df4cd773885eea56734836b2f51f2fcb1d63c813

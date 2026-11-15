@@ -1,0 +1,28 @@
+id: 20261115T145755Z-text-check
+kind: text-check
+subject:
+  item: FTR-037
+  target: item:DEF-056
+fields:
+  outcome: corrected
+  correction: FTR-037
+  covers:
+    text_changed_at: 2026-11-15T14:58:31+05:30
+    commits:
+    - 895c4005af39314dc121885e97f5d733ec60e62f
+    - 8a5b3b4ca21d58d87283aa0b8e6d04193a657547
+    - 1bee542acf6d85bae71f47a144e68cd7f9e772ee
+    - e541e630e6c9ceed26830703dbfd82d52f5ca0a5
+    - 3a760bbfcc182088401cad8aee77d7cb4cc7930f
+    - ecf81a17b094b0db4d276d13a47c47c47b9fc59e
+    - 3294d4c1a9de27b645b2573ce66653010d12d6d1
+sources:
+- label: "Runbook step: one board claim per step (the parser refuses two); the check sits on both steps, one result per marker (T16)"
+- label: "Claude doesn't prepare a project's first release: release files, the pipeline and override checks"
+  url: item:DEF-056
+- label: FTR-037 change
+  url: commit:3294d4c1a9de27b645b2573ce66653010d12d6d1
+by: Claude
+origin: conversation
+at: 2026-11-15T14:57:55.933197815Z
+rev: 3294d4c1a9de27b645b2573ce66653010d12d6d1

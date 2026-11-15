@@ -1,0 +1,23 @@
+id: 20261115T102227Z-text-check
+kind: text-check
+subject:
+  item: FTR-003
+  target: doc:design/data-model.md
+fields:
+  outcome: confirmed
+  why: no statement touches the change; the section on what a position and a view ID are made of is folded in at docs-folded; read 15 Nov 2026
+  covers:
+    text_changed_at: 2026-11-15T13:31:07+05:30
+    commits:
+    - 5b10b2d7abb83f9c61bfa7b21d161023a8845370
+    - 8c723015fea4eaab4a8edce4599628f28c5feb09
+    - 7bd507dd5fe49a1da499d7b14e2fcd3d7b686b6a
+sources:
+- label: Data model
+  url: doc:design/data-model.md
+- label: FTR-003 change
+  url: commit:7bd507dd5fe49a1da499d7b14e2fcd3d7b686b6a
+by: Claude
+origin: conversation
+at: 2026-11-15T10:22:27.352844625Z
+rev: 7bd507dd5fe49a1da499d7b14e2fcd3d7b686b6a

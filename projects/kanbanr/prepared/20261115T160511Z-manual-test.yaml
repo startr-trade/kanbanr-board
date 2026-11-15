@@ -1,0 +1,17 @@
+id: 20261115T160511Z-manual-test
+kind: manual-test
+subject:
+  item: DEF-039
+  requirement: R-2
+  test: "manual: on a walkthrough board, an item with drifted docs reaches docs-folded with nothing for the person to fill in"
+fields:
+  state: red
+  note: "5.6: GET /projects/togaf: http://127.0.0.1:37787/api/projects/togaf: status code 404"
+  checked_rev: 1138833941f41ecf9df0b729436badfb76e65562
+sources:
+- label: walkthrough run togaf-v070-preview-1 step 5.6
+by: Claude
+origin: conversation
+at: 2026-11-15T16:05:11.627019745Z
+rev: 1138833941f41ecf9df0b729436badfb76e65562
+batch: togaf-v070-preview-1

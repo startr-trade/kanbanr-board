@@ -62,6 +62,9 @@ todo_lists:
     text: "F1: docs: the release-build figures for the position read and the view ID (069c83d)"
     state: Completed
     changed_at: 2026-11-15T09:57:28.784097139Z
+  - key: T12
+    text: "F2: a daemon with no checkout answers 409 with the decided wording; PositionUnavailable's Display covers the empty case (3e2641b)"
+    state: NotStarted
   created_at: 2026-11-14T19:40:11.305027196Z
 definition:
   statement: A position (a commit plus a hash of uncommitted changes) and a view ID that kanbanr computes byte-identically with katalogr, for the person and the two tools so that a view answered by either can be compared, repeated and trusted at any position
@@ -407,4 +410,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243275136Z
-updated_at: 2026-11-15T10:18:26.284315562Z
+updated_at: 2026-11-15T10:18:45.681006225Z

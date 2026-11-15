@@ -1,0 +1,23 @@
+id: 20261115T201804Z-text-check
+kind: text-check
+subject:
+  item: DEF-069
+  target: doc:design/process-as-configuration.md
+fields:
+  outcome: corrected
+  correction: DEF-069
+  covers:
+    text_changed_at: 2026-11-15T15:05:32+05:30
+    commits:
+    - c1c41b2205b5cd0c74cb262412c4b92f5831605f
+    - 8200d9f4ccde9d535a667e8640ef269005f90f20
+sources:
+- label: "Section 7: strip_gate applies in the move check, next_gates and now doctor's current-stage check; doctor takes its copy from ProjectConfig::gate_for_kind"
+- label: "Process is configuration: declarable guardrails on workflow transitions"
+  url: doc:design/process-as-configuration.md
+- label: DEF-069 change
+  url: commit:8200d9f4ccde9d535a667e8640ef269005f90f20
+by: Claude
+origin: conversation
+at: 2026-11-15T20:18:04.612076659Z
+rev: 8200d9f4ccde9d535a667e8640ef269005f90f20

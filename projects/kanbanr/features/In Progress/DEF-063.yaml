@@ -156,9 +156,75 @@ definition:
     spec_rev: d8f9f5d8af6c1375
     status: Planned
     origin: monitor
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-15T15:14:59.041332216Z
+    rev: a2dea9e0508ee764
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 6a7c01da98664f0a
+      "requirements/R-1/tests/agentscope::tests::a_catch_up_merge_is_not_agent_work_ahead_of_the_board": 9baefa47cf8a2c63
+      "requirements/R-1/tests/coderepo::tests::work_since_counts_only_a_branchs_own_non_merge_commits": a81b58864c76b20a
+      "requirements/R-1/tests/gitmodel::tests::line_branches_names_main_integration_sprints_and_releases_that_exist": 9f7c40426876dec5
+      requirements/R-2: 00079175c64a5081
+      "requirements/R-2/tests/agentscope::tests::a_catch_up_merge_is_not_agent_work_ahead_of_the_board": 9baefa47cf8a2c63
+      "requirements/R-2/tests/coderepo::tests::work_since_counts_only_a_branchs_own_non_merge_commits": a81b58864c76b20a
+      requirements/R-3: 8c662c9f4cb61316
+      "requirements/R-3/tests/agentscope::tests::a_catch_up_merge_is_not_agent_work_ahead_of_the_board": 9baefa47cf8a2c63
+      "requirements/R-3/tests/local_mode::scope_drift_ignores_a_sprint_catch_up_merge": f11dd424d925c6ea
+      "requirements/R-3/tests/local_mode::the_stop_hook_does_not_block_a_session_over_a_catch_up_merge": 99b7e669dc838c29
+      statement: 38389baca824b944
+      zachman/how: ee982552594ab2b1
+      zachman/what: 8f007b3fd54e948c
+      zachman/when: 2d5e4187aa7949f0
+      zachman/where: ccd788577ad56d25
+      zachman/who: 2993830f7721da06
+      zachman/why: 9a3a53b46735c485
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: item:DEF-051
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T07:18:10.43962955Z
+      rev: 1a2953638f5de991fb9db03ecaeaa289b96facc1
+      text_changed_at: 2026-11-15T08:15:46+05:30
+      why: its revoke-route sentence (cadence.main_branch else coderepo::default_branch) is the rule main_of encodes; DEF-051's functions are not on this branch; read 15 Nov 2026 against c42d25f
+      prepared: 20261115T071810Z-text-check
+    - target: item:FEAT-190
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T07:18:11.629998439Z
+      rev: c42d25f02cf13499056bc17e0c0c9c731fb75eed
+      text_changed_at: 2026-11-13T12:35:00+05:30
+      why: the catch-up merge, its message and sprint_close are unchanged; only how agentscope::drift counts the merge changed; read 15 Nov 2026 against c42d25f
+      prepared: 20261115T071811Z-text-check
+    - target: item:FEAT-191
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T07:18:13.019846132Z
+      rev: c42d25f02cf13499056bc17e0c0c9c731fb75eed
+      text_changed_at: 2026-11-15T00:53:53+05:30
+      why: no statement touches the change; git doctor's rules and messages are unchanged; read 15 Nov 2026 against c42d25f
+      prepared: 20261115T071813Z-text-check
+    - target: item:FTR-013
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T07:18:14.224793559Z
+      rev: 1a2953638f5de991fb9db03ecaeaa289b96facc1
+      text_changed_at: 2026-11-15T08:17:07+05:30
+      why: "no statement touches the change: docdrift.rs is not in the diff; read 15 Nov 2026 against c42d25f"
+      prepared: 20261115T071814Z-text-check
+    branch_heads:
+      fix/DEF-063-the-stop-check-counts-a-sprint-catch-up: f62267f4e399090f086a80dc6355e70d2fdc0407
 history:
 - at: 2026-11-15T06:53:35.469792362Z
   from: Planned
   to: In Progress
 created_at: 2026-11-14T18:55:11.869057951Z
-updated_at: 2026-11-15T10:12:15.422675727Z
+updated_at: 2026-11-15T15:14:59.042013408Z

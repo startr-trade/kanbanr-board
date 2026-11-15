@@ -31,7 +31,8 @@ todo_lists:
     changed_at: 2026-11-15T07:02:58.468924032Z
   - key: T4
     text: "T4: src/position.rs: read_at, tree_at. Tests position::tests::read_at_serves_commit_disk_and_deleted, position::tests::read_at_refuses_a_moved_file, position::tests::tree_at_lists_the_position_not_the_disk (R-2). Depends…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-15T07:02:59.675878767Z
   - key: T5
     text: "T5: src/views.rs, src/lib.rs: VIEW_SCHEMA, facts_version, ViewAnswer and its typed graph, docs_view, answer_bytes. Tests views::tests::docs_view_repeats_and_moves_with_position (R-4), views::tests::docs_view_mermaid_passe…"
     state: NotStarted
@@ -264,4 +265,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243235058Z
-updated_at: 2026-11-15T07:02:59.317590588Z
+updated_at: 2026-11-15T07:02:59.675878767Z

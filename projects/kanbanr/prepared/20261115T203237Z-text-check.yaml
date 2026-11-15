@@ -1,0 +1,30 @@
+id: 20261115T203237Z-text-check
+kind: text-check
+subject:
+  item: FTR-037
+  target: item:SPK-002
+fields:
+  outcome: confirmed
+  why: "Read against FTR-037 at 8a60228 (T16-T23): its sentences and earlier corrections still hold"
+  covers:
+    text_changed_at: 2026-11-15T08:15:52+05:30
+    commits:
+    - 8d6b3ae46311ba41531da4f5f0222a1c52b6ee62
+    - 6c47de839317e08ea8216f64263291db6c899445
+    - 8a5b3b4ca21d58d87283aa0b8e6d04193a657547
+    - 1bee542acf6d85bae71f47a144e68cd7f9e772ee
+    - e541e630e6c9ceed26830703dbfd82d52f5ca0a5
+    - 3a760bbfcc182088401cad8aee77d7cb4cc7930f
+    - ecf81a17b094b0db4d276d13a47c47c47b9fc59e
+    - 050c43a1e72207b413a6f66c41700c8df40e3350
+    - 66049e6993a83678e46404e638faad37d3ba65bc
+    - df4cd773885eea56734836b2f51f2fcb1d63c813
+sources:
+- label: "Compare a developer's path to a release: TOGAF and agile"
+  url: item:SPK-002
+- label: FTR-037 change
+  url: commit:df4cd773885eea56734836b2f51f2fcb1d63c813
+by: Claude
+origin: conversation
+at: 2026-11-15T20:32:37.318213618Z
+rev: df4cd773885eea56734836b2f51f2fcb1d63c813

@@ -226,7 +226,8 @@ definition:
       checked_rev: 589270d
     - name: local_mode::cli_view_prints_warnings_on_stderr_and_in_json
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 589270d
   - id: R-10
     kind: nfr
     text: WHERE a checkout holds 10,000 tracked files, THE SYSTEM SHALL read its position within the budget SPK-001's result sets (proposed 200 ms, warm, idle machine), and SHALL compute a view ID within 100 µs
@@ -400,4 +401,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243275136Z
-updated_at: 2026-11-15T09:26:02.913545382Z
+updated_at: 2026-11-15T09:26:03.315491115Z

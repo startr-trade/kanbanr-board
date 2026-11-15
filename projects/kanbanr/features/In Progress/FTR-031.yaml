@@ -129,9 +129,34 @@ definition:
     spec_rev: cf78f3bdc7e303b3
     status: Planned
     origin: monitor
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-15T15:15:06.826934474Z
+    rev: 37b44c2de2f9f290
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 7c271596e68b669e
+      "requirements/R-1/tests/local_mode::milestone_list_is_newest_first_in_text_and_json": c513ef2a4d180175
+      "requirements/R-1/tests/models::tests::milestones_list_newest_first_by_code": 8cc0834a08dfc676
+      requirements/R-2: c2c454ae5ed784ee
+      "requirements/R-2/tests/local_mode::milestone_list_oldest_first_gives_the_old_order": ca6dad0c2ed822d8
+      requirements/R-3: 9b84077837e7c07f
+      "requirements/R-3/tests/web::milestone_order": 96032e47a49fc166
+      statement: bc4e2a5b005607a8
+      zachman/how: 355c4bdea866a078
+      zachman/what: 2bfd7d3a73f61bf3
+      zachman/when: 36c4d2e21532dad5
+      zachman/where: 50d9746329540ac2
+      zachman/who: a0afb59d5e1460a2
+      zachman/why: ec1b9091ae6caeb2
+    status: In Progress
+    origin: monitor
+    branch_heads:
+      feat/FTR-031-milestones-are-listed-newest-first: a3d7d753a9b4170d26d9dfc3e17857852de6c6be
 history:
 - at: 2026-11-15T07:11:22.198351247Z
   from: Planned
   to: In Progress
 created_at: 2026-11-08T03:52:28.226857667Z
-updated_at: 2026-11-15T10:12:17.89128948Z
+updated_at: 2026-11-15T15:15:06.828233379Z

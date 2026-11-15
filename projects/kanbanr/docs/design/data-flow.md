@@ -108,6 +108,8 @@ also fills the version's changelog section:
 - **On the monitor.** The Releases page shows the section read-only beside the notes, or says there is
   none. Claude rewrites it when asked.
 
+**Preparing again ([DEF-057](/p/kanbanr/feature/DEF-057)).** The plan a candidate release gets back also carries `again` when `release-prepare`'s configuration changed after the release entered candidate and a prepare step would write a file again (the same rule core already used for `Direction::Again`): the Releases page then offers **Promote to candidate again** under the primary button, and `kanbanr release promote <V> --plan` prints `again: <steps>`. A step that is a no-op is not offered, so the second button appears only when there is something to rewrite.
+
 ## When the docs-folded sign-off is offered
 
 An item's documents are built before a person is asked to confirm them
@@ -539,3 +541,4 @@ flowchart LR
 - **The ID.** Only an exact answer gets one: `v1-` plus the first 32 hex of the SHA-256 of the key-sorted compact JSON of `{facts, positions, query{args, op}, view_format: 1}` (CD-3; the shared vector pins it). `facts` is `views::project_facts(store, p)` = `facts_version(git::head_commit(board data dir) or "none", facts_rev)`, with `facts_rev` `""` until [FTR-005](/p/kanbanr/feature/FTR-005)'s record exists. So the same question at the same position with the same board commit repeats its ID; a different position, question, board commit or facts record gives another; the binary's version never enters.
 - **The daemon.** Both routes are in `reads_code_repo`, so they get the repository the daemon was started in; started without one they answer 409 "position … is not here: no checkout on this machine". `only_params` refuses a query key outside `root`, `max-nodes`, `at` as 400, so a misspelt argument cannot become a default. `core_err` maps every `CoreError` through `status()` as before; `PositionUnavailable` is the one new arm (409).
 - **No board write, no lock, no clock.** The body holds repo-relative paths only; the tests check it against the scratch root, the temporary directory, the host name and the year.
+

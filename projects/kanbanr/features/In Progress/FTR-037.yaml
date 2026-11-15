@@ -123,7 +123,7 @@ definition:
     - name: walkthrough::guard::tests::a_board_outside_the_fence_refuses_to_start
       kind: unit
       state: green
-      checked_rev: 66049e6993a83678e46404e638faad37d3ba65bc
+      checked_rev: 1138833941f4
     - name: walkthrough::guard::tests::setup_log_names_binary_skill_model_and_rules
       kind: unit
       state: green
@@ -151,23 +151,23 @@ definition:
     - name: walkthrough::person::tests::a_missing_offer_is_a_finding_and_the_run_goes_on
       kind: unit
       state: green
-      checked_rev: ac3b838f88296ce46f4e397df8fc2628a84c154c
+      checked_rev: 1138833941f4
     - name: walkthrough::person::tests::a_decision_goes_through_the_write_route_as_the_scripted_person
       kind: unit
       state: green
-      checked_rev: ac3b838f88296ce46f4e397df8fc2628a84c154c
+      checked_rev: 1138833941f4
     - name: walkthrough::truth::tests::a_shipped_claim_without_a_tag_or_a_passed_run_is_a_mismatch
       kind: unit
       state: green
-      checked_rev: 41dc6c13a7c37fffbd65c6deb44051da054b6dbc
+      checked_rev: 1138833941f4
     - name: walkthrough::person::tests::a_page_claim_reads_the_rendered_text
       kind: unit
       state: green
-      checked_rev: ac3b838f88296ce46f4e397df8fc2628a84c154c
+      checked_rev: 1138833941f4
     - name: walkthrough::person::tests::a_press_takes_the_decision_through_the_page
       kind: unit
       state: green
-      checked_rev: ac3b838f88296ce46f4e397df8fc2628a84c154c
+      checked_rev: 1138833941f4
     - name: walkthrough::person::tests::no_browser_makes_page_steps_findings
       kind: unit
       state: green
@@ -183,7 +183,7 @@ definition:
     - name: walkthrough::derive::tests::a_second_derive_over_the_fixture_is_byte_identical
       kind: unit
       state: green
-      checked_rev: 050c43a1e72207b413a6f66c41700c8df40e3350
+      checked_rev: 1138833941f4
   - id: R-5
     kind: functional
     text: WHEN a run's checks are recorded, THE SYSTEM SHALL prepare them on the target board as one batch naming the run, and the Review page SHALL let the person confirm or reject the whole batch with one click, or one result alone
@@ -408,4 +408,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T18:17:39.097588586Z
-updated_at: 2026-11-15T17:59:28.118863258Z
+updated_at: 2026-11-15T18:03:58.81459822Z

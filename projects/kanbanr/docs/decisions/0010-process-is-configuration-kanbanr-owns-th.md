@@ -82,6 +82,8 @@ A workflow that declares no gates gets today's rule, synthesised, so no existing
   - Legacy behaviour holds only while no gates are declared. The "Completed" name is recognised
     as terminal only when a workflow declares no terminal states.
 
+- An override exists for a blocking gate. Since [DEF-056](/p/kanbanr/feature/DEF-056) (15 Nov 2026) a reason given where no gate blocked is not recorded as an override, so the record of overrides is a record of gates actually bypassed, and the Review page never asks a ratification for a gate that was met.
+
 ## Compliance
 
 - `effective_gates_reproduce_the_legacy_gate`: with no gates, the synthesised rule makes exactly
@@ -93,3 +95,4 @@ A workflow that declares no gates gets today's rule, synthesised, so no existing
   workflow.
 - Doctor warns when a board's schema is older than its content needs, and a reader refuses a
   schema newer than it understands.
+

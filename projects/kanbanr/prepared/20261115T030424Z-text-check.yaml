@@ -1,0 +1,21 @@
+id: 20261115T030424Z-text-check
+kind: text-check
+subject:
+  item: FTR-036
+  target: item:DEF-033
+fields:
+  outcome: confirmed
+  why: DEF-033's only bearing sentence lists what reads_code_repo matched after DEF-033 (review, readiness) and says a monitor started elsewhere has no repository; FTR-036 adds the meta route to that list and changes neither statement; read 15 Nov 2026 against the FTR-036 branch
+  covers:
+    text_changed_at: 2026-11-15T00:53:50+05:30
+    commits:
+    - 4b0b6ab669369466bbd56d484a9f8625602c9001
+sources:
+- label: A sign-off is offered before the work it confirms is done
+  url: item:DEF-033
+- label: FTR-036 change
+  url: commit:4b0b6ab669369466bbd56d484a9f8625602c9001
+by: Claude
+origin: conversation
+at: 2026-11-15T03:04:24.267247464Z
+rev: 4b0b6ab669369466bbd56d484a9f8625602c9001

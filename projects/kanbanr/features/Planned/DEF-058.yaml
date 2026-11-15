@@ -20,6 +20,9 @@ todo_lists:
   - key: T1
     text: "T1: api/crates/kanbanr-cli/build.rs: fn head_paths() -> Vec<PathBuf> as in Public signatures, replacing the for path in [\".git/HEAD\", \".git/refs/heads\"] loop; keep rerun-if-env-changed and everything after. Comment names…"
     state: NotStarted
+  - key: T2
+    text: "T2: api/crates/kanbanr-cli/tests/build_stamp.rs: the test as in The test, steps 1–8, with a Scratch guard struct whose Drop runs step 8; helper fn git(dir, args) -> String panicking with the command and stderr. Written fi…"
+    state: NotStarted
   created_at: 2026-11-15T03:56:05.2666143Z
 definition:
   statement: A kanbanr built in a git worktree that names the commit it was built from, for anyone checking an install, so that --version is true after the worktree moves
@@ -51,4 +54,4 @@ definition:
     rev: 640713cfe00438d8
     status: Planned
 created_at: 2026-11-14T07:26:51.87474608Z
-updated_at: 2026-11-15T03:56:05.46394458Z
+updated_at: 2026-11-15T03:56:05.646290589Z

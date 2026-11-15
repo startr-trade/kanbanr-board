@@ -1,0 +1,24 @@
+id: 20261115T132113Z-text-check
+kind: text-check
+subject:
+  item: DEF-060
+  target: item:DEF-053
+fields:
+  outcome: confirmed
+  why: "DEF-060 builds on 8f81df3 (DEF-053's base); claude sync still posts /readme, prints readme: refreshed, stays Outside; DEF-060's hint line after sync is additive (main.rs:2223)"
+  covers:
+    text_changed_at: 2026-11-15T13:51:08+05:30
+    commits:
+    - 52cc09c9fb4a9a50a4b652ecf56c9dfb1c56875e
+    - fb4304615617b13baf2ad561554d272d2bce8225
+    - e65411134c0df7d614eeb6bf2db24544b067d9c2
+    - b594ab4adb048ec71ba0abbbf605f87d18e7ab5c
+sources:
+- label: A board's README names kanbanr, not the project it tracks
+  url: item:DEF-053
+- label: DEF-060 change
+  url: commit:b594ab4adb048ec71ba0abbbf605f87d18e7ab5c
+by: Claude
+origin: conversation
+at: 2026-11-15T13:21:13.710560277Z
+rev: b594ab4adb048ec71ba0abbbf605f87d18e7ab5c

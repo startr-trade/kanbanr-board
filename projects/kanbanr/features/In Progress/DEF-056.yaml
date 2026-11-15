@@ -27,7 +27,8 @@ todo_lists:
     changed_at: 2026-11-15T07:19:41.113783535Z
   - key: T3
     text: "T3: (only if Q3 is adopted) api/crates/kanbanr-core/src/store.rs: GateOutcome.overrode, set in check_gate's last arm when blocks && reason.is_some(); gated_move_on records the override only when outcome.overrode || cut_wa…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-15T07:19:48.763415939Z
   - key: T4
     text: "T4: api/crates/kanbanr-core/src/releases.rs: pub fn first_release_hints(config: &ProjectConfig, releases: &[Release]) -> Vec<String> with the two sentences; api/crates/kanbanr-core/src/dispatch.rs: the POST /projects/{p}/…"
     state: NotStarted
@@ -156,4 +157,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T06:57:45.630341299Z
-updated_at: 2026-11-15T07:19:45.788728505Z
+updated_at: 2026-11-15T07:19:48.763415939Z

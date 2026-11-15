@@ -1,0 +1,24 @@
+id: 20261115T190550Z-text-check
+kind: text-check
+subject:
+  item: DEF-068
+  target: item:DEF-061
+fields:
+  outcome: corrected
+  correction: DEF-068
+  covers:
+    text_changed_at: 2026-11-16T00:10:57+05:30
+    commits:
+    - 395b17b2b4b9a94f36c7554be318beac91b8f19a
+    - 16f68a3817888f514a1847f6e63fc076f2c6a331
+    - d995999c0186630642a780ac23e0f40aef3af629
+sources:
+- label: Three sentences credit MNT-007 with the unittest reader; DEF-068 adds it (Fit with MNT-007 T3, Decided, Affects docs)
+- label: kanbanr capture records nothing from Vitest 5, pytest -v or Playwright runs
+  url: item:DEF-061
+- label: DEF-068 change
+  url: commit:d995999c0186630642a780ac23e0f40aef3af629
+by: Claude
+origin: conversation
+at: 2026-11-15T19:05:50.787930529Z
+rev: d995999c0186630642a780ac23e0f40aef3af629

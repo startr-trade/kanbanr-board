@@ -23,6 +23,9 @@ todo_lists:
   - key: T2
     text: "T2: skill/kanbanr/SKILL.md (\"Moving work\", the override sentences; the command-reference move … --override line; \"The workflow decides what you ask\", the chore paragraph), skill.rs: the fresh-check rule and the chore ques…"
     state: NotStarted
+  - key: T3
+    text: "T3: (only if Q3 is adopted) api/crates/kanbanr-core/src/store.rs: GateOutcome.overrode, set in check_gate's last arm when blocks && reason.is_some(); gated_move_on records the override only when outcome.overrode || cut_wa…"
+    state: NotStarted
   created_at: 2026-11-15T03:56:01.813863658Z
 definition:
   statement: A first release Claude prepares before the person is asked to promote it, for a person releasing through Claude, so that the candidate has its notes, changelog and pipeline and no override is made on a gap already closed
@@ -76,4 +79,4 @@ definition:
   affects_docs:
   - design/process-as-configuration.md
 created_at: 2026-11-14T06:57:45.630341299Z
-updated_at: 2026-11-15T03:56:02.22952673Z
+updated_at: 2026-11-15T03:56:02.42949232Z

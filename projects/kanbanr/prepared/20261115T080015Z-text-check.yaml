@@ -1,0 +1,21 @@
+id: 20261115T080015Z-text-check
+kind: text-check
+subject:
+  item: DEF-053
+  target: item:DOC-001
+fields:
+  outcome: confirmed
+  why: no statement touches the change; the flag comes from DEF-053's Why naming the walkthrough; read 15 Nov 2026 against f467f1c
+  covers:
+    text_changed_at: 2026-11-14T17:09:54+05:30
+    commits:
+    - cac7743b5710c1489516de92d72232e8d4056046
+sources:
+- label: A guide to running a TOGAF, sprint and release project through Claude
+  url: item:DOC-001
+- label: DEF-053 change
+  url: commit:cac7743b5710c1489516de92d72232e8d4056046
+by: Claude
+origin: conversation
+at: 2026-11-15T08:00:15.480364691Z
+rev: cac7743b5710c1489516de92d72232e8d4056046

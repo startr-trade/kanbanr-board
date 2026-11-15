@@ -1,0 +1,21 @@
+id: 20261115T025306Z-text-check
+kind: text-check
+subject:
+  item: DOC-009
+  target: item:DOC-007
+fields:
+  outcome: confirmed
+  why: DOC-007 describes the delivery-pipeline page and its six pointers before the Releasing sections, the UI question and the SUMMARY entry; DOC-009 reorders the guides index, adds a 'Which process first?' paragraph and one patch sentence at the end of each Releasing section; no DOC-007 sentence names the index order or where a patch starts; read 15 Nov 2026 against e294d71
+  covers:
+    text_changed_at: 2026-11-13T20:29:59+05:30
+    commits:
+    - e094a63c77a45af55db3b05f690762e4e31a1d73
+sources:
+- label: The guides cover the delivery pipeline and a product people use
+  url: item:DOC-007
+- label: DOC-009 change
+  url: commit:e094a63c77a45af55db3b05f690762e4e31a1d73
+by: Claude
+origin: conversation
+at: 2026-11-15T02:53:06.082657914Z
+rev: e094a63c77a45af55db3b05f690762e4e31a1d73

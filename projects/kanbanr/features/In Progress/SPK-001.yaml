@@ -137,18 +137,19 @@ definition:
     - name: views::tests::docs_view_repeats_and_moves_with_position
       kind: integration
       state: green
-      checked_rev: b32f995
+      checked_rev: 1138833941f4
     - name: views::tests::docs_view_mermaid_passes_the_lint
       kind: unit
       state: green
-      checked_rev: b32f995
+      checked_rev: 1138833941f4
   - id: R-5
     kind: functional
     text: WHEN the proof script runs, THE SYSTEM SHALL show one written doc and the generated view at main, at a branch and at an uncommitted position, each with its position text and view ID, and SHALL show that a second run at each position repeats the bytes and the ID
     tests:
     - name: views::tests::the_proof_table_shows_three_positions_each_repeating
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
   - id: R-6
     kind: nfr
     text: WHERE a checkout holds 10,000 tracked files, THE SYSTEM SHALL read its position within a budget set by this spike's measurement, proposed at 200 ms warm on an idle machine
@@ -272,4 +273,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243235058Z
-updated_at: 2026-11-15T07:05:50.022283896Z
+updated_at: 2026-11-15T07:06:56.446431071Z

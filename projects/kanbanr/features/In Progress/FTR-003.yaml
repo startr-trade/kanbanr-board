@@ -214,7 +214,8 @@ definition:
       state: planned
     - name: local_mode::cli_position_and_view_docs_repeat_at_main_a_branch_and_uncommitted
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 589270d
   - id: R-9
     kind: functional
     text: THE SYSTEM SHALL carry warnings with a view answer and show them wherever the answer is shown (one `warning:` line each on stderr, the `warnings` field in JSON), including, for a view answered for a repository with no checkout on this machine, the warning that its position is an imported snapshot's commit and uncommitted changes there cannot be seen
@@ -399,4 +400,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243275136Z
-updated_at: 2026-11-15T09:26:02.499540998Z
+updated_at: 2026-11-15T09:26:02.913545382Z

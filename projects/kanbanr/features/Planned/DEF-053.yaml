@@ -100,7 +100,31 @@ definition:
     rev: 429c6150f3cf81cc
     status: Planned
     origin: monitor
+  signoffs:
+  - id: design-review
+    by: Venkatraman B
+    at: 2026-11-15T06:51:57.844211048Z
+    rev: 429c6150f3cf81cc
+    parts:
+      goals/G-4: ca6587b09b8ed8a7
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 5bb2a193bbb7cfed
+      "requirements/R-1/tests/boardreadme::tests::readme_leads_with_the_project_and_links_its_repository": b938769211e5a8eb
+      requirements/R-2: 5d72b8e793bd5ad4
+      "requirements/R-2/tests/local_mode::setup_records_the_code_folders_remote_as_the_repository": da35502d43249df9
+      requirements/R-3: 0d45f224d8751ef6
+      "requirements/R-3/tests/doctor::tests::doctor_names_a_project_with_no_repository": 950e31d44f6694f1
+      statement: 352cfc1b6778671d
+      zachman/how: 5eb47cfeac7f9198
+      zachman/what: f847d86cb25ce52d
+      zachman/when: 368ff02421d819bf
+      zachman/where: 4458bb3215d17ec0
+      zachman/who: 019ccddc05a637f0
+      zachman/why: 66c6077712bde49b
+    spec_rev: 6e3ce556fb81beb6
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/data-model.md
 created_at: 2026-11-14T06:53:25.306344267Z
-updated_at: 2026-11-15T06:50:03.079207432Z
+updated_at: 2026-11-15T06:51:57.844211048Z

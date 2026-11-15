@@ -53,7 +53,8 @@ definition:
       state: red
     - name: gitmodel::tests::line_branches_names_main_integration_sprints_and_releases_that_exist
       kind: unit
-      state: red
+      state: green
+      checked_rev: 1138833941f4
     - name: agentscope::tests::a_catch_up_merge_is_not_agent_work_ahead_of_the_board
       kind: unit
       state: red
@@ -150,4 +151,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T18:55:11.869057951Z
-updated_at: 2026-11-15T06:55:03.39778364Z
+updated_at: 2026-11-15T07:04:49.546854612Z

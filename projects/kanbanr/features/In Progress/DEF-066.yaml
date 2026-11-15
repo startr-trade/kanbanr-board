@@ -19,8 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: fixtures/contract/position-v1.json: replace with katalogr's copy. Run git -C <katalogr checkout> show 04fe2e7:fixtures/contract/position-v1.json > fixtures/contract/position-v1.json and check git hash-object fixtures/…"
-    state: InProgress
-    changed_at: 2026-11-15T17:55:42.083831055Z
+    state: Completed
+    changed_at: 2026-11-15T17:58:44.43448316Z
   - key: T2
     text: "T2: api/crates/kanbanr-core/Cargo.toml, api/Cargo.lock, src/lib.rs, src/repoform.rs (new): RepoForm exactly as in Public signatures and the FFI paragraph. Add libgit2-sys = { version = \"0.18\", default-features = false } b…"
     state: NotStarted
@@ -240,4 +240,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T17:19:33.854031862Z
-updated_at: 2026-11-15T17:58:44.054702693Z
+updated_at: 2026-11-15T17:58:44.43448316Z

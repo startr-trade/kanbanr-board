@@ -1,0 +1,24 @@
+id: 20261115T203244Z-text-check
+kind: text-check
+subject:
+  item: DEF-064
+  target: item:DEF-043
+fields:
+  outcome: confirmed
+  why: "Read against DEF-064 at ab44c02: its sentences hold; DEF-043's 'a ratification after the override closes it' is now true"
+  covers:
+    text_changed_at: 2026-11-15T12:51:09+05:30
+    commits:
+    - 635ba7548fd9a545ec10f9157e262de8c0cab135
+    - a2d9510948c8ae56ca10083a4efa076d1b1d3014
+    - 5ccf46646378c84417fe3c3b3968b8d141c7835a
+    - ab44c02c5ba02aadbd594ed8e5150909545fe93d
+sources:
+- label: Checks that need a push block Promote to main, and the overrides past them are never ratified
+  url: item:DEF-043
+- label: DEF-064 change
+  url: commit:ab44c02c5ba02aadbd594ed8e5150909545fe93d
+by: Claude
+origin: conversation
+at: 2026-11-15T20:32:44.659661819Z
+rev: ab44c02c5ba02aadbd594ed8e5150909545fe93d

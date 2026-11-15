@@ -60,7 +60,7 @@ page's `BatchBar` ("Confirm all N", "Reject all N"), checked by `web::check_revi
 2. **Remotes** (`remotes::create`), the run project (a repository with `origin` = the code remote,
    `.claude/settings.local.json` with the AskUserQuestion hook, the guards and `Bash(kanbanr:*)`),
    and the **config copy** (`claude-config/`: the person's rules and imports, settings, credentials,
-   the kanbanr skill linked).
+   the skill this binary carries, installed as `kanbanr skill install` writes it (T16)).
 3. **The session** (`driver::Session::start`) with `CLAUDE_CONFIG_DIR`, `KANBANR_BOARD_FENCE`,
    `KANBANR_WALKTHROUGH_RUN` and `KANBANR_WALKTHROUGH_REMOTES_ALLOWED`, every other `KANBANR_*`
    unset, and `persona.md` appended to the system prompt.
@@ -101,3 +101,4 @@ line. The hook path stays registered for a host that offers the tool. The `resul
 - Without Chromium or Chrome, every `press` and `expect.page` step is the finding `no-browser`.
 - The monitor serves the run's board from the moment it starts; a release plan's code-repository
   reads need the run project's `.kanbanr` marker, which the first step makes.
+

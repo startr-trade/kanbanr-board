@@ -139,6 +139,40 @@ definition:
     spec_rev: 76102a7695012fc4
     status: Planned
     origin: monitor
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-15T15:14:55.417268068Z
+    rev: 7b872e88080d710b
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 2fc15f28d61e6a62
+      "requirements/R-1/tests/claude::tests::a_rule_is_added_to_settings_local_without_touching_the_rest": 464cfb6974d1a596
+      "requirements/R-1/tests/claude::tests::permission_rules_follow_the_delegations_in_force_in_delegated_mode": df38380035d0f9ff
+      "requirements/R-1/tests/decisions::tests::the_view_names_each_granted_delegations_permission_rules_and_whether_they_are_allowed": ad82d4b993b3a1e2
+      "requirements/R-1/tests/local_mode::granted_delegation_offers_its_permission_rule": 63b4f2e09de5ad72
+      "requirements/R-1/tests/skill::tests::skill_offers_the_permission_rule_for_a_granted_delegation": b414b2df7f27c54a
+      "requirements/R-1/tests/web::check_review_page_names_the_permission_rule_of_a_granted_delegation": 9b8a4af4ab47a0d3
+      statement: 10de81085f1c8965
+      zachman/how: cd4ab8496fdb998e
+      zachman/what: e3ce5a3cb7c8c43c
+      zachman/when: aca2fd26dd8cc02b
+      zachman/where: d6d68a5c56de69d8
+      zachman/who: c2d09d1783e26bde
+      zachman/why: 655dd29bb806a9c8
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: item:FTR-024
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T13:21:14.832348312Z
+      rev: 84ae6c9d9888ecdbee5f43e9c96abc9bfc0518d9
+      text_changed_at: 2026-11-15T12:49:34+05:30
+      why: Its auto-mode sentences record the 5 Nov denial of Claude recording a verdict FOR the person; DEF-060 covers a delegated verdict (DLG-001), keeps the verdict guard and the prepare fallback
+      prepared: 20261115T132114Z-text-check
+    branch_heads:
+      fix/DEF-060-a-granted-delegation-can-t-be-used-when: 13c5b118ae698f66230f2968958da64d30610f1d
   affects_docs:
   - decisions/0019-decisions-are-taken-where-the-project-ch.md
 history:
@@ -146,4 +180,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T11:07:31.822959565Z
-updated_at: 2026-11-15T13:10:02.928237571Z
+updated_at: 2026-11-15T15:14:55.417889771Z

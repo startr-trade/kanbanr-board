@@ -263,7 +263,7 @@ pub fn promote(...same as today...) -> Result<Promoted> // = promote_with(.., {e
 - Remove the `confirming` state and the second panel.
 - For each unshipped release with a next stage, fetch `api.getReleasePlan(project, version)`.
 - A pure builder in new `web/src/releaseAction.ts`, `releaseAction(plan, writable) → { label, enabled, does: string[], preview?: {tag: string, ships: string[], carries: {code, why}[]}, missing: {text, fix}[] }`, decides what is shown.
-- One button labelled `plan.button` ("Promote to candidate", "Promote to main", "Cut v0.2.1"). It is enabled only when `writable && plan.ready`.
+- One button labelled `plan.button` ("Promote to candidate", "Promote to main", "Cut v0.2.1"), enabled only when `writable && plan.ready`; since [DEF-057](/p/kanbanr/feature/DEF-057) (v0.7.0) a second, secondary button labelled `plan.again.button` sits under it when the plan carries `again`, enabled when `writable && plan.again.ready && plan.repo`.
 - Beside the button: the step sentences ("makes release/v0.3.0 from sprint/SP-002", "commits the version 0.3.0, the changelog heading and draft notes to release/v0.3.0", "fast-forwards main to release/v0.3.0 (abc1234)", "tags abc1234 'Release …' v0.3.0").
 - For the cut, the preview sits inline: the commit it will tag, "Ships: …", and the carry-overs. It comes from `plan.preview`; `CutPreviewList` takes it as a prop, and the `cut-preview` route stays for others.
 - When not ready: "Needs:" and the missing list with fixes (e.g. "push main (`git push origin main`), then wait for CI"), plus a **Check again** button that refetches the plan (no network fetch, because `git push` updates `origin/main` locally).

@@ -54,7 +54,7 @@ definition:
     - name: coderepo::tests::work_since_counts_only_a_branchs_own_non_merge_commits
       kind: unit
       state: green
-      checked_rev: f62267f
+      checked_rev: 1138833941f4
     - name: gitmodel::tests::line_branches_names_main_integration_sprints_and_releases_that_exist
       kind: unit
       state: green
@@ -62,7 +62,7 @@ definition:
     - name: agentscope::tests::a_catch_up_merge_is_not_agent_work_ahead_of_the_board
       kind: unit
       state: green
-      checked_rev: f62267f
+      checked_rev: 1138833941f4
     violates: FEAT-214/R-9
   - id: R-2
     kind: functional
@@ -71,11 +71,11 @@ definition:
     - name: coderepo::tests::work_since_counts_only_a_branchs_own_non_merge_commits
       kind: unit
       state: green
-      checked_rev: f62267f
+      checked_rev: 1138833941f4
     - name: agentscope::tests::a_catch_up_merge_is_not_agent_work_ahead_of_the_board
       kind: unit
       state: green
-      checked_rev: f62267f
+      checked_rev: 1138833941f4
     violates: FEAT-214/R-9
   - id: R-3
     kind: functional
@@ -84,7 +84,7 @@ definition:
     - name: agentscope::tests::a_catch_up_merge_is_not_agent_work_ahead_of_the_board
       kind: unit
       state: green
-      checked_rev: f62267f
+      checked_rev: 1138833941f4
     - name: local_mode::scope_drift_ignores_a_sprint_catch_up_merge
       kind: integration
       state: green
@@ -255,4 +255,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T18:55:11.869057951Z
-updated_at: 2026-11-15T15:17:32.905768035Z
+updated_at: 2026-11-15T19:10:11.715664842Z

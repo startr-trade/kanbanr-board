@@ -98,7 +98,7 @@ definition:
     - name: batch::tests::an_unknown_field_refuses_the_batch_and_names_it
       kind: unit
       state: green
-      checked_rev: ee8697114391e160d7e7c159613fc07a5cb79e23
+      checked_rev: 1138833941f4
     - name: dispatch::tests::a_batch_with_an_unknown_field_writes_nothing
       kind: unit
       state: green
@@ -114,7 +114,7 @@ definition:
     - name: batch::tests::the_refusal_for_sprint_points_to_sprint_plan_and_unplan
       kind: unit
       state: green
-      checked_rev: ee8697114391e160d7e7c159613fc07a5cb79e23
+      checked_rev: 1138833941f4
   - id: R-7
     kind: functional
     text: WHEN a batch uses only the fields its operations accept, including every shape the skill, the book, the evidence capture and the mirror send, THE SYSTEM SHALL apply it exactly as before
@@ -122,7 +122,7 @@ definition:
     - name: batch::tests::every_field_in_the_books_batch_examples_is_still_accepted
       kind: unit
       state: green
-      checked_rev: ee8697114391e160d7e7c159613fc07a5cb79e23
+      checked_rev: 1138833941f4
   approval:
     by: Venkatraman B
     at: 2026-11-08T03:49:34.60662774Z
@@ -152,4 +152,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-05T05:57:34.147887741Z
-updated_at: 2026-11-08T06:21:59.528358814Z
+updated_at: 2026-11-15T19:10:11.715769107Z

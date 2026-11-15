@@ -82,11 +82,11 @@ definition:
     - name: config::tests::a_chore_path_skips_stages
       kind: unit
       state: green
-      checked_rev: f24e539f11ab74b7232d904c34dcd57131ec3cae
+      checked_rev: 1138833941f4
     - name: config::tests::a_chore_cannot_enter_a_stage_off_its_path
       kind: unit
       state: green
-      checked_rev: f24e539f11ab74b7232d904c34dcd57131ec3cae
+      checked_rev: 1138833941f4
     - name: local_mode::a_chore_moves_straight_from_vision_to_implementation
       kind: integration
       state: green
@@ -134,7 +134,7 @@ definition:
     - name: config::tests::a_bad_path_is_refused_when_the_workflow_is_saved
       kind: unit
       state: green
-      checked_rev: f24e539f11ab74b7232d904c34dcd57131ec3cae
+      checked_rev: 1138833941f4
   - id: R-7
     kind: functional
     text: WHEN the togaf, scrum, agile and design-control processes are used, THE SYSTEM SHALL give chores a lighter path, and every built-in process SHALL still check clean
@@ -142,7 +142,7 @@ definition:
     - name: config::tests::built_in_processes_give_chores_a_lighter_path
       kind: unit
       state: green
-      checked_rev: f24e539f11ab74b7232d904c34dcd57131ec3cae
+      checked_rev: 1138833941f4
   - id: R-8
     kind: functional
     text: WHEN a board without paths is read, THE SYSTEM SHALL load it unchanged and write no `paths` key, and WHEN processes with and without paths are compared, THE SYSTEM SHALL name a path that differs
@@ -150,7 +150,7 @@ definition:
     - name: config::tests::a_board_without_paths_loads_and_saves_unchanged
       kind: unit
       state: green
-      checked_rev: f24e539f11ab74b7232d904c34dcd57131ec3cae
+      checked_rev: 1138833941f4
     - name: library::tests::diff_names_a_changed_path
       kind: unit
       state: green
@@ -207,4 +207,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-05T16:29:53.887114791Z
-updated_at: 2026-11-08T05:56:27.552891402Z
+updated_at: 2026-11-15T19:10:11.715827865Z

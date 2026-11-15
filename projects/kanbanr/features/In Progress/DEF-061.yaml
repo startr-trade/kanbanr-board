@@ -19,8 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/evidence.rs: Outcome, Reading, record, read_cargo, read_marked, without_vitest_suffix; parse_results as the reader chain (without read_pytest/read_playwright if T2/T3 are not adopted); the…"
-    state: InProgress
-    changed_at: 2026-11-15T06:55:35.464403287Z
+    state: Completed
+    changed_at: 2026-11-15T06:58:36.993581586Z
   - key: T2
     text: "T2: evidence.rs: read_pytest; the PYTEST_9_2 fixture; test evidence::tests::pytest_verbose_lines_are_read_as_node_ids (R-2). Depends on T1 and Q2 adopted."
     state: NotStarted
@@ -127,4 +127,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T11:07:32.340716213Z
-updated_at: 2026-11-15T06:56:40.96402917Z
+updated_at: 2026-11-15T06:58:36.993581586Z

@@ -206,7 +206,7 @@ definition:
     - name: "walkthrough: a run past its budget stops within one turn and still snapshots"
       kind: integration
       state: green
-      checked_rev: ac3b838f88296ce46f4e397df8fc2628a84c154c
+      checked_rev: 41dc6c13a7c37fffbd65c6deb44051da054b6dbc
   - id: R-9
     kind: functional
     text: WHEN the person wants to take the decisions themselves, THE SYSTEM SHALL run with --pause-at-decisions, waiting at each decision step until the person has acted on the monitor, and SHALL otherwise behave the same
@@ -338,4 +338,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T18:17:39.097588586Z
-updated_at: 2026-11-15T13:51:47.495615894Z
+updated_at: 2026-11-15T13:51:47.972939579Z

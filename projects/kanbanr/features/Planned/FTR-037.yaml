@@ -94,7 +94,7 @@ definition:
       state: planned
   - id: R-3
     kind: functional
-    text: WHEN a runbook step names a decision, THE SYSTEM SHALL take it as the scripted person through the monitor's write route on the fenced board, SHALL check that the offer the guide names is present first, and SHALL record a finding, not a stop, when the offer is absent or the board's claim differs from the truth it fetched
+    text: WHEN a runbook step names a decision, THE SYSTEM SHALL take it as the scripted person through the monitor's write route on the fenced board, or by pressing the named button on the rendered page when the step says press, SHALL check that the offer the guide names is present first, and SHALL record a finding, not a stop, when the offer is absent or the board's claim differs from the truth it fetched
     tests:
     - name: walkthrough::person::tests::a_missing_offer_is_a_finding_and_the_run_goes_on
       kind: unit
@@ -103,6 +103,15 @@ definition:
       kind: unit
       state: planned
     - name: walkthrough::truth::tests::a_shipped_claim_without_a_tag_or_a_passed_run_is_a_mismatch
+      kind: unit
+      state: planned
+    - name: walkthrough::person::tests::a_page_claim_reads_the_rendered_text
+      kind: unit
+      state: planned
+    - name: walkthrough::person::tests::a_press_takes_the_decision_through_the_page
+      kind: unit
+      state: planned
+    - name: walkthrough::person::tests::no_browser_makes_page_steps_findings
       kind: unit
       state: planned
   - id: R-4
@@ -171,9 +180,5 @@ definition:
     - name: "walkthrough: a fake-claude run leaves the public board and the kanbanr repository untouched"
       kind: integration
       state: planned
-  affects_docs:
-  - design/components/walkthrough.md
-  - design/overview.md
-  - design/data-model.md
 created_at: 2026-11-14T18:17:39.097588586Z
-updated_at: 2026-11-15T02:30:53.829072332Z
+updated_at: 2026-11-15T02:30:54.178783864Z

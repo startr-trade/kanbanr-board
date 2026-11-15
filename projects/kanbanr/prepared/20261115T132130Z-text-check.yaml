@@ -1,0 +1,27 @@
+id: 20261115T132130Z-text-check
+kind: text-check
+subject:
+  item: DEF-060
+  target: item:FTR-035
+fields:
+  outcome: corrected
+  correction: DEF-060
+  covers:
+    text_changed_at: 2026-11-15T08:16:30+05:30
+    commits:
+    - 52cc09c9fb4a9a50a4b652ecf56c9dfb1c56875e
+    - 918101294ef6d82a5ccca9ae9ec8939c9c317d68
+    - fb4304615617b13baf2ad561554d272d2bce8225
+    - e65411134c0df7d614eeb6bf2db24544b067d9c2
+    - 84ae6c9d9888ecdbee5f43e9c96abc9bfc0518d9
+    - b594ab4adb048ec71ba0abbbf605f87d18e7ab5c
+sources:
+- label: "Adds the sentence DEF-060 promised: kanbanr claude permissions --write is kanbanr's one settings write (Bash, never met by the Write|Edit guard); the guard's refusal names it (Q19 yes)"
+- label: Decisions taken in the conversation, through a one-time pass
+  url: item:FTR-035
+- label: DEF-060 change
+  url: commit:84ae6c9d9888ecdbee5f43e9c96abc9bfc0518d9
+by: Claude
+origin: conversation
+at: 2026-11-15T13:21:30.273134541Z
+rev: 84ae6c9d9888ecdbee5f43e9c96abc9bfc0518d9

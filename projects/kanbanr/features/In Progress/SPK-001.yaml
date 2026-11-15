@@ -135,7 +135,7 @@ definition:
     - name: position::tests::bad_text_is_error
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 3bdeffb
   - id: R-4
     kind: functional
     text: WHEN the spike's view (the markdown docs under a folder at a position, with each file's blob id, size and Mermaid block count) is generated twice at one position with one board commit, THE SYSTEM SHALL give identical bytes and the same view ID; and WHEN the position differs (a commit on a branch, or an uncommitted edit), THE SYSTEM SHALL give a different ID
@@ -280,4 +280,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243235058Z
-updated_at: 2026-11-15T10:12:23.297140269Z
+updated_at: 2026-11-15T10:12:23.738063433Z

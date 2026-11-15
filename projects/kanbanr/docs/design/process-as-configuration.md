@@ -298,8 +298,10 @@ shorter route is data in the process (`paths:`, described in
 - **Questions.** The first move off the starting stage also asks the path's `requires`, so a chore
   still records why it exists and how it is verified (G-2). `method_off` lists method parts (`design`,
   `design-review`, `docs`, `docs-folded`, `links`) not asked of the kind; `method::strip_gate`
-  removes them from a copy of the gate that is judged, in the move check and in `next_gates`
-  alike. Approvals and sign-offs the entered stage names, and the TOGAF release sign-off, stay.
+  removes them from a copy of the gate that is judged, in the move check, in `next_gates` and in
+  doctor's current-stage check alike; doctor takes that copy from `ProjectConfig::gate_for_kind`
+  ([DEF-069](/p/kanbanr/feature/DEF-069)). Approvals and sign-offs the entered stage names, and the
+  TOGAF release sign-off, stay.
 - **Surfacing.** `check`, the readiness endpoint and the review queue use the same rule, so a chore
   at Vision is told that Implementation is next and what it needs. The working agreement and the
   Workflow page gain a "Lighter paths" section listing each kind's stages (the skipped ones struck

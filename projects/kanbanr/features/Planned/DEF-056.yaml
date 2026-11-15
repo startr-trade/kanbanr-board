@@ -116,7 +116,35 @@ definition:
     rev: 92968314ca61016d
     status: Planned
     origin: monitor
+  signoffs:
+  - id: design-review
+    by: Venkatraman B
+    at: 2026-11-15T06:52:03.847804791Z
+    rev: 92968314ca61016d
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: b0d7dbf77eec2dcb
+      "requirements/R-1/tests/local_mode::release_add_says_what_the_first_release_still_needs": 631b0a58894a6f1b
+      "requirements/R-1/tests/releases::tests::the_first_release_names_the_release_files_and_the_pipeline_claude_prepares": 663f601aff926ef6
+      "requirements/R-1/tests/skill::tests::the_first_release_proposes_release_prepare_and_the_pipeline": 67e562d0fe87d8a0
+      "requirements/R-1/tests/walkthrough: the first release proposes release-prepare and the pipeline": a4472448761cd401
+      requirements/R-2: 49927fd99bc4cc86
+      "requirements/R-2/tests/skill::tests::an_override_follows_a_fresh_check": 3ff064a1e2e1e00c
+      "requirements/R-2/tests/tests::an_override_the_gate_did_not_need_is_not_recorded": f20e0921ab385411
+      requirements/R-3: 4adeab0140da101d
+      "requirements/R-3/tests/skill::tests::a_chore_claude_files_asks_the_once_only_questions": 1de1fe3f3aaae343
+      statement: 56c9901ac4e992a2
+      zachman/how: c312fc8baf518249
+      zachman/what: ca8ddf1914a062b5
+      zachman/when: 326ef371872bb0c9
+      zachman/where: 6663552c76b8d5c0
+      zachman/who: f8f6c9ff2327af20
+      zachman/why: 8aeb8018255beb6f
+    spec_rev: 0056f80bf9e4dd83
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/process-as-configuration.md
 created_at: 2026-11-14T06:57:45.630341299Z
-updated_at: 2026-11-15T06:50:15.196534639Z
+updated_at: 2026-11-15T06:52:03.847804791Z

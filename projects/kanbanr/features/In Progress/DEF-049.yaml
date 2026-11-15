@@ -112,9 +112,34 @@ definition:
     at: 2026-11-13T15:11:55.668444955Z
     rev: fcbac2dbd84100c6
     status: Planned
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-15T02:45:20.096974976Z
+    rev: fcbac2dbd84100c6
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: 374c669bac5c52c0
+      "requirements/R-1/tests/releases::tests::a_cut_release_reads_as_tagged_until_its_tag_workflow_passes": 115c8e807f6c1b0f
+      "requirements/R-1/tests/releases::tests::a_passed_result_from_before_the_tag_or_for_another_commit_does_not_ship": d654c029343c9c03
+      "requirements/R-1/tests/releases::tests::a_tag_stage_that_is_last_waits_only_when_a_gate_judges_the_tag": 50a86ebcf30b6910
+      "requirements/R-1/tests/releases::tests::the_awaiting_plan_ships_by_promote_when_the_result_is_passed": a16b9be68fe91baa
+      requirements/R-2: 2beee982347d4885
+      "requirements/R-2/tests/releases::tests::a_failed_tag_workflow_keeps_the_release_tagged_and_names_a_patch": a5cd63ec81260bea
+      statement: bbc29d754cda47f0
+      zachman/how: a70b25465280cc07
+      zachman/what: ac88a0be5b03f103
+      zachman/when: 5b0dc6d315c1cf93
+      zachman/where: 814fa2ab68c22128
+      zachman/who: e4bf473104c8ce54
+      zachman/why: 72da7a13e267e2d9
+    status: In Progress
+    origin: monitor
+    branch_heads:
+      fix/DEF-049-a-release-reads-as-shipped-before-its-ta: 43f4ebaa282131fcb30a5b2c5b5cb09786b1fae5
 history:
 - at: 2026-11-14T18:07:57.129089511Z
   from: Planned
   to: In Progress
 created_at: 2026-11-13T14:58:03.63688479Z
-updated_at: 2026-11-14T19:25:52.697725954Z
+updated_at: 2026-11-15T02:45:20.097615648Z

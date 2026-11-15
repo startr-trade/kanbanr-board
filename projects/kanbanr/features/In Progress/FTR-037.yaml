@@ -98,7 +98,8 @@ todo_lists:
     changed_at: 2026-11-15T17:59:27.711068081Z
   - key: T21
     text: "T21: the triage batch of togaf-v070-preview-2: answer order (question rule, then recommended, whole-message rule only without options), turns wait for background work, ambiguous selectors are findings, a claimless check is not a pass, walkthrough-kind tests recorded, the board's own default branch, runbook fixes"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-15T17:59:28.118119345Z
   created_at: 2026-11-14T18:53:36.685296677Z
 definition:
   statement: A walkthrough that runs itself through `kanbanr walkthrough`, for the maintainer who accepts a release, so that a guide's runs are checked on every release without the person's hours, and the person's own check shrinks to what only a person can judge
@@ -407,4 +408,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T18:17:39.097588586Z
-updated_at: 2026-11-15T17:59:27.914623447Z
+updated_at: 2026-11-15T17:59:28.118863258Z

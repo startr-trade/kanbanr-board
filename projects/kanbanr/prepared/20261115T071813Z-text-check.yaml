@@ -1,0 +1,23 @@
+id: 20261115T071813Z-text-check
+kind: text-check
+subject:
+  item: DEF-063
+  target: item:FEAT-191
+fields:
+  outcome: confirmed
+  why: no statement touches the change; git doctor's rules and messages are unchanged; read 15 Nov 2026 against c42d25f
+  covers:
+    text_changed_at: 2026-11-15T00:53:53+05:30
+    commits:
+    - f30adfc3b4cf2bd3ee6a3092897b579f9cc94b64
+    - 1a2953638f5de991fb9db03ecaeaa289b96facc1
+    - c42d25f02cf13499056bc17e0c0c9c731fb75eed
+sources:
+- label: "Git drift check: board states and branches must agree"
+  url: item:FEAT-191
+- label: DEF-063 change
+  url: commit:c42d25f02cf13499056bc17e0c0c9c731fb75eed
+by: Claude
+origin: conversation
+at: 2026-11-15T07:18:13.019846132Z
+rev: c42d25f02cf13499056bc17e0c0c9c731fb75eed

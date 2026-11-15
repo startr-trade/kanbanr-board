@@ -194,7 +194,7 @@ definition:
     - name: views::tests::id_only_when_exact
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 589270d
   - id: R-8
     kind: functional
     text: THE SYSTEM SHALL offer `kanbanr position [--json]`, printing the checkout's live position with no board needed, and `kanbanr view docs [--root R] [--max-nodes N] [--at P] [--json]`, and SHALL serve both through the daemon at GET /projects/{p}/position and GET /projects/{p}/views/docs, reading the repository the daemon was started in
@@ -395,4 +395,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243275136Z
-updated_at: 2026-11-15T09:25:59.863711092Z
+updated_at: 2026-11-15T09:26:00.411400982Z

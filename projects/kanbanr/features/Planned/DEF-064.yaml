@@ -16,7 +16,10 @@ depends_on: []
 todo_lists:
 - code: TL-001
   description: Build (from the Design's implementation tasks)
-  tasks: []
+  tasks:
+  - key: T1
+    text: "T1: Core rule and its tests. api/crates/kanbanr-core/src/origin.rs: pub fn duplicate_ratification(item: &FeatureItem) -> Option<Earlier> after duplicate_approval, as specified; api/crates/kanbanr-core/src/dispatch.rs:…"
+    state: NotStarted
   created_at: 2026-11-15T08:08:23.110472934Z
 definition:
   statement: A ratification that records each override Claude made, even at a definition revision the person already ratified, and a disabled Ratify button that says why, for the person reviewing, so that an override never waits forever and a dead button never hides its reason
@@ -63,4 +66,4 @@ definition:
       kind: unit
       state: planned
 created_at: 2026-11-15T07:49:43.365924463Z
-updated_at: 2026-11-15T08:08:23.110476053Z
+updated_at: 2026-11-15T08:08:23.347499866Z

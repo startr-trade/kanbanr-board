@@ -1,0 +1,25 @@
+id: 20261115T080019Z-text-check
+kind: text-check
+subject:
+  item: DEF-053
+  target: item:FTR-005
+fields:
+  outcome: corrected
+  correction: DEF-053
+  covers:
+    text_changed_at: 2026-11-15T08:16:17+05:30
+    commits:
+    - cac7743b5710c1489516de92d72232e8d4056046
+    - 85a25f4c7e955f07485c582a8caec9a117a35d64
+    - e07f6eb9ffd235588618da03c71e7f3f16e81158
+    - f467f1c014b38f96fb2f1463d1e6f646e6599158
+sources:
+- label: its setup order sentence omits the repository question DEF-053 inserts between identity and charter; corrected
+- label: A content catalog and the project's facts
+  url: item:FTR-005
+- label: DEF-053 change
+  url: commit:f467f1c014b38f96fb2f1463d1e6f646e6599158
+by: Claude
+origin: conversation
+at: 2026-11-15T08:00:19.106305826Z
+rev: f467f1c014b38f96fb2f1463d1e6f646e6599158

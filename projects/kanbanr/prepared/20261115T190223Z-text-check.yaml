@@ -1,0 +1,24 @@
+id: 20261115T190223Z-text-check
+kind: text-check
+subject:
+  item: DEF-067
+  target: item:DEF-063
+fields:
+  outcome: confirmed
+  why: DEF-063's commits never land on the default branch; the setup exception applies only there and never to a merge (scm.rs:362,387,552,670); drift code untouched
+  covers:
+    text_changed_at: 2026-11-15T20:47:33+05:30
+    commits:
+    - a710979c288fd49bc9f725aeae0faf7227a77aaa
+    - cc2089eace1c79ded64cfbc1cbe9c5c856beab5e
+    - f18914a621f7b1761fe3cd861c3fd0a8e6f62458
+    - c194ecc42163dcb998fa0eb2b67ae617298ad42c
+sources:
+- label: The stop check counts a sprint catch-up merge as agent work ahead of the board
+  url: item:DEF-063
+- label: DEF-067 change
+  url: commit:c194ecc42163dcb998fa0eb2b67ae617298ad42c
+by: Claude
+origin: conversation
+at: 2026-11-15T19:02:23.188803988Z
+rev: c194ecc42163dcb998fa0eb2b67ae617298ad42c

@@ -1,0 +1,22 @@
+id: 20261115T071810Z-text-check
+kind: text-check
+subject:
+  item: DEF-063
+  target: item:DEF-051
+fields:
+  outcome: confirmed
+  why: its revoke-route sentence (cadence.main_branch else coderepo::default_branch) is the rule main_of encodes; DEF-051's functions are not on this branch; read 15 Nov 2026 against c42d25f
+  covers:
+    text_changed_at: 2026-11-15T08:15:46+05:30
+    commits:
+    - f30adfc3b4cf2bd3ee6a3092897b579f9cc94b64
+    - 1a2953638f5de991fb9db03ecaeaa289b96facc1
+sources:
+- label: Sprint close asks about each merged branch, and agent branches are left behind
+  url: item:DEF-051
+- label: DEF-063 change
+  url: commit:1a2953638f5de991fb9db03ecaeaa289b96facc1
+by: Claude
+origin: conversation
+at: 2026-11-15T07:18:10.43962955Z
+rev: 1a2953638f5de991fb9db03ecaeaa289b96facc1

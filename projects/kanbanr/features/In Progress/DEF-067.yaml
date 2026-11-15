@@ -19,8 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/scm.rs, flow.rs:217, agentscope.rs:2363: add setup_pending: bool and staged: Option<Vec<String>> to RepoFacts with the doc comments above, and set setup_pending: false, staged: None in the…"
-    state: InProgress
-    changed_at: 2026-11-15T18:34:27.360646138Z
+    state: Completed
+    changed_at: 2026-11-15T18:43:33.270117234Z
   - key: T2
     text: "T2: api/crates/kanbanr-core/src/coderepo.rs: setup_pending(root) with the fail-safe handling above (run, not succeeds, for the cat-file), staged_paths(root), and repo_facts_staged(root, message). repo_facts fills setup_pe…"
     state: NotStarted
@@ -145,4 +145,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T17:58:22.954235269Z
-updated_at: 2026-11-15T18:34:27.360646138Z
+updated_at: 2026-11-15T18:43:33.270117234Z

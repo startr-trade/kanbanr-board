@@ -1,0 +1,23 @@
+id: 20261115T132355Z-text-check
+kind: text-check
+subject:
+  item: DEF-057
+  target: doc:notes/design-review-2026-11-15-b.md
+fields:
+  outcome: confirmed
+  why: "Findings 1/14, §2, §3 row, §5 hold: built on 7db884d (DEF-049 merged), rule 4 is the steps filter, the web check compares the label with plan.again.button, one ci.yml step and one PLAN entry"
+  covers:
+    text_changed_at: 2026-11-15T09:26:12+05:30
+    commits:
+    - e6d220189cd286121a91bf0403e3af67c857aa6a
+    - ecac64eea74abf4172b11092d544e2801f22f471
+    - 32abf4bd47f87b4c8bc39693dd5aa91d9e697251
+sources:
+- label: Design review — the eight small v0.7.0 / SP-003 items (15 Nov 2026)
+  url: doc:notes/design-review-2026-11-15-b.md
+- label: DEF-057 change
+  url: commit:32abf4bd47f87b4c8bc39693dd5aa91d9e697251
+by: Claude
+origin: conversation
+at: 2026-11-15T13:23:55.055571117Z
+rev: 32abf4bd47f87b4c8bc39693dd5aa91d9e697251

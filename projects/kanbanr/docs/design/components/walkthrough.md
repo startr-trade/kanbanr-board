@@ -20,9 +20,10 @@ the scratch board through the monitor, and the raw record of what happened. It r
 [ADR-0016](/p/kanbanr/docs/file/decisions/0016-verdicts-are-taken-on-the-monitor-never.md) (the
 scripted person uses the monitor's routes, nothing else),
 [ADR-0018](/p/kanbanr/docs/file/decisions/0018-claude-prepares-a-decision-s-evidence-th.md) (the
-target board only ever receives prepared records) and
+target board receives a person's checks only as prepared records) and
 [ADR-0020](/p/kanbanr/docs/file/decisions/0020-a-walkthrough-s-scripted-person-acts-onl.md)
-(the scripted person acts only inside the fence).
+(the scripted person acts only inside the fence; a `walkthrough:` test the run proves is recorded
+as automated evidence, the one exception to ADR-0018 it names).
 
 ## Where it lives
 
@@ -31,15 +32,15 @@ target board only ever receives prepared records) and
 | Module | Does |
 |---|---|
 | `runbook.rs` | Reads a runbook (a board doc whose first fenced `yaml` block holds the steps) into `Runbook`, `Step`, `Decision`, `Offer`, `Expect`, `Push`; `lint` names what a run would stumble on |
-| `guard.rs` | `preflight`: the fence, the run's own remotes, the target board not inside the run; `setup.log`; `push_refusal`, read by `kanbanr git guard` through `KANBANR_WALKTHROUGH_REMOTES_ALLOWED` |
+| `guard.rs` | `preflight`: the fence, the run's own remotes, the target board not inside the run, the session's `kanbanr` being the run's binary; `run_bin` (the run's `bin/`, first on the session's `PATH`); `setup.log`; `push_refusal`, read by `kanbanr git guard` through `KANBANR_WALKTHROUGH_REMOTES_ALLOWED` |
 | `remotes.rs` | Two private repositories with `gh repo create --private` under `--remotes <prefix>`, else two bare repositories under the run folder; `remotes.env`; `remotes list` and `remotes clean` |
-| `driver.rs` | `Session`: one `claude -p --input-format stream-json --output-format stream-json` process per run, one stdin line per user turn, a turn ends at the `result` line; the budget stop |
-| `answer.rs` | `Policy`: the runbook's rule, else the recommended option, else the first; `questions.tsv`; the hook `kanbanr walkthrough answer` |
+| `driver.rs` | `Session`: one `claude -p --input-format stream-json --output-format stream-json` process per run, one stdin line per user turn, a turn ends at the `result` line; the budget stop; the background agents the session runs, and `wait_idle` until none runs and the stream is quiet; `parse_text_question`, the question a final message asks |
+| `answer.rs` | `Policy`: a runbook rule matching the question, else the recommended option, else a rule matching the whole message (only for a question with no options), else the first option, else the free-text pick; `questions.tsv`; the hook `kanbanr walkthrough answer` |
 | `person.rs` | `Monitor`: starts `kanbanr serve --bind 127.0.0.1:0 --allow-writes`, reads the page token, `offers` (the GET the page reads), `decide` (the POST or PUT the page posts, same body), `wait_for_change` (`--pause-at-decisions`); `Browser` and `Page` over the DevTools protocol (`chromiumoxide`, async on its own tokio runtime behind a synchronous API) for `press` and `expect.page` |
 | `truth.rs` | `truth.txt`: a shipped release's tag on the remote and its CI run, the git doctor, the board doctor; `board_claim` and `claim` for a step's `expect` |
 | `capture.rs` | `snapshot`: transcripts, both bundles, the board copy, remote refs and tags, then `MANIFEST.sha256`; `verify` |
 | `derive.rs` | `decisions.tsv` and `metrics.md` from `raw/` alone, byte for byte repeatable |
-| `mod.rs` | `kanbanr walkthrough run|lint|answer|remotes|verify|derive`; the run loop and the batch prepared on the target board |
+| `mod.rs` | `kanbanr walkthrough run|lint|answer|remotes|verify|derive`; the run loop; `merge_checks` (one result per check marker) and what the run puts on the target board |
 
 kanbanr-core: `prepared.rs` gained `batch` on a record, `open_in_batch`, `resolve_batch`,
 `reject_batch` and the routes `POST /projects/{p}/prepared/batch/{batch}/confirm|reject`
@@ -53,33 +54,53 @@ page's `BatchBar` ("Confirm all N", "Reject all N"), checked by `web::check_revi
 ## A run, step by step
 
 1. **Preflight** (`guard::preflight`): refuses unless the fence holds the run's project and board,
-   `remotes.env` names the run's own remotes and the run's repositories point only at them, and the
-   target board is outside the run; writes `setup.log` (kanbanr's version line, the skill's tree
-   sha256, `claude --version`, the model, the sha256 of the rules file and each `@` import, the
-   target board's HEAD).
+   `remotes.env` names the run's own remotes and the run's repositories point only at them, the
+   target board is outside the run, and `kanbanr` on the session's `PATH` reports the same version
+   line as the run's own binary (G-6); writes `setup.log` (kanbanr's version line, the session's
+   first `PATH` entry and the kanbanr it runs, the skill's tree sha256 and source, a note when the
+   person's installed skill differs, `claude --version`, the model, the sha256 of the rules file
+   and each `@` import, the target board's HEAD).
 2. **Remotes** (`remotes::create`), the run project (a repository with `origin` = the code remote,
    `.claude/settings.local.json` with the AskUserQuestion hook, the guards and `Bash(kanbanr:*)`),
    and the **config copy** (`claude-config/`: the person's rules and imports, settings, credentials,
-   the skill this binary carries, installed as `kanbanr skill install` writes it (T16)).
+   the skill this binary carries, installed as `kanbanr skill install` writes it (T16)), and
+   `bin/`, a link to the run's own binary (a copy where links are unavailable).
 3. **The session** (`driver::Session::start`) with `CLAUDE_CONFIG_DIR`, `KANBANR_BOARD_FENCE`,
    `KANBANR_WALKTHROUGH_RUN` and `KANBANR_WALKTHROUGH_REMOTES_ALLOWED`, every other `KANBANR_*`
-   unset, and `persona.md` appended to the system prompt.
-4. **Each step**: `say` (a question in the final text is answered by the policy and sent again, at
-   most three times, else the finding `question-unanswered`); the **monitor** starts after the first
+   unset, `PATH` with the run's `bin/` first, so the session and every hook it runs use the run's
+   binary, and `persona.md` appended to the system prompt.
+4. **Each step** starts on an idle session: no background agent running and the stream quiet,
+   waited for within the run's time, else the finding `agents-still-running`. `say` (the final
+   text asks when its last sentence ending in `?`, anywhere in the message, is a question, or,
+   with no `?`, when it lists an option marked "(recommended)" or uses an asking phrase; each
+   question is answered by the policy and the answer sent as the next turn; the same question still
+   asked after three answers, or twenty answers in one step, is the finding `question-unanswered`;
+   a turn that started a background build waits for it; a reply that came during background work
+   and asks nothing has the step said again, twice at most); the **monitor** starts after the first
    step made the board; `decide` (the offer first; absent is `offer-missing`; else the route; a
-   screenshot before and after); `press` (the browser; none is `no-browser`); `push` (the run's own
-   remotes only); `expect` (board claim from the board's files, truth claim from the remote and CI,
-   page claim from the rendered text, talk claim over what was asked and said); `check` (passed when
-   the step produced no finding).
-5. **The tail**, whatever happened in the steps: truth, `checks.tsv`, `setup.log` with `ended`,
-   `cost_usd`, `turns` and `findings`, the monitor stopped, the snapshot and its manifest, the
-   tables, and the batch: every check as a `manual-test` record on the target board, in batch
-   `<run name>`, for the person to confirm with one click on the Review page.
+   screenshot before and after); `press` (the browser; none is `no-browser`); a title selector picks
+   an exact title, then a whole word, then a substring, and several equal fits are the finding
+   `ambiguous-selector`, acting on none; `push` (the run's own remotes only, `{board_branch}` and
+   `{code_branch}` filled with each repository's branch); `expect` (board claim from the board's
+   files, truth claim from the remote and CI, page claim from the rendered text, talk claim over
+   what was asked and said); a step that claims `project: exists` and finds no project ends the run
+   with the finding `setup-incomplete`, naming Claude's last question; `check` (passed when the
+   step checked something, a decision, press, push or expectation, and produced no finding; a check
+   on a step that only says something is not measured).
+5. **The tail**, whatever happened in the steps: truth, `checks.tsv` (one row per marker; a marker
+   named on several steps passed only if each measured step passed, and is `not-measured` when none
+   checked anything), `setup.log` with `ended`, `cost_usd`, `turns` and `findings`, the monitor
+   stopped, the snapshot and its manifest, the tables, and the checks on the target board: a check
+   whose test is `walkthrough:` kind is recorded green or red through the tests route at the
+   commit of the run's binary, as `kanbanr test` records any automated result (ADR-0020); a
+   `manual:` one becomes a `manual-test` record in batch `<run name>`, for the person to confirm
+   with one click on the Review page; a not-measured check goes nowhere. A run stopped by
+   `setup-incomplete` puts nothing on the target board.
 
 ## What a run leaves
 
-`<runs>/<name>/{runbook.md, persona.md, vars.json, remotes.env, project/, board/, claude-config/,
-remotes/ (bare, without a prefix), raw/, results/}`. `raw/`: `setup.log`, `questions.tsv`
+`<runs>/<name>/{runbook.md, persona.md, vars.json, remotes.env, .run.lock, bin/, project/, board/,
+claude-config/, remotes/ (bare, without a prefix), raw/, results/}`. `raw/`: `setup.log`, `questions.tsv`
 (`time step source question options pick policy`), `prepared.tsv` (`time step id kind prepared_by
 confirmed_by edited`), `pushes.tsv`, `checks.tsv`, `truth.txt` (`OK|MISMATCH|UNKNOWN <check> |
 board: … | truth: …`), `findings.md`, `monitor.log`, `screenshots/`, `transcripts/` (the driver's

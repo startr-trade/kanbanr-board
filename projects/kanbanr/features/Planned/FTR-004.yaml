@@ -185,9 +185,68 @@ definition:
     - name: repodocs::tests::a_failed_read_changes_nothing_and_names_the_reason
       kind: unit
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-15T02:46:12.65642275Z
+    rev: 97988db9b162562d
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-4: ca6587b09b8ed8a7
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: ebdb9235f058cf54
+      "requirements/R-1/tests/picks::tests::a_closed_sprint_resolves_to_its_closing_commit_and_a_running_one_to_its_branch": 7a87be5c55d0530d
+      "requirements/R-1/tests/picks::tests::a_release_resolves_to_its_tag_commit_or_its_branch": 78883be1d7326eb1
+      "requirements/R-1/tests/picks::tests::an_item_resolves_to_its_merge_commit_then_its_branch_tip": 319a978ccef9c6f3
+      "requirements/R-1/tests/picks::tests::an_unresolvable_pick_says_why": 47ad1ba82ddc6878
+      "requirements/R-1/tests/picks::tests::main_and_the_working_tree_resolve_and_the_working_tree_carries_the_dirty_hash": aa3f643de55c4088
+      requirements/R-2: a49754ac23a949cb
+      "requirements/R-2/tests/repodocs::tests::a_doc_at_the_working_tree_is_read_from_disk_and_says_so": 7e2455d2b392a301
+      "requirements/R-2/tests/repodocs::tests::a_doc_is_read_from_git_at_a_commit_with_nothing_checked_out": cc128d9982232a61
+      "requirements/R-2/tests/repodocs::tests::a_path_outside_the_repository_is_refused": ee4e15708de8b56d
+      "requirements/R-2/tests/view_daemon::repo_doc_routes_answer_at_a_position_and_say_what_they_read": 8a13118b987420d5
+      requirements/R-3: 07f9146c00630bd6
+      "requirements/R-3/tests/manual: the banner on a doc page is understood without explanation": d2626d0817d39ddf
+      "requirements/R-3/tests/web::position": 3015af6936c61632
+      requirements/R-4: a42dabd5787a812d
+      "requirements/R-4/tests/repodocs::tests::a_doc_missing_at_a_position_says_so_and_whether_main_has_it": 1cc34b85c42e5ce7
+      "requirements/R-4/tests/web::position": 3015af6936c61632
+      requirements/R-5: b20dd170e8dee7e1
+      "requirements/R-5/tests/coderepo::tests::merge_commit_for_finds_the_merge_naming_the_item": 7846693bfa811424
+      "requirements/R-5/tests/gitmodel::tests::closing_a_sprint_records_its_closing_commit": 7bf72fd18e67b3df
+      "requirements/R-5/tests/gitmodel::tests::integrating_an_item_records_its_merge_commit_on_the_transition": ce94fcdbf0473f6e
+      requirements/R-6: 00c0a0632ee15c6c
+      "requirements/R-6/tests/doctor::tests::a_repository_link_is_checked_at_the_items_position": 4a166123eaac48a0
+      "requirements/R-6/tests/doctor::tests::repository_links_are_not_checked_without_a_repository_and_doctor_says_so_once": 3fc23cfb35d68394
+      "requirements/R-6/tests/local_mode::doctor_checks_repository_links_at_the_items_position": 6a38ded600e772e5
+      "requirements/R-6/tests/refs::tests::a_relative_link_under_docs_is_a_repository_doc": 299165f86e2f0381
+      requirements/R-7: cfec97f77005a045
+      "requirements/R-7/tests/dispatch::tests::a_signoff_given_with_the_repository_records_its_position_and_each_docs_blob": 8084e7850efaff72
+      "requirements/R-7/tests/models::tests::a_signoff_without_a_position_reads_back_unchanged": edb5c7909c6b5e3d
+      "requirements/R-7/tests/web::position": 3015af6936c61632
+      requirements/R-8: 7497193a85aa13ca
+      "requirements/R-8/tests/local_mode::doc_show_at_reads_a_repository_doc_at_an_item_a_sprint_a_release_and_main": f84c220e0973b845
+      "requirements/R-8/tests/walkthrough: a doc opened from an item, a sprint, a release and main shows the version each position holds": f78fde8ca5c4b68b
+      "requirements/R-8/tests/web::position": 3015af6936c61632
+      requirements/R-9: d9cd5a5fdfa416c1
+      "requirements/R-9/tests/repodocs::tests::a_failed_read_changes_nothing_and_names_the_reason": 23c4537d267e6723
+      statement: 7f40aa4225eb1798
+      zachman/how: fcae6d4792a34417
+      zachman/what: ea955e7e372afd75
+      zachman/when: 2f2dadc32c76cca0
+      zachman/where: ea769144d065ca5f
+      zachman/who: a7b6912d295481c9
+      zachman/why: dd52c1746beeace1
+    origin: monitor
+  approvals:
+  - at: 2026-11-15T02:46:12.65642275Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 97988db9b162562d
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/data-model.md
   - design/overview.md
   - design/data-flow.md
 created_at: 2026-11-03T14:27:48.243319086Z
-updated_at: 2026-11-15T02:30:55.867963362Z
+updated_at: 2026-11-15T02:46:12.65642275Z

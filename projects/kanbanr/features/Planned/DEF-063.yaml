@@ -14,5 +14,57 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A stop check that counts only a build agent's own commits, for the person whose session it holds open, so that a sprint catch-up merge never reads as agent work ahead of the board
+  goals:
+  - G-5
+  - G-0
+  zachman:
+    what: "The commits a build scope's branch is ahead of its item's tasks by: its own non-merge commits that no main, sprint or release branch already holds"
+    how: agentscope::drift reads `git log --no-merges <branch> ^<base> ^<every line branch>` instead of `base..branch`; the lines are main, the integration branch and every sprint/* and release/* branch that exists
+    where: api/crates/kanbanr-core/src/agentscope.rs (drift), coderepo.rs (work_since, local_branches), gitmodel.rs (main_of, line_branches); read by `kanbanr scope drift`, the Stop and SessionStart hooks, `kanbanr git doctor` and GET /projects/{p}/scopes/drift
+    when: Every Stop hook run, session start and `git doctor` while a build scope is in force, in particular after `kanbanr sprint start` or `sprint close --carry-to` has caught an open item branch up with its sprint
+    who: The person, whose session the Stop hook holds open; Claude as coordinator, whom it asks to change task states
+    why: On 15 Nov 2026 the Stop hook refused to end a session over 15 sprint commits a catch-up merge had brought into an item branch whose 17 tasks were all Completed; changing a task to satisfy it would have been a false record (L-43)
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a build scope's branch holds a commit that main, a sprint branch or a release branch already holds, THE SYSTEM SHALL not count it as the agent's work ahead of the board
+    tests:
+    - name: coderepo::tests::work_since_counts_only_a_branchs_own_non_merge_commits
+      kind: unit
+      state: red
+    - name: gitmodel::tests::line_branches_names_main_integration_sprints_and_releases_that_exist
+      kind: unit
+      state: red
+    - name: agentscope::tests::a_catch_up_merge_is_not_agent_work_ahead_of_the_board
+      kind: unit
+      state: red
+    violates: FEAT-214/R-9
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL not count a merge commit on a build scope's branch as the agent's work ahead of the board
+    tests:
+    - name: coderepo::tests::work_since_counts_only_a_branchs_own_non_merge_commits
+      kind: unit
+      state: red
+    - name: agentscope::tests::a_catch_up_merge_is_not_agent_work_ahead_of_the_board
+      kind: unit
+      state: red
+    violates: FEAT-214/R-9
+  - id: R-3
+    kind: functional
+    text: WHEN a build scope's branch has a non-merge commit of its own that no line holds, committed after its item's tasks last changed, THE SYSTEM SHALL name that commit, and only such commits, in `kanbanr scope drift`, the Stop hook, session start and `kanbanr git doctor`
+    tests:
+    - name: agentscope::tests::a_catch_up_merge_is_not_agent_work_ahead_of_the_board
+      kind: unit
+      state: red
+    - name: local_mode::scope_drift_ignores_a_sprint_catch_up_merge
+      kind: integration
+      state: red
+    - name: local_mode::the_stop_hook_does_not_block_a_session_over_a_catch_up_merge
+      kind: integration
+      state: red
+    violates: FEAT-214/R-9
 created_at: 2026-11-14T18:55:11.869057951Z
-updated_at: 2026-11-14T18:55:15.164782125Z
+updated_at: 2026-11-15T03:56:09.660616352Z

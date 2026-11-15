@@ -115,7 +115,48 @@ definition:
     - name: diagrams::tests::the_books_diagrams_pass_the_lint
       kind: unit
       state: green
+  approval:
+    by: Venkatraman B
+    at: 2026-11-15T02:46:45.698854547Z
+    rev: f5c7802eb1bea383
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 86013b86f7f36b7b
+      requirements/R-1/tests/test_docs_layout.TestLayout.test_book_source_is_docs_guide: 182e7d94bed63d78
+      requirements/R-1/tests/test_docs_layout.TestLayout.test_summary_paths_match_the_pre_rename_summary: 57e3388d8c268eee
+      requirements/R-2: 96641e41664d320a
+      "requirements/R-2/tests/contract::contract_matches_openapi": c735b8442828b064
+      "requirements/R-2/tests/diagrams::tests::the_books_diagrams_pass_the_lint": 2d5d9939ffeb82c9
+      requirements/R-2/tests/test_docs_layout.TestLayout.test_no_live_reference_to_docs_src_remains: e1ab073f6899f40c
+      requirements/R-3: 58f75da9c5c53822
+      "requirements/R-3/tests/releaseprep::tests::resolve_on_branch_prefers_todays_path_then_the_newest_earlier_one": deef0cca7cb4a239
+      "requirements/R-3/tests/releases::tests::a_listing_missing_on_the_branch_falls_back_to_an_earlier_configured_path": ccdf58211a423583
+      "requirements/R-3/tests/releases::tests::a_patch_of_an_older_release_prepares_at_the_paths_its_branch_has": 354143a899a89d08
+      "requirements/R-3/tests/releases::tests::prepare_paths_fall_back_only_when_todays_path_is_absent_on_the_branch": 522ee5055a0ed697
+      requirements/R-4: ee9e2067634bfd9f
+      "requirements/R-4/tests/local_mode::release_notes_of_a_release_shipped_before_the_move_still_print": 28212f07dbd816da
+      "requirements/R-4/tests/releases::tests::a_release_with_no_recorded_path_is_found_at_an_earlier_configured_path": f8d54701c50fe26d
+      "requirements/R-4/tests/releases::tests::notes_are_read_at_the_path_they_were_written_to_after_the_path_changes": f1cf90389cf9f279
+      requirements/R-5: 570e5cb9703cf5d1
+      "requirements/R-5/tests/diagrams::tests::the_books_diagrams_pass_the_lint": 2d5d9939ffeb82c9
+      requirements/R-5/tests/test_docs_layout.TestLayout.test_docs_system_exists_and_is_not_in_the_book: a0dea942e85eb5a8
+      statement: 8b0c809f103ed67a
+      zachman/how: cfb3ed16120589e7
+      zachman/what: 284539a1ccf0116b
+      zachman/when: e238a1e00a9a28df
+      zachman/where: 8ec514486df2216a
+      zachman/who: 8e68cb1de338e283
+      zachman/why: 935ab0163b0a369e
+    origin: monitor
+  approvals:
+  - at: 2026-11-15T02:46:45.698854547Z
+    by: Venkatraman B
+    verdict: approved
+    rev: f5c7802eb1bea383
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/overview.md
 created_at: 2026-11-03T14:27:48.243298163Z
-updated_at: 2026-11-15T02:30:56.243067134Z
+updated_at: 2026-11-15T02:46:45.698854547Z

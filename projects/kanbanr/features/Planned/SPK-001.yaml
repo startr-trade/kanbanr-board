@@ -148,8 +148,57 @@ definition:
     - name: "manual: the result doc answers FTR-003's open points well enough to start it"
       kind: manual
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-15T02:46:55.458388375Z
+    rev: 5f26de175f1fc189
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-4: ca6587b09b8ed8a7
+      requirements/R-1: 800b6a3f460d4b79
+      "requirements/R-1/tests/position::tests::deleted_uses_dash": a29f03142a4c7376
+      "requirements/R-1/tests/position::tests::hash_matches_spec_vector": 412edda714d3a119
+      "requirements/R-1/tests/position::tests::mode_change_does_not_count": 9a46c7dff1e3a3c1
+      "requirements/R-1/tests/position::tests::shared_file_cases_match": 8adc8b96d7e24879
+      "requirements/R-1/tests/position::tests::shared_file_covers_required_cases": 4d66262f789c5b68
+      "requirements/R-1/tests/position::tests::staging_alone_changes_nothing": 79797c30caaaba0c
+      "requirements/R-1/tests/position::tests::unborn_head_has_no_commit": e5f21d40798ed35b
+      "requirements/R-1/tests/position::tests::untracked_counts_ignored_does_not": a7670b2ec1f2ff40
+      requirements/R-2: 34747ad1f287450d
+      "requirements/R-2/tests/position::tests::read_at_refuses_a_moved_file": e0db2c4ac8fdcada
+      "requirements/R-2/tests/position::tests::read_at_serves_commit_disk_and_deleted": f7e1e58450045e02
+      "requirements/R-2/tests/position::tests::tree_at_lists_the_position_not_the_disk": 79c6aa85c47df6df
+      requirements/R-3: fc8f9648ec08106f
+      "requirements/R-3/tests/position::tests::bad_text_is_error": 6cb5d7dcfd00c598
+      "requirements/R-3/tests/position::tests::text_roundtrip": dbd76f7578918814
+      "requirements/R-3/tests/position::tests::view_id_matches_the_shared_vector": b40e2bbabe765862
+      requirements/R-4: db64222f57428e99
+      "requirements/R-4/tests/views::tests::docs_view_mermaid_passes_the_lint": 9e3a1af8a57266a7
+      "requirements/R-4/tests/views::tests::docs_view_repeats_and_moves_with_position": 525af67e80cd4762
+      requirements/R-5: 032cf39345331366
+      "requirements/R-5/tests/views::tests::the_proof_table_shows_three_positions_each_repeating": e47082b38d3112bc
+      requirements/R-6: 8cb8ad08b31dfb07
+      "requirements/R-6/tests/position::tests::read_position_10k_files_is_measured": b7561dafef1c3d1c
+      requirements/R-7: 70883ff10d8f51a2
+      "requirements/R-7/tests/manual: the result doc answers FTR-003's open points well enough to start it": ab9d8159e1226087
+      statement: 1cc0f2f0dce5e192
+      zachman/how: 6058e5fdfe2f8c73
+      zachman/what: 9e9a24a1f185fcd5
+      zachman/when: b1fb9752f17dd5b3
+      zachman/where: 37ce95815b5a3eee
+      zachman/who: 31c9a1dd766b43a8
+      zachman/why: 41ff9ad480a6cdbd
+    origin: monitor
+  approvals:
+  - at: 2026-11-15T02:46:55.458388375Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 5f26de175f1fc189
+    status: Planned
+    origin: monitor
   affects_docs:
   - notes/SPK-001-view-at-a-position.md
   - decisions/0014-code-intelligence-is-linked-by-a-contrac.md
 created_at: 2026-11-03T14:27:48.243235058Z
-updated_at: 2026-11-15T02:30:54.964784698Z
+updated_at: 2026-11-15T02:46:55.458388375Z

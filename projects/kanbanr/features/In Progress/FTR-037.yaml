@@ -333,9 +333,59 @@ definition:
     spec_rev: e54db7ade78d02ab
     status: Planned
     origin: monitor
+  - id: design-review
+    by: Venkatraman B
+    at: 2026-11-15T15:15:12.459896779Z
+    rev: 279ad1b40b7bb5d9
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-6: ca6c57b09b94a5c5
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: aed98244c67a12c6
+      "requirements/R-1/tests/walkthrough::guard::tests::a_board_outside_the_fence_refuses_to_start": 8cc9226b667653d4
+      "requirements/R-1/tests/walkthrough::guard::tests::setup_log_names_binary_skill_model_and_rules": 360bd0ab936a8178
+      requirements/R-10: 7b70fafdc6923dd2
+      "requirements/R-10/tests/walkthrough: a fake-claude run leaves the public board and the kanbanr repository untouched": abf1582f310675a3
+      "requirements/R-10/tests/walkthrough::guard::tests::a_push_to_a_remote_that_is_not_the_runs_is_refused": 7a217011beec3854
+      requirements/R-2: 2340984dcb1ba499
+      "requirements/R-2/tests/walkthrough: every question asked in a run has one row in questions.tsv": 660b2c70caf611f0
+      "requirements/R-2/tests/walkthrough::answer::tests::a_question_in_text_is_answered_like_a_dialog": 845ab93a4bc31832
+      "requirements/R-2/tests/walkthrough::answer::tests::runbook_then_recommended_then_first": 7bf726c64a04f209
+      requirements/R-3: b0b623ff32ac8fd7
+      "requirements/R-3/tests/walkthrough::person::tests::a_decision_goes_through_the_write_route_as_the_scripted_person": a141b7e0346a5182
+      "requirements/R-3/tests/walkthrough::person::tests::a_missing_offer_is_a_finding_and_the_run_goes_on": 68484688fc4ff084
+      "requirements/R-3/tests/walkthrough::person::tests::a_page_claim_reads_the_rendered_text": 1588efe824895469
+      "requirements/R-3/tests/walkthrough::person::tests::a_press_takes_the_decision_through_the_page": a2b0764518d6598a
+      "requirements/R-3/tests/walkthrough::person::tests::no_browser_makes_page_steps_findings": 70c3d46c8df6399c
+      "requirements/R-3/tests/walkthrough::truth::tests::a_shipped_claim_without_a_tag_or_a_passed_run_is_a_mismatch": 2e0209dd3f14d4d0
+      requirements/R-4: df067fc193e458db
+      "requirements/R-4/tests/walkthrough::capture::tests::the_manifest_lists_every_capture_and_verifies": 4bf88f193adafd72
+      "requirements/R-4/tests/walkthrough::derive::tests::a_second_derive_over_the_fixture_is_byte_identical": 4cdabbbf8af41cf4
+      requirements/R-5: 19819a6e8d0a861e
+      "requirements/R-5/tests/prepared::tests::a_batch_of_results_is_confirmed_or_rejected_at_once": eb79d2d083afd8e4
+      "requirements/R-5/tests/web::check_review_page_offers_one_click_for_a_batch": 85a40d48e95bdd27
+      requirements/R-6: 7c923827349035e1
+      "requirements/R-6/tests/evidence::tests::a_walkthrough_test_is_automated_evidence_not_a_manual_check": 905606608b25b500
+      requirements/R-7: 33f367c5ebdcd735
+      "requirements/R-7/tests/walkthrough: the togaf and agile runbooks complete headlessly with zero stops and prepare the eight v0.6.0 checks": 23b37b8663a802f6
+      requirements/R-8: ba7286991f8ff2a2
+      "requirements/R-8/tests/walkthrough: a run past its budget stops within one turn and still snapshots": 2cc91141d4edff21
+      requirements/R-9: 4d45fb5793bf3c57
+      "requirements/R-9/tests/walkthrough::person::tests::pause_at_decisions_waits_for_the_board_to_change": b7535c46e9b49aac
+      statement: b80f3c6a2284854f
+      zachman/how: 39a980db4657d739
+      zachman/what: 2ebf29675cb2f04a
+      zachman/when: 91eadaec0ed424d6
+      zachman/where: 34b3620fd7a0c146
+      zachman/who: 06e9da213cdbf24b
+      zachman/why: 2577e2ecf7408fa4
+    spec_rev: 2b6bfdb6e8cd8fc4
+    status: In Progress
+    origin: monitor
 history:
 - at: 2026-11-15T06:53:33.846161297Z
   from: Planned
   to: In Progress
 created_at: 2026-11-14T18:17:39.097588586Z
-updated_at: 2026-11-15T15:02:03.018351949Z
+updated_at: 2026-11-15T15:15:12.459896779Z

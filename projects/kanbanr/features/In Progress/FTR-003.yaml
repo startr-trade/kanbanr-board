@@ -24,8 +24,8 @@ todo_lists:
     changed_at: 2026-11-15T09:26:04.095021967Z
   - key: T2
     text: "T2: src/git.rs, src/views.rs: head_commit (libgit2), project_facts (reads facts::load from [FTR-005](/p/kanbanr/feature/FTR-005)), snapshot_warning; facts_version as in SPK-001. Tests views::tests::facts_cover_board_commi…"
-    state: InProgress
-    changed_at: 2026-11-15T09:23:55.565231964Z
+    state: Completed
+    changed_at: 2026-11-15T09:26:04.490552878Z
   - key: T3
     text: "T3: src/views.rs: docs_view_live with the one retry and the not-exact answer; a #[cfg(test)] hook between the position read and the file reads for the test. Tests views::tests::a_file_changed_during_the_read_gives_no_id (…"
     state: InProgress
@@ -402,4 +402,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243275136Z
-updated_at: 2026-11-15T09:26:04.095021967Z
+updated_at: 2026-11-15T09:26:04.490552878Z

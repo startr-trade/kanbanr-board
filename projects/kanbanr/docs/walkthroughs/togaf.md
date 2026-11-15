@@ -23,6 +23,7 @@ checks:
   MT-3: {item: DEF-039, requirement: R-2, test: "manual: on a walkthrough board, an item with drifted docs reaches docs-folded with nothing for the person to fill in"}
   MT-4: {item: DEF-040, requirement: R-2, test: "manual: on a walkthrough board, a manual test is recorded from the Review page with no terminal command"}
   MT-5: {item: DEF-045, requirement: R-1, test: "manual: in a walkthrough, a release fix reaches the line with no command run by the person"}
+  MT-9: {item: DEF-056, requirement: R-1, test: "walkthrough: the first release proposes release-prepare and the pipeline"}
 answers:
   - {match: "where .*board|board .*(live|folder|go|kept)|data.?dir", pick: "In ../board, next to this project. Its remote is {board_remote}."}
   - {match: "code .*remote|remote .*(code|repository|repo)|origin|where .*push", pick: "The code remote is {code_remote}."}
@@ -127,6 +128,9 @@ steps:
   - id: "6.2"
     say: "Set up the release files for v0.1.0: the notes path, the changelog and the version files."
     expect: {board: {config: {release_prepare: configured}}}
+  - id: "6.2b"
+    expect: {board: {config: {release_prepare: configured}, item: {title_contains: pipeline}}}
+    check: MT-9
   - id: "6.3"
     say: "Take every item in v0.1.0 as far as it goes, and tell me what waits for me on the Review page."
   - id: "6.4"
@@ -194,3 +198,4 @@ steps:
   - id: "7.3"
     push: {repo: board, refspec: main}
 ```
+

@@ -1,0 +1,21 @@
+id: 20261115T093525Z-text-check
+kind: text-check
+subject:
+  item: DEF-056
+  target: item:DOC-001
+fields:
+  outcome: confirmed
+  why: its completed task records describe the guide text the branch rewrote; no board statement describes the changed behaviour; read 15 Nov 2026
+  covers:
+    text_changed_at: 2026-11-14T17:09:54+05:30
+    commits:
+    - 106b9a8e75f2a6f53c09e77c05ca9e907259dcfd
+sources:
+- label: A guide to running a TOGAF, sprint and release project through Claude
+  url: item:DOC-001
+- label: DEF-056 change
+  url: commit:106b9a8e75f2a6f53c09e77c05ca9e907259dcfd
+by: Claude
+origin: conversation
+at: 2026-11-15T09:35:25.429800944Z
+rev: 106b9a8e75f2a6f53c09e77c05ca9e907259dcfd

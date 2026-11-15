@@ -2114,3 +2114,18 @@
   note: "v0.7.0 wave 2: build the Design's task list as written; design questions come back to the coordinator"
   worktree: .claude/worktrees/spk-001
   claimed_at: 2026-11-15T06:53:40.052418353Z
+- id: SC-126
+  role: build
+  item: DEF-058
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: fix/DEF-058-a-build-in-a-git-worktree-keeps-the-comm
+  base: 6a973c690bb2a0909aae0b8e1f5a75e867cec7f1
+  issued_by: Venkatraman B
+  issued_at: 2026-11-15T07:08:41.675476729Z
+  expires_at: 2026-11-16T07:08:41.675476729Z
+  note: "v0.7.0 wave 2: build the Design's task list as written"
+  worktree: .claude/worktrees/def-058
+  claimed_at: 2026-11-15T07:08:41.675476729Z

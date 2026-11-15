@@ -1,0 +1,21 @@
+id: 20261115T093526Z-text-check
+kind: text-check
+subject:
+  item: DEF-056
+  target: item:FEAT-113
+fields:
+  outcome: confirmed
+  why: its override sentences are conditional on a blocked move and stay true; read 15 Nov 2026 against 813093e
+  covers:
+    text_changed_at: 2026-10-21T17:50:39+05:30
+    commits:
+    - ab59bb4e0dd6e3b36c310062ed3d33da71fc63f7
+sources:
+- label: "Declarable gates: entry criteria per status, enforced block or warn"
+  url: item:FEAT-113
+- label: DEF-056 change
+  url: commit:ab59bb4e0dd6e3b36c310062ed3d33da71fc63f7
+by: Claude
+origin: conversation
+at: 2026-11-15T09:35:26.998363509Z
+rev: ab59bb4e0dd6e3b36c310062ed3d33da71fc63f7

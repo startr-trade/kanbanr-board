@@ -29,9 +29,10 @@ approvals, sign-offs, promotions, the cut, CI results, delegations. Those are th
 run could record verdicts on any board it was pointed at — including the project's own, public one —
 and nothing on that board would tell a run's click from a person's.
 
-The two spikes before this ([SPK-002](/p/kanbanr/feature/SPK-002),
-[SPK-004](/p/kanbanr/feature/SPK-004)) kept the person in the loop for every click, which is what
-cost them three to four hours a run.
+The person-run walkthroughs before this ([SPK-002](/p/kanbanr/feature/SPK-002)'s and
+[DOC-001](/p/kanbanr/feature/DOC-001)'s) kept the person in the loop for every click, which is what
+cost them three to four hours a run. [SPK-004](/p/kanbanr/feature/SPK-004) is planned as the short
+check of what a person alone can judge.
 
 ## Decision
 
@@ -52,8 +53,8 @@ The scripted person exists only inside a run, and a run exists only inside a fen
 
 ## Alternatives considered
 
-- **The person clicks every decision.** What [SPK-002](/p/kanbanr/feature/SPK-002) and
-  [SPK-004](/p/kanbanr/feature/SPK-004) did, at three to four hours a run. Kept as
+- **The person clicks every decision.** What the walkthroughs of [SPK-002](/p/kanbanr/feature/SPK-002) and
+  [DOC-001](/p/kanbanr/feature/DOC-001) did, at three to four hours a run. Kept as
   `--pause-at-decisions`, for the person who wants to.
 - **The harness writes the verdict files on the scratch board itself.** Faster, but it skips the
   routes the pages post to, so a run would not show that the page offers and accepts what the guide

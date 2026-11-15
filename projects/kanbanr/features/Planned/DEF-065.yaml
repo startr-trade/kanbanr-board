@@ -23,6 +23,9 @@ todo_lists:
   - key: T2
     text: "T2: api/crates/kanbanr-cli/src/main.rs run_docs_guard: replace the board_path_for(path, &root, &cwd) call with kanbanr_core::claude::docs_guard_suggestion(path, &cwd, &root), guarded by a case-insensitive .md/.markdown ex…"
     state: NotStarted
+  - key: T3
+    text: "T3: api/crates/kanbanr-core/tests/docs_guard_worktree.rs (new): test a_linked_worktree_is_judged_by_its_own_root. Under std::env::temp_dir().join(format!(\"kanbanr-guard-wt-{}\", std::process::id())) run git init, set user.…"
+    state: NotStarted
   created_at: 2026-11-15T08:44:59.195382422Z
 definition:
   statement: A Claude docs guard that judges a written file by the git top level of the folder the file is in, for build agents working in linked worktrees, so that the book, the changelog and the skill are not refused there
@@ -67,4 +70,4 @@ definition:
       state: red
     violates: FEAT-111/R-2
 created_at: 2026-11-15T08:34:15.380583262Z
-updated_at: 2026-11-15T08:44:59.712538718Z
+updated_at: 2026-11-15T08:44:59.971135138Z

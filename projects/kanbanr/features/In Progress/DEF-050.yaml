@@ -53,6 +53,9 @@ todo_lists:
     text: "F2: FTR-013's tracked test a_text_changed_after_the_commit_is_not_flagged restored beside the fallback test (2e45705)"
     state: Completed
     changed_at: 2026-11-14T19:25:54.629186222Z
+  - key: T10
+    text: "At the v0.7.0 merge: DEF-050's write.rs test (~line 1353) builds a Scope without DEF-051's new agent_branch field; clippy fails on the merged tree. Add the field in the test (found by the 15 Nov preview merge)"
+    state: NotStarted
   created_at: 2026-11-13T15:10:12.780701752Z
 definition:
   statement: Flags that only a recorded check settles, and edits to flagged texts that the Review page shows, for the person signing docs-folded, so that a sign-off never rests on text changed only to pass
@@ -176,4 +179,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-13T14:58:04.388126076Z
-updated_at: 2026-11-15T02:45:37.449023042Z
+updated_at: 2026-11-15T15:19:16.170157768Z

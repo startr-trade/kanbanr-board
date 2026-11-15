@@ -16,7 +16,10 @@ depends_on: []
 todo_lists:
 - code: TL-001
   description: Build (from the Design's implementation tasks)
-  tasks: []
+  tasks:
+  - key: T1
+    text: "T1: api/crates/kanbanr-core/src/evidence.rs: enum Unittest, read_unittest, unittest_outcome. In parse_results, add the head state and put read_unittest first in the chain, as specified. Add the UNITTEST_3_14 fixture and t…"
+    state: NotStarted
   created_at: 2026-11-15T18:28:17.716012915Z
 definition:
   statement: Test results read from a `python -m unittest -v` run, and a notice when a test run prints nothing the capture hook can read, for a project whose tests use Python's standard library, so that its passing tests count as evidence and Claude learns at once when a run recorded nothing
@@ -55,4 +58,4 @@ definition:
   affects_docs:
   - design/data-flow.md
 created_at: 2026-11-15T17:58:23.675155742Z
-updated_at: 2026-11-15T18:28:17.716015357Z
+updated_at: 2026-11-15T18:28:17.916557395Z

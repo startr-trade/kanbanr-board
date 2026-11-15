@@ -2174,3 +2174,18 @@
   note: "v0.7.0 wave 2: build the Design's task list as written"
   worktree: .claude/worktrees/def-056
   claimed_at: 2026-11-15T07:17:38.786006639Z
+- id: SC-130
+  role: build
+  item: FTR-003
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/FTR-003-a-shared-position-and-a-view-id
+  base: 6a973c690bb2a0909aae0b8e1f5a75e867cec7f1
+  issued_by: Venkatraman B
+  issued_at: 2026-11-15T07:20:12.493662035Z
+  expires_at: 2026-11-16T19:20:12.493662035Z
+  note: "v0.7.0 wave 2: build on SPK-001's result; design questions come back to the coordinator"
+  worktree: .claude/worktrees/ftr-003
+  claimed_at: 2026-11-15T07:20:12.493662035Z

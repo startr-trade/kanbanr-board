@@ -1,0 +1,25 @@
+id: 20261115T145806Z-text-check
+kind: text-check
+subject:
+  item: FTR-037
+  target: item:FTR-033
+fields:
+  outcome: confirmed
+  why: Its walkthrough references (release guard rails exercised by runs) state plans, not harness facts; nothing false against the branch
+  covers:
+    text_changed_at: 2026-11-15T13:31:08+05:30
+    commits:
+    - 8a5b3b4ca21d58d87283aa0b8e6d04193a657547
+    - e541e630e6c9ceed26830703dbfd82d52f5ca0a5
+    - 3a760bbfcc182088401cad8aee77d7cb4cc7930f
+    - ecf81a17b094b0db4d276d13a47c47c47b9fc59e
+    - 3294d4c1a9de27b645b2573ce66653010d12d6d1
+sources:
+- label: A project's engineering baseline, built from a practice profile asked at setup or when first needed
+  url: item:FTR-033
+- label: FTR-037 change
+  url: commit:3294d4c1a9de27b645b2573ce66653010d12d6d1
+by: Claude
+origin: conversation
+at: 2026-11-15T14:58:06.607348473Z
+rev: 3294d4c1a9de27b645b2573ce66653010d12d6d1

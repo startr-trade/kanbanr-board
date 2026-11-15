@@ -16,7 +16,10 @@ depends_on: []
 todo_lists:
 - code: TL-001
   description: Build (from the Design's implementation tasks)
-  tasks: []
+  tasks:
+  - key: T1
+    text: "T1: api/crates/kanbanr-core/src/models.rs: Milestone::newest_first as in Public signatures, with a private fn code_rank(code: &str) -> (Option<u64>, &str). Test models::tests::milestones_list_newest_first_by_code (R-1), w…"
+    state: NotStarted
   created_at: 2026-11-15T03:56:11.959472117Z
 definition:
   statement: A milestone list that reads newest first, for the person and Claude reading the board, so that the milestones being worked on now are at the top and not under every finished one
@@ -56,4 +59,4 @@ definition:
       kind: unit
       state: planned
 created_at: 2026-11-08T03:52:28.226857667Z
-updated_at: 2026-11-15T03:56:11.959474824Z
+updated_at: 2026-11-15T03:56:12.162112065Z

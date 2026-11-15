@@ -1,0 +1,21 @@
+id: 20261115T201847Z-text-check
+kind: text-check
+subject:
+  item: DEF-056
+  target: doc:design/process-as-configuration.md
+fields:
+  outcome: confirmed
+  why: "Since its last settlement DEF-056 changed only a test (2f5aa36, local_mode.rs: the DEF-043 origin test overrides a blocked move); no shipped behaviour or text changed"
+  covers:
+    text_changed_at: 2026-11-15T15:05:32+05:30
+    commits:
+    - 2f5aa364e8bb5874b2dc8ceaae96a7a79de2127d
+sources:
+- label: "Process is configuration: declarable guardrails on workflow transitions"
+  url: doc:design/process-as-configuration.md
+- label: DEF-056 change
+  url: commit:2f5aa364e8bb5874b2dc8ceaae96a7a79de2127d
+by: Claude
+origin: conversation
+at: 2026-11-15T20:18:47.716154533Z
+rev: 2f5aa364e8bb5874b2dc8ceaae96a7a79de2127d

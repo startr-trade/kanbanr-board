@@ -20,6 +20,9 @@ todo_lists:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/models.rs: Milestone::newest_first as in Public signatures, with a private fn code_rank(code: &str) -> (Option<u64>, &str). Test models::tests::milestones_list_newest_first_by_code (R-1), w…"
     state: NotStarted
+  - key: T2
+    text: "T2: api/crates/kanbanr-cli/src/main.rs: the --oldest-first flag on MilestoneCmd::List (the unit variant becomes a struct variant; update its one match arm in run_milestone) and the two branches in run_milestone. Tests loc…"
+    state: NotStarted
   created_at: 2026-11-15T03:56:11.959472117Z
 definition:
   statement: A milestone list that reads newest first, for the person and Claude reading the board, so that the milestones being worked on now are at the top and not under every finished one
@@ -59,4 +62,4 @@ definition:
       kind: unit
       state: planned
 created_at: 2026-11-08T03:52:28.226857667Z
-updated_at: 2026-11-15T03:56:12.162112065Z
+updated_at: 2026-11-15T03:56:12.353752125Z

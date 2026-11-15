@@ -1,0 +1,23 @@
+id: 20261115T102226Z-text-check
+kind: text-check
+subject:
+  item: FTR-003
+  target: doc:design/data-flow.md
+fields:
+  outcome: confirmed
+  why: no statement touches the change; the section on how a position is read and a view answered is folded in at docs-folded; read 15 Nov 2026
+  covers:
+    text_changed_at: 2026-11-15T12:40:24+05:30
+    commits:
+    - 5b10b2d7abb83f9c61bfa7b21d161023a8845370
+    - 7bd507dd5fe49a1da499d7b14e2fcd3d7b686b6a
+    - 3e2641b7c0005285ffbb811349107d4c31169efa
+sources:
+- label: Data flow
+  url: doc:design/data-flow.md
+- label: FTR-003 change
+  url: commit:3e2641b7c0005285ffbb811349107d4c31169efa
+by: Claude
+origin: conversation
+at: 2026-11-15T10:22:26.405089046Z
+rev: 3e2641b7c0005285ffbb811349107d4c31169efa

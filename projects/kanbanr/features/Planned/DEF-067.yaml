@@ -14,5 +14,51 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: One setup commit that lands the .kanbanr marker, CLAUDE.md and .gitignore on the default branch of a repository that already has history, for the person setting kanbanr up in an existing project, so that the board is found from every branch and worktree cut after setup
+  goals:
+  - G-5
+  - G-1
+  zachman:
+    what: "The commit rules (scm::commit_verdict, branch_verdict, message_verdict) and the repository facts they read (scm::RepoFacts, coderepo::repo_facts): one exception, the setup commit"
+    how: A setup commit is a non-merge commit on the default branch of a repository whose HEAD holds no top-level .kanbanr while the working tree does, whose message carries [no-ref] <why> and no reference, and whose staged paths are only .kanbanr, CLAUDE.md and .gitignore; the PreToolUse guard, pre-commit and commit-msg all let it through, with the git model on or off
+    where: kanbanr-core scm.rs and coderepo.rs; kanbanr-cli main.rs (run_guard, run_check_branch, the commit-msg handler); skill/kanbanr/SKILL.md setup; docs/src/using/traceability.md
+    when: Setup in a folder that is already a git repository with at least one commit, after kanbanr init has written the marker and registered the guard, and until the marker is committed
+    who: The person setting kanbanr up; Claude, which runs the approved setup plan; build agents, whose worktrees are cut from the default branch
+    why: In walkthrough run togaf-v070-preview-2 (15 Nov 2026) the guard refused setup's [no-ref] commit on main, then the pre-commit hook refused it on a non-item branch; main never got the marker, one build agent found no board and the coordinator's retry was refused by its scope. Reproduced with 0.6.0 and with the v0.7.0 preview binary, git model off and on
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a non-merge commit is made on the default branch of a repository with commits whose HEAD holds no top-level .kanbanr marker while the working tree does, and the commit stages only .kanbanr, CLAUDE.md and .gitignore and says `[no-ref] <why>` with no reference, THE SYSTEM SHALL allow it at the Claude Code guard, the pre-commit hook and the commit-msg hook, whether the git model is on or off
+    tests:
+    - name: scm::tests::the_setup_commit_lands_on_the_default_branch_once
+      kind: unit
+      state: planned
+    - name: coderepo::tests::setup_is_pending_until_the_marker_is_committed
+      kind: unit
+      state: planned
+    - name: local_mode::setup_commits_its_marker_in_a_repository_with_history
+      kind: integration
+      state: planned
+  - id: R-2
+    kind: functional
+    text: IF a commit on the default branch while the marker is not yet committed stages any other path, does not stage .kanbanr, or carries no `[no-ref] <why>`, THEN THE SYSTEM SHALL refuse it as before and SHALL add to the refusal which files and which message the setup commit takes
+    tests:
+    - name: scm::tests::the_setup_window_takes_only_the_setup_files
+      kind: unit
+      state: planned
+    - name: local_mode::setup_commits_its_marker_in_a_repository_with_history
+      kind: integration
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN the repository's HEAD holds the .kanbanr marker, THE SYSTEM SHALL apply the default-branch and line-of-integration rules to every commit exactly as before
+    tests:
+    - name: scm::tests::the_setup_commit_lands_on_the_default_branch_once
+      kind: unit
+      state: planned
+    - name: local_mode::setup_commits_its_marker_in_a_repository_with_history
+      kind: integration
+      state: planned
 created_at: 2026-11-15T17:58:22.954235269Z
-updated_at: 2026-11-15T17:58:52.166340231Z
+updated_at: 2026-11-15T18:28:15.366673201Z

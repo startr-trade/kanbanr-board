@@ -119,7 +119,7 @@ definition:
     - name: walkthrough::guard::tests::setup_log_names_binary_skill_model_and_rules
       kind: unit
       state: green
-      checked_rev: 41dc6c13a7c37fffbd65c6deb44051da054b6dbc
+      checked_rev: 66049e6993a83678e46404e638faad37d3ba65bc
   - id: R-2
     kind: functional
     text: WHEN Claude asks a question during a run, THE SYSTEM SHALL answer it from the runbook's policy, else the recommended option, else the first option, SHALL log the question, its options, the pick and which policy chose it, and SHALL never stop the run for a question
@@ -400,4 +400,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T18:17:39.097588586Z
-updated_at: 2026-11-15T17:59:17.59169257Z
+updated_at: 2026-11-15T17:59:17.94938842Z

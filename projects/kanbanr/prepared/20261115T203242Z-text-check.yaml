@@ -1,0 +1,25 @@
+id: 20261115T203242Z-text-check
+kind: text-check
+subject:
+  item: DEF-064
+  target: item:FTR-034
+fields:
+  outcome: corrected
+  correction: DEF-064
+  covers:
+    text_changed_at: 2026-11-15T00:53:53+05:30
+    commits:
+    - 635ba7548fd9a545ec10f9157e262de8c0cab135
+    - a2d9510948c8ae56ca10083a4efa076d1b1d3014
+    - 5ccf46646378c84417fe3c3b3968b8d141c7835a
+    - ab44c02c5ba02aadbd594ed8e5150909545fe93d
+sources:
+- label: A prepared ratification's stale rule and T3's check read doctor::awaiting_ratification, which counts open overrides, not only an unreconciled bypass
+- label: Claude prepares each decision's evidence; the person confirms it with one click
+  url: item:FTR-034
+- label: DEF-064 change
+  url: commit:ab44c02c5ba02aadbd594ed8e5150909545fe93d
+by: Claude
+origin: conversation
+at: 2026-11-15T20:32:42.91781081Z
+rev: ab44c02c5ba02aadbd594ed8e5150909545fe93d

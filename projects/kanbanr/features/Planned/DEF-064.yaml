@@ -23,6 +23,9 @@ todo_lists:
   - key: T2
     text: "T2: CLI integration test. api/crates/kanbanr-cli/tests/local_mode.rs: a_second_override_at_a_ratified_revision_is_ratified_again_from_the_terminal (R-1), placed after an_override_inside_a_claude_session_records_its_or…"
     state: NotStarted
+  - key: T3
+    text: "T3: The sentence on the Review page and its check. web/src/diagramCheck.ts: blockedSentence as specified, under approveBlocker; web/src/pages/ReviewPage.tsx: import it from ../diagramCheck (same line as approveBlocker…"
+    state: NotStarted
   created_at: 2026-11-15T08:08:23.110472934Z
 definition:
   statement: A ratification that records each override Claude made, even at a definition revision the person already ratified, and a disabled Ratify button that says why, for the person reviewing, so that an override never waits forever and a dead button never hides its reason
@@ -69,4 +72,4 @@ definition:
       kind: unit
       state: planned
 created_at: 2026-11-15T07:49:43.365924463Z
-updated_at: 2026-11-15T08:08:23.590908904Z
+updated_at: 2026-11-15T08:08:23.808637048Z

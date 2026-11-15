@@ -1,0 +1,28 @@
+id: 20261115T203239Z-text-check
+kind: text-check
+subject:
+  item: FTR-037
+  target: item:SPK-004
+fields:
+  outcome: confirmed
+  why: "Read against FTR-037 at 8a60228 (T16-T23): its sentences and earlier corrections still hold"
+  covers:
+    text_changed_at: 2026-11-14T23:47:41+05:30
+    commits:
+    - 8d6b3ae46311ba41531da4f5f0222a1c52b6ee62
+    - 6c47de839317e08ea8216f64263291db6c899445
+    - 8a5b3b4ca21d58d87283aa0b8e6d04193a657547
+    - 1bee542acf6d85bae71f47a144e68cd7f9e772ee
+    - 3a760bbfcc182088401cad8aee77d7cb4cc7930f
+    - ecf81a17b094b0db4d276d13a47c47c47b9fc59e
+    - 66049e6993a83678e46404e638faad37d3ba65bc
+    - df4cd773885eea56734836b2f51f2fcb1d63c813
+sources:
+- label: An acceptance walkthrough of v0.6.0
+  url: item:SPK-004
+- label: FTR-037 change
+  url: commit:df4cd773885eea56734836b2f51f2fcb1d63c813
+by: Claude
+origin: conversation
+at: 2026-11-15T20:32:39.320359443Z
+rev: df4cd773885eea56734836b2f51f2fcb1d63c813

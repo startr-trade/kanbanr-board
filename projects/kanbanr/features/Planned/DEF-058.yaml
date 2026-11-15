@@ -30,7 +30,7 @@ definition:
     kind: functional
     text: WHEN a build runs in a git worktree whose HEAD has moved since the last build THE SYSTEM SHALL stamp the binary with the new commit
     tests:
-    - name: build_in_a_worktree_stamps_the_moved_head
+    - name: build_stamp::build_in_a_worktree_stamps_the_moved_head
       kind: integration
       state: planned
   approval:
@@ -44,4 +44,4 @@ definition:
     rev: 640713cfe00438d8
     status: Planned
 created_at: 2026-11-14T07:26:51.87474608Z
-updated_at: 2026-11-14T18:06:46.971651331Z
+updated_at: 2026-11-15T03:56:04.600828112Z

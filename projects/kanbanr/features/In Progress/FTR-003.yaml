@@ -163,7 +163,7 @@ definition:
     - name: views::tests::docs_view_body_holds_no_clock_host_or_absolute_path
       kind: integration
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 589270d
   - id: R-6
     kind: functional
     text: WHEN a read names a position with `--at` (or `at=`), THE SYSTEM SHALL answer a clean position from the commit's objects with nothing checked out, and a dirty position only while the checkout is at it; IF neither holds, THEN THE SYSTEM SHALL answer nothing, exit 6 (HTTP 409), and name the position it does hold
@@ -395,4 +395,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243275136Z
-updated_at: 2026-11-15T09:25:57.901639081Z
+updated_at: 2026-11-15T09:25:58.299198401Z

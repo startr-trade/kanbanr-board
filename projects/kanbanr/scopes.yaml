@@ -2249,3 +2249,18 @@
   note: build DEF-065 per its Design (v0.7.0)
   worktree: .claude/worktrees/def-065
   claimed_at: 2026-11-15T15:18:32.735179818Z
+- id: SC-135
+  role: build
+  item: DEF-066
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: fix/DEF-066-a-position-on-a-checkout-with-line-endin
+  base: 6a973c690bb2a0909aae0b8e1f5a75e867cec7f1
+  issued_by: Venkatraman B
+  issued_at: 2026-11-15T17:54:31.620938925Z
+  expires_at: 2026-11-16T17:54:31.620938925Z
+  note: build DEF-066 per its Design (v0.7.0), stacked on FTR-003
+  worktree: .claude/worktrees/def-066
+  claimed_at: 2026-11-15T17:54:31.620938925Z

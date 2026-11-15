@@ -32,8 +32,7 @@ A design agent's scope is read-only: every board write and every commit is refus
 - **Attribution**: writes made under a scope are recorded as the person, by the agent for the item.
 - **Roles**: `design` (read-only) and `build` (the table above); the skill tells Claude to issue the
   right scope before starting a sub-agent, and to brief the agent with it.
-- **Drift**: a build scope expects its item's tasks to move; commits on the branch newer than the
-  item's last task change are reported by name (Stop hook, `git doctor`, session start).
+- **Drift**: a build scope expects its item's tasks to move; the branch's own non-merge commits newer than the item's last task change, that no line (main, the integration branch, a sprint or a release branch) already holds, are reported by name (Stop hook, `git doctor`, session start). A catch-up merge, and what it brings in, is not drift ([DEF-063](/p/kanbanr/feature/DEF-063)).
 
 ## Design
 

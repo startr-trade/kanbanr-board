@@ -63,7 +63,8 @@ definition:
       checked_rev: ab59bb4
     - name: releases::tests::the_first_release_names_the_release_files_and_the_pipeline_claude_prepares
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: local_mode::release_add_says_what_the_first_release_still_needs
       kind: integration
       state: planned
@@ -159,4 +160,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T06:57:45.630341299Z
-updated_at: 2026-11-15T07:35:42.127721354Z
+updated_at: 2026-11-15T07:48:13.782360769Z

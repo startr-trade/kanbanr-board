@@ -38,6 +38,9 @@ todo_lists:
   - key: T7
     text: "T7: Docs and changelog: docs/src/architecture/overview.md and docs/src/using/living-docs.md with the sentences in \"Monitor / CLI / skill / docs\"; the CHANGELOG line under Unreleased → Fixed; tools/docs/sync.sh (L-38). Boa…"
     state: NotStarted
+  - key: T8
+    text: "T0: FTR-003's branch taken as the base by a no-ff merge (c9a3cad), as the person decided (Q4); the build starts from there"
+    state: NotStarted
   created_at: 2026-11-15T17:53:03.303790484Z
 definition:
   statement: A position that compares each working file in its repository form, after git's to-git conversion, for the person and the two tools reading one checkout, so that a checkout with line-ending conversion reads clean where katalogr's contract says clean and both tools give it the same position and view ID
@@ -233,4 +236,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T17:19:33.854031862Z
-updated_at: 2026-11-15T17:54:31.173113628Z
+updated_at: 2026-11-15T17:54:50.130769131Z

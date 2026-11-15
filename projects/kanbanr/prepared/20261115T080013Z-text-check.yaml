@@ -1,0 +1,24 @@
+id: 20261115T080013Z-text-check
+kind: text-check
+subject:
+  item: DEF-053
+  target: doc:notes/design-review-2026-11-15-b.md
+fields:
+  outcome: confirmed
+  why: a dated review record; its findings 7-9 (web_url to git.rs, setup_questions third parameter, claude sync refreshes the README, stale warning) are what the branch built; read 15 Nov 2026 against f467f1c
+  covers:
+    text_changed_at: 2026-11-15T09:26:12+05:30
+    commits:
+    - cac7743b5710c1489516de92d72232e8d4056046
+    - 40dcaf7b25e94973b46b8c47e7ac0e96edb9fc6c
+    - 85a25f4c7e955f07485c582a8caec9a117a35d64
+    - e07f6eb9ffd235588618da03c71e7f3f16e81158
+sources:
+- label: Design review — the eight small v0.7.0 / SP-003 items (15 Nov 2026)
+  url: doc:notes/design-review-2026-11-15-b.md
+- label: DEF-053 change
+  url: commit:e07f6eb9ffd235588618da03c71e7f3f16e81158
+by: Claude
+origin: conversation
+at: 2026-11-15T08:00:13.234180003Z
+rev: e07f6eb9ffd235588618da03c71e7f3f16e81158

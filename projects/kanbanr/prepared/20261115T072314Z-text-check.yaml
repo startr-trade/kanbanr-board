@@ -1,0 +1,23 @@
+id: 20261115T072314Z-text-check
+kind: text-check
+subject:
+  item: FTR-031
+  target: item:DEF-034
+fields:
+  outcome: corrected
+  correction: FTR-031
+  covers:
+    text_changed_at: 2026-11-15T08:15:55+05:30
+    commits:
+    - e64ebd52adccd9280233237e933bf5d6b075d9e7
+    - 0ce336557152da55b16f57b7a9c4efca866582c4
+sources:
+- label: DEF-034's Configuration says one order everywhere as FTR-031 decides for milestones; FTR-031 built an --oldest-first flag for milestones, so the sentence is corrected
+- label: The Releases page lists releases in the order they were added, and a stage button has no confirmation
+  url: item:DEF-034
+- label: FTR-031 change
+  url: commit:0ce336557152da55b16f57b7a9c4efca866582c4
+by: Claude
+origin: conversation
+at: 2026-11-15T07:23:14.664232517Z
+rev: 0ce336557152da55b16f57b7a9c4efca866582c4

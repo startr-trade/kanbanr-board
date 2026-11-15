@@ -169,6 +169,10 @@ Review entry and `kanbanr check` list only the texts still left, and say Claude 
 sign-off button is offered once none is left, and what Claude settled shows collapsed as "Checked by
 Claude (N)". Signing records those settlements in the sign-off's `checked` list.
 
+## How a test run becomes evidence ([DEF-061](/p/kanbanr/feature/DEF-061))
+
+The capture hook (`kanbanr capture`, a PostToolUse hook on Bash) reads a run's output through `evidence::parse_results`, a fixed chain of readers, each owning one runner's line shape and stating its token boundary: `read_cargo` (cargo test's `test name ... ok|FAILED`), `read_pytest` (`-v` node ids with `PASSED|FAILED|ERROR`; skipped and expected failures record nothing), `read_playwright` (the list reporter's `✓|✘  n [project] › file:line:col › titles (duration)`, recorded under both `file › titles` and `titles`), then `read_marked` (lines that start with `✓`, `×`, `PASS`, `FAIL`, Vitest 5's trailing `Nms` duration dropped). A name seen twice keeps the failure. The chain is the insertion point for later runners ([MNT-007](/p/kanbanr/feature/MNT-007) adds nextest after `read_cargo` and unittest's `-v` lines before it). Each reading becomes a `kanbanr test … green|red` record at the run's commit; a test of kind `manual` is never recorded by the hook (DEF-040).
+
 ## How drift between the code and its texts is found
 
 When an item's code changes, the texts that describe it may no longer be right
@@ -507,4 +511,5 @@ flowchart TD
   [ADR-0017](/p/kanbanr/docs/file/decisions/0017-shipping-is-recorded-as-the-user-s-confi.md)).
 
 Item: [DEF-043](/p/kanbanr/feature/DEF-043). The checks are in [Process as configuration](/p/kanbanr/docs/file/design/process-as-configuration.md); the keys in [Data model](/p/kanbanr/docs/file/design/data-model.md).
+
 

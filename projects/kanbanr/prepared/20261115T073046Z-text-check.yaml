@@ -1,0 +1,26 @@
+id: 20261115T073046Z-text-check
+kind: text-check
+subject:
+  item: SPK-001
+  target: doc:notes/design-review-2026-11-15.md
+fields:
+  outcome: confirmed
+  why: the review's rows for SPK-001 and FTR-003 name the signatures the build has exactly (PositionRef, read_position, at_commit, is_clean, short, is_view_id, blob_id, views::proof, facts_version); read 15 Nov 2026 against 3bdeffb
+  covers:
+    text_changed_at: 2026-11-15T08:01:00+05:30
+    commits:
+    - 2bed6ee1027da2dfcac455b5f90d89149d9586da
+    - e9e88a2ad01d3e525db7904446721200f48e8b2b
+    - cba7c4a00fd338c8c8fff118b9d6d7d699174746
+    - 131a760c6ab578c88baed96a724fcc71917e3268
+    - c8fd413e84a301ffc09e385789c1e98b1e8e7c7e
+    - 7d442ba3bb0f107deb4315e9ae2495507fbdb6a0
+sources:
+- label: Design review — the v0.7/v0.8 wave (15 Nov 2026)
+  url: doc:notes/design-review-2026-11-15.md
+- label: SPK-001 change
+  url: commit:7d442ba3bb0f107deb4315e9ae2495507fbdb6a0
+by: Claude
+origin: conversation
+at: 2026-11-15T07:30:46.867525944Z
+rev: 7d442ba3bb0f107deb4315e9ae2495507fbdb6a0

@@ -50,6 +50,9 @@ todo_lists:
   - key: T11
     text: "P11: packs: the starter split into eight built-in packs, profile add|remove|update on a project's pack list, pack routes, removal keeps entries marked; tests profile::tests::packs_compose_with_unique_area_names, profile::tests::a_removed_pack_keeps_its_entries_and_stops_asking, local_mode::setup_proposes_packs_from_the_facts"
     state: NotStarted
+  - key: T12
+    text: "P12: every option's why, fits_when and costs in the eight built-in packs, written and reviewed (one or two sentences each); profile check warns/refuses when missing; tests profile::tests::a_built_in_option_without_reasoning_is_refused"
+    state: NotStarted
   created_at: 2026-11-14T19:41:12.783539549Z
 definition:
   statement: A project-level engineering baseline, built from a practice profile of stack and engineering questions asked at setup or at the first design that needs each, accepted by the person as a whole and changed only by accepted revisions, for the developer setting up and building a project with Claude, so that project-wide technical choices are made once, held in one place every item builds on, and never buried in one item's requirements
@@ -192,4 +195,4 @@ definition:
   - design/process-library.md
   - design/data-model.md
 created_at: 2026-11-11T12:41:49.064067778Z
-updated_at: 2026-11-15T06:41:02.785785003Z
+updated_at: 2026-11-15T06:41:03.191006619Z

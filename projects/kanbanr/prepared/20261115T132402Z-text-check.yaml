@@ -1,0 +1,25 @@
+id: 20261115T132402Z-text-check
+kind: text-check
+subject:
+  item: DEF-057
+  target: item:DEF-034
+fields:
+  outcome: corrected
+  correction: DEF-057
+  covers:
+    text_changed_at: 2026-11-15T12:53:15+05:30
+    commits:
+    - 86ecfcb0322cfe8b9a00e903838db8e892047e74
+    - e6d220189cd286121a91bf0403e3af67c857aa6a
+    - ecac64eea74abf4172b11092d544e2801f22f471
+    - 32abf4bd47f87b4c8bc39693dd5aa91d9e697251
+sources:
+- label: What exists, the Web signature and T4 cover one direct-path button; the branch has a second (release-again, labelled plan.again.button) that R-3's confirmation must also cover
+- label: The Releases page lists releases in the order they were added, and a stage button has no confirmation
+  url: item:DEF-034
+- label: DEF-057 change
+  url: commit:32abf4bd47f87b4c8bc39693dd5aa91d9e697251
+by: Claude
+origin: conversation
+at: 2026-11-15T13:24:02.547466402Z
+rev: 32abf4bd47f87b4c8bc39693dd5aa91d9e697251

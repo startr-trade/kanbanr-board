@@ -1,0 +1,22 @@
+id: 20261115T071724Z-text-check
+kind: text-check
+subject:
+  item: DEF-058
+  target: item:MNT-007
+fields:
+  outcome: confirmed
+  why: MNT-007 says nothing about build.rs or the build stamp; it re-tiers ci.yml steps after this wave, which its Design already states; the flag comes from the shared ci.yml link; read 15 Nov 2026
+  covers:
+    text_changed_at: 2026-11-15T12:39:26+05:30
+    commits:
+    - cfda59d1aa5a1a9bea216cc77dd1b90e097e7933
+    - 3d1ae29f29109abe7221a9b6f092a3005c756e5e
+sources:
+- label: Bring kanbanr's pipeline in line with the shared Rust CI practices
+  url: item:MNT-007
+- label: DEF-058 change
+  url: commit:3d1ae29f29109abe7221a9b6f092a3005c756e5e
+by: Claude
+origin: conversation
+at: 2026-11-15T07:17:24.250673832Z
+rev: 3d1ae29f29109abe7221a9b6f092a3005c756e5e

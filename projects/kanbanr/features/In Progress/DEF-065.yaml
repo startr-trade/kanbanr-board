@@ -87,7 +87,7 @@ definition:
     violates: FEAT-111/R-2
   - id: R-4
     kind: functional
-    text: WHEN a `git commit` targets a repository outside the project's checkout and its linked worktrees (a scratch repository under the temporary folder, for example), THE SYSTEM SHALL not apply the item-reference rule to it, because the commit cannot serve an item of this board
+    text: "WHEN a `git commit` targets a repository outside the project's checkout and its linked worktrees (a scratch repository under the temporary folder, for example), THE SYSTEM SHALL not apply this board's rules to it: a repository with no `.kanbanr` marker is left alone, and one with its own marker is judged by the board that marker names ([FEAT-127](/p/kanbanr/feature/FEAT-127))"
     tests:
     - name: local_mode::the_git_guard_leaves_a_scratch_repository_under_temp_alone
       kind: integration
@@ -183,4 +183,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T08:34:15.380583262Z
-updated_at: 2026-11-15T19:10:11.715719961Z
+updated_at: 2026-11-15T20:19:08.620290778Z

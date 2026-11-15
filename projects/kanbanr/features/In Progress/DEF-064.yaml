@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: Core rule and its tests. api/crates/kanbanr-core/src/origin.rs: pub fn duplicate_ratification(item: &FeatureItem) -> Option<Earlier> after duplicate_approval, as specified; api/crates/kanbanr-core/src/dispatch.rs:…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-15T15:19:37.831937107Z
   - key: T2
     text: "T2: CLI integration test. api/crates/kanbanr-cli/tests/local_mode.rs: a_second_override_at_a_ratified_revision_is_ratified_again_from_the_terminal (R-1), placed after an_override_inside_a_claude_session_records_its_or…"
     state: NotStarted
@@ -139,4 +140,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T07:49:43.365924463Z
-updated_at: 2026-11-15T15:18:31.012845725Z
+updated_at: 2026-11-15T15:19:37.831937107Z

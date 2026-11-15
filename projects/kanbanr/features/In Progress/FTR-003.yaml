@@ -88,11 +88,11 @@ definition:
     - name: position::tests::text_roundtrip
       kind: unit
       state: green
-      checked_rev: 589270d
+      checked_rev: 1138833941f4
     - name: position::tests::bad_text_is_error
       kind: unit
       state: green
-      checked_rev: 589270d
+      checked_rev: 1138833941f4
     - name: local_mode::cli_view_refuses_a_bad_at_text_with_exit_2
       kind: integration
       state: green
@@ -104,42 +104,42 @@ definition:
     - name: position::tests::hash_matches_spec_vector
       kind: unit
       state: green
-      checked_rev: 589270d
+      checked_rev: 1138833941f4
     - name: position::tests::edit_changes_hash
       kind: integration
       state: green
-      checked_rev: 589270d
+      checked_rev: 1138833941f4
     - name: position::tests::staging_alone_changes_nothing
       kind: integration
       state: green
-      checked_rev: 589270d
+      checked_rev: 1138833941f4
     - name: position::tests::untracked_counts_ignored_does_not
       kind: integration
       state: green
-      checked_rev: 589270d
+      checked_rev: 1138833941f4
     - name: position::tests::deleted_uses_dash
       kind: integration
       state: green
-      checked_rev: 589270d
+      checked_rev: 1138833941f4
     - name: position::tests::revert_to_head_is_clean
       kind: integration
       state: green
-      checked_rev: 589270d
+      checked_rev: 1138833941f4
     - name: position::tests::mode_change_does_not_count
       kind: integration
       state: green
-      checked_rev: 589270d
+      checked_rev: 1138833941f4
     - name: position::tests::unborn_head_has_no_commit
       kind: integration
       state: green
-      checked_rev: 589270d
+      checked_rev: 1138833941f4
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL compute, for every case of the shared file `fixtures/contract/position-v1.json`, exactly its expected position text, and the file SHALL stay plain data identical to katalogr's copy
     tests:
     - name: position::tests::shared_file_cases_match
       kind: integration
-      state: red
+      state: green
       checked_rev: 1138833941f4
     - name: position::tests::shared_file_covers_required_cases
       kind: unit
@@ -152,7 +152,7 @@ definition:
     - name: position::tests::view_id_matches_the_shared_vector
       kind: unit
       state: green
-      checked_rev: 589270d
+      checked_rev: 1138833941f4
     - name: views::tests::id_changes_with_position_question_and_facts
       kind: integration
       state: green
@@ -564,4 +564,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243275136Z
-updated_at: 2026-11-15T17:58:28.460371904Z
+updated_at: 2026-11-15T18:03:05.240705085Z

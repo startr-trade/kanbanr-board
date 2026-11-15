@@ -1,0 +1,22 @@
+id: 20261115T203228Z-text-check
+kind: text-check
+subject:
+  item: FTR-037
+  target: item:FTR-035
+fields:
+  outcome: corrected
+  correction: FTR-037
+  covers:
+    text_changed_at: 2026-11-15T18:52:09+05:30
+    commits:
+    - 50a655fcaa522ad1f2c401cfa43a14b13f42bb95
+sources:
+- label: Under claude -p the harness answers a question in text as the next user message; the PreToolUse updatedInput hook is kept only for a host that offers the tool
+- label: Decisions taken in the conversation, through a one-time pass
+  url: item:FTR-035
+- label: FTR-037 change
+  url: commit:50a655fcaa522ad1f2c401cfa43a14b13f42bb95
+by: Claude
+origin: conversation
+at: 2026-11-15T20:32:28.926798173Z
+rev: 50a655fcaa522ad1f2c401cfa43a14b13f42bb95

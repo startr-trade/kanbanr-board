@@ -1,0 +1,23 @@
+id: 20261115T132357Z-text-check
+kind: text-check
+subject:
+  item: DEF-057
+  target: item:DEF-056
+fields:
+  outcome: confirmed
+  why: Its 'already clicked' sentence, Decided paragraph and Affects docs row point at DEF-057's button, now built; nothing to offer when release_prepare.writes_nothing(), as its Monitor line says
+  covers:
+    text_changed_at: 2026-11-15T14:58:31+05:30
+    commits:
+    - 86ecfcb0322cfe8b9a00e903838db8e892047e74
+    - e6d220189cd286121a91bf0403e3af67c857aa6a
+    - 32abf4bd47f87b4c8bc39693dd5aa91d9e697251
+sources:
+- label: "Claude doesn't prepare a project's first release: release files, the pipeline and override checks"
+  url: item:DEF-056
+- label: DEF-057 change
+  url: commit:32abf4bd47f87b4c8bc39693dd5aa91d9e697251
+by: Claude
+origin: conversation
+at: 2026-11-15T13:23:57.198220997Z
+rev: 32abf4bd47f87b4c8bc39693dd5aa91d9e697251

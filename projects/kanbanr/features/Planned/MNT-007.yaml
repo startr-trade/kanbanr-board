@@ -148,8 +148,58 @@ definition:
     - name: test_ci_local.ImageBuild.test_the_dockerfile_declares_the_refresh_before_its_package_layer
       kind: unit
       state: green
+  approval:
+    by: Venkatraman B
+    at: 2026-11-15T02:46:51.505105171Z
+    rev: 439c7a8ab9e4bf02
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: a47fc2683bd50e50
+      requirements/R-1/tests/test_ci_local.WorkflowsAreClassified.test_ci_local_every_step_is_classified_and_every_vars_value_has_a_local_stand_in: 42570ba5259d6ec1
+      requirements/R-2: dd3c69e257129d3e
+      requirements/R-2/tests/test_pipeline_practices.BuildEnvironment.test_every_compiling_job_sets_the_ci_build_environment: b273e13c262401fb
+      requirements/R-2/tests/test_pipeline_practices.Timeouts.test_every_job_has_a_timeout_and_compiling_jobs_get_sixty_minutes: 9146e3a8802d45cb
+      requirements/R-3: 8a63ad9d590d72d8
+      requirements/R-3/tests/test_pipeline_practices.Cache.test_rust_cache_saves_only_from_main_under_a_shared_key: f70b37ef0085ac57
+      requirements/R-4: 5588f93ae7e77611
+      "requirements/R-4/tests/evidence::tests::cargo_test_integration_and_unittest_output_are_read_as_the_boards_test_names": 52e0b3a9273ccec3
+      "requirements/R-4/tests/evidence::tests::nextest_output_is_read_as_the_boards_test_names": a98a492faa5bf2d5
+      "requirements/R-4/tests/local_mode::capture_records_results_from_a_nextest_run": ceeda9320a91e997
+      requirements/R-4/tests/test_pipeline_practices.Tests.test_ci_make_test_and_make_ci_run_the_one_test_script: efb2b876955a8277
+      requirements/R-5: f3344638f67abb5d
+      requirements/R-5/tests/test_ci_local.HeavySteps.test_heavy_steps_run_plainly_without_flock_or_systemd_run: 4a6b9302d1f627b7
+      requirements/R-5/tests/test_ci_local.HeavySteps.test_heavy_steps_take_the_lock_and_the_memory_cap_when_the_tools_exist: e6b5bc804406482c
+      requirements/R-6: c0dbd47828f11de3
+      requirements/R-6/tests/test_pipeline_practices.Tiers.test_ci_yml_holds_no_dependency_only_proof: d4df714e68bb9be7
+      requirements/R-6/tests/test_pipeline_practices.Tiers.test_dependency_proofs_run_on_dependency_changes_nightly_on_demand_and_at_release: 952545b4d95faa26
+      requirements/R-7: db43a393b1b77ff8
+      requirements/R-7/tests/test_pipeline_practices.Toolchain.test_every_workflow_and_the_dockerfile_name_the_pinned_toolchain: 628e2b85ee16ecde
+      requirements/R-8: 153c451dc4334be0
+      "requirements/R-8/tests/atomic::tests::a_symlinked_target_is_resolved_without_a_verbatim_prefix": cf7da3d0c9732c0e
+      "requirements/R-8/tests/git::tests::a_path_inside_the_workdir_is_relative_and_slash_joined_without_a_verbatim_prefix": 7bb06580cbabd68c
+      requirements/R-8/tests/test_pipeline_practices.Portability.test_unix_only_apis_are_behind_cfg_unix: dc862e716e8161d6
+      "requirements/R-8/tests/yaml::tests::a_path_with_backslashes_round_trips": 3d7eca1bcb02e2ce
+      requirements/R-9: 153d0c2089a3eacc
+      requirements/R-9/tests/test_ci_local.ImageBuild.test_the_dockerfile_declares_the_refresh_before_its_package_layer: c7afa85fcdea54c2
+      requirements/R-9/tests/test_pipeline_practices.Release.test_the_release_has_its_own_concurrency_group_and_a_layer_cache: 03429b114ec8c04e
+      statement: 58793d0b5acd02e5
+      zachman/how: f64ccc102be76301
+      zachman/what: 8850b140ab46bbda
+      zachman/when: b0984d355c3a17d8
+      zachman/where: c366f8150c2f5c4d
+      zachman/who: 00b73cfa29ad8a26
+      zachman/why: 6d1b6ef5b87e9fe5
+    origin: monitor
+  approvals:
+  - at: 2026-11-15T02:46:51.505105171Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 439c7a8ab9e4bf02
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/pipeline.md
   - design/overview.md
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-15T02:30:58.81653804Z
+updated_at: 2026-11-15T02:46:51.505105171Z

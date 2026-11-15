@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/config.rs, git.rs, claude.rs: CodeRepository and ProjectConfig.repository as in Schema; CodeRepository::name, ::web; git::web_url (moved from claude.rs, which calls it) and git::remote_url.…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-15T07:12:20.476665359Z
   - key: T2
     text: "T2: api/crates/kanbanr-core/src/boardreadme.rs: render writes the block in Data formats item 1–5; stale. Tests, written first and seen failing: boardreadme::tests::readme_leads_with_the_project_and_links_its_repository (R…"
     state: NotStarted
@@ -131,4 +132,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T06:53:25.306344267Z
-updated_at: 2026-11-15T07:11:23.462280458Z
+updated_at: 2026-11-15T07:12:20.476665359Z

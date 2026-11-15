@@ -66,16 +66,20 @@ definition:
       state: planned
     - name: writer::tests::newer_compares_versions_then_commit_ancestry
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: writer::tests::stamping_only_moves_the_record_forward
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: writer::tests::writer_yaml_round_trips_and_keeps_unknown_fields
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: writer::tests::descends_reads_the_code_repository
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: local_mode::a_board_write_stamps_the_writer
       kind: integration
       state: planned
@@ -105,4 +109,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-13T09:06:34.247149379Z
-updated_at: 2026-11-15T02:52:21.099953341Z
+updated_at: 2026-11-15T02:52:57.052939895Z

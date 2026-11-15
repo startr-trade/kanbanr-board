@@ -1,0 +1,28 @@
+id: 20261115T102233Z-text-check
+kind: text-check
+subject:
+  item: FTR-003
+  target: doc:notes/design-review-2026-11-15.md
+fields:
+  outcome: corrected
+  correction: FTR-003
+  covers:
+    text_changed_at: 2026-11-15T08:01:00+05:30
+    commits:
+    - 2a52c13ce7d9aca26b01660e41cf886c995f6a23
+    - 5b10b2d7abb83f9c61bfa7b21d161023a8845370
+    - 8c723015fea4eaab4a8edce4599628f28c5feb09
+    - 7bd507dd5fe49a1da499d7b14e2fcd3d7b686b6a
+    - efea05da399321137d80f4ee96cac93517619816
+    - 001ef3551a369e50618a80aea6c91dc71f20e3ac
+    - 3e2641b7c0005285ffbb811349107d4c31169efa
+sources:
+- label: its build order (FTR-005 T1 before FTR-003; docs/guide after MNT-002) and the project_facts sentence proved wrong when FTR-003 built first; a dated addendum is added
+- label: Design review — the v0.7/v0.8 wave (15 Nov 2026)
+  url: doc:notes/design-review-2026-11-15.md
+- label: FTR-003 change
+  url: commit:3e2641b7c0005285ffbb811349107d4c31169efa
+by: Claude
+origin: conversation
+at: 2026-11-15T10:22:33.224167768Z
+rev: 3e2641b7c0005285ffbb811349107d4c31169efa

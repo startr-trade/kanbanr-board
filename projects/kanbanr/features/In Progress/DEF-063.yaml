@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/coderepo.rs: add pub fn local_branches(root: &Path) -> Result<BTreeMap<String, String>> (one for-each-ref --format=%(refname:short) %(objectname) refs/heads, parsed with rsplit_once(' ') as…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-15T06:55:03.39778364Z
   - key: T2
     text: "T2: api/crates/kanbanr-core/src/gitmodel.rs: add pub fn main_of(config: &ProjectConfig, repo: &Path) -> String and pub fn line_branches(config: &ProjectConfig, main: &str, branches: &BTreeMap<String, String>) -> Vec<Strin…"
     state: NotStarted
@@ -149,4 +150,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T18:55:11.869057951Z
-updated_at: 2026-11-15T06:53:35.469792362Z
+updated_at: 2026-11-15T06:55:03.39778364Z

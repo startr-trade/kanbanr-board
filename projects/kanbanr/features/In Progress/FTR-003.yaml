@@ -137,7 +137,8 @@ definition:
       checked_rev: 1138833941f4
     - name: views::tests::id_changes_with_position_question_and_facts
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: views::tests::facts_cover_board_commit_and_facts_record_not_the_binary
       kind: unit
       state: planned
@@ -216,7 +217,8 @@ definition:
     tests:
     - name: position::tests::read_position_10k_files_within_budget
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: position::tests::view_id_under_100_microseconds
       kind: integration
       state: planned
@@ -374,4 +376,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243275136Z
-updated_at: 2026-11-15T07:50:43.562591384Z
+updated_at: 2026-11-15T08:03:05.188585174Z

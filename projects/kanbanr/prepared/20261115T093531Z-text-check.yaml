@@ -1,0 +1,21 @@
+id: 20261115T093531Z-text-check
+kind: text-check
+subject:
+  item: DEF-056
+  target: item:FTR-037
+fields:
+  outcome: confirmed
+  why: W2b (the BoardClaim extension for DEF-056's walkthrough test) is still planned and right; the branch adds no runbook step itself; read 15 Nov 2026
+  covers:
+    text_changed_at: 2026-11-15T13:43:07+05:30
+    commits:
+    - 106b9a8e75f2a6f53c09e77c05ca9e907259dcfd
+sources:
+- label: "Walkthroughs that run themselves: the guide's runs driven headlessly, decisions taken on the scratch board by a scripted person, every question and board claim captured"
+  url: item:FTR-037
+- label: DEF-056 change
+  url: commit:106b9a8e75f2a6f53c09e77c05ca9e907259dcfd
+by: Claude
+origin: conversation
+at: 2026-11-15T09:35:31.625464897Z
+rev: 106b9a8e75f2a6f53c09e77c05ca9e907259dcfd

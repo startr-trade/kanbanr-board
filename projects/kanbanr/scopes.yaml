@@ -2219,3 +2219,18 @@
   note: "v0.7.0 wave 2: built on the branch it depends on (DEF-053 / DEF-049), which merges first"
   worktree: .claude/worktrees/def-057
   claimed_at: 2026-11-15T10:24:49.13916024Z
+- id: SC-133
+  role: build
+  item: DEF-064
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: fix/DEF-064-ratifying-an-override-at-an-already-rati
+  base: 6a973c690bb2a0909aae0b8e1f5a75e867cec7f1
+  issued_by: Venkatraman B
+  issued_at: 2026-11-15T15:18:31.399705509Z
+  expires_at: 2026-11-16T15:18:31.399705509Z
+  note: build DEF-064 per its Design (v0.7.0)
+  worktree: .claude/worktrees/def-064
+  claimed_at: 2026-11-15T15:18:31.399705509Z

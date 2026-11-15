@@ -207,6 +207,11 @@ A manual test says a person checked something, so kanbanr keeps who did it besid
   kind, [FTR-034](/p/kanbanr/feature/FTR-034)), which the person confirms on the Review page.
 - **What waits.** `GET /projects/{p}/manual-tests` lists every manual test not green on an item outside a
   no-op status, live work first, with its requirement and the newest kept result.
+- **A walkthrough test is not a manual one** ([FTR-037](/p/kanbanr/feature/FTR-037)). A test of kind
+  `walkthrough` is proved by a walkthrough run: automated evidence in check, drift and the retro, but its
+  name is a sentence, not a symbol in the repository, so the stale-test sweep does not search for it.
+  `kanbanr check` says "proved by a walkthrough run: kanbanr walkthrough run <runbook doc>" for one not
+  yet green. The run's checks reach this board as prepared `manual-test` records in one batch.
 
 ## Prepared records
 
@@ -244,6 +249,12 @@ no gate, no readiness and no verdict record. Why it is built this way:
   `superseded` (a newer open record has the same kind and subject), `stale` (the decision no longer
   waits, or moved on since it was prepared) or `unknown_kind`. Reading writes nothing
   ([ADR-0005](/p/kanbanr/docs/file/decisions/0005-reading-a-board-never-rewrites-it.md)). A stale record offers no button.
+- **A batch** ([FTR-037](/p/kanbanr/feature/FTR-037)). `batch: Option<String>` names the batch a record was
+  prepared in: a walkthrough run prepares its checks as `manual-test` records in one batch named for the
+  run. `POST /projects/{p}/prepared/batch/{batch}/confirm` expands every open record of the batch into
+  its verdict's route in one commit; `…/reject` keeps a rejection for each. The listing returns `batch`
+  on each record. No slash or whitespace in a batch name, at most 200 characters; absent for a record
+  prepared alone.
 - **Old boards load unchanged.** The folder is absent until something is prepared. Every record and
   answer keeps keys it does not know through `extra`.
 
@@ -317,3 +328,4 @@ Nothing here is a board file: a position and a view are computed on every read a
 - **`ViewAnswer { schema: 1, view_format: 1, view_id?, exact, positions: [PositionRef], query: { op, args }, mermaid, graph: { edges, nodes, shown, title, total }, warnings? }`** (`views.rs`): katalogr's `ViewAnswer` shape, so one renderer draws both. Field order is the wire order and no `serde_json::Value` is in it, so `answer_bytes` (compact JSON) is byte-identical for two exact answers to one question at one position and board commit. `view_id` is present only when `exact` is true; `warnings` is omitted when empty. Nodes are `folder` or `doc` with `path`, `blob`, `bytes`, `diagrams`; edges are `holds`. The query carries every argument that changes the answer (`max-nodes`, `root`), defaults included, so they normalise into the ID.
 - **The view ID** (CD-3): `v1-` plus the first 32 hex of the SHA-256 of the key-sorted compact JSON `{"facts": F, "positions": [...sorted by repo], "query": {"args": {...}, "op": ...}, "view_format": 1}`. **F** is kanbanr's facts part: the SHA-256 hex of `<board HEAD commit or "none">\0<facts revision>`, where the facts revision is `Facts::content_rev()` of [FTR-005](/p/kanbanr/feature/FTR-005)'s `projects/<id>/facts.yaml` and `""` while that record does not exist. The binary's version, the OpenAPI version and the schema number never enter, so an upgrade that changes nothing keeps the ID.
 - **The refusal.** `CoreError::PositionUnavailable { wanted, available: [PositionRef] }` (HTTP 409, exit 6): `available` lists the position(s) the checkout holds, empty from a daemon with no repository. With `--json` the CLI prints katalogr's shape `{"error":"position-unavailable","wanted":…,"available":[…]}`.
+

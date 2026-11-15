@@ -1,0 +1,22 @@
+id: 20261115T201855Z-text-check
+kind: text-check
+subject:
+  item: DEF-056
+  target: item:FEAT-113
+fields:
+  outcome: confirmed
+  why: "Since its last settlement DEF-056 changed only a test (2f5aa36, local_mode.rs: the DEF-043 origin test overrides a blocked move); no shipped behaviour or text changed"
+  covers:
+    text_changed_at: 2026-10-21T17:50:39+05:30
+    commits:
+    - ab59bb4e0dd6e3b36c310062ed3d33da71fc63f7
+    - 2f5aa364e8bb5874b2dc8ceaae96a7a79de2127d
+sources:
+- label: "Declarable gates: entry criteria per status, enforced block or warn"
+  url: item:FEAT-113
+- label: DEF-056 change
+  url: commit:2f5aa364e8bb5874b2dc8ceaae96a7a79de2127d
+by: Claude
+origin: conversation
+at: 2026-11-15T20:18:55.528895694Z
+rev: 2f5aa364e8bb5874b2dc8ceaae96a7a79de2127d

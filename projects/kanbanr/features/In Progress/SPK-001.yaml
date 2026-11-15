@@ -110,7 +110,8 @@ definition:
       checked_rev: 131a760
     - name: position::tests::tree_at_lists_the_position_not_the_disk
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 131a760
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL compute the view ID of chain decision CD-3 (`v1-` plus the first 32 hex of the SHA-256 of the compact, key-sorted JSON `{"facts","positions","query":{"args","op"},"view_format":1}`) byte-identical to katalogr's for the same inputs, as the shared vector `v1-096ec1a42f3e9b74ae0f0348152caeb2` shows
@@ -267,4 +268,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243235058Z
-updated_at: 2026-11-15T07:04:21.308764645Z
+updated_at: 2026-11-15T07:04:22.00394406Z

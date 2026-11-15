@@ -45,6 +45,9 @@ todo_lists:
   - key: T9
     text: "T9: Skill, docs, changelog: skill/kanbanr/SKILL.md (\"Positions and views\" in the command reference), docs/guide/reference/cli.md, docs/guide/reference/http-api.md, docs/guide/architecture/overview.md, docs/guide/project/s…"
     state: NotStarted
+  - key: T10
+    text: "T0: SPK-001's position and views modules taken as the base by a no-ff merge (de1e02f); the build starts from there"
+    state: NotStarted
   created_at: 2026-11-14T19:40:11.305027196Z
 definition:
   statement: A position (a commit plus a hash of uncommitted changes) and a view ID that kanbanr computes byte-identically with katalogr, for the person and the two tools so that a view answered by either can be compared, repeated and trusted at any position
@@ -370,4 +373,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243275136Z
-updated_at: 2026-11-15T07:31:45.639608663Z
+updated_at: 2026-11-15T07:50:42.99094928Z

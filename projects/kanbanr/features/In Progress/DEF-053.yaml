@@ -136,6 +136,40 @@ definition:
     spec_rev: 6e3ce556fb81beb6
     status: Planned
     origin: monitor
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-15T15:14:34.971733189Z
+    rev: 429c6150f3cf81cc
+    parts:
+      goals/G-4: ca6587b09b8ed8a7
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 5bb2a193bbb7cfed
+      "requirements/R-1/tests/boardreadme::tests::readme_leads_with_the_project_and_links_its_repository": b938769211e5a8eb
+      requirements/R-2: 5d72b8e793bd5ad4
+      "requirements/R-2/tests/local_mode::setup_records_the_code_folders_remote_as_the_repository": da35502d43249df9
+      requirements/R-3: 0d45f224d8751ef6
+      "requirements/R-3/tests/doctor::tests::doctor_names_a_project_with_no_repository": 950e31d44f6694f1
+      statement: 352cfc1b6778671d
+      zachman/how: 5eb47cfeac7f9198
+      zachman/what: f847d86cb25ce52d
+      zachman/when: 368ff02421d819bf
+      zachman/where: 4458bb3215d17ec0
+      zachman/who: 019ccddc05a637f0
+      zachman/why: 66c6077712bde49b
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: item:DOC-001
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T08:00:15.480364691Z
+      rev: cac7743b5710c1489516de92d72232e8d4056046
+      text_changed_at: 2026-11-14T17:09:54+05:30
+      why: no statement touches the change; the flag comes from DEF-053's Why naming the walkthrough; read 15 Nov 2026 against f467f1c
+      prepared: 20261115T080015Z-text-check
+    branch_heads:
+      fix/DEF-053-a-board-s-readme-names-kanbanr-not-the-p: f467f1c014b38f96fb2f1463d1e6f646e6599158
   affects_docs:
   - design/data-model.md
 history:
@@ -143,4 +177,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T06:53:25.306344267Z
-updated_at: 2026-11-15T08:21:08.573501018Z
+updated_at: 2026-11-15T15:14:34.972459375Z

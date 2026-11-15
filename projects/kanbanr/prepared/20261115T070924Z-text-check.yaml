@@ -1,0 +1,24 @@
+id: 20261115T070924Z-text-check
+kind: text-check
+subject:
+  item: DEF-061
+  target: item:DEF-040
+fields:
+  outcome: confirmed
+  why: DEF-040 describes plan_capture skipping manual tests and the guard on manual results; DEF-061 changes parse_results into a reader chain and leaves plan_capture and the manual rule untouched; read 15 Nov 2026 against fb5697b
+  covers:
+    text_changed_at: 2026-11-15T12:26:41+05:30
+    commits:
+    - f9b329aaaa69fb758654d3458af2f1fdcd9b3118
+    - fd386470a1263979fa55c11e1bbdb12b95bfc335
+    - 7a31bb4c80115cbfc28a550fd4c97de696711c0f
+    - 7b1677367c49835a9e4110149e14fdf8c39bca2c
+sources:
+- label: A manual test result can be recorded only from the terminal
+  url: item:DEF-040
+- label: DEF-061 change
+  url: commit:7b1677367c49835a9e4110149e14fdf8c39bca2c
+by: Claude
+origin: conversation
+at: 2026-11-15T07:09:24.475092009Z
+rev: 7b1677367c49835a9e4110149e14fdf8c39bca2c

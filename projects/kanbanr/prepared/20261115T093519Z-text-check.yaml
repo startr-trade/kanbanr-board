@@ -1,0 +1,23 @@
+id: 20261115T093519Z-text-check
+kind: text-check
+subject:
+  item: DEF-056
+  target: doc:design/process-as-configuration.md
+fields:
+  outcome: confirmed
+  why: its Override bullets are scoped to a blocked move and stay true; the doc is silent on an unneeded reason, so the rule is added at docs-folded, nothing corrected; read 15 Nov 2026 against 813093e
+  covers:
+    text_changed_at: 2026-11-13T17:13:51+05:30
+    commits:
+    - ab59bb4e0dd6e3b36c310062ed3d33da71fc63f7
+    - 11b7c16a7e8a843fc888f86d3a3812e972c60168
+    - 106b9a8e75f2a6f53c09e77c05ca9e907259dcfd
+sources:
+- label: "Process is configuration: declarable guardrails on workflow transitions"
+  url: doc:design/process-as-configuration.md
+- label: DEF-056 change
+  url: commit:106b9a8e75f2a6f53c09e77c05ca9e907259dcfd
+by: Claude
+origin: conversation
+at: 2026-11-15T09:35:19.558861354Z
+rev: 106b9a8e75f2a6f53c09e77c05ca9e907259dcfd

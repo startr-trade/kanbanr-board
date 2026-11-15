@@ -1,0 +1,24 @@
+id: 20261115T071815Z-text-check
+kind: text-check
+subject:
+  item: DEF-063
+  target: item:FEAT-214
+fields:
+  outcome: corrected
+  correction: DEF-063
+  covers:
+    text_changed_at: 2026-11-15T00:53:54+05:30
+    commits:
+    - f30adfc3b4cf2bd3ee6a3092897b579f9cc94b64
+    - 1a2953638f5de991fb9db03ecaeaa289b96facc1
+    - c42d25f02cf13499056bc17e0c0c9c731fb75eed
+sources:
+- label: FEAT-214's drift rule, commits_since signature, formats comment and Drift section describe the old count; corrected to work_since and the line-branch exclusion
+- label: "Agent scopes: what a sub-agent may do, enforced by kanbanr"
+  url: item:FEAT-214
+- label: DEF-063 change
+  url: commit:c42d25f02cf13499056bc17e0c0c9c731fb75eed
+by: Claude
+origin: conversation
+at: 2026-11-15T07:18:15.292085586Z
+rev: c42d25f02cf13499056bc17e0c0c9c731fb75eed

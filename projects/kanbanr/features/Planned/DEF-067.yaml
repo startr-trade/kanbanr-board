@@ -79,5 +79,37 @@ definition:
     - name: local_mode::setup_commits_its_marker_in_a_repository_with_history
       kind: integration
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-15T18:31:20.539723361Z
+    rev: 16cadd0a73ff0067
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: bd5c7382cc49ce84
+      "requirements/R-1/tests/coderepo::tests::setup_is_pending_until_the_marker_is_committed": 41772616be71d715
+      "requirements/R-1/tests/local_mode::setup_commits_its_marker_in_a_repository_with_history": 88b7d99b9a98f665
+      "requirements/R-1/tests/scm::tests::the_setup_commit_lands_on_the_default_branch_once": 2436b00b99125a7a
+      requirements/R-2: 9b2c46ff4669b818
+      "requirements/R-2/tests/local_mode::setup_commits_its_marker_in_a_repository_with_history": 88b7d99b9a98f665
+      "requirements/R-2/tests/scm::tests::the_setup_window_takes_only_the_setup_files": e023bdb634de346b
+      requirements/R-3: beacb76149f9a397
+      "requirements/R-3/tests/local_mode::setup_commits_its_marker_in_a_repository_with_history": 88b7d99b9a98f665
+      "requirements/R-3/tests/scm::tests::the_setup_commit_lands_on_the_default_branch_once": 2436b00b99125a7a
+      statement: c2ed83d170cabcd3
+      zachman/how: cc242f00a6428832
+      zachman/what: 0732a4b638a78ab5
+      zachman/when: 932b31a35333948d
+      zachman/where: 73d36563f8da46b0
+      zachman/who: ad6206b4691f8270
+      zachman/why: 7e550ad89ca1c193
+    origin: monitor
+  approvals:
+  - at: 2026-11-15T18:31:20.539723361Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 16cadd0a73ff0067
+    status: Planned
+    origin: monitor
 created_at: 2026-11-15T17:58:22.954235269Z
-updated_at: 2026-11-15T18:28:20.261821102Z
+updated_at: 2026-11-15T18:31:20.539723361Z

@@ -184,8 +184,39 @@ definition:
       state: planned
   approval:
     by: Venkatraman B
-    at: 2026-11-13T15:00:18.227853102Z
-    rev: 41fc91f78029cf99
+    at: 2026-11-15T02:45:52.086543024Z
+    rev: 9d32c7562f5fbe69
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: e5a73b3116d44b49
+      "requirements/R-1/tests/manual: setup.log names the sprint/SP-002 tip as kanbanr --version's commit, and a run session's which kanbanr and loaded skill are the v0.6.0 ones": 42b4d853b8434683
+      "requirements/R-1/tests/manual: the public board gained no commit from the runs and no push between the guard before the first run and the guard after the last": 6fdbff0694b10f57
+      "requirements/R-1/tests/manual: ~/.local/bin/kanbanr and ~/.claude/skills/kanbanr have the same checksums before the first run and after the last": 3ce55d0f46f38b6c
+      requirements/R-2: 09597644cc51755e
+      "requirements/R-2/tests/manual: each run's fetched remote refs hold the cut release's tag, and its board shows the release shipped and the sprint closed": 6bdfd1eda6cceb4b
+      "requirements/R-2/tests/manual: sha256sum -c over each run's manifest passes, and the manifest lists the transcripts, the board's history, the notes, the remote refs and the CI results": 486986de2f7176e7
+      "requirements/R-2/tests/manual: the kanbanr repository and the public board gained no push during the runs": 8f67ee4f747552f3
+      requirements/R-3: c16384a7a2ed8f47
+      "requirements/R-3/tests/manual: every approval, sign-off, ADR decision, promotion, CI result and cut on each run's board has one decisions.tsv row, and no row lacks a source line in the raw captures": e22d85019db291e8
+      requirements/R-4: 2d0e49bf8beb4b77
+      "requirements/R-4/tests/manual: a second run of derive.py over the kept captures reproduces metrics.md and decisions.tsv byte for byte": 75a947a70d9b3000
+      requirements/R-5: 39efccd77d5ccaad
+      "requirements/R-5/tests/manual: a privacy read of the report finds no person's name, account name, repository name, remote server's name, quotation or home path": 30235e5a99ce5735
+      "requirements/R-5/tests/manual: notes/developer-path-togaf-vs-agile.md has every section of the outline, its Limits section names the learning effect and the global rules' checksum, and each finding cites its run, metric or decisions row": c5e0a5f84e22c1d6
+      requirements/R-6: 294184b2b6cf505f
+      "requirements/R-6/tests/manual: every finding the report marks as a defect links an item on the board or gives the reason it was not filed": df079f35e4baace4
+      requirements/R-7: f25c7556da638530
+      "requirements/R-7/tests/manual: a recommended default has a drafted item or DOC-007 edit planned into the next open release, with the person's approval sought, linked from the report": 2a9811f1feb3d1e7
+      statement: 4cced95171f37188
+      zachman/how: aee8d3fc39c92f5f
+      zachman/what: b9624cf1e711ee99
+      zachman/when: c3ee112d63baf675
+      zachman/where: 152e7d5d2806325e
+      zachman/who: 3040913a28631e79
+      zachman/why: dd983a6af4719edc
+    origin: monitor
   approvals:
   - at: 2026-11-09T13:16:55.823909263Z
     by: Venkatraman B
@@ -197,6 +228,12 @@ definition:
     verdict: approved
     rev: 41fc91f78029cf99
     status: In Progress
+  - at: 2026-11-15T02:45:52.086543024Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 9d32c7562f5fbe69
+    status: In Progress
+    origin: monitor
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -218,4 +255,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-05T16:29:53.887332902Z
-updated_at: 2026-11-15T02:31:31.169755165Z
+updated_at: 2026-11-15T02:45:52.086543024Z

@@ -401,6 +401,97 @@ definition:
     spec_rev: da034a29a871e5d6
     status: Planned
     origin: monitor
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-15T15:15:05.120275627Z
+    rev: 1c6baeffdd6afb66
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-4: ca6587b09b8ed8a7
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: 5cc78643bfc14d19
+      "requirements/R-1/tests/local_mode::cli_view_refuses_a_bad_at_text_with_exit_2": 12cf77de1ed6ec67
+      "requirements/R-1/tests/position::tests::bad_text_is_error": 6cb5d7dcfd00c598
+      "requirements/R-1/tests/position::tests::text_roundtrip": dbd76f7578918814
+      requirements/R-10: 674e5150eb503f62
+      "requirements/R-10/tests/position::tests::read_position_10k_files_within_budget": 0136d4c9a59ed5f8
+      "requirements/R-10/tests/position::tests::view_id_under_100_microseconds": cb87979e0bdde125
+      requirements/R-11: a2fe0ac122017de2
+      "requirements/R-11/tests/server::contract_matches_openapi": 9b9c44a5b2234c1d
+      requirements/R-2: 6e253823fc1769ca
+      "requirements/R-2/tests/position::tests::deleted_uses_dash": a29f03142a4c7376
+      "requirements/R-2/tests/position::tests::edit_changes_hash": da12312cc6c02192
+      "requirements/R-2/tests/position::tests::hash_matches_spec_vector": 412edda714d3a119
+      "requirements/R-2/tests/position::tests::mode_change_does_not_count": 9a46c7dff1e3a3c1
+      "requirements/R-2/tests/position::tests::revert_to_head_is_clean": 0f5651ea7ce2ee19
+      "requirements/R-2/tests/position::tests::staging_alone_changes_nothing": 79797c30caaaba0c
+      "requirements/R-2/tests/position::tests::unborn_head_has_no_commit": e5f21d40798ed35b
+      "requirements/R-2/tests/position::tests::untracked_counts_ignored_does_not": a7670b2ec1f2ff40
+      requirements/R-3: 3fc23b6962ac81e0
+      "requirements/R-3/tests/position::tests::shared_file_cases_match": 8adc8b96d7e24879
+      "requirements/R-3/tests/position::tests::shared_file_covers_required_cases": 4d66262f789c5b68
+      requirements/R-4: b3c988ab0c06062b
+      "requirements/R-4/tests/position::tests::view_id_matches_the_shared_vector": b40e2bbabe765862
+      "requirements/R-4/tests/views::tests::facts_cover_board_commit_and_facts_record_not_the_binary": aad05c7a795ca352
+      "requirements/R-4/tests/views::tests::id_changes_with_position_question_and_facts": ccb1df926c2b06a7
+      requirements/R-5: 292bc39439e0b5ca
+      "requirements/R-5/tests/views::tests::docs_view_body_holds_no_clock_host_or_absolute_path": eed136f2e883d2ef
+      "requirements/R-5/tests/views::tests::docs_view_repeats_byte_for_byte": 65a75a1c4d9fb7b6
+      requirements/R-6: a29284e4170d0b57
+      "requirements/R-6/tests/local_mode::cli_view_at_an_unknown_position_exits_6": ac5ac1fb738b1de8
+      "requirements/R-6/tests/views::tests::at_a_clean_commit_answers_from_objects": 80f4182869cc9413
+      "requirements/R-6/tests/views::tests::at_an_unavailable_position_lists_the_live_one": 51a09b7212319a8e
+      "requirements/R-6/tests/views::tests::at_the_live_dirty_position_answers": 7eb7759a4a856a9d
+      requirements/R-7: fd612414d7032838
+      "requirements/R-7/tests/views::tests::a_file_changed_during_the_read_gives_no_id": 206ab8f9092517cd
+      "requirements/R-7/tests/views::tests::id_only_when_exact": 0ae3e522904a9b2b
+      requirements/R-8: 688a59155276b7aa
+      "requirements/R-8/tests/local_mode::cli_position_and_view_docs_repeat_at_main_a_branch_and_uncommitted": bfe6f5e78097193f
+      "requirements/R-8/tests/local_mode::cli_position_prints_the_checkout_position_without_a_board": 819616a1c19e9bca
+      "requirements/R-8/tests/local_mode::cli_view_docs_prints_mermaid_and_the_id": 75ef970652b2cf43
+      "requirements/R-8/tests/view_daemon::the_daemon_serves_the_position_and_the_docs_view": 5caf30377e767a74
+      requirements/R-9: 704a018fd9fdb301
+      "requirements/R-9/tests/local_mode::cli_view_prints_warnings_on_stderr_and_in_json": 557e9795ad007621
+      "requirements/R-9/tests/views::tests::warnings_travel_with_the_answer": 3b8ad70cea367e68
+      statement: 8e9dbe028711c714
+      zachman/how: 2350b446974e0664
+      zachman/what: 712a446e609ccca3
+      zachman/when: 263498b1f72a1f0f
+      zachman/where: b0e2cd472f10ebf2
+      zachman/who: 1d06d6d792acd087
+      zachman/why: 23fcce16f0e05b7c
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: item:DEF-031
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T10:22:29.286444965Z
+      rev: 7bd507dd5fe49a1da499d7b14e2fcd3d7b686b6a
+      text_changed_at: 2026-11-15T12:49:34+05:30
+      why: flagged only by shared files; nothing in it describes positions or views; read 15 Nov 2026
+      prepared: 20261115T102229Z-text-check
+    - target: item:FTR-004
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T10:22:30.22248152Z
+      rev: 7bd507dd5fe49a1da499d7b14e2fcd3d7b686b6a
+      text_changed_at: 2026-11-15T08:16:12+05:30
+      why: every FTR-003 name it cites is as built (PositionRef, read_position, at_commit, is_clean, short, blob_id, is_view_id, the routes); read 15 Nov 2026 against 3e2641b
+      prepared: 20261115T102230Z-text-check
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T10:24:25.069801358Z
+      rev: 001ef3551a369e50618a80aea6c91dc71f20e3ac
+      text_changed_at: 2026-11-15T08:16:45+05:30
+      why: MNT-002 renames docs/src to docs/guide later; FTR-003's note names it for that reason; nothing in MNT-002 describes positions or views; read 15 Nov 2026
+      prepared: 20261115T102425Z-text-check
+    branch_heads:
+      feat/FTR-003-a-shared-position-and-a-view-id: 3e2641b7c0005285ffbb811349107d4c31169efa
   affects_docs:
   - design/overview.md
   - design/data-flow.md
@@ -411,4 +502,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243275136Z
-updated_at: 2026-11-15T10:23:58.242060031Z
+updated_at: 2026-11-15T15:15:05.121222454Z

@@ -91,7 +91,7 @@ definition:
     - name: position::tests::unborn_head_has_no_commit
       kind: integration
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: e9e88a2
   - id: R-2
     kind: functional
     text: WHEN a file or a file list is asked for at a position, THE SYSTEM SHALL answer from the commit's objects for a clean path and from disk for an uncommitted path only while its raw blob id still equals the one the position recorded, SHALL say a path deleted or absent at that position is absent, and SHALL check nothing out
@@ -261,4 +261,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243235058Z
-updated_at: 2026-11-15T07:00:37.012888559Z
+updated_at: 2026-11-15T07:00:37.464532951Z

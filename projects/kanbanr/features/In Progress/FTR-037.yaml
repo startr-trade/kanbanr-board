@@ -88,6 +88,9 @@ todo_lists:
     text: "T18: at the v0.7.0 preview merge, atomic_writes named 31 raw writes in walkthrough/*: whole-file writes use atomic::write, appends go through walkthrough::append_to, 5 exceptions with reasons (748241c)"
     state: Completed
     changed_at: 2026-11-15T17:18:49.918142808Z
+  - key: T19
+    text: "T19: the first real run (togaf-v070-preview-1) answered no question: the text detector wanted a line ending in '?'. Now: the last sentence ending in '?' anywhere, options after prose, asking phrases; rules tried on the question then the whole message; 3 answers per question, 20 per step; a run whose setup never made its board stops with setup-incomplete and prepares no batch (0b07713)"
+    state: NotStarted
   created_at: 2026-11-14T18:53:36.685296677Z
 definition:
   statement: A walkthrough that runs itself through `kanbanr walkthrough`, for the maintainer who accepts a release, so that a guide's runs are checked on every release without the person's hours, and the person's own check shrinks to what only a person can judge
@@ -396,4 +399,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T18:17:39.097588586Z
-updated_at: 2026-11-15T17:23:17.34820171Z
+updated_at: 2026-11-15T17:26:27.853651294Z

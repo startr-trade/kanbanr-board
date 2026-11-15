@@ -98,10 +98,12 @@ definition:
       state: red
     - name: repoform::tests::driver_filters_are_not_run
       kind: integration
-      state: red
+      state: green
+      checked_rev: 1138833941f4
     - name: repoform::tests::identity_without_conversion
       kind: integration
-      state: red
+      state: green
+      checked_rev: 1138833941f4
     violates: FTR-003/R-2
   - id: R-3
     kind: functional
@@ -240,4 +242,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T17:19:33.854031862Z
-updated_at: 2026-11-15T17:58:44.43448316Z
+updated_at: 2026-11-15T18:00:36.388812517Z

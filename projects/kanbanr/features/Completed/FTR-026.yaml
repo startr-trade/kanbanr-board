@@ -168,14 +168,56 @@ definition:
       checked_rev: 1138833941f4
   approval:
     by: Venkatraman B
-    at: 2026-11-06T02:58:30.064219148Z
-    rev: 4ba3d9a23145b000
+    at: 2026-11-15T02:47:11.166528099Z
+    rev: 71295d7f06a86b9d
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-3: ca5b55b09b862f2c
+      requirements/R-1: 4870b293a5ac8867
+      "requirements/R-1/tests/releases::tests::items_stay_held_between_the_tag_and_the_last_stage": 2f0b2a1d54bb771c
+      "requirements/R-1/tests/releases::tests::the_tag_stage_tags_but_does_not_ship_when_stages_follow": 87a043c7c6443ebd
+      requirements/R-2: 9dafc43af8b0b618
+      "requirements/R-2/tests/local_mode::release_promote_note_is_kept_on_the_stage_change": c8c6a9d63c22ca99
+      "requirements/R-2/tests/releases::tests::a_confirmation_records_who_when_and_the_note": 1f8b27dcd4e699cf
+      requirements/R-3: 0ec8e9488523934f
+      "requirements/R-3/tests/releases::tests::a_project_whose_tag_stage_is_last_ships_at_the_tag_as_before": bf05305847f09600
+      "requirements/R-3/tests/releases::tests::the_last_stage_ships_the_release_and_moves_the_items": 0782a6565b37a793
+      requirements/R-4: e022462bb4bd65e5
+      "requirements/R-4/tests/manual: after a cut with stages following, the Releases page shows the recorded result for the tag, or Record result when there is none": d4995305d145e281
+      "requirements/R-4/tests/releases::tests::the_plan_carries_the_tag_result": 16fcef6be8cc3f94
+      requirements/R-5: 1c94744720561ef2
+      "requirements/R-5/tests/manual: record a failed result for the tag, see Run again and Start a patch release and no confirm button; record a passed one and see the confirm button": 618b1db176684f76
+      "requirements/R-5/tests/releases::tests::a_red_tag_result_withholds_the_next_stage": b0fdb6226f3f9482
+      requirements/R-6: 79054c32c051b652
+      "requirements/R-6/tests/local_mode::release_patch_from_a_failed_tag_result": 2389ed1cc43b4826
+      "requirements/R-6/tests/releases::tests::a_patch_from_a_red_tag_files_a_defect_and_supersedes_the_parent": 32a4b95bf0a65d3b
+      requirements/R-7: de58acfb863d5d2b
+      "requirements/R-7/tests/local_mode::the_guard_refuses_release_confirmation_from_claude": b9ece7fd8d053361
+      requirements/R-8: 9f2852294741f4a5
+      "requirements/R-8/tests/releases::tests::a_project_whose_tag_stage_is_last_ships_at_the_tag_as_before": bf05305847f09600
+      "requirements/R-8/tests/releases::tests::an_older_board_reads_without_change": 487a254b2c87eba9
+      requirements/R-9: ff5bdf12602d4372
+      "requirements/R-9/tests/tests::gate_text_names_no_ci_product": 51c1ee940ce81ec1
+      statement: 0ab6c790ce3d5495
+      zachman/how: 5ca31e7050dc4823
+      zachman/what: 4ffa96a9287bdca9
+      zachman/when: 4997149ca4234656
+      zachman/where: 884cab4d8fa25a8b
+      zachman/who: 20a19baca7e25032
+      zachman/why: ce435e358a487e97
+    origin: monitor
   approvals:
   - at: 2026-11-06T02:58:30.064219148Z
     by: Venkatraman B
     verdict: approved
     rev: 4ba3d9a23145b000
     status: Planned
+  - at: 2026-11-15T02:47:11.166528099Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 71295d7f06a86b9d
+    status: Completed
+    origin: monitor
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -195,4 +237,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-06T02:44:22.337350976Z
-updated_at: 2026-11-14T19:23:55.916684011Z
+updated_at: 2026-11-15T02:47:11.166528099Z

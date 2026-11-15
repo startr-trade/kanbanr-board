@@ -1,0 +1,22 @@
+id: 20261115T145801Z-text-check
+kind: text-check
+subject:
+  item: FTR-037
+  target: item:FTR-003
+fields:
+  outcome: confirmed
+  why: No sentence bears on the harness beyond naming FTR-037 as a later runner; positions and views untouched by FTR-037's diff
+  covers:
+    text_changed_at: 2026-11-15T15:53:58+05:30
+    commits:
+    - ecf81a17b094b0db4d276d13a47c47c47b9fc59e
+    - 3294d4c1a9de27b645b2573ce66653010d12d6d1
+sources:
+- label: A shared position, and a view ID
+  url: item:FTR-003
+- label: FTR-037 change
+  url: commit:3294d4c1a9de27b645b2573ce66653010d12d6d1
+by: Claude
+origin: conversation
+at: 2026-11-15T14:58:01.21060934Z
+rev: 3294d4c1a9de27b645b2573ce66653010d12d6d1

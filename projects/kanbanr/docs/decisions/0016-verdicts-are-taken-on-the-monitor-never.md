@@ -5,6 +5,7 @@ date: 2026-11-06
 deciders:
 - Venkatraman B
 affects:
+- DEF-064
 - FTR-024
 - FEAT-159
 driven_by:
@@ -60,6 +61,8 @@ changes to the process.
 - The guard has a list of verdict commands to keep current: a new verdict command (such as the
   after-tag confirmation) must be added to it in the item that adds it.
 
+- A verdict button the page shows disabled says beside it, in one sentence, what is missing and who provides it, so the person never meets a dead button ([DEF-064](/p/kanbanr/feature/DEF-064)).
+
 ## Compliance
 
 - `tests::the_guard_refuses_a_verdict_claude_would_record` and
@@ -94,3 +97,4 @@ Compliance: `origin::tests::the_front_end_names_the_origin_not_the_request` and
 
 
 **Also amended by [ADR-0019](/p/kanbanr/docs/file/decisions/0019-decisions-are-taken-where-the-project-ch.md) ([FTR-028](/p/kanbanr/feature/FTR-028), 13 Nov 2026):** the monitor stays the default place for decisions. A project may also delegate chosen sign-offs to Claude for a time; each delegated decision comes back to the person to keep or undo.
+

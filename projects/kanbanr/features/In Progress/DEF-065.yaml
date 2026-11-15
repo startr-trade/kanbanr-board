@@ -23,7 +23,8 @@ todo_lists:
     changed_at: 2026-11-15T15:40:14.661719486Z
   - key: T2
     text: "T2: api/crates/kanbanr-cli/src/main.rs run_docs_guard: replace the board_path_for(path, &root, &cwd) call with kanbanr_core::claude::docs_guard_suggestion(path, &cwd, &root), guarded by a case-insensitive .md/.markdown ex…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-15T15:40:24.783176051Z
   - key: T3
     text: "T3: api/crates/kanbanr-core/tests/docs_guard_worktree.rs (new): test a_linked_worktree_is_judged_by_its_own_root. Under std::env::temp_dir().join(format!(\"kanbanr-guard-wt-{}\", std::process::id())) run git init, set user.…"
     state: NotStarted
@@ -148,4 +149,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T08:34:15.380583262Z
-updated_at: 2026-11-15T15:40:14.661719486Z
+updated_at: 2026-11-15T15:40:24.783176051Z

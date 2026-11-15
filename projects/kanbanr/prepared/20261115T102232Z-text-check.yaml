@@ -1,0 +1,26 @@
+id: 20261115T102232Z-text-check
+kind: text-check
+subject:
+  item: FTR-003
+  target: doc:notes/SPK-001-view-at-a-position.md
+fields:
+  outcome: corrected
+  correction: FTR-003
+  covers:
+    text_changed_at: 2026-11-15T12:50:09+05:30
+    commits:
+    - 2a52c13ce7d9aca26b01660e41cf886c995f6a23
+    - 8c723015fea4eaab4a8edce4599628f28c5feb09
+    - 7bd507dd5fe49a1da499d7b14e2fcd3d7b686b6a
+    - dc7a5b7eb1b5c8db7fb25ca4d33340e86312efc6
+    - 3e2641b7c0005285ffbb811349107d4c31169efa
+sources:
+- label: its present-tense sentences on the unreachable modules, the example and script, the 10k test's name and scm::repo_root are superseded by FTR-003; a dated paragraph is added
+- label: "SPK-001 result: a view at a position (main, a branch, uncommitted)"
+  url: doc:notes/SPK-001-view-at-a-position.md
+- label: FTR-003 change
+  url: commit:3e2641b7c0005285ffbb811349107d4c31169efa
+by: Claude
+origin: conversation
+at: 2026-11-15T10:22:32.235838454Z
+rev: 3e2641b7c0005285ffbb811349107d4c31169efa

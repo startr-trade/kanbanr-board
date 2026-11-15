@@ -27,7 +27,8 @@ todo_lists:
     changed_at: 2026-11-15T15:40:24.783176051Z
   - key: T3
     text: "T3: api/crates/kanbanr-core/tests/docs_guard_worktree.rs (new): test a_linked_worktree_is_judged_by_its_own_root. Under std::env::temp_dir().join(format!(\"kanbanr-guard-wt-{}\", std::process::id())) run git init, set user.…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-15T15:40:26.961819253Z
   - key: T4
     text: "T4: Changelog and docs: CHANGELOG.md and docs/src/project/changelog.md under the next release's Fixed, one line: \"The Claude docs guard judges a file in a linked worktree by its own repository's path, so the book, the cha…"
     state: NotStarted
@@ -149,4 +150,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T08:34:15.380583262Z
-updated_at: 2026-11-15T15:40:24.783176051Z
+updated_at: 2026-11-15T15:40:26.961819253Z

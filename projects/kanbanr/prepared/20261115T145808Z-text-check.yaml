@@ -1,0 +1,25 @@
+id: 20261115T145808Z-text-check
+kind: text-check
+subject:
+  item: FTR-037
+  target: item:MNT-001
+fields:
+  outcome: confirmed
+  why: Its evidence reconciliation treats the walkthrough test kind as automated evidence, as evidence.rs now does
+  covers:
+    text_changed_at: 2026-11-15T12:26:41+05:30
+    commits:
+    - 8d6b3ae46311ba41531da4f5f0222a1c52b6ee62
+    - 8a5b3b4ca21d58d87283aa0b8e6d04193a657547
+    - e541e630e6c9ceed26830703dbfd82d52f5ca0a5
+    - 3a760bbfcc182088401cad8aee77d7cb4cc7930f
+    - ecf81a17b094b0db4d276d13a47c47c47b9fc59e
+sources:
+- label: Reconcile kanbanr's evidence against its code
+  url: item:MNT-001
+- label: FTR-037 change
+  url: commit:ecf81a17b094b0db4d276d13a47c47c47b9fc59e
+by: Claude
+origin: conversation
+at: 2026-11-15T14:58:08.426045542Z
+rev: ecf81a17b094b0db4d276d13a47c47c47b9fc59e

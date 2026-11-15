@@ -14,5 +14,41 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Test results read from a `python -m unittest -v` run, and a notice when a test run prints nothing the capture hook can read, for a project whose tests use Python's standard library, so that its passing tests count as evidence and Claude learns at once when a run recorded nothing
+  goals:
+  - G-2
+  - G-5
+  zachman:
+    what: The capture hook's parser (evidence::parse_results) and what the hook tells Claude after a test run it could not read
+    how: A read_unittest reader, first in the chain, reads `name (module.Class.name) ... ok|FAIL|ERROR` lines (and the two-line form a docstring makes) as `module.Class.name`; when a command that runs tests yields no results, run_capture answers the PostToolUse hook with additionalContext naming the runners it reads
+    where: kanbanr-core evidence.rs (read_unittest, parse_results, unread_run_notice); kanbanr-cli main.rs run_capture; skill/kanbanr/SKILL.md; docs/src/using/the-method.md; docs/src/reference/cli.md
+    when: "Every Bash command the PostToolUse capture hook sees in a tracked project: a unittest -v run is recorded; a test run with no readable result line gets the notice"
+    who: Claude, whose test runs the hook captures and who names tracked tests; the person reading the evidence
+    why: In walkthrough run togaf-v070-preview-2 (15 Nov 2026) a stdlib-only Python shop passed 4/4 unittest tests, the board recorded none, nothing reached Migration and 13 of 27 findings followed
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a captured run prints unittest verbose result lines (`<name> (<module>.<Class>.<name>) ... ok|FAIL|ERROR|skipped …|expected failure|unexpected success`, the Python 3.10 form `<name> (<module>.<Class>) ...`, a docstring's two-line form, or a subtest's `(<params>)` line), THE SYSTEM SHALL record `ok` as green and FAIL, ERROR or unexpected success as red under `<module>.<Class>.<name>`, SHALL record nothing for skipped and expected failure, and SHALL record a name red when any of its lines failed
+    tests:
+    - name: evidence::tests::unittest_verbose_lines_are_read_as_dotted_names
+      kind: unit
+      state: planned
+    - name: local_mode::capture_reads_unittest_and_says_when_a_run_reads_nothing
+      kind: integration
+      state: planned
+    violates: FEAT-053/R-4
+  - id: R-2
+    kind: functional
+    text: WHEN the capture hook sees a command that runs tests (cargo test or nextest, pytest, python -m unittest, npm/pnpm/yarn test, vitest, jest, playwright test, go test, mvn, gradle, dotnet test, rspec, make test) and reads no test result from its output, THE SYSTEM SHALL tell Claude, in the hook's answer, that nothing was recorded and which runner forms it reads, and SHALL say nothing when it read a result or the command runs no tests
+    tests:
+    - name: evidence::tests::a_test_run_capture_cannot_read_is_named
+      kind: unit
+      state: planned
+    - name: local_mode::capture_reads_unittest_and_says_when_a_run_reads_nothing
+      kind: integration
+      state: planned
+  affects_docs:
+  - design/data-flow.md
 created_at: 2026-11-15T17:58:23.675155742Z
-updated_at: 2026-11-15T17:58:53.155977125Z
+updated_at: 2026-11-15T18:28:17.124969431Z

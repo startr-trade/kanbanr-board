@@ -139,12 +139,12 @@ definition:
     tests:
     - name: position::tests::shared_file_cases_match
       kind: integration
-      state: green
-      checked_rev: 589270d
+      state: red
+      checked_rev: 1138833941f4
     - name: position::tests::shared_file_covers_required_cases
       kind: unit
       state: green
-      checked_rev: 589270d
+      checked_rev: 1138833941f4
   - id: R-4
     kind: functional
     text: WHEN an answer is exact, THE SYSTEM SHALL carry a view ID in chain decision CD-3's format whose facts part is the SHA-256 of the board's HEAD commit and the project's facts revision, so that the same question at the same position with the same board commit repeats its ID, a different position, question, board commit or facts record gives another, and the binary's version takes no part
@@ -564,4 +564,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243275136Z
-updated_at: 2026-11-15T15:17:38.011506529Z
+updated_at: 2026-11-15T17:58:28.460371904Z

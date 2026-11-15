@@ -68,9 +68,11 @@ definition:
     - name: position::tests::shared_file_covers_required_cases
       kind: unit
       state: green
+      checked_rev: 1138833941f4
     - name: position::tests::shared_file_is_katalogrs_copy
       kind: unit
-      state: red
+      state: green
+      checked_rev: 1138833941f4
     violates: FTR-003/R-3
   - id: R-2
     kind: functional
@@ -238,4 +240,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T17:19:33.854031862Z
-updated_at: 2026-11-15T17:55:42.083831055Z
+updated_at: 2026-11-15T17:58:28.460219042Z

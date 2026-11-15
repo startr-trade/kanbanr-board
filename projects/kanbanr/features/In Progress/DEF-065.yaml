@@ -31,7 +31,8 @@ todo_lists:
     changed_at: 2026-11-15T15:46:22.729888285Z
   - key: T4
     text: "T4: Changelog and docs: CHANGELOG.md and docs/src/project/changelog.md under the next release's Fixed, one line: \"The Claude docs guard judges a file in a linked worktree by its own repository's path, so the book, the cha…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-15T16:01:25.318084679Z
   - key: T5
     text: "T5: the git guard resolves the target repository from the command's working directory and leaves a repository outside the checkout and its worktrees alone; test local_mode::the_git_guard_leaves_a_scratch_repository_under_temp_alone"
     state: Completed
@@ -155,4 +156,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T08:34:15.380583262Z
-updated_at: 2026-11-15T15:47:50.51893216Z
+updated_at: 2026-11-15T16:01:25.318084679Z

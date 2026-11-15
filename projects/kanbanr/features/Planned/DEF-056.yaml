@@ -29,6 +29,9 @@ todo_lists:
   - key: T4
     text: "T4: api/crates/kanbanr-core/src/releases.rs: pub fn first_release_hints(config: &ProjectConfig, releases: &[Release]) -> Vec<String> with the two sentences; api/crates/kanbanr-core/src/dispatch.rs: the POST /projects/{p}/…"
     state: NotStarted
+  - key: T5
+    text: "T5: Skill, docs, changelog: docs/src/guides/togaf-with-claude.md (Releasing: the release-files and CI paragraphs; Chores), docs/src/guides/agile-with-claude.md and scrum-with-claude.md (the first-release paragraph), docs/…"
+    state: NotStarted
   created_at: 2026-11-15T03:56:01.813863658Z
 definition:
   statement: A first release Claude prepares before the person is asked to promote it, for a person releasing through Claude, so that the candidate has its notes, changelog and pipeline and no override is made on a gap already closed
@@ -82,4 +85,4 @@ definition:
   affects_docs:
   - design/process-as-configuration.md
 created_at: 2026-11-14T06:57:45.630341299Z
-updated_at: 2026-11-15T03:56:02.615026807Z
+updated_at: 2026-11-15T03:56:02.80199109Z

@@ -68,6 +68,9 @@ todo_lists:
     text: "W2b: BoardClaim gains `config.release_prepare: configured` and `item: {title_contains}` claims, so DEF-056's runbook step can check the first release was prepared and a pipeline item exists before the promote step; tests walkthrough::runbook::tests::board_claims_cover_release_prepare_and_item_titles"
     state: Completed
     changed_at: 2026-11-15T09:45:59.337816715Z
+  - key: T14
+    text: "F1: driver fix: the session keeps the run's own KANBANR_WALKTHROUGH_* variables and ends in place (1eb9f71); verified by the test run in progress"
+    state: NotStarted
   created_at: 2026-11-14T18:53:36.685296677Z
 definition:
   statement: A walkthrough that runs itself through `kanbanr walkthrough`, for the maintainer who accepts a release, so that a guide's runs are checked on every release without the person's hours, and the person's own check shrinks to what only a person can judge
@@ -311,4 +314,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T18:17:39.097588586Z
-updated_at: 2026-11-15T09:46:03.748149725Z
+updated_at: 2026-11-15T09:57:28.063127654Z

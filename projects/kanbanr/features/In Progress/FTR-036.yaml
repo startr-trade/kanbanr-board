@@ -116,9 +116,46 @@ definition:
     at: 2026-11-13T13:43:10.700921672Z
     rev: 21e0d99bb5d4172e
     status: Planned
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-15T06:49:59.341463646Z
+    rev: 21e0d99bb5d4172e
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: 8f92091b70d8fabd
+      "requirements/R-1/tests/web::check_build_info_header_shows_the_running_version_and_commit": 1878af49f26f12fd
+      requirements/R-2: 8a27e43f587ecbf2
+      "requirements/R-2/tests/local_mode::a_board_write_stamps_the_writer": f3b0ee593edb31bf
+      "requirements/R-2/tests/web::check_build_info_the_warning_names_both_versions": d2b1651684fd5bf3
+      "requirements/R-2/tests/writer::tests::descends_reads_the_code_repository": 18d1cd51216e510f
+      "requirements/R-2/tests/writer::tests::newer_compares_versions_then_commit_ancestry": fa2bc45e5d96a0b3
+      "requirements/R-2/tests/writer::tests::stamping_only_moves_the_record_forward": 07f273b54394f9e2
+      "requirements/R-2/tests/writer::tests::writer_yaml_round_trips_and_keeps_unknown_fields": 1dcdfb6d71d606f0
+      statement: 7e29393a43b7f24e
+      zachman/how: 5259e6f3a7b4b797
+      zachman/what: d8bac1ec649e2086
+      zachman/when: 332b8c44665ed911
+      zachman/where: 4e7baa557fe1c20b
+      zachman/who: ee3c722cd0e1ddab
+      zachman/why: 752eb1c5f8c1346c
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: item:DEF-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T03:04:24.267247464Z
+      rev: 4b0b6ab669369466bbd56d484a9f8625602c9001
+      text_changed_at: 2026-11-15T00:53:50+05:30
+      why: DEF-033's only bearing sentence lists what reads_code_repo matched after DEF-033 (review, readiness) and says a monitor started elsewhere has no repository; FTR-036 adds the meta route to that list and changes neither statement; read 15 Nov 2026 against the FTR-036 branch
+      prepared: 20261115T030424Z-text-check
+    branch_heads:
+      feat/FTR-036-the-monitor-says-which-kanbanr-it-runs-a: 2d12db0c15bce3f96fd9aad8d777644386dd2cf2
 history:
 - at: 2026-11-15T02:50:51.986957978Z
   from: Planned
   to: In Progress
 created_at: 2026-11-13T09:06:34.247149379Z
-updated_at: 2026-11-15T03:06:21.374096173Z
+updated_at: 2026-11-15T06:49:59.342273641Z

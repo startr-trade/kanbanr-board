@@ -23,6 +23,9 @@ todo_lists:
   - key: T2
     text: "T2: api/crates/kanbanr-cli/src/main.rs: the --oldest-first flag on MilestoneCmd::List (the unit variant becomes a struct variant; update its one match arm in run_milestone) and the two branches in run_milestone. Tests loc…"
     state: NotStarted
+  - key: T3
+    text: "T3: web/src/milestoneOrder.ts (newestFirst, the rule stated in its doc comment), web/src/pages/MilestonesPage.tsx (one line), web/scripts/check-milestone-order.mjs (modelled on check-sprint-filter.mjs, printing web::miles…"
+    state: NotStarted
   created_at: 2026-11-15T03:56:11.959472117Z
 definition:
   statement: A milestone list that reads newest first, for the person and Claude reading the board, so that the milestones being worked on now are at the top and not under every finished one
@@ -62,4 +65,4 @@ definition:
       kind: unit
       state: planned
 created_at: 2026-11-08T03:52:28.226857667Z
-updated_at: 2026-11-15T03:56:12.353752125Z
+updated_at: 2026-11-15T03:56:12.547409009Z

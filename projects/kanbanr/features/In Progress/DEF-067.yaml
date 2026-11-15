@@ -76,7 +76,8 @@ definition:
       checked_rev: 1138833941f4
     - name: local_mode::setup_commits_its_marker_in_a_repository_with_history
       kind: integration
-      state: planned
+      state: green
+      checked_rev: c194ecc42163dcb998fa0eb2b67ae617298ad42c
   - id: R-3
     kind: functional
     text: WHEN the repository's HEAD holds the .kanbanr marker, THE SYSTEM SHALL apply the default-branch and line-of-integration rules to every commit exactly as before
@@ -153,4 +154,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T17:58:22.954235269Z
-updated_at: 2026-11-15T18:49:13.582076048Z
+updated_at: 2026-11-15T18:49:13.918638501Z

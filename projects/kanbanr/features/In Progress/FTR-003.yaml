@@ -151,7 +151,7 @@ definition:
     - name: views::tests::facts_cover_board_commit_and_facts_record_not_the_binary
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 589270d
   - id: R-5
     kind: functional
     text: "THE SYSTEM SHALL make a view a function of its position, the board and the project's facts alone: two exact answers to one question at one position with one board commit SHALL be byte-identical, and the body SHALL hold no clock, host name, watermark or absolute path"
@@ -395,4 +395,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243275136Z
-updated_at: 2026-11-15T09:25:57.102027226Z
+updated_at: 2026-11-15T09:25:57.526136964Z

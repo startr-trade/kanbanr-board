@@ -53,7 +53,8 @@ definition:
     tests:
     - name: scm::tests::the_setup_commit_lands_on_the_default_branch_once
       kind: unit
-      state: planned
+      state: green
+      checked_rev: a710979c288fd49bc9f725aeae0faf7227a77aaa
     - name: coderepo::tests::setup_is_pending_until_the_marker_is_committed
       kind: unit
       state: planned
@@ -145,4 +146,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T17:58:22.954235269Z
-updated_at: 2026-11-15T18:43:33.270117234Z
+updated_at: 2026-11-15T18:43:33.608877467Z

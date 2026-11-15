@@ -1,0 +1,21 @@
+id: 20261115T203248Z-text-check
+kind: text-check
+subject:
+  item: DEF-064
+  target: item:FEAT-159
+fields:
+  outcome: confirmed
+  why: "Read against DEF-064 at ab44c02: its sentences hold; DEF-043's 'a ratification after the override closes it' is now true"
+  covers:
+    text_changed_at: 2026-10-21T17:50:39+05:30
+    commits:
+    - a2d9510948c8ae56ca10083a4efa076d1b1d3014
+sources:
+- label: "Decisions in Claude Code: a plan to scope an item, a question to decide it"
+  url: item:FEAT-159
+- label: DEF-064 change
+  url: commit:a2d9510948c8ae56ca10083a4efa076d1b1d3014
+by: Claude
+origin: conversation
+at: 2026-11-15T20:32:48.149375635Z
+rev: a2d9510948c8ae56ca10083a4efa076d1b1d3014

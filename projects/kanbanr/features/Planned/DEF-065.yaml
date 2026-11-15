@@ -14,5 +14,47 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A Claude docs guard that judges a written file by the git top level of the folder the file is in, for build agents working in linked worktrees, so that the book, the changelog and the skill are not refused there
+  goals:
+  - G-5
+  zachman:
+    what: "The path rule of the PreToolUse docs guard: which repository-relative paths are deliverables and what board path is suggested"
+    how: Resolve the written file's own git top level (git rev-parse --show-toplevel from its nearest existing folder), take the path relative to it, and strip a leading .claude/worktrees/<name>/ when git cannot answer
+    where: kanbanr-core claude.rs (board_path_for, new docs_guard_suggestion) and kanbanr-cli run_docs_guard in main.rs
+    when: Every Write or Edit Claude Code attempts, at the PreToolUse hook
+    who: Build agents and the coordinator working in a linked git worktree
+    why: On 15 Nov 2026 a build agent in .claude/worktrees/ftr-037 was refused for docs/src, CHANGELOG.md and SUMMARY.md, and then worked around the guard with a script
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHERE a markdown file inside a linked git worktree is part of what the repository ships (the book, the changelog, the skill, a fixture), THE SYSTEM SHALL allow it, judging it by its path relative to that worktree's own top level
+    tests:
+    - name: claude::tests::the_docs_guard_judges_a_worktree_path_by_its_own_root
+      kind: unit
+      state: red
+    - name: docs_guard_worktree::a_linked_worktree_is_judged_by_its_own_root
+      kind: integration
+      state: red
+    violates: FEAT-065/R-4
+  - id: R-2
+    kind: functional
+    text: WHEN a stray markdown file such as notes.md is written at the root of a linked git worktree, THE SYSTEM SHALL still deny it
+    tests:
+    - name: docs_guard_worktree::a_linked_worktree_is_judged_by_its_own_root
+      kind: integration
+      state: red
+    violates: FEAT-065/R-3
+  - id: R-3
+    kind: functional
+    text: WHEN the guard refuses a file in a linked git worktree, THE SYSTEM SHALL suggest a board path built from the path relative to that worktree's top level and SHALL leave the refusal message unchanged
+    tests:
+    - name: claude::tests::the_docs_guard_judges_a_worktree_path_by_its_own_root
+      kind: unit
+      state: red
+    - name: docs_guard_worktree::a_linked_worktree_is_judged_by_its_own_root
+      kind: integration
+      state: red
+    violates: FEAT-111/R-2
 created_at: 2026-11-15T08:34:15.380583262Z
-updated_at: 2026-11-15T08:34:16.518248969Z
+updated_at: 2026-11-15T08:44:58.345744581Z

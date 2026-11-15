@@ -136,16 +136,57 @@ definition:
       state: planned
   approval:
     by: Venkatraman B
-    at: 2026-11-12T07:34:47.952347596Z
-    rev: 2ee59e51b66e1393
+    at: 2026-11-15T02:46:27.272870466Z
+    rev: c03152069fbb524b
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 7e2d31153e9c67db
+      "requirements/R-1/tests/local_mode::profile_ask_json_prefills_detected_answers_and_changes_nothing": 6e2a2edfddef8bf9
+      "requirements/R-1/tests/manual: a walkthrough's setup asks the open setup areas once and its plan shows where each answer is recorded": 5f69764808f0f3bc
+      "requirements/R-1/tests/profile::tests::ask_lists_the_setup_areas_the_folder_does_not_answer_recommended_first_in_dialogs_of_four": f04eee7f31323b2b
+      "requirements/R-1/tests/project::tests::setup_questions_name_the_baseline_after_the_charter": c9e5769b745231c3
+      requirements/R-2: f4ffb82f26b014d4
+      "requirements/R-2/tests/baseline::tests::an_answered_area_is_never_asked_again_and_a_deferred_one_is_asked_at_the_next_design_that_touches_it": e36aba86aa3573e0
+      "requirements/R-2/tests/manual: a walkthrough's first screen and first table each get their area's question, once": 379af00d2778765e
+      "requirements/R-2/tests/readiness::tests::design_review_is_held_while_the_design_touches_an_area_the_baseline_has_not_answered": 0899dc46e192e3b6
+      requirements/R-3: 11016a52c9bc94d7
+      "requirements/R-3/tests/baseline::tests::accepting_a_revision_writes_each_constraints_adr_and_supersedes_what_it_replaces": 117378f8a8262dbc
+      "requirements/R-3/tests/baseline::tests::an_answer_becomes_a_proposed_revision_in_effect_only_once_the_person_accepts_it": 1c826e2c437a37a2
+      "requirements/R-3/tests/local_mode::baseline_accept_from_a_claude_session_is_refused_by_core": 3796f92934587adb
+      "requirements/R-3/tests/web::baseline_page_shows_areas_and_accepts_a_revision": 2378e82e405f5ca8
+      requirements/R-4: 3176328580d827d2
+      "requirements/R-4/tests/baseline::tests::the_baseline_section_names_entries_with_a_test_or_a_reason": 9f95692258c6c417
+      "requirements/R-4/tests/readiness::tests::a_design_that_names_another_option_of_an_answered_area_is_flagged_at_design_review": 0b05e1c2c7b19d0f
+      "requirements/R-4/tests/readiness::tests::a_design_touching_a_baseline_entry_without_naming_it_is_not_ready": c575dbe53c4cf9f6
+      requirements/R-5: fb8150d5f14b1701
+      "requirements/R-5/tests/doctor::tests::doctor_reports_a_newer_profile_and_its_new_areas": 681a9712c96b46a3
+      "requirements/R-5/tests/local_mode::profile_update_is_reported_and_adopted_only_on_request_with_answers_kept": 0b93b6d317fbfb0f
+      "requirements/R-5/tests/profile::tests::a_profile_name_resolves_board_then_personal_then_builtin_and_save_versions_a_change": 3045ce16597c006f
+      statement: 52efd3cf4eae2f52
+      zachman/how: f4769b2ed1a219d8
+      zachman/what: 0f594e17ea5e7b86
+      zachman/when: 76a33dda429c1589
+      zachman/where: e6bea9fb383432aa
+      zachman/who: b88d189748c354de
+      zachman/why: c78e8bb134968c80
+    origin: monitor
   approvals:
   - at: 2026-11-12T07:34:47.952347596Z
     by: Venkatraman B
     verdict: approved
     rev: 2ee59e51b66e1393
     status: Planned
+  - at: 2026-11-15T02:46:27.272870466Z
+    by: Venkatraman B
+    verdict: approved
+    rev: c03152069fbb524b
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/process-library.md
   - design/data-model.md
 created_at: 2026-11-11T12:41:49.064067778Z
-updated_at: 2026-11-15T02:30:57.483963115Z
+updated_at: 2026-11-15T02:46:27.272870466Z

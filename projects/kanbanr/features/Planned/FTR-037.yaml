@@ -50,6 +50,9 @@ todo_lists:
   - key: T11
     text: "W11: The real togaf and agile runs on the installed kanbanr; eight v0.6.0 checks prepared as one batch"
     state: NotStarted
+  - key: T12
+    text: "W4b: page check (expect.page) and press steps through CDP (headless_chrome); no browser makes them findings; tests a_page_claim_reads_the_rendered_text, a_press_takes_the_decision_through_the_page, no_browser_makes_page_steps_findings"
+    state: NotStarted
   created_at: 2026-11-14T18:53:36.685296677Z
 definition:
   statement: A walkthrough that runs itself through `kanbanr walkthrough`, for the maintainer who accepts a release, so that a guide's runs are checked on every release without the person's hours, and the person's own check shrinks to what only a person can judge
@@ -173,4 +176,4 @@ definition:
   - design/overview.md
   - design/data-model.md
 created_at: 2026-11-14T18:17:39.097588586Z
-updated_at: 2026-11-15T02:30:53.472837995Z
+updated_at: 2026-11-15T02:30:53.829072332Z

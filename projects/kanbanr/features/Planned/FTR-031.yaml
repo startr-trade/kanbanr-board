@@ -14,5 +14,42 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A milestone list that reads newest first, for the person and Claude reading the board, so that the milestones being worked on now are at the top and not under every finished one
+  goals:
+  - G-5
+  - G-1
+  zachman:
+    what: "The order of a milestone list: newest first, where newest is the highest code (the one created last)"
+    how: "One pure rule, highest code first by the number after the last dash, applied where milestones are listed: kanbanr milestone list (text and --json, --oldest-first for the old order) and the monitor's Milestones page; the schedule view and a milestone's dependencies keep their dependency order"
+    where: api/crates/kanbanr-core/src/models.rs (Milestone::newest_first), api/crates/kanbanr-cli/src/main.rs (milestone list), web/src/milestoneOrder.ts and web/src/pages/MilestonesPage.tsx
+    when: Every kanbanr milestone list and every render of the Milestones page
+    who: The person and Claude, who read the milestones at the start of a session and when planning
+    why: "The user, 8 Nov 2026: milestones listed oldest first, MS-001 upward, so the current ones sat at the bottom"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN milestones are listed by `kanbanr milestone list`, THE SYSTEM SHALL print them newest first, the highest code first, in the text listing and in --json alike
+    tests:
+    - name: models::tests::milestones_list_newest_first_by_code
+      kind: unit
+      state: planned
+    - name: local_mode::milestone_list_is_newest_first_in_text_and_json
+      kind: integration
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHERE `--oldest-first` is given, THE SYSTEM SHALL list the milestones in the order they were created, lowest code first, as before
+    tests:
+    - name: local_mode::milestone_list_oldest_first_gives_the_old_order
+      kind: integration
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN the monitor shows the Milestones page, THE SYSTEM SHALL list the milestones newest first, while the Schedule view and a milestone's dependency list keep their dependency order
+    tests:
+    - name: web::milestone_order
+      kind: unit
+      state: planned
 created_at: 2026-11-08T03:52:28.226857667Z
-updated_at: 2026-11-14T18:06:47.740067219Z
+updated_at: 2026-11-15T03:56:11.306541939Z

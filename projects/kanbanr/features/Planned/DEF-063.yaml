@@ -13,7 +13,11 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks: []
+  created_at: 2026-11-15T03:56:10.258102248Z
 definition:
   statement: A stop check that counts only a build agent's own commits, for the person whose session it holds open, so that a sprint catch-up merge never reads as agent work ahead of the board
   goals:
@@ -67,4 +71,4 @@ definition:
       state: red
     violates: FEAT-214/R-9
 created_at: 2026-11-14T18:55:11.869057951Z
-updated_at: 2026-11-15T03:56:09.917472214Z
+updated_at: 2026-11-15T03:56:10.258105057Z

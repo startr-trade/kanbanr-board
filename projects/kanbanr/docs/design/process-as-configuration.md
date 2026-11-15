@@ -83,7 +83,7 @@ gates:
   Vision, re-approved at System Design after NFRs were added.
 - **Override:** `--override "<reason>"` (`--unapproved` stays as an alias) lets a blocked move
   through. The reason goes into the move's `Transition` history entry, and into
-  `started_unapproved` when the missing check was `approved`, so ratify keeps working.
+  `started_unapproved` when the missing check was `approved`, so ratify keeps working. An override is recorded only when a blocking gate was overridden or the cut-wait of [DEF-019](/p/kanbanr/feature/DEF-019) needed a reason ([DEF-056](/p/kanbanr/feature/DEF-056)): a reason given on a move whose gate was met, on a stage with no gate, or on a `warn` gate writes no `override_reason`, no `origin` and no `started_unapproved`; the move goes through plain and is reported as "override not needed", so nothing waits on the Review page.
 - **An override says where it was made, and Claude's waits to be ratified** ([DEF-043](/p/kanbanr/feature/DEF-043)). The
   `Transition` gains `origin` (`monitor`, `conversation`, `terminal` or `delegated`), stamped by the
   front end on the move and batch routes and written only on a move with an override. A Claude
@@ -915,4 +915,5 @@ approved by the user, and built on its own branch.
 - Multi-approver quorum or roles (enterprise RBAC is a charter non-goal).
 - Workflow editing in the monitor (the monitor stays a viewer, except for the verdict buttons).
 - Any claim of ISO compliance.
+
 

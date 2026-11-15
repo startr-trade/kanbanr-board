@@ -72,5 +72,12 @@ definition:
       kind: integration
       state: red
     violates: FEAT-111/R-2
+  - id: R-4
+    kind: functional
+    text: WHEN a `git commit` targets a repository outside the project's checkout and its linked worktrees (a scratch repository under the temporary folder, for example), THE SYSTEM SHALL not apply the item-reference rule to it, because the commit cannot serve an item of this board
+    tests:
+    - name: local_mode::the_git_guard_leaves_a_scratch_repository_under_temp_alone
+      kind: integration
+      state: planned
 created_at: 2026-11-15T08:34:15.380583262Z
-updated_at: 2026-11-15T08:45:00.22967655Z
+updated_at: 2026-11-15T13:12:11.537544886Z

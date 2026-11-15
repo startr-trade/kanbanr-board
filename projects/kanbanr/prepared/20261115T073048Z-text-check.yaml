@@ -1,0 +1,22 @@
+id: 20261115T073048Z-text-check
+kind: text-check
+subject:
+  item: SPK-001
+  target: item:FTR-005
+fields:
+  outcome: confirmed
+  why: only the facts revision as the view ID's second input bears, and facts_version(_, facts_rev) takes it unchanged; read 15 Nov 2026 against 3bdeffb
+  covers:
+    text_changed_at: 2026-11-15T08:16:17+05:30
+    commits:
+    - 2bed6ee1027da2dfcac455b5f90d89149d9586da
+    - c8fd413e84a301ffc09e385789c1e98b1e8e7c7e
+sources:
+- label: A content catalog and the project's facts
+  url: item:FTR-005
+- label: SPK-001 change
+  url: commit:c8fd413e84a301ffc09e385789c1e98b1e8e7c7e
+by: Claude
+origin: conversation
+at: 2026-11-15T07:30:48.651177228Z
+rev: c8fd413e84a301ffc09e385789c1e98b1e8e7c7e

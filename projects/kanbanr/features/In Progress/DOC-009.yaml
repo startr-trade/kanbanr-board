@@ -91,9 +91,50 @@ definition:
     at: 2026-11-13T15:12:02.42171175Z
     rev: 751eef8eac811ef9
     status: Planned
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-15T06:49:55.014926715Z
+    rev: 751eef8eac811ef9
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: f177b78c95b69978
+      requirements/R-1/tests/ExampleTests.every_guide_index_names_agile_first: 55559f2313265dee
+      requirements/R-1/tests/SkillTests.the_skill_recommends_agile_first: 9fb7b7c060de801c
+      requirements/R-2: 860bd82e9da1c0ac
+      requirements/R-2/tests/ExampleTests.every_release_guide_says_a_patch_starts_as_a_candidate: dbcca41f8d8963e9
+      statement: af3e4e94c5742f86
+      zachman/how: a33ea7224999e117
+      zachman/what: 7e59f42dfcf24e9c
+      zachman/when: a78803125c5db467
+      zachman/where: 88451d0c33d9bf90
+      zachman/who: d53663c2ae8186c0
+      zachman/why: b3cbfdb0c825bcda
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: item:DOC-007
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T02:53:06.082657914Z
+      rev: e094a63c77a45af55db3b05f690762e4e31a1d73
+      text_changed_at: 2026-11-13T20:29:59+05:30
+      why: DOC-007 describes the delivery-pipeline page and its six pointers before the Releasing sections, the UI question and the SUMMARY entry; DOC-009 reorders the guides index, adds a 'Which process first?' paragraph and one patch sentence at the end of each Releasing section; no DOC-007 sentence names the index order or where a patch starts; read 15 Nov 2026 against e294d71
+      prepared: 20261115T025306Z-text-check
+    - target: item:DOC-008
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T02:53:06.846208331Z
+      rev: e094a63c77a45af55db3b05f690762e4e31a1d73
+      text_changed_at: 2026-11-13T19:41:42+05:30
+      why: DOC-008 describes the style question, the release tables' steps and the pipeline rule; DOC-009 leaves the tables unchanged and adds a sentence after them; no DOC-008 sentence names the recommended process or where a patch starts; read 15 Nov 2026 against e294d71
+      prepared: 20261115T025306Z-text-check-2
+    branch_heads:
+      feat/DOC-009-the-guides-name-agile-as-the-default-pro: e294d7112147075102b663167914d2a14f9f696b
 history:
 - at: 2026-11-15T02:50:49.498881739Z
   from: Planned
   to: In Progress
 created_at: 2026-11-13T14:58:05.793212323Z
-updated_at: 2026-11-15T02:52:28.839480374Z
+updated_at: 2026-11-15T06:49:55.015552863Z

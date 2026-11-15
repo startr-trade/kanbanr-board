@@ -82,5 +82,36 @@ definition:
     - name: local_mode::the_git_guard_leaves_a_scratch_repository_under_temp_alone
       kind: integration
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-15T15:15:23.386273452Z
+    rev: 6a021d73d5152aea
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 27858a4c843f11cc
+      "requirements/R-1/tests/claude::tests::the_docs_guard_judges_a_worktree_path_by_its_own_root": a5c51f7532040f0b
+      "requirements/R-1/tests/docs_guard_worktree::a_linked_worktree_is_judged_by_its_own_root": a6939faeacee0cbf
+      requirements/R-2: a7ae6fcb0189ea7d
+      "requirements/R-2/tests/docs_guard_worktree::a_linked_worktree_is_judged_by_its_own_root": a6939faeacee0cbf
+      requirements/R-3: 8577ed043be38c3c
+      "requirements/R-3/tests/claude::tests::the_docs_guard_judges_a_worktree_path_by_its_own_root": a5c51f7532040f0b
+      "requirements/R-3/tests/docs_guard_worktree::a_linked_worktree_is_judged_by_its_own_root": a6939faeacee0cbf
+      requirements/R-4: 58df15be61d5dea8
+      "requirements/R-4/tests/local_mode::the_git_guard_leaves_a_scratch_repository_under_temp_alone": 5bc9d90e71cefcdf
+      statement: bc779e0df3b9794c
+      zachman/how: fb50196347a2445e
+      zachman/what: ade3b9cd1ff24c84
+      zachman/when: 08700b45e6c7a27a
+      zachman/where: 6bdd239895b48f2f
+      zachman/who: a2400fb3fb6e8dd0
+      zachman/why: 81201c160fc83929
+    origin: monitor
+  approvals:
+  - at: 2026-11-15T15:15:23.386273452Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 6a021d73d5152aea
+    status: Planned
+    origin: monitor
 created_at: 2026-11-15T08:34:15.380583262Z
-updated_at: 2026-11-15T13:12:12.336355278Z
+updated_at: 2026-11-15T15:15:23.386273452Z

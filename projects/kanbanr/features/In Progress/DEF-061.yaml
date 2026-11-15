@@ -52,8 +52,8 @@ definition:
     tests:
     - name: evidence::tests::capture_reads_vitest5_lines_with_durations
       kind: unit
-      state: red
-      checked_rev: 1138833941f4
+      state: green
+      checked_rev: f9b329a
   - id: R-2
     kind: functional
     text: WHEN a captured run prints pytest -v result lines (`<node id> PASSED|FAILED|ERROR|SKIPPED|XFAIL|XPASS`, followed or not by the progress `[ 25%]`), THE SYSTEM SHALL record PASSED as green and FAILED or ERROR as red under the node id as printed (`tests/test_repository.py::test_x`), and SHALL record nothing for SKIPPED, XFAIL and XPASS
@@ -131,4 +131,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T11:07:32.340716213Z
-updated_at: 2026-11-15T07:04:00.931634327Z
+updated_at: 2026-11-15T07:04:06.215241928Z

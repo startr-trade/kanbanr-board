@@ -1,0 +1,21 @@
+id: 20261115T025306Z-text-check-2
+kind: text-check
+subject:
+  item: DOC-009
+  target: item:DOC-008
+fields:
+  outcome: confirmed
+  why: DOC-008 describes the style question, the release tables' steps and the pipeline rule; DOC-009 leaves the tables unchanged and adds a sentence after them; no DOC-008 sentence names the recommended process or where a patch starts; read 15 Nov 2026 against e294d71
+  covers:
+    text_changed_at: 2026-11-13T19:41:42+05:30
+    commits:
+    - e094a63c77a45af55db3b05f690762e4e31a1d73
+sources:
+- label: "The process guides: style questions, one push path, recording CI, and a staged pipeline"
+  url: item:DOC-008
+- label: DOC-009 change
+  url: commit:e094a63c77a45af55db3b05f690762e4e31a1d73
+by: Claude
+origin: conversation
+at: 2026-11-15T02:53:06.846208331Z
+rev: e094a63c77a45af55db3b05f690762e4e31a1d73

@@ -5,6 +5,7 @@ date: 2026-11-12
 deciders:
 - Venkatraman B
 affects:
+- DEF-064
 - FTR-034
 - FTR-024
 - FTR-028
@@ -85,6 +86,8 @@ command's words. Nothing in core decided it.
 - A walkthrough run's checks are prepared evidence too, as one batch the person confirms with one
   click ([FTR-037](/p/kanbanr/feature/FTR-037)).
 
+- A ratification is a repeat only while no override Claude made waits for one, so a prepared ratification stays live (`doctor::awaiting_ratification`) until the person's one click closes every waiting override on the item, a batch of them included ([DEF-064](/p/kanbanr/feature/DEF-064)).
+
 ## Compliance
 
 - `origin::tests::claude_is_refused_every_verdict_and_a_person_none` and
@@ -93,4 +96,5 @@ command's words. Nothing in core decided it.
   `prepared::tests::rejecting_keeps_the_record_and_makes_no_verdict` (FTR-034/R-3).
 - `web::prepared`, the web check that the panel shows its sources and has one primary button
   (FTR-034/R-2).
+
 

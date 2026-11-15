@@ -31,22 +31,36 @@ todo_lists:
     state: NotStarted
   created_at: 2026-11-15T03:56:08.706919295Z
 definition:
-  statement: Test results read from a Vitest 5 run, for a project with a JavaScript front end, so that its passing tests count as evidence without a workaround
+  statement: Test results read from a Vitest 5, pytest -v or Playwright list-reporter run, for a project with a JavaScript or Python code base, so that its passing tests count as evidence without a workaround
   goals:
   - G-2
   zachman:
     what: The test-output parser behind kanbanr capture
-    how: The Vitest line pattern accepts a trailing duration
-    where: The capture parser in kanbanr-core
-    when: Every captured test run of a project that uses Vitest 5
+    how: The Vitest line pattern accepts a trailing duration; pytest -v lines are read as node ids; Playwright list lines as file and titles, without project, location or duration
+    where: The capture parser in kanbanr-core (evidence::parse_results)
+    when: Every captured test run of a project that uses Vitest 5, pytest -v or Playwright's list reporter
     who: Claude, whose test runs the hook captures, and the person reading the evidence
-    why: On 14 Nov 2026 a passing Vitest 5 run recorded nothing, and Claude had to strip durations by hand
+    why: On 14 Nov 2026 a passing Vitest 5 run recorded nothing, and Claude had to strip durations by hand; the same day pytest -v and Playwright runs recorded nothing
   requirements:
   - id: R-1
     kind: functional
     text: WHEN a captured run prints Vitest 5 result lines ending in a duration THE SYSTEM SHALL record each test's result under its name without the duration
     tests:
     - name: evidence::tests::capture_reads_vitest5_lines_with_durations
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a captured run prints pytest -v result lines (`<node id> PASSED|FAILED|ERROR|SKIPPED|XFAIL|XPASS`, followed or not by the progress `[ 25%]`), THE SYSTEM SHALL record PASSED as green and FAILED or ERROR as red under the node id as printed (`tests/test_repository.py::test_x`), and SHALL record nothing for SKIPPED, XFAIL and XPASS
+    tests:
+    - name: evidence::tests::pytest_verbose_lines_are_read_as_node_ids
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a captured run prints Playwright list-reporter result lines (`✓|✘|-  <n> [<project>] › <file>:<line>:<col> › <titles> (<duration>)`), THE SYSTEM SHALL record ✓ as green and ✘ as red under `<file> › <titles>` and under `<titles>` (project, location, retry mark and duration dropped), SHALL record nothing for `-`, and SHALL record a name red when any of its lines in the run failed
+    tests:
+    - name: evidence::tests::playwright_list_lines_are_read_as_file_and_titles
       kind: unit
       state: planned
   approval:
@@ -62,4 +76,4 @@ definition:
   affects_docs:
   - design/data-flow.md
 created_at: 2026-11-14T11:07:32.340716213Z
-updated_at: 2026-11-15T03:56:09.457149328Z
+updated_at: 2026-11-15T06:27:30.426575299Z

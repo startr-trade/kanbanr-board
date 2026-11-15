@@ -1,0 +1,21 @@
+id: 20261115T203246Z-text-check
+kind: text-check
+subject:
+  item: DEF-064
+  target: item:DEF-050
+fields:
+  outcome: confirmed
+  why: "Read against DEF-064 at ab44c02: its sentences hold; DEF-043's 'a ratification after the override closes it' is now true"
+  covers:
+    text_changed_at: 2026-11-15T22:48:55+05:30
+    commits:
+    - ab44c02c5ba02aadbd594ed8e5150909545fe93d
+sources:
+- label: A sign-off can rest on a text edited only to clear its flag
+  url: item:DEF-050
+- label: DEF-064 change
+  url: commit:ab44c02c5ba02aadbd594ed8e5150909545fe93d
+by: Claude
+origin: conversation
+at: 2026-11-15T20:32:46.39867845Z
+rev: ab44c02c5ba02aadbd594ed8e5150909545fe93d

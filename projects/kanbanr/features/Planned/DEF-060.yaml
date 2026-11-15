@@ -20,6 +20,9 @@ todo_lists:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/claude.rs: permission_rule, permission_rules, claude_config_dir, settings_files, allows (exact and covering-prefix), rules_missing, add_permission_rules, gitignore_covers, with the behaviou…"
     state: NotStarted
+  - key: T2
+    text: "T2: api/crates/kanbanr-core/src/decisions.rs: DelegationView.permission_rules, permission_rules_checked, permission_rules_missing (serde defaults and skips as above), filled in view; api/crates/kanbanr-core/src/openapi.rs…"
+    state: NotStarted
   created_at: 2026-11-15T03:56:06.680103025Z
 definition:
   statement: A delegation that Claude can use under Claude Code's auto mode, for a person who granted one, so that a decision they delegated is taken without their click
@@ -68,4 +71,4 @@ definition:
   affects_docs:
   - decisions/0019-decisions-are-taken-where-the-project-ch.md
 created_at: 2026-11-14T11:07:31.822959565Z
-updated_at: 2026-11-15T03:56:06.866180076Z
+updated_at: 2026-11-15T03:56:07.096357157Z

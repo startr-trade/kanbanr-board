@@ -32,7 +32,8 @@ todo_lists:
     changed_at: 2026-11-15T09:23:55.831018581Z
   - key: T4
     text: "T4: src/dispatch.rs, src/error.rs, kanbanr-server/src/routes.rs: the two GET routes (query parameters root, max-nodes, at through query_param; only_params refuses any other key); CoreError::PositionUnavailable with its Di…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-15T09:23:56.079711263Z
   - key: T5
     text: "T5: kanbanr-cli/src/backend.rs, kanbanr-cli/src/main.rs: Backend::get_in maps its error with anyhow::Error::new instead of anyhow!(e.to_string()) (same text, typed); Command::Position { } and Command::View { op: String /*…"
     state: NotStarted
@@ -389,4 +390,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243275136Z
-updated_at: 2026-11-15T09:23:55.831698723Z
+updated_at: 2026-11-15T09:23:56.080876128Z

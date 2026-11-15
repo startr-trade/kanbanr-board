@@ -1,0 +1,27 @@
+id: 20261115T182844Z-text-check
+kind: text-check
+subject:
+  item: DEF-066
+  target: doc:design/data-model.md
+fields:
+  outcome: corrected
+  correction: DEF-066
+  covers:
+    text_changed_at: 2026-11-15T19:11:36+05:30
+    commits:
+    - 33104d210506bc77be8c25fa83ff43f3f3e47c76
+    - ace65bceda5235ead010af3a1e8fca8b71e338a9
+    - 16da116e18d235d5816891ae993a82be0b04f5ab
+    - 4b9d3b1e3ca4a6919a46a05090c4b991d248c0bb
+    - c2c130f7b05ad93e70ef2460eeae40d9656a714c
+    - 122607722d49025993f47befff15caae444ef2d1
+sources:
+- label: "PositionRef's blob id and the filters sentence: working files are read in repository form (git's to-git conversion), so a CRLF checkout reads clean"
+- label: Data model
+  url: doc:design/data-model.md
+- label: DEF-066 change
+  url: commit:122607722d49025993f47befff15caae444ef2d1
+by: Claude
+origin: conversation
+at: 2026-11-15T18:28:44.48879158Z
+rev: 122607722d49025993f47befff15caae444ef2d1

@@ -1,0 +1,21 @@
+id: 20261115T190552Z-text-check
+kind: text-check
+subject:
+  item: DEF-068
+  target: item:FEAT-001
+fields:
+  outcome: confirmed
+  why: No text about capture; flagged only because DEF-068's integration test was added to local_mode.rs
+  covers:
+    text_changed_at: 2026-10-21T17:50:39+05:30
+    commits:
+    - d0e0e71f7e720426f4010ac51249b1e1ca35b25e
+sources:
+- label: Local / serverless mode
+  url: item:FEAT-001
+- label: DEF-068 change
+  url: commit:d0e0e71f7e720426f4010ac51249b1e1ca35b25e
+by: Claude
+origin: conversation
+at: 2026-11-15T19:05:52.595717666Z
+rev: d0e0e71f7e720426f4010ac51249b1e1ca35b25e

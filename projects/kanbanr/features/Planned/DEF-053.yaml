@@ -23,6 +23,9 @@ todo_lists:
   - key: T2
     text: "T2: api/crates/kanbanr-core/src/boardreadme.rs: render writes the block in Data formats item 1–5; stale. Tests, written first and seen failing: boardreadme::tests::readme_leads_with_the_project_and_links_its_repository (R…"
     state: NotStarted
+  - key: T3
+    text: "T3: api/crates/kanbanr-core/src/store.rs, dispatch.rs, doctor.rs, project.rs: set_project_meta with the two new parameters and the refusal; build_project_config and PATCH /projects/{p} read repository and repository_priva…"
+    state: NotStarted
   created_at: 2026-11-15T03:55:59.979607001Z
 definition:
   statement: A board whose README names and links the project it tracks, for someone who opens the board on its remote server, so that they see whose plan it is before they see the tool that keeps it
@@ -71,4 +74,4 @@ definition:
   affects_docs:
   - design/data-model.md
 created_at: 2026-11-14T06:53:25.306344267Z
-updated_at: 2026-11-15T03:56:00.372195143Z
+updated_at: 2026-11-15T03:56:00.553753253Z

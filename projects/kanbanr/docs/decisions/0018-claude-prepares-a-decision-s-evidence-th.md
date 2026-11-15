@@ -10,6 +10,7 @@ affects:
 - FTR-028
 - DEF-039
 - DEF-040
+- FTR-037
 driven_by:
 - FTR-034/R-1
 - FTR-034/R-3
@@ -81,6 +82,8 @@ command's words. Nothing in core decided it.
 - A docs-folded sign-off with texts left keeps its form for now.
   [DEF-039](/p/kanbanr/feature/DEF-039) (texts to check) and [DEF-040](/p/kanbanr/feature/DEF-040) (manual test
   results) add their kinds to the same model.
+- A walkthrough run's checks are prepared evidence too, as one batch the person confirms with one
+  click ([FTR-037](/p/kanbanr/feature/FTR-037)).
 
 ## Compliance
 
@@ -90,3 +93,4 @@ command's words. Nothing in core decided it.
   `prepared::tests::rejecting_keeps_the_record_and_makes_no_verdict` (FTR-034/R-3).
 - `web::prepared`, the web check that the panel shows its sources and has one primary button
   (FTR-034/R-2).
+

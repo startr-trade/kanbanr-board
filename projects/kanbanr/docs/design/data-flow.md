@@ -512,4 +512,30 @@ flowchart TD
 
 Item: [DEF-043](/p/kanbanr/feature/DEF-043). The checks are in [Process as configuration](/p/kanbanr/docs/file/design/process-as-configuration.md); the keys in [Data model](/p/kanbanr/docs/file/design/data-model.md).
 
+## How a position is read and a view answered
 
+`kanbanr position`, `kanbanr view docs` and the daemon's `GET /projects/{p}/position` and `GET /projects/{p}/views/docs` answer for one position of the code repository ([FTR-003](/p/kanbanr/feature/FTR-003); [ADR-0014](/p/kanbanr/docs/file/decisions/0014-code-intelligence-is-linked-by-a-contrac.md) decision 4). They read the repository and the board and write nothing ([ADR-0005](/p/kanbanr/docs/file/decisions/0005-reading-a-board-never-rewrites-it.md)).
+
+```mermaid
+flowchart LR
+  C["kanbanr position / view docs<br/>GET …/position, …/views/docs"] --> R["the repository root<br/>(the daemon's, or the CLI's folder)"]
+  R --> P["read_position: ls-tree -z, ls-files --others,<br/>diff-index --cached; raw bytes hashed in-process"]
+  P --> Q{"--at / at= given?"}
+  Q -->|"no, or the live text"| L["Resolved::Live"]
+  Q -->|"a clean commit the repository has"| O["Resolved::Commit<br/>read from objects, nothing checked out"]
+  Q -->|"otherwise"| U["PositionUnavailable<br/>exit 6 / HTTP 409, names the live position"]
+  Q -->|"not a position"| B["bad position<br/>exit 2 / HTTP 400"]
+  L --> V["docs_view: tree_at, read_at<br/>(disk only while the blob id still matches)"]
+  O --> V
+  V -->|"position moved"| P2["read the position once more"] --> V
+  V -->|"moved again"| N["exact: false, no view_id,<br/>warning: the checkout changed"]
+  V -->|"every byte exact"| I["view_id(positions, facts_version(board HEAD, facts rev), query)"]
+  I --> A["answer_bytes: one serialisation for --json,<br/>the daemon's body and every comparison"]
+```
+
+- **The position comes first.** `position::read_position(root, repo)` lists the HEAD tree, the untracked not-ignored paths and the staged-new paths with git plumbing (`-z` records, NUL boundaries) and hashes each path's raw bytes in-process as a git blob; every path whose bytes differ from HEAD, or that HEAD lacks, becomes a line `<path>\0<blob id or ->`, and the sorted lines are SHA-256'd into the dirty part. Staging, file modes and `git status`'s filters never enter; a submodule's gitlink is skipped. `repo` is the board's project id (the folder name when `kanbanr position` runs with no board, said on stderr).
+- **`--at` is a position text.** `position::resolve_position(root, repo, at)`: no text or the live text → the live state; a clean position whose commit `rev_parse` finds → that commit, every read through `read_at` goes to objects and nothing is checked out; anything else → `CoreError::PositionUnavailable { wanted, available: [live] }`, which the CLI prints and exits 6 (`{"error":"position-unavailable","wanted":…,"available":[…]}` with `--json`) and the daemon answers 409 with the Display text. Text that is not a position is refused before any git call: exit 2 in the CLI, 400 from the route. A dirty position is answerable only by the checkout still in that state: old uncommitted bytes cannot be rebuilt (katalogr's rule too).
+- **Exact or not.** `views::docs_view_live` builds the view from `tree_at` and `read_at`; a file read from disk whose blob id no longer matches is "position moved", never a silent mix. On that it reads the position once more and builds again; a second failure answers `exact: false`, `view_id` absent, the last position read, and the warning "the checkout changed while the view was read; try again". The CLI prints each warning as `warning: …` on stderr and `--json` carries them in `warnings`.
+- **The ID.** Only an exact answer gets one: `v1-` plus the first 32 hex of the SHA-256 of the key-sorted compact JSON of `{facts, positions, query{args, op}, view_format: 1}` (CD-3; the shared vector pins it). `facts` is `views::project_facts(store, p)` = `facts_version(git::head_commit(board data dir) or "none", facts_rev)`, with `facts_rev` `""` until [FTR-005](/p/kanbanr/feature/FTR-005)'s record exists. So the same question at the same position with the same board commit repeats its ID; a different position, question, board commit or facts record gives another; the binary's version never enters.
+- **The daemon.** Both routes are in `reads_code_repo`, so they get the repository the daemon was started in; started without one they answer 409 "position … is not here: no checkout on this machine". `only_params` refuses a query key outside `root`, `max-nodes`, `at` as 400, so a misspelt argument cannot become a default. `core_err` maps every `CoreError` through `status()` as before; `PositionUnavailable` is the one new arm (409).
+- **No board write, no lock, no clock.** The body holds repo-relative paths only; the tests check it against the scratch root, the temporary directory, the host name and the year.

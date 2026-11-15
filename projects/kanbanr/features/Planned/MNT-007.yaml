@@ -81,7 +81,7 @@ definition:
       state: red
   - id: R-4
     kind: functional
-    text: "THE SYSTEM SHALL run the workspace tests through one script, scripts/test.sh, used by ci.yml's Test step, `make test` and so `make ci`: cargo-nextest with `--no-fail-fast` when it is installed, `cargo test --no-fail-fast` otherwise, doctests through `cargo test --doc` in either case, and `CARGO_BUILD_JOBS` passed as `--build-jobs`; and the capture hook SHALL read nextest's `PASS`/`FAIL` lines, cargo test's integration binaries (from their `Running tests/<file>.rs` header) and unittest's `-v` lines as the board's test names (`module::tests::name`, `file::name`, `test_file.Class.test_name`)"
+    text: "THE SYSTEM SHALL run the workspace tests through one script, scripts/test.sh, used by ci.yml's Test step, `make test` and so `make ci`: cargo-nextest with `--no-fail-fast` when it is installed, `cargo test --no-fail-fast` otherwise, doctests through `cargo test --doc` in either case, and `CARGO_BUILD_JOBS` passed as `--build-jobs`; and the capture hook SHALL read nextest's `PASS`/`FAIL` lines and cargo test's integration binaries (from their `Running tests/<file>.rs` header) as the board's test names (`module::tests::name`, `file::name`)"
     tests:
     - name: test_pipeline_practices.Tests.test_ci_make_test_and_make_ci_run_the_one_test_script
       kind: unit
@@ -89,9 +89,9 @@ definition:
     - name: evidence::tests::nextest_output_is_read_as_the_boards_test_names
       kind: unit
       state: red
-    - name: evidence::tests::cargo_test_integration_and_unittest_output_are_read_as_the_boards_test_names
+    - name: evidence::tests::cargo_test_integration_output_is_read_as_the_boards_test_names
       kind: unit
-      state: red
+      state: planned
     - name: local_mode::capture_records_results_from_a_nextest_run
       kind: integration
       state: red
@@ -198,8 +198,5 @@ definition:
     rev: 439c7a8ab9e4bf02
     status: Planned
     origin: monitor
-  affects_docs:
-  - design/pipeline.md
-  - design/overview.md
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-15T07:09:26.530583225Z
+updated_at: 2026-11-15T20:19:08.13524205Z

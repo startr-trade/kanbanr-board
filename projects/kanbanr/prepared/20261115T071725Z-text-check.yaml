@@ -1,0 +1,22 @@
+id: 20261115T071725Z-text-check
+kind: text-check
+subject:
+  item: DEF-058
+  target: doc:notes/design-review-2026-11-15-b.md
+fields:
+  outcome: confirmed
+  why: the review note records DEF-058's correction (the test reads the stamp, not --version) and its ci.yml step; the branch built it that way; a review record, read 15 Nov 2026
+  covers:
+    text_changed_at: 2026-11-15T09:26:12+05:30
+    commits:
+    - a6d864b69513be0a09f01c22a8923e57ae6a8a34
+    - 3d1ae29f29109abe7221a9b6f092a3005c756e5e
+sources:
+- label: Design review — the eight small v0.7.0 / SP-003 items (15 Nov 2026)
+  url: doc:notes/design-review-2026-11-15-b.md
+- label: DEF-058 change
+  url: commit:3d1ae29f29109abe7221a9b6f092a3005c756e5e
+by: Claude
+origin: conversation
+at: 2026-11-15T07:17:25.394401127Z
+rev: 3d1ae29f29109abe7221a9b6f092a3005c756e5e

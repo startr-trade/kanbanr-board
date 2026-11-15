@@ -9,6 +9,7 @@ affects:
 - FTR-034
 - FTR-024
 - DEF-040
+- DEF-060
 driven_by:
 - FTR-028/R-1
 - FTR-028/R-2
@@ -101,6 +102,14 @@ single guard function and said a delegation counted as Claude until this item de
   ([ADR-0001](/p/kanbanr/docs/file/decisions/0001-no-accounts.md)), so a hostile process could
   still forge a commit or a file. This is not a security boundary against one
   ([ADR-0004](/p/kanbanr/docs/file/decisions/0004-a-guardrail-that-cannot-run-steps-aside.md)).
+- A grant has one consequence outside the board: when Claude Code runs in auto mode its safety
+  check can stop a delegated command before kanbanr sees it, so kanbanr offers the one Claude Code
+  allow rule the delegated verb needs (`Bash(kanbanr signoff:*)` and the like) at the grant, on the
+  Review page and after `kanbanr decisions grant`, and writes it into the project's
+  `.claude/settings.local.json` only on the person's yes (`kanbanr claude permissions --write`),
+  never unasked. The rule removes the classifier from the path and nothing else: kanbanr's own guard
+  is unchanged, and a rule left behind lets nothing through once the delegation ends
+  ([DEF-060](/p/kanbanr/feature/DEF-060)).
 
 ## Compliance
 
@@ -115,3 +124,4 @@ single guard function and said a delegation counted as Claude until this item de
   `decisions_routes::delegated_decisions_are_listed_on_the_review_page_to_keep_or_undo` (R-3).
 - `decisions::tests::switching_mode_lists_the_waiting_decisions_in_the_new_place` (R-4).
 - `releases::tests::a_promotion_plan_warns_of_delegated_decisions_not_reviewed` (the release warning).
+

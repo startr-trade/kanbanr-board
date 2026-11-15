@@ -1,0 +1,21 @@
+id: 20261115T190224Z-text-check
+kind: text-check
+subject:
+  item: DEF-067
+  target: item:DEF-065
+fields:
+  outcome: confirmed
+  why: DEF-067 does not change which repository the guard judges (main.rs:4634-4652), only the rule once settled; a repo without a marker never opens the setup window
+  covers:
+    text_changed_at: 2026-11-15T23:23:28+05:30
+    commits:
+    - f18914a621f7b1761fe3cd861c3fd0a8e6f62458
+sources:
+- label: The Claude docs guard judges a worktree's files by the main checkout's path and refuses the book, the changelog and the skill
+  url: item:DEF-065
+- label: DEF-067 change
+  url: commit:f18914a621f7b1761fe3cd861c3fd0a8e6f62458
+by: Claude
+origin: conversation
+at: 2026-11-15T19:02:24.050150058Z
+rev: f18914a621f7b1761fe3cd861c3fd0a8e6f62458

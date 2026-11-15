@@ -71,22 +71,27 @@ definition:
     - name: position::tests::hash_matches_spec_vector
       kind: unit
       state: green
-      checked_rev: 2bed6ee
+      checked_rev: 1138833941f4
     - name: position::tests::staging_alone_changes_nothing
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: position::tests::untracked_counts_ignored_does_not
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: position::tests::deleted_uses_dash
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: position::tests::mode_change_does_not_count
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: position::tests::unborn_head_has_no_commit
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
   - id: R-2
     kind: functional
     text: WHEN a file or a file list is asked for at a position, THE SYSTEM SHALL answer from the commit's objects for a clean path and from disk for an uncommitted path only while its raw blob id still equals the one the position recorded, SHALL say a path deleted or absent at that position is absent, and SHALL check nothing out
@@ -107,15 +112,15 @@ definition:
     - name: position::tests::view_id_matches_the_shared_vector
       kind: unit
       state: green
-      checked_rev: 2bed6ee
+      checked_rev: 1138833941f4
     - name: position::tests::text_roundtrip
       kind: unit
       state: green
-      checked_rev: 2bed6ee
+      checked_rev: 1138833941f4
     - name: position::tests::bad_text_is_error
       kind: unit
       state: green
-      checked_rev: 2bed6ee
+      checked_rev: 1138833941f4
   - id: R-4
     kind: functional
     text: WHEN the spike's view (the markdown docs under a folder at a position, with each file's blob id, size and Mermaid block count) is generated twice at one position with one board commit, THE SYSTEM SHALL give identical bytes and the same view ID; and WHEN the position differs (a commit on a branch, or an uncommitted edit), THE SYSTEM SHALL give a different ID
@@ -256,4 +261,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243235058Z
-updated_at: 2026-11-15T06:57:54.424805304Z
+updated_at: 2026-11-15T07:00:28.683700976Z

@@ -85,25 +85,32 @@ definition:
       checked_rev: 1138833941f4
     - name: position::tests::edit_changes_hash
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: position::tests::staging_alone_changes_nothing
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: position::tests::untracked_counts_ignored_does_not
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: position::tests::deleted_uses_dash
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: position::tests::revert_to_head_is_clean
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: position::tests::mode_change_does_not_count
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: position::tests::unborn_head_has_no_commit
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL compute, for every case of the shared file `fixtures/contract/position-v1.json`, exactly its expected position text, and the file SHALL stay plain data identical to katalogr's copy
@@ -357,4 +364,4 @@ definition:
   - design/data-model.md
   - decisions/0014-code-intelligence-is-linked-by-a-contrac.md
 created_at: 2026-11-03T14:27:48.243275136Z
-updated_at: 2026-11-15T06:57:17.890573974Z
+updated_at: 2026-11-15T07:00:28.683386705Z

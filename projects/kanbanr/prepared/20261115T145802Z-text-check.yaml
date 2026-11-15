@@ -1,0 +1,24 @@
+id: 20261115T145802Z-text-check
+kind: text-check
+subject:
+  item: FTR-037
+  target: item:FTR-004
+fields:
+  outcome: confirmed
+  why: Its walkthrough tests name runbook steps FTR-037 supports (expect.page, press); T9's walkthrough check wording holds
+  covers:
+    text_changed_at: 2026-11-15T08:16:12+05:30
+    commits:
+    - 8a5b3b4ca21d58d87283aa0b8e6d04193a657547
+    - e541e630e6c9ceed26830703dbfd82d52f5ca0a5
+    - 3a760bbfcc182088401cad8aee77d7cb4cc7930f
+    - 3294d4c1a9de27b645b2573ce66653010d12d6d1
+sources:
+- label: Read docs at the position you pick
+  url: item:FTR-004
+- label: FTR-037 change
+  url: commit:3294d4c1a9de27b645b2573ce66653010d12d6d1
+by: Claude
+origin: conversation
+at: 2026-11-15T14:58:02.915438155Z
+rev: 3294d4c1a9de27b645b2573ce66653010d12d6d1

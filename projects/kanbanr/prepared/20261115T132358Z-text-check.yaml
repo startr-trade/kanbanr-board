@@ -1,0 +1,22 @@
+id: 20261115T132358Z-text-check
+kind: text-check
+subject:
+  item: DEF-057
+  target: item:DOC-001
+fields:
+  outcome: confirmed
+  why: R-2 and TL-003 T4 state nothing false; DEF-057 is what lets the guide meet R-2 for re-preparing. Its guide paragraph (togaf-with-claude.md:220-223) is corrected on DEF-057's branch
+  covers:
+    text_changed_at: 2026-11-14T17:09:54+05:30
+    commits:
+    - e6d220189cd286121a91bf0403e3af67c857aa6a
+    - 32abf4bd47f87b4c8bc39693dd5aa91d9e697251
+sources:
+- label: A guide to running a TOGAF, sprint and release project through Claude
+  url: item:DOC-001
+- label: DEF-057 change
+  url: commit:32abf4bd47f87b4c8bc39693dd5aa91d9e697251
+by: Claude
+origin: conversation
+at: 2026-11-15T13:23:58.30197341Z
+rev: 32abf4bd47f87b4c8bc39693dd5aa91d9e697251

@@ -72,15 +72,38 @@ definition:
       state: planned
   approval:
     by: Venkatraman B
-    at: 2026-11-14T11:40:24.800901448Z
-    rev: b62d22de58be586b
+    at: 2026-11-15T06:50:29.686821834Z
+    rev: 7b872e88080d710b
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 2fc15f28d61e6a62
+      "requirements/R-1/tests/claude::tests::a_rule_is_added_to_settings_local_without_touching_the_rest": 464cfb6974d1a596
+      "requirements/R-1/tests/claude::tests::permission_rules_follow_the_delegations_in_force_in_delegated_mode": df38380035d0f9ff
+      "requirements/R-1/tests/decisions::tests::the_view_names_each_granted_delegations_permission_rules_and_whether_they_are_allowed": ad82d4b993b3a1e2
+      "requirements/R-1/tests/local_mode::granted_delegation_offers_its_permission_rule": 63b4f2e09de5ad72
+      "requirements/R-1/tests/skill::tests::skill_offers_the_permission_rule_for_a_granted_delegation": b414b2df7f27c54a
+      "requirements/R-1/tests/web::check_review_page_names_the_permission_rule_of_a_granted_delegation": 9b8a4af4ab47a0d3
+      statement: 10de81085f1c8965
+      zachman/how: cd4ab8496fdb998e
+      zachman/what: e3ce5a3cb7c8c43c
+      zachman/when: aca2fd26dd8cc02b
+      zachman/where: d6d68a5c56de69d8
+      zachman/who: c2d09d1783e26bde
+      zachman/why: 655dd29bb806a9c8
+    origin: monitor
   approvals:
   - at: 2026-11-14T11:40:24.800901448Z
     by: Venkatraman B
     verdict: approved
     rev: b62d22de58be586b
     status: Planned
+  - at: 2026-11-15T06:50:29.686821834Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 7b872e88080d710b
+    status: Planned
+    origin: monitor
   affects_docs:
   - decisions/0019-decisions-are-taken-where-the-project-ch.md
 created_at: 2026-11-14T11:07:31.822959565Z
-updated_at: 2026-11-15T03:56:07.88746953Z
+updated_at: 2026-11-15T06:50:29.686821834Z

@@ -104,6 +104,9 @@ todo_lists:
     text: "T22: atomic_writes exception for the copy of the run's own binary into its bin/ where links are unavailable, outside any board (20df9b7; found by the third preview merge)"
     state: Completed
     changed_at: 2026-11-15T18:44:14.54104165Z
+  - key: T23
+    text: "T23: the fake-claude integration test parses the item YAML instead of grepping it, so an all-digit short sha (quoted by the writer) compares (8a60228; found by the fourth preview merge)"
+    state: NotStarted
   created_at: 2026-11-14T18:53:36.685296677Z
 definition:
   statement: A walkthrough that runs itself through `kanbanr walkthrough`, for the maintainer who accepts a release, so that a guide's runs are checked on every release without the person's hours, and the person's own check shrinks to what only a person can judge
@@ -412,4 +415,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T18:17:39.097588586Z
-updated_at: 2026-11-15T20:12:58.666435443Z
+updated_at: 2026-11-15T20:13:12.859004432Z

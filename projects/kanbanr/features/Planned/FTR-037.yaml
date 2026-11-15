@@ -53,6 +53,9 @@ todo_lists:
   - key: T12
     text: "W4b: page check (expect.page) and press steps through CDP (headless_chrome); no browser makes them findings; tests a_page_claim_reads_the_rendered_text, a_press_takes_the_decision_through_the_page, no_browser_makes_page_steps_findings"
     state: NotStarted
+  - key: T13
+    text: "W2b: BoardClaim gains `config.release_prepare: configured` and `item: {title_contains}` claims, so DEF-056's runbook step can check the first release was prepared and a pipeline item exists before the promote step; tests walkthrough::runbook::tests::board_claims_cover_release_prepare_and_item_titles"
+    state: NotStarted
   created_at: 2026-11-14T18:53:36.685296677Z
 definition:
   statement: A walkthrough that runs itself through `kanbanr walkthrough`, for the maintainer who accepts a release, so that a guide's runs are checked on every release without the person's hours, and the person's own check shrinks to what only a person can judge
@@ -236,4 +239,4 @@ definition:
     status: Planned
     origin: monitor
 created_at: 2026-11-14T18:17:39.097588586Z
-updated_at: 2026-11-15T02:46:34.201163694Z
+updated_at: 2026-11-15T06:27:33.000836189Z

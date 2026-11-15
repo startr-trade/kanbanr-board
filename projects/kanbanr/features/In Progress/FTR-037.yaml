@@ -94,7 +94,8 @@ definition:
     tests:
     - name: walkthrough::guard::tests::a_board_outside_the_fence_refuses_to_start
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: walkthrough::guard::tests::setup_log_names_binary_skill_model_and_rules
       kind: unit
       state: red
@@ -105,11 +106,12 @@ definition:
     tests:
     - name: walkthrough::answer::tests::runbook_then_recommended_then_first
       kind: unit
-      state: red
+      state: green
       checked_rev: 1138833941f4
     - name: walkthrough::answer::tests::a_question_in_text_is_answered_like_a_dialog
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: "walkthrough: every question asked in a run has one row in questions.tsv"
       kind: integration
       state: planned
@@ -119,29 +121,35 @@ definition:
     tests:
     - name: walkthrough::person::tests::a_missing_offer_is_a_finding_and_the_run_goes_on
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: walkthrough::person::tests::a_decision_goes_through_the_write_route_as_the_scripted_person
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: walkthrough::truth::tests::a_shipped_claim_without_a_tag_or_a_passed_run_is_a_mismatch
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: walkthrough::person::tests::a_page_claim_reads_the_rendered_text
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: walkthrough::person::tests::a_press_takes_the_decision_through_the_page
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: walkthrough::person::tests::no_browser_makes_page_steps_findings
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
   - id: R-4
     kind: functional
     text: WHEN a run ends, THE SYSTEM SHALL keep every raw capture (transcript, board bundle and copy, monitor log, screenshots, remote refs and tags, CI results, questions.tsv, prepared.tsv, truth.txt, setup.log) under a manifest of checksums, and SHALL derive decisions.tsv and metrics.md from the captures alone so that a second derive is byte-identical
     tests:
     - name: walkthrough::capture::tests::the_manifest_lists_every_capture_and_verifies
       kind: unit
-      state: red
+      state: green
       checked_rev: 1138833941f4
     - name: walkthrough::derive::tests::a_second_derive_over_the_fixture_is_byte_identical
       kind: unit
@@ -153,7 +161,8 @@ definition:
     tests:
     - name: prepared::tests::a_batch_of_results_is_confirmed_or_rejected_at_once
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: web::check_review_page_offers_one_click_for_a_batch
       kind: unit
       state: green
@@ -164,7 +173,8 @@ definition:
     tests:
     - name: evidence::tests::a_walkthrough_test_is_automated_evidence_not_a_manual_check
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
   - id: R-7
     kind: functional
     text: WHEN both guide runbooks (TOGAF and agile) are run on the installed kanbanr with no person present, THE SYSTEM SHALL complete each from an empty folder to a cut release with zero stops, and SHALL prepare the eight v0.6.0 walkthrough checks as one batch
@@ -193,14 +203,16 @@ definition:
     tests:
     - name: walkthrough::person::tests::pause_at_decisions_waits_for_the_board_to_change
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
   - id: R-10
     kind: functional
     text: WHILE a run is in progress, THE SYSTEM SHALL write nothing outside the run's folder, its scratch board, its own remotes and the target board's prepared records, and SHALL refuse a push to any other remote
     tests:
     - name: walkthrough::guard::tests::a_push_to_a_remote_that_is_not_the_runs_is_refused
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1138833941f4
     - name: "walkthrough: a fake-claude run leaves the public board and the kanbanr repository untouched"
       kind: integration
       state: planned
@@ -315,4 +327,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T18:17:39.097588586Z
-updated_at: 2026-11-15T09:57:28.302268691Z
+updated_at: 2026-11-15T10:18:00.964353435Z

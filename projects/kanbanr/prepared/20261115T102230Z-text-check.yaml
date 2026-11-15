@@ -1,0 +1,25 @@
+id: 20261115T102230Z-text-check
+kind: text-check
+subject:
+  item: FTR-003
+  target: item:FTR-004
+fields:
+  outcome: confirmed
+  why: every FTR-003 name it cites is as built (PositionRef, read_position, at_commit, is_clean, short, blob_id, is_view_id, the routes); read 15 Nov 2026 against 3e2641b
+  covers:
+    text_changed_at: 2026-11-15T08:16:12+05:30
+    commits:
+    - 2a52c13ce7d9aca26b01660e41cf886c995f6a23
+    - 5b10b2d7abb83f9c61bfa7b21d161023a8845370
+    - 8c723015fea4eaab4a8edce4599628f28c5feb09
+    - 7bd507dd5fe49a1da499d7b14e2fcd3d7b686b6a
+    - efea05da399321137d80f4ee96cac93517619816
+sources:
+- label: Read docs at the position you pick
+  url: item:FTR-004
+- label: FTR-003 change
+  url: commit:7bd507dd5fe49a1da499d7b14e2fcd3d7b686b6a
+by: Claude
+origin: conversation
+at: 2026-11-15T10:22:30.22248152Z
+rev: 7bd507dd5fe49a1da499d7b14e2fcd3d7b686b6a

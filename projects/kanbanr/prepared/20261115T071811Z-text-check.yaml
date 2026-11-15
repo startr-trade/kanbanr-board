@@ -1,0 +1,23 @@
+id: 20261115T071811Z-text-check
+kind: text-check
+subject:
+  item: DEF-063
+  target: item:FEAT-190
+fields:
+  outcome: confirmed
+  why: the catch-up merge, its message and sprint_close are unchanged; only how agentscope::drift counts the merge changed; read 15 Nov 2026 against c42d25f
+  covers:
+    text_changed_at: 2026-11-13T12:35:00+05:30
+    commits:
+    - f30adfc3b4cf2bd3ee6a3092897b579f9cc94b64
+    - 1a2953638f5de991fb9db03ecaeaa289b96facc1
+    - c42d25f02cf13499056bc17e0c0c9c731fb75eed
+sources:
+- label: "Stage-driven merges and carry-over: entering integrate merges the item; unfinished items carry over"
+  url: item:FEAT-190
+- label: DEF-063 change
+  url: commit:c42d25f02cf13499056bc17e0c0c9c731fb75eed
+by: Claude
+origin: conversation
+at: 2026-11-15T07:18:11.629998439Z
+rev: c42d25f02cf13499056bc17e0c0c9c731fb75eed

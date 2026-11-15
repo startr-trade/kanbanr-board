@@ -1,0 +1,21 @@
+id: 20261115T071723Z-text-check
+kind: text-check
+subject:
+  item: DEF-058
+  target: item:FEAT-202
+fields:
+  outcome: confirmed
+  why: FEAT-202 says both build scripts read CARGO_MANIFEST_DIR at run time and fail loudly without the monitor or skill; DEF-058 adds rerun-if-changed paths from git rev-parse --git-path to the CLI's build.rs and changes neither statement; read 15 Nov 2026
+  covers:
+    text_changed_at: 2026-10-21T17:50:39+05:30
+    commits:
+    - a6d864b69513be0a09f01c22a8923e57ae6a8a34
+sources:
+- label: A cached build can ship without the monitor or the skill
+  url: item:FEAT-202
+- label: DEF-058 change
+  url: commit:a6d864b69513be0a09f01c22a8923e57ae6a8a34
+by: Claude
+origin: conversation
+at: 2026-11-15T07:17:23.060167267Z
+rev: a6d864b69513be0a09f01c22a8923e57ae6a8a34

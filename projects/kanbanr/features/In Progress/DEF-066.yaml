@@ -129,7 +129,7 @@ definition:
     - name: views::tests::a_crlf_checkout_gives_the_lf_checkouts_view
       kind: integration
       state: green
-      checked_rev: 16da116
+      checked_rev: "1226077"
   - id: R-4
     kind: functional
     text: THE SYSTEM SHALL give, on a checkout with no line-ending conversion configured, positions byte-identical to the raw-bytes reading; SHALL convert no tracked file whose raw bytes hash to its HEAD blob; and SHALL give the same position whatever the number of threads that read the checkout
@@ -262,4 +262,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T17:19:33.854031862Z
-updated_at: 2026-11-15T18:18:19.060905246Z
+updated_at: 2026-11-15T18:18:19.414621654Z

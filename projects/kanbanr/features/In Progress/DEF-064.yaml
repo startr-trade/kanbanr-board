@@ -70,7 +70,8 @@ definition:
       checked_rev: 635ba75
     - name: origin::tests::a_second_identical_approval_records_nothing
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 635ba75
   - id: R-3
     kind: functional
     text: WHILE the Approve or Ratify button on the Review page is disabled, THE SYSTEM SHALL show beside it one sentence that says what is missing and who provides it
@@ -143,4 +144,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T07:49:43.365924463Z
-updated_at: 2026-11-15T15:47:32.077125963Z
+updated_at: 2026-11-15T15:47:32.478867924Z

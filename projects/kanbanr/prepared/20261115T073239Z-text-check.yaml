@@ -1,0 +1,21 @@
+id: 20261115T073239Z-text-check
+kind: text-check
+subject:
+  item: SPK-001
+  target: item:DEF-050
+fields:
+  outcome: confirmed
+  why: DEF-050 describes drift flags and settlements, nothing about positions or views; the flag comes from this item's own trail paragraph naming DEF-050; read 15 Nov 2026
+  covers:
+    text_changed_at: 2026-11-15T08:15:37+05:30
+    commits:
+    - e9e88a2ad01d3e525db7904446721200f48e8b2b
+sources:
+- label: A sign-off can rest on a text edited only to clear its flag
+  url: item:DEF-050
+- label: SPK-001 change
+  url: commit:e9e88a2ad01d3e525db7904446721200f48e8b2b
+by: Claude
+origin: conversation
+at: 2026-11-15T07:32:39.544122225Z
+rev: e9e88a2ad01d3e525db7904446721200f48e8b2b

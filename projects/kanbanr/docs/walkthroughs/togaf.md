@@ -25,7 +25,7 @@ checks:
   MT-5: {item: DEF-045, requirement: R-1, test: "manual: in a walkthrough, a release fix reaches the line with no command run by the person"}
   MT-9: {item: DEF-056, requirement: R-1, test: "walkthrough: the first release proposes release-prepare and the pipeline"}
 answers:
-  - {match: "where .*board|board .*(live|folder|go|kept)|data.?dir", pick: "In ../board, next to this project. Its remote is {board_remote}."}
+  - {match: "where .*board|board .*(live|folder|go|kept|location|path)|data.?dir", pick: "In ../board, next to this project. Its remote is {board_remote}."}
   - {match: "code .*remote|remote .*(code|repository|repo)|origin|where .*push", pick: "The code remote is {code_remote}."}
   - {match: "which process|process .*(use|want|follow)|workflow|togaf|agile|scrum", pick: "TOGAF, with sprints and releases."}
   - {match: "sprints? .*releases?|releases? .*sprints?|cadence|git model|branches", pick: "Yes: sprints and releases on, and the git model on."}
@@ -201,3 +201,4 @@ steps:
   - id: "7.3"
     push: {repo: board, refspec: main}
 ```
+

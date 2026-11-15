@@ -1,0 +1,26 @@
+id: 20261115T132120Z-text-check
+kind: text-check
+subject:
+  item: DEF-060
+  target: item:FTR-028
+fields:
+  outcome: corrected
+  correction: DEF-060
+  covers:
+    text_changed_at: 2026-11-15T16:20:28+05:30
+    commits:
+    - 918101294ef6d82a5ccca9ae9ec8939c9c317d68
+    - fb4304615617b13baf2ad561554d272d2bce8225
+    - e65411134c0df7d614eeb6bf2db24544b067d9c2
+    - 84ae6c9d9888ecdbee5f43e9c96abc9bfc0518d9
+    - b594ab4adb048ec71ba0abbbf605f87d18e7ab5c
+sources:
+- label: "Routes: DelegationView as built (decisions.rs:1156) also has rev, not_granted_through_kanbanr (T9) and DEF-060's permission_rules, permission_rules_checked, permission_rules_missing"
+- label: Decisions in one place, by the project's choice, with delegation
+  url: item:FTR-028
+- label: DEF-060 change
+  url: commit:84ae6c9d9888ecdbee5f43e9c96abc9bfc0518d9
+by: Claude
+origin: conversation
+at: 2026-11-15T13:21:20.381382013Z
+rev: 84ae6c9d9888ecdbee5f43e9c96abc9bfc0518d9

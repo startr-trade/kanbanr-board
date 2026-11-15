@@ -115,5 +115,34 @@ definition:
     rev: a2dea9e0508ee764
     status: Planned
     origin: monitor
+  signoffs:
+  - id: design-review
+    by: Venkatraman B
+    at: 2026-11-15T06:52:34.120918862Z
+    rev: a2dea9e0508ee764
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 6a7c01da98664f0a
+      "requirements/R-1/tests/agentscope::tests::a_catch_up_merge_is_not_agent_work_ahead_of_the_board": 9baefa47cf8a2c63
+      "requirements/R-1/tests/coderepo::tests::work_since_counts_only_a_branchs_own_non_merge_commits": a81b58864c76b20a
+      "requirements/R-1/tests/gitmodel::tests::line_branches_names_main_integration_sprints_and_releases_that_exist": 9f7c40426876dec5
+      requirements/R-2: 00079175c64a5081
+      "requirements/R-2/tests/agentscope::tests::a_catch_up_merge_is_not_agent_work_ahead_of_the_board": 9baefa47cf8a2c63
+      "requirements/R-2/tests/coderepo::tests::work_since_counts_only_a_branchs_own_non_merge_commits": a81b58864c76b20a
+      requirements/R-3: 8c662c9f4cb61316
+      "requirements/R-3/tests/agentscope::tests::a_catch_up_merge_is_not_agent_work_ahead_of_the_board": 9baefa47cf8a2c63
+      "requirements/R-3/tests/local_mode::scope_drift_ignores_a_sprint_catch_up_merge": f11dd424d925c6ea
+      "requirements/R-3/tests/local_mode::the_stop_hook_does_not_block_a_session_over_a_catch_up_merge": 99b7e669dc838c29
+      statement: 38389baca824b944
+      zachman/how: ee982552594ab2b1
+      zachman/what: 8f007b3fd54e948c
+      zachman/when: 2d5e4187aa7949f0
+      zachman/where: ccd788577ad56d25
+      zachman/who: 2993830f7721da06
+      zachman/why: 9a3a53b46735c485
+    spec_rev: d8f9f5d8af6c1375
+    status: Planned
+    origin: monitor
 created_at: 2026-11-14T18:55:11.869057951Z
-updated_at: 2026-11-15T06:50:41.505868046Z
+updated_at: 2026-11-15T06:52:34.120918862Z

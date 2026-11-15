@@ -1,0 +1,25 @@
+id: 20261115T080020Z-text-check
+kind: text-check
+subject:
+  item: DEF-053
+  target: item:FTR-033
+fields:
+  outcome: corrected
+  correction: DEF-053
+  covers:
+    text_changed_at: 2026-11-15T12:18:11+05:30
+    commits:
+    - cac7743b5710c1489516de92d72232e8d4056046
+    - 85a25f4c7e955f07485c582a8caec9a117a35d64
+    - e07f6eb9ffd235588618da03c71e7f3f16e81158
+    - f467f1c014b38f96fb2f1463d1e6f646e6599158
+sources:
+- label: its test plan calls setup_questions with two arguments; the branch's signature has three (tracked, git_identity, has_remote); corrected
+- label: A project's engineering baseline, built from a practice profile asked at setup or when first needed
+  url: item:FTR-033
+- label: DEF-053 change
+  url: commit:f467f1c014b38f96fb2f1463d1e6f646e6599158
+by: Claude
+origin: conversation
+at: 2026-11-15T08:00:20.403050816Z
+rev: f467f1c014b38f96fb2f1463d1e6f646e6599158

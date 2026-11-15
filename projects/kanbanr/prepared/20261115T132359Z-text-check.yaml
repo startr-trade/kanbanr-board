@@ -1,0 +1,24 @@
+id: 20261115T132359Z-text-check
+kind: text-check
+subject:
+  item: DEF-057
+  target: item:FTR-016
+fields:
+  outcome: confirmed
+  why: "No sentence touches the change: FTR-016 writes warnings at the cut, where again_offer already returns None (at or after cut_index); it edits promote_with/ship_release, DEF-057 plan_promotion"
+  covers:
+    text_changed_at: 2026-11-15T13:02:24+05:30
+    commits:
+    - 86ecfcb0322cfe8b9a00e903838db8e892047e74
+    - e6d220189cd286121a91bf0403e3af67c857aa6a
+    - ecac64eea74abf4172b11092d544e2801f22f471
+    - 32abf4bd47f87b4c8bc39693dd5aa91d9e697251
+sources:
+- label: An optional link to katalogr
+  url: item:FTR-016
+- label: DEF-057 change
+  url: commit:32abf4bd47f87b4c8bc39693dd5aa91d9e697251
+by: Claude
+origin: conversation
+at: 2026-11-15T13:23:59.37921944Z
+rev: 32abf4bd47f87b4c8bc39693dd5aa91d9e697251

@@ -4,7 +4,7 @@ Everything is human-readable files under `data/projects/<name>/`:
 
 | File | Holds |
 |------|-------|
-| `config.yaml` | statuses, allowed transitions, displayed/no-op states, and the lighter `paths` a kind may take ([FTR-019](/p/kanbanr/feature/FTR-019)) |
+| `config.yaml` | statuses, allowed transitions, displayed/no-op states, the lighter `paths` a kind may take ([FTR-019](/p/kanbanr/feature/FTR-019)), and the project's optional `repository` — the code repository it tracks, as `url` (the git remote as recorded) and `private` (written only when true: the board README then names the repository and never links it); absent unless recorded, and kept through `extra` by an older kanbanr ([DEF-053](/p/kanbanr/feature/DEF-053)) |
 | `features/<Status>/<CODE>.yaml` | an item's metadata, filed under its status folder (`Planned/`, `In Progress/`, `Completed/`); the code's prefix says its kind (`FEAT-`, `DEF-`, `FTR-`) |
 | `features/<Status>/features-spec/<CODE>.md` | the item's specification, beside its metadata; both move together when the status changes |
 | `milestones/MS-*.yaml` | a milestone and its `depends_on` (a DAG) |
@@ -307,5 +307,6 @@ for the others.
 
 A kanbanr older than this keeps the three keys through `extra` and writes them back, but would not
 apply them. Read with the flow in [Data flow](/p/kanbanr/docs/file/design/data-flow.md).
+
 
 

@@ -198,3 +198,7 @@ Not changed anywhere: the approved statements, goals, dimensions and requirement
 ## 6. Answers (15 Nov 2026)
 
 The person accepted the 24 recommendations as a block. The three structural questions: X1 — FTR-037 ships both the page check and the button press in its first version (`headless_chrome`), so the four walkthrough tests can be recorded by the first runs; FTR-006 Q15 — the `system-baseline` part ships in the built-in presets, with the process-update notice naming what adopting adds; FTR-005 Q11 — the record is "the project's facts" and the item's title follows. Each item's spec carries its answers under "Answered by the person".
+
+## Addendum (15 Nov 2026, after FTR-003 built)
+
+FTR-003 built in the first wave, after SPK-001 and before FTR-005 and MNT-002. Its repository docs are under `docs/src/…` (MNT-002 renames them with everything else). `views::project_facts(store, project)` computes `facts_version(head_commit(board) or "none", "")`: the facts revision is `""` until [FTR-005](/p/kanbanr/feature/FTR-005) lands, and FTR-005 wires `facts::load(store, id)` → `Facts::content_rev()` into that function (one line; the view ID of every project with a facts record changes once, as the Design intends).

@@ -23,6 +23,9 @@ todo_lists:
   - key: T2
     text: "T2: api/crates/kanbanr-core/src/coderepo.rs: setup_pending(root) with the fail-safe handling above (run, not succeeds, for the cat-file), staged_paths(root), and repo_facts_staged(root, message). repo_facts fills setup_pe…"
     state: NotStarted
+  - key: T3
+    text: "T3: api/crates/kanbanr-cli/src/main.rs:5238 (run_check_branch): coderepo::repo_facts_staged(&ctx.root, None) in place of repo_facts. run_guard (:4664) and run_check_msg (:5181) stay on repo_facts. Depends on T2."
+    state: NotStarted
   created_at: 2026-11-15T18:28:15.967705466Z
 definition:
   statement: One setup commit that lands the .kanbanr marker, CLAUDE.md and .gitignore on the default branch of a repository that already has history, for the person setting kanbanr up in an existing project, so that the board is found from every branch and worktree cut after setup
@@ -71,4 +74,4 @@ definition:
       kind: integration
       state: planned
 created_at: 2026-11-15T17:58:22.954235269Z
-updated_at: 2026-11-15T18:28:16.360350058Z
+updated_at: 2026-11-15T18:28:16.550933096Z

@@ -100,9 +100,43 @@ definition:
     at: 2026-11-13T13:43:05.511751733Z
     rev: 7a1a4de25058bfcb
     status: Planned
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-15T02:45:15.646616542Z
+    rev: 7a1a4de25058bfcb
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-4: ca6587b09b8ed8a7
+      requirements/R-1: 5115d3dcc18a042d
+      "requirements/R-1/tests/docsbuilt::tests::docs_to_change_drops_read_only_links": 72d6cd0c667f579e
+      "requirements/R-1/tests/doctor::tests::an_item_that_links_docs_is_not_told_it_names_none": 3f634c80b363bae1
+      "requirements/R-1/tests/readiness::tests::a_linked_doc_not_on_the_board_is_an_error": 8aa4a11a34ccb8a1
+      "requirements/R-1/tests/readiness::tests::docs_updated_gate": 6a61a7f35866cbe7
+      "requirements/R-1/tests/readiness::tests::docs_updated_reads_board_docs_linked_under_affects_docs": 36b8973238c8dc4a
+      statement: 1efd4580d7f35821
+      zachman/how: 96bc3d47f59a19f1
+      zachman/what: df5004bcd6e59657
+      zachman/when: 1478629a132e8665
+      zachman/where: 6f9133af326f7998
+      zachman/who: 567ac04ee4aa617c
+      zachman/why: 254a5501ce4cf332
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: item:MNT-008
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-14T19:23:25.558121185Z
+      rev: 39e8a8262fce1621de8b2325e302a16e12ce288c
+      text_changed_at: 2026-11-13T19:12:48+05:30
+      why: MNT-008 states the fixture rule (commit the doc before the item enters its stage, or move after next_second); DEF-047's new fixture linked_docs_board follows it and nothing in MNT-008 describes the docs_updated gate; the flag comes from DEF-047's test-plan link; read 15 Nov 2026
+      prepared: 20261114T192325Z-text-check
+    branch_heads:
+      fix/DEF-047-the-docs-updated-gate-ignores-board-docs: 39e8a8262fce1621de8b2325e302a16e12ce288c
 history:
 - at: 2026-11-14T18:08:35.828580066Z
   from: Planned
   to: In Progress
 created_at: 2026-11-13T09:06:33.558144581Z
-updated_at: 2026-11-14T19:25:56.318440206Z
+updated_at: 2026-11-15T02:45:15.647162198Z

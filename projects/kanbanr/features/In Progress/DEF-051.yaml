@@ -120,9 +120,36 @@ definition:
     at: 2026-11-13T15:12:00.410796196Z
     rev: 7a65638418aad858
     status: Planned
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-15T02:45:46.772147467Z
+    rev: 7a65638418aad858
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 48f2502bb7b67fea
+      "requirements/R-1/tests/coderepo::tests::delete_merged_branch_refuses_an_unmerged_or_checked_out_branch": a70d9b63d760fae8
+      "requirements/R-1/tests/gitdrift::tests::tidy_lists_finished_merged_item_branches_and_merged_agent_branches_only": c3167f507862a137
+      "requirements/R-1/tests/local_mode::git_tidy_deletes_merged_branches_after_one_confirmation_and_keeps_unmerged_ones": c3484133ce521399
+      "requirements/R-1/tests/local_mode::sprint_close_says_when_merged_branches_can_go": 7f6c93a2f5048997
+      requirements/R-2: c4a18f9797ac7efe
+      "requirements/R-2/tests/agentscope::tests::claim_records_the_agent_branch_only_for_a_worktree_agent_name": 805c3c042e98a356
+      "requirements/R-2/tests/agentscope::tests::revoking_a_scope_deletes_its_merged_agent_branch": 4f54f9627f293d93
+      "requirements/R-2/tests/agentscope::tests::revoking_a_scope_keeps_an_unmerged_agent_branch": 9003adb776da6457
+      statement: 9341090c1772432d
+      zachman/how: e6e752b2eee9dfae
+      zachman/what: a1ce88568eef9050
+      zachman/when: f4f58c2317fcf6dc
+      zachman/where: 091692eae6359d13
+      zachman/who: 99a0441512f12f2b
+      zachman/why: 9364dc4f768d701a
+    status: In Progress
+    origin: monitor
+    branch_heads:
+      fix/DEF-051-sprint-close-asks-about-each-merged-bran: 253083f817bd4cd6043d4c334d569b8310caa5bb
 history:
 - at: 2026-11-14T18:08:34.331825895Z
   from: Planned
   to: In Progress
 created_at: 2026-11-13T14:58:05.120618538Z
-updated_at: 2026-11-14T19:25:55.585420618Z
+updated_at: 2026-11-15T02:45:46.772738678Z

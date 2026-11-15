@@ -29,6 +29,9 @@ todo_lists:
   - key: T4
     text: "T4: api/crates/kanbanr-cli/tests/local_mode.rs: setup_commits_its_marker_in_a_repository_with_history (R-1, R-2, R-3) as the test plan describes. Put it after cli_the_first_commit_of_a_new_repo_is_allowed and copy that te…"
     state: NotStarted
+  - key: T5
+    text: "T5: Skill, docs, changelog: the SKILL.md bullet and the plan line; the docs/src/using/traceability.md sentence; the CHANGELOG.md Fixed line; then run tools/docs/sync.sh and commit the mirrored chapter (L-38). Depends on T…"
+    state: NotStarted
   created_at: 2026-11-15T18:28:15.967705466Z
 definition:
   statement: One setup commit that lands the .kanbanr marker, CLAUDE.md and .gitignore on the default branch of a repository that already has history, for the person setting kanbanr up in an existing project, so that the board is found from every branch and worktree cut after setup
@@ -77,4 +80,4 @@ definition:
       kind: integration
       state: planned
 created_at: 2026-11-15T17:58:22.954235269Z
-updated_at: 2026-11-15T18:28:16.741430147Z
+updated_at: 2026-11-15T18:28:16.935181112Z

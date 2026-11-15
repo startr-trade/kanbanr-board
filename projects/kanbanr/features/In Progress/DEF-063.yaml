@@ -74,7 +74,8 @@ definition:
       checked_rev: c42d25f
     - name: agentscope::tests::a_catch_up_merge_is_not_agent_work_ahead_of_the_board
       kind: unit
-      state: red
+      state: green
+      checked_rev: c42d25f
     violates: FEAT-214/R-9
   - id: R-3
     kind: functional
@@ -157,4 +158,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T18:55:11.869057951Z
-updated_at: 2026-11-15T07:09:11.315980218Z
+updated_at: 2026-11-15T07:09:11.928971828Z

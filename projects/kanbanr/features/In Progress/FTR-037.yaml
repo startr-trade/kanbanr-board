@@ -80,6 +80,9 @@ todo_lists:
     text: "T16: before the real runs — (a) a run's Claude config gets the skill this binary carries (as kanbanr skill install writes it), not a link to the person's installed copy, and setup.log says so and notes a differing installed copy (G-6); (b) a check marker named on several steps is one check, passed only if every such step passed, one prepared record; (c) a board item claim may use title_matches (case-insensitive regex) beside title_contains"
     state: Completed
     changed_at: 2026-11-15T13:51:49.090932706Z
+  - key: T17
+    text: "T17: the derive fixture's raw logs (setup.log, monitor.log) tracked: *.log ignored them, so the derive test failed from a clean checkout (found by the 15 Nov preview merge); .gitignore negation for fixture logs (050c43a)"
+    state: NotStarted
   created_at: 2026-11-14T18:53:36.685296677Z
 definition:
   statement: A walkthrough that runs itself through `kanbanr walkthrough`, for the maintainer who accepts a release, so that a guide's runs are checked on every release without the person's hours, and the person's own check shrinks to what only a person can judge
@@ -388,4 +391,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T18:17:39.097588586Z
-updated_at: 2026-11-15T15:44:25.197568717Z
+updated_at: 2026-11-15T15:44:49.487383111Z

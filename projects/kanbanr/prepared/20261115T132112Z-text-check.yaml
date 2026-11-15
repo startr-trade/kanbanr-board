@@ -1,0 +1,25 @@
+id: 20261115T132112Z-text-check
+kind: text-check
+subject:
+  item: DEF-060
+  target: doc:notes/design-review-2026-11-15-b.md
+fields:
+  outcome: confirmed
+  why: "Findings 3/4/7, Refs row, §4, §5 match the build (allows prefix rule, claude_config_dir in core, settings_files, --write Outside); finding 3's FTR-035 sentence holds: FTR-035 gains it in this settlement"
+  covers:
+    text_changed_at: 2026-11-15T09:26:12+05:30
+    commits:
+    - 52cc09c9fb4a9a50a4b652ecf56c9dfb1c56875e
+    - fb4304615617b13baf2ad561554d272d2bce8225
+    - e65411134c0df7d614eeb6bf2db24544b067d9c2
+    - 84ae6c9d9888ecdbee5f43e9c96abc9bfc0518d9
+    - b594ab4adb048ec71ba0abbbf605f87d18e7ab5c
+sources:
+- label: Design review — the eight small v0.7.0 / SP-003 items (15 Nov 2026)
+  url: doc:notes/design-review-2026-11-15-b.md
+- label: DEF-060 change
+  url: commit:84ae6c9d9888ecdbee5f43e9c96abc9bfc0518d9
+by: Claude
+origin: conversation
+at: 2026-11-15T13:21:12.643092809Z
+rev: 84ae6c9d9888ecdbee5f43e9c96abc9bfc0518d9

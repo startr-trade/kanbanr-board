@@ -1,0 +1,22 @@
+id: 20261115T071814Z-text-check
+kind: text-check
+subject:
+  item: DEF-063
+  target: item:FTR-013
+fields:
+  outcome: confirmed
+  why: "no statement touches the change: docdrift.rs is not in the diff; read 15 Nov 2026 against c42d25f"
+  covers:
+    text_changed_at: 2026-11-15T08:17:07+05:30
+    commits:
+    - f30adfc3b4cf2bd3ee6a3092897b579f9cc94b64
+    - 1a2953638f5de991fb9db03ecaeaa289b96facc1
+sources:
+- label: A drift report command
+  url: item:FTR-013
+- label: DEF-063 change
+  url: commit:1a2953638f5de991fb9db03ecaeaa289b96facc1
+by: Claude
+origin: conversation
+at: 2026-11-15T07:18:14.224793559Z
+rev: 1a2953638f5de991fb9db03ecaeaa289b96facc1

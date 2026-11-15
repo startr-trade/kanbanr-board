@@ -26,6 +26,9 @@ todo_lists:
   - key: T3
     text: "T3: api/crates/kanbanr-cli/src/main.rs run_capture (:6254-6266): read tool_input.command, then without_heredoc_bodies, then simple_commands. When the parse is empty and require_project_quiet().is_some(), print the PostToo…"
     state: NotStarted
+  - key: T4
+    text: "T4: api/crates/kanbanr-cli/tests/local_mode.rs: capture_reads_unittest_and_says_when_a_run_reads_nothing (R-1, R-2), as in the test plan, copying the exec/run closures of cli_capture_report_and_defect_escape. Depends on T…"
+    state: NotStarted
   created_at: 2026-11-15T18:28:17.716012915Z
 definition:
   statement: Test results read from a `python -m unittest -v` run, and a notice when a test run prints nothing the capture hook can read, for a project whose tests use Python's standard library, so that its passing tests count as evidence and Claude learns at once when a run recorded nothing
@@ -64,4 +67,4 @@ definition:
   affects_docs:
   - design/data-flow.md
 created_at: 2026-11-15T17:58:23.675155742Z
-updated_at: 2026-11-15T18:28:18.300495014Z
+updated_at: 2026-11-15T18:28:18.491098479Z

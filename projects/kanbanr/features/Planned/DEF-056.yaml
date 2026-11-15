@@ -41,7 +41,7 @@ definition:
   zachman:
     what: The skill's steps at a project's first release, before an override, and for chores Claude files
     how: "SKILL.md: release-prepare and a CHANGELOG chore when the first release is planned; a pipeline item when setup records CI; kanbanr check again before an override; the chore questions"
-    where: skill/kanbanr/SKILL.md
+    where: skill/kanbanr/SKILL.md; kanbanr-core's gated moves (Store::gated_move_on), so an override a gate did not need is never recorded
     when: Planning a first release; any override; filing a chore
     who: The person releasing, and Claude
     why: The DOC-001 walkthrough on 14 Nov 2026
@@ -50,8 +50,8 @@ definition:
     kind: functional
     text: WHEN a project's first release is planned THE SYSTEM SHALL have Claude propose release-prepare and, where setup recorded CI, a pipeline item, before it names Promote to candidate
     tests:
-    - name: "skill: the first release proposes release-prepare and the pipeline"
-      kind: manual
+    - name: "walkthrough: the first release proposes release-prepare and the pipeline"
+      kind: walkthrough
       state: planned
     - name: skill::tests::the_first_release_proposes_release_prepare_and_the_pipeline
       kind: unit
@@ -72,6 +72,13 @@ definition:
     - name: tests::an_override_the_gate_did_not_need_is_not_recorded
       kind: unit
       state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN Claude files a chore itself, THE SYSTEM SHALL have it ask the once-only questions (a statement, a goal and an EARS requirement) as for a chore the person asks for
+    tests:
+    - name: skill::tests::a_chore_claude_files_asks_the_once_only_questions
+      kind: unit
+      state: planned
   approval:
     by: Venkatraman B
     at: 2026-11-14T07:04:23.764591456Z
@@ -85,4 +92,4 @@ definition:
   affects_docs:
   - design/process-as-configuration.md
 created_at: 2026-11-14T06:57:45.630341299Z
-updated_at: 2026-11-15T03:56:02.80199109Z
+updated_at: 2026-11-15T06:27:31.659855671Z

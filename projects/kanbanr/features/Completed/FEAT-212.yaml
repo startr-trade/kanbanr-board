@@ -198,7 +198,7 @@ definition:
       checked_rev: 7b361ee2b366388926f85d11eeabfcf29fd84611
   - id: R-12
     kind: functional
-    text: THE SYSTEM SHALL show on each unshipped release one button naming its next step, with what it will do and, for the cut, its preview, enabled only when the plan is ready, and otherwise what is missing
+    text: THE SYSTEM SHALL show on each unshipped release one button naming its next step, with what it will do and, for the cut, its preview, enabled only when the plan is ready, and otherwise what is missing; a release at a stage before the cut whose gate prepares also shows a second button that enters that stage again, only while that would change something on the release branch ([DEF-057](/p/kanbanr/feature/DEF-057))
     tests:
     - name: web::release_button_says_what_it_does
       kind: unit
@@ -286,4 +286,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-21T15:00:18.951679311Z
-updated_at: 2026-11-15T13:25:37.229413425Z
+updated_at: 2026-11-15T13:38:27.223800411Z

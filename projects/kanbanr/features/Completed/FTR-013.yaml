@@ -188,8 +188,46 @@ definition:
       checked_rev: 1138833941f4
   approval:
     by: Venkatraman B
-    at: 2026-11-12T12:41:02.624159812Z
-    rev: f8a16b1c2ca7453a
+    at: 2026-11-15T02:47:06.859416708Z
+    rev: 685e3a32c74a064f
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-4: ca6587b09b8ed8a7
+      requirements/R-1: c84036837129564b
+      "requirements/R-1/tests/docdrift::tests::documentation_files_contribute_no_names": 5af986d7fa5921c6
+      "requirements/R-1/tests/docdrift::tests::item_changes_come_from_commits_that_reference_the_item": ba7969509281dda3
+      "requirements/R-1/tests/docdrift::tests::names_are_read_from_a_diff_by_pattern": 148e04a00a30c7eb
+      requirements/R-10: 5bcb530f34009d72
+      "requirements/R-10/tests/docdrift::perf::one_item_on_a_long_history": ea9bacaf3db101bd
+      requirements/R-2: 38a75ded8d26a4e3
+      "requirements/R-2/tests/docdrift::tests::linked_texts_come_from_affects_front_matter_adr_and_links": d99924eed54c422a
+      requirements/R-3: f211bf69a90c5873
+      "requirements/R-3/tests/docdrift::tests::a_text_changed_after_the_commit_is_not_flagged": 342185a0212e5c12
+      "requirements/R-3/tests/docdrift::tests::a_text_naming_a_changed_name_is_flagged_with_its_lines": 8036677067c39c8a
+      "requirements/R-3/tests/docdrift::tests::code_span_only_names_are_not_matched_in_prose": b00e0852f23fe033
+      requirements/R-4: 20de4f19d87029b3
+      "requirements/R-4/tests/docdrift::tests::the_same_board_and_history_give_the_same_flags": f6d25b84a33b831a
+      requirements/R-5: 8fd66708b5ec0621
+      "requirements/R-5/tests/manual: the Review page lists the texts left, says Claude settles them, and offers the sign-off once none is left": 990a89e11116daba
+      requirements/R-5/tests/signing_off_docs_folded_needs_each_flagged_text_confirmed_or_corrected: 372fe175e4768346
+      requirements/R-5/tests/the_review_entry_lists_the_texts_to_check_when_docs_folded_is_offered: a68ea6f169564c03
+      requirements/R-6: 33938cc5f502ddd5
+      "requirements/R-6/tests/models::tests::a_signoff_records_what_was_checked_and_reads_without_it": 0d6e713267d5b0b7
+      requirements/R-7: acaedef5c1587dab
+      requirements/R-7/tests/a_merge_reports_the_texts_that_name_what_it_changed: f4518a77e36845a0
+      requirements/R-8: 3d0609c301e61417
+      "requirements/R-8/tests/local_mode::drift_lists_flags_for_the_board_as_text_and_json": 5211c7afd75527fe
+      requirements/R-8/tests/the_drift_route_answers_with_the_same_flags_as_the_command: 4121bb683e26f80d
+      requirements/R-9: 6c4c2c176d23f492
+      requirements/R-9/tests/the_review_entry_says_the_drift_check_was_skipped_without_a_repository: d726e62c26fddea3
+      statement: dfc928646d3d5d17
+      zachman/how: 16192c2ae47fe3ff
+      zachman/what: 376ad6a17ae3a6fe
+      zachman/when: 0a27f1af26bd58ad
+      zachman/where: 4c79501d86e6731e
+      zachman/who: 81eceedcb6e89455
+      zachman/why: 5e8972ce94d3251f
+    origin: monitor
   approvals:
   - at: 2026-11-08T14:46:12.663163687Z
     by: Venkatraman B
@@ -201,6 +239,12 @@ definition:
     verdict: approved
     rev: f8a16b1c2ca7453a
     status: Completed
+  - at: 2026-11-15T02:47:06.859416708Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 685e3a32c74a064f
+    status: Completed
+    origin: monitor
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -220,4 +264,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T14:27:48.243534452Z
-updated_at: 2026-11-14T19:23:55.211879729Z
+updated_at: 2026-11-15T02:47:06.859416708Z

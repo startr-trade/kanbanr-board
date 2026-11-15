@@ -19,7 +19,7 @@ Everything is human-readable files under `data/projects/<name>/`:
 | `gates/<name>/<time>-<sha7>.yaml` | one recorded gate result (a CI verdict on a commit), a new file per run and never rewritten ([FTR-002](/p/kanbanr/feature/FTR-002)); it records its `origin` ([FTR-034](/p/kanbanr/feature/FTR-034)) |
 | `prepared/<id>.yaml`, `prepared/<id>.resolved.yaml` | a prepared record, and the person's answer to it; two files, each written once ([FTR-034](/p/kanbanr/feature/FTR-034)) |
 | `manual/<time>-<CODE>-<R-n>.yaml` | one manual test result: who checked it, when, from where (`monitor` or `terminal`), the commit it was checked at and any note; a new file per result and never rewritten, beside the test's state on the item ([DEF-040](/p/kanbanr/feature/DEF-040)) |
-| `decisions.yaml` | where the project's decisions are taken (`monitor` or `delegated`), the delegations the person granted, and the person's review of each decision taken under one; appended to, never rewritten ([FTR-028](/p/kanbanr/feature/FTR-028)) |
+| `decisions.yaml` | where the project's decisions are taken (`monitor` or `delegated`), the delegations the person granted, and the person's review of each decision taken under one; appended to, never rewritten ([FTR-028](/p/kanbanr/feature/FTR-028)) | Its derived `Drift` (what `scope drift`, the Stop hook, session start and `git doctor` report as agent work ahead of the board) counts, since [DEF-063](/p/kanbanr/feature/DEF-063), only the branch's own non-merge commits not reachable from its base or any line branch (`main`, the integration branch, every `sprint/*` and `release/*`), committed after the item's tasks last changed; a sprint catch-up merge counts zero. The file's format is unchanged.
 
 The full tree, with the optional side files, is in the book's on-disk layout reference.
 
@@ -307,4 +307,5 @@ for the others.
 
 A kanbanr older than this keeps the three keys through `extra` and writes them back, but would not
 apply them. Read with the flow in [Data flow](/p/kanbanr/docs/file/design/data-flow.md).
+
 

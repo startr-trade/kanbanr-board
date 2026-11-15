@@ -1,0 +1,23 @@
+id: 20261115T080017Z-text-check
+kind: text-check
+subject:
+  item: DEF-053
+  target: item:FEAT-201
+fields:
+  outcome: corrected
+  correction: DEF-053
+  covers:
+    text_changed_at: 2026-11-15T12:56:02+05:30
+    commits:
+    - e07f6eb9ffd235588618da03c71e7f3f16e81158
+    - f467f1c014b38f96fb2f1463d1e6f646e6599158
+sources:
+- label: its What the README says items 1-2 and Existing boards describe the old heading, project line and refresh; corrected to DEF-053's README
+- label: Every board explains how to view it
+  url: item:FEAT-201
+- label: DEF-053 change
+  url: commit:f467f1c014b38f96fb2f1463d1e6f646e6599158
+by: Claude
+origin: conversation
+at: 2026-11-15T08:00:17.973522757Z
+rev: f467f1c014b38f96fb2f1463d1e6f646e6599158

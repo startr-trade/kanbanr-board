@@ -20,7 +20,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: src/position.rs, src/error.rs: PositionAnswer, ChangedPath, position_answer, Resolved, resolve_position, CoreError::PositionUnavailable (Display as the CLI text above). Tests views::tests::at_a_clean_commit_answers_fr…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-15T09:23:55.269595259Z
   - key: T2
     text: "T2: src/git.rs, src/views.rs: head_commit (libgit2), project_facts (reads facts::load from [FTR-005](/p/kanbanr/feature/FTR-005)), snapshot_warning; facts_version as in SPK-001. Tests views::tests::facts_cover_board_commi…"
     state: NotStarted
@@ -386,4 +387,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243275136Z
-updated_at: 2026-11-15T08:31:40.87075099Z
+updated_at: 2026-11-15T09:23:55.270218254Z

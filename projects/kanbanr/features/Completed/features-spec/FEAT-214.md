@@ -50,7 +50,7 @@ The flow:
 - The agent, started with `isolation: worktree`, runs `kanbanr scope claim SC-007` as its first step. This binds the scope on the board to its worktree path and writes a pointer file into the worktree's own git directory.
 - From then on every kanbanr process, git hook and Claude Code guard started in that worktree resolves the scope. Anything outside it is refused, and the refusal names the boundary it crossed.
 - Writes made under the scope are recorded as the person, "by the agent for FEAT-214", in the activity entry, the event, the board commit trailer and the code commit trailer.
-- Drift is reported by name in three places: the Stop hook, `git doctor` and session start. Drift means commits on the scope's branch made after the item's tasks last changed.
+- Drift is reported by name in three places: the Stop hook, `git doctor` and session start. Drift means the scope's branch's own non-merge commits made after the item's tasks last changed that no line branch (main, the integration branch, a sprint or a release branch) holds; a merge that catches the branch up with its sprint, a release or main, and what it brings in, is not drift ([DEF-063](/p/kanbanr/feature/DEF-063)).
 
 The main session, and any board with no scopes, behave exactly as today. The test fence (FEAT-195) is untouched.
 
@@ -84,7 +84,7 @@ The main session, and any board with no scopes, behave exactly as today. The tes
 | `api/crates/kanbanr-core/src/lib.rs` | `pub mod agentscope;` |
 | `api/crates/kanbanr-core/src/write.rs` | `apply` resolves the process scope; new `apply_as` does the checks, attribution, push policy override and auto-advance hold. |
 | `api/crates/kanbanr-core/src/git.rs` | `sync_all` and `set_identity` refuse in an agent context; new `is_clean(dir) -> Result<(), Vec<String>>`. |
-| `api/crates/kanbanr-core/src/coderepo.rs` | `worktree_facts(cwd)`; `commits_since(root, range, since) -> Vec<Commit>` (`git log --since`). |
+| `api/crates/kanbanr-core/src/coderepo.rs` | `worktree_facts(cwd)`; `commits_since(root, range, since) -> Vec<Commit>`, replaced in [DEF-063](/p/kanbanr/feature/DEF-063) by `local_branches(root)` and `work_since(root, head, excluding, since)` (`git log --no-merges <head> ^<excluding>…`, records kept when committed after `since`). |
 | `api/crates/kanbanr-core/src/models.rs` | `Task` gains `changed_at: Option<String>` (serde default, skipped when None). |
 | `api/crates/kanbanr-core/src/store.rs` | `set_task_state_on` stamps `changed_at`. `set_task_state_reported` and `apply_batch_with` take `hold: Option<&str>`; Some skips `auto_advance_on` and returns that text as held. |
 | `api/crates/kanbanr-core/src/dispatch.rs` | Scope routes; the task route and batch route read `hold_advance` from the body; `commit_message` entries for the scope routes. |
@@ -108,7 +108,7 @@ The main session, and any board with no scopes, behave exactly as today. The tes
   item: FEAT-214
   operations: [task.state, test.state, commit]   # design: []
   branch: feat/FEAT-214-agent-scopes-what-a-sub-agent-may-do   # build only
-  base: 8404bd2…                   # tip of `branch` at issue; drift counts base..branch
+  base: 8404bd2…                   # tip of `branch` at issue; drift excludes it, with every line branch, from the branch's own non-merge commits (DEF-063)
   issued_by: Venkatraman B         # git::identity name
   issued_at: 2026-10-21T10:00:00Z
   expires_at: 2026-10-21T18:00:00Z
@@ -330,7 +330,7 @@ Expires 2026-10-21 18:00 UTC. A refusal names the boundary it crossed: report it
 ### Drift
 `drift` looks at every non-revoked **build** scope (expired ones included, since their work may still be unrecorded):
 - `since` = the later of `last_task_change(item)` and `issued_at`;
-- commits = `coderepo::commits_since(root, "{base}..{branch}", since)`.
+- commits = `coderepo::work_since(root, branch, excluding, since)`, where `excluding` is every line branch that exists (`gitmodel::line_branches`: main from `gitmodel::main_of`, the integration branch, every `sprint/*` and `release/*`) plus `base`: the branch's own non-merge commits that none of those reaches, committed after `since` ([DEF-063](/p/kanbanr/feature/DEF-063)). A catch-up merge is zero commits; `kanbanr drift` (FTR-013) was never affected. R-9's rule is sharpened by DEF-063 R-1 to R-3: of the commits newer than the item's last task change, only the branch's own non-merge commits that no line branch holds are named; a catch-up merge, and what it brings in, is never agent work ahead of the board.
 
 Where it appears:
 - **`git doctor`:** `gitdrift::scan` adds a Warning per drifting scope: `"{item}: {n} commit(s) on {branch} since its tasks last changed at {since} (agent scope {id}): {sha7} {subject}; …"`. It also warns when an active scope's worktree no longer exists ("revoke it").

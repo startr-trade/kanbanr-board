@@ -81,7 +81,27 @@ definition:
     rev: 58aafdff1a0e6302
     status: Planned
     origin: monitor
+  signoffs:
+  - id: design-review
+    by: Venkatraman B
+    at: 2026-11-15T06:52:09.754195319Z
+    rev: 58aafdff1a0e6302
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 3e4d69e4afbdec2d
+      "requirements/R-1/tests/releases::tests::release_plan_offers_candidate_again_after_prepare_changes": 32222845c0ac5267
+      "requirements/R-1/tests/web::the_releases_page_offers_promote_to_candidate_again": d6859cd94a98c2d5
+      statement: 6345c31b115f374a
+      zachman/how: ddf835479607d0a6
+      zachman/what: c3aeb9a7a5673317
+      zachman/when: df2341a0b323bc6c
+      zachman/where: 0a39aff78e768176
+      zachman/who: e19ffffe256a6cfb
+      zachman/why: 54d74d538126877a
+    spec_rev: 607b47d4f5fdaea2
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/data-flow.md
 created_at: 2026-11-14T06:57:46.125423367Z
-updated_at: 2026-11-15T06:50:22.941750196Z
+updated_at: 2026-11-15T06:52:09.754195319Z

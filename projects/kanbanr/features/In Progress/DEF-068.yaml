@@ -32,6 +32,9 @@ todo_lists:
   - key: T5
     text: "T5: Skill, docs, changelog: the two SKILL.md edits, the docs/src/using/the-method.md runner list and sentence, the docs/src/reference/cli.md:114 row, and the CHANGELOG.md Fixed line; then run tools/docs/sync.sh and commit…"
     state: NotStarted
+  - key: T6
+    text: "T0: DEF-061's reader chain taken as the base by a no-ff merge; DEF-068's reader goes first in it"
+    state: NotStarted
   created_at: 2026-11-15T18:28:17.716012915Z
 definition:
   statement: Test results read from a `python -m unittest -v` run, and a notice when a test run prints nothing the capture hook can read, for a project whose tests use Python's standard library, so that its passing tests count as evidence and Claude learns at once when a run recorded nothing
@@ -126,4 +129,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T17:58:23.675155742Z
-updated_at: 2026-11-15T18:33:21.491458284Z
+updated_at: 2026-11-15T18:33:30.112437094Z

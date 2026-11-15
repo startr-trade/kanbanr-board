@@ -193,3 +193,8 @@ Every spec: the `**Open questions.**` paragraph is replaced by a `**Decided (15 
 - **MNT-001** — definition: `docs/guide`. Spec: `TestRef` line fixed; `classify` reads `file::name` under `tests/`; T6 after MNT-007 T3; Decided paragraph.
 
 Not changed anywhere: the approved statements, goals, dimensions and requirement texts of FTR-033 and FTR-035; the Why and Scope sections of every item beyond what the drafters had already corrected; the drafters' questions files.
+
+
+## 6. Answers (15 Nov 2026)
+
+The person accepted the 24 recommendations as a block. The three structural questions: X1 — FTR-037 ships both the page check and the button press in its first version (`headless_chrome`), so the four walkthrough tests can be recorded by the first runs; FTR-006 Q15 — the `system-baseline` part ships in the built-in presets, with the process-update notice naming what adopting adds; FTR-005 Q11 — the record is "the project's facts" and the item's title follows. Each item's spec carries its answers under "Answered by the person".

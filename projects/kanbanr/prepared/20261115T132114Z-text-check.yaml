@@ -1,0 +1,22 @@
+id: 20261115T132114Z-text-check
+kind: text-check
+subject:
+  item: DEF-060
+  target: item:FTR-024
+fields:
+  outcome: confirmed
+  why: Its auto-mode sentences record the 5 Nov denial of Claude recording a verdict FOR the person; DEF-060 covers a delegated verdict (DLG-001), keeps the verdict guard and the prepare fallback
+  covers:
+    text_changed_at: 2026-11-15T12:49:34+05:30
+    commits:
+    - fb4304615617b13baf2ad561554d272d2bce8225
+    - 84ae6c9d9888ecdbee5f43e9c96abc9bfc0518d9
+sources:
+- label: Claude takes decisions one way, and keeps quiet while it works
+  url: item:FTR-024
+- label: DEF-060 change
+  url: commit:84ae6c9d9888ecdbee5f43e9c96abc9bfc0518d9
+by: Claude
+origin: conversation
+at: 2026-11-15T13:21:14.832348312Z
+rev: 84ae6c9d9888ecdbee5f43e9c96abc9bfc0518d9

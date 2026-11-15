@@ -258,14 +258,79 @@ definition:
       checked_rev: 7b361ee2b366388926f85d11eeabfcf29fd84611
   approval:
     by: Venkatraman B
-    at: 2026-10-21T19:36:37.949320535Z
-    rev: acb215cbb469aa46
+    at: 2026-11-15T15:15:30.347838493Z
+    rev: 8e915ef4f331a6d2
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-4: ca6587b09b8ed8a7
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: e75b306bc657d1c4
+      requirements/R-1/tests/release_gates_read_beside_stage_names: 25e415dc6c2bcc7f
+      requirements/R-1/tests/release_stage_routes_round_trip: 82777742431ab2f5
+      requirements/R-10: 75af8a843986fb08
+      requirements/R-10/tests/prepare_with_nothing_configured_makes_no_commit: 2658d41f601a7f2a
+      requirements/R-11: 82f9fe378a8a8ead
+      requirements/R-11/tests/failed_promotion_undoes_every_step: 6e1b266d9085df94
+      requirements/R-12: 3abe07942ec6ef65
+      "requirements/R-12/tests/manual: on kanbanr's board, v0.3.0 goes Promote to candidate, Promote to main, then Cut v0.3.0 disabled until main is pushed, then one click cuts it, in light and dark": 7a7e9dbe8923ed45
+      requirements/R-12/tests/release_plan_route_matches_promote: 4310846cfec78d97
+      "requirements/R-12/tests/web::release_button_says_what_it_does": 50348067d99acf8f
+      requirements/R-13: 79560b0fe0377ab3
+      requirements/R-13/tests/promote_plan_changes_nothing: ec8abf780252dceb
+      requirements/R-14: 67f0137c20d19419
+      requirements/R-14/tests/promote_refuses_when_release_moved_since_plan: 2d5326c1e8472fe1
+      requirements/R-15: a43e8434db836592
+      requirements/R-15/tests/release_gates_survive_cadence_put: 3f5e35e09530364a
+      requirements/R-16: ebe62265a34d3aee
+      requirements/R-16/tests/release_flow_as_lived_with_0_2_1: 5fbb5fead7d3e668
+      requirements/R-17: 2c6da789862c2839
+      requirements/R-17/tests/an_empty_release_cannot_be_promoted: 21aa140ece39cc71
+      "requirements/R-17/tests/web::release_button_says_what_it_does": 50348067d99acf8f
+      requirements/R-2: 5d62dc5cf23a6a2f
+      requirements/R-2/tests/release_gates_validated: 6831d3dcea6ba2a4
+      requirements/R-3: c70091913c145d30
+      requirements/R-3/tests/default_release_gates_reproduce_today: 645d0e319087b269
+      requirements/R-3/tests/promote_production_cuts_tags_merges: fb76f5b30cd5902d
+      requirements/R-4: d5b9a503f0f503b9
+      requirements/R-4/tests/condition_met_by_same_promotion_counts: 4a439581cfbcb407
+      requirements/R-4/tests/promotion_refused_lists_every_missing_condition: cbc4cb7ba4df1e86
+      requirements/R-5: e535c2c9fa1a79dc
+      requirements/R-5/tests/move_main_stage_fast_forwards_without_tagging: 95ca91eb31f9e360
+      requirements/R-6: 11be8f8b98164f9e
+      requirements/R-6/tests/cut_tags_main_only_when_pushed: 8cf9652ec6704305
+      requirements/R-7: 0e6cb34080db7991
+      requirements/R-7/tests/promote_fetches_and_works_offline: a52637cbb657fda7
+      requirements/R-7/tests/pushed_condition_reads_remote_tracking_ref: e3dada1fceecaef3
+      requirements/R-8: d86de67d64a559e8
+      requirements/R-8/tests/changelog_heading_dated_with_compare_links: 86cf001d82b2e5a2
+      requirements/R-8/tests/commit_files_moves_branch_without_checkout: 65185668117376ca
+      requirements/R-8/tests/prepare_applies_every_entry_for_a_file: 3f1a34e97fe97657
+      requirements/R-8/tests/prepare_commits_version_changelog_and_notes: d61bb4f9cae94ae7
+      requirements/R-8/tests/version_files_allow_several_entries_per_path: c01947e6a118abe9
+      requirements/R-8/tests/version_template_sets_first_or_every_match: 45dfaeef9e1f1e8f
+      requirements/R-9: 96112bf2045f31a8
+      requirements/R-9/tests/prepare_refuses_unmatched_version_file: e813f8c82fe1d5fa
+      statement: cfdd0d3e7e134e3c
+      zachman/how: 452e5915aff0a795
+      zachman/what: 8f0f0e5ab05e3a6d
+      zachman/when: baf2e283e826f225
+      zachman/where: 7756023fb50d898f
+      zachman/who: a3d366e632b94fac
+      zachman/why: c8e94083a43d9f13
+    origin: monitor
   approvals:
   - at: 2026-10-21T19:36:37.949320535Z
     by: Venkatraman B
     verdict: approved
     rev: acb215cbb469aa46
     status: In Progress
+  - at: 2026-11-15T15:15:30.347838493Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 8e915ef4f331a6d2
+    status: Completed
+    origin: monitor
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -286,4 +351,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-21T15:00:18.951679311Z
-updated_at: 2026-11-15T13:38:27.223800411Z
+updated_at: 2026-11-15T15:15:30.347838493Z

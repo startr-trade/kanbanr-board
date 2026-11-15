@@ -26,6 +26,9 @@ todo_lists:
   - key: T3
     text: "T3: api/crates/kanbanr-cli/src/main.rs: ClaudeCmd::Permissions { write } with its action class (Read / Outside), run_claude's arm as specified (--json shape, the .gitignore warning, exit 0), permission_hint, printed after…"
     state: NotStarted
+  - key: T4
+    text: "T4: web/src/types.ts (DelegationView.permission_rules?: string[], permission_rules_checked?: boolean, permission_rules_missing?: string[]), web/src/pages/ReviewPage.tsx (DecisionsHere, the granted line: the hint when view…"
+    state: NotStarted
   created_at: 2026-11-15T03:56:06.680103025Z
 definition:
   statement: A delegation that Claude can use under Claude Code's auto mode, for a person who granted one, so that a decision they delegated is taken without their click
@@ -74,4 +77,4 @@ definition:
   affects_docs:
   - decisions/0019-decisions-are-taken-where-the-project-ch.md
 created_at: 2026-11-14T11:07:31.822959565Z
-updated_at: 2026-11-15T03:56:07.300525214Z
+updated_at: 2026-11-15T03:56:07.505895607Z

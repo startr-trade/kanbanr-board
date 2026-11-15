@@ -95,7 +95,30 @@ definition:
     rev: 68e58abb9127830b
     status: Planned
     origin: monitor
+  signoffs:
+  - id: design-review
+    by: Venkatraman B
+    at: 2026-11-15T06:52:27.982330571Z
+    rev: 68e58abb9127830b
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      requirements/R-1: 5cf00440f3ab16c4
+      "requirements/R-1/tests/evidence::tests::capture_reads_vitest5_lines_with_durations": c04a0b2cdc0dbcdf
+      requirements/R-2: f2d7590e75d341dc
+      "requirements/R-2/tests/evidence::tests::pytest_verbose_lines_are_read_as_node_ids": 1bcd00024f7565d8
+      requirements/R-3: 291873bb18f8197b
+      "requirements/R-3/tests/evidence::tests::playwright_list_lines_are_read_as_file_and_titles": 23d69de49aa88335
+      statement: c828c51c918dcdab
+      zachman/how: 2b1d5853fc41937f
+      zachman/what: ef98e882058ea8f4
+      zachman/when: 7dedee74127f0b4c
+      zachman/where: 3e0bd2f93f816025
+      zachman/who: 8f5dedebeb49bccf
+      zachman/why: 6cc622256ec36eb7
+    spec_rev: 5e689a7ae16ee24d
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/data-flow.md
 created_at: 2026-11-14T11:07:32.340716213Z
-updated_at: 2026-11-15T06:50:33.243075116Z
+updated_at: 2026-11-15T06:52:27.982330571Z

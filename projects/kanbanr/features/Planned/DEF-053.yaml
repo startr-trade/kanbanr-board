@@ -26,6 +26,9 @@ todo_lists:
   - key: T3
     text: "T3: api/crates/kanbanr-core/src/store.rs, dispatch.rs, doctor.rs, project.rs: set_project_meta with the two new parameters and the refusal; build_project_config and PATCH /projects/{p} read repository and repository_priva…"
     state: NotStarted
+  - key: T4
+    text: "T4: api/crates/kanbanr-cli/src/main.rs: the Init and ProjectCmd::Edit flags; run_init records the remote by default and prints the two lines; ProjectCmd::Edit sends repository (\"\" for removal) and repository_private (as a…"
+    state: NotStarted
   created_at: 2026-11-15T03:55:59.979607001Z
 definition:
   statement: A board whose README names and links the project it tracks, for someone who opens the board on its remote server, so that they see whose plan it is before they see the tool that keeps it
@@ -74,4 +77,4 @@ definition:
   affects_docs:
   - design/data-model.md
 created_at: 2026-11-14T06:53:25.306344267Z
-updated_at: 2026-11-15T03:56:00.553753253Z
+updated_at: 2026-11-15T03:56:00.74319213Z

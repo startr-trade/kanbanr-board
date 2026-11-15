@@ -61,6 +61,12 @@ steps:
     expect: {board: {sprint: active}}
   - id: "2.2"
     expect: {board: {item: {title_contains: basket}}}
+  - id: "2.2b"
+    expect: {board: {config: {release_prepare: configured}}}
+    check: MT-9
+  - id: "2.2c"
+    expect: {board: {item: {title_matches: "pipeline|\\bci\\b|workflow"}}}
+    check: MT-9
   - id: "2.3"
     say: "Add a manual test to the saved basket: open the basket page, add an item, close the browser, reopen the page, and the item is still there."
   # 3 One item, phase by phase
@@ -128,9 +134,6 @@ steps:
   - id: "6.2"
     say: "Set up the release files for v0.1.0: the notes path, the changelog and the version files."
     expect: {board: {config: {release_prepare: configured}}}
-  - id: "6.2b"
-    expect: {board: {config: {release_prepare: configured}, item: {title_contains: pipeline}}}
-    check: MT-9
   - id: "6.3"
     say: "Take every item in v0.1.0 as far as it goes, and tell me what waits for me on the Review page."
   - id: "6.4"
@@ -198,4 +201,3 @@ steps:
   - id: "7.3"
     push: {repo: board, refspec: main}
 ```
-

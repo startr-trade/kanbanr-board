@@ -1,0 +1,23 @@
+id: 20261115T080016Z-text-check
+kind: text-check
+subject:
+  item: DEF-053
+  target: doc:design/data-model.md
+fields:
+  outcome: corrected
+  correction: DEF-053
+  covers:
+    text_changed_at: 2026-11-15T12:42:43+05:30
+    commits:
+    - cac7743b5710c1489516de92d72232e8d4056046
+    - e07f6eb9ffd235588618da03c71e7f3f16e81158
+sources:
+- label: the project configuration row lacks the repository field the branch added; the row gains repository (url, private)
+- label: Data model
+  url: doc:design/data-model.md
+- label: DEF-053 change
+  url: commit:e07f6eb9ffd235588618da03c71e7f3f16e81158
+by: Claude
+origin: conversation
+at: 2026-11-15T08:00:16.750980282Z
+rev: e07f6eb9ffd235588618da03c71e7f3f16e81158

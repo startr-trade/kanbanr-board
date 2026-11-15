@@ -20,6 +20,9 @@ todo_lists:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/evidence.rs: enum Unittest, read_unittest, unittest_outcome. In parse_results, add the head state and put read_unittest first in the chain, as specified. Add the UNITTEST_3_14 fixture and t…"
     state: NotStarted
+  - key: T2
+    text: "T2: evidence.rs: READABLE_RUNNERS, test_runner, unread_run_notice, exactly the rules and text above. Test evidence::tests::a_test_run_capture_cannot_read_is_named (R-2). Depends on —."
+    state: NotStarted
   created_at: 2026-11-15T18:28:17.716012915Z
 definition:
   statement: Test results read from a `python -m unittest -v` run, and a notice when a test run prints nothing the capture hook can read, for a project whose tests use Python's standard library, so that its passing tests count as evidence and Claude learns at once when a run recorded nothing
@@ -58,4 +61,4 @@ definition:
   affects_docs:
   - design/data-flow.md
 created_at: 2026-11-15T17:58:23.675155742Z
-updated_at: 2026-11-15T18:28:17.916557395Z
+updated_at: 2026-11-15T18:28:18.106761734Z

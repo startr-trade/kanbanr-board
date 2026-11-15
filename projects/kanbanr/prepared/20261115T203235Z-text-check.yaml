@@ -1,0 +1,22 @@
+id: 20261115T203235Z-text-check
+kind: text-check
+subject:
+  item: FTR-037
+  target: item:FTR-006
+fields:
+  outcome: confirmed
+  why: "Read against FTR-037 at 8a60228 (T16-T23): its sentences and earlier corrections still hold"
+  covers:
+    text_changed_at: 2026-11-15T20:30:43+05:30
+    commits:
+    - 748241c9c6e8e88ca940eaf10b514fb95e59f84b
+    - ab54a529cdfc4ff8d27aa7cf4d00a03d32a8b50c
+sources:
+- label: A system design baseline, and design at several levels
+  url: item:FTR-006
+- label: FTR-037 change
+  url: commit:ab54a529cdfc4ff8d27aa7cf4d00a03d32a8b50c
+by: Claude
+origin: conversation
+at: 2026-11-15T20:32:35.248238356Z
+rev: ab54a529cdfc4ff8d27aa7cf4d00a03d32a8b50c

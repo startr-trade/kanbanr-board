@@ -1,0 +1,17 @@
+id: 20261115T174930Z-manual-test
+kind: manual-test
+subject:
+  item: FTR-034
+  requirement: R-5
+  test: "manual: in a walkthrough, every sign-off, promotion and CI result is taken with one click and nothing typed"
+fields:
+  state: red
+  note: "6.20: the offer was missing; a board claim failed"
+  checked_rev: 1138833941f41ecf9df0b729436badfb76e65562
+sources:
+- label: walkthrough run togaf-v070-preview-2 step 6.20
+by: Claude
+origin: conversation
+at: 2026-11-15T17:49:30.043472351Z
+rev: 1138833941f41ecf9df0b729436badfb76e65562
+batch: togaf-v070-preview-2

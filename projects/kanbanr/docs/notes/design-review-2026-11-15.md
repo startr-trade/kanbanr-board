@@ -197,7 +197,7 @@ Not changed anywhere: the approved statements, goals, dimensions and requirement
 
 ## 6. Answers (15 Nov 2026)
 
-The person accepted the 24 recommendations as a block. The three structural questions: X1 — FTR-037 ships both the page check and the button press in its first version (`headless_chrome`), so the four walkthrough tests can be recorded by the first runs; FTR-006 Q15 — the `system-baseline` part ships in the built-in presets, with the process-update notice naming what adopting adds; FTR-005 Q11 — the record is "the project's facts" and the item's title follows. Each item's spec carries its answers under "Answered by the person".
+The person accepted the 24 recommendations as a block. The three structural questions: X1 — FTR-037 ships both the page check and the button press in its first version (through `chromiumoxide`: the person chose `headless_chrome` here, then the same day `chromiumoxide`, after `headless_chrome` proved to need a GPL-3.0 build dependency), so the four walkthrough tests can be recorded by the first runs; FTR-006 Q15 — the `system-baseline` part ships in the built-in presets, with the process-update notice naming what adopting adds; FTR-005 Q11 — the record is "the project's facts" and the item's title follows. Each item's spec carries its answers under "Answered by the person".
 
 ## Addendum (15 Nov 2026, after FTR-003 built)
 

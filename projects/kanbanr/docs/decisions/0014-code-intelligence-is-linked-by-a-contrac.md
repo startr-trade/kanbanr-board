@@ -56,3 +56,7 @@ We will:
 - CI runs the same scenarios with katalogr absent.
 - A view repeated at the same position gives the same ID.
 - `doctor` checks links at the item's position.
+
+## Proven (15 Nov 2026, [SPK-001](/p/kanbanr/feature/SPK-001))
+
+kanbanr's own `position.rs` and `views.rs` reproduce katalogr's shared position vectors (all eight cases of `position-v1.json`, line endings included) and the view-ID vector byte for byte, and a view repeats its bytes and ID at main, on a branch and with uncommitted changes. Reading a position over 10,000 files takes a median 141.8 ms in a release build on a loaded machine, under the 200 ms [FTR-003](/p/kanbanr/feature/FTR-003) proposes. Two findings to settle with katalogr through the contract: a submodule gitlink is skipped (katalogr's code does the same; CD-2's text says it counts), and a file whose only difference is line endings reads dirty in a position while git reports it clean. The full result is [the spike's note](/p/kanbanr/docs/file/notes/SPK-001-view-at-a-position.md).

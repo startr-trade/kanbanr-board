@@ -128,7 +128,51 @@ definition:
     - name: "manual: on the kanbanr board, `kanbanr tests` lists no vanished and no misattributed result, and `kanbanr doctor` lists no merged item branch; the person judges the renames and the pre-method decision"
       kind: manual
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-15T02:46:41.49649653Z
+    rev: 01a6c7caade4fa1b
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 4ac74c844abcc172
+      "requirements/R-1/tests/evidence::tests::a_test_name_is_located_by_its_kind_and_never_by_substring": 8aa6bc12fdc8c178
+      "requirements/R-1/tests/local_mode::tests_locates_rust_python_web_and_file_names_in_the_project": 06f6db3268b11be2
+      requirements/R-2: 0059244b0dfb164b
+      "requirements/R-2/tests/evidence::tests::a_vanished_result_lists_its_revision_and_a_likely_rename": 94c493ca53bc3468
+      requirements/R-3: bef469fa7e760e1b
+      "requirements/R-3/tests/evidence::tests::a_green_at_a_revision_that_lacks_the_test_is_misattributed": 395a065fa2208d93
+      requirements/R-4: dd2bcacf4a9298c6
+      "requirements/R-4/tests/evidence::tests::never_run_and_failing_tests_are_split_by_whether_they_are_written": 6486c925b7064c0a
+      requirements/R-5: ec66ed664f4d1eb7
+      "requirements/R-5/tests/evidence::tests::open_manual_and_walkthrough_tests_are_counted_per_item_and_per_release": fa7496462c76dfb9
+      "requirements/R-5/tests/local_mode::tests_reports_open_manual_checks_per_release": 3054c8952366da6b
+      requirements/R-6: c0d8722bf3e65244
+      "requirements/R-6/tests/evidence::tests::finished_items_without_a_definition_are_split_at_the_charter_date": 3d76fc06fa6b0cae
+      requirements/R-7: 2a8dc579298a80fd
+      "requirements/R-7/tests/evidence::tests::a_vanished_test_with_a_result_goes_back_to_planned": ec4ac38f6e7a85cd
+      "requirements/R-7/tests/evidence::tests::write_returns_vanished_results_to_planned_and_names_their_revisions": 4c493ae4043b0140
+      requirements/R-8: 68f97f1dd38ef02f
+      "requirements/R-8/tests/local_mode::doctor_summarises_the_evidence_when_run_from_the_project_folder": fe84ed42e6808460
+      requirements/R-9: 3c0c2deced068eba
+      "requirements/R-9/tests/manual: on the kanbanr board, `kanbanr tests` lists no vanished and no misattributed result, and `kanbanr doctor` lists no merged item branch; the person judges the renames and the pre-method decision": ed5bcfcdfae3678a
+      statement: adf255d3cef20b0a
+      zachman/how: 0fae3e61586ac309
+      zachman/what: e18ead75effb62cf
+      zachman/when: 6189f1d5829ec909
+      zachman/where: 554b9a518f5d5cdf
+      zachman/who: 927769da64195178
+      zachman/why: daea73d67da65e1d
+    origin: monitor
+  approvals:
+  - at: 2026-11-15T02:46:41.49649653Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 01a6c7caade4fa1b
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/data-flow.md
 created_at: 2026-11-03T14:27:48.243177075Z
-updated_at: 2026-11-15T02:30:59.244286149Z
+updated_at: 2026-11-15T02:46:41.49649653Z

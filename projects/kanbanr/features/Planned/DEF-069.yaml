@@ -14,5 +14,42 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A doctor that judges an item at its current stage by the gate its kind's path asks, for the person and Claude reading doctor's warnings, so that a chore is never sent after a Design section its path leaves out
+  goals:
+  - G-0
+  - G-5
+  zachman:
+    what: doctor's current-stage check (doctor::current_stage_gaps) and the gate it judges an item against
+    how: A new ProjectConfig::gate_for_kind(status, kind) returns the effective gate that applies to the kind with the parts its path's method_off leaves out removed by method::strip_gate, the copy the move check and next_gates already judge; current_stage_gaps uses it
+    where: kanbanr-core config.rs (gate_for_kind) and doctor.rs (current_stage_gaps); read by kanbanr doctor and the monitor's doctor view
+    when: Every kanbanr doctor run, for each live item whose current stage has a gate, in a process whose kind paths leave method parts out (the built-in togaf, agile, scrum and design-control chore paths)
+    who: The person and Claude reading doctor's warnings; the walkthrough's truth check, which counts them
+    why: In walkthrough run togaf-v070-preview-2 (15 Nov 2026) doctor warned that FEAT-003, a chore at Implementation, had no 'Design' section, though the chore path leaves design out and the move to Implementation passed; reproduced with the v0.7.0 preview binary
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN doctor judges an item whose kind has a path at its current stage, THE SYSTEM SHALL not warn about a method part the path leaves out, such as a chore's Design section
+    tests:
+    - name: doctor::tests::a_chore_is_judged_by_its_own_path
+      kind: unit
+      state: planned
+    - name: config::tests::gate_for_kind_strips_what_the_path_leaves_out
+      kind: unit
+      state: planned
+    violates: FTR-019/R-4
+  - id: R-2
+    kind: functional
+    text: WHEN doctor judges an item at its current stage, THE SYSTEM SHALL still warn about every condition the stage asks that the item's path does not leave out, and SHALL warn a feature with no path about a missing Design section as before
+    tests:
+    - name: doctor::tests::a_feature_at_the_build_stage_still_needs_its_design
+      kind: unit
+      state: planned
+    - name: doctor::tests::a_chore_is_judged_by_its_own_path
+      kind: unit
+      state: planned
+    violates: FTR-019/R-3
+  affects_docs:
+  - design/process-as-configuration.md
 created_at: 2026-11-15T17:58:24.41033718Z
-updated_at: 2026-11-15T17:58:53.956443859Z
+updated_at: 2026-11-15T18:28:18.8760929Z

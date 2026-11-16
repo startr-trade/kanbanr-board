@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: web/src/ui/contrast.ts (new; luminance, ratio, Pair, PAIRS, parseTokens, failures), web/scripts/check-a11y-contrast.mjs (new), web/package.json (check:a11y-contrast), .github/workflows/ci.yml."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T23:39:58.603183565Z
   - key: T2
     text: "T2: web/src/ui/tokens.css: the values in Behaviour (the person's choice, R-8), plus --on-accent-strong; web/src/styles.css: .tab.active uses --accent-strong and --on-accent-strong. check-a11y-contrast.mjs gains the chosen…"
     state: NotStarted
@@ -226,4 +227,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.396205337Z
-updated_at: 2026-11-16T23:37:54.303135602Z
+updated_at: 2026-11-16T23:39:58.603183565Z

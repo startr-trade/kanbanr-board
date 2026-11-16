@@ -63,7 +63,8 @@ definition:
     tests:
     - name: releases::tests::releases_are_listed_newest_first_by_version
       kind: unit
-      state: red
+      state: green
+      checked_rev: c5003ae
     - name: local_mode::release_list_prints_newest_first
       kind: integration
       state: red
@@ -185,4 +186,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T14:48:59.876747942Z
-updated_at: 2026-11-16T19:51:32.877692034Z
+updated_at: 2026-11-16T20:00:44.951364768Z

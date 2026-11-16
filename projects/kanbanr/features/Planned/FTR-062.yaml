@@ -14,7 +14,11 @@ team: null
 labels: []
 depends_on:
 - FTR-060
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks: []
+  created_at: 2026-11-16T18:40:48.595888036Z
 definition:
   statement: Build co-ordination owned by kanbanr on one machine — build slots with a priority queue, a project-sized compiler cache shared by every worktree, an optional faster linker, a content-keyed cache of the built monitor, checks chosen by what a change touches, and a merge queue that integrates one checked branch at a time — for Claude running several build agents and the person whose machine they share, so that parallel agents spend their time building the work rather than waiting on cold builds, full suites and broken lines
   goals:
@@ -149,4 +153,4 @@ definition:
   - design/data-flow.md
   - design/overview.md
 created_at: 2026-11-16T18:15:22.775171094Z
-updated_at: 2026-11-16T18:40:47.701741454Z
+updated_at: 2026-11-16T18:40:48.595891977Z

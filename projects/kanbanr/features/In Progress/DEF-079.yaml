@@ -59,6 +59,7 @@ definition:
     - name: origin::a_request_for_another_host_is_refused
       kind: integration
       state: green
+      checked_rev: 483743b
     - name: origin::the_image_health_check_request_passes_the_host_check
       kind: integration
       state: green
@@ -126,4 +127,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:04:09.599835188Z
-updated_at: 2026-11-16T19:43:13.225051153Z
+updated_at: 2026-11-16T19:43:14.311466018Z

@@ -23,7 +23,8 @@ todo_lists:
     changed_at: 2026-11-16T23:25:07.936729366Z
   - key: T2
     text: "T2: api/crates/kanbanr-core/src/releases.rs:notes_templates: the fallback with warn_once. Test releases::tests::notes_templates_fall_back_to_todays_when_the_history_cannot_be_read (R-3). Depends on T1."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T23:25:08.346044996Z
   - key: T3
     text: "T3: api/crates/kanbanr-core/src/decisions.rs: Provenance and grant_provenance; granted_through_kanbanr re-expressed on top of it; DelegationView.grant_unverifiable; view as specified. api/crates/kanbanr-core/src/write.rs:…"
     state: NotStarted
@@ -178,4 +179,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:04:10.215882358Z
-updated_at: 2026-11-16T23:25:07.936729366Z
+updated_at: 2026-11-16T23:25:08.346044996Z

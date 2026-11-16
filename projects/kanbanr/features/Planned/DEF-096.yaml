@@ -14,8 +14,53 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A git tidy that deletes a finished item's merged branch even while an agent scope issued for that item is still in force, and names that scope, for Claude tidying after a release, so that branches never pile up behind scopes that outlived their work
+  goals:
+  - G-0
+  - G-5
+  zachman:
+    what: Which live scopes hold a branch against git tidy; the tidy listing's note of a scope left on a finished item
+    how: A live scope holds its branches only while the item it was issued for is unfinished; tidy lists a finished, merged branch held only by such a scope, and names the scope so it can be revoked
+    where: kanbanr-core gitdrift.rs (tidy_candidates, tidy_scan, TidyCandidate.held_by); kanbanr-cli main.rs (the tidy listing)
+    when: Each `kanbanr git tidy` listing and `--yes` run
+    who: Claude, who runs tidy after a release; the person, who confirms once
+    why: "16 Nov 2026, after v0.7.0: tidy said no merged branches were left while 14 were, each held by a build scope still in force for a Completed item"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN git tidy lists what it may delete, THE SYSTEM SHALL list a finished item's branch that is merged into its line or main even while a live scope issued for that same item holds it, and name that scope
+    tests:
+    - name: gitdrift::tests::a_finished_items_branch_held_only_by_its_own_scope_is_listed
+      kind: unit
+      state: red
+    - name: local_mode::git_tidy_names_the_scope_left_on_a_finished_item
+      kind: integration
+      state: planned
+    violates: DEF-051/R-1
+  - id: R-2
+    kind: functional
+    text: WHILE a live scope is issued for an item that is not finished, THE SYSTEM SHALL keep every branch that scope holds out of git tidy
+    tests:
+    - name: gitdrift::tests::a_live_scope_on_unfinished_work_still_holds_its_branch
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a finished item's branch was merged into a release branch that main then took, THE SYSTEM SHALL list it for git tidy, and keep an unmerged one
+    tests:
+    - name: gitdrift::tests::an_item_branch_merged_through_a_release_is_listed
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: "THE SYSTEM SHALL not revoke an agent scope when its item is finished, its release is cut or git tidy deletes its branch; git tidy names the scope for the person or Claude to revoke (the person's choice, 16 Nov 2026: no write side effect on the move and the cut, and an agent may still be finishing follow-ups under its scope)"
+    tests:
+    - name: local_mode::git_tidy_names_the_scope_left_on_a_finished_item
+      kind: integration
+      state: planned
 defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T17:15:54.87880067Z
-updated_at: 2026-11-16T17:16:02.300256136Z
+updated_at: 2026-11-16T18:30:08.606682783Z

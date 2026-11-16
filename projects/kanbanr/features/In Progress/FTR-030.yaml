@@ -197,7 +197,8 @@ definition:
     tests:
     - name: run "the_network_policy_admits_only_the_ingress_controller"... pass
       kind: unit
-      state: planned
+      state: green
+      checked_rev: c0d7d57
   - id: R-10
     kind: functional
     text: "WHERE the compose file is used, THE SYSTEM SHALL run the same site from a list of remote URLs (mode a: `boards.conf`, each board cloned and then followed on its interval) or serve one or more local board folders read-only with no sync container (mode b), passing one `--board` per board, with every setting read from a `.env` file of which a `.env.example` is committed; and the image's own health check SHALL report a serving monitor healthy."
@@ -401,4 +402,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-16T20:30:05.28017421Z
+updated_at: 2026-11-16T20:30:06.27238987Z

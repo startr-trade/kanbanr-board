@@ -114,5 +114,33 @@ definition:
     rev: 729e8558026fcd3c
     status: Planned
     origin: monitor
+  signoffs:
+  - id: design-review
+    by: Venkatraman B
+    at: 2026-11-16T11:09:10.783787783Z
+    rev: 729e8558026fcd3c
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: e512a8b5e87ecf3d
+      "requirements/R-1/tests/claude::tests::a_block_only_change_leaves_the_authors_text_alone": 9231930aade23039
+      "requirements/R-1/tests/coderepo::tests::a_block_refresh_is_read_from_the_index_and_the_tree": f2cae2cb82986b11
+      "requirements/R-1/tests/local_mode::the_charter_agreed_after_setup_commits_its_block_on_main": f7ef61ee9ba6335b
+      "requirements/R-1/tests/scm::tests::a_block_refresh_lands_on_the_default_branch": 86d7a742715b8b6a
+      requirements/R-2: 0122e1aea895f341
+      "requirements/R-2/tests/local_mode::the_charter_agreed_after_setup_commits_its_block_on_main": f7ef61ee9ba6335b
+      "requirements/R-2/tests/scm::tests::a_block_refresh_takes_only_claude_md": 091d4127ae8b4777
+      requirements/R-3: fc632b7d12c3fd4f
+      "requirements/R-3/tests/skill::tests::skill_commits_a_refreshed_block_on_its_own": 9abf43aa0e7f2418
+      statement: 320490cfff8ee57e
+      zachman/how: ec1adc74057669e6
+      zachman/what: 1e95fae4dfd77afd
+      zachman/when: 6674e7f84e37d4e7
+      zachman/where: 0a94a5dcbc7d0cce
+      zachman/who: e0f3bb7b7b8b6db0
+      zachman/why: ada245d6be56b2ed
+    spec_rev: 53d83ac94892d038
+    status: Planned
+    origin: monitor
 created_at: 2026-11-16T10:47:11.115470972Z
-updated_at: 2026-11-16T11:08:42.747974306Z
+updated_at: 2026-11-16T11:09:10.783787783Z

@@ -12,8 +12,37 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: The fence check and the tests hold on Windows and macOS as on Linux, for the maintainer releasing kanbanr, so that CI on main passes on every system and a walkthrough run is not refused on Windows
+  goals:
+  - G-0
+  zachman:
+    what: project::check_fence's path comparison, and one test that needs a non-UTF-8 file name
+    how: both paths compared without the Windows verbatim prefix; the test limited to file systems that allow the name
+    where: kanbanr-core project.rs; kanbanr-cli tests/local_mode.rs
+    when: every CI run on Windows and macOS, and every fence check on Windows
+    who: the maintainer, and anyone running a walkthrough on Windows
+    why: CI on main for v0.7.0 failed on Windows and macOS on 16 Nov 2026
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a board folder inside the fence is checked on Windows THE SYSTEM SHALL accept it whether either path is in the verbatim or the plain form, and SHALL still refuse a folder outside it
+    tests:
+    - name: project::tests::the_fence_check_ignores_the_windows_verbatim_prefix
+      kind: unit
+      state: planned
+    - name: walkthrough::guard::tests::a_board_outside_the_fence_refuses_to_start
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN CI runs the workspace tests on Linux, macOS or Windows THE SYSTEM SHALL pass every test that can run on that file system
+    tests:
+    - name: cli_view_prints_warnings_on_stderr_and_in_json
+      kind: integration
+      state: planned
 defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T15:30:43.703033017Z
-updated_at: 2026-11-16T15:30:43.99037055Z
+updated_at: 2026-11-16T15:31:00.014417814Z

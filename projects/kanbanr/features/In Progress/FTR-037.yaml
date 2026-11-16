@@ -124,6 +124,9 @@ todo_lists:
     text: "T27: a request addressed to the person (confirm, tell me, let me know, reply with, choose…) counts as asking without a '?'; setup answers once more while its board is missing and the last message still asks (cb0e610; found when both sixth-preview runs stopped at the charter draft)"
     state: Completed
     changed_at: 2026-11-16T10:14:22.236358317Z
+  - key: T28
+    text: "T28: the seventh-preview triage: answers only from the current step's rules and the shared table (RC2); approve_waiting and signoff_waiting decide forms for follow-up items in a release (RC3); agile runbook order so the manual check comes before docs-folded (RC1); widened stack, UI and pipeline answer rules (RC5)"
+    state: NotStarted
   created_at: 2026-11-14T18:53:36.685296677Z
 definition:
   statement: A walkthrough that runs itself through `kanbanr walkthrough`, for the maintainer who accepts a release, so that a guide's runs are checked on every release without the person's hours, and the person's own check shrinks to what only a person can judge
@@ -532,4 +535,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T18:17:39.097588586Z
-updated_at: 2026-11-16T10:14:22.237744428Z
+updated_at: 2026-11-16T10:47:53.897096145Z

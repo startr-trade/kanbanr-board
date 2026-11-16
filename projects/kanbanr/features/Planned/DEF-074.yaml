@@ -13,7 +13,11 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks: []
+  created_at: 2026-11-16T05:30:11.294411956Z
 definition:
   statement: A doctor that re-judges the docs_updated gate an item has passed in the same window the move judged it, for the person reading doctor's warnings, so that a doc folded as part of making the move is not reported as unchanged afterwards
   goals:
@@ -60,4 +64,4 @@ definition:
   affects_docs:
   - design/process-as-configuration.md
 created_at: 2026-11-16T02:29:26.917468654Z
-updated_at: 2026-11-16T05:30:10.953482329Z
+updated_at: 2026-11-16T05:30:11.294414602Z

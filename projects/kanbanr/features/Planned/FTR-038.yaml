@@ -25,6 +25,9 @@ todo_lists:
   - key: T2
     text: "T2: dispatch.rs (three GET routes), openapi.rs (PUBLIC entries for the three reads), docs/src/reference/openapi.json (regenerated), api/crates/kanbanr-server/src/background.rs (warm_routes + /projects/{p}/review/summary),…"
     state: NotStarted
+  - key: T3
+    text: "T3: write.rs (apply_verdict_ops extracted from confirm_batch, decide_group, routing before dispatch), origin.rs (Verdict::GroupDecision added to ALL (+1; assert through ALL.len(), X14), verdict_of_route, is_verdict_route,…"
+    state: NotStarted
   created_at: 2026-11-16T18:30:20.862975567Z
 definition:
   statement: A Review page that groups waiting decisions by the decision they need, as tabs with counts, where the person selects items within one group and records that one decision for all of them with one confirmation, for the person clearing a backlog of decisions, so that agreeing stays cheap enough that it is never bypassed
@@ -162,4 +165,4 @@ definition:
   - design/data-flow.md
   - design/overview.md
 created_at: 2026-11-15T15:14:07.757743325Z
-updated_at: 2026-11-16T18:30:21.478049861Z
+updated_at: 2026-11-16T18:30:21.736477283Z

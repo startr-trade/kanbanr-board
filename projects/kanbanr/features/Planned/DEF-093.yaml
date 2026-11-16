@@ -101,10 +101,47 @@ definition:
     - name: hooks::tests::the_session_start_scripts_print_the_budgeted_summary
       kind: unit
       state: red
+  approval:
+    by: Claude
+    at: 2026-11-16T18:33:29.004836349Z
+    rev: a8b2d1dcc06bd964
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: df987933350056dd
+      "requirements/R-1/tests/local_mode::the_session_summary_of_a_400_item_board_stays_under_budget": 45cfaa46319aff4f
+      "requirements/R-1/tests/recover::tests::sections_are_dropped_lowest_first_to_fit_the_budget": dd4355a631cccb86
+      requirements/R-2: f431e32573af7971
+      "requirements/R-2/tests/local_mode::the_session_summary_of_a_400_item_board_stays_under_budget": 45cfaa46319aff4f
+      "requirements/R-2/tests/recover::tests::every_in_progress_item_is_named_even_when_titles_are_cut": ac97806ff9f25f54
+      requirements/R-3: 1e576ac79a17e61e
+      "requirements/R-3/tests/local_mode::an_empty_boards_session_summary_keeps_its_full_form": 1b3e942bb333a6b2
+      requirements/R-4: 5ca550bc217f2cb1
+      "requirements/R-4/tests/hooks::tests::the_session_start_scripts_print_the_budgeted_summary": b57f557348897ac6
+      requirements/R-5: 62c5133a89269d76
+      "requirements/R-5/tests/hooks::tests::the_session_start_scripts_print_the_budgeted_summary": b57f557348897ac6
+      "requirements/R-5/tests/local_mode::the_session_summary_of_a_400_item_board_stays_under_budget": 45cfaa46319aff4f
+      statement: 06892afdbc6cef2e
+      zachman/how: 1b7f620ba45c5d9b
+      zachman/what: 16ef3095464d7e85
+      zachman/when: 7d789340c346961e
+      zachman/where: d6647e0e4b324857
+      zachman/who: 80f9b66293cf316e
+      zachman/why: 2f0b38bbd8a5f107
+    origin: delegated
+    delegation: DLG-001
+  approvals:
+  - at: 2026-11-16T18:33:29.004836349Z
+    by: Claude
+    verdict: approved
+    rev: a8b2d1dcc06bd964
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/data-flow.md
 defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T15:21:06.552318381Z
-updated_at: 2026-11-16T18:30:05.477836381Z
+updated_at: 2026-11-16T18:33:29.004836349Z

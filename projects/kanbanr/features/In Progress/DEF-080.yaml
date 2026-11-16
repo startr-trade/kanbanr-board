@@ -31,7 +31,8 @@ todo_lists:
     changed_at: 2026-11-16T23:47:32.540795381Z
   - key: T4
     text: "T4: api/crates/kanbanr-cli/src/main.rs, decisions show text output: the can't be checked: line. Regenerate docs/guide/reference/openapi.json (cargo run -p kanbanr-core --features schema --example openapi); server::contrac…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T23:47:32.960997985Z
   - key: T5
     text: "T5: web/src/types.ts (grant_unverifiable?: string on the delegation view) and web/src/pages/ReviewPage.tsx (the line above). web/scripts/check-grant-unverifiable.mjs (new), \"check:grant-unverifiable\" in web/package.json,…"
     state: NotStarted
@@ -184,4 +185,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:04:10.215882358Z
-updated_at: 2026-11-16T23:47:32.540795381Z
+updated_at: 2026-11-16T23:47:32.960997985Z

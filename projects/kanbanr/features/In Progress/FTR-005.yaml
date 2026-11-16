@@ -192,7 +192,7 @@ definition:
     tests:
     - name: catalog::tests::status_reads_each_source_once_within_budget
       kind: unit
-      state: red
+      state: green
       checked_rev: 981eec4faea4
   - id: R-13
     kind: functional
@@ -335,4 +335,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243344775Z
-updated_at: 2026-11-16T20:11:37.013793902Z
+updated_at: 2026-11-16T20:15:40.74003088Z

@@ -288,7 +288,7 @@ sequenceDiagram
     C->>C: checks dependencies, frozen scope, sprint dates
     alt the move is valid
         C->>B: sprint plan FTR-044 SP-004, naming the decision
-        B-->>P: pending clears; FTR-044 sits in SP-004
+        B-->>P: pending clears, FTR-044 sits in SP-004
     else the move is refused
         C->>B: records the decline, its reason and the nearest valid move
         B-->>P: the reason, and a one-click new request

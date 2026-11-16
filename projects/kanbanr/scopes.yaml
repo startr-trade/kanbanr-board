@@ -3596,3 +3596,18 @@
   revoked_at: 2026-11-16T22:55:30.186267343Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-210
+  role: build
+  item: DEF-086
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: fix/DEF-086-the-skill-says-a-test-is-never-a-kanbanr
+  base: 7f7a6b0b5a127b8996b391f3ede3b0034c8c4ba8
+  issued_by: Venkatraman B
+  issued_at: 2026-11-16T22:56:02.553124617Z
+  expires_at: 2026-11-17T22:56:02.553124617Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/def-086
+  claimed_at: 2026-11-16T22:56:02.553124617Z

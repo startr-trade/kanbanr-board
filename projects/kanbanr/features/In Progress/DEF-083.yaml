@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/claude.rs: outside_block and block_only_change, as specified, right after merge. Test claude::tests::a_block_only_change_leaves_the_authors_text_alone (R-1), right after the_block_is_replac…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T11:10:59.046396167Z
   - key: T2
     text: "T2: api/crates/kanbanr-core/src/scm.rs, agentscope.rs:2333:"
     state: NotStarted
@@ -147,4 +148,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T10:47:11.115470972Z
-updated_at: 2026-11-16T11:10:06.388441237Z
+updated_at: 2026-11-16T11:10:59.046396167Z

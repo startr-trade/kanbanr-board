@@ -13,7 +13,11 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks: []
+  created_at: 2026-11-16T18:30:59.115524066Z
 definition:
   statement: Manual checks grouped under their item, with the items of the release being shipped first under Holding v<V> and the checks that hold its next promotion named as such, for the person working through manual checks, so that the check blocking a release is the first thing they see and one item's checks are read and taken together
   goals:
@@ -65,4 +69,4 @@ definition:
       kind: walkthrough
       state: planned
 created_at: 2026-11-16T14:27:30.68463813Z
-updated_at: 2026-11-16T18:30:58.529458205Z
+updated_at: 2026-11-16T18:30:59.11552686Z

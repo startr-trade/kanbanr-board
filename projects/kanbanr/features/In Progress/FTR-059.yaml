@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/shellwrap.rs (new, in lib.rs): command_start, CONDENSING, simple_words and shell_words (moved from main.rs, behaviour identical), condensing_wrapper. Test shellwrap::tests::known_wrappers_a…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T21:51:26.520371374Z
   - key: T2
     text: "T2: api/crates/kanbanr-cli/src/main.rs: simple_commands and shell_words delegate to core. commit_invocation, commit_directory and every other word reader in run_guard's path go through command_start. Tests tests::the_guar…"
     state: NotStarted
@@ -264,4 +265,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:27:47.964505745Z
-updated_at: 2026-11-16T21:50:45.865092566Z
+updated_at: 2026-11-16T21:51:26.520371374Z

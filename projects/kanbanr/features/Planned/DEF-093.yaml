@@ -14,8 +14,75 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A session-start summary with a size budget that leads with work in progress, what waits for the person, the active sprint and release and where to read more, for Claude starting or resuming a session, so that the recovered plan reaches it inline instead of being cut to a 2 KB preview
+  goals:
+  - G-1
+  - G-5
+  zachman:
+    what: "the SessionStart summary: a new `kanbanr recover` command that renders it within a byte budget, and the two hook scripts that print it"
+    how: "the command gathers the board, the pending queue, the sprint and release, agents, process drift, lessons and activity once; prints today's full form when it fits the budget, else a brief form: in-progress items listed, waiting decisions counted and named, the sprint and release with their next step, other statuses as counts, then optional sections while they fit, then the read-more pointers"
+    where: new api/crates/kanbanr-core/src/recover.rs (pure render), new api/crates/kanbanr-cli/src/recover.rs (gathering), main.rs (the command), skill/kanbanr/hooks/session-start.sh and .ps1, SKILL.md, docs
+    when: at every Claude Code session start, resume, clear and compaction in a tracked folder (the SessionStart hook), and whenever Claude or the person runs `kanbanr recover`
+    who: Claude, which must recover the plan; the person, who should never have to recap it
+    why: on kanbanr's own board (396 items) the hook printed 40 KB, Claude Code kept a 2 KB preview, and what was in progress and what waited for the person never reached Claude (G-1); katalogr's SessionStart map competes for the same context
+  requirements:
+  - id: R-1
+    kind: nfr
+    text: WHERE a session starts in a tracked folder, THE SYSTEM SHALL print a summary of at most the budget (8000 bytes by default, `KANBANR_SESSION_BUDGET` to change it, never below 2000) whatever the board's size
+    iso25010:
+    - Performance efficiency
+    - Usability
+    scenario:
+      stimulus: a SessionStart hook run on a board of 400 items, 10 in progress, 5 waiting for the person
+      environment: a local board, the hook's `kanbanr recover`
+      response: one summary on stdout
+      measure: at most 8000 bytes and within 2 s, checked by local_mode::the_session_summary_of_a_400_item_board_stays_under_budget
+    tests:
+    - name: local_mode::the_session_summary_of_a_400_item_board_stays_under_budget
+      kind: integration
+      state: red
+    - name: recover::tests::sections_are_dropped_lowest_first_to_fit_the_budget
+      kind: unit
+      state: red
+  - id: R-2
+    kind: functional
+    text: WHEN the full summary does not fit the budget, THE SYSTEM SHALL lead with every in-progress item by code (with its title while it fits), the count and codes of what waits for the person, the active sprint and the open release with its next stage, the count of items in each other status, and the commands to read more (`kanbanr board`, `kanbanr ready`, `kanbanr review --pending`), and SHALL list no planned or finished item
+    tests:
+    - name: recover::tests::every_in_progress_item_is_named_even_when_titles_are_cut
+      kind: unit
+      state: red
+    - name: local_mode::the_session_summary_of_a_400_item_board_stays_under_budget
+      kind: integration
+      state: red
+  - id: R-3
+    kind: functional
+    text: WHEN the full summary fits the budget, THE SYSTEM SHALL print it in the form and section order the 0.7.0 hook printed (board, recent activity, lessons, waiting, agents, process, the closing paragraph), so a small or empty board's session start is unchanged
+    tests:
+    - name: local_mode::an_empty_boards_session_summary_keeps_its_full_form
+      kind: integration
+      state: red
+  - id: R-4
+    kind: functional
+    text: WHEN the SessionStart hook runs with a kanbanr that has `recover`, THE SYSTEM SHALL print only that command's output after the install check, and IF the command fails, THEN it SHALL print the 0.7.0 sequence cut to the budget and still exit 0
+    tests:
+    - name: hooks::tests::the_session_start_scripts_print_the_budgeted_summary
+      kind: unit
+      state: red
+  - id: R-5
+    kind: functional
+    text: THE SYSTEM SHALL offer the session-start summary as the command `kanbanr recover`, which the hook calls and Claude or the person can run by hand after a compaction (the person's choice of name, 16 Nov 2026, matching the skill's Recover & resume)
+    tests:
+    - name: local_mode::the_session_summary_of_a_400_item_board_stays_under_budget
+      kind: integration
+      state: red
+    - name: hooks::tests::the_session_start_scripts_print_the_budgeted_summary
+      kind: unit
+      state: red
+  affects_docs:
+  - design/data-flow.md
 defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T15:21:06.552318381Z
-updated_at: 2026-11-16T17:12:11.361818774Z
+updated_at: 2026-11-16T18:30:02.95908065Z

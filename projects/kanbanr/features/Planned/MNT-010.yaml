@@ -35,6 +35,9 @@ todo_lists:
   - key: T6
     text: "T5: Prove and measure. Run scripts/test.sh twice under nextest and once with KANBANR_TEST_RUNNER=cargo, all on main plus this branch, under the build lock. Each must be green. Fix in this item any test that fails only und…"
     state: NotStarted
+  - key: T7
+    text: "T6: Skill, docs, changelog. skill/kanbanr/SKILL.md testing paragraph (text in \"Monitor / CLI / skill / docs\"). docs/guide/project/contributing.md \"Build, test, lint\". Board doc design/pipeline.md: \"Tests\" section, created…"
+    state: NotStarted
   created_at: 2026-11-16T18:31:15.639540897Z
 definition:
   statement: The Rust tests run through cargo-nextest locally and in CI, falling back to cargo test, with every test's time kept in a JUnit report and a slow test named on every run, for the maintainer and Claude who run the gate, so that the release gate's test leg takes minutes less and a slow or slowing test is visible instead of unseen
@@ -123,4 +126,4 @@ definition:
   - design/pipeline.md
   - design/overview.md
 created_at: 2026-11-16T15:14:49.460413492Z
-updated_at: 2026-11-16T18:31:17.252865796Z
+updated_at: 2026-11-16T18:31:17.508490814Z

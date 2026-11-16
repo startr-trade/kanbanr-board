@@ -26,6 +26,9 @@ todo_lists:
   - key: T3
     text: "P3: Re-check the 41 items with kanbanr check, mark the record's rows done, and commit the record. Depends on P2-1 … P2-n (walkthrough rows after wave 6's runs)."
     state: NotStarted
+  - key: T4
+    text: "P4: (the person, not an agent) Approve the tests-only group on the Review page. The coordinator tells the person it is waiting, and gives the count and the record's link. Depends on P3, FTR-038."
+    state: NotStarted
   created_at: 2026-11-16T18:31:18.687874002Z
 definition:
   statement: One pass that turns each of the board's open manual tests into the automated or walkthrough test that proves it, the item's one judgement test, or a retirement naming the test that covers it, confirmed by the person as one grouped approval of tests-only changes, for the person whose attention is the scarcest step in the loop, so that no Completed item waits on a person for something a run can observe and every item still records how it is verified and who agreed
@@ -71,4 +74,4 @@ definition:
   affects_docs:
   - notes/judgement-pass-2026-11.md
 created_at: 2026-11-16T18:29:00.610181207Z
-updated_at: 2026-11-16T18:31:19.574376418Z
+updated_at: 2026-11-16T18:31:19.828833924Z

@@ -14,5 +14,74 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A recorded confirmation that an item changes no docs, and a docs warning given before the move rather than after it, for Claude and the person working an item through a stage that asks for docs_updated, so that a doc-free item is confirmed once and no stage is entered with the question unasked
+  goals:
+  - G-2
+  - G-3
+  - G-5
+  zachman:
+    what: Definition field affects_no_docs (why the item changes no doc); the 'declares no docs' warning, one rule shared by the next-stage check, the move and doctor
+    how: readiness::undeclared_docs_warning judges a stage's (path-stripped) gate; it is added to kanbanr check's next-stage warnings and the move's warnings, and doctor uses it for its current-stage warning; affects_no_docs silences it, and like affects_docs it is design, outside the approval's content
+    where: kanbanr-core models.rs (FeatureDefinition.affects_no_docs, content_rev, part_revs, the template), readiness.rs (undeclared_docs_warning, next_gates), store.rs (check_gate warnings), doctor.rs (scan_declared_docs), export.rs (feature show); web FeaturePage; the skill
+    when: Whenever the next stage, the stage moved into, or the current stage asks for docs_updated and the item names, links and confirms none
+    who: Claude, who asks the person and records the answer; the person, who answers in the conversation
+    why: "togaf-v070-preview-4, 16 Nov 2026: two chores reached Migration and only then were warned; no field confirmed 'changes none', and Claude never asked as SKILL.md says"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHERE an item's definition records affects_no_docs with a reason, THE SYSTEM SHALL treat the item as declaring that it changes no doc, give no 'declares no docs' warning for it, and show the reason with its definition
+    tests:
+    - name: readiness::tests::affects_no_docs_silences_the_undeclared_docs_warning
+      kind: unit
+      state: planned
+    - name: models::tests::affects_no_docs_round_trips_and_is_outside_the_content
+      kind: unit
+      state: planned
+    - name: export::tests::feature_show_prints_why_an_item_changes_no_docs
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN an item's next stage asks for docs_updated and the item names no doc in affects_docs, links none under its Design's Affects docs, is not exempt and records no affects_no_docs, THE SYSTEM SHALL warn in that next stage's check, before the move, and again at the move
+    tests:
+    - name: readiness::tests::the_next_stage_warns_before_the_move_when_no_docs_are_declared
+      kind: unit
+      state: red
+    - name: tests::the_move_into_a_docs_stage_warns_when_no_docs_are_declared
+      kind: unit
+      state: planned
+    violates: FEAT-180/R-4
+  - id: R-3
+    kind: functional
+    text: "WHEN the 'declares no docs' warning is given, THE SYSTEM SHALL name both ways out: naming the docs in affects_docs, or recording affects_no_docs with the reason the person gave"
+    tests:
+    - name: doctor::tests::undeclared_docs_warning_names_affects_no_docs
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN Claude meets the 'declares no docs' warning, THE SYSTEM's skill SHALL direct it to ask the person whether the item changes no doc before the move, and to record the answer as affects_no_docs
+    tests:
+    - name: "manual: read the skill's docs_updated row and the definition template; a reader knows to ask before the move and where the answer goes"
+      kind: manual
+      state: planned
+  - id: R-5
+    kind: functional
+    text: "THE SYSTEM SHALL give the 'declares no docs' finding as a warning only, in kanbanr check, at the move and in doctor, and SHALL never refuse a move or a check for it (the person's choice, 16 Nov 2026: blocking would make affects_no_docs mandatory for every doc-free item)"
+    tests:
+    - name: tests::the_move_into_a_docs_stage_warns_when_no_docs_are_declared
+      kind: unit
+      state: planned
+    - name: readiness::tests::the_next_stage_warns_before_the_move_when_no_docs_are_declared
+      kind: unit
+      state: red
+  - id: R-6
+    kind: functional
+    text: "THE SYSTEM SHALL show an item's affects_no_docs reason on its monitor page as a plain line, 'Changes no docs: <why>', directly under its Affects docs list, never as a chip (the person's choice, 16 Nov 2026: the item page is already dense, and a chip would read as a doc)"
+    tests:
+    - name: web::check_feature_page_shows_why_an_item_changes_no_docs
+      kind: unit
+      state: planned
 created_at: 2026-11-16T02:29:27.263233334Z
-updated_at: 2026-11-16T02:29:47.624192199Z
+updated_at: 2026-11-16T18:29:23.34379373Z

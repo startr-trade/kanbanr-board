@@ -1,0 +1,21 @@
+id: 20261116T114537Z-text-check
+kind: text-check
+subject:
+  item: DEF-084
+  target: item:DEF-073
+fields:
+  outcome: confirmed
+  why: DEF-084 appends sentences to the settle-test-names paragraph; every phrase DEF-073's skill tests assert is still there
+  covers:
+    text_changed_at: 2026-11-16T16:46:17+05:30
+    commits:
+    - 75c71f3320d51fe00310cf56fe19db2aec2d4294
+sources:
+- label: Claude re-kinds or renames a test the person named, and each change lapses the approval
+  url: item:DEF-073
+- label: DEF-084 change
+  url: commit:75c71f3320d51fe00310cf56fe19db2aec2d4294
+by: Claude
+origin: conversation
+at: 2026-11-16T11:45:37.431722268Z
+rev: 75c71f3320d51fe00310cf56fe19db2aec2d4294

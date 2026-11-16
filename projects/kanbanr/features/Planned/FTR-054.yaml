@@ -31,6 +31,9 @@ todo_lists:
   - key: T3
     text: "Design T2: checks_across, prepare_batch over merged definitions, RunArgs.no_batch: built as DEF-089 T6 (wave 3, S4), test walkthrough::tests::checks_from_two_runs_merge_into_one_result_per_marker under DEF-089 R"
     state: NotStarted
+  - key: T4
+    text: "Design T3: WalkthroughCmd::Prepare with its refusals and idempotence: built as DEF-089 T7. Tick when DEF-089 merges."
+    state: NotStarted
   created_at: 2026-11-16T12:37:58.464346738Z
 definition:
   statement: Both guide runbooks run to a cut release with no person present, for the maintainer who accepts a release, so that a guide's whole path is proved on every release
@@ -79,4 +82,4 @@ definition:
     status: Planned
     origin: monitor
 created_at: 2026-11-16T12:29:51.664220026Z
-updated_at: 2026-11-16T18:31:53.410962685Z
+updated_at: 2026-11-16T18:31:53.675667361Z

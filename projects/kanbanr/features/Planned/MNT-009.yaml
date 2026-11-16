@@ -32,6 +32,9 @@ todo_lists:
   - key: T5
     text: "T5: The board's ADR files, once the installed kanbanr carries T3: for each decisions/*.md whose front matter differs from render(parse(text)) only in zachman, quality or layer, write the re-rendered file with kanbanr doc…"
     state: NotStarted
+  - key: T6
+    text: "T6: Skill, docs, changelog. kanbanr adr new --help texts in api/crates/kanbanr-cli/src/main.rs (the zachman and layer arg docs). If docs/guide/reference/cli.md is generated from the help, regenerate it the way the repo do…"
+    state: NotStarted
   created_at: 2026-11-16T18:31:12.522453759Z
 definition:
   statement: One spelling for each ISO/IEC 25010 tag on requirements and ADRs, and for each Zachman column and TOGAF layer on ADRs, checked when written and read the same way when counted, for the person deciding and planning from the board's views, so that a quality or a column is counted once, not split by its case
@@ -104,4 +107,4 @@ definition:
   affects_docs:
   - design/data-model.md
 created_at: 2026-11-16T08:08:10.320667042Z
-updated_at: 2026-11-16T18:31:14.003722271Z
+updated_at: 2026-11-16T18:31:14.264097167Z

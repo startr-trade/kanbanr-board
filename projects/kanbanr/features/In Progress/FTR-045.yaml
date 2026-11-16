@@ -27,7 +27,8 @@ todo_lists:
     changed_at: 2026-11-16T20:19:51.321087444Z
   - key: T3
     text: "T3: api/crates/kanbanr-server/src/lib.rs: AppState.background: Arc<OnceLock<Arc<Background>>>, set after the state is built, since the worker needs the state. Start the worker with CoreRunner and code_repo as the repo lis…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T20:35:30.837601221Z
   - key: T4
     text: "T4: web/src/driftAge.ts (new: driftLabel, ago; the unavailable text is \"Drift unavailable: this monitor has no code repository\"), web/src/types.ts (DriftLatest, DriftAsOf), web/src/api.ts (getDriftLatest), web/src/data/ur…"
     state: NotStarted
@@ -244,4 +245,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.663147461Z
-updated_at: 2026-11-16T20:35:22.515736067Z
+updated_at: 2026-11-16T20:35:30.837601221Z

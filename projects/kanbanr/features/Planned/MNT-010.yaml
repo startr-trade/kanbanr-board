@@ -14,5 +14,91 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: The Rust tests run through cargo-nextest locally and in CI, falling back to cargo test, with every test's time kept in a JUnit report and a slow test named on every run, for the maintainer and Claude who run the gate, so that the release gate's test leg takes minutes less and a slow or slowing test is visible instead of unseen
+  goals:
+  - G-0
+  - G-7
+  zachman:
+    what: scripts/test.sh (one test entry point), api/.config/nextest.toml (fail-fast off, slow-timeout 60 s, JUnit report), ci.yml's rust job (nextest installed, the script, the report checked and uploaded), the Makefile's test and itest, make ci keeping each run's report and log
+    how: One POSIX script picks cargo nextest when it answers --version (or KANBANR_TEST_RUNNER says which), runs doctests apart, maps CARGO_BUILD_JOBS to --build-jobs; ci.yml, make test and make ci call it; nextest's config writes junit.xml; make ci copies the Test step's output and report into a per-run folder; a small checker proves each report has a time per test
+    where: scripts/test.sh, scripts/check_junit.py, api/.config/nextest.toml, .github/workflows/ci.yml, Makefile, scripts/ci_local.py, scripts/tests/{test_ci_local,test_pipeline_practices,test_check_junit}.py, api/crates/kanbanr-core/src/project.rs (one test)
+    when: Every make test, make itest and make ci, and every push and pull request's rust job
+    who: The maintainer, who runs make ci before a release; Claude and build agents, who run make test
+    why: "16 Nov 2026: the v0.7.0 gate took about 17 minutes for 1,214 tests under cargo test; katalogr went from about 8 to about 3 minutes with nextest; and no run recorded how long a test took ('tests are not timed')"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: "THE SYSTEM SHALL run the workspace tests through scripts/test.sh from make test, from ci.yml's Test step and so from make ci: cargo nextest run with --no-fail-fast when cargo-nextest answers, else cargo test --no-fail-fast; doctests through cargo test --doc after nextest, even when nextest failed; CARGO_BUILD_JOBS passed as --build-jobs to nextest and --jobs to cargo; and the exit status non-zero when any part failed"
+    tests:
+    - name: test_pipeline_practices.Tests.test_ci_make_test_and_make_ci_run_the_one_test_script
+      kind: unit
+      state: planned
+    - name: test_ci_local.TestScript.test_nextest_runs_when_it_answers_and_doctests_follow
+      kind: unit
+      state: planned
+    - name: test_ci_local.TestScript.test_cargo_test_runs_when_nextest_is_absent
+      kind: unit
+      state: planned
+    - name: test_ci_local.TestScript.test_doctests_run_after_a_failed_nextest_run_and_the_script_fails
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHERE KANBANR_TEST_RUNNER is set to nextest or cargo, THE SYSTEM SHALL run that runner and no other, failing with a message when nextest is asked for and absent
+    tests:
+    - name: test_ci_local.TestScript.test_the_runner_can_be_chosen
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: "THE SYSTEM SHALL run the ignored tests (make itest, ci.yml's build-stamp step) through scripts/test.sh --ignored: cargo nextest run --run-ignored only with the given arguments when nextest is used, else cargo test with the given arguments and -- --ignored"
+    tests:
+    - name: test_ci_local.TestScript.test_the_ignored_suite_runs_through_the_script_both_ways
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: "WHEN cargo-nextest runs the workspace tests, THE SYSTEM SHALL write a JUnit report with one testcase and its time for each test run, SHALL name in the run's output every test still running after 60 seconds, and SHALL not stop at the first failure, and SHALL not end a slow test itself, leaving a hung test to the job's timeout (the person's choice, 16 Nov 2026: the scope asks only that a slow test be named)"
+    tests:
+    - name: test_pipeline_practices.Tests.test_nextest_config_writes_junit_names_slow_tests_and_never_fails_fast
+      kind: unit
+      state: planned
+    - name: test_check_junit.JunitReport.test_a_report_with_a_time_on_every_test_passes
+      kind: unit
+      state: planned
+    - name: test_check_junit.JunitReport.test_a_report_missing_a_time_or_with_no_test_fails
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: "WHEN ci.yml's rust job has run its tests, THE SYSTEM SHALL install cargo-nextest at the pinned version 0.9.151 (the person's choice, 16 Nov 2026: capture parses nextest's lines, so an upgrade is deliberate), SHALL check on Linux that the JUnit report has a time for every test, and SHALL upload each system's report as an artifact, also when tests failed"
+    tests:
+    - name: test_pipeline_practices.Tests.test_ci_installs_a_pinned_nextest_checks_and_uploads_each_systems_junit_report
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: "WHEN make ci runs ci.yml's Test step, THE SYSTEM SHALL keep the step's full output and its JUnit report in a new folder per run under the make ci cache, named for the time and the commit, SHALL print the folder, and SHALL never delete a kept run (the person's choice, 16 Nov 2026: raw data is never discarded)"
+    tests:
+    - name: test_ci_local.KeptRuns.test_the_test_steps_output_and_report_are_kept_per_run
+      kind: unit
+      state: planned
+    - name: test_ci_local.KeptRuns.test_a_run_without_a_report_says_so_in_its_folder
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: THE SYSTEM SHALL continue to pass every workspace test under cargo-nextest, where each test runs in its own process, and under cargo test, with the board fence set in every test process
+    tests:
+    - name: project::tests::every_test_process_runs_inside_the_board_fence
+      kind: unit
+      state: planned
+    - name: test_ci_local.WorkflowsAreClassified.test_ci_local_every_step_is_classified_and_every_vars_value_has_a_local_stand_in
+      kind: integration
+      state: planned
+  affects_docs:
+  - design/pipeline.md
+  - design/overview.md
 created_at: 2026-11-16T15:14:49.460413492Z
-updated_at: 2026-11-16T17:12:12.580280625Z
+updated_at: 2026-11-16T18:31:14.536921821Z

@@ -38,6 +38,9 @@ todo_lists:
   - key: T7
     text: "T7: deploy/tests/lib.sh, deploy/tests/e2e/{main.tf,versions.tf,remote.yaml}, deploy/tests/e2e-kind.sh and deploy/tests/compose-smoke.sh. [sonnet] Depends on T1, T2, T3, T5, T6, and on FTR-040's serve task (--board, I-1 to…"
     state: NotStarted
+  - key: T8
+    text: "T8: .github/workflows/deploy.yml and scripts/ci_local.py (PLAN, Needs:), exactly as specified. actionlint runs through make ci, and scripts/tests/test_ci_local.py must still pass. [haiku] Depends on T5, T6, T7."
+    state: NotStarted
   created_at: 2026-11-16T06:04:06.337943907Z
 definition:
   statement: An OpenTofu/Terraform module, and a docker-compose file, that run one read-only kanbanr site over a list of boards and keep each board current from its git remote, for collaborators and reviewers who read boards without running kanbanr, so that they read every board at one address that is never more than one pull interval behind its remote.
@@ -226,4 +229,4 @@ definition:
   - design/overview.md
   - design/components/hosted-site.md
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-16T06:04:08.449217891Z
+updated_at: 2026-11-16T06:04:08.743950484Z

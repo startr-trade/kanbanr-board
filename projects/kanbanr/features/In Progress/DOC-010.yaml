@@ -67,7 +67,8 @@ definition:
     tests:
     - name: ProcessTests.every_sprint_guide_says_a_manual_check_comes_before_docs_folded
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 91bf20dea24562f8e6e5ca64d499d0724a8a76bd
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL say in the agile and scrum guides that a granted delegation does nothing until the person sets Mode to delegated on the Review page and clicks Change
@@ -132,4 +133,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T10:47:11.574225385Z
-updated_at: 2026-11-16T11:12:52.390096936Z
+updated_at: 2026-11-16T11:12:52.865073998Z

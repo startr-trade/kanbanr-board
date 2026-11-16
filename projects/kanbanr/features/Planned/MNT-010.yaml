@@ -20,6 +20,9 @@ todo_lists:
   - key: T1
     text: "T0: Measure, change nothing. On main, warm cache, under flock ~/.cache/heavy-build.lock: (a) wall time of cd api && cargo test --locked (today's make test); (b) the \"Test\" step's time in a make ci run (from its timestamps…"
     state: NotStarted
+  - key: T2
+    text: "T1: scripts/test.sh (new, chmod +x, LF) exactly as in \"Public signatures\". scripts/tests/test_ci_local.py class TestScript(unittest.TestCase): a setUp that writes a stub cargo into a temp dir (it appends \"$*\" to $STUB_LOG…"
+    state: NotStarted
   created_at: 2026-11-16T18:31:15.639540897Z
 definition:
   statement: The Rust tests run through cargo-nextest locally and in CI, falling back to cargo test, with every test's time kept in a JUnit report and a slow test named on every run, for the maintainer and Claude who run the gate, so that the release gate's test leg takes minutes less and a slow or slowing test is visible instead of unseen
@@ -108,4 +111,4 @@ definition:
   - design/pipeline.md
   - design/overview.md
 created_at: 2026-11-16T15:14:49.460413492Z
-updated_at: 2026-11-16T18:31:15.883907236Z
+updated_at: 2026-11-16T18:31:16.160057706Z

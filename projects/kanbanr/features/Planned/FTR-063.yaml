@@ -14,5 +14,63 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A press step that names several presses made in turn on one rendered page, for the walkthroughs that drive the monitor's ask-first buttons, so that a run can press a button that asks first and then its confirmation or Cancel, and the checks of DEF-034, FTR-038 and FTR-049 can be recorded by a run
+  goals:
+  - G-7
+  - G-2
+  - G-0
+  zachman:
+    what: A runbook step's `press:` read as one press or a list of presses; each press a page, a button and an optional subject; later presses stay on the first press's page
+    how: "runbook::Runbook::parse reads a map or a list into Step.press: Vec<Press>; runbook::lint refuses an empty list, a press with no button and a list that leaves its page; person::Page::press_in_turn clicks each button on one open page, letting the page settle between presses; the run opens the page once per step"
+    where: api/crates/kanbanr-cli/src/walkthrough/runbook.rs, person.rs, mod.rs; the test page api/crates/kanbanr-cli/tests/fixtures/walkthrough-ui/index.html; docs/guide/project/walkthrough.md; board doc design/components/walkthrough.md
+    when: Whenever a runbook is parsed or linted, and at every press step of a walkthrough run
+    who: Claude, who writes runbooks and runs walkthroughs; the person, who reads the run's findings
+    why: The harness opens the page afresh for each press step, so the question an ask-first button arms is gone before its confirmation can be pressed (B-53, 16 Nov 2026)
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a runbook step's `press:` is a list, THE SYSTEM SHALL read it as presses made in turn, each later press without a `page` taking the first press's page, and SHALL read a single map as one press, as before
+    tests:
+    - name: walkthrough::runbook::tests::a_press_list_is_read_as_presses_on_one_page
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: IF a press list is empty, names a press with no button, has a first press with no page, or names a later press on a page other than the first press's, THEN THE SYSTEM SHALL report it as a lint error naming the step and the press's place in the list
+    tests:
+    - name: walkthrough::runbook::tests::a_press_list_that_leaves_its_page_is_refused
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a step's presses run, THE SYSTEM SHALL open the page once and click each named button in turn on that same page, waiting for the page to settle between presses, so that a confirmation armed by the first press is pressed by the second
+    tests:
+    - name: walkthrough::person::tests::two_presses_on_one_page_confirm_what_the_first_asked
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN the second press of a step is Cancel, THE SYSTEM SHALL leave the board as it was before the first press
+    tests:
+    - name: walkthrough::person::tests::cancel_after_the_first_press_changes_nothing
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: IF a press in a list finds no such button, or a disabled one, THEN THE SYSTEM SHALL press none of the presses after it and SHALL record one `press-failed` finding that names the press's place in the list and what the page offered
+    tests:
+    - name: walkthrough::person::tests::a_later_press_the_page_does_not_offer_names_its_place
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHILE no browser is open, THE SYSTEM SHALL record one `no-browser` finding for a step with a press list, never one per press, and the step's check SHALL fail
+    tests:
+    - name: walkthrough::a_press_list_without_a_browser_is_one_finding
+      kind: integration
+      state: planned
+  affects_docs:
+  - design/components/walkthrough.md
 created_at: 2026-11-16T18:35:13.414617925Z
-updated_at: 2026-11-16T18:35:24.234107047Z
+updated_at: 2026-11-16T18:47:50.784481491Z

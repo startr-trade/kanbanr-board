@@ -146,5 +146,42 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:33:00.357647403Z
+    rev: ba89f29aa8127e2e
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 9a6850b04e3edd87
+      "requirements/R-1/tests/export::tests::feature_show_prints_why_an_item_changes_no_docs": 620ffa009e295f04
+      "requirements/R-1/tests/models::tests::affects_no_docs_round_trips_and_is_outside_the_content": e24f64d1fc7dd53b
+      "requirements/R-1/tests/readiness::tests::affects_no_docs_silences_the_undeclared_docs_warning": d89e5f8117e4317a
+      requirements/R-2: e196e783b938290e
+      "requirements/R-2/tests/readiness::tests::the_next_stage_warns_before_the_move_when_no_docs_are_declared": a440143f89393c6f
+      "requirements/R-2/tests/tests::the_move_into_a_docs_stage_warns_when_no_docs_are_declared": 24bd41a01247f3c0
+      requirements/R-3: cb0a970590ff129e
+      "requirements/R-3/tests/doctor::tests::undeclared_docs_warning_names_affects_no_docs": c800243e8b3a8ae9
+      requirements/R-4: 784f902db26a6ab8
+      "requirements/R-4/tests/manual: read the skill's docs_updated row and the definition template; a reader knows to ask before the move and where the answer goes": 0324f393050abcbe
+      requirements/R-5: 12203f1fd2762fdd
+      "requirements/R-5/tests/readiness::tests::the_next_stage_warns_before_the_move_when_no_docs_are_declared": a440143f89393c6f
+      "requirements/R-5/tests/tests::the_move_into_a_docs_stage_warns_when_no_docs_are_declared": 24bd41a01247f3c0
+      requirements/R-6: 914a9eb6b429760a
+      "requirements/R-6/tests/web::check_feature_page_shows_why_an_item_changes_no_docs": 49f4e255fb6d4ea2
+      statement: ec07a06b0424a37b
+      zachman/how: 2ed073a9f371a203
+      zachman/what: 3491220fd226c4e9
+      zachman/when: a01961c4fbb574d4
+      zachman/where: a09f43e9db5a2200
+      zachman/who: 4074b62b43205d16
+      zachman/why: bfbdfc03e85cb0cb
+    spec_rev: 42e62aa9bcd08fc1
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
 created_at: 2026-11-16T02:29:27.263233334Z
-updated_at: 2026-11-16T18:32:59.628086347Z
+updated_at: 2026-11-16T18:33:00.357647403Z

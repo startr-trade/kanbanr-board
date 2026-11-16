@@ -19,8 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: docker/Dockerfile: change the HEALTHCHECK printf text as above. In api/crates/kanbanr-server/tests/origin.rs, add #[test] fn the_image_health_check_request_passes_the_host_check() as specified (R-1, R-2: its control c…"
-    state: InProgress
-    changed_at: 2026-11-16T19:35:20.881071449Z
+    state: Completed
+    changed_at: 2026-11-16T19:42:55.914964721Z
   - key: T2
     text: "T2: scripts/check-image-health.sh (new, executable), as specified (R-1). Depends on T1."
     state: NotStarted
@@ -124,4 +124,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:04:09.599835188Z
-updated_at: 2026-11-16T19:35:20.881071449Z
+updated_at: 2026-11-16T19:42:55.914964721Z

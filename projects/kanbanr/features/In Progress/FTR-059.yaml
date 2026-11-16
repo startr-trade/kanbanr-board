@@ -69,7 +69,8 @@ definition:
     tests:
     - name: hookhealth::tests::a_replaced_missing_or_redirected_git_hook_is_named_with_its_fix
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: local_mode::doctor_git_status_and_recover_name_a_hook_another_tool_replaced
       kind: integration
       state: planned
@@ -132,7 +133,8 @@ definition:
     tests:
     - name: hookhealth::tests::kanbanr_claude_hooks_dropped_from_settings_are_named
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: local_mode::doctor_git_status_and_recover_name_a_hook_another_tool_replaced
       kind: integration
       state: planned
@@ -274,4 +276,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:27:47.964505745Z
-updated_at: 2026-11-16T22:42:22.534272444Z
+updated_at: 2026-11-16T22:48:23.676390748Z

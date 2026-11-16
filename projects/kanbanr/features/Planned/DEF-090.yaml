@@ -14,8 +14,37 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A Review page that shows the outcome of every answer to a prepared result, a rejection included, and sends one request per press, for the person rejecting what Claude prepared, so that a rejected record never leaves its form on screen inviting a second click
+  goals:
+  - G-5
+  - G-3
+  zachman:
+    what: The outcome a manual check (and any prepared panel) shows once its call returns; the guard that keeps a second press from sending a second request while the first is in flight
+    how: "One pure outcome type replaces the string-prefix test (outcome.startsWith(\"recorded\")): any outcome hides the form and shows its line, ok or failed; PreparedPanel wraps its confirm and reject in guardInFlight, which drops a press while a call is in flight"
+    where: web/src/inFlight.ts (new), web/src/manualTests.ts, web/src/components/PreparedPanel.tsx, web/src/pages/ReviewPage.tsx, web/scripts/check-review-outcome.mjs (new)
+    when: Whenever the person confirms or rejects a prepared record on the Review page, and whenever they press a prepared panel's button twice before the first call returns
+    who: The person, who rejects or confirms what Claude prepared
+    why: "16 Nov 2026: after typing a reason and pressing the second Reject, the reason box and the Reject button stayed on screen until the next refresh, and sometimes a second click was needed; the record did end as Rejected"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the person's confirm or reject of a prepared record returns, THE SYSTEM SHALL hide the record's form and show its outcome in its place (Rejected, recorded as passed or failed, or the error the call gave, with a way to try again), and SHALL say that it leaves the list on the next refresh
+    tests:
+    - name: web::check_review_page_shows_a_rejected_outcome_and_hides_the_form
+      kind: unit
+      state: red
+    violates: FTR-034/R-2
+  - id: R-2
+    kind: functional
+    text: WHILE a prepared panel's confirm or reject call is in flight, THE SYSTEM SHALL disable both of its buttons and send no second request for a further press
+    tests:
+    - name: web::check_prepared_panel_sends_one_request_per_click_until_it_returns
+      kind: unit
+      state: red
+    violates: FTR-034/R-2
 defect:
   found_in: v0.6.1
   escaped: false
 created_at: 2026-11-16T12:19:31.006852627Z
-updated_at: 2026-11-16T17:12:10.872286185Z
+updated_at: 2026-11-16T18:29:56.207270508Z

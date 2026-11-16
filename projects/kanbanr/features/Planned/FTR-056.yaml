@@ -14,5 +14,156 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Renaming an item's code with its old code kept as an alias, and a reviewed bulk rename to the configured kind prefixes, for the person and Claude working on a board that adopted kind prefixes late, so that every commit trailer, link, dependency and record made under the old code still reaches the item
+  goals:
+  - G-4
+  - G-1
+  - G-0
+  zachman:
+    what: An item's `aliases` (its earlier codes, a board data contract read by katalogr's index), the rule that a code names one item for ever, and a recode plan (each mismatched item and the code its kind's prefix gives it)
+    how: A rename appends the old code to the item's `aliases` and rewrites other items' dependencies; every lookup by code falls back to aliases; records stay as written and resolve through the alias; the bulk plan is printed by Claude, prepared for the person, confirmed on the Review page or in the person's own terminal, and applied in one board commit
+    where: kanbanr-core models.rs (FeatureItem, FeatureMeta, IndexEntry), aliases.rs (new), store.rs (rename, apply_recode, code allocation, pins), refs.rs, docdrift.rs, trace.rs, activity.rs, prepared.rs, releases.rs, agentscope.rs, doctor.rs, dispatch.rs, write.rs, origin.rs; kanbanr-cli feature show, feature recode, prepare recode; web FeaturePage, the Review page's `recode` group (reviewgroups.rs, review/RecodeEvidence.tsx); kanbanr-server monitorindex.rs (IndexItem.aliases); docs reference/data-layout.md
+    when: At each rename; at every lookup by code (CLI, monitor, why, trailers, links); when the person decides a bulk recode
+    who: The person, who decides a bulk recode; Claude, who prepares the plan and renames single items; katalogr's index, which reads the aliases
+    why: Kind prefixes (FEAT-217) apply only to new items; renaming today drops the old code, so trailers, links, depends_on, approvals and records keyed by it stop resolving (the person, 16 Nov 2026, through the katalogr session)
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN an item's code is changed, THE SYSTEM SHALL write the item under its new code with its earlier code added to its `aliases`, and SHALL rewrite, in the same write, every other item's `depends_on` and `split_from` that names the earlier code, bare in its own project or qualified as `<project>:<code>` in the board's other projects
+    tests:
+    - name: store::tests::a_renamed_item_keeps_its_old_code_as_an_alias
+      kind: unit
+      state: planned
+    - name: store::tests::a_rename_rewrites_dependencies_on_the_old_code_across_the_board
+      kind: unit
+      state: planned
+    - name: store::tests::renaming_back_to_an_earlier_code_keeps_every_code
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: "WHEN a code that is one of an item's aliases is used, in `kanbanr feature show`, any item route, `kanbanr why`, a commit's `Refs: kanbanr:<code>` trailer, or a link in a spec or doc, THE SYSTEM SHALL resolve it to the item that carries the alias"
+    tests:
+    - name: aliases::tests::an_alias_resolves_to_the_item_that_carries_it
+      kind: unit
+      state: planned
+    - name: local_mode::feature_show_answers_an_old_code_with_the_renamed_item
+      kind: integration
+      state: planned
+    - name: local_mode::why_traces_a_commit_trailer_naming_an_old_code
+      kind: integration
+      state: planned
+    - name: refs::tests::a_link_to_an_old_code_resolves_and_points_at_the_new_code
+      kind: unit
+      state: planned
+    - name: docdrift::tests::item_changes_finds_commits_that_name_an_earlier_code
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN the monitor opens `/p/<project>/feature/<code>` for a code that is an alias, THE SYSTEM SHALL replace the address with the item's current code, keeping any `#` fragment
+    tests:
+    - name: web::check_feature_page_redirects_an_earlier_code
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: THE SYSTEM SHALL keep every record made under an earlier code as it was written (approvals, sign-offs and their spec pins, manual and prepared records, activity and events, agent scopes, delegations, sprint carry-overs and shipped release lists) and SHALL count each one for the item through its alias
+    tests:
+    - name: store::tests::a_rename_keeps_the_items_approval_and_sign_offs_current
+      kind: unit
+      state: planned
+    - name: store::tests::a_sign_off_pin_kept_under_an_earlier_code_is_found
+      kind: unit
+      state: planned
+    - name: aliases::tests::records_naming_an_earlier_code_count_for_the_item
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: IF a code given to a new item, or a rename's new code, is the code or an alias of any item in the project, THEN THE SYSTEM SHALL refuse it, naming that item, and the code counter SHALL skip numbers held as aliases
+    tests:
+    - name: store::tests::an_earlier_code_is_never_given_to_a_new_item
+      kind: unit
+      state: planned
+    - name: store::tests::the_counter_skips_numbers_held_as_aliases
+      kind: unit
+      state: planned
+    - name: store::tests::renaming_to_another_items_earlier_code_is_refused
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN `kanbanr feature recode` runs without `--apply`, THE SYSTEM SHALL list every item whose code's prefix is not its kind's configured prefix, with the code it would get (the next number of that prefix's counter not held as a code or alias, in creation order; the old number is not kept), and SHALL write nothing
+    tests:
+    - name: aliases::tests::the_recode_plan_gives_each_mismatched_item_its_kinds_next_code
+      kind: unit
+      state: planned
+    - name: aliases::tests::the_recode_plan_is_empty_when_every_code_fits
+      kind: unit
+      state: planned
+    - name: local_mode::feature_recode_prints_the_plan_and_writes_nothing
+      kind: integration
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN the person confirms a prepared recode plan on the monitor, or applies it in their own terminal with its revision, THE SYSTEM SHALL apply every rename of the plan in one board commit; IF the plan no longer matches the board, or Claude applies it in any decision mode, a delegation included, THEN THE SYSTEM SHALL refuse and change nothing
+    tests:
+    - name: store::tests::applying_a_recode_plan_renames_every_item_in_one_write
+      kind: unit
+      state: planned
+    - name: store::tests::a_stale_recode_plan_is_refused_and_changes_nothing
+      kind: unit
+      state: planned
+    - name: write::tests::claude_cannot_apply_a_recode_plan
+      kind: unit
+      state: planned
+    - name: prepared::tests::confirming_a_recode_plan_applies_it_as_the_person
+      kind: unit
+      state: planned
+    - name: local_mode::feature_recode_apply_makes_one_board_commit
+      kind: integration
+      state: planned
+    - name: web::check_review_page_shows_a_recode_plan_to_confirm
+      kind: unit
+      state: planned
+    - name: reviewgroups::tests::a_prepared_recode_plan_is_its_own_group
+      kind: unit
+      state: planned
+  - id: R-8
+    kind: functional
+    text: THE SYSTEM SHALL document the alias format as part of the board's data contract (where it is, its type, its rules), with an example board the format's readers can test against
+    tests:
+    - name: aliases::tests::the_contract_example_resolves_as_documented
+      kind: unit
+      state: planned
+  - id: R-9
+    kind: functional
+    text: IF a board's aliases break the rule that a code names one item (an alias that is another item's code, an alias on two items, or an alias not shaped as a code), THEN `kanbanr doctor` SHALL report each, naming the items
+    tests:
+    - name: doctor::tests::an_alias_that_breaks_one_code_one_item_is_reported
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: functional
+    text: THE SYSTEM SHALL keep an item's aliases in the item's own file as an additive key within board schema 5, with no schema version bump and no separate alias file, so that a board without aliases and a 0.7.0 reader stay readable
+    tests:
+    - name: aliases::tests::an_aliased_board_needs_no_new_schema_version
+      kind: unit
+      state: planned
+  - id: R-11
+    kind: functional
+    text: WHEN a prepared recode plan waits for the person, THE SYSTEM SHALL show it as the Review page's `recode` group, its evidence a two-column table of each code and the code it becomes, with the number of renames in the heading
+    tests:
+    - name: web::check_review_page_shows_a_recode_plan_to_confirm
+      kind: unit
+      state: planned
+  affects_docs:
+  - reference/data-layout.md
+  - reference/cli.md
+  - using/everyday.md
+  - using/traceability.md
+  - using/the-monitor.md
 created_at: 2026-11-16T14:22:10.573701353Z
-updated_at: 2026-11-16T17:12:12.016777245Z
+updated_at: 2026-11-16T18:30:54.214034096Z

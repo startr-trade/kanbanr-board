@@ -23,6 +23,9 @@ todo_lists:
   - key: T2
     text: "T2: docs/src/guides/agile-with-claude.md: texts 1, 2, 3 and 4, word for word. Depends on T1."
     state: NotStarted
+  - key: T3
+    text: "T3: docs/src/guides/scrum-with-claude.md: texts 1, 2 (the Done row) and 3, word for word. Do not change the scrum chore paragraph. Depends on T1."
+    state: NotStarted
   created_at: 2026-11-16T11:07:08.269400997Z
 definition:
   statement: Agile and Scrum guides that state the chore path the process really has, when docs-folded is offered after a manual check, and that a granted delegation waits for the delegated mode, for a developer following a guide with Claude, so that the guide's main path matches what the monitor offers
@@ -61,4 +64,4 @@ definition:
       kind: unit
       state: planned
 created_at: 2026-11-16T10:47:11.574225385Z
-updated_at: 2026-11-16T11:07:08.724249642Z
+updated_at: 2026-11-16T11:07:08.927226485Z

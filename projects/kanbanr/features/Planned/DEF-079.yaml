@@ -13,7 +13,11 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks: []
+  created_at: 2026-11-16T18:29:34.698430988Z
 definition:
   statement: A health check in the kanbanr image that names localhost, for the person who runs the image under docker or compose, so that a serving monitor reports healthy instead of being refused by its own host check
   goals:
@@ -50,4 +54,4 @@ definition:
   affects_docs:
   - using/the-monitor.md
 created_at: 2026-11-16T06:04:09.599835188Z
-updated_at: 2026-11-16T18:29:34.260624695Z
+updated_at: 2026-11-16T18:29:34.698433584Z

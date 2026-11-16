@@ -62,7 +62,8 @@ steps:
   - id: "2.1"
     say: "Start the first sprint. A shopper opens their basket on our shop's web page, leaves, and comes back the next day to find what they chose still there. Put that in the sprint, for the first release."
     expect: {board: {sprint: active}}
-    names: {basket: {new_item: {title_matches: "\\bbasket\\b"}}}
+    # The shopper's item, wherever Claude filed it: setup may already have made it (agile run of 16 Nov bound a chore titled "…for the basket program").
+    names: {basket: {title_matches: "\\bshoppers?\\b|\\bsaved basket\\b"}}
     answers:
     - {match: "what would you like to (build|scope)|what (do you want|should (i|we)) (to )?(build|built|scope)|(build|scope) first|\\bfirst item\\b", pick: "A shopper opens their basket on our shop's web page, leaves, and comes back the next day to find what they chose still there."}
   - id: "2.2"
@@ -262,6 +263,7 @@ steps:
   - id: "7.3"
     push: {repo: board, refspec: "{board_branch}"}
 ```
+
 
 
 

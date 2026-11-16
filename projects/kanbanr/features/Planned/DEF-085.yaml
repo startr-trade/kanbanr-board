@@ -14,8 +14,32 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A default-branch refusal whose setup hint no longer claims to be the only exception, for the developer and Claude reading a refused commit, so that the refusal does not contradict itself when it also names the block refresh
+  goals:
+  - G-5
+  - G-0
+  zachman:
+    what: the sentence `scm::setup_hint` returns, and the exact-text assertion of it
+    how: "\"Setup's own first commit is the one exception: …\" becomes \"Setup's own first commit is let through: …\"; a test asserts that the refusal holding both hints never says \"the one exception\""
+    where: api/crates/kanbanr-core/src/scm.rs (setup_hint and its tests); CHANGELOG.md
+    when: when a commit on the default branch is refused while setup's marker is uncommitted
+    who: the developer and Claude, who read the refusal and act on it
+    why: since DEF-083 a refusal can carry two hints, and the first one calls itself the one exception
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a commit on the default branch is refused while both setup's commit and a block refresh are open, THE SYSTEM SHALL name each as let through, and SHALL never call either the one exception
+    tests:
+    - name: scm::tests::the_setup_window_takes_only_the_setup_files
+      kind: unit
+      state: red
+    - name: scm::tests::a_refusal_with_both_hints_names_no_one_exception
+      kind: unit
+      state: red
+    violates: DEF-083/R-1
 defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T11:46:14.120032043Z
-updated_at: 2026-11-16T17:12:10.187698055Z
+updated_at: 2026-11-16T18:29:44.820127152Z

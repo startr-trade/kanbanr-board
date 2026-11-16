@@ -20,6 +20,9 @@ todo_lists:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/manual.rs: opens_at, refuse_before_build, ManualWaiting.opens_at, and the order in waiting(). readiness.rs: Context::load_in's build_onward uses the same order helper. Test manual::tests::a…"
     state: NotStarted
+  - key: T2
+    text: "T2: store.rs (set_test_state_on calls refuse_before_build), dispatch.rs (the tests route calls it before manual::record), prepared.rs (prepare for manual-test). Tests:"
+    state: NotStarted
   created_at: 2026-11-16T18:29:27.054717521Z
 definition:
   statement: A manual check that opens only once its item has reached its build stage, shown before then as not yet due with the stage it waits for, and refused as a result on every surface, for the person recording manual checks, so that a recorded pass always means someone checked the built thing
@@ -63,4 +66,4 @@ definition:
       kind: walkthrough
       state: planned
 created_at: 2026-11-16T02:29:27.60629966Z
-updated_at: 2026-11-16T18:29:27.333998659Z
+updated_at: 2026-11-16T18:29:27.628095813Z

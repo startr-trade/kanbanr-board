@@ -126,7 +126,8 @@ definition:
       state: planned
     - name: baseline::tests::accepting_a_revision_writes_each_constraints_adr_and_supersedes_what_it_replaces
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 8bfb240
     - name: web::baseline_page_shows_areas_and_accepts_a_revision
       kind: unit
       state: planned
@@ -335,4 +336,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-11T12:41:49.064067778Z
-updated_at: 2026-11-16T23:17:42.043599228Z
+updated_at: 2026-11-16T23:17:42.78611004Z

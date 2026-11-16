@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/releases.rs, api/crates/kanbanr-cli/src/self_update.rs: pub struct VersionKey, pub fn version_key, pub fn newest_first, called at the end of report_all; self_update compares kanbanr_core::r…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T19:51:32.877692034Z
   - key: T2
     text: "T2: api/crates/kanbanr-cli/tests/local_mode.rs: release_list_prints_newest_first (R-1) against a temp board (L-41) with the seven versions; release list code unchanged. Depends on T1."
     state: NotStarted
@@ -184,4 +185,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T14:48:59.876747942Z
-updated_at: 2026-11-16T19:51:32.029078121Z
+updated_at: 2026-11-16T19:51:32.877692034Z

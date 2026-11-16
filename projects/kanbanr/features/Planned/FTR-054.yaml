@@ -28,6 +28,9 @@ todo_lists:
   - key: T2
     text: "Design T1: Runbooks' MT-10: built as DEF-087 T5 (wave 3, S4), test walkthrough::runbook::tests::both_guide_runbooks_check_that_they_reach_their_cut under DEF-087 R-3. the_guide_runbooks_parse_and_lint_clean_with"
     state: NotStarted
+  - key: T3
+    text: "Design T2: checks_across, prepare_batch over merged definitions, RunArgs.no_batch: built as DEF-089 T6 (wave 3, S4), test walkthrough::tests::checks_from_two_runs_merge_into_one_result_per_marker under DEF-089 R"
+    state: NotStarted
   created_at: 2026-11-16T12:37:58.464346738Z
 definition:
   statement: Both guide runbooks run to a cut release with no person present, for the maintainer who accepts a release, so that a guide's whole path is proved on every release
@@ -76,4 +79,4 @@ definition:
     status: Planned
     origin: monitor
 created_at: 2026-11-16T12:29:51.664220026Z
-updated_at: 2026-11-16T18:31:53.138691598Z
+updated_at: 2026-11-16T18:31:53.410962685Z

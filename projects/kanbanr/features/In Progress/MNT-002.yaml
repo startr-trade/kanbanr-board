@@ -80,7 +80,8 @@ definition:
     tests:
     - name: test_docs_layout.TestLayout.test_no_live_reference_to_docs_src_remains
       kind: integration
-      state: planned
+      state: green
+      checked_rev: ac9df93fc73f2f415821ac1ba302e168fc7cb721
     - name: diagrams::tests::the_books_diagrams_pass_the_lint
       kind: unit
       state: green
@@ -221,4 +222,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243298163Z
-updated_at: 2026-11-16T19:28:33.011909014Z
+updated_at: 2026-11-16T19:28:33.529345869Z

@@ -63,7 +63,8 @@ definition:
     tests:
     - name: test_pipeline_practices.Tests.test_ci_make_test_and_make_ci_run_the_one_test_script
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: test_ci_local.TestScript.test_nextest_runs_when_it_answers_and_doctests_follow
       kind: unit
       state: green
@@ -98,7 +99,8 @@ definition:
     tests:
     - name: test_pipeline_practices.Tests.test_nextest_config_writes_junit_names_slow_tests_and_never_fails_fast
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: test_check_junit.JunitReport.test_a_report_with_a_time_on_every_test_passes
       kind: unit
       state: green
@@ -113,7 +115,8 @@ definition:
     tests:
     - name: test_pipeline_practices.Tests.test_ci_installs_a_pinned_nextest_checks_and_uploads_each_systems_junit_report
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
   - id: R-6
     kind: functional
     text: "WHEN make ci runs ci.yml's Test step, THE SYSTEM SHALL keep the step's full output and its JUnit report in a new folder per run under the make ci cache, named for the time and the commit, SHALL print the folder, and SHALL never delete a kept run (the person's choice, 16 Nov 2026: raw data is never discarded)"
@@ -229,4 +232,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:14:49.460413492Z
-updated_at: 2026-11-16T20:13:32.031814151Z
+updated_at: 2026-11-16T20:15:12.47847132Z

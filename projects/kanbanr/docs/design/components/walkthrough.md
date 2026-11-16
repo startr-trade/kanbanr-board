@@ -109,6 +109,20 @@ Four more rules, since the fourth preview run (16 Nov 2026):
   for information.
 - A finding names its line in the transcript file itself, `# >>>` input lines included.
 
+**Signing in** (16 Nov 2026). A run does not copy the person's Claude credentials file whole: its
+refresh token rotates, and a copy goes stale mid-run when the person's own session renews it.
+
+- The person makes a long-lived token once with `claude setup-token` and keeps it in
+  `~/.config/kanbanr/walkthrough-token`, or wherever `KANBANR_WALKTHROUGH_TOKEN_FILE` points.
+- Preflight refuses the file if group or others can read it, if it is inside the fence, or if it is
+  empty. The session gets the token as `CLAUDE_CODE_OAUTH_TOKEN`, and no credentials file is copied.
+- Without that file, the run copies the access token only, with the refresh token blanked, and
+  refuses to start unless it lasts the run's `--max-minutes` plus 15 minutes. The refusal names
+  `claude setup-token`.
+- A sign-in failure during the run is the harness stop `harness-auth`. The captures are still made,
+  and nothing goes on the target board.
+- `setup.log`'s `credentials:` line names the mode, never the token (`walkthrough/credentials.rs`).
+
 ## What a run leaves
 
 `<runs>/<name>/{runbook.md, persona.md, vars.json, remotes.env, .run.lock, bin/, project/, board/,
@@ -134,5 +148,6 @@ line. The hook path stays registered for a host that offers the tool. The `resul
 - Without Chromium or Chrome, every `press` and `expect.page` step is the finding `no-browser`.
 - The monitor serves the run's board from the moment it starts; a release plan's code-repository
   reads need the run project's `.kanbanr` marker, which the first step makes.
+
 
 

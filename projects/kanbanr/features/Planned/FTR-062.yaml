@@ -284,8 +284,61 @@ definition:
     spec_rev: 0277652811870a74
     status: Planned
     origin: monitor
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T20:19:29.525290011Z
+    rev: f10a99c9bf665b65
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 09efd41b834f9e8b
+      "requirements/R-1/tests/buildplan::tests::default_slots_leave_two_vcpus_free": 2884d41285234296
+      "requirements/R-1/tests/buildrun::tests::a_job_waits_for_a_free_slot_and_no_more_than_the_slots_run_at_once": b2afba1bd86642d1
+      "requirements/R-1/tests/local_mode::config_build_shows_and_sets_the_build_settings": b13ccf9fbc28ddc1
+      requirements/R-10: ddb16e0c7238b5e3
+      "requirements/R-10/tests/buildrun::tests::a_free_slot_adds_under_200_ms": 631eb3e217850616
+      requirements/R-2: 87d90180ea91c9a2
+      "requirements/R-2/tests/buildplan::tests::waiting_jobs_are_served_by_priority_then_arrival": cff527e5309db01b
+      "requirements/R-2/tests/buildrun::tests::a_critical_path_task_takes_the_next_free_slot_first": 5c0abc4a38dc9cba
+      requirements/R-3: 5660e92486e7afc7
+      "requirements/R-3/tests/buildplan::tests::build_rows_are_appended_and_read_back_by_task": 6c40ef086abf4217
+      "requirements/R-3/tests/buildrun::tests::each_run_is_recorded_with_its_task_wait_and_run_time": 7e58804f07246fd8
+      requirements/R-4: 437742117024e83b
+      "requirements/R-4/tests/buildplan::tests::the_build_env_points_cargo_at_the_projects_compiler_cache_with_every_worktree_as_a_base_dir": 90e550082a9855b8
+      "requirements/R-4/tests/buildrun::tests::the_cache_server_is_restarted_for_new_worktrees_only_when_no_build_runs": cbf1da3b2bb9fb3f
+      requirements/R-5: 0f1a182063520012
+      "requirements/R-5/tests/buildplan::tests::mold_is_used_only_where_configured_and_present": e4ef6d1c1324bfb8
+      requirements/R-6: 356e848ec57ce93a
+      "requirements/R-6/tests/buildplan::tests::the_web_bundle_key_follows_its_sources_only": 1345f1754c62785e
+      "requirements/R-6/tests/local_mode::build_web_reuses_the_cached_bundle_for_unchanged_sources": 447cdc7ecf7cc98e
+      requirements/R-7: 84dc0de7aab83634
+      "requirements/R-7/tests/buildplan::tests::a_lockfile_toolchain_or_build_script_change_runs_the_full_suite": d065fd4ef81c6ff6
+      "requirements/R-7/tests/buildplan::tests::a_merge_check_tests_the_changed_crates_and_their_dependents": b9321bbd4242210c
+      "requirements/R-7/tests/buildplan::tests::a_task_check_runs_the_changed_modules_tests_and_checks_dependents": 9056d9caea1e665e
+      "requirements/R-7/tests/buildplan::tests::web_and_docs_changes_run_their_checks_only": dc899b9d369ec9c3
+      requirements/R-8: 967dc3f081283f63
+      "requirements/R-8/tests/buildplan::tests::a_red_batch_is_retried_one_entry_at_a_time": b3d1eb134018a9a8
+      "requirements/R-8/tests/buildplan::tests::the_queue_takes_entries_by_priority_and_batches_one_target": e511161296356021
+      "requirements/R-8/tests/local_mode::the_merge_queue_integrates_branches_one_at_a_time_on_the_last": fb4bd5d9540425e6
+      "requirements/R-8/tests/local_mode::the_merge_queue_refuses_a_red_or_conflicting_branch_and_leaves_the_line": e71df8c1b383fef0
+      requirements/R-9: 4fb7e51b70e1afbe
+      "requirements/R-9/tests/local_mode::build_bench_records_before_and_after_rows_for_each_scenario": ba03b4fcd147d562
+      "requirements/R-9/tests/walkthrough: build bench on the repository records cold, warm and task-check rows before and after, and the rows are kept in a board doc": 4775a8de706daea5
+      statement: 8b8027a05f4b8029
+      zachman/how: 79ca4191f9a36d4c
+      zachman/what: 6749ab2783a81a23
+      zachman/when: 6d0ca542ca4a2773
+      zachman/where: 8e6af3dbbde8541e
+      zachman/who: 02612cb43c571c3e
+      zachman/why: faecd59a676e83a2
+    spec_rev: 0277652811870a74
+    note: v0.8.0 design wave; decisions in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-002
   affects_docs:
   - design/data-flow.md
   - design/overview.md
 created_at: 2026-11-16T18:15:22.775171094Z
-updated_at: 2026-11-16T19:23:17.185621913Z
+updated_at: 2026-11-16T20:19:29.525290011Z

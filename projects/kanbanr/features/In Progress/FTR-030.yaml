@@ -196,7 +196,8 @@ definition:
       checked_rev: 29ade53
     - name: deploy/tests/test_check_tfvars.py::test_the_repository_passes
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 29ade53
   - id: R-9
     kind: functional
     text: WHERE `network_policy_enabled` is true, THE SYSTEM SHALL create a NetworkPolicy that admits traffic to the monitor's port only from pods with the given labels in the given ingress-controller namespace.
@@ -408,4 +409,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-16T22:26:22.800745626Z
+updated_at: 2026-11-16T22:26:23.895673692Z

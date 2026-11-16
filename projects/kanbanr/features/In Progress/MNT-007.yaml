@@ -116,7 +116,7 @@ definition:
     - name: test_pipeline_practices.Toolchain.test_every_workflow_and_the_dockerfile_name_the_pinned_toolchain
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: 56f77d0
   - id: R-8
     kind: functional
     text: THE SYSTEM SHALL strip the `\\?\` prefix from every canonicalized path before it is joined with a relative path or shown (atomic.rs's symlink case, git.rs's workdir and path resolution, self_update's executable path), SHALL build every stored or reported path from `components()` joined with `/`, SHALL write a path with backslashes into YAML so that it reads back unchanged, and SHALL keep every unix-only API (`std::os::unix`, `PermissionsExt`, `symlink`) behind `#[cfg(unix)]` or `cfg!(unix)` outside tests
@@ -253,4 +253,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-16T22:07:46.658198032Z
+updated_at: 2026-11-16T22:07:48.444063178Z

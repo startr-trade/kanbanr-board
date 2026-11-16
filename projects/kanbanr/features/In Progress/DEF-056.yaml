@@ -252,6 +252,89 @@ definition:
     spec_rev: 2d5230de353130e2
     status: In Progress
     origin: monitor
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-16T02:26:15.092421842Z
+    rev: 92968314ca61016d
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: b0d7dbf77eec2dcb
+      "requirements/R-1/tests/local_mode::release_add_says_what_the_first_release_still_needs": 631b0a58894a6f1b
+      "requirements/R-1/tests/releases::tests::the_first_release_names_the_release_files_and_the_pipeline_claude_prepares": 663f601aff926ef6
+      "requirements/R-1/tests/skill::tests::the_first_release_proposes_release_prepare_and_the_pipeline": 67e562d0fe87d8a0
+      "requirements/R-1/tests/walkthrough: the first release proposes release-prepare and the pipeline": a4472448761cd401
+      requirements/R-2: 49927fd99bc4cc86
+      "requirements/R-2/tests/skill::tests::an_override_follows_a_fresh_check": 3ff064a1e2e1e00c
+      "requirements/R-2/tests/tests::an_override_the_gate_did_not_need_is_not_recorded": f20e0921ab385411
+      requirements/R-3: 4adeab0140da101d
+      "requirements/R-3/tests/skill::tests::a_chore_claude_files_asks_the_once_only_questions": 1de1fe3f3aaae343
+      statement: 56c9901ac4e992a2
+      zachman/how: c312fc8baf518249
+      zachman/what: ca8ddf1914a062b5
+      zachman/when: 326ef371872bb0c9
+      zachman/where: 6663552c76b8d5c0
+      zachman/who: f8f6c9ff2327af20
+      zachman/why: 8aeb8018255beb6f
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:notes/design-review-2026-11-15-b.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T20:18:49.195539489Z
+      rev: 2f5aa364e8bb5874b2dc8ceaae96a7a79de2127d
+      text_changed_at: 2026-11-15T20:29:26+05:30
+      why: "Since its last settlement DEF-056 changed only a test (2f5aa36, local_mode.rs: the DEF-043 origin test overrides a blocked move); no shipped behaviour or text changed"
+      prepared: 20261115T201849Z-text-check
+    - target: item:DEF-019
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T20:18:50.794433422Z
+      rev: 106b9a8e75f2a6f53c09e77c05ca9e907259dcfd
+      text_changed_at: 2026-11-08T09:00:35+05:30
+      why: "Since its last settlement DEF-056 changed only a test (2f5aa36, local_mode.rs: the DEF-043 origin test overrides a blocked move); no shipped behaviour or text changed"
+      prepared: 20261115T201850Z-text-check
+    - target: item:DEF-057
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T20:18:52.397816367Z
+      rev: 2f5aa364e8bb5874b2dc8ceaae96a7a79de2127d
+      text_changed_at: 2026-11-15T20:44:43+05:30
+      why: "Since its last settlement DEF-056 changed only a test (2f5aa36, local_mode.rs: the DEF-043 origin test overrides a blocked move); no shipped behaviour or text changed"
+      prepared: 20261115T201852Z-text-check
+    - target: item:DOC-001
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T20:18:53.952102038Z
+      rev: 106b9a8e75f2a6f53c09e77c05ca9e907259dcfd
+      text_changed_at: 2026-11-14T17:09:54+05:30
+      why: "Since its last settlement DEF-056 changed only a test (2f5aa36, local_mode.rs: the DEF-043 origin test overrides a blocked move); no shipped behaviour or text changed"
+      prepared: 20261115T201853Z-text-check
+    - target: item:FEAT-113
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T20:18:55.528895694Z
+      rev: 2f5aa364e8bb5874b2dc8ceaae96a7a79de2127d
+      text_changed_at: 2026-10-21T17:50:39+05:30
+      why: "Since its last settlement DEF-056 changed only a test (2f5aa36, local_mode.rs: the DEF-043 origin test overrides a blocked move); no shipped behaviour or text changed"
+      prepared: 20261115T201855Z-text-check
+    - target: item:FTR-022
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T20:18:57.19788716Z
+      rev: 2f5aa364e8bb5874b2dc8ceaae96a7a79de2127d
+      text_changed_at: 2026-11-08T11:45:17+05:30
+      why: "Since its last settlement DEF-056 changed only a test (2f5aa36, local_mode.rs: the DEF-043 origin test overrides a blocked move); no shipped behaviour or text changed"
+      prepared: 20261115T201857Z-text-check
+    branch_heads:
+      fix/DEF-056-claude-doesn-t-prepare-a-project-s-first: 2f5aa364e8bb5874b2dc8ceaae96a7a79de2127d
   affects_docs:
   - design/process-as-configuration.md
 history:
@@ -259,4 +342,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T06:57:45.630341299Z
-updated_at: 2026-11-15T20:28:30.809897448Z
+updated_at: 2026-11-16T02:26:15.092995393Z

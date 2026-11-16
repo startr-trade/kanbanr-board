@@ -19,8 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/doctor.rs scan_declared_docs: asks by gate_for_kind, as specified. Test doctor::tests::a_path_that_leaves_docs_out_gets_no_docs_warning (R-1); the two existing tests stay green (R-2). Time…"
-    state: InProgress
-    changed_at: 2026-11-16T21:52:52.113463179Z
+    state: Completed
+    changed_at: 2026-11-16T22:08:50.093300358Z
   - key: T2
     text: "T2: Changelog: the CHANGELOG.md Fixed line, then tools/docs/sync.sh and commit the mirror (L-38). Depends on T1. [haiku] Wave 2 (S3, merge 14, after DEF-072 on the same slot; one builder does DEF-070 then DEF-075, X22); p…"
     state: NotStarted
@@ -118,4 +118,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T18:28:20.512912114Z
-updated_at: 2026-11-16T22:08:49.478388488Z
+updated_at: 2026-11-16T22:08:50.093300358Z

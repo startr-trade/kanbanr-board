@@ -167,10 +167,50 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:33:21.75905408Z
+    rev: 45b47f3402dc6160
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-6: ca6c57b09b94a5c5
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 3853b8f513517db3
+      "requirements/R-1/tests/walkthrough::a_run_prepares_its_results_at_the_named_commit_not_the_checkout": a1675fb4adfa9ce0
+      "requirements/R-1/tests/walkthrough::a_run_without_rev_uses_the_builds_commit_or_refuses": 905d45b9642f1952
+      "requirements/R-1/tests/walkthrough::tests::the_evidence_rev_is_the_builds_commit_or_the_named_one": cb15278f1e842ce7
+      requirements/R-2: 0541cad9e1c07b9f
+      "requirements/R-2/tests/walkthrough::a_run_without_rev_uses_the_builds_commit_or_refuses": 905d45b9642f1952
+      "requirements/R-2/tests/walkthrough::tests::the_evidence_rev_is_the_builds_commit_or_the_named_one": cb15278f1e842ce7
+      requirements/R-3: 4c64ad777e7faa3f
+      "requirements/R-3/tests/prepared::tests::a_manual_test_record_carries_its_check_id": e65bd122885cc48e
+      "requirements/R-3/tests/walkthrough::a_run_prepares_its_results_at_the_named_commit_not_the_checkout": a1675fb4adfa9ce0
+      "requirements/R-3/tests/web::check_review_page_shows_a_results_check_id": ae780a78892a3773
+      requirements/R-4: 421ef6bbe89c0330
+      "requirements/R-4/tests/walkthrough::tests::checks_from_two_runs_merge_into_one_result_per_marker": a216b6527c9c10da
+      "requirements/R-4/tests/walkthrough::two_runs_prepare_one_batch": b679066a472f5f04
+      requirements/R-5: d112ada906521522
+      "requirements/R-5/tests/web::check_review_page_shows_a_results_check_id": ae780a78892a3773
+      requirements/R-6: 50302ce3f5087ab7
+      "requirements/R-6/tests/walkthrough::a_run_without_rev_uses_the_builds_commit_or_refuses": 905d45b9642f1952
+      "requirements/R-6/tests/walkthrough::tests::the_evidence_rev_is_the_builds_commit_or_the_named_one": cb15278f1e842ce7
+      statement: f9e598df0faf7a04
+      zachman/how: 154130360d3a6f26
+      zachman/what: c6370a6204fce4eb
+      zachman/when: e69d4af2d72fcf03
+      zachman/where: 1dcf8ae78c7ad950
+      zachman/who: ccaf3d7b5baf816e
+      zachman/why: a7a663243d1ebbb9
+    spec_rev: 945958b2a4da5a02
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/components/walkthrough.md
 defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T12:14:40.143521872Z
-updated_at: 2026-11-16T18:33:20.97261987Z
+updated_at: 2026-11-16T18:33:21.75905408Z

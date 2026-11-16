@@ -1,0 +1,22 @@
+id: 20261116T082344Z-text-check
+kind: text-check
+subject:
+  item: DEF-074
+  target: item:DEF-047
+fields:
+  outcome: confirmed
+  why: "Read against DEF-074 at 0385705: the move keeps the current-stage window; only doctor's re-judgement of a passed gate uses the window the move used"
+  covers:
+    text_changed_at: 2026-11-15T08:15:15+05:30
+    commits:
+    - b53bb13ef17f1de18aaa980f7ee21ef51f3d6b42
+    - f36196607468aa319d54d09e61b03f0a42a5374b
+sources:
+- label: The docs_updated gate ignores board docs linked under a design's Affects docs
+  url: item:DEF-047
+- label: DEF-074 change
+  url: commit:f36196607468aa319d54d09e61b03f0a42a5374b
+by: Claude
+origin: conversation
+at: 2026-11-16T08:23:44.486784665Z
+rev: f36196607468aa319d54d09e61b03f0a42a5374b

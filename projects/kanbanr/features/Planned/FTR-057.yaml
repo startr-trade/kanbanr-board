@@ -14,5 +14,55 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Manual checks grouped under their item, with the items of the release being shipped first under Holding v<V> and the checks that hold its next promotion named as such, for the person working through manual checks, so that the check blocking a release is the first thing they see and one item's checks are read and taken together
+  goals:
+  - G-5
+  - G-3
+  zachman:
+    what: "Per manual check: its item's release and the release button it holds (a test checked at the release's next stage, as the plan's later_tests_green condition counts it); the holding releases (each release in flight, else the next planned one); groups per item with a count, and per item the prepared results that can be taken together"
+    how: releases::tests_due, extracted from work_out's later_tests_green loop, is shared by the plan and manual::waiting, which adds release and holds to each row; manual::holding lists the holding releases newest first; manualTests.ts groups rows by item and puts holding releases' items first; the Manual group of FTR-038's Review page renders the groups
+    where: api/crates/kanbanr-core/src/releases.rs (tests_due, button_text), manual.rs (ManualWaiting.release, ManualWaiting.holds, holding); web/src/manualTests.ts (manualGroups), web/src/pages/review/ManualGroup.tsx (new), web/scripts/check-manual-groups.mjs (new)
+    when: Whenever the Review page's Manual checks group is shown
+    who: The person, who does the checks and confirms prepared results
+    why: "16 Nov 2026: 76 manual checks in one flat list, SPK-002 alone with 12 rows; the one check that held v0.7.0's Promote to main sat about 13th, and the person had to ask which ones mattered"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: THE SYSTEM SHALL list manual checks grouped under their item, one heading element per item with its code, title, status, release and the number of its checks, the item's checks beneath it
+    tests:
+    - name: web::check_manual_checks_group_under_their_item
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL list first, under one Holding v<V> section per release, the items of each release at a stage and not yet shipped, newest first by version, or when none is, of the next planned release (the planned release with items and the lowest version), and the rest after them under Other items, collapsed
+    tests:
+    - name: manual::tests::holding_releases_are_those_in_flight_else_the_next_planned
+      kind: unit
+      state: planned
+    - name: web::check_manual_checks_put_the_release_being_shipped_first
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHILE a manual check is checked at its release's next stage and is not green, THE SYSTEM SHALL mark it as holding that release's button, naming the button, by the same rule the release plan uses
+    tests:
+    - name: releases::tests::the_tests_a_promotion_waits_for_are_the_same_for_the_plan_and_the_manual_list
+      kind: unit
+      state: planned
+    - name: web::check_manual_checks_mark_a_check_that_blocks_promote
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN an item's group holds two or more prepared results, THE SYSTEM SHALL offer one action on its heading that confirms them together, asking first and naming the checks, one verdict per check in one commit
+    tests:
+    - name: web::check_manual_item_group_confirms_its_prepared_results_together
+      kind: unit
+      state: planned
+    - name: "walkthrough: the Manual checks group lists the holding release's items first, marks the check that blocks Promote, and confirms one item's prepared results together"
+      kind: walkthrough
+      state: planned
 created_at: 2026-11-16T14:27:30.68463813Z
-updated_at: 2026-11-16T17:12:12.154992007Z
+updated_at: 2026-11-16T18:30:58.106638899Z

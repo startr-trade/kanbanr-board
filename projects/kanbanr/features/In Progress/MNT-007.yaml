@@ -94,7 +94,7 @@ definition:
     - name: test_ci_local.HeavySteps.test_heavy_steps_run_plainly_without_flock_or_systemd_run
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: a2dbd4e
   - id: R-6
     kind: functional
     text: THE SYSTEM SHALL run the proofs only a dependency or toolchain change can affect — cargo deny, cargo audit, npm audit, the locked-build and clean-install check, the SBOM build, the TLS-backend check and a `cargo check --locked --workspace --all-targets` on the declared `rust-version` — in deps.yml, triggered by a change to api/Cargo.lock, any Cargo.toml, rust-toolchain.toml, api/.cargo/**, api/deny.toml, web or editor package files or deps.yml itself, nightly, on `workflow_dispatch`, and from release.yml before anything is built; and ci.yml SHALL hold none of them
@@ -247,4 +247,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-16T21:58:35.719381791Z
+updated_at: 2026-11-16T21:58:36.450669484Z

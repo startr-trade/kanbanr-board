@@ -31,7 +31,8 @@ todo_lists:
     changed_at: 2026-11-16T08:10:29.583920329Z
   - key: T4
     text: "T4: Targeted run: cargo fmt --check, cargo clippy -p kanbanr-cli --tests -- -D warnings, cargo test -p kanbanr-cli skill::tests, then kanbanr check DEF-073. The board doc in Affects docs is folded by Claude at the integra…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T08:10:38.224057919Z
   - key: T5
     text: "T0: DEF-056 (9424a4a), DEF-061 (adb5b9d) and FTR-037 (1ac4e03) taken as the base by no-ff merges, because the skill text the Design edits comes from them"
     state: Completed
@@ -133,4 +134,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T02:29:26.558716876Z
-updated_at: 2026-11-16T08:10:29.583920329Z
+updated_at: 2026-11-16T08:10:38.224057919Z

@@ -13,7 +13,11 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks: []
+  created_at: 2026-11-16T18:47:54.472774766Z
 definition:
   statement: A scripted privacy scan of each board's content at HEAD and in its history, with the fixes made through normal board writes and one confirmation by the person, for the person who publishes the boards on a public address, so that nothing on the hosted site names a person, account, repository, server or home path, or quotes the person, unless the person has read it and let it stand
   goals:
@@ -73,4 +77,4 @@ definition:
   affects_docs:
   - notes/privacy-pass-2026-11.md
 created_at: 2026-11-16T18:35:14.154610208Z
-updated_at: 2026-11-16T18:47:53.960014192Z
+updated_at: 2026-11-16T18:47:54.472778098Z

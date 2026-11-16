@@ -26,6 +26,9 @@ todo_lists:
   - key: T3
     text: "T3: api/crates/kanbanr-core/src/decisions.rs: Provenance and grant_provenance; granted_through_kanbanr re-expressed on top of it; DelegationView.grant_unverifiable; view as specified. api/crates/kanbanr-core/src/write.rs:…"
     state: NotStarted
+  - key: T4
+    text: "T4: api/crates/kanbanr-cli/src/main.rs, decisions show text output: the can't be checked: line. Regenerate docs/guide/reference/openapi.json (cargo run -p kanbanr-core --features schema --example openapi); server::contrac…"
+    state: NotStarted
   created_at: 2026-11-16T18:29:36.661964473Z
 definition:
   statement: History reads that say why they could not read a board's git history, for the person and Claude relying on delegations and release notes, so that an unreadable repository is reported as unreadable instead of read as no history and a granted delegation as not granted
@@ -90,4 +93,4 @@ definition:
   - using/with-claude.md
   - decisions/0004-a-guardrail-that-cannot-run-steps-aside.md
 created_at: 2026-11-16T06:04:10.215882358Z
-updated_at: 2026-11-16T18:29:37.407941572Z
+updated_at: 2026-11-16T18:29:37.628212321Z

@@ -15,7 +15,11 @@ labels: []
 depends_on:
 - DEF-081
 - FTR-046
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks: []
+  created_at: 2026-11-16T18:30:20.862975567Z
 definition:
   statement: A Review page that groups waiting decisions by the decision they need, as tabs with counts, where the person selects items within one group and records that one decision for all of them with one confirmation, for the person clearing a backlog of decisions, so that agreeing stays cheap enough that it is never bypassed
   goals:
@@ -152,4 +156,4 @@ definition:
   - design/data-flow.md
   - design/overview.md
 created_at: 2026-11-15T15:14:07.757743325Z
-updated_at: 2026-11-16T18:30:20.404027422Z
+updated_at: 2026-11-16T18:30:20.862978956Z

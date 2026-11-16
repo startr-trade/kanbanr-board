@@ -45,6 +45,9 @@ todo_lists:
     text: "T6: Skill, docs, changelog. skill/kanbanr/SKILL.md testing paragraph (text in \"Monitor / CLI / skill / docs\"). docs/guide/project/contributing.md \"Build, test, lint\". Board doc design/pipeline.md: \"Tests\" section, created…"
     state: InProgress
     changed_at: 2026-11-16T21:41:53.127614872Z
+  - key: T8
+    text: "T8: shorten atomic::tests::a_reader_never_sees_a_partial_file (2000 → 400 writes; 77–84 s → 7.2 s under nextest), built in 72d8f65 (committed under TL-001/T6)"
+    state: NotStarted
   created_at: 2026-11-16T18:31:15.639540897Z
 definition:
   statement: The Rust tests run through cargo-nextest locally and in CI, falling back to cargo test, with every test's time kept in a JUnit report and a slow test named on every run, for the maintainer and Claude who run the gate, so that the release gate's test leg takes minutes less and a slow or slowing test is visible instead of unseen
@@ -237,4 +240,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:14:49.460413492Z
-updated_at: 2026-11-16T22:18:17.454599078Z
+updated_at: 2026-11-16T23:14:34.982016135Z

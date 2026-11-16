@@ -68,7 +68,8 @@ definition:
     tests:
     - name: reviewgroups::tests::waiting_decisions_are_grouped_by_the_decision_they_need
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
     - name: review_groups::the_summary_counts_each_group_and_hides_the_empty_ones
       kind: integration
       state: planned
@@ -296,4 +297,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T15:14:07.757743325Z
-updated_at: 2026-11-16T20:32:01.16025004Z
+updated_at: 2026-11-16T20:42:01.595874553Z

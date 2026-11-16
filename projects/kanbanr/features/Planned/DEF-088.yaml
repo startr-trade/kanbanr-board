@@ -14,8 +14,45 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A changelog write that leaves exactly one section per version, for Claude writing a release's changelog section, so that a body that carries its own heading never duplicates the version and an already duplicated changelog is repaired by the same command, never by hand
+  goals:
+  - G-5
+  - G-0
+  zachman:
+    what: The changelog section a `release notes --changelog` write replaces, and any later copies of its heading
+    how: fill_section drops a leading `## [{number}]` heading from the body, and removes every later `## [{number}]` section from the text it writes, counting what it removed
+    where: kanbanr-core releaseprep.rs (fill_section, a new fill_section_counted), releases.rs (set_release_notes, NotesSaved), kanbanr-cli main.rs (the notes write's message)
+    when: Each `kanbanr release notes <V> --changelog <file>` write, and each preparation that fills the section
+    who: Claude, who writes the section; the person, who reads the changelog
+    why: "TOGAF release walkthrough, 16 Nov 2026 step 6.5: three `## [0.1.0]` sections on release/v0.1.0, and no command could remove them"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a changelog section is written with a body whose first non-blank line is a `## [{number}]` heading for the same version, THE SYSTEM SHALL keep the existing heading and leave exactly one heading for that version
+    tests:
+    - name: releaseprep::tests::a_body_with_its_own_heading_leaves_one_heading
+      kind: unit
+      state: red
+    - name: releaseprep::tests::a_body_without_a_heading_is_filled_as_before
+      kind: unit
+      state: planned
+    violates: DEF-044/R-1
+  - id: R-2
+    kind: functional
+    text: IF the changelog already holds more than one `## [{number}]` heading when a section for that version is written, THEN THE SYSTEM SHALL keep the first section, remove each later copy with its body, and say in its output how many copies it removed
+    tests:
+    - name: releaseprep::tests::one_write_removes_later_copies_of_the_section
+      kind: unit
+      state: red
+    - name: releases::tests::a_changelog_write_repairs_a_tripled_section_and_says_so
+      kind: unit
+      state: red
+    - name: local_mode::release_notes_changelog_says_it_removed_duplicate_sections
+      kind: integration
+      state: planned
 defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T12:06:49.117716136Z
-updated_at: 2026-11-16T17:12:10.588445229Z
+updated_at: 2026-11-16T18:29:50.631527126Z

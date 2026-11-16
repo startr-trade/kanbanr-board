@@ -132,6 +132,40 @@ definition:
     spec_rev: 8c5c192f7ef72116
     status: Planned
     origin: monitor
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-16T02:26:51.659392942Z
+    rev: edaa25f76e668a64
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 878ab5e626132cfb
+      "requirements/R-1/tests/evidence::tests::unittest_verbose_lines_are_read_as_dotted_names": 277b933150b72211
+      "requirements/R-1/tests/local_mode::capture_reads_unittest_and_says_when_a_run_reads_nothing": 1c4b7d777a6c9477
+      requirements/R-2: 71ed1360f0287b24
+      "requirements/R-2/tests/evidence::tests::a_test_run_capture_cannot_read_is_named": c497c15131015cb8
+      "requirements/R-2/tests/local_mode::capture_reads_unittest_and_says_when_a_run_reads_nothing": 1c4b7d777a6c9477
+      statement: 41ef262979391642
+      zachman/how: 0f4af47aeb6268a4
+      zachman/what: 2ccf288b68693976
+      zachman/when: 79b9cdc8cd19ddef
+      zachman/where: 2e0d15ff75c38fa0
+      zachman/who: f364ba4918b44441
+      zachman/why: 7a2df57ecdb11b53
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: item:FEAT-001
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T19:05:52.595717666Z
+      rev: d0e0e71f7e720426f4010ac51249b1e1ca35b25e
+      text_changed_at: 2026-10-21T17:50:39+05:30
+      why: No text about capture; flagged only because DEF-068's integration test was added to local_mode.rs
+      prepared: 20261115T190552Z-text-check
+    branch_heads:
+      fix/DEF-068-a-python-standard-library-project-s-unit: dae55b156fe5fa20f43ea76656f083dec1da0139
   affects_docs:
   - design/data-flow.md
 history:
@@ -139,4 +173,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T17:58:23.675155742Z
-updated_at: 2026-11-15T20:19:09.424407758Z
+updated_at: 2026-11-16T02:26:51.659953484Z

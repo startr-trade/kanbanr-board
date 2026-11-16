@@ -20,6 +20,9 @@ todo_lists:
   - key: T1
     text: "T1: web/src/ui/contrast.ts (new; luminance, ratio, Pair, PAIRS, parseTokens, failures), web/scripts/check-a11y-contrast.mjs (new), web/package.json (check:a11y-contrast), .github/workflows/ci.yml."
     state: NotStarted
+  - key: T2
+    text: "T2: web/src/ui/tokens.css: the values in Behaviour (the person's choice, R-8), plus --on-accent-strong; web/src/styles.css: .tab.active uses --accent-strong and --on-accent-strong. check-a11y-contrast.mjs gains the chosen…"
+    state: NotStarted
   created_at: 2026-11-16T18:29:42.779984111Z
 definition:
   statement: A monitor that meets WCAG 2.1 AA for contrast, text size, keyboard focus, headings and text alternatives, for the person and every reader of a shared or hosted board, so that the pages can be read, navigated by keyboard and screen reader, and recommended without an accessibility caveat
@@ -120,4 +123,4 @@ definition:
   affects_docs:
   - design/components/monitor.md
 created_at: 2026-11-16T08:08:07.396205337Z
-updated_at: 2026-11-16T18:29:43.005228799Z
+updated_at: 2026-11-16T18:29:43.298585644Z

@@ -2642,3 +2642,18 @@
   note: v0.8.0 lane
   worktree: .claude/worktrees/mnt-010
   claimed_at: 2026-11-16T20:12:54.494170378Z
+- id: SC-157
+  role: build
+  item: DEF-091
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: fix/DEF-091-once-an-item-s-branch-is-merged-into-the
+  base: f2475b944608fb8a45b416c3e155be1e105ec9aa
+  issued_by: Venkatraman B
+  issued_at: 2026-11-16T20:12:57.920871111Z
+  expires_at: 2026-11-17T20:12:57.920871111Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/def-091
+  claimed_at: 2026-11-16T20:12:57.920871111Z

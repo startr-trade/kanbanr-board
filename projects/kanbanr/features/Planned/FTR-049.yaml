@@ -211,9 +211,60 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:34:15.351652703Z
+    rev: a7b8fdad16e87e2a
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-1: ca544db09b8002e6
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 258802a41bf9401d
+      "requirements/R-1/tests/planning::a_planning_decision_from_the_monitor_is_recorded_as_the_person_in_one_commit": a32fc9ada95d8c8a
+      "requirements/R-1/tests/planning::tests::a_planning_decision_is_kept_as_a_file_and_changes_no_plan": 200e3e11193391f5
+      "requirements/R-1/tests/web::check_planning_action_asks_first_and_posts_one_decision": 02076f0ebfb0789a
+      requirements/R-2: a9232063c9623c32
+      "requirements/R-2/tests/origin::tests::a_planning_decision_is_refused_to_claude": 9fadd4c8fae01799
+      "requirements/R-2/tests/planning::claude_cannot_record_a_planning_decision": c14e5b22854958db
+      requirements/R-3: fc88b2aa6ca1fe33
+      "requirements/R-3/tests/attention::tests::pending_planning_decisions_are_listed_but_not_counted": 3bdfa66cfb111c2d
+      "requirements/R-3/tests/local_mode::board_lists_pending_planning_decisions": 8cddc61b163bb67c
+      "requirements/R-3/tests/planning::tests::pending_lists_decisions_with_no_outcome": d5057e199a9231e4
+      "requirements/R-3/tests/web::check_plan_rows_show_pending_planning_decisions": cfd1451e5504bc39
+      requirements/R-4: 70ad73129c707952
+      "requirements/R-4/tests/local_mode::a_plan_command_that_does_not_match_its_decision_is_refused": 7232ed494891ee95
+      "requirements/R-4/tests/local_mode::sprint_plan_with_a_decision_carries_it_out": 4fd8f337cf52f42f
+      "requirements/R-4/tests/planning::tests::carrying_out_records_the_outcome_with_the_change": 2966cacd87502147
+      requirements/R-5: 7fe3187dae492b8e
+      "requirements/R-5/tests/planning::tests::a_decline_keeps_its_reason_and_nearest_move": 29bab9085defaa27
+      "requirements/R-5/tests/web::check_a_declined_planning_decision_offers_the_nearest_move": 8d480d5c4726f90c
+      requirements/R-6: 0e91fb060b5cff42
+      "requirements/R-6/tests/planning::tests::assess_names_frozen_scope_dependencies_and_dates": fc640dc3ea8211e0
+      requirements/R-7: 5480305f308d1cca
+      "requirements/R-7/tests/web::check_plan_drag_drafts_a_request_and_moves_nothing": bfd2b271d1764f74
+      requirements/R-8: 3fb9c9e56713cf46
+      "requirements/R-8/tests/manual: planning from the pages is convincing enough to recommend kanbanr to others": 1d378ea658f4a2d5
+      "requirements/R-8/tests/skill::tests::skill_says_claude_carries_out_planning_decisions_and_never_records_one": 896f8c4e942b635c
+      "requirements/R-8/tests/walkthrough: a planning decision made on the Plan page shows pending, then lands when Claude carries it out, and a declined one shows its reason": 7ed17fc1d07ccb06
+      requirements/R-9: b6f49c92ae0daa98
+      "requirements/R-9/tests/local_mode::the_person_may_carry_out_their_own_planning_decision": 8093e5a04dd5aa55
+      statement: aedce7c205428fe0
+      zachman/how: 11333570ba201a48
+      zachman/what: 850df30dbf017dcb
+      zachman/when: b2ca4e25b284f388
+      zachman/where: ac52d5e2bbe2ed55
+      zachman/who: f6e36cc170dd9afa
+      zachman/why: 659b346bc4a93680
+    spec_rev: 91463a41bb5bd5a0
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/data-model.md
   - design/data-flow.md
   - decisions/0016-verdicts-are-taken-on-the-monitor-never.md
 created_at: 2026-11-16T08:08:08.488993913Z
-updated_at: 2026-11-16T18:34:14.484327859Z
+updated_at: 2026-11-16T18:34:15.351652703Z

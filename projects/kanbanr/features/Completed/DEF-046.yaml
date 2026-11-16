@@ -95,15 +95,15 @@ definition:
     - name: readiness::tests::a_docs_folded_signoff_lapses_when_the_branch_moves_on
       kind: unit
       state: green
-      checked_rev: 27c626bd93c7a9fc4537a3fc63ccb3a1843c1f22
+      checked_rev: 981eec4faea4
     - name: gitmodel::tests::a_move_after_the_branch_moves_on_needs_docs_folded_again
       kind: unit
       state: green
-      checked_rev: 27c626bd93c7a9fc4537a3fc63ccb3a1843c1f22
+      checked_rev: 981eec4faea4
     - name: tests::the_review_queue_says_why_docs_folded_lapsed
       kind: unit
       state: green
-      checked_rev: 357d4943f9617c6d2a68755fb7a3abe37462ced5
+      checked_rev: 981eec4faea4
     - name: models::tests::branch_heads_round_trip_and_stay_absent_when_empty
       kind: unit
       state: green
@@ -142,4 +142,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-13T05:44:52.039186932Z
-updated_at: 2026-11-16T20:26:23.911332366Z
+updated_at: 2026-11-16T22:12:35.111759248Z

@@ -75,7 +75,7 @@ definition:
     - name: tests::a_batch_that_ticks_the_last_task_waits_for_the_cut
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 981eec4faea4
   - id: R-3
     kind: functional
     text: WHEN a release is cut, THE SYSTEM SHALL move each planned item whose work is done and whose end gate holds to its end status, including an item that waited for the cut
@@ -91,7 +91,7 @@ definition:
     - name: tests::an_item_in_no_release_still_finishes_on_its_last_task
       kind: unit
       state: green
-      checked_rev: d018613ebd6a2dc82b1e91f80b8f94e3b6424ea8
+      checked_rev: 981eec4faea4
     - name: tests::auto_advance_respects_the_gate
       kind: unit
       state: green
@@ -103,11 +103,11 @@ definition:
     - name: tests::a_planned_item_cannot_be_moved_to_its_end_without_a_reason
       kind: unit
       state: green
-      checked_rev: 57efe19381ddeb5efc4f3d49384eca44021dce36
+      checked_rev: 981eec4faea4
     - name: tests::a_reason_lets_a_person_move_it_and_stays_on_the_item
       kind: unit
       state: green
-      checked_rev: 57efe19381ddeb5efc4f3d49384eca44021dce36
+      checked_rev: 981eec4faea4
   - id: R-6
     kind: functional
     text: WHEN a release is cut, THE SYSTEM SHALL move its planned items to their end status without asking for a reason
@@ -170,4 +170,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-05T16:29:53.887135337Z
-updated_at: 2026-11-16T22:09:40.647858704Z
+updated_at: 2026-11-16T22:10:59.22253804Z

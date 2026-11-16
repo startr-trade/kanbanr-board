@@ -98,6 +98,45 @@ definition:
     - name: walkthrough::tests::the_walkthrough_doc_comments_match_the_code
       kind: unit
       state: red
+  approval:
+    by: Claude
+    at: 2026-11-16T18:33:19.07542632Z
+    rev: 81cd1fee924c1ced
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-6: ca6c57b09b94a5c5
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 0de0d030dadc4467
+      "requirements/R-1/tests/walkthrough::a_talk_expectation_over_a_span_passes_on_an_earlier_question": e65ff1a3ff0e954c
+      "requirements/R-1/tests/walkthrough::runbook::tests::talk_since_is_read_from_the_runbook": 7b7497a1da1b58a9
+      "requirements/R-1/tests/walkthrough::tests::a_talk_expectation_reads_every_step_of_its_span": eb385f7a1b23e95c
+      requirements/R-2: 5480758aac87dd8d
+      "requirements/R-2/tests/walkthrough::runbook::tests::a_talk_since_names_an_earlier_step": 71c6569682571464
+      requirements/R-3: f05b154f5052e6a0
+      "requirements/R-3/tests/walkthrough::runbook::tests::both_guide_runbooks_check_that_they_reach_their_cut": 19edf40d06e584dc
+      "requirements/R-3/tests/walkthrough::runbook::tests::the_agile_runbook_measures_mt7_over_its_release_span": e652b35ac98ec589
+      "requirements/R-3/tests/walkthrough::runbook::tests::the_agile_runbook_measures_the_style_question_over_its_span": 54b83f1e3dbd75c3
+      requirements/R-4: 1d48a88cac9b1858
+      "requirements/R-4/tests/walkthrough::runbook::tests::a_press_with_no_subject_on_the_review_page_is_warned": f2c96c247ebbccf9
+      requirements/R-5: 0e06804088e0b795
+      "requirements/R-5/tests/walkthrough::tests::the_walkthrough_doc_comments_match_the_code": 1074a722c5df2c4e
+      statement: 80e800e84d8e17b6
+      zachman/how: cf843903db0f00a1
+      zachman/what: 43044c171727c75c
+      zachman/when: 470db0c7c3c77f67
+      zachman/where: 1105d9ad280aa951
+      zachman/who: 2f268bc463220ca5
+      zachman/why: c0ddc448cc7bbe8e
+    origin: delegated
+    delegation: DLG-001
+  approvals:
+  - at: 2026-11-16T18:33:19.07542632Z
+    by: Claude
+    verdict: approved
+    rev: 81cd1fee924c1ced
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/components/walkthrough.md
   - walkthroughs/agile.md
@@ -106,4 +145,4 @@ defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T11:57:09.603177893Z
-updated_at: 2026-11-16T18:29:50.398716876Z
+updated_at: 2026-11-16T18:33:19.07542632Z

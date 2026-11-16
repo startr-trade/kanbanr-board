@@ -40,6 +40,9 @@ todo_lists:
   - key: T7
     text: "T7: The narrow layout, below 640 px: the timeline scrolls horizontally inside its frame, and the row table drops to code, title and status, in web/src/styles.css. The render check at 390 px is added to check-plan-page.mjs…"
     state: NotStarted
+  - key: T8
+    text: "T8: The walkthrough step in the agile runbook (board doc walkthroughs/agile.md): walkthrough: the Plan page opens on Current with today in view and the running sprint's row, a row opens to its items, and /gantt opens the…"
+    state: NotStarted
   created_at: 2026-11-16T18:30:33.705030835Z
 definition:
   statement: One Plan page in place of the Gantt and the Schedule, with Current, Planned and Past tabs whose rows are sprints, releases and milestones on a timeline with today in focus, each row opening to its items drawn where they belong, for the person planning and following the work, so that the plan is a page they look at and can act from
@@ -164,4 +167,4 @@ definition:
   - design/data-flow.md
   - design/overview.md
 created_at: 2026-11-16T06:21:45.218479505Z
-updated_at: 2026-11-16T18:30:35.545645563Z
+updated_at: 2026-11-16T18:30:35.800289739Z

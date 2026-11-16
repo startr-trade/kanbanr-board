@@ -1,0 +1,23 @@
+id: 20261116T114528Z-text-check
+kind: text-check
+subject:
+  item: DEF-083
+  target: item:DEF-053
+fields:
+  outcome: confirmed
+  why: claude sync and claude::merge unchanged; DEF-083 only reads the block markers, which supports 'outside the markers is the author's'
+  covers:
+    text_changed_at: 2026-11-16T00:40:12+05:30
+    commits:
+    - 25ae014f276d2ea15fe0d82b31edd1066ed22367
+    - 623a37f628b7d52075053666ae5db8455b4e8f80
+    - 123254e704e646695a79e09488c2cb757b634b65
+sources:
+- label: A board's README names kanbanr, not the project it tracks
+  url: item:DEF-053
+- label: DEF-083 change
+  url: commit:123254e704e646695a79e09488c2cb757b634b65
+by: Claude
+origin: conversation
+at: 2026-11-16T11:45:28.143459756Z
+rev: 123254e704e646695a79e09488c2cb757b634b65

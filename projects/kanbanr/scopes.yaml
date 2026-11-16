@@ -3254,3 +3254,18 @@
   revoked_at: 2026-11-16T22:09:47.627804073Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-191
+  role: build
+  item: DEF-089
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: fix/DEF-089-a-walkthrough-s-prepared-results-name-th
+  base: ac5c15aa54d1df9808e823968c906e9cb56f9df4
+  issued_by: Venkatraman B
+  issued_at: 2026-11-16T22:10:10.51788232Z
+  expires_at: 2026-11-17T22:10:10.51788232Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/def-089
+  claimed_at: 2026-11-16T22:10:10.51788232Z

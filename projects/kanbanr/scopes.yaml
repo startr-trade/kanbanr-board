@@ -2444,3 +2444,18 @@
   revoked_at: 2026-11-16T19:32:47.419382881Z
   revoked_by: Venkatraman B
   revoked_reason: MNT-002 batch 1 merged into sprint/SP-004 (ecdb56e); M5 and M6b get a new scope in their wave
+- id: SC-145
+  role: build
+  item: FTR-005
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/FTR-005-a-content-catalog-and-the-project-s-fact
+  base: ecdb56e561a659891a67a1c64dc2091b213d9636
+  issued_by: Venkatraman B
+  issued_at: 2026-11-16T19:33:48.89644523Z
+  expires_at: 2026-11-17T19:33:48.89644523Z
+  note: v0.8.0 lane, batch 2
+  worktree: .claude/worktrees/ftr-005
+  claimed_at: 2026-11-16T19:33:48.89644523Z

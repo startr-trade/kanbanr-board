@@ -14,5 +14,41 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A skill that keeps walkthrough tests to what a kanbanr runbook can observe, keeps the kind and name of a test the person named, and settles runner-form test names before approval, for the person approving definitions, so that an approval is not lapsed by Claude correcting its own test choices after the fact
+  goals:
+  - G-3
+  - G-5
+  zachman:
+    what: "Three skill rules on tests: what a walkthrough test may cover, a person-named test keeps its kind and name, and test names in runner form before approval"
+    how: Rewrite the walkthrough-kind paragraph of skill/kanbanr/SKILL.md (Tests are evidence), add the two new rules beside it and one clause to the approval rule; one skill test per rule in skill.rs
+    where: skill/kanbanr/SKILL.md; api/crates/kanbanr-cli/src/skill.rs (tests); docs/src/using/the-method.md; CHANGELOG.md
+    when: Whenever Claude drafts or changes a definition's tests, and before it asks the person for approval
+    who: The person, who names tests and approves definitions; Claude, who drafts them
+    why: "Walkthrough run togaf-v070-preview-4 (16 Nov 2026, RC1): Claude re-kinded a manual test the person asked for, then changed it back and renamed tests to pytest ids after approval, lapsing three approvals and stalling the release"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN Claude chooses a test's kind, THE SYSTEM SHALL have the skill use the walkthrough kind only for what a kanbanr runbook can observe on the board, the monitor or the remote, and never for the product's own behaviour
+    tests:
+    - name: skill::tests::skill_keeps_walkthrough_tests_to_what_a_runbook_can_observe
+      kind: unit
+      state: red
+  - id: R-2
+    kind: functional
+    text: WHEN the person names a test's kind or wording, THE SYSTEM SHALL have the skill record that test with the kind and name the person gave, and never change either without the person's agreement
+    tests:
+    - name: skill::tests::skill_keeps_the_kind_and_name_of_a_test_the_person_named
+      kind: unit
+      state: red
+  - id: R-3
+    kind: functional
+    text: WHEN Claude asks the person to approve a definition, THE SYSTEM SHALL have the skill first settle each test's name in the form the project's test runner prints and capture reads
+    tests:
+    - name: skill::tests::skill_settles_test_names_in_runner_form_before_approval
+      kind: unit
+      state: red
+  affects_docs:
+  - design/components/walkthrough.md
 created_at: 2026-11-16T02:29:26.558716876Z
-updated_at: 2026-11-16T02:29:46.429053691Z
+updated_at: 2026-11-16T05:30:09.29495333Z

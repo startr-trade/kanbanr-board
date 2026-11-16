@@ -46,9 +46,9 @@ definition:
   - G-0
   - G-5
   zachman:
-    what: "The repository's docs layout: docs/src becomes docs/guide (the mdBook source) and docs/system is added (the system representation FTR-004 reads at a position and FTR-016 renders); the board's three release-prepare paths; the 127 references to docs/src in 40 files on main"
+    what: "The repository's docs layout: docs/src becomes docs/guide (the mdBook source) and docs/system is added (the system representation FTR-004 reads at a position and FTR-016 renders); the board's three release-prepare paths; the 135 references to docs/src in 45 files on main at v0.7.0"
     how: One git mv that keeps history; book.toml, the Docs, CI and Release workflows, Makefile, sync.sh, Dockerfile, include_str! paths, scripts and prose updated in the same change; release prepare resolves each configured path on the release branch and falls back to the earlier value of that setting from the board config's history when today's path is not on the branch
-    where: docs/, docs/book.toml, .github/workflows/{docs,ci,release}.yml, Makefile, tools/docs/sync.sh, docker/Dockerfile, web/package.json, tools/screenshots, scripts/; kanbanr-core releaseprep.rs and releases.rs (work_prepare, carries, notes_templates); kanbanr-server routes.rs and tests/contract.rs; kanbanr-cli main.rs; README.md, CONTRIBUTING.md, skill/kanbanr/SKILL.md; the board's release-prepare config
+    where: docs/, docs/book.toml, .github/workflows/{docs,ci,release}.yml, Makefile, tools/docs/sync.sh, docker/Dockerfile, web/package.json, tools/screenshots, scripts/; kanbanr-core releaseprep.rs and releases.rs (work_prepare, dated_lines, set_release_notes, notes_templates); kanbanr-server routes.rs and tests/contract.rs; kanbanr-cli main.rs; README.md, CONTRIBUTING.md, skill/kanbanr/SKILL.md; the board's release-prepare config
     when: Once, before FTR-004 builds on it; the path fallback runs at every release prepare and every patch of an earlier release from then on
     who: The maintainer, who reviews the move and sees the board config change; Claude, who builds it; readers of the published book, who notice nothing
     why: "ADR-0014: the guide and the system representation have different readers and rules, and both must match the code at each branch; docs/src says nothing about which it holds and leaves no place for the second"
@@ -73,9 +73,9 @@ definition:
     - name: diagrams::tests::the_books_diagrams_pass_the_lint
       kind: unit
       state: green
-    - name: contract::contract_matches_openapi
+    - name: server::contract_matches_openapi
       kind: integration
-      state: green
+      state: planned
   - id: R-3
     kind: functional
     text: WHEN a patch release branches from a tag whose book is at an earlier path, THE SYSTEM SHALL prepare its notes, changelog copy and notes listings at the paths that branch has, and SHALL say which earlier path it used
@@ -159,4 +159,4 @@ definition:
   affects_docs:
   - design/overview.md
 created_at: 2026-11-03T14:27:48.243298163Z
-updated_at: 2026-11-15T02:46:45.698854547Z
+updated_at: 2026-11-16T18:31:09.747834609Z

@@ -41,6 +41,9 @@ todo_lists:
   - key: T8
     text: "T8: api/crates/kanbanr-cli/tests/walkthrough.rs (FTR-054's T4): two_runs_prepare_one_batch (R-4), using run_walkthrough with --no-batch and the FIXED_SHA, and a second pair with two different --revs for the refusal. Wave…"
     state: NotStarted
+  - key: T9
+    text: "T9: Skill, docs, changelog: skill/kanbanr/SKILL.md line ~1491 ([--rev COMMIT] [--no-batch], and the walkthrough prepare --batch NAME RUN… line); docs/guide/reference/cli.md (--rev, --no-batch, walkthrough prepare); docs/g…"
+    state: NotStarted
   created_at: 2026-11-16T18:29:53.509354981Z
 definition:
   statement: Walkthrough results that name the commit of the build the run tested, a refusal to prepare any when that commit is unknown or dirty unless one is named, and the check id beside each result, for the maintainer who confirms a run's batch on the Review page, so that the evidence they confirm is recorded against the code it proved and they can match each result to the run's report
@@ -126,4 +129,4 @@ defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T12:14:40.143521872Z
-updated_at: 2026-11-16T18:29:55.681799282Z
+updated_at: 2026-11-16T18:29:55.932398824Z

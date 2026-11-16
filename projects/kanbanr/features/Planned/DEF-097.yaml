@@ -14,8 +14,43 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A gitignore check that asks git whether a path is ignored, falling back to the text match only outside a git repository, for the developer whose `kanbanr claude permissions --write` warns about `.claude/settings.local.json`, so that the warning appears only when the file really is not ignored
+  goals:
+  - G-5
+  - G-0
+  zachman:
+    what: "`claude::gitignore_covers(repo, relative)`, the check behind the warning \"add `.claude/settings.local.json` to .gitignore\""
+    how: "`git check-ignore -q -- <relative>` in the repository: exit 0 covers, exit 1 does not, anything else (not a repository, git missing) falls back to today's line match"
+    where: api/crates/kanbanr-core/src/claude.rs (gitignore_covers), coderepo.rs (a public check_ignored); the caller in kanbanr-cli main.rs is unchanged
+    when: after `kanbanr claude permissions --write` adds a rule
+    who: the developer and Claude, who read the warning
+    why: on 16 Nov 2026 the warning fired although `/.claude/settings.local.json` (root-anchored) already ignored the file, as `git check-ignore -v` confirmed
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN kanbanr checks whether a repository ignores a path, THE SYSTEM SHALL ask git, so that any pattern form git honours (a root-anchored line, a glob, a parent-directory line, a nested .gitignore or info/exclude) counts as covering, and SHALL still warn when nothing ignores it
+    tests:
+    - name: claude::tests::gitignore_covers_asks_git_for_every_pattern_form
+      kind: unit
+      state: red
+    violates: DEF-060/R-1
+  - id: R-2
+    kind: functional
+    text: IF the folder is not a git repository or git cannot be asked, THEN THE SYSTEM SHALL fall back to matching the `.gitignore` lines `<relative>` and `**/<file name>`, as before
+    tests:
+    - name: claude::tests::a_rule_is_added_to_settings_local_without_touching_the_rest
+      kind: unit
+      state: green
+  - id: R-3
+    kind: functional
+    text: WHERE the path is tracked by git, THE SYSTEM SHALL read it as not ignored and keep the warning, because a committed copy of a machine's own settings file deserves it (the person's choice, 16 Nov 2026)
+    tests:
+    - name: claude::tests::gitignore_covers_asks_git_for_every_pattern_form
+      kind: unit
+      state: red
 defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T17:22:22.255882059Z
-updated_at: 2026-11-16T17:22:28.346052971Z
+updated_at: 2026-11-16T18:30:10.519838373Z

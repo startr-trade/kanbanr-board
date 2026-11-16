@@ -44,16 +44,16 @@ definition:
     tests:
     - name: release_plan_route_matches_promote
       kind: integration
-      state: green
+      state: red
       checked_rev: 981eec4faea4
     - name: monitor_promote_matches_cli
       kind: integration
-      state: green
-      checked_rev: 0bb2c06
+      state: red
+      checked_rev: 981eec4faea4
     - name: release_notes_route_reads_and_saves_with_the_daemons_repository
       kind: integration
-      state: green
-      checked_rev: 0bb2c06
+      state: red
+      checked_rev: 981eec4faea4
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL classify every workflow step and evaluate every vars value the local release gate meets
@@ -91,4 +91,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-13T15:17:33.855419056Z
-updated_at: 2026-11-16T20:42:51.113024736Z
+updated_at: 2026-11-16T21:06:25.713934891Z

@@ -66,7 +66,8 @@ definition:
     tests:
     - name: run "a_list_of_one_makes_one_deployment_and_one_sync_per_board"... pass
       kind: unit
-      state: planned
+      state: green
+      checked_rev: c0d7d57
     - name: run "two_boards_make_two_clones_two_syncs_and_one_monitor"... pass
       kind: unit
       state: planned
@@ -395,4 +396,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-16T20:24:54.099297299Z
+updated_at: 2026-11-16T20:30:00.185552034Z

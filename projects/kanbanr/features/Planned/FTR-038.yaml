@@ -235,8 +235,60 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:33:54.3063005Z
+    rev: b0f4644e9a6c12a3
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 5002673572a2e139
+      "requirements/R-1/tests/review_groups::the_summary_counts_each_group_and_hides_the_empty_ones": 5a8c9b96965abcc9
+      "requirements/R-1/tests/reviewgroups::tests::waiting_decisions_are_grouped_by_the_decision_they_need": c21341c1c0d9b41a
+      "requirements/R-1/tests/web::check_review_tabs_carry_counts_and_open_the_largest_group": 103d953bbefa571a
+      requirements/R-10: b74b5ca1c2151129
+      "requirements/R-10/tests/web::check_review_rows_are_headed": 73325459a51ef439
+      requirements/R-11: 3c8bab5dd2dc6ced
+      "requirements/R-11/tests/web::check_review_reasoned_actions_stay_in_the_row": e123de6251fde9fd
+      requirements/R-2: 6e35c4cd2d4a6659
+      "requirements/R-2/tests/web::check_review_selection_stays_within_one_group": 4134a3c2b55987d9
+      "requirements/R-2/tests/web::check_review_undecidable_row_says_why_and_cannot_be_selected": 4a99fc92d6ff9840
+      requirements/R-3: 4aca7fb29162715c
+      "requirements/R-3/tests/manual: the grouped Review page lets the person clear a backlog of one decision without reading any item twice": 3043194c0027607c
+      "requirements/R-3/tests/review_groups::a_group_decision_from_the_monitor_records_each_verdict_as_the_person": 87cc2bc6a04b9c62
+      "requirements/R-3/tests/web::check_review_group_action_asks_first_naming_the_items": cfc3279513c33f1f
+      "requirements/R-3/tests/write::tests::a_group_decision_records_one_verdict_per_item_in_one_commit": f1f1d78be4ea20e4
+      requirements/R-4: fce0af9c6d42ee8e
+      "requirements/R-4/tests/origin::tests::a_group_decision_is_a_verdict_refused_to_claude": f877346f613a2a3d
+      "requirements/R-4/tests/review_groups::a_group_decision_that_mixes_decisions_or_comes_from_claude_is_refused": 96a1b2c81642367d
+      requirements/R-5: 8cd7c0ef139594aa
+      "requirements/R-5/tests/web::check_review_batch_selection_confirms_the_batch_after_asking": d3d7767443848ea6
+      "requirements/R-5/tests/web::check_review_prepared_rows_arrive_selected": d452219e90ad2df6
+      requirements/R-6: 2189373c3fce81f2
+      "requirements/R-6/tests/web::check_review_url_names_the_group_and_open_rows": ecc2126c6f1baa90
+      requirements/R-7: 457a39f102eb7ec5
+      "requirements/R-7/tests/review_groups::a_rows_evidence_is_read_alone": df1cec5d135e41c7
+      "requirements/R-7/tests/walkthrough: the Review page opens on the largest group, a row opens to its evidence, and three items are approved with one confirmation": 361573b7f78a1792
+      requirements/R-8: a292ebd4bb2c82ed
+      "requirements/R-8/tests/review_groups::the_summary_and_a_group_slice_meet_their_budgets": 91cbd7df21ba52af
+      requirements/R-9: 60061b333b6b7187
+      "requirements/R-9/tests/web::check_review_rows_are_single_line_and_the_action_bar_is_sticky": 51ca94c9c1c33c75
+      statement: 163c34570b6616b3
+      zachman/how: cb475745408f025f
+      zachman/what: 7f3a91cbc41cb560
+      zachman/when: 33e30b2923e9d856
+      zachman/where: 65fb3093a5021f09
+      zachman/who: d06dee451d401fdb
+      zachman/why: 0fcf1f7eada16978
+    spec_rev: d342a031ddca1767
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/data-flow.md
   - design/overview.md
 created_at: 2026-11-15T15:14:07.757743325Z
-updated_at: 2026-11-16T18:33:53.435426877Z
+updated_at: 2026-11-16T18:33:54.3063005Z

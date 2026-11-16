@@ -14,5 +14,150 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Each tracked test's duration, kept from every run whose runner prints one as a file per run beside the results, and read back as each test's last time and a list of the slowest tests and those that slowed most since the last release, for the person and Claude planning and guarding the release gate, so that a slow or slowing proof is seen on the board instead of discarded
+  goals:
+  - G-7
+  - G-2
+  - G-0
+  zachman:
+    what: A duration per test reading (nextest lines, Vitest 5 verbose, Playwright list, a nextest JUnit report); a timings run file per captured run; the last duration per test; the slowest and slowing report
+    how: The readers keep the duration they already parse; capture sends it on each test.state op, also for a test whose state did not change; the batch writes one timings/<time>-<sha7>.yaml per run in the same commit and leaves an unchanged item untouched; kanbanr capture --junit reads a nextest report; the reads derive last and report from the files alone
+    where: "kanbanr-core evidence.rs (readers), timings.rs (new: files, last, report), batch.rs and store.rs (the op's ms, the run file), dispatch.rs (GET timings routes); kanbanr-cli main.rs (capture --junit, check, feature show, report --tests); scripts/ci_local.py (a scoped capture commit may touch timings/; make ci captures its kept report); web FeaturePage"
+    when: Every captured test run (the hook, kanbanr capture --junit, make ci on a clean tree); every check, feature show, item page and report read
+    who: The person, who sees which proofs are slow; Claude and build agents, whose runs are captured; the maintainer cutting a release
+    why: "16 Nov 2026, the person: 'tests are not timed'. capture parses Vitest, Playwright and nextest durations and drops them; the charter keeps raw data and derives every summary"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a run's output holds cargo-nextest result lines, THE SYSTEM SHALL read each as the board's test name (module::tests::name for a library or binary test, file::name for an integration test in tests/<file>.rs) with its result and its duration in milliseconds, PASS, LEAK and FLAKY as passed and FAIL, LEAK-FAIL, TIMEOUT, ABORT and SIG* as failed, and SHALL read no SLOW, TRY, START or summary line as a result
+    tests:
+    - name: evidence::tests::nextest_output_is_read_as_the_boards_test_names
+      kind: unit
+      state: planned
+    - name: evidence::tests::nextest_lines_keep_their_durations
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a run's output holds Vitest 5 verbose lines or Playwright list-reporter lines that end in a duration, THE SYSTEM SHALL keep that duration in milliseconds with the result it already reads
+    tests:
+    - name: evidence::tests::vitest_and_playwright_lines_keep_their_durations
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN cargo test prints a Running tests/<file>.rs header, THE SYSTEM SHALL read the bare test names that follow as <file>::name until the next Running header, so an integration test has one board name under either runner
+    tests:
+    - name: evidence::tests::cargo_test_integration_output_is_read_as_the_boards_test_names
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: "WHEN a captured run gives a tracked test a duration, THE SYSTEM SHALL keep it, with the test's item, requirement, result, the run's time and revision, in one file per run under the project's timings folder, written once in the same commit as the results, and SHALL leave the item's file untouched for a test whose state and revision did not change; the file keeps tracked tests only (the person's choice, 16 Nov 2026: untracked tests' times stay in the JUnit report make ci keeps)"
+    tests:
+    - name: timings::tests::a_run_file_is_written_once_and_read_back
+      kind: unit
+      state: planned
+    - name: store::tests::a_timed_result_is_kept_in_a_run_file_and_an_unchanged_state_leaves_the_item_alone
+      kind: unit
+      state: planned
+    - name: local_mode::capture_records_results_from_a_nextest_run
+      kind: integration
+      state: planned
+  - id: R-5
+    kind: functional
+    text: IF a run's runner prints no duration, THEN THE SYSTEM SHALL record its results as before and write no timings file
+    tests:
+    - name: evidence::tests::a_run_without_durations_records_results_and_no_timing
+      kind: unit
+      state: planned
+    - name: local_mode::a_cargo_test_run_records_results_and_keeps_no_timing
+      kind: integration
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHILE a capture runs as a build agent, THE SYSTEM SHALL keep durations only for the tests of the agent's own item, as it records only their results
+    tests:
+    - name: tests::an_agents_capture_keeps_only_its_own_items_durations
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN kanbanr capture --junit <report> is run, THE SYSTEM SHALL read the cargo-nextest JUnit report's testcases as the board's test names with their results and durations, at the revision --rev names or else the folder's, and record them as a hook capture records them
+    tests:
+    - name: evidence::tests::a_nextest_junit_report_is_read_with_names_results_and_durations
+      kind: unit
+      state: planned
+    - name: local_mode::capture_reads_a_junit_report_into_results_and_durations
+      kind: integration
+      state: planned
+  - id: R-8
+    kind: functional
+    text: THE SYSTEM SHALL show each tracked test's last kept duration in kanbanr feature show, the slowest of an item's timed tests in kanbanr check, and each test's last duration on the monitor's item page as muted text after the test name in the form '· 4 ms' (the person's choice, 16 Nov 2026), derived from the timings files alone
+    tests:
+    - name: timings::tests::the_last_duration_is_the_newest_kept_one
+      kind: unit
+      state: planned
+    - name: local_mode::feature_show_and_check_name_the_last_durations
+      kind: integration
+      state: planned
+    - name: web::check_item_page_shows_a_tests_last_duration
+      kind: unit
+      state: planned
+  - id: R-9
+    kind: functional
+    text: WHEN the timings report is asked for (kanbanr report --tests, GET /projects/{p}/timings/report), THE SYSTEM SHALL list the N slowest tracked tests by their last duration and the N whose last duration grew most since the newest shipped release, ranked by absolute growth in milliseconds with no threshold (the person's choice, 16 Nov 2026), each derived from the kept files only, and SHALL say when no release has shipped to compare with
+    tests:
+    - name: timings::tests::the_report_ranks_slowest_and_slowing_from_kept_runs_only
+      kind: unit
+      state: planned
+    - name: timings::tests::with_no_shipped_release_the_report_says_there_is_no_baseline
+      kind: unit
+      state: planned
+    - name: view_daemon::the_timings_routes_answer_last_durations_and_the_report
+      kind: integration
+      state: planned
+  - id: R-10
+    kind: functional
+    text: "WHEN make ci has kept a run's JUnit report and the working tree is clean, THE SYSTEM SHALL capture that report onto the board at HEAD, as one board commit recording the run's results and durations (the person's choice, 16 Nov 2026: the release gate's results reach the board), and SHALL treat a build agent's capture commit that adds a timings file as its own scoped write"
+    tests:
+    - name: test_ci_local.KeptRuns.test_a_clean_run_captures_its_kept_report_at_head
+      kind: unit
+      state: planned
+    - name: test_ci_local.ScopedWrites.test_a_capture_record_with_a_timings_file_passes
+      kind: unit
+      state: planned
+  - id: R-11
+    kind: nfr
+    text: WHERE a board keeps timings files, THE SYSTEM SHALL read an item's last durations and the report within the budgets named in the scenario
+    iso25010:
+    - Performance Efficiency
+    scenario:
+      stimulus: kanbanr feature show, the item page's timings read, and the report
+      environment: a board with 500 timings files of 1,300 rows each (a fixture generated in the test)
+      response: the last durations and the report are answered
+      measure: item read under 150 ms and report under 1 s, in timings::tests::reads_stay_within_budget_on_500_runs
+    tests:
+    - name: timings::tests::reads_stay_within_budget_on_500_runs
+      kind: unit
+      state: planned
+  - id: R-12
+    kind: nfr
+    text: "WHERE kanbanr capture --junit reads a report, THE SYSTEM SHALL read it with a bounded reader of nextest's form and no new dependency, and SHALL refuse a report holding a DOCTYPE or entity declaration (the person's choice, 16 Nov 2026: no XML crate for one machine-written format)"
+    iso25010:
+    - Security
+    scenario:
+      stimulus: kanbanr capture --junit is given a report with <!DOCTYPE or <!ENTITY
+      environment: any board; the report is the caller's file, read only
+      response: the report is refused with an error and nothing is recorded; Cargo.lock holds no XML crate
+      measure: refused in evidence::tests::a_junit_report_with_a_doctype_or_entity_is_refused, which also reads Cargo.lock's package names
+    tests:
+    - name: evidence::tests::a_junit_report_with_a_doctype_or_entity_is_refused
+      kind: unit
+      state: planned
+  affects_docs:
+  - design/data-model.md
+  - design/data-flow.md
 created_at: 2026-11-16T15:15:32.527469757Z
-updated_at: 2026-11-16T17:12:12.292569062Z
+updated_at: 2026-11-16T18:31:00.873188457Z

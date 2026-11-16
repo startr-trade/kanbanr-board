@@ -25,7 +25,8 @@ todo_lists:
     state: NotStarted
   - key: T3
     text: "T3: api/crates/kanbanr-core/src/gitmodel.rs: integrates_into_release; api/crates/kanbanr-core/src/store.rs gated_move_on: cut_wait is None when it holds. Tests tests::integrating_a_planned_item_into_its_open_release_needs…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T22:01:54.944702495Z
   - key: T4
     text: "T4: api/crates/kanbanr-cli/src/main.rs print_release_stages: append (implied) checks to REQUIRES. Test local_mode::release_stages_show_the_implied_items_merged (R-4). Regenerate docs/guide/reference/openapi.json. Depends…"
     state: NotStarted
@@ -183,4 +184,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:37:30.711200742Z
-updated_at: 2026-11-16T22:01:24.666049349Z
+updated_at: 2026-11-16T22:01:54.944702495Z

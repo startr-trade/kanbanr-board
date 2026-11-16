@@ -33,7 +33,8 @@ todo_lists:
     state: NotStarted
   - key: T5
     text: "T4: scripts/ci_local.py: heavy, is_heavy, build_jobs, sh(heavy=…), the one-line notice when the tools are absent; scripts/tests/test_ci_local.py class HeavySteps with the two tests (patch shutil.which, os.cpu_count, /proc…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T21:56:18.610583867Z
   - key: T6
     text: "T5: .github/workflows/deps.yml as specified; move the supply-chain job and the TLS step out of ci.yml; release.yml deps job and needs; scripts/ci_local.py PLAN for deps.yml (every step LOCAL except none) and the removals;…"
     state: NotStarted
@@ -242,4 +243,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-16T21:56:10.91589772Z
+updated_at: 2026-11-16T21:56:18.610583867Z

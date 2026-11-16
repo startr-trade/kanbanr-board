@@ -1,0 +1,6 @@
+note: A multi-tenant SaaS with accounts and payments, run on Kubernetes
+answers:
+  - {area: observability-needs, options: [general, audit]}
+  - {area: general-observability, option: otel-to-shared-instance, value: "the organisation's OTLP endpoint"}
+  - {area: audit-trail, option: separate-append-only-sink, value: "object storage with object lock, 7 years"}
+  - {area: dashboards, options: [service-health, release-view, audit-review]}

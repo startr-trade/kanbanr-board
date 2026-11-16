@@ -24,6 +24,9 @@ todo_lists:
   - key: T2
     text: "T2: store.rs (Pending.task_events, TaskReport, set_task_state_reporting, the event in set_task_state_on, the append in flush), batch.rs (TaskState optional tokens, cost_usd, model), dispatch.rs (PUT body fields). Test sto…"
     state: NotStarted
+  - key: T3
+    text: "T3: sprints.rs: lanes, build_slots, extra; add and SprintEdit; the refusal on a started sprint. main.rs: sprint add|edit --lanes --build-slots, the sprint show line. Test sprints::tests::a_sprint_can_state_lanes_and_build…"
+    state: NotStarted
   created_at: 2026-11-16T18:40:42.951523258Z
 definition:
   statement: A plan of agent-built work by its task graph — total work and critical path in agent-hours, the widest conflict-free parallelism, a forecast for a number of lanes and build slots, and actuals recorded per task — on the Plan page and in `kanbanr plan`, for the person and Claude planning and following the work, so that plans are stated in what bounds agentic work rather than in calendar days
@@ -134,4 +137,4 @@ definition:
   - design/data-flow.md
   - design/overview.md
 created_at: 2026-11-16T18:15:22.298515794Z
-updated_at: 2026-11-16T18:40:43.934741408Z
+updated_at: 2026-11-16T18:40:44.400083861Z

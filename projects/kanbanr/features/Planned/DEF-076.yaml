@@ -26,6 +26,9 @@ todo_lists:
   - key: T3
     text: "T3: web/src/types.ts, web/src/manualTests.ts (notDueLine), web/src/pages/ReviewPage.tsx (ManualCheck, ManualChecks), web/scripts/check-manual-tests.mjs (adds the R-3 case and prints web::check_manual_check_offers_no_resul…"
     state: NotStarted
+  - key: T4
+    text: "T4: openapi.rs: nothing changes there, but docs/src/reference/openapi.json is regenerated for ManualWaiting.opens_at. Also the walkthrough step: the togaf runbook's MT-4 check becomes walkthrough: a manual check of an ite…"
+    state: NotStarted
   created_at: 2026-11-16T18:29:27.054717521Z
 definition:
   statement: A manual check that opens only once its item has reached its build stage, shown before then as not yet due with the stage it waits for, and refused as a result on every surface, for the person recording manual checks, so that a recorded pass always means someone checked the built thing
@@ -69,4 +72,4 @@ definition:
       kind: walkthrough
       state: planned
 created_at: 2026-11-16T02:29:27.60629966Z
-updated_at: 2026-11-16T18:29:27.852862696Z
+updated_at: 2026-11-16T18:29:28.092632613Z

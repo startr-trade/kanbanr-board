@@ -29,6 +29,9 @@ todo_lists:
   - key: T4
     text: "T4: releases.rs: pub fn redraft_notes; api/crates/kanbanr-core/src/gitmodel.rs: Moved.notes_redrafted and the call after send_back in move_item, with the failure note. Tests releases::tests::a_merge_into_the_release_draft…"
     state: NotStarted
+  - key: T5
+    text: "T5: releases.rs work_out: the stale-draft warning. Test releases::tests::the_plan_warns_when_the_draft_notes_are_stale (R-4). Depends on T3. [sonnet] Wave 2 (S3, merge 7); predecessor items: after DEF-077 (work_out)."
+    state: NotStarted
   created_at: 2026-11-16T18:29:31.974579199Z
 definition:
   statement: Patch release notes that list only the patch's own items and say in one line that it holds everything in its parent, drafted again when its fix merges, for anyone reading a release's notes, so that a patch never reads as if it shipped every item of the release it patches
@@ -87,4 +90,4 @@ definition:
       kind: unit
       state: red
 created_at: 2026-11-16T05:54:56.381247291Z
-updated_at: 2026-11-16T18:29:32.99649368Z
+updated_at: 2026-11-16T18:29:33.265217576Z

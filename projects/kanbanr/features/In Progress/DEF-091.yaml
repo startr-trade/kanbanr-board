@@ -23,7 +23,8 @@ todo_lists:
     changed_at: 2026-11-16T20:18:08.778321327Z
   - key: T2
     text: "T2: api/crates/kanbanr-core/src/docsbuilt.rs repository_unbuilt: call changed_since_fork. Tests docsbuilt::tests::a_branch_merged_into_its_release_still_reads_its_changed_docs_as_built (R-1), docsbuilt::tests::a_merged_br…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T20:18:09.236533036Z
   - key: T3
     text: "T3: Changelog: the CHANGELOG.md Fixed line, then tools/docs/sync.sh and commit the mirror (L-38). Depends on T2. [haiku] Wave 2 (S3, merge 13); predecessor items: — (DEF-072 follows on the same slot)."
     state: NotStarted
@@ -131,4 +132,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T13:09:24.98666713Z
-updated_at: 2026-11-16T20:18:08.778321327Z
+updated_at: 2026-11-16T20:18:09.236533036Z

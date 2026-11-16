@@ -171,7 +171,8 @@ definition:
     tests:
     - name: web::check_severity_palette_is_the_chosen_values
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 8e9d523
   - id: R-11
     kind: nfr
     text: THE monitor SHALL use the full window width with no page-width cap, hold prose to 80 characters, and draw list rows as single lines 36 px high with properties as pills, because the person chose width and density over the 1,200 px cap and two-line cards that the audit measured at 17,200 px on Review (decided 16 Nov 2026)
@@ -317,4 +318,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.035079768Z
-updated_at: 2026-11-16T23:27:23.583096375Z
+updated_at: 2026-11-16T23:27:24.327104997Z

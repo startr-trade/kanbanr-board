@@ -97,6 +97,18 @@ page's `BatchBar` ("Confirm all N", "Reject all N"), checked by `web::check_revi
    with one click on the Review page; a not-measured check goes nowhere. A run stopped by
    `setup-incomplete` puts nothing on the target board.
 
+Four more rules, since the fourth preview run (16 Nov 2026):
+
+- A step may carry `only_if: {board: …}`. When that board claim fails, the step is skipped with a
+  `skipped` finding and its check counts as not measured. The guide runbooks use it so that a
+  release-defect step runs only once the release is a candidate.
+- Before a sign-off decision, an item whose approval lapsed (or was never given) is approved again
+  through the page's own Approve route, as the guide says ("Approve first, then sign off"). The run
+  records a `reapproved` finding, so the person sees that a lapse happened.
+- The truth check counts only doctor's errors as a mismatch. Its warnings are listed beside an OK,
+  for information.
+- A finding names its line in the transcript file itself, `# >>>` input lines included.
+
 ## What a run leaves
 
 `<runs>/<name>/{runbook.md, persona.md, vars.json, remotes.env, .run.lock, bin/, project/, board/,
@@ -122,4 +134,5 @@ line. The hook path stays registered for a host that offers the tool. The `resul
 - Without Chromium or Chrome, every `press` and `expect.page` step is the finding `no-browser`.
 - The monitor serves the run's board from the moment it starts; a release plan's code-repository
   reads need the run project's `.kanbanr` marker, which the first step makes.
+
 

@@ -161,7 +161,8 @@ definition:
       checked_rev: ff37b1c
     - name: local_mode::capture_says_when_a_wrapper_condensed_a_test_run
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 87ed99f
   - id: R-11
     kind: functional
     text: "THE SYSTEM SHALL recognise command wrappers from the fixed list named in R-3 only, compared as whole words, and SHALL treat any other leading word as the command itself, so that an unknown wrapper costs the guard's early feedback but never a rule the git hooks enforce (the person's choice, 16 Nov 2026: reading any word ending in `git` as the command would misread `echo git commit`)"
@@ -280,4 +281,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:27:47.964505745Z
-updated_at: 2026-11-16T23:13:45.190689267Z
+updated_at: 2026-11-16T23:13:45.640001586Z

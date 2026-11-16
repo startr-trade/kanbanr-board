@@ -31,7 +31,8 @@ todo_lists:
     changed_at: 2026-11-16T23:49:11.507102468Z
   - key: T4
     text: "T4: api/crates/kanbanr-core/src/doctor.rs scan_declared_docs: use undeclared_docs_warning with DEF-070's gate_for_kind; skip on affects_no_docs; the \"names docs and also records affects_no_docs\" warning. New test doctor::…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T23:49:12.069293214Z
   - key: T5
     text: "T5: api/crates/kanbanr-core/src/export.rs (the line), web/src/types.ts (affects_no_docs?: string), web/src/pages/FeaturePage.tsx (the plain line Changes no docs: <why> directly under the Affects docs list, body text, no c…"
     state: NotStarted
@@ -195,4 +196,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T02:29:27.263233334Z
-updated_at: 2026-11-16T23:49:11.507102468Z
+updated_at: 2026-11-16T23:49:12.069293214Z

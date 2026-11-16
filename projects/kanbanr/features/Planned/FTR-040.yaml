@@ -15,5 +15,144 @@ labels: []
 depends_on:
 - FTR-030
 todo_lists: []
+definition:
+  statement: One read-only kanbanr server over a list of boards, for collaborators and reviewers who read several projects' boards whose writers differ, so that they read every board at one address, each project from its own board and history, without the boards depending on each other
+  goals:
+  - G-5
+  - G-0
+  zachman:
+    what: "A list of boards (data folders) served together: the union of their projects, a board list with each board's name, projects and last commit, and dependencies across boards shown as external"
+    how: "`kanbanr serve --board <path>` given one or more times; core's `Boards` opens each folder as its own Store and refuses a bad list before binding; every project route answers from the store of the board that holds the project; one folder watcher per board; no write routes"
+    where: kanbanr-core boards.rs (new), server.rs, git.rs (read); kanbanr-server lib.rs, routes.rs; kanbanr-cli serve; web HomePage, FeaturePage, PortfolioPage, boards.ts (new), api.ts, types.ts; docs using/the-monitor.md and using/hosting.md
+    when: At `kanbanr serve --board …` start (the list is checked once), and on every request and every board file change after
+    who: Collaborators and reviewers (read-only) reading a public site; the person (operator) who runs it, through FTR-030's module or compose file or by hand; Claude, which builds it
+    why: "The person, 16 Nov 2026: one public site shows the boards used for public review together, though the boards have different writers and so live in separate repositories (ADR-0007)"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN `kanbanr serve` is given `--board <path>` one or more times, THE SYSTEM SHALL serve, from one server, the union of those boards' projects, answer every route of a project from the board that holds it, and list the projects board by board in the order the boards were given
+    tests:
+    - name: boards::tests::open_lists_each_boards_projects_in_list_order
+      kind: unit
+      state: planned
+    - name: several_boards::one_server_lists_both_boards_projects
+      kind: integration
+      state: planned
+    - name: several_boards::a_project_route_answers_from_its_own_board
+      kind: integration
+      state: planned
+  - id: R-2
+    kind: functional
+    text: "THE SYSTEM SHALL serve boards given with `--board` read-only: it SHALL refuse `--board` together with `--allow-writes` or `--allow-remote-writes`, mount no write route, report `writes: false` in `/api/meta`, and write nothing into any board folder"
+    tests:
+    - name: view_daemon::serve_with_board_refuses_allow_writes
+      kind: integration
+      state: planned
+    - name: several_boards::write_routes_are_absent_with_boards
+      kind: integration
+      state: planned
+    - name: several_boards::no_board_folder_changes_while_served
+      kind: integration
+      state: planned
+  - id: R-3
+    kind: functional
+    text: IF a `--board` path has no `projects/` folder, two paths end in the same folder name, two boards hold a project of the same id, or `--data-dir` is given with `--board`, THEN THE SYSTEM SHALL exit non-zero before it binds, with one message naming the boards and the project concerned
+    tests:
+    - name: boards::tests::a_folder_without_projects_is_refused
+      kind: unit
+      state: planned
+    - name: boards::tests::two_boards_with_one_name_are_refused
+      kind: unit
+      state: planned
+    - name: boards::tests::a_project_on_two_boards_is_refused_naming_both
+      kind: unit
+      state: planned
+    - name: view_daemon::serve_with_board_and_data_dir_is_refused
+      kind: integration
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHILE several boards are served, THE SYSTEM SHALL answer each project's git-backed reads (activity, approval and sign-off revisions, drift, retros, view IDs) from that project's own board repository
+    tests:
+    - name: boards::tests::each_boards_store_reads_its_own_folder
+      kind: unit
+      state: planned
+    - name: several_boards::each_projects_activity_comes_from_its_own_board
+      kind: integration
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN an item depends on a project that another served board holds, THE SYSTEM SHALL show the dependency as external, as its chip followed by the text '(board <name>, not resolved here)', and SHALL NOT resolve it against that board
+    tests:
+    - name: several_boards::a_dependency_on_another_boards_project_is_not_resolved
+      kind: integration
+      state: planned
+    - name: web::check_feature_page_marks_a_dependency_on_another_board_external
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN a file changes under any served board's `projects/` folder, THE SYSTEM SHALL send the live-refresh event for the project it belongs to
+    tests:
+    - name: several_boards::a_change_on_the_second_board_fires_its_projects_event
+      kind: integration
+      state: planned
+  - id: R-7
+    kind: functional
+    text: IF, after the server started, a board gains a project that an earlier board in the list already holds, THEN THE SYSTEM SHALL keep serving it from the earlier board, say so once on standard error, and report the conflict in the board list
+    tests:
+    - name: boards::tests::a_project_added_later_to_a_second_board_is_served_from_the_first
+      kind: unit
+      state: planned
+    - name: several_boards::the_board_list_reports_a_later_conflict
+      kind: integration
+      state: planned
+  - id: R-8
+    kind: functional
+    text: WHEN `GET /api/boards` is requested, THE SYSTEM SHALL answer every served board in list order with its name, its projects, its last commit and that commit's time, the kanbanr that last wrote it, and why its history cannot be read when it cannot, and no server path
+    tests:
+    - name: several_boards::the_board_list_names_each_boards_projects_and_last_commit
+      kind: integration
+      state: planned
+    - name: boards::tests::a_board_that_is_not_a_repository_is_served_and_says_why_it_has_no_history
+      kind: unit
+      state: planned
+    - name: server::contract_matches_openapi
+      kind: integration
+      state: planned
+  - id: R-9
+    kind: functional
+    text: WHERE more than one board is served, THE SYSTEM SHALL group the monitor's home page by board, each group under a level-2 heading with the board's name and a line saying when it last changed, using no new design token
+    tests:
+    - name: web::check_home_groups_projects_by_board
+      kind: unit
+      state: planned
+    - name: "manual: the person opens the home page of a two-board site and can tell, without help, which board each project comes from and how recent each board is"
+      kind: manual
+      state: planned
+  - id: R-10
+    kind: functional
+    text: WHERE one board is given, by `--board` or as the data folder, THE SYSTEM SHALL serve it as `kanbanr serve` serves a data folder today, with writes only as `--data-dir` allows them
+    tests:
+    - name: several_boards::a_list_of_one_board_serves_as_the_data_folder_did
+      kind: integration
+      state: planned
+    - name: view_daemon::view_daemon_serves_local_data_without_auth
+      kind: integration
+      state: planned
+  - id: R-11
+    kind: functional
+    text: "WHILE several boards are served, THE SYSTEM SHALL answer a read that spans projects (portfolio, doctor, ready, blocked, graph, gantt, critical path, query) from one board only: the board named by `?board=<name>`, else the first board given, and SHALL merge nothing across boards"
+    tests:
+    - name: several_boards::a_global_read_answers_the_first_board_unless_one_is_named
+      kind: integration
+      state: planned
+  affects_docs:
+  - using/the-monitor.md
+  - using/hosting.md
+  - reference/cli.md
+  - reference/http-api.md
+  - design/overview.md
+  - decisions/0007-a-data-folder-is-the-sharing-boundary.md
 created_at: 2026-11-16T05:53:06.779654382Z
-updated_at: 2026-11-16T05:56:40.429876015Z
+updated_at: 2026-11-16T18:30:26.404821512Z

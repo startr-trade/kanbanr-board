@@ -587,9 +587,167 @@ definition:
     spec_rev: bf92ae900343088b
     status: In Progress
     origin: monitor
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-16T12:51:53.183925224Z
+    rev: 94379ea0931e2a91
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-6: ca6c57b09b94a5c5
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: aed98244c67a12c6
+      "requirements/R-1/tests/walkthrough::guard::tests::a_board_outside_the_fence_refuses_to_start": 8cc9226b667653d4
+      "requirements/R-1/tests/walkthrough::guard::tests::setup_log_names_binary_skill_model_and_rules": 360bd0ab936a8178
+      requirements/R-10: 7b70fafdc6923dd2
+      "requirements/R-10/tests/walkthrough: a fake-claude run leaves the public board and the kanbanr repository untouched": abf1582f310675a3
+      "requirements/R-10/tests/walkthrough::guard::tests::a_push_to_a_remote_that_is_not_the_runs_is_refused": 7a217011beec3854
+      requirements/R-2: 2340984dcb1ba499
+      "requirements/R-2/tests/walkthrough: every question asked in a run has one row in questions.tsv": 660b2c70caf611f0
+      "requirements/R-2/tests/walkthrough::answer::tests::a_question_in_text_is_answered_like_a_dialog": 845ab93a4bc31832
+      "requirements/R-2/tests/walkthrough::answer::tests::runbook_then_recommended_then_first": 7bf726c64a04f209
+      requirements/R-3: b0b623ff32ac8fd7
+      "requirements/R-3/tests/walkthrough::person::tests::a_decision_goes_through_the_write_route_as_the_scripted_person": a141b7e0346a5182
+      "requirements/R-3/tests/walkthrough::person::tests::a_missing_offer_is_a_finding_and_the_run_goes_on": 68484688fc4ff084
+      "requirements/R-3/tests/walkthrough::person::tests::a_page_claim_reads_the_rendered_text": 1588efe824895469
+      "requirements/R-3/tests/walkthrough::person::tests::a_press_takes_the_decision_through_the_page": a2b0764518d6598a
+      "requirements/R-3/tests/walkthrough::person::tests::no_browser_makes_page_steps_findings": 70c3d46c8df6399c
+      "requirements/R-3/tests/walkthrough::truth::tests::a_shipped_claim_without_a_tag_or_a_passed_run_is_a_mismatch": 2e0209dd3f14d4d0
+      requirements/R-4: df067fc193e458db
+      "requirements/R-4/tests/walkthrough::capture::tests::the_manifest_lists_every_capture_and_verifies": 4bf88f193adafd72
+      "requirements/R-4/tests/walkthrough::derive::tests::a_second_derive_over_the_fixture_is_byte_identical": 4cdabbbf8af41cf4
+      requirements/R-5: 19819a6e8d0a861e
+      "requirements/R-5/tests/prepared::tests::a_batch_of_results_is_confirmed_or_rejected_at_once": eb79d2d083afd8e4
+      "requirements/R-5/tests/web::check_review_page_offers_one_click_for_a_batch": 85a40d48e95bdd27
+      requirements/R-6: 7c923827349035e1
+      "requirements/R-6/tests/evidence::tests::a_walkthrough_test_is_automated_evidence_not_a_manual_check": 905606608b25b500
+      requirements/R-8: ba7286991f8ff2a2
+      "requirements/R-8/tests/walkthrough: a run past its budget stops within one turn and still snapshots": 2cc91141d4edff21
+      requirements/R-9: 4d45fb5793bf3c57
+      "requirements/R-9/tests/walkthrough::person::tests::pause_at_decisions_waits_for_the_board_to_change": b7535c46e9b49aac
+      statement: b80f3c6a2284854f
+      zachman/how: 39a980db4657d739
+      zachman/what: 2ebf29675cb2f04a
+      zachman/when: 91eadaec0ed424d6
+      zachman/where: 34b3620fd7a0c146
+      zachman/who: 06e9da213cdbf24b
+      zachman/why: 2577e2ecf7408fa4
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:notes/design-review-2026-11-15-b.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-16T12:45:31.981411527Z
+      rev: 17dad643f7acff02e00bc2df992e6fea212fe5ab
+      text_changed_at: 2026-11-15T20:29:26+05:30
+      why: A dated review record; its one present-tense claim, that FTR-037 checks expect.talk and page text, matches runbook.rs TalkClaim and PageClaim
+      prepared: 20261116T124531Z-text-check
+    - target: doc:notes/design-review-2026-11-15.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-16T12:45:29.879341468Z
+      rev: 17dad643f7acff02e00bc2df992e6fea212fe5ab
+      text_changed_at: 2026-11-15T20:29:37+05:30
+      why: A dated review record; its FTR-037 claims are history, and its closing note (X1 decided as press plus page check) matches person.rs and runbook.rs
+      prepared: 20261116T124529Z-text-check
+    - target: item:DEF-057
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-16T12:45:34.116584952Z
+      rev: 17dad643f7acff02e00bc2df992e6fea212fe5ab
+      text_changed_at: 2026-11-15T20:44:43+05:30
+      why: Its one FTR-037 claim, that the TOGAF runbook step closing the DOC-001 finding is FTR-037's scope, is a dated decision; runbooks stay FTR-037's
+      prepared: 20261116T124534Z-text-check
+    - target: item:FTR-003
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-16T12:45:36.226224154Z
+      rev: 255d1a34f90e41329abe9464008dc41630dd2f3f
+      text_changed_at: 2026-11-16T00:12:09+05:30
+      why: "'The FTR-037 harness has no step that compares a command's output' matches runbook.rs: steps say, decide, press, push and expect; no command-output claim"
+      prepared: 20261116T124536Z-text-check
+    - target: item:FTR-004
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T14:58:02.915438155Z
+      rev: 3294d4c1a9de27b645b2573ce66653010d12d6d1
+      text_changed_at: 2026-11-15T08:16:12+05:30
+      why: Its walkthrough tests name runbook steps FTR-037 supports (expect.page, press); T9's walkthrough check wording holds
+      prepared: 20261115T145802Z-text-check
+    - target: item:FTR-005
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T14:58:04.695191405Z
+      rev: 3294d4c1a9de27b645b2573ce66653010d12d6d1
+      text_changed_at: 2026-11-15T15:53:57+05:30
+      why: Its R-10 page check and X1 answer match the built expect.page and press steps
+      prepared: 20261115T145804Z-text-check
+    - target: item:FTR-006
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-16T12:45:38.333423307Z
+      rev: 255d1a34f90e41329abe9464008dc41630dd2f3f
+      text_changed_at: 2026-11-15T20:30:43+05:30
+      why: person.rs WRITE_ROUTES and every_monitor_write_path_has_a_row exist; no accept_system_baseline decision or system_baseline claim yet, as the spec says
+      prepared: 20261116T124538Z-text-check
+    - target: item:FTR-016
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-16T12:45:40.472466491Z
+      rev: 17dad643f7acff02e00bc2df992e6fea212fe5ab
+      text_changed_at: 2026-11-15T20:30:56+05:30
+      why: R-10's row and T8 match runbook.rs PageClaim {url, contains, absent} and person.rs Page::text; FTR-037 ships expect.page as the spec says
+      prepared: 20261116T124540Z-text-check
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T14:58:06.607348473Z
+      rev: 3294d4c1a9de27b645b2573ce66653010d12d6d1
+      text_changed_at: 2026-11-15T13:31:08+05:30
+      why: Its walkthrough references (release guard rails exercised by runs) state plans, not harness facts; nothing false against the branch
+      prepared: 20261115T145806Z-text-check
+    - target: item:MNT-001
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T14:58:08.426045542Z
+      rev: ecf81a17b094b0db4d276d13a47c47c47b9fc59e
+      text_changed_at: 2026-11-15T12:26:41+05:30
+      why: Its evidence reconciliation treats the walkthrough test kind as automated evidence, as evidence.rs now does
+      prepared: 20261115T145808Z-text-check
+    - target: item:SPK-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T20:32:37.318213618Z
+      rev: df4cd773885eea56734836b2f51f2fcb1d63c813
+      text_changed_at: 2026-11-15T08:15:52+05:30
+      why: "Read against FTR-037 at 8a60228 (T16-T23): its sentences and earlier corrections still hold"
+      prepared: 20261115T203237Z-text-check
+    - target: item:SPK-004
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-15T20:32:39.320359443Z
+      rev: df4cd773885eea56734836b2f51f2fcb1d63c813
+      text_changed_at: 2026-11-14T23:47:41+05:30
+      why: "Read against FTR-037 at 8a60228 (T16-T23): its sentences and earlier corrections still hold"
+      prepared: 20261115T203239Z-text-check
+    branch_heads:
+      feat/FTR-037-walkthroughs-that-run-themselves-the-gui: 17dad643f7acff02e00bc2df992e6fea212fe5ab
 history:
 - at: 2026-11-15T06:53:33.846161297Z
   from: Planned
   to: In Progress
 created_at: 2026-11-14T18:17:39.097588586Z
-updated_at: 2026-11-16T12:46:08.64701172Z
+updated_at: 2026-11-16T12:51:53.184751323Z

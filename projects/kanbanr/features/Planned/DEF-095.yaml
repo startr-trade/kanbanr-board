@@ -26,6 +26,9 @@ todo_lists:
   - key: T3
     text: "T3: prepared.rs: gate_release; PreparedView.release and required_by in standing; list's release filter. Test prepared::tests::a_gate_result_is_listed_with_its_release_and_the_stages_that_ask_for_it (R-2). Regenerate docs/…"
     state: NotStarted
+  - key: T4
+    text: "T4: prepared.rs still_waiting: the two stale rules. Tests prepared::tests::a_gate_result_from_before_the_cut_reads_as_stale, prepared::tests::a_gate_result_for_a_commit_the_branch_moved_past_reads_as_stale (R-3). Depends…"
+    state: NotStarted
   created_at: 2026-11-16T18:30:06.595327159Z
 definition:
   statement: Prepared gate results that are always shown somewhere for the person, warned about when no release stage asks for them, and marked stale once their release is cut or its branch moves on, for the person confirming CI results, so that nothing Claude prepares waits unseen and open for good
@@ -101,4 +104,4 @@ defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T16:44:02.338686391Z
-updated_at: 2026-11-16T18:30:07.37189086Z
+updated_at: 2026-11-16T18:30:07.62893771Z

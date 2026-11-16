@@ -51,7 +51,8 @@ definition:
       state: planned
     - name: walkthrough::guard::tests::a_board_outside_the_fence_refuses_to_start
       kind: unit
-      state: planned
+      state: green
+      checked_rev: b6ee7c0
   - id: R-2
     kind: functional
     text: WHEN CI runs the workspace tests on Linux, macOS or Windows THE SYSTEM SHALL pass every test that can run on that file system
@@ -136,4 +137,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:30:43.703033017Z
-updated_at: 2026-11-16T15:39:28.782160945Z
+updated_at: 2026-11-16T15:39:29.125551515Z

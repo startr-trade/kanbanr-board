@@ -1,0 +1,7 @@
+note: A customer-facing assistant with tools, using outside documents for retrieval
+answers:
+  - {area: model-pinning, option: pinned-version-evaluated-on-change}
+  - {area: eval-sets, option: versioned-sets-with-thresholds}
+  - {area: provenance, option: provenance-file-per-asset}
+  - {area: safety, options: [red-team-evals, human-confirms-actions, output-filter]}
+  - {area: cost-budgets, option: per-request-and-monthly-caps, value: "20 000 tokens per request, 500 USD per month"}

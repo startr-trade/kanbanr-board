@@ -20,6 +20,9 @@ todo_lists:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/claude.rs: begin_name, is_end, outside_blocks, block_only_change over it, and outside_block removed (no caller outside claude.rs). Tests claude::tests::a_change_confined_to_any_generated_bl…"
     state: NotStarted
+  - key: T2
+    text: "T2: api/crates/kanbanr-core/src/coderepo.rs: the doc comment (\"only inside generated blocks\"), and the test coderepo::tests::a_katalogr_block_refresh_is_read_from_the_index_and_the_tree (R-1). Wave 1. Depends on T1."
+    state: NotStarted
   created_at: 2026-11-16T18:30:01.171060675Z
 definition:
   statement: A default-branch exception for a CLAUDE.md change confined to any tool's generated block, marked `<!-- <name>:begin …-->` … `<!-- <name>:end -->`, for a project tracked by kanbanr that also uses katalogr or another tool keeping a block there, so that the other tool's refresh can be committed on main and the checkout does not stay dirty
@@ -74,4 +77,4 @@ defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T15:09:51.255695264Z
-updated_at: 2026-11-16T18:30:01.439181151Z
+updated_at: 2026-11-16T18:30:01.711990154Z

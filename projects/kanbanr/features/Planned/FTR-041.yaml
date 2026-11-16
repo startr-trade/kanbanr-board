@@ -23,6 +23,9 @@ todo_lists:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/releases.rs: Scope, scope_of, ReleasesSummary, summary, slice, ReleaseItemRow, items_table; add refuses the version summary. Tests:"
     state: NotStarted
+  - key: T2
+    text: "T2: dispatch.rs (?scope= on the list route, /releases/summary before the {version} arms, /releases/{v}/items), openapi.rs (PUBLIC), docs/src/reference/openapi.json (regenerated), api/crates/kanbanr-server/src/background.r…"
+    state: NotStarted
   created_at: 2026-11-16T18:30:30.316615421Z
 definition:
   statement: A Releases page with Current, Planned and Released tabs, each listing its releases newest first as accordions whose header carries the release's chips, stage stepper and next step and whose body is a full-width table of its items, loaded tab by tab and release by release, for the person releasing from the monitor, so that the release that needs them is open on arrival and item titles read without wrapping
@@ -145,4 +148,4 @@ definition:
   affects_docs:
   - design/data-flow.md
 created_at: 2026-11-16T06:07:38.862067635Z
-updated_at: 2026-11-16T18:30:30.614427717Z
+updated_at: 2026-11-16T18:30:30.919863222Z

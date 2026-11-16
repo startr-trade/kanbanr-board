@@ -73,7 +73,7 @@ definition:
     - name: vocab::tests::an_unknown_iso_tag_is_refused_with_the_nine_and_portability_names_flexibility
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: 7da0e5b
   - id: R-3
     kind: functional
     text: WHEN adr new writes a decision, THE SYSTEM SHALL store its Zachman columns as What, How, Where, Who, When or Why, its quality tags in canonical ISO 25010 spelling and its layer as conceptual, logical or physical, and SHALL refuse any other value, naming the known ones
@@ -194,4 +194,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:10.320667042Z
-updated_at: 2026-11-16T20:45:08.361691707Z
+updated_at: 2026-11-16T20:45:09.234584732Z

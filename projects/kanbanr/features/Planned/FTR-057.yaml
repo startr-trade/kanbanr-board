@@ -83,5 +83,40 @@ definition:
     - name: "walkthrough: the Manual checks group lists the holding release's items first, marks the check that blocks Promote, and confirms one item's prepared results together"
       kind: walkthrough
       state: planned
+  approval:
+    by: Claude
+    at: 2026-11-16T18:34:23.252206791Z
+    rev: 4a47f72bd85d98e3
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 1c651d780800b988
+      "requirements/R-1/tests/web::check_manual_checks_group_under_their_item": 07a7eb3134c60f8a
+      requirements/R-2: 7f2264b8c1aec9be
+      "requirements/R-2/tests/manual::tests::holding_releases_are_those_in_flight_else_the_next_planned": 585f175a024be579
+      "requirements/R-2/tests/web::check_manual_checks_put_the_release_being_shipped_first": 84b135734f8f34d3
+      requirements/R-3: 1050543486fd0aae
+      "requirements/R-3/tests/releases::tests::the_tests_a_promotion_waits_for_are_the_same_for_the_plan_and_the_manual_list": 1258ec6f585218e2
+      "requirements/R-3/tests/web::check_manual_checks_mark_a_check_that_blocks_promote": dacb845733a9e451
+      requirements/R-4: 2804060c9175b2aa
+      "requirements/R-4/tests/walkthrough: the Manual checks group lists the holding release's items first, marks the check that blocks Promote, and confirms one item's prepared results together": dd1a6c0dba7a4a46
+      "requirements/R-4/tests/web::check_manual_item_group_confirms_its_prepared_results_together": c7afa88e558d5261
+      statement: faa97628db11f78b
+      zachman/how: 91a7830b84b0994f
+      zachman/what: 6616f3967aaf13c0
+      zachman/when: b0950742f41cc846
+      zachman/where: ae7e19702daf0008
+      zachman/who: c664034173ac5149
+      zachman/why: fab7a685874519f5
+    origin: delegated
+    delegation: DLG-001
+  approvals:
+  - at: 2026-11-16T18:34:23.252206791Z
+    by: Claude
+    verdict: approved
+    rev: 4a47f72bd85d98e3
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
 created_at: 2026-11-16T14:27:30.68463813Z
-updated_at: 2026-11-16T18:31:00.595079824Z
+updated_at: 2026-11-16T18:34:23.252206791Z

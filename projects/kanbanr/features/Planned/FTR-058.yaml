@@ -16,7 +16,10 @@ depends_on: []
 todo_lists:
 - code: TL-001
   description: Build (from the Design's implementation tasks)
-  tasks: []
+  tasks:
+  - key: T1
+    text: "T1: — wave 2, slot S4, merge 6. Predecessors: none. It must land before [MNT-010](/p/kanbanr/feature/MNT-010) T3 (conflicts.md X6: FTR-058 T1 → MNT-010 → MNT-007 → MNT-001 → FTR-059)."
+    state: NotStarted
   created_at: 2026-11-16T18:31:01.892088398Z
 definition:
   statement: Each tracked test's duration, kept from every run whose runner prints one as a file per run beside the results, and read back as each test's last time and a list of the slowest tests and those that slowed most since the last release, for the person and Claude planning and guarding the release gate, so that a slow or slowing proof is seen on the board instead of discarded
@@ -164,4 +167,4 @@ definition:
   - design/data-model.md
   - design/data-flow.md
 created_at: 2026-11-16T15:15:32.527469757Z
-updated_at: 2026-11-16T18:31:01.892090917Z
+updated_at: 2026-11-16T18:31:02.190099359Z

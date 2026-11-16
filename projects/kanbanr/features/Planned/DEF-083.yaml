@@ -16,7 +16,10 @@ depends_on: []
 todo_lists:
 - code: TL-001
   description: Build (from the Design's implementation tasks)
-  tasks: []
+  tasks:
+  - key: T1
+    text: "T1: api/crates/kanbanr-core/src/claude.rs: outside_block and block_only_change, as specified, right after merge. Test claude::tests::a_block_only_change_leaves_the_authors_text_alone (R-1), right after the_block_is_replac…"
+    state: NotStarted
   created_at: 2026-11-16T11:07:06.162647856Z
 definition:
   statement: One recorded commit on the default branch that holds only the refreshed kanbanr block in CLAUDE.md, for the person who agrees the charter after setup's commit, so that the checkout is clean again and Promote to main is not refused for a file they never touched
@@ -65,4 +68,4 @@ definition:
       kind: unit
       state: planned
 created_at: 2026-11-16T10:47:11.115470972Z
-updated_at: 2026-11-16T11:07:06.162651773Z
+updated_at: 2026-11-16T11:07:06.364360136Z

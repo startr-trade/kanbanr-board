@@ -78,20 +78,24 @@ definition:
     tests:
     - name: taskgraph::tests::an_unknown_or_cyclic_task_dependency_is_refused
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
   - id: R-3
     kind: functional
     text: WHEN `kanbanr ready --tasks` runs, THE SYSTEM SHALL list each not-started task whose dependencies are all Completed, whose item is at its build stage, and whose written files overlap no task in progress, and SHALL say for every other open task what it waits on
     tests:
     - name: taskgraph::tests::a_task_is_ready_when_its_dependencies_are_done_its_item_is_at_build_and_no_running_task_writes_its_files
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: taskgraph::tests::cross_item_task_dependencies_refine_the_item_dependency
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: taskgraph::tests::a_task_without_a_footprint_runs_alone_within_its_item
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: local_mode::ready_tasks_lists_the_tasks_free_to_start_and_why_others_wait
       kind: integration
       state: planned
@@ -101,10 +105,12 @@ definition:
     tests:
     - name: taskgraph::tests::lanes_proposes_conflict_free_tasks_critical_path_first
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: taskgraph::tests::the_task_critical_path_follows_estimates_across_items
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
   - id: R-5
     kind: functional
     text: WHEN a build scope is issued with `--task`, THE SYSTEM SHALL record the task on the scope, make the task's own branch from the item's branch, allow state changes on that task only, and refuse the scope while the task waits on another, its files overlap a live task scope, or an item-wide build scope is live for the item
@@ -154,7 +160,8 @@ definition:
     tests:
     - name: taskgraph::tests::ready_and_lanes_stay_within_budget_on_3000_tasks
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
   approval:
     by: Venkatraman B
     at: 2026-11-16T19:21:15.399588236Z
@@ -306,4 +313,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:21.761566411Z
-updated_at: 2026-11-16T23:14:29.208100734Z
+updated_at: 2026-11-16T23:17:49.807818578Z

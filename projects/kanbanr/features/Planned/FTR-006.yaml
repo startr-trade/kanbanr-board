@@ -181,15 +181,15 @@ definition:
       kind: unit
       state: planned
   approval:
-    by: Venkatraman B
-    at: 2026-11-15T02:46:21.153844771Z
-    rev: 5f9034a9a494fed0
+    by: Claude
+    at: 2026-11-16T18:33:41.640785819Z
+    rev: 148b8056bf843d4a
     parts:
       goals/G-2: ca5e7fb09b88ac61
       goals/G-3: ca5b55b09b862f2c
       goals/G-4: ca6587b09b8ed8a7
       goals/G-7: ca68edb09b91bbd0
-      requirements/R-1: e58dd106bc17d07c
+      requirements/R-1: 8056b5ecc6495db3
       "requirements/R-1/tests/local_mode::baseline_init_turns_the_build_gate_on": c449bca0c4965ab2
       "requirements/R-1/tests/systembaseline::tests::init_lists_the_applying_system_rows_and_needs_a_catalog": 0e6c909fa174fef5
       requirements/R-10: 452eae45ab7e8ade
@@ -198,16 +198,19 @@ definition:
       "requirements/R-10/tests/web::system_baseline": 23d3414690f33a4e
       requirements/R-11: 3974a1a545940c8c
       "requirements/R-11/tests/design::tests::the_skill_names_the_setup_order_and_each_kinds_skeleton": a1535aa55fc4d8a7
+      requirements/R-12: 4dc2ad6a22a34f15
+      "requirements/R-12/tests/reviewgroups::tests::the_system_baseline_acceptance_is_its_own_group": 1234829d019321a2
+      "requirements/R-12/tests/web::system_baseline": 23d3414690f33a4e
       requirements/R-2: 54bb251d3ce5907e
       "requirements/R-2/tests/system_baseline::accepting_the_system_baseline_on_the_monitor_records_the_person_and_the_pins": 455bcfbced7eceb7
       "requirements/R-2/tests/systembaseline::tests::acceptance_pins_each_source_and_is_refused_while_a_row_has_none": 3e61490b23f6bdc9
       requirements/R-3: fb9b88245c0adf30
       "requirements/R-3/tests/origin::tests::claude_is_refused_every_verdict_and_a_person_none": 96e5f49a10e1b2bb
       "requirements/R-3/tests/prepared::tests::a_prepared_system_baseline_confirms_into_the_acceptance_route_and_goes_stale_when_a_source_changes": 8f92e1f68f683263
-      requirements/R-4: 83b5f3505c2f4c4a
+      requirements/R-4: fcebe6619fb21a87
       "requirements/R-4/tests/readiness::tests::system_system_baseline_accepted_gate": a51664b59d5647dd
       "requirements/R-4/tests/tests::the_first_build_waits_for_the_system_baseline": 122a4a71a2eeeab0
-      requirements/R-5: e610a9acbb1bb0d4
+      requirements/R-5: 991b34071d761983
       "requirements/R-5/tests/method::tests::remove_all_restores_the_bare_preset": 10c0b98066742810
       "requirements/R-5/tests/method::tests::the_system_baseline_part_lands_on_the_build_role_and_leaves_an_existing_config_alone": d94c86dc9bed8123
       requirements/R-6: 59be634ac8069633
@@ -225,12 +228,13 @@ definition:
       "requirements/R-9/tests/review::tests::the_design_review_entry_names_the_system_baseline_rows_the_item_changes": 5d4ccdad1f3d93f3
       statement: c03a295bf151bc10
       zachman/how: c833637229664667
-      zachman/what: 3d4cb1c7b60d6caa
+      zachman/what: 9b3ad5e7f6b3f938
       zachman/when: b92c450c000e1087
       zachman/where: 42f78530a9601bbe
       zachman/who: affbc63a6965e29b
       zachman/why: 536478645ab2f7be
-    origin: monitor
+    origin: delegated
+    delegation: DLG-001
   approvals:
   - at: 2026-11-15T02:46:21.153844771Z
     by: Venkatraman B
@@ -238,9 +242,16 @@ definition:
     rev: 5f9034a9a494fed0
     status: Planned
     origin: monitor
+  - at: 2026-11-16T18:33:41.640785819Z
+    by: Claude
+    verdict: approved
+    rev: 148b8056bf843d4a
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/data-model.md
   - design/overview.md
   - design/process-as-configuration.md
 created_at: 2026-11-03T14:27:48.243367992Z
-updated_at: 2026-11-16T18:30:16.066828749Z
+updated_at: 2026-11-16T18:33:41.640785819Z

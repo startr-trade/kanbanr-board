@@ -27,7 +27,8 @@ todo_lists:
     changed_at: 2026-11-16T19:56:58.835744353Z
   - key: T3
     text: "T2: api/.config/nextest.toml (new, as specified). scripts/check_junit.py (new) and scripts/tests/test_check_junit.py with class JunitReport and its two tests (R-4); the fixtures are inline strings modelled on the probe's…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T19:57:21.599658651Z
   - key: T4
     text: "T3: .github/workflows/ci.yml: the rust job's install step, Test step, JUnit check step, upload step and build-stamp step; the workflows job's step \"The pipeline follows the shared Rust CI practices\". Makefile test, itest,…"
     state: NotStarted
@@ -223,4 +224,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:14:49.460413492Z
-updated_at: 2026-11-16T19:56:58.835744353Z
+updated_at: 2026-11-16T19:57:21.599658651Z

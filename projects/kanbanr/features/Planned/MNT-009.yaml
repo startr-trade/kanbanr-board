@@ -104,7 +104,48 @@ definition:
     - name: doctor::tests::doctor_warns_of_an_adr_naming_an_unknown_zachman_column
       kind: unit
       state: planned
+  approval:
+    by: Claude
+    at: 2026-11-16T18:34:36.372435033Z
+    rev: 52e5069adc3669fa
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-4: ca6587b09b8ed8a7
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: b456e519694a2128
+      "requirements/R-1/tests/local_mode::feature_define_stores_the_canonical_iso_spelling": 328fbfbb6df11e61
+      "requirements/R-1/tests/vocab::tests::a_tag_carried_unchanged_is_kept_as_stored": 7f86e81102245387
+      "requirements/R-1/tests/vocab::tests::iso_tags_are_stored_in_their_canonical_spelling": 225a93cfc2077470
+      requirements/R-2: 6b53040bce9cbf3b
+      "requirements/R-2/tests/vocab::tests::an_unknown_iso_tag_is_refused_with_the_nine_and_portability_names_flexibility": fa51b5e76d4969cf
+      requirements/R-3: b5309bea47e18c14
+      "requirements/R-3/tests/adr::tests::adr_new_writes_one_spelling_and_refuses_an_unknown_value": f192283487cc2475
+      "requirements/R-3/tests/local_mode::adr_new_refuses_an_unknown_zachman_column": 32de9c72635de3d5
+      requirements/R-4: b4b6f3caac155dd7
+      "requirements/R-4/tests/adr::tests::an_adr_is_read_in_canonical_form_whatever_its_case": a9966bc479237575
+      requirements/R-5: 0260f7d801d984d8
+      "requirements/R-5/tests/doctor::tests::a_quality_spelled_two_ways_counts_as_one": 1d896df1de75adab
+      "requirements/R-5/tests/vocab::tests::the_tallies_count_each_value_once_whatever_its_spelling": 855812f8a7010322
+      requirements/R-6: 6f2dc201b44402d1
+      "requirements/R-6/tests/doctor::tests::doctor_warns_of_an_adr_naming_an_unknown_zachman_column": 3c550a811fecc64a
+      statement: 72784a6672982ecb
+      zachman/how: 24c7e0d30cd0a283
+      zachman/what: 934f7178f16ac74f
+      zachman/when: 8b2b2aee83a26600
+      zachman/where: 05867ad4c20bd98a
+      zachman/who: 250fc8b01abebd48
+      zachman/why: 654ed269b1b71b22
+    origin: delegated
+    delegation: DLG-001
+  approvals:
+  - at: 2026-11-16T18:34:36.372435033Z
+    by: Claude
+    verdict: approved
+    rev: 52e5069adc3669fa
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/data-model.md
 created_at: 2026-11-16T08:08:10.320667042Z
-updated_at: 2026-11-16T18:31:14.264097167Z
+updated_at: 2026-11-16T18:34:36.372435033Z

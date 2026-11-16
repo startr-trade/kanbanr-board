@@ -124,7 +124,8 @@ definition:
     tests:
     - name: design::tests::every_kind_has_a_skeleton_whose_headings_are_its_required_sections
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: readiness::tests::design_sections_gate_scales_by_kind
       kind: unit
       state: planned
@@ -143,7 +144,8 @@ definition:
       state: planned
     - name: models::tests::affects_views_round_trips_and_does_not_lapse_approval
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
   - id: R-9
     kind: functional
     text: WHEN a design-review sign-off is offered for an item, THE SYSTEM SHALL list on its Review entry the system baseline rows the item changes, each with the revision the baseline pins and the source's revision now
@@ -318,4 +320,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243367992Z
-updated_at: 2026-11-16T20:43:27.69482595Z
+updated_at: 2026-11-16T20:54:43.885230855Z

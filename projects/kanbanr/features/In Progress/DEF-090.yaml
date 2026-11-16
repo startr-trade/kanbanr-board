@@ -59,7 +59,8 @@ definition:
     tests:
     - name: web::check_prepared_panel_sends_one_request_per_click_until_it_returns
       kind: unit
-      state: red
+      state: green
+      checked_rev: "2863237"
     violates: FTR-034/R-2
   approval:
     by: Claude
@@ -121,4 +122,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T12:19:31.006852627Z
-updated_at: 2026-11-16T22:36:27.33976449Z
+updated_at: 2026-11-16T22:36:28.070780936Z

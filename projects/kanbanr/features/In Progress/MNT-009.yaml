@@ -104,7 +104,8 @@ definition:
     tests:
     - name: doctor::tests::a_quality_spelled_two_ways_counts_as_one
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
     - name: vocab::tests::the_tallies_count_each_value_once_whatever_its_spelling
       kind: unit
       state: green
@@ -115,7 +116,8 @@ definition:
     tests:
     - name: doctor::tests::doctor_warns_of_an_adr_naming_an_unknown_zachman_column
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
   approval:
     by: Claude
     at: 2026-11-16T18:34:36.372435033Z
@@ -201,4 +203,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:10.320667042Z
-updated_at: 2026-11-16T20:58:38.424908729Z
+updated_at: 2026-11-16T21:01:19.410770854Z

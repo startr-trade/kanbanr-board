@@ -23,6 +23,9 @@ todo_lists:
   - key: T2
     text: "T1: evidence.rs readers: Timed, Reading.ms, parse_timed_results (with the cargo Running prefix state), parse_results as a wrapper, read_nextest, board_name, the durations from read_playwright and read_marked, and READABLE…"
     state: NotStarted
+  - key: T3
+    text: "T2: evidence.rs parse_junit and its tests evidence::tests::a_nextest_junit_report_is_read_with_names_results_and_durations (R-7) and evidence::tests::a_junit_report_with_a_doctype_or_entity_is_refused (R-12), with fixture…"
+    state: NotStarted
   created_at: 2026-11-16T18:31:01.892088398Z
 definition:
   statement: Each tracked test's duration, kept from every run whose runner prints one as a file per run beside the results, and read back as each test's last time and a list of the slowest tests and those that slowed most since the last release, for the person and Claude planning and guarding the release gate, so that a slow or slowing proof is seen on the board instead of discarded
@@ -170,4 +173,4 @@ definition:
   - design/data-model.md
   - design/data-flow.md
 created_at: 2026-11-16T15:15:32.527469757Z
-updated_at: 2026-11-16T18:31:02.496083786Z
+updated_at: 2026-11-16T18:31:02.747398162Z

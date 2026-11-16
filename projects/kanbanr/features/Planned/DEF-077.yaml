@@ -102,5 +102,45 @@ definition:
     - name: web::check_release_action_marks_an_implied_check
       kind: unit
       state: planned
+  approval:
+    by: Claude
+    at: 2026-11-16T18:33:03.451177127Z
+    rev: 61566105d6673bc2
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: 91851d262195372c
+      "requirements/R-1/tests/releasegates::tests::the_stage_that_moves_main_implies_items_merged": 847dff6e4cc7f37a
+      "requirements/R-1/tests/releases::tests::a_patch_with_its_fix_merged_is_ready_for_main": 85c1a92d616fd5dc
+      "requirements/R-1/tests/releases::tests::promote_to_main_is_not_ready_while_a_finished_fix_is_unmerged": 386c22c023f2b191
+      requirements/R-2: ace803face5bca77
+      "requirements/R-2/tests/releases::tests::the_unmerged_fix_names_the_move_that_integrates_it": fdcb296e58ae0fbb
+      requirements/R-3: b10101c4a983bc2d
+      "requirements/R-3/tests/tests::a_planned_item_with_no_branch_still_needs_a_reason_to_end": d9ea6a72d20a49d2
+      "requirements/R-3/tests/tests::integrating_a_planned_item_into_its_open_release_needs_no_reason": 55b615b503cf8f13
+      requirements/R-4: 395270e30f118464
+      "requirements/R-4/tests/local_mode::release_stages_show_the_implied_items_merged": 6457e7bda77ccbe2
+      requirements/R-5: 0182ff95f95ef804
+      "requirements/R-5/tests/local_mode::release_stages_show_the_implied_items_merged": 6457e7bda77ccbe2
+      "requirements/R-5/tests/releases::tests::an_implied_condition_is_marked_implied_on_the_plan": 3c0d8cd1d6dc47d5
+      "requirements/R-5/tests/web::check_release_action_marks_an_implied_check": 5f91e12243c5c115
+      statement: 7f66a677d6902ae8
+      zachman/how: 9f9b432f6fbb506d
+      zachman/what: 7dccfad0bdba78af
+      zachman/when: 506a3fdef39c3ae5
+      zachman/where: de142481c25f5a74
+      zachman/who: 11db0a161e5b50a9
+      zachman/why: 0d386e4d5d3214fb
+    origin: delegated
+    delegation: DLG-001
+  approvals:
+  - at: 2026-11-16T18:33:03.451177127Z
+    by: Claude
+    verdict: approved
+    rev: 61566105d6673bc2
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
 created_at: 2026-11-16T05:37:30.711200742Z
-updated_at: 2026-11-16T18:29:30.868685995Z
+updated_at: 2026-11-16T18:33:03.451177127Z

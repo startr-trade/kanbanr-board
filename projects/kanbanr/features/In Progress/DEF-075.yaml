@@ -88,7 +88,8 @@ definition:
     tests:
     - name: doctor::tests::undeclared_docs_warning_names_affects_no_docs
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1c4da45
   - id: R-4
     kind: functional
     text: WHEN Claude meets the 'declares no docs' warning, THE SYSTEM's skill SHALL direct it to ask the person whether the item changes no doc before the move, and to record the answer as affects_no_docs
@@ -196,4 +197,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T02:29:27.263233334Z
-updated_at: 2026-11-16T23:49:12.069293214Z
+updated_at: 2026-11-16T23:49:14.047003054Z

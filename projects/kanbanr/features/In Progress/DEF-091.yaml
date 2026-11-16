@@ -48,7 +48,8 @@ definition:
     tests:
     - name: coderepo::tests::changed_since_fork_reads_a_merged_branch_from_its_fork_point
       kind: unit
-      state: red
+      state: green
+      checked_rev: 981eec4faea4
     - name: docsbuilt::tests::a_branch_merged_into_its_release_still_reads_its_changed_docs_as_built
       kind: unit
       state: red
@@ -63,6 +64,7 @@ definition:
     - name: coderepo::tests::changed_files_lists_what_a_branch_changed_since_the_merge_base
       kind: unit
       state: green
+      checked_rev: 981eec4faea4
   approval:
     by: Claude
     at: 2026-11-16T18:33:24.826659028Z
@@ -129,4 +131,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T13:09:24.98666713Z
-updated_at: 2026-11-16T20:13:42.983131952Z
+updated_at: 2026-11-16T20:17:52.543348337Z

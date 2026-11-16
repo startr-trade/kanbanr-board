@@ -104,8 +104,29 @@ definition:
     spec_rev: 4974b2c8bdec59fa
     status: Planned
     origin: monitor
+  - id: design-review
+    by: Venkatraman B
+    at: 2026-11-16T15:38:58.667894206Z
+    rev: 1c83fdf237efa5eb
+    parts:
+      goals/G-0: ca57efb09b834c03
+      requirements/R-1: 76dbe1eff012440a
+      "requirements/R-1/tests/project::tests::the_fence_check_ignores_the_windows_verbatim_prefix": 3a002d08bc47d221
+      "requirements/R-1/tests/walkthrough::guard::tests::a_board_outside_the_fence_refuses_to_start": 8cc9226b667653d4
+      requirements/R-2: 0b07479f12666509
+      requirements/R-2/tests/cli_view_prints_warnings_on_stderr_and_in_json: dff73d282efa1af6
+      statement: 5c62187bf65c8828
+      zachman/how: 9552cc9bfda45d78
+      zachman/what: b3448f286ebaece7
+      zachman/when: dc5d0240bf438b30
+      zachman/where: 535d4ae5cd2a79a5
+      zachman/who: 5a77189f7d7bcc13
+      zachman/why: beec7bb750b4577b
+    spec_rev: 6ab12601b57eb1df
+    status: Planned
+    origin: monitor
 defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T15:30:43.703033017Z
-updated_at: 2026-11-16T15:37:02.790365886Z
+updated_at: 2026-11-16T15:38:58.667894206Z

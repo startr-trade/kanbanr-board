@@ -93,8 +93,35 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:33:25.631191215Z
+    rev: 08c6ba3cc1445c36
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: c915f45789e776f2
+      "requirements/R-1/tests/coderepo::tests::changed_since_fork_reads_a_merged_branch_from_its_fork_point": 3c9958aea896a0e7
+      "requirements/R-1/tests/docsbuilt::tests::a_branch_merged_into_its_release_still_reads_its_changed_docs_as_built": 7a4638ec0159b12d
+      requirements/R-2: af67b4d907d239aa
+      "requirements/R-2/tests/coderepo::tests::changed_files_lists_what_a_branch_changed_since_the_merge_base": 64946731588bb76c
+      "requirements/R-2/tests/docsbuilt::tests::a_merged_branch_that_changed_nothing_still_reads_as_not_built": 52dd0207e83ae9d6
+      statement: ccec408505bcd38e
+      zachman/how: 0a29fd166dc0868c
+      zachman/what: 1f2a3c0bbe3b86b0
+      zachman/when: 009bf2828fa3e28c
+      zachman/where: c7b65a943713b674
+      zachman/who: c5a4e14dcbc04300
+      zachman/why: db45557f213043e3
+    spec_rev: 627ec6f4d221db82
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
 defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T13:09:24.98666713Z
-updated_at: 2026-11-16T18:33:24.826659028Z
+updated_at: 2026-11-16T18:33:25.631191215Z

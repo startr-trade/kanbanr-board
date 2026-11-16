@@ -157,7 +157,8 @@ definition:
       state: planned
     - name: baseline::tests::the_baseline_section_names_entries_with_a_test_or_a_reason
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 8bfb240
     - name: profile::tests::touches_matches_file_tokens_by_path_boundary_and_words_whole
       kind: unit
       state: green
@@ -338,4 +339,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-11T12:41:49.064067778Z
-updated_at: 2026-11-16T23:17:43.891308582Z
+updated_at: 2026-11-16T23:17:44.350534298Z

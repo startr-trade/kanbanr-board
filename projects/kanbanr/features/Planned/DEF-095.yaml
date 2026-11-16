@@ -14,8 +14,78 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Prepared gate results that are always shown somewhere for the person, warned about when no release stage asks for them, and marked stale once their release is cut or its branch moves on, for the person confirming CI results, so that nothing Claude prepares waits unseen and open for good
+  goals:
+  - G-5
+  - G-2
+  - G-6
+  zachman:
+    what: The stages that ask for a gate; the release a prepared gate result is about; its required_by stages; staleness after the cut or a moved tip; the 'Prepared, not required' panel
+    how: Cadence::stages_asking_gate names the stages per gate; the prepare route warns when none asks; PreparedView derives release and required_by; still_waiting makes a gate result stale once its release is cut after it, or its branch has moved past its commit; the Releases page lists a release's open records no form shows
+    where: kanbanr-core releasegates.rs (stages_asking_gate), prepared.rs (PreparedView.release, required_by, still_waiting, list filter, unrequired_gate_warning), dispatch.rs (the prepare route's response); kanbanr-cli main.rs (prepare's warning line, prepare list's stale reason); web ReleasesPage, types.ts; the skill
+    when: At each `kanbanr prepare gate`, each prepared listing, and each Releases page load
+    who: Claude, who prepares results; the person, who confirms them on the Releases page
+    why: "16 Nov 2026, v0.7.0: two prepared gate results were accepted, shown nowhere because no stage required those gates, and stayed open with three older ones"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a gate result is prepared for a gate that no release stage of the project asks for, THE SYSTEM SHALL record it and warn, naming the project's stages and what each asks, and that the record shows under Prepared, not required on the Releases page
+    tests:
+    - name: releasegates::tests::stages_asking_a_gate_follow_gate_passed_and_tag_passed
+      kind: unit
+      state: planned
+    - name: releasegates::tests::a_stage_gate_from_the_baseline_counts_as_asking_for_the_gate
+      kind: unit
+      state: planned
+    - name: prepared::tests::preparing_a_gate_no_stage_asks_for_warns_and_names_the_stages
+      kind: unit
+      state: red
+    - name: local_mode::prepare_gate_warns_when_no_stage_asks_for_it
+      kind: integration
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHILE a prepared record for a release is open, THE SYSTEM SHALL show it on that release's entry on the Releases page, with Confirm and Reject, in a Prepared, not required panel when no stage's form already shows it, a promotion record for another stage included
+    tests:
+    - name: prepared::tests::a_gate_result_is_listed_with_its_release_and_the_stages_that_ask_for_it
+      kind: unit
+      state: planned
+    - name: web::check_releases_page_lists_prepared_records_no_form_shows
+      kind: unit
+      state: planned
+    - name: "walkthrough: a gate result prepared for a gate no stage asks for appears in the release's Prepared, not required panel and is confirmed there"
+      kind: walkthrough
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a prepared gate result's release has been cut since the record was prepared, or that release's branch tip and tag are both other than the record's commit, THE SYSTEM SHALL list the record as stale with that reason, in kanbanr prepare list and on the Releases page
+    tests:
+    - name: prepared::tests::a_gate_result_from_before_the_cut_reads_as_stale
+      kind: unit
+      state: red
+    - name: prepared::tests::a_gate_result_for_a_commit_the_branch_moved_past_reads_as_stale
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: "WHEN a gate result is prepared for a gate no release stage asks for, THE SYSTEM SHALL record it and warn, and SHALL never refuse it (the person's choice, 16 Nov 2026: the project's own practice records local and ci results no stage requires, and the panel keeps the record in view)"
+    tests:
+    - name: prepared::tests::preparing_a_gate_no_stage_asks_for_warns_and_names_the_stages
+      kind: unit
+      state: red
+    - name: local_mode::prepare_gate_warns_when_no_stage_asks_for_it
+      kind: integration
+      state: planned
+  - id: R-5
+    kind: functional
+    text: "THE SYSTEM SHALL show the prepared records no form shows inside each release's own entry on the Releases page, below its button and above its notes, under the title 'Prepared, not required' (the person's choice, 16 Nov 2026: the record belongs to that release)"
+    tests:
+    - name: web::check_releases_page_lists_prepared_records_no_form_shows
+      kind: unit
+      state: planned
 defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T16:44:02.338686391Z
-updated_at: 2026-11-16T17:12:11.512021408Z
+updated_at: 2026-11-16T18:30:05.730721571Z

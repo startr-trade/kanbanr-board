@@ -1,0 +1,17 @@
+id: 20261116T083804Z-manual-test
+kind: manual-test
+subject:
+  item: FTR-034
+  requirement: R-5
+  test: "manual: in a walkthrough, every sign-off, promotion and CI result is taken with one click and nothing typed"
+fields:
+  state: red
+  note: "6.17: the push failed; a truth claim failed"
+  checked_rev: 21aa04ad997f2c5499f9f2221011e3397f55fd0e
+sources:
+- label: walkthrough run agile-v070-preview-2 step 6.17
+by: Claude
+origin: conversation
+at: 2026-11-16T08:38:04.362139932Z
+rev: 21aa04ad997f2c5499f9f2221011e3397f55fd0e
+batch: agile-v070-preview-2

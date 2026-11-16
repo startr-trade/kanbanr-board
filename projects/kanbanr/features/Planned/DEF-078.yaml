@@ -95,5 +95,42 @@ definition:
     - name: releases::tests::patch_release_notes_show_parent_and_additions
       kind: unit
       state: red
+  approval:
+    by: Claude
+    at: 2026-11-16T18:33:05.355730167Z
+    rev: e9553ea0be0f1150
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: 118a9e3fa8ffaa18
+      "requirements/R-1/tests/releaseprep::tests::a_relative_link_reaches_the_parents_notes": 84e7bc7a54420f7b
+      "requirements/R-1/tests/releases::tests::patch_release_notes_show_parent_and_additions": d3cc8a44e40169c3
+      requirements/R-2: bc3c9787f7878a79
+      "requirements/R-2/tests/releases::tests::a_merge_into_the_release_drafts_untouched_notes_again": 20df5d35dc9f9137
+      "requirements/R-2/tests/releases::tests::notes_written_by_hand_are_never_drafted_again": 84a7c53bfd251763
+      requirements/R-3: 353d3fbca282ec6b
+      "requirements/R-3/tests/releases::tests::preparing_again_replaces_a_stale_untouched_draft": 453415689345a673
+      requirements/R-4: 5e20791f53f22636
+      "requirements/R-4/tests/releases::tests::the_plan_warns_when_the_draft_notes_are_stale": 8ee33c83ab4d81f3
+      requirements/R-5: 08a73c3a073ab630
+      "requirements/R-5/tests/releases::tests::patch_release_notes_show_parent_and_additions": d3cc8a44e40169c3
+      statement: 91de7dd3d3214ca0
+      zachman/how: fa12f96978a8f3be
+      zachman/what: 2bd2125c459ef4b2
+      zachman/when: 2e91a596e5c5b5e0
+      zachman/where: 80aeeb767f108471
+      zachman/who: bfbd692c3b1168d3
+      zachman/why: cdfc5d323d3b954d
+    origin: delegated
+    delegation: DLG-001
+  approvals:
+  - at: 2026-11-16T18:33:05.355730167Z
+    by: Claude
+    verdict: approved
+    rev: e9553ea0be0f1150
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
 created_at: 2026-11-16T05:54:56.381247291Z
-updated_at: 2026-11-16T18:29:33.701125666Z
+updated_at: 2026-11-16T18:33:05.355730167Z

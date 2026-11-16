@@ -127,7 +127,8 @@ definition:
       checked_rev: 83453b5
     - name: test_ci_local.KeptRuns.test_a_run_without_a_report_says_so_in_its_folder
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 83453b5
   - id: R-7
     kind: functional
     text: THE SYSTEM SHALL continue to pass every workspace test under cargo-nextest, where each test runs in its own process, and under cargo test, with the board fence set in every test process
@@ -233,4 +234,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:14:49.460413492Z
-updated_at: 2026-11-16T20:15:48.994680563Z
+updated_at: 2026-11-16T20:15:49.875443027Z

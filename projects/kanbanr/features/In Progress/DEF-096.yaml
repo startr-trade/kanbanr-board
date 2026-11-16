@@ -60,7 +60,7 @@ definition:
     - name: gitdrift::tests::a_live_scope_on_unfinished_work_still_holds_its_branch
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: 6edd921
   - id: R-3
     kind: functional
     text: WHEN a finished item's branch was merged into a release branch that main then took, THE SYSTEM SHALL list it for git tidy, and keep an unmerged one
@@ -146,4 +146,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T17:15:54.87880067Z
-updated_at: 2026-11-16T20:53:56.673845123Z
+updated_at: 2026-11-16T20:53:57.395711426Z

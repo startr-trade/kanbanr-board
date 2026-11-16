@@ -1,8 +1,9 @@
 ---
 id: ADR-0021
-status: proposed
+status: accepted
 date: 2026-11-16
-deciders: []
+deciders:
+- Venkatraman B
 affects:
 - FTR-033
 - FTR-005
@@ -14,6 +15,8 @@ zachman:
 - what
 - who
 layer: logical
+decided: 2026-11-16
+decided_origin: monitor
 ---
 
 # A project's engineering baseline is board data, built from a practice profile and accepted by the person as a whole

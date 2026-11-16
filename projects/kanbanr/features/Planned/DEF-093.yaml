@@ -32,6 +32,9 @@ todo_lists:
   - key: T5
     text: "T5: api/crates/kanbanr-cli/tests/local_mode.rs: the_session_summary_of_a_400_item_board_stays_under_budget (R-1, R-2) and an_empty_boards_session_summary_keeps_its_full_form (R-3); the first also covers R-5. Run kanbanr r…"
     state: NotStarted
+  - key: T6
+    text: "T6: Skill, docs, changelog: skill/kanbanr/SKILL.md \"Recover & resume\" and the command list (~line 1490); docs/guide/reference/cli.md; docs/guide/using/with-claude.md; board doc design/data-flow.md (the session-start path)…"
+    state: NotStarted
   created_at: 2026-11-16T18:30:03.94324558Z
 definition:
   statement: A session-start summary with a size budget that leads with work in progress, what waits for the person, the active sprint and release and where to read more, for Claude starting or resuming a session, so that the recovered plan reaches it inline instead of being cut to a 2 KB preview
@@ -104,4 +107,4 @@ defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T15:21:06.552318381Z
-updated_at: 2026-11-16T18:30:05.185691638Z
+updated_at: 2026-11-16T18:30:05.477836381Z

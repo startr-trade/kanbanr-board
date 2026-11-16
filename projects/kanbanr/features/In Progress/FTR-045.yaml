@@ -106,7 +106,8 @@ definition:
     tests:
     - name: background::tests::a_run_writes_nothing_to_the_board
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 4d05982
   - id: R-7
     kind: functional
     text: WHEN a background pass runs, THE SYSTEM SHALL first compute the registered summary reads of the project into the memo, and only then run drift
@@ -242,4 +243,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.663147461Z
-updated_at: 2026-11-16T20:35:20.891656079Z
+updated_at: 2026-11-16T20:35:21.712013996Z

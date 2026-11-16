@@ -142,7 +142,8 @@ definition:
     tests:
     - name: background::tests::a_new_worker_starts_computing_and_reads_no_earlier_result
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 4d05982
   approval:
     by: Claude
     at: 2026-11-16T18:34:04.792950681Z
@@ -243,4 +244,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.663147461Z
-updated_at: 2026-11-16T20:35:21.712013996Z
+updated_at: 2026-11-16T20:35:22.515736067Z

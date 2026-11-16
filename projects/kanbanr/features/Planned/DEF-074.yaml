@@ -29,6 +29,9 @@ todo_lists:
   - key: T4
     text: "T4: Docs and changelog: the docs/src/using/living-docs.md sentence and the CHANGELOG.md line exactly as under Monitor / CLI / skill / docs, then tools/docs/sync.sh. Depends on T3."
     state: NotStarted
+  - key: T5
+    text: "T5: Targeted run: cargo fmt --check; cargo clippy -p kanbanr-core --tests -- -D warnings; cargo test -p kanbanr-core models:: readiness:: doctor:: docsbuilt:: review:: -- --test-threads 8, reporting the review:: history-b…"
+    state: NotStarted
   created_at: 2026-11-16T05:30:11.294411956Z
 definition:
   statement: A doctor that re-judges the docs_updated gate an item has passed in the same window the move judged it, for the person reading doctor's warnings, so that a doc folded as part of making the move is not reported as unchanged afterwards
@@ -76,4 +79,4 @@ definition:
   affects_docs:
   - design/process-as-configuration.md
 created_at: 2026-11-16T02:29:26.917468654Z
-updated_at: 2026-11-16T05:30:11.980302669Z
+updated_at: 2026-11-16T05:30:12.157951686Z

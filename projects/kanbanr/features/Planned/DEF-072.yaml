@@ -29,6 +29,9 @@ todo_lists:
   - key: T4
     text: "T4: api/crates/kanbanr-core/src/docsbuilt.rs: named_repository_docs (and evaluate uses it), lapses_signoff, and the new moved_on rule. Tests docsbuilt::tests::a_test_only_commit_keeps_docs_folded (R-1), docsbuilt::tests::…"
     state: NotStarted
+  - key: T5
+    text: "T5: Docs and changelog: docs/guide/using/living-docs.md (the sentence above), skill/kanbanr/SKILL.md (the docs-folded lapse sentence), CHANGELOG.md Fixed line; tools/docs/sync.sh and commit the mirror (L-38). Depends on T…"
+    state: NotStarted
   created_at: 2026-11-16T18:29:21.970475999Z
 definition:
   statement: A docs-folded sign-off and an item's text flags that lapse only when a later commit changes shipped code or a doc the item names, for the person who signs, so that a commit changing only tests never asks them to sign again
@@ -87,4 +90,4 @@ definition:
       kind: unit
       state: planned
 created_at: 2026-11-15T20:19:40.56415398Z
-updated_at: 2026-11-16T18:29:22.889498779Z
+updated_at: 2026-11-16T18:29:23.110637932Z

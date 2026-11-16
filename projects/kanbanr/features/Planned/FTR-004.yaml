@@ -193,9 +193,9 @@ definition:
       kind: unit
       state: planned
   approval:
-    by: Venkatraman B
-    at: 2026-11-15T02:46:12.65642275Z
-    rev: 97988db9b162562d
+    by: Claude
+    at: 2026-11-16T18:33:37.322819771Z
+    rev: 6cd02a0b39754a40
     parts:
       goals/G-1: ca544db09b8002e6
       goals/G-4: ca6587b09b8ed8a7
@@ -206,6 +206,8 @@ definition:
       "requirements/R-1/tests/picks::tests::an_item_resolves_to_its_merge_commit_then_its_branch_tip": 319a978ccef9c6f3
       "requirements/R-1/tests/picks::tests::an_unresolvable_pick_says_why": 47ad1ba82ddc6878
       "requirements/R-1/tests/picks::tests::main_and_the_working_tree_resolve_and_the_working_tree_carries_the_dirty_hash": aa3f643de55c4088
+      requirements/R-10: ee71d806709458cb
+      "requirements/R-10/tests/web::position_picker_sits_in_the_docs_page_header_as_a_select": caa1d6896dc3438b
       requirements/R-2: a49754ac23a949cb
       "requirements/R-2/tests/repodocs::tests::a_doc_at_the_working_tree_is_read_from_disk_and_says_so": 7e2455d2b392a301
       "requirements/R-2/tests/repodocs::tests::a_doc_is_read_from_git_at_a_commit_with_nothing_checked_out": cc128d9982232a61
@@ -234,7 +236,7 @@ definition:
       "requirements/R-8/tests/local_mode::doc_show_at_reads_a_repository_doc_at_an_item_a_sprint_a_release_and_main": f84c220e0973b845
       "requirements/R-8/tests/walkthrough: a doc opened from an item, a sprint, a release and main shows the version each position holds": f78fde8ca5c4b68b
       "requirements/R-8/tests/web::position": 3015af6936c61632
-      requirements/R-9: d9cd5a5fdfa416c1
+      requirements/R-9: f46e079c21dd320d
       "requirements/R-9/tests/repodocs::tests::a_failed_read_changes_nothing_and_names_the_reason": 23c4537d267e6723
       statement: 7f40aa4225eb1798
       zachman/how: fcae6d4792a34417
@@ -243,7 +245,8 @@ definition:
       zachman/where: ea769144d065ca5f
       zachman/who: a7b6912d295481c9
       zachman/why: dd52c1746beeace1
-    origin: monitor
+    origin: delegated
+    delegation: DLG-001
   approvals:
   - at: 2026-11-15T02:46:12.65642275Z
     by: Venkatraman B
@@ -251,9 +254,16 @@ definition:
     rev: 97988db9b162562d
     status: Planned
     origin: monitor
+  - at: 2026-11-16T18:33:37.322819771Z
+    by: Claude
+    verdict: approved
+    rev: 6cd02a0b39754a40
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/data-model.md
   - design/overview.md
   - design/data-flow.md
 created_at: 2026-11-03T14:27:48.243319086Z
-updated_at: 2026-11-16T18:30:14.336136607Z
+updated_at: 2026-11-16T18:33:37.322819771Z

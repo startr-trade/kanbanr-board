@@ -1,0 +1,21 @@
+id: 20261116T114538Z-text-check
+kind: text-check
+subject:
+  item: DEF-084
+  target: item:DOC-008
+fields:
+  outcome: confirmed
+  why: Every sentence DOC-008 quotes is still in SKILL.md word for word; the inserted styling sentences agree with DOC-008 R-1
+  covers:
+    text_changed_at: 2026-11-13T19:41:42+05:30
+    commits:
+    - 8309cc650c5f60c62ac7660489e5ddd24be05026
+sources:
+- label: "The process guides: style questions, one push path, recording CI, and a staged pipeline"
+  url: item:DOC-008
+- label: DEF-084 change
+  url: commit:8309cc650c5f60c62ac7660489e5ddd24be05026
+by: Claude
+origin: conversation
+at: 2026-11-16T11:45:38.43827945Z
+rev: 8309cc650c5f60c62ac7660489e5ddd24be05026

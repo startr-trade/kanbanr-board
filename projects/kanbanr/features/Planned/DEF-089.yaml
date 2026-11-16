@@ -23,6 +23,9 @@ todo_lists:
   - key: T2
     text: "T2: api/crates/kanbanr-core/src/prepared.rs: fixed(\"check\", false) on manual-test. Test prepared::tests::a_manual_test_record_carries_its_check_id (R-3). Wave 3. Depends on —."
     state: NotStarted
+  - key: T3
+    text: "T3: api/crates/kanbanr-cli/src/walkthrough/mod.rs prepare_batch(…, rev: &str): checked_rev and check on both paths, the source label and the note. Wave 3. Depends on T1, T2."
+    state: NotStarted
   created_at: 2026-11-16T18:29:53.509354981Z
 definition:
   statement: Walkthrough results that name the commit of the build the run tested, a refusal to prepare any when that commit is unknown or dirty unless one is named, and the check id beside each result, for the maintainer who confirms a run's batch on the Review page, so that the evidence they confirm is recorded against the code it proved and they can match each result to the run's report
@@ -108,4 +111,4 @@ defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T12:14:40.143521872Z
-updated_at: 2026-11-16T18:29:54.003556297Z
+updated_at: 2026-11-16T18:29:54.313150034Z

@@ -34,6 +34,9 @@ todo_lists:
   - key: T4
     text: "Design T3: WalkthroughCmd::Prepare with its refusals and idempotence: built as DEF-089 T7. Tick when DEF-089 merges."
     state: NotStarted
+  - key: T5
+    text: "Design T4: walkthrough::two_runs_prepare_one_batch: built as DEF-089 T8. Tick when DEF-089 merges."
+    state: NotStarted
   created_at: 2026-11-16T12:37:58.464346738Z
 definition:
   statement: Both guide runbooks run to a cut release with no person present, for the maintainer who accepts a release, so that a guide's whole path is proved on every release
@@ -82,4 +85,4 @@ definition:
     status: Planned
     origin: monitor
 created_at: 2026-11-16T12:29:51.664220026Z
-updated_at: 2026-11-16T18:31:53.675667361Z
+updated_at: 2026-11-16T18:31:53.971857547Z

@@ -51,5 +51,33 @@ definition:
     - name: test_guides.ProcessTests.every_with_claude_guide_says_a_granted_delegation_waits_for_the_mode
       kind: unit
       state: planned
+  approval:
+    by: Claude
+    at: 2026-11-16T18:33:35.245714427Z
+    rev: 41570fa501658eed
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 7dea59dcc992fbf6
+      requirements/R-1/tests/test_guides.ProcessTests.every_with_claude_guide_says_a_granted_delegation_waits_for_the_mode: 94078be0094793a0
+      requirements/R-2: 0d5017154ce6a38a
+      requirements/R-2/tests/test_guides.ProcessTests.every_with_claude_guide_says_a_granted_delegation_waits_for_the_mode: 94078be0094793a0
+      statement: 228389a0ef08b9c7
+      zachman/how: ca82c13449b0f9db
+      zachman/what: aaccdb6145a628c7
+      zachman/when: ed5fb85d7ea043ec
+      zachman/where: ea954d621e035af8
+      zachman/who: 4f109f41434e0c3b
+      zachman/why: 766fd3f1e50ec53b
+    origin: delegated
+    delegation: DLG-001
+  approvals:
+  - at: 2026-11-16T18:33:35.245714427Z
+    by: Claude
+    verdict: approved
+    rev: 41570fa501658eed
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
 created_at: 2026-11-16T11:07:11.493688036Z
-updated_at: 2026-11-16T18:30:13.665508637Z
+updated_at: 2026-11-16T18:33:35.245714427Z

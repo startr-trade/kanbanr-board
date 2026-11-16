@@ -1,0 +1,23 @@
+id: 20261116T114531Z-text-check
+kind: text-check
+subject:
+  item: DEF-083
+  target: item:FTR-037
+fields:
+  outcome: confirmed
+  why: DEF-083 adds a commit exception and leaves the push guard alone; FTR-037 never claims a dirty checkout and its runbook steps need no change
+  covers:
+    text_changed_at: 2026-11-16T16:38:40+05:30
+    commits:
+    - d87e80d77a618f9c5221818249bcbf5baa972266
+    - acb7d4b6789fc1d48dd979ac6f9d31ee538ca887
+    - 123254e704e646695a79e09488c2cb757b634b65
+sources:
+- label: "Walkthroughs that run themselves: the guide's runs driven headlessly, decisions taken on the scratch board by a scripted person, every question and board claim captured"
+  url: item:FTR-037
+- label: DEF-083 change
+  url: commit:123254e704e646695a79e09488c2cb757b634b65
+by: Claude
+origin: conversation
+at: 2026-11-16T11:45:31.604227755Z
+rev: 123254e704e646695a79e09488c2cb757b634b65

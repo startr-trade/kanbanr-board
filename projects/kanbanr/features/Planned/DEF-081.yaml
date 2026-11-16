@@ -16,7 +16,10 @@ depends_on: []
 todo_lists:
 - code: TL-001
   description: Build (from the Design's implementation tasks)
-  tasks: []
+  tasks:
+  - key: T1
+    text: "T1: kanbanr-core: src/monitorindex.rs (new), src/store.rs, src/dispatch.rs, src/lib.rs, src/openapi.rs, docs/src/reference/openapi.json, docs/src/reference/http-api.md."
+    state: NotStarted
   created_at: 2026-11-16T18:29:39.396230566Z
 definition:
   statement: A monitor that reads only what each page shows, compressed and revalidated by board revision, for the person deciding and planning on its pages, so that a page opens in under 300 ms instead of moving 8 to 12 MB
@@ -175,4 +178,4 @@ definition:
   - design/data-flow.md
   - design/overview.md
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-16T18:29:39.396233075Z
+updated_at: 2026-11-16T18:29:39.693115101Z

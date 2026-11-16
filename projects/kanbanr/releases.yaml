@@ -189,7 +189,7 @@
 - version: v0.7.0
   name: The system view
   state: planned
-  stage: main
+  stage: candidate
   stages:
   - stage: candidate
     by: Venkatraman B
@@ -199,6 +199,11 @@
     by: Venkatraman B
     at: 2026-11-16T15:05:51.151845822Z
     origin: monitor
+  - stage: candidate
+    by: kanbanr
+    at: 2026-11-16T16:11:17.17144056Z
+    reason: "DEF-094 was merged into release/v0.7.0 after the release left candidate; from here: Update the release notes, then Promote to main, then Push main and wait for CI, then Cut v0.7.0"
+    item: DEF-094
   branch: release/v0.7.0
   notes_path: docs/src/releases/v0.7.0.md
 - version: v0.5.1

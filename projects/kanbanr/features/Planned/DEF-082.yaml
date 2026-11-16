@@ -179,7 +179,47 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:33:13.842752833Z
+    rev: 33baa7d8c34301b6
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: cbe4aea3dd68e54e
+      "requirements/R-1/tests/web::check_contrast_pairs": 0ca18defb07a2370
+      requirements/R-2: 3af33a50f1b2f258
+      "requirements/R-2/tests/web::check_min_font_size": 16301f1c326c82c4
+      requirements/R-3: 9a730b08fff9e2fe
+      "requirements/R-3/tests/web::check_focus_visible": d3c78e65593256ad
+      requirements/R-4: c18a8f48d80409d1
+      "requirements/R-4/tests/web::check_markdown_demotes_headings_below_the_page_title": 9a6948657580e4f8
+      "requirements/R-4/tests/web::check_one_h1_per_page": c28dcada7a52d560
+      requirements/R-5: e4056c904a88713f
+      "requirements/R-5/tests/web::check_cards_and_rows_have_headings": f47f7514cbfd46e8
+      requirements/R-6: 4bda70dffb5984bb
+      "requirements/R-6/tests/web::check_text_alternatives_for_dot_icons_and_inputs": 887347208ddc121d
+      requirements/R-7: e9ad01c937376341
+      "requirements/R-7/tests/manual: the corrected colours and sizes still read as intended in both themes": 84a7e65c3231750e
+      "requirements/R-7/tests/walkthrough: every monitor page has one h1, no text under 13 px, no failing contrast and a visible focus ring, in both themes": c07b70e06dfa0749
+      requirements/R-8: e5e30bd41c84be0f
+      "requirements/R-8/tests/web::check_contrast_fixes_are_the_chosen_values": 28afea72f2707565
+      requirements/R-9: fc11607d0f5c41ef
+      "requirements/R-9/tests/web::check_live_dot_says_live_or_reconnecting": 653c8720dd1ca508
+      statement: 07fff6ed373170b7
+      zachman/how: 7d7d920b0839b292
+      zachman/what: 5e1058049782cb55
+      zachman/when: 7f5e32f9ee124938
+      zachman/where: 0b634a171760a552
+      zachman/who: 764fe2d599d282f3
+      zachman/why: 99bd4346bcc815dd
+    spec_rev: 4c206794cd642203
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/components/monitor.md
 created_at: 2026-11-16T08:08:07.396205337Z
-updated_at: 2026-11-16T18:33:13.089818Z
+updated_at: 2026-11-16T18:33:13.842752833Z

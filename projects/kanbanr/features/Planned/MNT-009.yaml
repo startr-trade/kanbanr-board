@@ -29,6 +29,9 @@ todo_lists:
   - key: T4
     text: "T4: doctor.rs:465-485: measured and served through vocab::iso. Test doctor::tests::a_quality_spelled_two_ways_counts_as_one (R-5), seen red at main first. New function fn unknown_zachman_columns(adrs: &[Adr]) -> Vec<Strin…"
     state: NotStarted
+  - key: T5
+    text: "T5: The board's ADR files, once the installed kanbanr carries T3: for each decisions/*.md whose front matter differs from render(parse(text)) only in zachman, quality or layer, write the re-rendered file with kanbanr doc…"
+    state: NotStarted
   created_at: 2026-11-16T18:31:12.522453759Z
 definition:
   statement: One spelling for each ISO/IEC 25010 tag on requirements and ADRs, and for each Zachman column and TOGAF layer on ADRs, checked when written and read the same way when counted, for the person deciding and planning from the board's views, so that a quality or a column is counted once, not split by its case
@@ -101,4 +104,4 @@ definition:
   affects_docs:
   - design/data-model.md
 created_at: 2026-11-16T08:08:10.320667042Z
-updated_at: 2026-11-16T18:31:13.741374836Z
+updated_at: 2026-11-16T18:31:14.003722271Z

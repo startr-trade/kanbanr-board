@@ -1,0 +1,22 @@
+pack: ai-evaluation
+fixture:
+  facts: {languages: [python], runtimes: [python], production: [container], parts: [api], data: [object-store]}
+  packs: [core]
+cases:
+  - answers: answers/assistant-in-production.yaml
+    expect:
+      adrs: 2
+      release_stages: {main: {requires: [eval-suite, safety-evals]}}
+  - answers: answers/internal-prototype.yaml
+    expect:
+      release_stages: {main: {requires: []}}
+      open_areas: [safety]
+reach:
+  - case: answers/assistant-in-production.yaml
+    stage: candidate
+    with: {repo: {files: ["config/models.yaml", "provenance/system-prompt.yaml"]}}
+    refused_without: [models-config-present, provenance-folder]
+  - case: answers/assistant-in-production.yaml
+    stage: main
+    with: {gate_results: [{gate: eval-suite, passed: true}, {gate: safety-evals, passed: true}]}
+    refused_without: [eval-suite, safety-evals]

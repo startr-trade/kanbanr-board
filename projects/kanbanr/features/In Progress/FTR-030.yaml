@@ -159,7 +159,8 @@ definition:
     tests:
     - name: run "anonymous_boards_create_no_secret"... pass
       kind: unit
-      state: planned
+      state: green
+      checked_rev: c0d7d57
     - name: run "a_token_makes_one_secret_mounted_only_for_its_board"... pass
       kind: unit
       state: planned
@@ -398,4 +399,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-16T20:30:02.323144187Z
+updated_at: 2026-11-16T20:30:03.369827131Z

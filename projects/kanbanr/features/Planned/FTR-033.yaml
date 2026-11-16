@@ -63,15 +63,15 @@ definition:
   - G-7
   zachman:
     what: Practice profiles (areas, questions, options, what each answer records and adds) and a project's answers
-    how: Profiles are YAML in three libraries (built-in, board, personal) like saved processes; setup asks the setup areas in one dialog with detected answers prefilled; a design that first touches an area asks it; answers become charter constraints and non-goals, ADRs, nfr requirements and practices; profile changes are reported and adopted on request
-    where: kanbanr-core (profile model, resolver, validation, answers), the CLI's profile commands, doctor and the session-start summary, the skill's setup interview and design step, the monitor's Workflow or Profile page, docs/src/using
+    how: "Profiles are YAML in three libraries (built-in, board, personal) like saved processes; setup asks the setup areas in one dialog with detected answers prefilled; a design that first touches an area asks it; answers become baseline entries: constraints with their ADRs, non-goals, nfrs and practices; profile changes are reported and adopted on request"
+    where: kanbanr-core (profile model, resolver, validation, answers), the CLI's profile commands, doctor and the session-start summary, the skill's setup interview and design step, the monitor's Baseline page, docs/guide/using
     when: At setup, at each design that first touches an unanswered area, when an answer changes, and when a profile changes
     who: The developer who answers and accepts; Claude, who asks, drafts and records; a team sharing a board profile
     why: SPK-002's TOGAF run (11 Nov 2026) missed style, TLS, proxy and registry questions; the maintainer asked for stack and practice questions, kept as data a team can change
   requirements:
   - id: R-1
     kind: functional
-    text: WHEN a project is set up, THE SYSTEM SHALL ask each setup area its profile lists that the folder does not already answer, at most four questions a dialog with the recommended option first and a decide-later option, and SHALL show every answer and where it will be recorded in the setup plan
+    text: WHEN a project is set up, THE SYSTEM SHALL ask each setup area the packs it follows list that the folder does not already answer, at most four questions a dialog with the detected option, or else the recommended one, first and a decide-later option, and SHALL show every answer and where it will be recorded in the setup plan
     tests:
     - name: "manual: a walkthrough's setup asks the open setup areas once and its plan shows where each answer is recorded"
       kind: manual
@@ -85,12 +85,21 @@ definition:
     - name: project::tests::setup_questions_name_the_baseline_after_the_charter
       kind: unit
       state: planned
+    - name: profile::tests::ask_explains_an_area_with_why_fits_when_and_costs
+      kind: unit
+      state: planned
+    - name: profile::tests::a_built_in_option_without_reasoning_is_refused
+      kind: unit
+      state: planned
+    - name: local_mode::setup_proposes_packs_from_the_facts
+      kind: integration
+      state: planned
   - id: R-2
     kind: functional
     text: WHEN a design first touches an area that is not answered, THE SYSTEM SHALL ask that area's question before the design is offered for review, and SHALL never ask an answered area again
     tests:
-    - name: "manual: a walkthrough's first screen and first table each get their area's question, once"
-      kind: manual
+    - name: "walkthrough: the first screen and the first table each get their area's question, once"
+      kind: walkthrough
       state: planned
     - name: readiness::tests::design_review_is_held_while_the_design_touches_an_area_the_baseline_has_not_answered
       kind: unit
@@ -114,6 +123,18 @@ definition:
     - name: web::baseline_page_shows_areas_and_accepts_a_revision
       kind: unit
       state: planned
+    - name: baseline::tests::an_accepted_entry_with_a_release_gate_requires_it_at_the_stage
+      kind: unit
+      state: planned
+    - name: baseline::tests::withdrawing_the_entry_removes_the_stage_requirement_it_added
+      kind: unit
+      state: planned
+    - name: local_mode::promote_is_refused_until_the_baselines_gate_has_passed
+      kind: integration
+      state: planned
+    - name: decisions::tests::accepting_a_baseline_revision_is_the_persons_in_every_mode
+      kind: unit
+      state: planned
   - id: R-4
     kind: functional
     text: WHEN an item's design touches a baseline entry, THE SYSTEM SHALL require the design to name it with a test or a reason, and SHALL flag at design review a design that contradicts an accepted entry
@@ -127,6 +148,9 @@ definition:
     - name: baseline::tests::the_baseline_section_names_entries_with_a_test_or_a_reason
       kind: unit
       state: planned
+    - name: profile::tests::touches_matches_file_tokens_by_path_boundary_and_words_whole
+      kind: unit
+      state: planned
   - id: R-5
     kind: functional
     text: WHEN a saved profile a project follows changes, THE SYSTEM SHALL report it in doctor and the session-start summary and SHALL change the project's areas only on request, never overwriting an answer already given
@@ -138,6 +162,25 @@ definition:
       kind: unit
       state: planned
     - name: profile::tests::a_profile_name_resolves_board_then_personal_then_builtin_and_save_versions_a_change
+      kind: unit
+      state: planned
+    - name: profile::tests::the_starter_profile_checks_clean_and_validation_names_each_problem
+      kind: unit
+      state: planned
+    - name: profile::tests::packs_compose_with_unique_area_names
+      kind: unit
+      state: planned
+    - name: profile::tests::a_removed_pack_keeps_its_entries_and_stops_asking
+      kind: unit
+      state: planned
+    - name: doctor::tests::a_stage_edited_away_from_the_baseline_is_reported
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: "THE SYSTEM SHALL list the monitor's Baseline page in the Architecture area of the navigation (the person's choice, 16 Nov 2026: the baseline holds the project's technical decisions and their ADRs, which are read beside the ADRs and the system views)"
+    tests:
+    - name: web::baseline_page_sits_under_the_architecture_area
       kind: unit
       state: planned
   approval:
@@ -194,5 +237,7 @@ definition:
   affects_docs:
   - design/process-library.md
   - design/data-model.md
+  - design/practice-pack-spec.md
+  - decisions/0019-decisions-are-taken-where-the-project-ch.md
 created_at: 2026-11-11T12:41:49.064067778Z
-updated_at: 2026-11-15T08:01:08.008518231Z
+updated_at: 2026-11-16T18:30:18.256159584Z

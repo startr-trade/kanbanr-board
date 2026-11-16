@@ -1,0 +1,24 @@
+id: 20261116T114528Z-text-check-2
+kind: text-check
+subject:
+  item: DEF-083
+  target: item:DEF-060
+fields:
+  outcome: confirmed
+  why: SKILL.md setup .gitignore still lists .claude/settings.json and settings.local.json; the added .claude/worktrees/ line changes nothing it says
+  covers:
+    text_changed_at: 2026-11-16T00:40:12+05:30
+    commits:
+    - 25ae014f276d2ea15fe0d82b31edd1066ed22367
+    - 623a37f628b7d52075053666ae5db8455b4e8f80
+    - 123254e704e646695a79e09488c2cb757b634b65
+    - b1e117f17d1b50a13a02750aa6d5f420596de5fd
+sources:
+- label: A granted delegation can't be used when Claude Code runs in auto mode
+  url: item:DEF-060
+- label: DEF-083 change
+  url: commit:123254e704e646695a79e09488c2cb757b634b65
+by: Claude
+origin: conversation
+at: 2026-11-16T11:45:28.978309813Z
+rev: 123254e704e646695a79e09488c2cb757b634b65

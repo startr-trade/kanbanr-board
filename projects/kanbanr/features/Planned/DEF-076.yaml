@@ -29,6 +29,9 @@ todo_lists:
   - key: T4
     text: "T4: openapi.rs: nothing changes there, but docs/src/reference/openapi.json is regenerated for ManualWaiting.opens_at. Also the walkthrough step: the togaf runbook's MT-4 check becomes walkthrough: a manual check of an ite…"
     state: NotStarted
+  - key: T5
+    text: "T5: skill/kanbanr/SKILL.md (one line), docs/src/using/the-monitor.md (\"Manual checks\"), CHANGELOG.md Fixed line (above), tools/docs/sync.sh (L-38). Depends on T4."
+    state: NotStarted
   created_at: 2026-11-16T18:29:27.054717521Z
 definition:
   statement: A manual check that opens only once its item has reached its build stage, shown before then as not yet due with the stage it waits for, and refused as a result on every surface, for the person recording manual checks, so that a recorded pass always means someone checked the built thing
@@ -72,4 +75,4 @@ definition:
       kind: walkthrough
       state: planned
 created_at: 2026-11-16T02:29:27.60629966Z
-updated_at: 2026-11-16T18:29:28.092632613Z
+updated_at: 2026-11-16T18:29:28.335892749Z

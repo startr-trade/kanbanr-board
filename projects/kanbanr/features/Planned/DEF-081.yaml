@@ -256,9 +256,64 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:33:11.917755598Z
+    rev: c09faf000a87eedb
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: a3e5a4595598384d
+      "requirements/R-1/tests/monitor_reads::the_shell_and_link_index_read_only_the_compact_index": 07181f19300fd31c
+      "requirements/R-1/tests/web::check_pages_never_fetch_the_whole_board": 0602597db1492505
+      requirements/R-10: 3fc707886e9772c1
+      "requirements/R-10/tests/monitor_reads::reads_on_a_board_this_size_stay_within_the_byte_budget": 9dda5be56ea808d3
+      requirements/R-11: 2d69c4cd542f5749
+      "requirements/R-11/tests/walkthrough: monitor reads on a copy of this board stay within their time budgets": fe5f9ae72203bc35
+      requirements/R-12: 3cda32e04b1f19b2
+      "requirements/R-12/tests/openapi::tests::the_monitor_read_routes_are_public_and_described": 3b516af2dc38da4b
+      requirements/R-13: 5a3069b13c10bb8e
+      "requirements/R-13/tests/memo::tests::a_code_repository_read_is_restamped_by_its_head_and_every_thirty_seconds": 30c787e7f43616ff
+      requirements/R-2: d1b07291acea21d7
+      "requirements/R-2/tests/monitorindex::tests::an_empty_board_has_an_empty_index": a78382c0f32928f0
+      "requirements/R-2/tests/monitorindex::tests::one_item_reads_with_its_spec_and_a_status_slice_without_specs": 07ca6ba6d64ee356
+      "requirements/R-2/tests/monitorindex::tests::the_index_carries_card_fields_and_no_bodies": a1dd0f6ea46062a8
+      requirements/R-3: c53e008dce02fcbb
+      "requirements/R-3/tests/monitor_reads::json_reads_are_gzipped_when_asked_and_the_event_stream_is_not": b4e722fe412520cb
+      requirements/R-4: d7a90dfdf219b38a
+      "requirements/R-4/tests/memo::tests::a_stamp_changes_with_a_board_event_a_commit_or_the_day": db4ed7d3e8bd429f
+      "requirements/R-4/tests/monitor_reads::an_unchanged_read_revalidates_as_not_modified": 85f880044411165f
+      requirements/R-5: f873090ff4781c12
+      "requirements/R-5/tests/memo::tests::a_body_computed_before_a_change_is_never_served_after_it": 81f20fee5f6c762c
+      "requirements/R-5/tests/monitor_reads::a_board_write_changes_the_etag_of_its_project_only": 91ab4db0618b5d23
+      requirements/R-6: c5911afc6e5e5221
+      "requirements/R-6/tests/memo::tests::the_memo_evicts_the_least_recently_used_beyond_its_byte_cap": 2dedd74f2e0da075
+      "requirements/R-6/tests/memo::tests::two_requests_at_one_stamp_compute_once": d5239cfd80553376
+      requirements/R-7: 6de4b3c3c67ccf8d
+      "requirements/R-7/tests/monitor_reads::the_event_stream_still_sends_changed_and_adds_slices": 8625fea395967753
+      "requirements/R-7/tests/watcher::tests::a_burst_of_changes_sends_one_slices_event": cf529edf2b926524
+      "requirements/R-7/tests/watcher::tests::a_changed_path_maps_to_its_slice_tags": f818fe202ef4cda8
+      requirements/R-8: ad2f81bf24f2cdeb
+      "requirements/R-8/tests/web::check_cache_rereads_only_matching_slices": 92a809e785fb244e
+      "requirements/R-8/tests/web::check_cache_shares_one_request_per_url": 56f96e7a6070b0ec
+      requirements/R-9: de423fd014f40cc7
+      "requirements/R-9/tests/web::check_query_keeps_loading_apart_from_empty": a0c16e031db5c312
+      statement: 8262060c52eb2dc6
+      zachman/how: 06c15f396c6d2808
+      zachman/what: c1803bccab38de12
+      zachman/when: 4f0ae40edfc719ec
+      zachman/where: 8ef53777ae1ffc33
+      zachman/who: 78e4c7501cda7114
+      zachman/why: e8965bddecdd798b
+    spec_rev: 5d2008db971a8f15
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/components/monitor.md
   - design/data-flow.md
   - design/overview.md
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-16T18:33:11.218094285Z
+updated_at: 2026-11-16T18:33:11.917755598Z

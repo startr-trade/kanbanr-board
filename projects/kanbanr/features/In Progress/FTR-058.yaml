@@ -90,7 +90,7 @@ definition:
     - name: evidence::tests::cargo_test_integration_output_is_read_as_the_boards_test_names
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: 10bc865
   - id: R-4
     kind: functional
     text: "WHEN a captured run gives a tracked test a duration, THE SYSTEM SHALL keep it, with the test's item, requirement, result, the run's time and revision, in one file per run under the project's timings folder, written once in the same commit as the results, and SHALL leave the item's file untouched for a test whose state and revision did not change; the file keeps tracked tests only (the person's choice, 16 Nov 2026: untracked tests' times stay in the JUnit report make ci keeps)"
@@ -318,4 +318,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:15:32.527469757Z
-updated_at: 2026-11-16T20:05:53.705531014Z
+updated_at: 2026-11-16T20:05:54.600060091Z

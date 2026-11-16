@@ -127,7 +127,38 @@ definition:
     rev: 40bb5645b81fa729
     status: Planned
     origin: monitor
+  signoffs:
+  - id: design-review
+    by: Venkatraman B
+    at: 2026-11-16T19:23:23.77951608Z
+    rev: 40bb5645b81fa729
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 2429f369c2fccf19
+      "requirements/R-1/tests/walkthrough::runbook::tests::a_press_list_is_read_as_presses_on_one_page": 6efa2f066e547b68
+      requirements/R-2: 6b1c8ecfefb1afd2
+      "requirements/R-2/tests/walkthrough::runbook::tests::a_press_list_that_leaves_its_page_is_refused": 5563c355f68cf064
+      requirements/R-3: c95a1e30ca03f944
+      "requirements/R-3/tests/walkthrough::person::tests::two_presses_on_one_page_confirm_what_the_first_asked": d152f128cc903766
+      requirements/R-4: 17d0e212ce298364
+      "requirements/R-4/tests/walkthrough::person::tests::cancel_after_the_first_press_changes_nothing": f2db59c60cae028f
+      requirements/R-5: 8422410767bf68cf
+      "requirements/R-5/tests/walkthrough::person::tests::a_later_press_the_page_does_not_offer_names_its_place": ccb935c09c2b8472
+      requirements/R-6: c37e0e501340a21b
+      "requirements/R-6/tests/walkthrough::a_press_list_without_a_browser_is_one_finding": e1d2c9ffe7b9bd53
+      statement: c053ab6d3fda2139
+      zachman/how: a60928993cb74af3
+      zachman/what: 753539363244fc2f
+      zachman/when: be1db305b1f0fea1
+      zachman/where: 89ae1b94e3bc3fe9
+      zachman/who: 583c1cc565d7ae90
+      zachman/why: 0927792fc69417a2
+    spec_rev: c43560bfefb75d83
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/components/walkthrough.md
 created_at: 2026-11-16T18:35:13.414617925Z
-updated_at: 2026-11-16T19:21:27.490878049Z
+updated_at: 2026-11-16T19:23:23.77951608Z

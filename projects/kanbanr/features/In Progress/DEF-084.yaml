@@ -45,6 +45,9 @@ todo_lists:
     text: "T0: base branch taken by a no-ff merge, as the Design says (DEF-073)"
     state: Completed
     changed_at: 2026-11-16T11:10:10.962550473Z
+  - key: T8
+    text: "T8: the guides test the_skill_designs_a_pipeline_in_the_guides_order reads the book page's title, since DEF-056 keeps source paths out of the skill (8309cc6); fixed here so DEF-056 gets no test-only commit"
+    state: NotStarted
   created_at: 2026-11-16T11:07:10.014866072Z
 definition:
   statement: "Five skill rules for the coordinator: still ask the styling approach, have build agents format and lint, read the queue before saying what waits, link pages with the project prefix, and name only tests capture can read, for the person working with Claude, so that nothing is decided for them, reported to them wrongly or renamed after their approval"
@@ -171,4 +174,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T10:47:12.093909113Z
-updated_at: 2026-11-16T11:24:30.982695022Z
+updated_at: 2026-11-16T11:24:36.561913085Z

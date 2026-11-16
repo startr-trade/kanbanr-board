@@ -80,7 +80,7 @@ definition:
     - name: skill::tests::skill_has_build_agents_format_and_lint_before_each_commit
       kind: unit
       state: green
-      checked_rev: 21aa04ad997f
+      checked_rev: 8309cc650c5f60c62ac7660489e5ddd24be05026
   - id: R-3
     kind: functional
     text: WHEN Claude tells the person what waits for them, THE SYSTEM SHALL have the skill read the pending queue, or `kanbanr check` for one item, in the same turn first, name a sign-off only when it is offered, say what a held one waits for, and never list a decision or manual check already recorded as waiting
@@ -175,4 +175,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T10:47:12.093909113Z
-updated_at: 2026-11-16T11:25:08.442728757Z
+updated_at: 2026-11-16T11:25:08.819686375Z

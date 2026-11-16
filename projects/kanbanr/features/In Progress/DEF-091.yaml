@@ -27,8 +27,8 @@ todo_lists:
     changed_at: 2026-11-16T20:18:09.236533036Z
   - key: T3
     text: "T3: Changelog: the CHANGELOG.md Fixed line, then tools/docs/sync.sh and commit the mirror (L-38). Depends on T2. [haiku] Wave 2 (S3, merge 13); predecessor items: — (DEF-072 follows on the same slot)."
-    state: InProgress
-    changed_at: 2026-11-16T20:26:39.608941514Z
+    state: Completed
+    changed_at: 2026-11-16T20:26:41.3599089Z
   created_at: 2026-11-16T18:29:59.212022898Z
 definition:
   statement: A docs-built check that reads what an item's branch changed from the point it left its line, merged or not, for the person giving the docs-folded sign-off, so that merging an item into its release never makes its finished docs read as not built
@@ -135,4 +135,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T13:09:24.98666713Z
-updated_at: 2026-11-16T20:26:39.608941514Z
+updated_at: 2026-11-16T20:26:41.3599089Z

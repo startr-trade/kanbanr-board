@@ -14,5 +14,58 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: "Five skill rules for the coordinator: still ask the styling approach, have build agents format and lint, read the queue before saying what waits, link pages with the project prefix, and name only tests capture can read, for the person working with Claude, so that nothing is decided for them, reported to them wrongly or renamed after their approval"
+  goals:
+  - G-3
+  - G-2
+  - G-5
+  zachman:
+    what: "skill/kanbanr/SKILL.md: the style question, the coordinator's sub-agent duties, Waiting decisions, the page address, and Settle test names before asking for approval"
+    how: One or two sentences in each passage, each held by a skill test in api/crates/kanbanr-cli/src/skill.rs that reads the embedded SKILL.md
+    where: skill/kanbanr/SKILL.md; api/crates/kanbanr-cli/src/skill.rs (tests); CHANGELOG.md
+    when: Designing a first screen; briefing a build agent; telling the person what waits on the Review page; naming a test before approval
+    who: Claude as coordinator; the person who decides on the monitor
+    why: "Walkthrough triage-7 (16 Nov 2026), RC7, RC8 and the MT-6 note: the agile run recorded 'hand-written CSS' as the person's decision without asking; the togaf build agents left unformatted code, filed as a cargo fmt chore; Claude said docs-folded could be given 'now' while it was held, listed a recorded manual check as waiting, and linked /review without /p/<project>/; a chore's test was named 'kanbanr doctor' and renaming it lapsed the approval"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a screen is designed and the person has described its look but not its styling approach, THE SYSTEM SHALL have the skill still ask the styling approach, and record as the person's decision only what the person said
+    tests:
+    - name: skill::tests::skill_asks_the_styling_approach_even_when_the_look_is_given
+      kind: unit
+      state: planned
+    violates: DOC-008/R-1
+  - id: R-2
+    kind: functional
+    text: WHEN Claude briefs a build agent, THE SYSTEM SHALL have the skill tell it to run the project's formatter and linter before each commit
+    tests:
+    - name: skill::tests::skill_has_build_agents_format_and_lint_before_each_commit
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN Claude tells the person what waits for them, THE SYSTEM SHALL have the skill read the pending queue, or `kanbanr check` for one item, in the same turn first, name a sign-off only when it is offered, say what a held one waits for, and never list a decision or manual check already recorded as waiting
+    tests:
+    - name: skill::tests::skill_reads_the_queue_before_saying_what_waits
+      kind: unit
+      state: planned
+    violates: FTR-024/R-1
+  - id: R-4
+    kind: functional
+    text: THE SYSTEM SHALL have the skill give a monitor page's address as `kanbanr open --check` prints it, with the `/p/<project>/` prefix
+    tests:
+    - name: skill::tests::skill_links_pages_with_the_project_prefix
+      kind: unit
+      state: planned
+    violates: FTR-024/R-1
+  - id: R-5
+    kind: functional
+    text: WHEN Claude names a test before asking for approval, THE SYSTEM SHALL have the skill name one the project's runner runs and capture reads, a chore's check included, and never a kanbanr command or a shell line
+    tests:
+    - name: skill::tests::skill_names_no_kanbanr_command_as_a_test
+      kind: unit
+      state: planned
+    violates: DEF-073/R-3
 created_at: 2026-11-16T10:47:12.093909113Z
-updated_at: 2026-11-16T10:47:15.059902777Z
+updated_at: 2026-11-16T11:07:09.332785036Z

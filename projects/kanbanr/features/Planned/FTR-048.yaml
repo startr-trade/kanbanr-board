@@ -252,8 +252,66 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:34:13.072687668Z
+    rev: 19cc9dd0ac4f6339
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-4: ca6587b09b8ed8a7
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 4527e183c9ab21ab
+      "requirements/R-1/tests/attention::tests::an_empty_board_needs_nothing": 9d22cd386a503154
+      "requirements/R-1/tests/attention::tests::lines_cover_every_waiting_kind_with_counts_and_links": 3bfdecad12c61f9a
+      requirements/R-10: 11f3a115df117c49
+      "requirements/R-10/tests/web::check_overview_empty_states_ask_claude": 51dbff71696e6da9
+      requirements/R-11: 6121130a9cdf90c4
+      "requirements/R-11/tests/manual: read cold, the Overview tells the person what needs them and where the work stands": 212eda5423f1a0e9
+      "requirements/R-11/tests/monitor_reads::overview_and_attention_stay_small": 78fb835935561331
+      "requirements/R-11/tests/walkthrough: the Overview lists every waiting kind with Review's counts, shows the running sprint and release, and every tile opens its list, within budget": 7a4ab825c717419f
+      requirements/R-12: 6d2d030bc98f989d
+      "requirements/R-12/tests/web::check_home_redirects_to_the_only_project": 8d488da57f43e814
+      requirements/R-13: c9ff2eb224a93749
+      "requirements/R-13/tests/web::check_flow_tiles_offer_the_flow_report_sentence": ca309095ae3b7e41
+      requirements/R-2: 11fc0540e9e72581
+      "requirements/R-2/tests/attention::tests::the_badge_counts_only_the_persons_decisions": 80067b7bd79882c8
+      "requirements/R-2/tests/monitor_reads::attention_counts_match_the_review_groups": 140373fe65572d3c
+      requirements/R-3: 5afe413f4dcb64e1
+      "requirements/R-3/tests/web::check_needs_you_badge_and_drawer": fc67fff9d8c49c25
+      requirements/R-4: 87f625248179b88c
+      "requirements/R-4/tests/web::check_project_root_is_the_overview_and_the_board_moved": 6337500757429a7a
+      requirements/R-5: 679cbec5ad1f8619
+      "requirements/R-5/tests/overview::tests::now_shows_the_running_sprint_the_release_in_flight_and_open_milestones": 1339f0e736217995
+      "requirements/R-5/tests/overview::tests::with_no_sprint_or_release_now_is_empty_not_an_error": 6a76bb00d6352139
+      requirements/R-6: 8bd3b85005135ab3
+      "requirements/R-6/tests/overview::tests::items_by_kind_count_untyped_apart": 61dcf8e54462471d
+      "requirements/R-6/tests/overview::tests::the_board_holds_counts_match_the_report": 38e52154ac1a29be
+      requirements/R-7: 6b9e60d8610d7358
+      "requirements/R-7/tests/overview::tests::goals_count_items_done_open_and_requirements_proven": f8105fd7dbf45ad0
+      requirements/R-8: 8ab33fd7fd7ef746
+      "requirements/R-8/tests/activity::tests::a_message_reads_as_the_item_and_what_happened": 3adf01544bfbe790
+      "requirements/R-8/tests/overview::tests::recent_lists_adrs_verdicts_and_releases_newest_first_in_words": da8980933703f69b
+      requirements/R-9: c8cf70f359510739
+      "requirements/R-9/tests/items::tests::evidence_uses_the_reports_rule": 78b8329ee1fc1aad
+      "requirements/R-9/tests/items::tests::filters_by_kind_status_goal_and_evidence": fcfe635fdb9b33bb
+      "requirements/R-9/tests/web::check_items_page_reads_its_filters_from_the_url": f35914357feaf9c4
+      "requirements/R-9/tests/web::check_overview_numbers_all_link": ef609e68c427c2d3
+      statement: 8d5bcc1f3805b1e9
+      zachman/how: e3e7266d46163a33
+      zachman/what: 7ec985cde630bf14
+      zachman/when: 498e60c51beb67fa
+      zachman/where: 357850d3342685a4
+      zachman/who: 175db08c0d322f1b
+      zachman/why: 8b4e86f1f820a37a
+    spec_rev: 79d89a32016ffa65
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/components/monitor.md
   - design/data-flow.md
 created_at: 2026-11-16T08:08:08.127420259Z
-updated_at: 2026-11-16T18:34:12.189196161Z
+updated_at: 2026-11-16T18:34:13.072687668Z

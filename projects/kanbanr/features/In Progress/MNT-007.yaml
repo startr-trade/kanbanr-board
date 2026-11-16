@@ -23,7 +23,8 @@ todo_lists:
     changed_at: 2026-11-16T19:52:21.462625676Z
   - key: T2
     text: "T1: scripts/tests/test_pipeline_practices.py with the eight classes and tests named in the definition, each red against main's files; .github/workflows/ci.yml workflows job step \"The pipeline follows the shared Rust CI pr…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T21:54:54.996500056Z
   - key: T3
     text: "T2: ci.yml, release.yml, docker/Dockerfile: the env block, timeouts, rust-cache shared-key/save-if, explicit toolchain: \"1.98.1\", FROM rust:1.98.1-slim-trixie, release concurrency group, buildx cache-from/cache-to. Makes…"
     state: NotStarted
@@ -240,4 +241,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-16T21:52:28.023973142Z
+updated_at: 2026-11-16T21:54:54.996500056Z

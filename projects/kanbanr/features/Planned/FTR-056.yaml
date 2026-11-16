@@ -41,6 +41,9 @@ todo_lists:
   - key: T8
     text: "T8: Prepare and confirm. [sonnet] Depends on T7."
     state: NotStarted
+  - key: T9
+    text: "T9: Skill, docs and changelog. [sonnet] Depends on T5, T6, T8."
+    state: NotStarted
   created_at: 2026-11-16T18:30:55.227798333Z
 definition:
   statement: Renaming an item's code with its old code kept as an alias, and a reviewed bulk rename to the configured kind prefixes, for the person and Claude working on a board that adopted kind prefixes late, so that every commit trailer, link, dependency and record made under the old code still reaches the item
@@ -194,4 +197,4 @@ definition:
   - using/traceability.md
   - using/the-monitor.md
 created_at: 2026-11-16T14:22:10.573701353Z
-updated_at: 2026-11-16T18:30:57.523280649Z
+updated_at: 2026-11-16T18:30:57.814201708Z

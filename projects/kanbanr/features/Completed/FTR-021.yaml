@@ -107,11 +107,11 @@ definition:
     - name: releasegates::tests::after_must_name_an_earlier_stage_of_the_project
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 981eec4faea4
     - name: releasegates::tests::an_unknown_check_lists_items_merged
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 981eec4faea4
   - id: R-5
     kind: functional
     text: WHEN releases are turned on and the recommended stages are recorded, THE SYSTEM SHALL have the candidate stage require items_merged, and SHALL leave the gates of existing boards unchanged
@@ -135,7 +135,7 @@ definition:
     - name: releasegates::tests::after_survives_a_round_trip_through_an_older_gate
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 981eec4faea4
   - id: R-7
     kind: functional
     text: WHEN the Releases page shows what a promotion lacks, THE SYSTEM SHALL list an unmet items_merged or after condition, with its fix, even where the monitor has no code repository
@@ -181,4 +181,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-05T16:29:53.88718073Z
-updated_at: 2026-11-16T19:23:48.390317806Z
+updated_at: 2026-11-16T23:24:21.47371231Z

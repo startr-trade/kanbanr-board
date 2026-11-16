@@ -107,8 +107,8 @@ definition:
     tests:
     - name: models::tests::a_change_to_tests_only_is_told_apart
       kind: unit
-      state: red
-      checked_rev: 981eec4faea4
+      state: green
+      checked_rev: d49555f
     - name: review::tests::a_tests_only_change_is_marked_on_its_review_entry
       kind: unit
       state: red
@@ -235,4 +235,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T17:43:08.799193711Z
-updated_at: 2026-11-16T22:54:36.391066888Z
+updated_at: 2026-11-16T23:17:58.198668777Z

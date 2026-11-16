@@ -1,0 +1,21 @@
+id: 20261116T124540Z-text-check
+kind: text-check
+subject:
+  item: FTR-037
+  target: item:FTR-016
+fields:
+  outcome: confirmed
+  why: R-10's row and T8 match runbook.rs PageClaim {url, contains, absent} and person.rs Page::text; FTR-037 ships expect.page as the spec says
+  covers:
+    text_changed_at: 2026-11-15T20:30:56+05:30
+    commits:
+    - 17dad643f7acff02e00bc2df992e6fea212fe5ab
+sources:
+- label: An optional link to katalogr
+  url: item:FTR-016
+- label: FTR-037 change
+  url: commit:17dad643f7acff02e00bc2df992e6fea212fe5ab
+by: Claude
+origin: conversation
+at: 2026-11-16T12:45:40.472466491Z
+rev: 17dad643f7acff02e00bc2df992e6fea212fe5ab

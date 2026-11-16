@@ -26,6 +26,9 @@ todo_lists:
   - key: T3
     text: "T3: api/crates/kanbanr-core/src/gitmodel.rs: integrates_into_release; api/crates/kanbanr-core/src/store.rs gated_move_on: cut_wait is None when it holds. Tests tests::integrating_a_planned_item_into_its_open_release_needs…"
     state: NotStarted
+  - key: T4
+    text: "T4: api/crates/kanbanr-cli/src/main.rs print_release_stages: append (implied) checks to REQUIRES. Test local_mode::release_stages_show_the_implied_items_merged (R-4). Regenerate docs/guide/reference/openapi.json. Depends…"
+    state: NotStarted
   created_at: 2026-11-16T18:29:29.418246803Z
 definition:
   statement: A release that is never ready to move main or be cut while a planned item's branch is not merged into it, for the person promoting a release, so that pressing Promote to main can never fast-forward main to a release that lacks the fix it was made for
@@ -94,4 +97,4 @@ definition:
       kind: unit
       state: planned
 created_at: 2026-11-16T05:37:30.711200742Z
-updated_at: 2026-11-16T18:29:30.099693228Z
+updated_at: 2026-11-16T18:29:30.341852794Z

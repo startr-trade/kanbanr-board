@@ -64,7 +64,35 @@ definition:
     - name: skill::tests::skill_settles_test_names_in_runner_form_before_approval
       kind: unit
       state: red
+  approval:
+    by: Venkatraman B
+    at: 2026-11-16T06:09:49.142383908Z
+    rev: d5353d225ecef90d
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: a6c13e40b28fb9a6
+      "requirements/R-1/tests/skill::tests::skill_keeps_walkthrough_tests_to_what_a_runbook_can_observe": fc949ef72a04a148
+      requirements/R-2: 5db2b9a1a7a9e5a1
+      "requirements/R-2/tests/skill::tests::skill_keeps_the_kind_and_name_of_a_test_the_person_named": 06ae7c76bb3ce109
+      requirements/R-3: 4a87270caca26c39
+      "requirements/R-3/tests/skill::tests::skill_settles_test_names_in_runner_form_before_approval": d7c0a59f70639e31
+      statement: 2ea29e6321ba5d6c
+      zachman/how: b41f1763a9d6b010
+      zachman/what: bfb95dbdaa524a7c
+      zachman/when: c06c1b0da8e961ff
+      zachman/where: 7f040660196aadfb
+      zachman/who: 4185692748d8e780
+      zachman/why: e86e1a16f58bf3a8
+    origin: monitor
+  approvals:
+  - at: 2026-11-16T06:09:49.142383908Z
+    by: Venkatraman B
+    verdict: approved
+    rev: d5353d225ecef90d
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/components/walkthrough.md
 created_at: 2026-11-16T02:29:26.558716876Z
-updated_at: 2026-11-16T05:30:10.54977409Z
+updated_at: 2026-11-16T06:09:49.142383908Z

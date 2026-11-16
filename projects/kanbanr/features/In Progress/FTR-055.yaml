@@ -56,7 +56,8 @@ definition:
     tests:
     - name: prepared::tests::a_batch_of_ratifications_is_confirmed_in_one_action
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: "walkthrough: two ratifications prepared with --batch show as one batch on the Review page and are ratified by its one confirmation after the page asks first"
       kind: walkthrough
       state: planned
@@ -131,4 +132,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T12:51:00.308584065Z
-updated_at: 2026-11-16T22:53:39.975121541Z
+updated_at: 2026-11-16T22:55:31.269280412Z

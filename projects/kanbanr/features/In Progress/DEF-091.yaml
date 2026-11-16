@@ -20,7 +20,7 @@ todo_lists:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/coderepo.rs: changed_since_fork as specified, next to changed_files. Test coderepo::tests::changed_since_fork_reads_a_merged_branch_from_its_fork_point (R-1). If --first-parent --ancestry-p…"
     state: Completed
-    changed_at: 2026-11-16T20:18:08.778321327Z
+    changed_at: 2026-11-16T20:18:11.446614335Z
   - key: T2
     text: "T2: api/crates/kanbanr-core/src/docsbuilt.rs repository_unbuilt: call changed_since_fork. Tests docsbuilt::tests::a_branch_merged_into_its_release_still_reads_its_changed_docs_as_built (R-1), docsbuilt::tests::a_merged_br…"
     state: InProgress
@@ -132,4 +132,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T13:09:24.98666713Z
-updated_at: 2026-11-16T20:18:09.236533036Z
+updated_at: 2026-11-16T20:18:11.448236967Z

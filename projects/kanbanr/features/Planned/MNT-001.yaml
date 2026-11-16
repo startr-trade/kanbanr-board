@@ -118,7 +118,7 @@ definition:
     - name: evidence::tests::a_vanished_test_with_a_result_goes_back_to_planned
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 981eec4faea4
   - id: R-8
     kind: functional
     text: WHEN `kanbanr doctor` runs from the project folder, THE SYSTEM SHALL add one warning with the counts of vanished and misattributed results and of open manual checks, naming `kanbanr tests`, and none when all three are zero
@@ -235,4 +235,4 @@ definition:
   affects_docs:
   - design/data-flow.md
 created_at: 2026-11-03T14:27:48.243177075Z
-updated_at: 2026-11-16T18:34:30.858873487Z
+updated_at: 2026-11-16T19:44:51.669364516Z

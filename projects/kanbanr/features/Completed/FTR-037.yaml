@@ -240,7 +240,7 @@ definition:
     - name: evidence::tests::a_walkthrough_test_is_automated_evidence_not_a_manual_check
       kind: unit
       state: green
-      checked_rev: 3294d4c1a9de27b645b2573ce66653010d12d6d1
+      checked_rev: 981eec4faea4
   - id: R-8
     kind: nfr
     text: WHERE a run is started with a budget, THE SYSTEM SHALL stop the developer's session at that budget and record the stop as a finding, and a full guide run SHALL finish within 3 hours of wall time on the maintainer's machine
@@ -753,4 +753,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-14T18:17:39.097588586Z
-updated_at: 2026-11-16T16:44:30.93494084Z
+updated_at: 2026-11-16T19:44:51.669626121Z

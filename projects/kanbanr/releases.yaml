@@ -227,7 +227,7 @@
 - version: v0.6.1
   name: Setup in an existing repository
   state: planned
-  stage: candidate
+  stage: main
   stages:
   - stage: candidate
     by: Venkatraman B
@@ -238,6 +238,10 @@
     at: 2026-11-16T06:00:09.169650879Z
     reason: "again: prepare"
     origin: terminal
+  - stage: main
+    by: Venkatraman B
+    at: 2026-11-16T06:50:27.631200494Z
+    origin: monitor
   branch: release/v0.6.1
   parent: v0.6.0
   notes_path: docs/src/releases/v0.6.1.md

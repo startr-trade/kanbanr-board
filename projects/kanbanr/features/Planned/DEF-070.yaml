@@ -55,5 +55,34 @@ definition:
     - name: doctor::tests::an_item_that_links_docs_is_not_told_it_names_none
       kind: unit
       state: green
+  approval:
+    by: Claude
+    at: 2026-11-16T18:32:53.945896663Z
+    rev: 7ee69d21268ad2c1
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 1cf619ac29e49526
+      "requirements/R-1/tests/doctor::tests::a_path_that_leaves_docs_out_gets_no_docs_warning": 475648fb6c32e3bd
+      requirements/R-2: 1be199569f0f82e8
+      "requirements/R-2/tests/doctor::tests::affects_docs_unknown_and_undeclared_reported": 0e96574f1e0627ae
+      "requirements/R-2/tests/doctor::tests::an_item_that_links_docs_is_not_told_it_names_none": 3f634c80b363bae1
+      statement: e4187db64548dca0
+      zachman/how: 643f08b42b5a9ef6
+      zachman/what: 2ab47dbeaed0ad2c
+      zachman/when: f56df07782bff059
+      zachman/where: 679191a5b502246d
+      zachman/who: 4bedeafbf57001e5
+      zachman/why: b2d61a498e229e2a
+    origin: delegated
+    delegation: DLG-001
+  approvals:
+  - at: 2026-11-16T18:32:53.945896663Z
+    by: Claude
+    verdict: approved
+    rev: 7ee69d21268ad2c1
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
 created_at: 2026-11-15T18:28:20.512912114Z
-updated_at: 2026-11-16T18:29:18.390760778Z
+updated_at: 2026-11-16T18:32:53.945896663Z

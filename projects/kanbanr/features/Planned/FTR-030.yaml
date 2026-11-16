@@ -32,6 +32,9 @@ todo_lists:
   - key: T5
     text: "T5: deploy/tests/tf.sh and deploy/tests/validate.sh. [haiku] Depends on T2, T4."
     state: NotStarted
+  - key: T6
+    text: "T6: deploy/compose/{compose.yaml,compose.local.yaml,compose.remote.yaml,serve.sh,.env.example,boards.conf.example}, as specified. [haiku] Depends on T3."
+    state: NotStarted
   created_at: 2026-11-16T06:04:06.337943907Z
 definition:
   statement: An OpenTofu/Terraform module, and a docker-compose file, that run one read-only kanbanr site over a list of boards and keep each board current from its git remote, for collaborators and reviewers who read boards without running kanbanr, so that they read every board at one address that is never more than one pull interval behind its remote.
@@ -220,4 +223,4 @@ definition:
   - design/overview.md
   - design/components/hosted-site.md
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-16T06:04:07.845661648Z
+updated_at: 2026-11-16T06:04:08.143494425Z

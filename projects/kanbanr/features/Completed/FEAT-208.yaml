@@ -37,8 +37,8 @@ definition:
     tests:
     - name: promote_through_the_daemon_uses_the_repository_it_was_started_in
       kind: integration
-      state: green
-      checked_rev: 981eec4faea4
+      state: red
+      checked_rev: 26888a36eada
     - name: monitor_promote_matches_cli
       kind: integration
       state: red
@@ -73,4 +73,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-21T13:53:01.765060825Z
-updated_at: 2026-11-16T21:48:46.201337828Z
+updated_at: 2026-11-16T22:04:42.107974023Z

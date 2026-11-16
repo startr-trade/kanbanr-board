@@ -222,9 +222,36 @@ definition:
       prepared: 20261115T203251Z-text-check
     branch_heads:
       fix/DEF-064-ratifying-an-override-at-an-already-rati: ab44c02c5ba02aadbd594ed8e5150909545fe93d
+  - id: design-review
+    by: Venkatraman B
+    at: 2026-11-16T12:51:35.425573761Z
+    rev: f3d1426469c2de88
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 81e6b922b1aaea2f
+      "requirements/R-1/tests/local_mode::a_second_override_at_a_ratified_revision_is_ratified_again_from_the_terminal": 76a9d5300097f229
+      "requirements/R-1/tests/origin::tests::a_ratification_after_a_second_override_at_the_same_revision_is_not_a_repeat": adf28562b32833f0
+      "requirements/R-1/tests/origin::tests::ratifying_a_second_override_at_a_ratified_revision_records_it_and_leaves_the_queue": 415de325882173a6
+      requirements/R-2: 3f54575a74ea50ab
+      "requirements/R-2/tests/origin::tests::a_second_identical_approval_records_nothing": 7f50bae5efd43c75
+      "requirements/R-2/tests/origin::tests::ratifying_a_second_override_at_a_ratified_revision_records_it_and_leaves_the_queue": 415de325882173a6
+      requirements/R-3: b303e2177bf75f4c
+      "requirements/R-3/tests/web::review_blocked": 6f46acc97229aeb6
+      statement: 4408ebbf37648131
+      zachman/how: fd12bfd8223a4ab9
+      zachman/what: ad47ec0ba9d5c25e
+      zachman/when: bb1ae5b49aec7429
+      zachman/where: eaa6394d5114b913
+      zachman/who: 8f74a1dc9e5e97e3
+      zachman/why: d0a3cf7ef6a2dc91
+    spec_rev: 38cc6292dfe25714
+    status: In Progress
+    origin: monitor
 history:
 - at: 2026-11-15T15:18:31.012845725Z
   from: Planned
   to: In Progress
 created_at: 2026-11-15T07:49:43.365924463Z
-updated_at: 2026-11-16T12:51:08.843797368Z
+updated_at: 2026-11-16T12:51:35.426186908Z

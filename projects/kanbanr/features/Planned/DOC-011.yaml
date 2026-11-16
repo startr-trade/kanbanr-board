@@ -14,5 +14,32 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: The delegation sentence in the default, design-control, PDCA and scheduled with-claude guides, for a developer following one of those guides with Claude, so that a delegation they grant is not mistaken for one in force while the project is still in monitor mode
+  goals:
+  - G-5
+  - G-3
+  zachman:
+    what: "One sentence in the delegation bullet of four guides: a granted delegation does nothing until Mode is set to delegated under Decisions here on the Review page and Change is clicked"
+    how: Copy the agile guide's wording (DOC-010) into each bullet after the sentence that says where a delegation is granted; one guide test over every with-claude guide reads each page instead of trusting it
+    where: docs/guide/guides/{default,design-control,pdca,scheduled}-with-claude.md, scripts/tests/test_guides.py, CHANGELOG.md
+    when: When a developer reads a guide's delegation bullet and grants a delegation on the Review page
+    who: A developer following the default, design-control, PDCA or scheduled guide with Claude
+    why: "Found designing DOC-010 (16 Nov 2026): the agile run granted DLG-002 with modes []; DOC-010 fixed agile and scrum, these four still lack the sentence"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: THE SYSTEM SHALL say in the delegation bullet of every with-claude process guide that a granted delegation does nothing until the person sets Mode to delegated under "Decisions here" on the Review page and clicks Change
+    tests:
+    - name: test_guides.ProcessTests.every_with_claude_guide_says_a_granted_delegation_waits_for_the_mode
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL name each guide test with its module, in the form the runner prints (test_guides.ProcessTests.<method>), so that a captured run records it (decided by the person, 16 Nov 2026, B-41)
+    tests:
+    - name: test_guides.ProcessTests.every_with_claude_guide_says_a_granted_delegation_waits_for_the_mode
+      kind: unit
+      state: planned
 created_at: 2026-11-16T11:07:11.493688036Z
-updated_at: 2026-11-16T11:07:21.034475377Z
+updated_at: 2026-11-16T18:30:12.2564354Z

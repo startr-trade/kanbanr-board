@@ -67,8 +67,39 @@ definition:
     - name: local_mode::release_notes_changelog_says_it_removed_duplicate_sections
       kind: integration
       state: planned
+  approval:
+    by: Claude
+    at: 2026-11-16T18:32:40.566483155Z
+    rev: f9dee1099a292cec
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: bd1910d7e0c0192d
+      "requirements/R-1/tests/releaseprep::tests::a_body_with_its_own_heading_leaves_one_heading": 37a52bf20e14f2e3
+      "requirements/R-1/tests/releaseprep::tests::a_body_without_a_heading_is_filled_as_before": a66e2ac7d1a4f9af
+      requirements/R-2: b23b43c4ce34f43c
+      "requirements/R-2/tests/local_mode::release_notes_changelog_says_it_removed_duplicate_sections": 846ed226d8ad200b
+      "requirements/R-2/tests/releaseprep::tests::one_write_removes_later_copies_of_the_section": 3b8be5ab8a5e5409
+      "requirements/R-2/tests/releases::tests::a_changelog_write_repairs_a_tripled_section_and_says_so": f7a720b864f092d2
+      statement: 44373082a8cdfec7
+      zachman/how: 9a8fc5276dc5c3bf
+      zachman/what: 4eeceb1b71b935b5
+      zachman/when: c3bb87dabe44f368
+      zachman/where: 4865619793eeb7c5
+      zachman/who: 35ca97ec9540fc2e
+      zachman/why: aa842202bbf421eb
+    origin: delegated
+    delegation: DLG-001
+  approvals:
+  - at: 2026-11-16T18:32:40.566483155Z
+    by: Claude
+    verdict: approved
+    rev: f9dee1099a292cec
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
 defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T12:06:49.117716136Z
-updated_at: 2026-11-16T18:29:52.378937016Z
+updated_at: 2026-11-16T18:32:40.566483155Z

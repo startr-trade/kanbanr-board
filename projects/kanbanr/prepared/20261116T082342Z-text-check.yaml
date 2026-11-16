@@ -1,0 +1,24 @@
+id: 20261116T082342Z-text-check
+kind: text-check
+subject:
+  item: DEF-074
+  target: doc:design/process-as-configuration.md
+fields:
+  outcome: corrected
+  correction: DEF-074
+  covers:
+    text_changed_at: 2026-11-16T01:49:07+05:30
+    commits:
+    - 2eb8531ce7b96abecf2c64ac095077cb516375ed
+    - b53bb13ef17f1de18aaa980f7ee21ef51f3d6b42
+    - f36196607468aa319d54d09e61b03f0a42a5374b
+sources:
+- label: Adds the passed-gate docs window (DEF-074) after section 7's list; fixes the section 3 bullet that still said doctor judges the next gate (stale since DEF-021)
+- label: "Process is configuration: declarable guardrails on workflow transitions"
+  url: doc:design/process-as-configuration.md
+- label: DEF-074 change
+  url: commit:f36196607468aa319d54d09e61b03f0a42a5374b
+by: Claude
+origin: conversation
+at: 2026-11-16T08:23:42.603048536Z
+rev: f36196607468aa319d54d09e61b03f0a42a5374b

@@ -53,7 +53,7 @@ definition:
   zachman:
     what: "One module instance per site, taking a list of boards (one board is a list of one): a Deployment (one replica) whose pod clones each board's remote in its own init container, follows each by fast-forward pulls in its own sync container, and serves them all with FTR-040's `kanbanr serve --board /boards/<name> …` (read-only) from a read-only mount; a ClusterIP Service, one Ingress host, an optional NetworkPolicy, and a Secret per board only when that board has a credential. The same as docker-compose, from remote URLs or local board folders."
     how: HCL with nothing specific to OpenTofu or Terraform, on the hashicorp/kubernetes provider; the sync logic is one POSIX shell script (`deploy/modules/kanbanr-site/files/sync.sh`) run by a pinned git image, used unchanged by Kubernetes and compose; ordinary settings in a committed `terraform.tfvars`, secrets only in a git-ignored `terraform.sensitive.auto.tfvars`.
-    where: "`deploy/modules/kanbanr-site/` (module and its `tofu test` file), `deploy/examples/site/` (a root listing two boards), `deploy/compose/` (compose files, `serve.sh`, `.env.example`, `boards.conf.example`), `deploy/tests/` (checks and the kind end-to-end), `.github/workflows/deploy.yml`, `scripts/ci_local.py`, `docker/Dockerfile` (health check), `api/crates/kanbanr-core/src/store.rs` (index on a read-only board), `docs/src/using/hosting.md`."
+    where: "`deploy/modules/kanbanr-site/` (module and its `tofu test` file), `deploy/examples/site/` (a root listing two boards), `deploy/compose/` (compose files, `serve.sh`, `.env.example`, `boards.conf.example`), `deploy/tests/` (checks and the kind end-to-end), `.github/workflows/deploy.yml`, `scripts/ci_local.py`, `api/crates/kanbanr-core/src/store.rs` (index on a read-only board), `docs/guide/using/hosting.md`."
     when: Applied by a person with `tofu apply` (or `terraform apply`) or `docker compose up`; each board's sync fetches every `pull_interval_seconds` (default 60, per board); the module's static checks run on every push and pull request, the kind end-to-end on pushes to main, on demand and in `make ci` before a release.
     who: The person (operator) who applies the module for the site; collaborators and reviewers who read the hosted board through the ingress; Claude, which builds and tests it.
     why: A team reads a board without each person running the monitor (the person, 8 Nov 2026); one site shows several boards (the person, 16 Nov 2026; FTR-040).
@@ -303,4 +303,4 @@ definition:
   - design/overview.md
   - design/components/hosted-site.md
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-16T06:10:08.234051981Z
+updated_at: 2026-11-16T18:30:17.416008403Z

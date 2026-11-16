@@ -27,6 +27,9 @@ todo_lists:
   - key: T3
     text: "T3: api/crates/kanbanr-server/src/lib.rs and routes.rs: AppState.boards; store_for is DEF-081's existing helper store_for(st, p), whose body changes from st.store to boards.for_project(p) (X11: no second helper, and DEF-0…"
     state: NotStarted
+  - key: T4
+    text: "T4: api/crates/kanbanr-cli/src/main.rs: Serve.board and the run_serve branch with its two refusals. [haiku] Depends on T3."
+    state: NotStarted
   created_at: 2026-11-16T18:30:27.275882439Z
 definition:
   statement: One read-only kanbanr server over a list of boards, for collaborators and reviewers who read several projects' boards whose writers differ, so that they read every board at one address, each project from its own board and history, without the boards depending on each other
@@ -168,4 +171,4 @@ definition:
   - design/overview.md
   - decisions/0007-a-data-folder-is-the-sharing-boundary.md
 created_at: 2026-11-16T05:53:06.779654382Z
-updated_at: 2026-11-16T18:30:28.163434168Z
+updated_at: 2026-11-16T18:30:28.427806806Z

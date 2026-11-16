@@ -16,7 +16,10 @@ depends_on: []
 todo_lists:
 - code: TL-001
   description: Build (from the Design's implementation tasks)
-  tasks: []
+  tasks:
+  - key: T1
+    text: "T1: api/crates/kanbanr-core/src/coderepo.rs: changed_since_fork as specified, next to changed_files. Test coderepo::tests::changed_since_fork_reads_a_merged_branch_from_its_fork_point (R-1). If --first-parent --ancestry-p…"
+    state: NotStarted
   created_at: 2026-11-16T18:29:59.212022898Z
 definition:
   statement: A docs-built check that reads what an item's branch changed from the point it left its line, merged or not, for the person giving the docs-folded sign-off, so that merging an item into its release never makes its finished docs read as not built
@@ -57,4 +60,4 @@ defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T13:09:24.98666713Z
-updated_at: 2026-11-16T18:29:59.212025256Z
+updated_at: 2026-11-16T18:29:59.546212074Z

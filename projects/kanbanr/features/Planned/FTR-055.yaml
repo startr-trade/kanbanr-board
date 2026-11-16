@@ -16,7 +16,10 @@ depends_on: []
 todo_lists:
 - code: TL-001
   description: Build (from the Design's implementation tasks)
-  tasks: []
+  tasks:
+  - key: T1
+    text: "T1: api/crates/kanbanr-cli/src/main.rs: batch on Signoff, Promotion, Gate and Ratify; batch_of; run_prepare sets body[\"batch\"] once for all five; the output's in batch {name}. Test local_mode::every_prepare_command_takes_…"
+    state: NotStarted
   created_at: 2026-11-16T18:30:53.120223407Z
 definition:
   statement: A --batch option on every prepare command the person confirms, for Claude preparing several decisions at once, so that a backlog of ratifications, sign-offs, gate results or promotions is confirmed in one action
@@ -56,4 +59,4 @@ definition:
       kind: integration
       state: planned
 created_at: 2026-11-16T12:51:00.308584065Z
-updated_at: 2026-11-16T18:30:53.120225854Z
+updated_at: 2026-11-16T18:30:53.392210591Z

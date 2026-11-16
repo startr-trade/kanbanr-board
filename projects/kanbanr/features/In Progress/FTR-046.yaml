@@ -156,7 +156,8 @@ definition:
     tests:
     - name: web::check_type_scale_is_the_chosen_five_steps
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 8e9d523
   - id: R-10
     kind: nfr
     text: "THE monitor SHALL draw severity in red for errors (#b3262f light, #ff7b72 dark), amber for warnings (#875f00, #d29922), green for success (#177233, #3fb950) and the accent for information, with pill backgrounds at 12% of their colour, because the person chose the computed set that meets 4.5:1 on every surface without an outside palette (decided 16 Nov 2026)"
@@ -316,4 +317,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.035079768Z
-updated_at: 2026-11-16T23:27:23.044481361Z
+updated_at: 2026-11-16T23:27:23.583096375Z

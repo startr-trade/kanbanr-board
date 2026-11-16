@@ -118,7 +118,8 @@ todo_lists:
     changed_at: 2026-11-16T05:36:54.425535747Z
   - key: T26
     text: "T26: name the item a step creates (names: {basket: new_item}) and refer to it by name in later steps (item: {named: basket}), so Claude's title wording no longer breaks a run; a first-build answer that follows the runbook, not Claude's recommendation; runbooks updated (found by the fifth preview's runs)"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T09:54:40.054731573Z
   created_at: 2026-11-14T18:53:36.685296677Z
 definition:
   statement: A walkthrough that runs itself through `kanbanr walkthrough`, for the maintainer who accepts a release, so that a guide's runs are checked on every release without the person's hours, and the person's own check shrinks to what only a person can judge
@@ -527,4 +528,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T18:17:39.097588586Z
-updated_at: 2026-11-16T09:54:39.876012638Z
+updated_at: 2026-11-16T09:54:40.055362834Z

@@ -22,7 +22,8 @@ todo_lists:
     state: NotStarted
   - key: T2
     text: "T2: api/crates/kanbanr-core/src/passes.rs (new), lib.rs (pub mod passes;), git.rs (pub fn git_dir(dir: &Path) -> PathBuf unless a helper exists; a .git file's gitdir: line is followed): TTL_MINUTES, DIR, Tag, parse_tag, t…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T22:38:57.034863031Z
   - key: T3
     text: "T3: api/crates/kanbanr-core/src/models.rs (Heard; heard: Option<Heard> on Approval, ApprovalEvent, Signoff), store.rs (trailing heard: Option<&Heard> on approve_feature_as, ratify_feature_as, signoff_feature_checked_as, s…"
     state: NotStarted
@@ -200,4 +201,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-12T12:40:34.664447235Z
-updated_at: 2026-11-16T22:36:41.463059057Z
+updated_at: 2026-11-16T22:38:57.034863031Z

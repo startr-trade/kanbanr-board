@@ -32,12 +32,12 @@ as automated evidence, the one exception to ADR-0018 it names).
 
 | Module | Does |
 |---|---|
-| `runbook.rs` | Reads a runbook (a board doc whose first fenced `yaml` block holds the steps) into `Runbook`, `Step`, `Decision`, `Offer`, `Expect`, `Push`; `lint` names what a run would stumble on |
+| `runbook.rs` | Reads a runbook (a board doc whose first fenced `yaml` block holds the steps) into `Runbook`, `Step`, `Decision`, `Offer`, `Expect`, `Push`; a step's `names:` and the `named:` selector (`bind_name`, `Step::with_names`); `lint` names what a run would stumble on, and `lint_warnings` a title selector a later item would also fit |
 | `guard.rs` | `preflight`: the fence, the run's own remotes, the target board not inside the run, the session's `kanbanr` being the run's binary; `run_bin` (the run's `bin/`, first on the session's `PATH`); `setup.log`; `push_refusal`, read by `kanbanr git guard` through `KANBANR_WALKTHROUGH_REMOTES_ALLOWED` |
 | `remotes.rs` | Two private repositories with `gh repo create --private` under `--remotes <prefix>`, else two bare repositories under the run folder; `remotes.env`; `remotes list` and `remotes clean` |
-| `driver.rs` | `Session`: one `claude -p --input-format stream-json --output-format stream-json` process per run, one stdin line per user turn, a turn ends at the `result` line; the budget stop; the background agents the session runs, and `wait_idle` until none runs and the stream is quiet; `parse_text_question`, the question a final message asks |
-| `answer.rs` | `Policy`: a runbook rule matching the question, else the recommended option, else a rule matching the whole message (only for a question with no options), else the first option, else the free-text pick; `questions.tsv`; the hook `kanbanr walkthrough answer` |
-| `person.rs` | `Monitor`: starts `kanbanr serve --bind 127.0.0.1:0 --allow-writes`, reads the page token, `offers` (the GET the page reads), `decide` (the POST or PUT the page posts, same body), `wait_for_change` (`--pause-at-decisions`); `Browser` and `Page` over the DevTools protocol (`chromiumoxide`, async on its own tokio runtime behind a synchronous API) for `press` and `expect.page` |
+| `driver.rs` | `Session`: one `claude -p --input-format stream-json --output-format stream-json` process per run, one stdin line per user turn, a turn ends at the `result` line; the budget stop; the background agents the session runs, and `wait_idle` until none runs and the stream is quiet; `parse_text_question`, the question a final message asks, or the request it ends on or puts in bold |
+| `answer.rs` | `Policy`: a rule matching the question (the current step's rules, then the runbook's shared `answers`; never another step's), else the recommended option, else a rule matching the whole message (only for a question with no options), else the first option, else the free-text pick; `questions.tsv`; the hook `kanbanr walkthrough answer` |
+| `person.rs` | `Monitor`: starts `kanbanr serve --bind 127.0.0.1:0 --allow-writes`, reads the page token, `offers` (the GET the page reads), `decide` (the POST or PUT the page posts, same body), `wait_for_change` (`--pause-at-decisions`), `sweep` (`approve_waiting`, `signoff_waiting`), `reapprove_if_lapsed`; `Browser` and `Page` over the DevTools protocol (`chromiumoxide`, async on its own tokio runtime behind a synchronous API) for `press` and `expect.page` |
 | `truth.rs` | `truth.txt`: a shipped release's tag on the remote and its CI run, the git doctor, the board doctor; `board_claim` and `claim` for a step's `expect` |
 | `capture.rs` | `snapshot`: transcripts, both bundles, the board copy, remote refs and tags, then `MANIFEST.sha256`; `verify` |
 | `derive.rs` | `decisions.tsv` and `metrics.md` from `raw/` alone, byte for byte repeatable |
@@ -68,8 +68,8 @@ behaviour are proved by tests in its own runner, or by the item's one manual tes
    and each `@` import, the target board's HEAD).
 2. **Remotes** (`remotes::create`), the run project (a repository with `origin` = the code remote,
    `.claude/settings.local.json` with the AskUserQuestion hook, the guards and `Bash(kanbanr:*)`),
-   and the **config copy** (`claude-config/`: the person's rules and imports, settings, credentials,
-   the skill this binary carries, installed as `kanbanr skill install` writes it (T16)), and
+   and the **config copy** (`claude-config/`: the person's rules and imports, settings, the access-only
+   credentials when there is no token file (see **Signing in**), the skill this binary carries, installed as `kanbanr skill install` writes it (T16)), and
    `bin/`, a link to the run's own binary (a copy where links are unavailable).
 3. **The session** (`driver::Session::start`) with `CLAUDE_CONFIG_DIR`, `KANBANR_BOARD_FENCE`,
    `KANBANR_WALKTHROUGH_RUN` and `KANBANR_WALKTHROUGH_REMOTES_ALLOWED`, every other `KANBANR_*`
@@ -78,18 +78,24 @@ behaviour are proved by tests in its own runner, or by the item's one manual tes
 4. **Each step** starts on an idle session: no background agent running and the stream quiet,
    waited for within the run's time, else the finding `agents-still-running`. `say` (the final
    text asks when its last sentence ending in `?`, anywhere in the message, is a question, or,
-   with no `?`, when it lists an option marked "(recommended)" or uses an asking phrase; each
+   with no `?`, when it lists an option marked "(recommended)", uses an asking phrase, or puts a request to
+   the person in bold or as its last sentence ("Confirm this draft…", "tell me…", "choose…"; a
+   conditional "let me know if…" asks nothing); each
    question is answered by the policy and the answer sent as the next turn; the same question still
    asked after three answers, or twenty answers in one step, is the finding `question-unanswered`;
    a turn that started a background build waits for it; a reply that came during background work
    and asks nothing has the step said again, twice at most); the **monitor** starts after the first
    step made the board; `decide` (the offer first; absent is `offer-missing`; else the route; a
-   screenshot before and after); `press` (the browser; none is `no-browser`); a title selector picks
+   screenshot before and after; `approve_waiting` and `signoff_waiting` take the decision for
+   every item planned into the release that the Review page offers it for, listed in a `swept-in`
+   finding); `press` (the browser; none is `no-browser`); a title selector picks
    an exact title, then a whole word, then a substring, and several equal fits are the finding
-   `ambiguous-selector`, acting on none; `push` (the run's own remotes only, `{board_branch}` and
+   `ambiguous-selector`, acting on none; a `named:` selector reads the code a step's `names:` bound,
+   and a name never bound is the finding `unbound-name`, its decision and claims not taken; `push` (the run's own remotes only, `{board_branch}` and
    `{code_branch}` filled with each repository's branch); `expect` (board claim from the board's
    files, truth claim from the remote and CI, page claim from the rendered text, talk claim over
-   what was asked and said); a step that claims `project: exists` and finds no project ends the run
+   what was asked and said); a step that claims `project: exists` and finds no project first answers again
+   whatever Claude's last message still asks, within the step's twenty answers, then ends the run
    with the finding `setup-incomplete`, naming Claude's last question; `check` (passed when the
    step checked something, a decision, press, push or expectation, and produced no finding; a check
    on a step that only says something is not measured).
@@ -114,6 +120,18 @@ Four more rules, since the fourth preview run (16 Nov 2026):
 - The truth check counts only doctor's errors as a mismatch. Its warnings are listed beside an OK,
   for information.
 - A finding names its line in the transcript file itself, `# >>>` input lines included.
+
+Since the fifth to seventh preview runs (16 Nov 2026):
+
+- A step may name the item it creates: `names: {basket: new_item}` (or `{new_item: {title_matches:
+  …}}` when the step makes several, or `{title_matches: …}` for an item the runbook did not
+  create). Later steps select it with `item: {named: basket}`. None or several fitting is the
+  finding `naming-failed`; a name no step bound is `unbound-name`. Never a guess.
+- A question is answered only by the current step's rules and the runbook's shared `answers`
+  table, never by another step's rules.
+- `approve_waiting: {release: …}` and `signoff_waiting: {release: …, name: …}` take the decision,
+  through the page's own route, for every item planned into the release that the Review page
+  offers it for, such as the follow-up items Claude files mid-run. A `swept-in` finding lists them.
 
 **Signing in** (16 Nov 2026). A run does not copy the person's Claude credentials file whole: its
 refresh token rotates, and a copy goes stale mid-run when the person's own session renews it.
@@ -154,6 +172,7 @@ line. The hook path stays registered for a host that offers the tool. The `resul
 - Without Chromium or Chrome, every `press` and `expect.page` step is the finding `no-browser`.
 - The monitor serves the run's board from the moment it starts; a release plan's code-repository
   reads need the run project's `.kanbanr` marker, which the first step makes.
+
 
 
 

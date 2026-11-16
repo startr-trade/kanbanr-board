@@ -60,10 +60,12 @@ definition:
     tests:
     - name: releasegates::tests::stages_asking_a_gate_follow_gate_passed_and_tag_passed
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: releasegates::tests::a_stage_gate_from_the_baseline_counts_as_asking_for_the_gate
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: prepared::tests::preparing_a_gate_no_stage_asks_for_warns_and_names_the_stages
       kind: unit
       state: red
@@ -198,4 +200,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T16:44:02.338686391Z
-updated_at: 2026-11-16T23:29:06.365586933Z
+updated_at: 2026-11-16T23:33:08.349905302Z

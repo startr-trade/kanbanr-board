@@ -59,7 +59,7 @@ definition:
     - name: releasegates::tests::the_stage_that_moves_main_implies_items_merged
       kind: unit
       state: green
-      checked_rev: f950b67c75db7c2fdac4668115686eda60360df8
+      checked_rev: 981eec4faea4
     - name: releases::tests::promote_to_main_is_not_ready_while_a_finished_fix_is_unmerged
       kind: unit
       state: red
@@ -188,4 +188,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:37:30.711200742Z
-updated_at: 2026-11-16T23:26:07.564182423Z
+updated_at: 2026-11-16T23:33:08.349849205Z

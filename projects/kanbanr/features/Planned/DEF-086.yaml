@@ -45,8 +45,34 @@ definition:
       kind: unit
       state: red
     violates: DEF-084/R-5
+  approval:
+    by: Claude
+    at: 2026-11-16T18:33:17.089633963Z
+    rev: f25d365ad808aa2e
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: f574d5c86e1228e0
+      "requirements/R-1/tests/skill::tests::skill_sets_manual_and_walkthrough_tests_apart_from_the_runner_rule": 61a8d2484ad200e2
+      statement: b4cf4b4d373f1240
+      zachman/how: 9bf3b0046e93e142
+      zachman/what: 6437cfa6fa7b9c2c
+      zachman/when: bb9666d5cb97a780
+      zachman/where: 2f7063c63816f9aa
+      zachman/who: 5af1d0e91efe3eb7
+      zachman/why: 6a3e66909366366b
+    origin: delegated
+    delegation: DLG-001
+  approvals:
+  - at: 2026-11-16T18:33:17.089633963Z
+    by: Claude
+    verdict: approved
+    rev: f25d365ad808aa2e
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
 defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T11:46:14.728178955Z
-updated_at: 2026-11-16T18:29:47.761422366Z
+updated_at: 2026-11-16T18:33:17.089633963Z

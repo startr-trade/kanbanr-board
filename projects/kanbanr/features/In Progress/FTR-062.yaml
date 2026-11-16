@@ -82,7 +82,7 @@ definition:
     - name: buildplan::tests::waiting_jobs_are_served_by_priority_then_arrival
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: c616e37
     - name: buildrun::tests::a_critical_path_task_takes_the_next_free_slot_first
       kind: unit
       state: planned
@@ -349,4 +349,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.775171094Z
-updated_at: 2026-11-16T23:41:26.949786871Z
+updated_at: 2026-11-16T23:41:27.485483323Z

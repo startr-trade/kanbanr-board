@@ -23,6 +23,9 @@ todo_lists:
   - key: T2
     text: "T2: skill/kanbanr/SKILL.md: make S1, S2, S3 and S4 exactly as written. Rerun cargo test -p kanbanr-cli skill::tests: the three new tests pass and every other skill test stays green (R-1, R-2, R-3). Report the new line cou…"
     state: NotStarted
+  - key: T3
+    text: "T3: Docs and changelog: the docs/src/using/the-method.md sentences and the CHANGELOG.md line, exactly as under Monitor / CLI / skill / docs; then tools/docs/sync.sh, and check that docs/src/project/changelog.md changed by…"
+    state: NotStarted
   created_at: 2026-11-16T05:30:09.857974775Z
 definition:
   statement: A skill that keeps walkthrough tests to what a kanbanr runbook can observe, keeps the kind and name of a test the person named, and settles runner-form test names before approval, for the person approving definitions, so that an approval is not lapsed by Claude correcting its own test choices after the fact
@@ -61,4 +64,4 @@ definition:
   affects_docs:
   - design/components/walkthrough.md
 created_at: 2026-11-16T02:29:26.558716876Z
-updated_at: 2026-11-16T05:30:10.208600167Z
+updated_at: 2026-11-16T05:30:10.379888766Z

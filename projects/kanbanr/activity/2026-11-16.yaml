@@ -2370,3 +2370,7 @@
   actor: Venkatraman B
   message: promote release v1.0.0 to candidate
   origin: monitor
+- time: 2026-11-16T15:05:09.000000000Z
+  actor: Venkatraman B
+  message: "undo: release v1.0.0 back to planned (promoted to candidate by mistake at 15:03Z; reverts fb47ea0, branch release/v1.0.0 deleted; no release undo until DEF-034)"
+  origin: conversation

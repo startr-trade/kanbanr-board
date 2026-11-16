@@ -65,7 +65,8 @@ definition:
     tests:
     - name: doctor::tests::a_doc_folded_before_the_move_does_not_warn_after_it
       kind: unit
-      state: red
+      state: green
+      checked_rev: f361966
     - name: doctor::tests::a_doc_not_folded_before_the_move_still_warns_after_it
       kind: unit
       state: red
@@ -155,4 +156,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T02:29:26.917468654Z
-updated_at: 2026-11-16T08:02:57.520019534Z
+updated_at: 2026-11-16T08:08:27.011790574Z

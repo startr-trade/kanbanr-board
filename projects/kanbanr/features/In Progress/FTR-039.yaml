@@ -115,8 +115,8 @@ definition:
       checked_rev: d49555f
     - name: store::tests::approving_a_tests_only_change_records_its_scope
       kind: unit
-      state: red
-      checked_rev: 981eec4faea4
+      state: green
+      checked_rev: d49555f
   - id: R-6
     kind: functional
     text: THE SYSTEM SHALL report, in kanbanr check and kanbanr doctor and as a note that never holds the item, an item with more than one manual test or a manual test whose wording breaks the rule
@@ -235,4 +235,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T17:43:08.799193711Z
-updated_at: 2026-11-16T23:17:58.763915906Z
+updated_at: 2026-11-16T23:17:59.477901827Z

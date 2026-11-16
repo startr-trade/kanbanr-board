@@ -93,7 +93,8 @@ definition:
       checked_rev: e44ad44
     - name: deploy/tests/test_sync_sh.py::test_clone_all_clones_each_board_and_stops_at_a_failure
       kind: unit
-      state: planned
+      state: green
+      checked_rev: e44ad44
   - id: R-3
     kind: functional
     text: WHILE the monitor runs, THE SYSTEM SHALL fetch each board's branch every `pull_interval_seconds` of that board, in a loop of its own, and update that board's checkout in place by fast-forward only, so that the monitor's folder watcher sees each pulled change and its pages refresh live.
@@ -388,4 +389,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-16T20:19:10.488219829Z
+updated_at: 2026-11-16T20:19:11.380852728Z

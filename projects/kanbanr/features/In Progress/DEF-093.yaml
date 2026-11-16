@@ -92,7 +92,8 @@ definition:
     tests:
     - name: local_mode::an_empty_boards_session_summary_keeps_its_full_form
       kind: integration
-      state: red
+      state: green
+      checked_rev: 8f026ed
   - id: R-4
     kind: functional
     text: WHEN the SessionStart hook runs with a kanbanr that has `recover`, THE SYSTEM SHALL print only that command's output after the install check, and IF the command fails, THEN it SHALL print the 0.7.0 sequence cut to the budget and still exit 0
@@ -193,4 +194,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:21:06.552318381Z
-updated_at: 2026-11-16T20:56:53.411077312Z
+updated_at: 2026-11-16T20:56:54.267546996Z

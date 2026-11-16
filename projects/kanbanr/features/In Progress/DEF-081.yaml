@@ -117,7 +117,8 @@ definition:
     tests:
     - name: memo::tests::two_requests_at_one_stamp_compute_once
       kind: unit
-      state: planned
+      state: green
+      checked_rev: f9c0dee
     - name: memo::tests::the_memo_evicts_the_least_recently_used_beyond_its_byte_cap
       kind: unit
       state: planned
@@ -323,4 +324,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-16T20:17:42.683547265Z
+updated_at: 2026-11-16T20:17:43.514188413Z

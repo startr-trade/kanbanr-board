@@ -14,5 +14,48 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: One pass that turns each of the board's open manual tests into the automated or walkthrough test that proves it, the item's one judgement test, or a retirement naming the test that covers it, confirmed by the person as one grouped approval of tests-only changes, for the person whose attention is the scarcest step in the loop, so that no Completed item waits on a person for something a run can observe and every item still records how it is verified and who agreed
+  goals:
+  - G-7
+  - G-2
+  - G-3
+  zachman:
+    what: The 75 open manual tests on 41 items counted on 16 Nov 2026; the pass record notes/judgement-pass-2026-11.md, one row per test with its disposition; the tests-only definition edits; the replacement tests
+    how: Claude's census settles each row before build and the person reads it; the coordinator edits only tests, one item per commit, under FTR-039's rule; build agents write and run the replacement tests, up to ten a task; the person approves the edited items in FTR-038's Approve group with select-all, each recorded with scope tests
+    where: "The board: the 41 items' definitions and board doc notes/judgement-pass-2026-11.md; the repository test files the record names (api/crates/*/src, api/crates/*/tests, scripts/tests, web/scripts) and the walkthrough runbooks for walkthrough rows"
+    when: Once, in v0.8.0, after FTR-039 T1–T5 are in the installed kanbanr and FTR-038's Approve group is built, before MNT-001's board pass and before v0.8.0's candidate
+    who: The person, who reads the record and approves the pass as one group; Claude, who writes the census and the edits and builds the replacement tests
+    why: "The person, 15 Nov 2026: 'man-in-the-loop must not become the bottleneck'; on 16 Nov the board held 75 open manual tests on 41 items, 30 of them Completed, most checking things a run can observe"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the pass is done, THE SYSTEM SHALL hold each of the board's open manual tests of 16 Nov 2026 as the test that proves it, the item's one judgement test, or retired with the test that covers it named in the pass's record, changing no requirement's text
+    tests:
+    - name: "manual: the person judges, in one grouped approval, that each reclassified test is proven by the test that replaces or covers it"
+      kind: manual
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL continue to tell a change to tests only apart from any other change, and to record a person's approval of it with the scope tests, so that each edited item records how it is verified and who agreed
+    tests:
+    - name: models::tests::a_change_to_tests_only_is_told_apart
+      kind: unit
+      state: planned
+    - name: store::tests::approving_a_tests_only_change_records_its_scope
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: THE SYSTEM SHALL continue to refuse a definition write that gives an item a second manual test or a manual test a run could observe, so that no edit of the pass reintroduces one
+    tests:
+    - name: judgement::tests::a_second_manual_test_is_refused
+      kind: unit
+      state: planned
+    - name: judgement::tests::observable_wording_is_refused_with_the_kind_to_use
+      kind: unit
+      state: planned
+  affects_docs:
+  - notes/judgement-pass-2026-11.md
 created_at: 2026-11-16T18:29:00.610181207Z
-updated_at: 2026-11-16T18:29:07.228028452Z
+updated_at: 2026-11-16T18:31:17.817817797Z

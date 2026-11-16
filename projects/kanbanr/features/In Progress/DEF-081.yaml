@@ -130,10 +130,12 @@ definition:
     tests:
     - name: watcher::tests::a_changed_path_maps_to_its_slice_tags
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: watcher::tests::a_burst_of_changes_sends_one_slices_event
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
     - name: monitor_reads::the_event_stream_still_sends_changed_and_adds_slices
       kind: integration
       state: planned
@@ -327,4 +329,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-16T23:02:17.926895959Z
+updated_at: 2026-11-16T23:05:28.234390577Z

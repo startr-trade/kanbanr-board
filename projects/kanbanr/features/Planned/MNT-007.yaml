@@ -191,5 +191,48 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:34:35.11295291Z
+    rev: 16d4e634b7e24fd1
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: a47fc2683bd50e50
+      requirements/R-1/tests/test_ci_local.WorkflowsAreClassified.test_ci_local_every_step_is_classified_and_every_vars_value_has_a_local_stand_in: 42570ba5259d6ec1
+      requirements/R-2: dd3c69e257129d3e
+      requirements/R-2/tests/test_pipeline_practices.BuildEnvironment.test_every_compiling_job_sets_the_ci_build_environment: b273e13c262401fb
+      requirements/R-2/tests/test_pipeline_practices.Timeouts.test_every_job_has_a_timeout_and_compiling_jobs_get_sixty_minutes: 9146e3a8802d45cb
+      requirements/R-3: 8a63ad9d590d72d8
+      requirements/R-3/tests/test_pipeline_practices.Cache.test_rust_cache_saves_only_from_main_under_a_shared_key: f70b37ef0085ac57
+      requirements/R-5: f3344638f67abb5d
+      requirements/R-5/tests/test_ci_local.HeavySteps.test_heavy_steps_run_plainly_without_flock_or_systemd_run: 4a6b9302d1f627b7
+      requirements/R-5/tests/test_ci_local.HeavySteps.test_heavy_steps_take_the_lock_and_the_memory_cap_when_the_tools_exist: e6b5bc804406482c
+      requirements/R-6: c0dbd47828f11de3
+      requirements/R-6/tests/test_pipeline_practices.Tiers.test_ci_yml_holds_no_dependency_only_proof: d4df714e68bb9be7
+      requirements/R-6/tests/test_pipeline_practices.Tiers.test_dependency_proofs_run_on_dependency_changes_nightly_on_demand_and_at_release: 952545b4d95faa26
+      requirements/R-7: db43a393b1b77ff8
+      requirements/R-7/tests/test_pipeline_practices.Toolchain.test_every_workflow_and_the_dockerfile_name_the_pinned_toolchain: 628e2b85ee16ecde
+      requirements/R-8: 153c451dc4334be0
+      "requirements/R-8/tests/atomic::tests::a_symlinked_target_is_resolved_without_a_verbatim_prefix": cf7da3d0c9732c0e
+      "requirements/R-8/tests/git::tests::a_path_inside_the_workdir_is_relative_and_slash_joined_without_a_verbatim_prefix": 7bb06580cbabd68c
+      requirements/R-8/tests/test_pipeline_practices.Portability.test_unix_only_apis_are_behind_cfg_unix: dc862e716e8161d6
+      "requirements/R-8/tests/yaml::tests::a_path_with_backslashes_round_trips": 3d7eca1bcb02e2ce
+      requirements/R-9: 153d0c2089a3eacc
+      requirements/R-9/tests/test_ci_local.ImageBuild.test_the_dockerfile_declares_the_refresh_before_its_package_layer: c7afa85fcdea54c2
+      requirements/R-9/tests/test_pipeline_practices.Release.test_the_release_has_its_own_concurrency_group_and_a_layer_cache: 03429b114ec8c04e
+      statement: 58793d0b5acd02e5
+      zachman/how: d13d832470bd8dc8
+      zachman/what: 996364815fb46ccf
+      zachman/when: d9ede5459ab9e035
+      zachman/where: ece1bbde7d826216
+      zachman/who: 00b73cfa29ad8a26
+      zachman/why: 6d1b6ef5b87e9fe5
+    spec_rev: a37fe3aa6c7a4f71
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-16T18:34:34.332836588Z
+updated_at: 2026-11-16T18:34:35.11295291Z

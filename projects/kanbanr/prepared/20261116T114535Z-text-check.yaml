@@ -1,0 +1,21 @@
+id: 20261116T114535Z-text-check
+kind: text-check
+subject:
+  item: DEF-084
+  target: item:DEF-056
+fields:
+  outcome: confirmed
+  why: SKILL.md keeps DEF-056's book-page wording; the test_guides change to assert the page title follows DEF-056
+  covers:
+    text_changed_at: 2026-11-16T16:07:57+05:30
+    commits:
+    - 75c71f3320d51fe00310cf56fe19db2aec2d4294
+sources:
+- label: "Claude doesn't prepare a project's first release: release files, the pipeline and override checks"
+  url: item:DEF-056
+- label: DEF-084 change
+  url: commit:75c71f3320d51fe00310cf56fe19db2aec2d4294
+by: Claude
+origin: conversation
+at: 2026-11-16T11:45:35.198434293Z
+rev: 75c71f3320d51fe00310cf56fe19db2aec2d4294

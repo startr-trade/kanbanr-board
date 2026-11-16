@@ -13,7 +13,11 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks: []
+  created_at: 2026-11-16T18:29:39.396230566Z
 definition:
   statement: A monitor that reads only what each page shows, compressed and revalidated by board revision, for the person deciding and planning on its pages, so that a page opens in under 300 ms instead of moving 8 to 12 MB
   goals:
@@ -171,4 +175,4 @@ definition:
   - design/data-flow.md
   - design/overview.md
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-16T18:29:38.779456433Z
+updated_at: 2026-11-16T18:29:39.396233075Z

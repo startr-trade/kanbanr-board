@@ -1,8 +1,9 @@
 ---
 id: ADR-0022
-status: proposed
+status: accepted
 date: 2026-11-16
-deciders: []
+deciders:
+- Venkatraman B
 affects:
 - FTR-005
 - FTR-006
@@ -19,6 +20,8 @@ zachman:
 - who
 - why
 layer: logical
+decided: 2026-11-16
+decided_origin: monitor
 ---
 
 # What a project documents is a catalog by question and perspective; notations and sources follow it

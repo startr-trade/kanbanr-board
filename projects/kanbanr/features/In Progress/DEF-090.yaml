@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: web/src/inFlight.ts (new): guardInFlight. web/scripts/check-review-outcome.mjs (new), its R-2 part: it prints web::check_prepared_panel_sends_one_request_per_click_until_it_returns. Also web/package.json (check:review…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T22:31:29.669768336Z
   - key: T2
     text: "T2: web/src/components/PreparedPanel.tsx: the prop types, the guard, and both buttons disabled while in flight. The check's source assertions for R-2. Depends on T1."
     state: NotStarted
@@ -119,4 +120,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T12:19:31.006852627Z
-updated_at: 2026-11-16T22:30:42.506932467Z
+updated_at: 2026-11-16T22:31:29.669768336Z

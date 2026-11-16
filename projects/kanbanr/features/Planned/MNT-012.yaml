@@ -20,6 +20,9 @@ todo_lists:
   - key: T1
     text: "T1: scripts/privacy_scan.py (new): Hit, Patterns, load_patterns, scan_head, scan_history, write_report and main, exactly as in Public signatures and Data formats; a module docstring with the usage line. Depends on —."
     state: NotStarted
+  - key: T2
+    text: "T2: scripts/tests/test_privacy_scan.py (new): classes HeadScan, Patterns, HistoryScan and Report, with the five tests named in the Test plan (R-1 to R-5). Each test builds its repository under tempfile.TemporaryDirectory(…"
+    state: NotStarted
   created_at: 2026-11-16T18:47:54.472774766Z
 definition:
   statement: A scripted privacy scan of each board's content at HEAD and in its history, with the fixes made through normal board writes and one confirmation by the person, for the person who publishes the boards on a public address, so that nothing on the hosted site names a person, account, repository, server or home path, or quotes the person, unless the person has read it and let it stand
@@ -80,4 +83,4 @@ definition:
   affects_docs:
   - notes/privacy-pass-2026-11.md
 created_at: 2026-11-16T18:35:14.154610208Z
-updated_at: 2026-11-16T18:47:54.716939788Z
+updated_at: 2026-11-16T18:47:55.003655918Z

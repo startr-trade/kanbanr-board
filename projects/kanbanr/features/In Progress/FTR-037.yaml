@@ -120,6 +120,9 @@ todo_lists:
     text: "T26: name the item a step creates (names: {basket: new_item}) and refer to it by name in later steps (item: {named: basket}), so Claude's title wording no longer breaks a run; a first-build answer that follows the runbook, not Claude's recommendation; runbooks updated (found by the fifth preview's runs)"
     state: Completed
     changed_at: 2026-11-16T10:08:17.011535926Z
+  - key: T27
+    text: "T27: a request addressed to the person (confirm, tell me, let me know, reply with, choose…) counts as asking without a '?'; setup answers once more while its board is missing and the last message still asks (cb0e610; found when both sixth-preview runs stopped at the charter draft)"
+    state: NotStarted
   created_at: 2026-11-14T18:53:36.685296677Z
 definition:
   statement: A walkthrough that runs itself through `kanbanr walkthrough`, for the maintainer who accepts a release, so that a guide's runs are checked on every release without the person's hours, and the person's own check shrinks to what only a person can judge
@@ -528,4 +531,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-14T18:17:39.097588586Z
-updated_at: 2026-11-16T10:08:17.012451489Z
+updated_at: 2026-11-16T10:14:21.850172628Z

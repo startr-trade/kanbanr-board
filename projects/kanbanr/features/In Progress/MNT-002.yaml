@@ -20,8 +20,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "M1: The move and the build. git mv docs/src docs/guide; docs/book.toml (src = \"guide\", edit-url-template → …/docs/guide/{path}, verified on one built page's \"Suggest an edit\" link); .github/workflows/docs.yml (src = \"…"
-    state: InProgress
-    changed_at: 2026-11-16T19:16:24.974953103Z
+    state: Completed
+    changed_at: 2026-11-16T19:17:24.905734755Z
   - key: T2
     text: "M2: Code paths. include_str! in kanbanr-server/src/routes.rs:27, kanbanr-server/tests/contract.rs:353,360, kanbanr-cli/src/main.rs:12129,12131, kanbanr-core/src/readiness.rs:3168; examples/openapi.rs reference dir; do…"
     state: NotStarted
@@ -214,4 +214,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243298163Z
-updated_at: 2026-11-16T19:16:24.974953103Z
+updated_at: 2026-11-16T19:17:24.905734755Z

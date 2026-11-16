@@ -72,7 +72,7 @@ definition:
     - name: releases::tests::items_stay_held_between_the_tag_and_the_last_stage
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 981eec4faea4
   - id: R-2
     kind: functional
     text: WHEN a release is promoted into a stage after the cut, THE SYSTEM SHALL record the stage with who confirmed it, when and an optional note of what they checked, and SHALL run no action
@@ -237,4 +237,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-06T02:44:22.337350976Z
-updated_at: 2026-11-15T02:47:11.166528099Z
+updated_at: 2026-11-16T19:23:48.390329266Z

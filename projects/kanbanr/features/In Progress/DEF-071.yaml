@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/releases.rs: the reproduction test releases::tests::a_blocked_branch_step_reaches_the_plans_missing_list (R-1), written first. It is expected to pass at 0.7.0. If it fails, the core half is…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T23:57:18.742856297Z
   - key: T2
     text: "T2: releases.rs:"
     state: NotStarted
@@ -154,4 +155,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T19:03:59.206619428Z
-updated_at: 2026-11-16T22:34:56.914222585Z
+updated_at: 2026-11-16T23:57:18.742856297Z

@@ -29,6 +29,9 @@ todo_lists:
   - key: T4
     text: "T4: api/crates/kanbanr-cli/tests/fixtures/walkthrough-ui/index.html: the ask page as in Data formats. Leave the review page byte-for-byte as it is, so a_press_takes_the_decision_through_the_page is unchanged. Then, in per…"
     state: NotStarted
+  - key: T5
+    text: "T5: api/crates/kanbanr-cli/tests/walkthrough.rs: test a_press_list_without_a_browser_is_one_finding (R-6), using runbook_file with a tail step - id: \"2.3\" whose press: is [{page: review, button: Approve, subject: {item: n…"
+    state: NotStarted
   created_at: 2026-11-16T18:47:51.685258058Z
 definition:
   statement: A press step that names several presses made in turn on one rendered page, for the walkthroughs that drive the monitor's ask-first buttons, so that a run can press a button that asks first and then its confirmation or Cancel, and the checks of DEF-034, FTR-038 and FTR-049 can be recorded by a run
@@ -89,4 +92,4 @@ definition:
   affects_docs:
   - design/components/walkthrough.md
 created_at: 2026-11-16T18:35:13.414617925Z
-updated_at: 2026-11-16T18:47:52.740974802Z
+updated_at: 2026-11-16T18:47:53.002095881Z

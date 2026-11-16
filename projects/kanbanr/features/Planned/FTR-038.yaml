@@ -16,5 +16,140 @@ depends_on:
 - DEF-081
 - FTR-046
 todo_lists: []
+definition:
+  statement: A Review page that groups waiting decisions by the decision they need, as tabs with counts, where the person selects items within one group and records that one decision for all of them with one confirmation, for the person clearing a backlog of decisions, so that agreeing stays cheap enough that it is never bypassed
+  goals:
+  - G-5
+  - G-3
+  - G-2
+  zachman:
+    what: The waiting decisions grouped by their action (approve, ratify, each sign-off by name, which release, manual checks, delegations to grant, delegated decisions to keep or undo, proposed ADRs); a group's rows with what each click records; a row's evidence; a group decision that records one verdict per selected item
+    how: reviewgroups::summary / slice / evidence are core read routes, memoised per board revision by DEF-081; the page opens on the counts alone, loads the open group's rows, and loads a row's evidence when it is opened; a group decision goes through the write path as one request, which expands each item into its own verdict route and commits once, as FTR-037's batch confirm does
+    where: api/crates/kanbanr-core/src/reviewgroups.rs (new), review.rs, write.rs, origin.rs, dispatch.rs, openapi.rs; api/crates/kanbanr-server/src/background.rs (warm route); web/src/reviewGroups.ts (new), web/src/pages/ReviewPage.tsx, web/src/pages/review/*.tsx (new), web/src/data/urls.ts, web/src/api.ts, web/src/types.ts
+    when: Whenever the Review page is opened or a group or row in it is opened; whenever the person presses a group's action on a write-enabled monitor
+    who: The person, who takes every decision here; Claude, which prepares records that arrive preselected and is refused the decision itself; the Overview's Needs-you count, which reads the same groups
+    why: "15 and 16 Nov 2026: the page lists every waiting item one by one with its own buttons (76 manual checks, 8 ratifications from one case), so clearing a backlog is many separate clicks, and FTR-037's batch bar groups by what Claude prepared rather than by the person's decision"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the Review page opens, THE SYSTEM SHALL read one summary of the waiting decisions grouped by the decision they need (approve, ratify, each sign-off by name, which release, manual checks, delegations to grant, delegated decisions to keep or undo, proposed ADRs), and SHALL show one tab per non-empty group labelled with its count, opening on the group the URL names, else the largest
+    tests:
+    - name: reviewgroups::tests::waiting_decisions_are_grouped_by_the_decision_they_need
+      kind: unit
+      state: planned
+    - name: review_groups::the_summary_counts_each_group_and_hides_the_empty_ones
+      kind: integration
+      state: planned
+    - name: web::check_review_tabs_carry_counts_and_open_the_largest_group
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL let the person select rows within the open group only, with select-all in the group's header, and SHALL offer one button naming the group's action and the number selected; a row that cannot be decided SHALL be shown disabled with one sentence on what is missing and who provides it, and SHALL not be selectable
+    tests:
+    - name: web::check_review_selection_stays_within_one_group
+      kind: unit
+      state: planned
+    - name: web::check_review_undecidable_row_says_why_and_cannot_be_selected
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN the person presses any group's button on a write-enabled monitor, a prepared batch included, THE SYSTEM SHALL ask first, naming the selected items, and on the second press SHALL record each selected item's own verdict at the revision the page showed, stamped with origin monitor, in one commit, answering for each item what was recorded or why it was not
+    tests:
+    - name: write::tests::a_group_decision_records_one_verdict_per_item_in_one_commit
+      kind: unit
+      state: planned
+    - name: review_groups::a_group_decision_from_the_monitor_records_each_verdict_as_the_person
+      kind: integration
+      state: planned
+    - name: web::check_review_group_action_asks_first_naming_the_items
+      kind: unit
+      state: planned
+    - name: "manual: the grouped Review page lets the person clear a backlog of one decision without reading any item twice"
+      kind: manual
+      state: planned
+  - id: R-4
+    kind: functional
+    text: IF a group decision names items that need different decisions, or Claude sends it, THEN THE SYSTEM SHALL refuse the whole request and change nothing
+    tests:
+    - name: review_groups::a_group_decision_that_mixes_decisions_or_comes_from_claude_is_refused
+      kind: integration
+      state: planned
+    - name: origin::tests::a_group_decision_is_a_verdict_refused_to_claude
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHILE a group holds open records Claude prepared, THE SYSTEM SHALL show each in its decision's row with its fields and sources and SHALL preselect it, the person able to untick any; WHEN the selection is exactly one prepared batch, the button SHALL read Confirm all N, ask first like every group action, and on the second press confirm the batch through FTR-037's batch route in one commit
+    tests:
+    - name: web::check_review_prepared_rows_arrive_selected
+      kind: unit
+      state: planned
+    - name: web::check_review_batch_selection_confirms_the_batch_after_asking
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: THE SYSTEM SHALL keep the open group, the open rows, the filter and the sort in the page's URL, so that /p/<project>/review?group=docs-folded#DEF-066 opens that group with that row open
+    tests:
+    - name: web::check_review_url_names_the_group_and_open_rows
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN a row is opened, THE SYSTEM SHALL read that row's evidence alone (the definition's changes since the last decision, the spec's diff since sign-off, the texts settled, the prepared fields and sources, the diagram check) and show it inside the row, never on another page
+    tests:
+    - name: review_groups::a_rows_evidence_is_read_alone
+      kind: integration
+      state: planned
+    - name: "walkthrough: the Review page opens on the largest group, a row opens to its evidence, and three items are approved with one confirmation"
+      kind: walkthrough
+      state: planned
+  - id: R-8
+    kind: nfr
+    text: WHERE the board holds 400 items, THE SYSTEM SHALL answer the Review summary in under 50 ms and a group's rows in under 150 ms once the board revision is warm
+    iso25010:
+    - Performance efficiency
+    scenario:
+      stimulus: GET /projects/{p}/review/summary and GET /projects/{p}/review/groups/approve
+      environment: a generated board of 400 items under temp_dir, after one warming read at the same revision
+      response: the summary and the slice
+      measure: median of 20 reads under 50 ms (summary) and 150 ms (slice), timed by review_groups::the_summary_and_a_group_slice_meet_their_budgets
+    tests:
+    - name: review_groups::the_summary_and_a_group_slice_meet_their_budgets
+      kind: integration
+      state: planned
+  - id: R-9
+    kind: nfr
+    text: THE Review page SHALL draw each waiting decision as a single-line row 36 px high with its properties as pills, and SHALL keep the open group's header with its selection and action button in view at the top of the group while its rows scroll, because the person chose dense rows over cards (the page measured 17,200 px) and an action bar beside the selection it acts on (decided 16 Nov 2026)
+    iso25010:
+    - Interaction capability
+    scenario:
+      stimulus: A group of 40 waiting decisions, scrolled to its end with some selected
+      environment: A desktop window, either theme
+      response: Rows stay one line each and the action button stays visible
+      measure: Row header uses AccordionRow at --row-h with pills; .review-group-head is position sticky at top 0; checked by web::check_review_rows_are_single_line_and_the_action_bar_is_sticky
+    tests:
+    - name: web::check_review_rows_are_single_line_and_the_action_bar_is_sticky
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: functional
+    text: THE Review page SHALL give every row's header a heading, so the page can be navigated by heading
+    tests:
+    - name: web::check_review_rows_are_headed
+      kind: unit
+      state: planned
+  - id: R-11
+    kind: functional
+    text: THE Review page SHALL keep inside the opened row every action that needs a reason or the person's own observation (rejecting an ADR, Passed or Failed on a manual check with nothing prepared, undoing a delegated decision with a reason), and SHALL offer as group actions only those that need nothing typed, the delegated group offering Keep N and Undo N
+    tests:
+    - name: web::check_review_reasoned_actions_stay_in_the_row
+      kind: unit
+      state: planned
+  affects_docs:
+  - design/data-flow.md
+  - design/overview.md
 created_at: 2026-11-15T15:14:07.757743325Z
-updated_at: 2026-11-16T08:08:43.73234499Z
+updated_at: 2026-11-16T18:30:20.043338104Z

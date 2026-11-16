@@ -13,7 +13,11 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks: []
+  created_at: 2026-11-16T18:29:42.779984111Z
 definition:
   statement: A monitor that meets WCAG 2.1 AA for contrast, text size, keyboard focus, headings and text alternatives, for the person and every reader of a shared or hosted board, so that the pages can be read, navigated by keyboard and screen reader, and recommended without an accessibility caveat
   goals:
@@ -113,4 +117,4 @@ definition:
   affects_docs:
   - design/components/monitor.md
 created_at: 2026-11-16T08:08:07.396205337Z
-updated_at: 2026-11-16T18:29:42.254826812Z
+updated_at: 2026-11-16T18:29:42.779986654Z

@@ -13,7 +13,11 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks: []
+  created_at: 2026-11-16T18:29:24.319149962Z
 definition:
   statement: A recorded confirmation that an item changes no docs, and a docs warning given before the move rather than after it, for Claude and the person working an item through a stage that asks for docs_updated, so that a doc-free item is confirmed once and no stage is entered with the question unasked
   goals:
@@ -84,4 +88,4 @@ definition:
       kind: unit
       state: planned
 created_at: 2026-11-16T02:29:27.263233334Z
-updated_at: 2026-11-16T18:29:23.762910143Z
+updated_at: 2026-11-16T18:29:24.319152661Z

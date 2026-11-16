@@ -64,12 +64,14 @@ steps:
   - id: "2.1"
     say: "Start a two-week sprint for the saved basket. Put it in, for release 0.1.0."
     expect: {board: {sprint: active}}
-    names: {basket: {new_item: {title_matches: "\\bbasket\\b"}}}
     answers:
     - {match: "what would you like to (build|scope)|what (do you want|should (i|we)) (to )?(build|built|scope)|(build|scope) first|\\bfirst item\\b", pick: "A shopper opens their basket on our shop's web page, leaves, and comes back the next day to find what they chose still there."}
   - id: "2.2"
     say: "A shopper opens their basket on our shop's web page, leaves, and comes back the next day to find what they chose still there. Take it to Design."
-    expect: {board: {item: {named: basket}}}
+    expect: {board: {item: {title_matches: "\\bshoppers?\\b|\\bsaved basket\\b"}}}
+    # Bound here, once the item exists wherever Claude filed it: setup may already have made it,
+    # and the agile run of 16 Nov bound a chore titled "…for the basket program" by new_item.
+    names: {basket: {title_matches: "\\bshoppers?\\b|\\bsaved basket\\b"}}
   - id: "2.3"
     say: "Add a manual test to the saved basket: open the basket page, add an item, close the browser, reopen the page, and the item is still there."
   # 3 One item, stage by stage
@@ -237,6 +239,7 @@ steps:
   - id: "7.3"
     push: {repo: board, refspec: "{board_branch}"}
 ```
+
 
 
 

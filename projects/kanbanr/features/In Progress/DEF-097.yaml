@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/coderepo.rs check_ignored; claude.rs gitignore_covers over it, with its doc comment. Test claude::tests::gitignore_covers_asks_git_for_every_pattern_form (R-1), and the existing a_rule_is_a…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T22:56:22.050311478Z
   - key: T2
     text: "T2: Changelog: CHANGELOG.md Fixed: \"kanbanr claude permissions no longer warns that .claude/settings.local.json is not ignored when a root-anchored or glob .gitignore line ignores it: it asks git (DEF-097).\"; tools/docs/s…"
     state: NotStarted
@@ -145,4 +146,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T17:22:22.255882059Z
-updated_at: 2026-11-16T22:56:05.274810217Z
+updated_at: 2026-11-16T22:56:22.050311478Z

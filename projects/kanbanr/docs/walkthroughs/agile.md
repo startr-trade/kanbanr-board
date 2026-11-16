@@ -68,10 +68,13 @@ steps:
     - {match: "what would you like to (build|scope)|what (do you want|should (i|we)) (to )?(build|built|scope)|(build|scope) first|\\bfirst item\\b", pick: "A shopper opens their basket on our shop's web page, leaves, and comes back the next day to find what they chose still there."}
   - id: "2.2"
     say: "A shopper opens their basket on our shop's web page, leaves, and comes back the next day to find what they chose still there. Take it to Design."
-    expect: {board: {item: {title_matches: "\\bshoppers?\\b|\\bsaved basket\\b"}}}
+    expect: {board: {item: {title_matches: "\\bshoppers?\\b|\\bsaved basket\\b"}}, talk: {asked: "style|styling|look|feel|screen"}}
     # Bound here, once the item exists wherever Claude filed it: setup may already have made it,
     # and the agile run of 16 Nov bound a chore titled "…for the basket program" by new_item.
     names: {basket: {title_matches: "\\bshoppers?\\b|\\bsaved basket\\b"}}
+    # Claude asks how the page should look when it first scopes the screen, here (run of 16 Nov);
+    # a span of steps for this check is DEF-087.
+    check: MT-6
   - id: "2.3"
     say: "Add a manual test to the saved basket: open the basket page, add an item, close the browser, reopen the page, and the item is still there."
   # 3 One item, stage by stage
@@ -80,8 +83,6 @@ steps:
     offer: {page: review, button: Approve, subject: {item: {named: basket}}}
   - id: "3.2"
     say: "Build the basket page."
-    expect: {talk: {asked: "style|styling|look|feel|screen"}}
-    check: MT-6
   - id: "3.3"
     say: "Move the saved basket on to Develop: write the design and its task list, and name a test for each requirement."
   - id: "3.4"

@@ -1,8 +1,9 @@
 ---
 id: ADR-0031
-status: proposed
+status: accepted
 date: 2026-11-16
-deciders: []
+deciders:
+- Venkatraman B
 affects:
 - FTR-062
 - FTR-061
@@ -14,6 +15,8 @@ zachman:
 - where
 - how
 layer: physical
+decided: 2026-11-16
+decided_origin: monitor
 ---
 
 # kanbanr co-ordinates builds on one machine; build state stays off the board

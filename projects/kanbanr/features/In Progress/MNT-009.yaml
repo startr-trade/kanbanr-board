@@ -87,7 +87,8 @@ definition:
       checked_rev: 0f566b8
     - name: local_mode::adr_new_refuses_an_unknown_zachman_column
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 0f566b8
   - id: R-4
     kind: functional
     text: THE SYSTEM SHALL read an ADR's Zachman columns, quality tags and layer in their canonical form whatever their case in the file, keeping a value it does not know as written
@@ -199,4 +200,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:10.320667042Z
-updated_at: 2026-11-16T20:58:34.930401426Z
+updated_at: 2026-11-16T20:58:35.881503643Z

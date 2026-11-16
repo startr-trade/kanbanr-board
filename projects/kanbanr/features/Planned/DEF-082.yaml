@@ -14,5 +14,103 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A monitor that meets WCAG 2.1 AA for contrast, text size, keyboard focus, headings and text alternatives, for the person and every reader of a shared or hosted board, so that the pages can be read, navigated by keyboard and screen reader, and recommended without an accessibility caveat
+  goals:
+  - G-5
+  - G-0
+  zachman:
+    what: Colour token values with at least 4.5:1 contrast for every text pair in both themes, a 13 px minimum text size, a visible focus ring on every control, one h1 per page with markdown headings demoted below it, headings on cards and rows, and text for the live dot, icons and inputs
+    how: "Change token values in web/src/ui/tokens.css; replace every font-size with the type-scale tokens; drop outline: none; demote markdown headings in page context; add headings and labels in the shared components and pages; four web checks that fail the build when any of these regress"
+    where: web/src/ui/tokens.css, web/src/ui/contrast.ts (new), web/src/styles.css, web/src/markdownHtml.ts, web/src/components/Markdown.tsx, web/src/components/bits.tsx, web/src/data/live.ts (connection state), web/src/pages/{FeaturePage,BoardPage,DocPage,DocsPage,HomePage}.tsx, web/scripts/check-a11y-*.mjs
+    when: On every page in both themes; the checks run in make ci and CI on every change to the web
+    who: The person; a reviewer reading a hosted read-only board; anyone using a keyboard or a screen reader
+    why: "The UI audit (16 Nov 2026): --todo contrast 3.1 light and 3.8 dark, white on the dark accent 3.2, 11-12 px text throughout, inputs with outline: none, Review's cards without headings and two h1s on the Feature page"
+  requirements:
+  - id: R-1
+    kind: nfr
+    text: THE monitor SHALL give every declared text and background token pair a contrast ratio of at least 4.5:1, and every control boundary and focus ring at least 3:1, in both the light and the dark theme
+    iso25010:
+    - Interaction capability
+    scenario:
+      stimulus: Any text drawn with a token colour on a token surface
+      environment: Light and dark theme
+      response: The text is readable at WCAG 2.1 AA (1.4.3, 1.4.11)
+      measure: Every pair in web/src/ui/contrast.ts at ≥ 4.5 (text) or ≥ 3 (non-text), computed from tokens.css by web::check_contrast_pairs
+    tests:
+    - name: web::check_contrast_pairs
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE monitor SHALL draw no text smaller than 13 px, and SHALL size text only with the type-scale tokens
+    tests:
+    - name: web::check_min_font_size
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN an interactive element (link, button, input, select, textarea, summary, tab or any element with a tabindex) receives keyboard focus, THE monitor SHALL show a visible focus ring
+    tests:
+    - name: web::check_focus_visible
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: THE monitor SHALL give every page exactly one h1, and SHALL render headings inside a rendered spec, doc or charter text one level below the page's own
+    tests:
+    - name: web::check_markdown_demotes_headings_below_the_page_title
+      kind: unit
+      state: planned
+    - name: web::check_one_h1_per_page
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: THE monitor SHALL give every card, board column and row header a heading, so a page can be navigated by heading
+    tests:
+    - name: web::check_cards_and_rows_have_headings
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: THE monitor SHALL state in text what the live dot, icon glyphs and every form input mean, and SHALL hide decorative emoji from screen readers
+    tests:
+    - name: web::check_text_alternatives_for_dot_icons_and_inputs
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN a page of the monitor is opened in either theme, THE monitor SHALL have one h1, no text under 13 px, no text pair under 4.5:1 and a visible focus ring on the first control, as measured in the browser
+    tests:
+    - name: "walkthrough: every monitor page has one h1, no text under 13 px, no failing contrast and a visible focus ring, in both themes"
+      kind: walkthrough
+      state: planned
+    - name: "manual: the corrected colours and sizes still read as intended in both themes"
+      kind: manual
+      state: planned
+  - id: R-8
+    kind: nfr
+    text: "THE monitor SHALL draw subtle text in #616b78 (light) and #959daa (dark), dark-theme filled accent controls as #0f1115 text on #5b8cff, and light warnings and successes in #875f00 and #177233, because the person chose the computed values that pass 4.5:1 on every surface while keeping the third grey step and one dark accent colour (decided 16 Nov 2026)"
+    iso25010:
+    - Interaction capability
+    scenario:
+      stimulus: Subtle text, a filled control in the dark theme, a warning or success in the light theme
+      environment: Light and dark theme
+      response: The chosen colour is drawn
+      measure: tokens.css holds the chosen values; checked by web::check_contrast_fixes_are_the_chosen_values
+    tests:
+    - name: web::check_contrast_fixes_are_the_chosen_values
+      kind: unit
+      state: planned
+  - id: R-9
+    kind: functional
+    text: WHILE the monitor's live event stream is connected, THE monitor SHALL write 'Live' beside the live dot, and WHILE it is reconnecting, SHALL write 'Reconnecting…' with the dot greyed
+    tests:
+    - name: web::check_live_dot_says_live_or_reconnecting
+      kind: unit
+      state: planned
+  affects_docs:
+  - design/components/monitor.md
 created_at: 2026-11-16T08:08:07.396205337Z
-updated_at: 2026-11-16T08:08:19.881337606Z
+updated_at: 2026-11-16T18:29:41.919635764Z

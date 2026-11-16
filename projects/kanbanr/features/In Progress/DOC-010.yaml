@@ -130,9 +130,43 @@ definition:
     spec_rev: 4a4949ebe4ea88d8
     status: Planned
     origin: monitor
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-16T11:18:16.71507723Z
+    rev: b52946fbc5d1e288
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: eb42f0fad78c63a0
+      requirements/R-1/tests/ProcessTests.every_guide_states_the_chore_path_its_preset_has: c613d4127cf3d892
+      requirements/R-1/tests/ProcessTests.the_agile_chore_merges_at_review_after_docs_folded: 86370e23c0760418
+      requirements/R-2: 848acd42e93f6245
+      requirements/R-2/tests/ProcessTests.every_sprint_guide_says_a_manual_check_comes_before_docs_folded: b453b94f629662d8
+      requirements/R-3: 9f8bfc9d4b48bd75
+      requirements/R-3/tests/ProcessTests.every_sprint_guide_says_a_granted_delegation_waits_for_the_mode: c535043cb913fc61
+      statement: ddfed458be0c3ac8
+      zachman/how: 8179957e7ff3b7ea
+      zachman/what: e1f0b0c4599f8b09
+      zachman/when: 7e0832d3c85f21ec
+      zachman/where: 937c8852b2844c3a
+      zachman/who: f74b43c851bee017
+      zachman/why: 5df0e9a902683cc4
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: item:DOC-009
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-16T11:13:54.249464555Z
+      rev: bf6c5613d889cd5ffc72623dad527e0e893c527d
+      text_changed_at: 2026-11-15T12:19:55+05:30
+      why: DOC-009 recommends agile first and says a patch starts at candidate; DOC-010 changes the agile chore path and adds the docs-folded and delegation-mode sentences, contradicting neither
+      prepared: 20261116T111354Z-text-check
+    branch_heads:
+      feat/DOC-010-the-agile-guide-says-chores-skip-review: e2690ebb43fce42d5cc3baeb0f8fecbbdbd59443
 history:
 - at: 2026-11-16T11:10:07.606954924Z
   from: Planned
   to: In Progress
 created_at: 2026-11-16T10:47:11.574225385Z
-updated_at: 2026-11-16T11:13:39.421587596Z
+updated_at: 2026-11-16T11:18:16.715723088Z

@@ -16,7 +16,10 @@ depends_on: []
 todo_lists:
 - code: TL-001
   description: Build (from the Design's implementation tasks)
-  tasks: []
+  tasks:
+  - key: T1
+    text: "T1: api/crates/kanbanr-core/src/shellwrap.rs (new, in lib.rs): command_start, CONDENSING, simple_words and shell_words (moved from main.rs, behaviour identical), condensing_wrapper. Test shellwrap::tests::known_wrappers_a…"
+    state: NotStarted
   created_at: 2026-11-16T18:31:06.010288823Z
 definition:
   statement: kanbanr's guarantees kept when other tools register the same git and Claude Code hooks, a wrapper rewrites the command, or a hook manager owns core.hooksPath, for the developer whose machine runs other skills, plugins and hook managers beside kanbanr, so that no kanbanr rule silently stops holding because kanbanr is not the only hook
@@ -131,4 +134,4 @@ definition:
   - design/data-flow.md
   - design/overview.md
 created_at: 2026-11-16T15:27:47.964505745Z
-updated_at: 2026-11-16T18:31:06.010292057Z
+updated_at: 2026-11-16T18:31:06.295233012Z

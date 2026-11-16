@@ -14,5 +14,120 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A planning decision the person records from a monitor page (plan these items into a sprint, move them to a release, take them out), kept on the board as the person's, shown as pending until Claude carries it out with the CLI or declines it with a reason and the nearest valid move, for the person planning from the pages, so that planning is decided by the person, written by the CLI alone, and never lost between sessions
+  goals:
+  - G-3
+  - G-1
+  - G-5
+  - G-0
+  zachman:
+    what: "A planning decision record (PD-n: items, a sprint or release target or none, the person, origin monitor, when) and its outcome (carried, naming the plan change, or declined, with its reason and nearest valid move); the pending list; the assessment Claude reads before acting"
+    how: Each decision and each outcome is a file of its own under planning/, written once and never rewritten (as prepared records are); the monitor posts the decision through the write path as the person's; sprint plan, sprint unplan and release plan take --decision PD-n and record the outcome in the same commit as the change; planning decline records a decline; Claude is refused the decision itself; kanbanr board lists pending decisions so a session recovers them
+    where: api/crates/kanbanr-core/src/planning.rs (new), origin.rs, dispatch.rs, write.rs, openapi.rs, sprints.rs and releases.rs (the --decision hook), planview.rs (pending on rows); api/crates/kanbanr-cli/src/main.rs (planning list|show|check|decline, --decision, board); web/src/planning.ts (new), web/src/components/PlanningAction.tsx (new), web/src/pages/PlanPage.tsx, web/src/pages/plan/RowItems.tsx, web/src/pages/releases/ReleaseBody.tsx; attention.rs (one line); kanbanr-server watcher.rs (the planning tag); skill/kanbanr/SKILL.md; a new proposed ADR
+    when: Whenever the person presses a planning action, or drops an item on a sprint or release on the Plan timeline, on a write-enabled monitor; at each of Claude's turns and at session start, when pending decisions are read
+    who: The person, who decides the plan on the pages; Claude, which checks each decision and carries it out or declines it, and is refused recording one
+    why: "16 Nov 2026: the person wants to plan items from the pages and to be convinced before recommending kanbanr; the monitor's write path is reserved for the person's verdicts and the CLI is the single writer of plan state, so the page records the decision and Claude carries it out (option B, decided by the person)"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the person chooses a planning action on a write-enabled monitor page (plan into a sprint, move to a release, take out of a sprint), THE SYSTEM SHALL ask first naming the items and the target, and on the second press SHALL record one planning decision as the person's, stamped with origin monitor, in one commit, changing no plan state
+    tests:
+    - name: planning::tests::a_planning_decision_is_kept_as_a_file_and_changes_no_plan
+      kind: unit
+      state: planned
+    - name: planning::a_planning_decision_from_the_monitor_is_recorded_as_the_person_in_one_commit
+      kind: integration
+      state: planned
+    - name: web::check_planning_action_asks_first_and_posts_one_decision
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: IF Claude records a planning decision, by the route or by the CLI, THEN THE SYSTEM SHALL refuse it, as it refuses Claude a verdict
+    tests:
+    - name: origin::tests::a_planning_decision_is_refused_to_claude
+      kind: unit
+      state: planned
+    - name: planning::claude_cannot_record_a_planning_decision
+      kind: integration
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHILE a planning decision has no outcome, THE SYSTEM SHALL show it as pending on its target's row and on each item's row on the Plan page, list it in the Overview's Needs-you drawer without counting it in the badge, and list it in kanbanr board and kanbanr planning list, so that a new session recovers it
+    tests:
+    - name: planning::tests::pending_lists_decisions_with_no_outcome
+      kind: unit
+      state: planned
+    - name: local_mode::board_lists_pending_planning_decisions
+      kind: integration
+      state: planned
+    - name: web::check_plan_rows_show_pending_planning_decisions
+      kind: unit
+      state: planned
+    - name: attention::tests::pending_planning_decisions_are_listed_but_not_counted
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN kanbanr sprint plan, sprint unplan or release plan runs with --decision PD-n, THE SYSTEM SHALL make the plan change and record the decision as carried out, naming the change, in the same commit, and SHALL refuse and change nothing when the command's items or target differ from the decision's or the decision is not pending
+    tests:
+    - name: planning::tests::carrying_out_records_the_outcome_with_the_change
+      kind: unit
+      state: planned
+    - name: local_mode::sprint_plan_with_a_decision_carries_it_out
+      kind: integration
+      state: planned
+    - name: local_mode::a_plan_command_that_does_not_match_its_decision_is_refused
+      kind: integration
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN Claude runs kanbanr planning decline PD-n with a reason and optionally the nearest valid move, THE SYSTEM SHALL record the decline, and the page SHALL show the reason and offer the nearest move as a new request in one press
+    tests:
+    - name: planning::tests::a_decline_keeps_its_reason_and_nearest_move
+      kind: unit
+      state: planned
+    - name: web::check_a_declined_planning_decision_offers_the_nearest_move
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN kanbanr planning check PD-n runs, THE SYSTEM SHALL report, changing nothing, whether the target's scope is frozen (a release at a stage or shipped, a closed sprint), which dependencies of the items would be planned later than them, whether an item is finished, whether the dates hold, and the nearest valid move
+    tests:
+    - name: planning::tests::assess_names_frozen_scope_dependencies_and_dates
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN the person drags an item onto a sprint or release row on the Plan timeline, THE SYSTEM SHALL open the same ask-first request for that item and target and SHALL move nothing by itself
+    tests:
+    - name: web::check_plan_drag_drafts_a_request_and_moves_nothing
+      kind: unit
+      state: planned
+  - id: R-8
+    kind: functional
+    text: THE SYSTEM SHALL tell Claude, in its skill, to read pending planning decisions at session start and each turn, check each, carry it out with --decision or decline it with a reason and the nearest move, and never record one itself
+    tests:
+    - name: skill::tests::skill_says_claude_carries_out_planning_decisions_and_never_records_one
+      kind: unit
+      state: planned
+    - name: "walkthrough: a planning decision made on the Plan page shows pending, then lands when Claude carries it out, and a declined one shows its reason"
+      kind: walkthrough
+      state: planned
+    - name: "manual: planning from the pages is convincing enough to recommend kanbanr to others"
+      kind: manual
+      state: planned
+  - id: R-9
+    kind: functional
+    text: WHEN the person, not Claude, runs kanbanr sprint plan, sprint unplan or release plan with --decision PD-n, THE SYSTEM SHALL carry the decision out as it does for Claude, recording the person as by and the terminal as origin
+    tests:
+    - name: local_mode::the_person_may_carry_out_their_own_planning_decision
+      kind: integration
+      state: planned
+  affects_docs:
+  - design/data-model.md
+  - design/data-flow.md
+  - decisions/0016-verdicts-are-taken-on-the-monitor-never.md
 created_at: 2026-11-16T08:08:08.488993913Z
-updated_at: 2026-11-16T08:08:21.917436344Z
+updated_at: 2026-11-16T18:30:48.487308862Z

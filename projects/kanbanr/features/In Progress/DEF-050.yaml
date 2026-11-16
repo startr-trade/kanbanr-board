@@ -63,6 +63,9 @@ todo_lists:
   - key: T12
     text: "At the v0.7.0 merge: CHANGELOG entries that item branches carry under ## [0.6.1] (left by catch-up merges after v0.6.1) go back under [Unreleased]; [0.6.1] holds only DEF-067. Check after every item merge into release/v0.7.0"
     state: NotStarted
+  - key: T13
+    text: "T0b: DEF-051's branch merged into DEF-050's (16 Nov) so T10's agent_branch field compiles on DEF-050's own branch before the v0.7.0 merge"
+    state: NotStarted
   created_at: 2026-11-13T15:10:12.780701752Z
 definition:
   statement: Flags that only a recorded check settles, and edits to flagged texts that the Review page shows, for the person signing docs-folded, so that a sign-off never rests on text changed only to pass
@@ -186,4 +189,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-13T14:58:04.388126076Z
-updated_at: 2026-11-16T08:14:34.861855097Z
+updated_at: 2026-11-16T13:02:52.488863274Z

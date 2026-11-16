@@ -122,8 +122,53 @@ definition:
     - name: test_ci_local.WorkflowsAreClassified.test_ci_local_every_step_is_classified_and_every_vars_value_has_a_local_stand_in
       kind: integration
       state: planned
+  approval:
+    by: Claude
+    at: 2026-11-16T18:34:38.537264609Z
+    rev: 48e267f3d92cdfcd
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: c529c75c8bb337c5
+      requirements/R-1/tests/test_ci_local.TestScript.test_cargo_test_runs_when_nextest_is_absent: 995c736d5ff9fa96
+      requirements/R-1/tests/test_ci_local.TestScript.test_doctests_run_after_a_failed_nextest_run_and_the_script_fails: ae71fc77d6a76c78
+      requirements/R-1/tests/test_ci_local.TestScript.test_nextest_runs_when_it_answers_and_doctests_follow: 5f31fab4574bd9a1
+      requirements/R-1/tests/test_pipeline_practices.Tests.test_ci_make_test_and_make_ci_run_the_one_test_script: efb2b876955a8277
+      requirements/R-2: ee4da506ebe55de6
+      requirements/R-2/tests/test_ci_local.TestScript.test_the_runner_can_be_chosen: fa0b55e3bf239604
+      requirements/R-3: bfce3637686e9bd2
+      requirements/R-3/tests/test_ci_local.TestScript.test_the_ignored_suite_runs_through_the_script_both_ways: 55eac7c62e9246b7
+      requirements/R-4: c4c72c539ed65dde
+      requirements/R-4/tests/test_check_junit.JunitReport.test_a_report_missing_a_time_or_with_no_test_fails: 4ab19a228e1cbab9
+      requirements/R-4/tests/test_check_junit.JunitReport.test_a_report_with_a_time_on_every_test_passes: 846737099c44014e
+      requirements/R-4/tests/test_pipeline_practices.Tests.test_nextest_config_writes_junit_names_slow_tests_and_never_fails_fast: 0a0b201610d05e22
+      requirements/R-5: 9c86812907518ec3
+      requirements/R-5/tests/test_pipeline_practices.Tests.test_ci_installs_a_pinned_nextest_checks_and_uploads_each_systems_junit_report: 7a9280bbdb4fa61d
+      requirements/R-6: 5817a39703a122a5
+      requirements/R-6/tests/test_ci_local.KeptRuns.test_a_run_without_a_report_says_so_in_its_folder: b1b73ab753dccce4
+      requirements/R-6/tests/test_ci_local.KeptRuns.test_the_test_steps_output_and_report_are_kept_per_run: 6902d36a531c3f88
+      requirements/R-7: 60f8c7c1830ce4f3
+      "requirements/R-7/tests/project::tests::every_test_process_runs_inside_the_board_fence": f42418b1eb610bf8
+      requirements/R-7/tests/test_ci_local.WorkflowsAreClassified.test_ci_local_every_step_is_classified_and_every_vars_value_has_a_local_stand_in: 42570ba5259d6ec1
+      statement: 82c76e96b164f309
+      zachman/how: c53ca911469d6080
+      zachman/what: 7278915bc2fed409
+      zachman/when: 2e16f5af214017f4
+      zachman/where: 342a706fec3cda37
+      zachman/who: 71282a3e4f47c844
+      zachman/why: 37c63db8b0e86dcd
+    origin: delegated
+    delegation: DLG-001
+  approvals:
+  - at: 2026-11-16T18:34:38.537264609Z
+    by: Claude
+    verdict: approved
+    rev: 48e267f3d92cdfcd
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/pipeline.md
   - design/overview.md
 created_at: 2026-11-16T15:14:49.460413492Z
-updated_at: 2026-11-16T18:31:17.508490814Z
+updated_at: 2026-11-16T18:34:38.537264609Z

@@ -14,8 +14,43 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A docs-built check that reads what an item's branch changed from the point it left its line, merged or not, for the person giving the docs-folded sign-off, so that merging an item into its release never makes its finished docs read as not built
+  goals:
+  - G-2
+  - G-5
+  - G-6
+  zachman:
+    what: "The repository docs an item's branch changed: diffed from its fork point, not from the line's tip"
+    how: "coderepo::changed_since_fork: for a branch not in the line, the three-dot diff as today; for a branch the line already contains, the diff from the merge base of the branch and the line as it stood before the merge commit that brought it in"
+    where: kanbanr-core coderepo.rs (changed_since_fork), docsbuilt.rs (repository_unbuilt)
+    when: "Every docs-built read: kanbanr check, the Review page, Promote to main's carry-over list, the docs-folded sign-off's hold"
+    who: The person, who gives docs-folded; Claude, who reads kanbanr check
+    why: "16 Nov 2026, v0.7.0: after the 27 merges DEF-057's six changed docs read as not changed against release/v0.7.0, and docs-folded could no longer be given"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN an item's branch is already merged into its line, THE SYSTEM SHALL judge its repository docs by what the branch changed since it left the line, as it did before the merge
+    tests:
+    - name: coderepo::tests::changed_since_fork_reads_a_merged_branch_from_its_fork_point
+      kind: unit
+      state: red
+    - name: docsbuilt::tests::a_branch_merged_into_its_release_still_reads_its_changed_docs_as_built
+      kind: unit
+      state: red
+    violates: DEF-033/R-2
+  - id: R-2
+    kind: functional
+    text: WHEN an item's branch changed none of its repository docs, merged or not, THE SYSTEM SHALL still read those docs as not built
+    tests:
+    - name: docsbuilt::tests::a_merged_branch_that_changed_nothing_still_reads_as_not_built
+      kind: unit
+      state: planned
+    - name: coderepo::tests::changed_files_lists_what_a_branch_changed_since_the_merge_base
+      kind: unit
+      state: green
 defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T13:09:24.98666713Z
-updated_at: 2026-11-16T17:12:11.00687402Z
+updated_at: 2026-11-16T18:29:58.420911693Z

@@ -20,6 +20,9 @@ todo_lists:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/releaseprep.rs: relative_link. Test releaseprep::tests::a_relative_link_reaches_the_parents_notes (R-1). Depends on —. [haiku] Wave 2 (S3, merge 7); predecessor items: after DEF-088 (releas…"
     state: NotStarted
+  - key: T2
+    text: "T2: api/crates/kanbanr-core/src/releases.rs: the new notes signature and parent line, with the \"Included from\" block removed; ship_release and work_prepare pass parent_link and released (crate::gantt::fmt_date(crate::spri…"
+    state: NotStarted
   created_at: 2026-11-16T18:29:31.974579199Z
 definition:
   statement: Patch release notes that list only the patch's own items and say in one line that it holds everything in its parent, drafted again when its fix merges, for anyone reading a release's notes, so that a patch never reads as if it shipped every item of the release it patches
@@ -78,4 +81,4 @@ definition:
       kind: unit
       state: red
 created_at: 2026-11-16T05:54:56.381247291Z
-updated_at: 2026-11-16T18:29:32.273815775Z
+updated_at: 2026-11-16T18:29:32.52528594Z

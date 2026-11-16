@@ -160,7 +160,46 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:34:10.424708729Z
+    rev: 487717f105971163
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 5a3246b2218353a4
+      "requirements/R-1/tests/web::check_nav_hides_releases_without_cadence_and_empty_areas": 767221b1044c8208
+      "requirements/R-1/tests/web::check_nav_lists_every_page_route_once": ff5abbf397d8d7d7
+      requirements/R-2: c6dc8099a580c442
+      "requirements/R-2/tests/web::check_nav_marks_the_active_area": 5ccf4f11b1db46ed
+      requirements/R-3: 9653c9ed0bfb0ab5
+      "requirements/R-3/tests/web::check_nav_menus_are_disclosure_buttons": e24ca56084584f17
+      "requirements/R-3/tests/web::check_nav_menus_open_one_at_a_time_and_close_on_escape": 3c4ffa10479b4acb
+      requirements/R-4: 080bea41e504cccd
+      "requirements/R-4/tests/walkthrough: at 390 px every project page is reachable from the menu and nothing in the top bar is clipped": 065a940c2c669869
+      "requirements/R-4/tests/web::check_nav_collapses_behind_one_button_at_the_narrow_breakpoint": fe8cd8c816651daf
+      requirements/R-5: aedbd519c54d0f49
+      "requirements/R-5/tests/manual: the six areas and their pages are where the person expects to find them": 43f56d06d7c8a96e
+      "requirements/R-5/tests/web::check_shell_links_are_not_duplicated": 733b04f6a7e62dcb
+      requirements/R-6: 019841df202e5cb2
+      "requirements/R-6/tests/web::check_nav_areas_with_several_pages_are_menu_buttons": 915ff9e8aa21261c
+      requirements/R-7: 22a80085b7f09fc1
+      "requirements/R-7/tests/web::check_nav_puts_review_second_under_work": 691c584a9c9feed9
+      requirements/R-8: 770a914b75c8516e
+      "requirements/R-8/tests/web::check_nav_renders_a_one_page_area_as_a_link_named_for_the_area": 50b76a99c6a61ac6
+      statement: 7cad55eec6ed3fa0
+      zachman/how: 0fe43072c80438fd
+      zachman/what: 8a818bf3299b52e3
+      zachman/when: f8939c05a3984e49
+      zachman/where: dc46dcfe22e24224
+      zachman/who: 2c1fabbab5da84c5
+      zachman/why: 75b75cc8bbc7bf7e
+    spec_rev: 88c800b7c03c45bc
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/components/monitor.md
 created_at: 2026-11-16T08:08:07.758615243Z
-updated_at: 2026-11-16T18:34:09.561660076Z
+updated_at: 2026-11-16T18:34:10.424708729Z

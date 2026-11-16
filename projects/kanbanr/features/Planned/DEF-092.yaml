@@ -14,8 +14,57 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A default-branch exception for a CLAUDE.md change confined to any tool's generated block, marked `<!-- <name>:begin …-->` … `<!-- <name>:end -->`, for a project tracked by kanbanr that also uses katalogr or another tool keeping a block there, so that the other tool's refresh can be committed on main and the checkout does not stay dirty
+  goals:
+  - G-5
+  - G-0
+  zachman:
+    what: the author's part of a CLAUDE.md (`claude::outside_blocks`), `block_only_change`, the block refresh fact the guard and the git hooks read, the refusal's block hint
+    how: every well-formed generated block (a line `<!-- <name>:begin` up to `-->`, through the next line `<!-- <name>:end -->` with the same name) is set aside before the before and after texts are compared; the author's text outside every block must be unchanged
+    where: api/crates/kanbanr-core/src/claude.rs, coderepo.rs (claude_block_refresh, unchanged in shape), scm.rs (block_hint and docs); kanbanr-cli tests/local_mode.rs; skill/kanbanr/SKILL.md
+    when: "at every commit of CLAUDE.md on the default branch: the Claude Code guard, pre-commit and commit-msg"
+    who: the developer and Claude committing a tool's CLAUDE.md refresh; katalogr, whose sync writes its block
+    why: DEF-083's exception compared only text outside kanbanr's markers, so `katalogr claude sync` on main left CLAUDE.md modified and Promote to main then refused the dirty checkout
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN CLAUDE.md is committed on the default branch with a `[no-ref]` reason and only CLAUDE.md staged, and its text differs from HEAD's only inside generated blocks (each a line starting `<!-- <name>:begin` and ending `-->`, through the next line `<!-- <name>:end -->` with the same name), THE SYSTEM SHALL let the commit through the guard, pre-commit and commit-msg, whatever tool's name the blocks carry
+    tests:
+    - name: claude::tests::a_change_confined_to_any_generated_block_is_a_block_only_change
+      kind: unit
+      state: red
+    - name: coderepo::tests::a_katalogr_block_refresh_is_read_from_the_index_and_the_tree
+      kind: unit
+      state: red
+    - name: local_mode::a_katalogr_block_refresh_commits_on_main_and_an_author_edit_does_not
+      kind: integration
+      state: red
+    violates: DEF-083/R-1
+  - id: R-2
+    kind: functional
+    text: IF a CLAUDE.md change also alters text outside every generated block, or a marker is unclosed, mismatched or only a prefix of the form (`<!-- katalogr:beginning -->`), THEN THE SYSTEM SHALL treat the change as the author's and refuse it on the default branch as before
+    tests:
+    - name: claude::tests::a_generated_block_is_read_by_its_whole_markers
+      kind: unit
+      state: red
+    - name: local_mode::a_katalogr_block_refresh_commits_on_main_and_an_author_edit_does_not
+      kind: integration
+      state: red
+    - name: claude::tests::a_block_only_change_leaves_the_authors_text_alone
+      kind: unit
+      state: green
+  - id: R-3
+    kind: functional
+    text: "THE SYSTEM SHALL recognise a generated block by the shared marker form alone, with no list of tool names, and SHALL document in design/data-flow.md that a change wrapped in a block passes as a refresh (the person's choice, 16 Nov 2026: the rule is about the reference, not the content)"
+    tests:
+    - name: claude::tests::a_change_confined_to_any_generated_block_is_a_block_only_change
+      kind: unit
+      state: red
+  affects_docs:
+  - design/data-flow.md
 defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T15:09:51.255695264Z
-updated_at: 2026-11-16T17:12:11.147582922Z
+updated_at: 2026-11-16T18:30:00.308519085Z

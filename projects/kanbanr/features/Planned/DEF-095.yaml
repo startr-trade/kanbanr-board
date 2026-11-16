@@ -151,8 +151,46 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:33:31.715936295Z
+    rev: 1af35c6e9c3e331a
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: c997dd4e61a26a52
+      "requirements/R-1/tests/local_mode::prepare_gate_warns_when_no_stage_asks_for_it": 30cdacee7d13c42e
+      "requirements/R-1/tests/prepared::tests::preparing_a_gate_no_stage_asks_for_warns_and_names_the_stages": cb8d3b3c3235ca7c
+      "requirements/R-1/tests/releasegates::tests::a_stage_gate_from_the_baseline_counts_as_asking_for_the_gate": a9cb706cf515b428
+      "requirements/R-1/tests/releasegates::tests::stages_asking_a_gate_follow_gate_passed_and_tag_passed": c42f8be820c5b5a3
+      requirements/R-2: cd9b3061775cf2ea
+      "requirements/R-2/tests/prepared::tests::a_gate_result_is_listed_with_its_release_and_the_stages_that_ask_for_it": 331c836151b197a1
+      "requirements/R-2/tests/walkthrough: a gate result prepared for a gate no stage asks for appears in the release's Prepared, not required panel and is confirmed there": d2ce1993ef1c8416
+      "requirements/R-2/tests/web::check_releases_page_lists_prepared_records_no_form_shows": bf3f2b60c7cc6f2f
+      requirements/R-3: d389f3dd0a07313e
+      "requirements/R-3/tests/prepared::tests::a_gate_result_for_a_commit_the_branch_moved_past_reads_as_stale": 6c12fed058b02e61
+      "requirements/R-3/tests/prepared::tests::a_gate_result_from_before_the_cut_reads_as_stale": bfcbf6b687486d01
+      requirements/R-4: 294c40d0aae2dd86
+      "requirements/R-4/tests/local_mode::prepare_gate_warns_when_no_stage_asks_for_it": 30cdacee7d13c42e
+      "requirements/R-4/tests/prepared::tests::preparing_a_gate_no_stage_asks_for_warns_and_names_the_stages": cb8d3b3c3235ca7c
+      requirements/R-5: 57f23737777328e2
+      "requirements/R-5/tests/web::check_releases_page_lists_prepared_records_no_form_shows": bf3f2b60c7cc6f2f
+      statement: de468367347fea49
+      zachman/how: 426d5ccfbcf699ed
+      zachman/what: 45903e16af14ba72
+      zachman/when: 644d91f5b03e9c99
+      zachman/where: 71cdb51892c18d88
+      zachman/who: cb373c9c76ea75dc
+      zachman/why: fff4177b9c6e9ed6
+    spec_rev: 7c8456fa2e072926
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
 defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T16:44:02.338686391Z
-updated_at: 2026-11-16T18:33:30.977470189Z
+updated_at: 2026-11-16T18:33:31.715936295Z

@@ -130,7 +130,38 @@ definition:
     rev: 2e07efe02b673af4
     status: Planned
     origin: monitor
+  signoffs:
+  - id: design-review
+    by: Venkatraman B
+    at: 2026-11-16T19:23:35.875842194Z
+    rev: 2e07efe02b673af4
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: 90ffc09afb18cfe4
+      requirements/R-1/tests/test_privacy_scan.HeadScan.test_every_match_in_a_tracked_file_is_listed_with_its_place: ae4aa1e00d7aaba0
+      requirements/R-2: 0559125ba51b2dd1
+      requirements/R-2/tests/test_privacy_scan.Patterns.test_built_in_patterns_match_and_allow_lines_suppress: dcebfcc7626c02a4
+      requirements/R-3: 9a17e3113e374f53
+      requirements/R-3/tests/test_privacy_scan.HistoryScan.test_a_history_only_match_is_reported_and_the_repository_is_unchanged: 55d50cd2b09008b4
+      requirements/R-4: 517e94869d3623a7
+      requirements/R-4/tests/test_privacy_scan.Report.test_the_summary_names_no_matched_text: 49030e901cd599a5
+      requirements/R-5: 631f0baf5eba173b
+      requirements/R-5/tests/test_privacy_scan.Report.test_an_output_folder_inside_a_board_is_refused: 2656f7a35fed04ef
+      requirements/R-6: 7b2397d2cdd2d833
+      "requirements/R-6/tests/manual: the person reads the privacy pass's hit list and summary and judges that nothing left on either board should not be public": a351cd1667ccd4bc
+      statement: 9702639e40fc6b89
+      zachman/how: 932f1fa107f97716
+      zachman/what: 6de381d81f4c266f
+      zachman/when: fd2297921fe8af24
+      zachman/where: 8e0b2f0dd2cb3280
+      zachman/who: d3e6a6d3f51176cc
+      zachman/why: 663243eac4f2ef23
+    spec_rev: 9954433decba3307
+    status: Planned
+    origin: monitor
   affects_docs:
   - notes/privacy-pass-2026-11.md
 created_at: 2026-11-16T18:35:14.154610208Z
-updated_at: 2026-11-16T19:21:34.755540142Z
+updated_at: 2026-11-16T19:23:35.875842194Z

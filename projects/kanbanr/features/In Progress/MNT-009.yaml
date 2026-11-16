@@ -66,7 +66,8 @@ definition:
       checked_rev: 7da0e5b
     - name: local_mode::feature_define_stores_the_canonical_iso_spelling
       kind: integration
-      state: planned
+      state: green
+      checked_rev: d25a3ff
   - id: R-2
     kind: functional
     text: IF a definition write adds or changes an ISO 25010 tag that is not one of the nine characteristics, THEN THE SYSTEM SHALL refuse the write, naming the nine, and naming Flexibility for Portability
@@ -195,4 +196,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:10.320667042Z
-updated_at: 2026-11-16T20:45:11.215590917Z
+updated_at: 2026-11-16T20:52:08.673569594Z

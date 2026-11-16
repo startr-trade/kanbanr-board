@@ -26,6 +26,9 @@ todo_lists:
   - key: T3
     text: "T3: api/crates/kanbanr-cli/src/main.rs (the set_notes printing at about l.11778): the \"removed N later copies\" line. Test local_mode::release_notes_changelog_says_it_removed_duplicate_sections (R-2). Depends on T2. [haiku…"
     state: NotStarted
+  - key: T4
+    text: "T4: Skill, docs, changelog: skill/kanbanr/SKILL.md (the release-notes paragraph near the release notes --changelog command, one sentence as above); docs/guide/reference/cli.md (the release notes row: \"a body's own heading…"
+    state: NotStarted
   created_at: 2026-11-16T18:29:51.440984474Z
 definition:
   statement: A changelog write that leaves exactly one section per version, for Claude writing a release's changelog section, so that a body that carries its own heading never duplicates the version and an already duplicated changelog is repaired by the same command, never by hand
@@ -68,4 +71,4 @@ defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T12:06:49.117716136Z
-updated_at: 2026-11-16T18:29:52.112647391Z
+updated_at: 2026-11-16T18:29:52.378937016Z

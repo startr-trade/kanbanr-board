@@ -225,6 +225,77 @@ definition:
     - name: "deploy e2e: a pushed board change shows on the page within one pull interval"
       kind: integration
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-16T06:10:08.234051981Z
+    rev: cbdff05ec659addb
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 859b7d7d5308cb3d
+      "requirements/R-1/tests/deploy e2e: one site serves two boards' projects": dfd3b192fa5d2083
+      "requirements/R-1/tests/deploy: the module, the example root and the e2e root validate under OpenTofu and Terraform": fe24970dec4bc687
+      requirements/R-1/tests/run "a_list_of_one_makes_one_deployment_and_one_sync_per_board"... pass: b2699a57f5097a11
+      requirements/R-1/tests/run "two_boards_make_two_clones_two_syncs_and_one_monitor"... pass: 8d6b95a34e4d5fe0
+      requirements/R-10: f829bbcd24e01517
+      "requirements/R-10/tests/compose: mode (a), remote URLs, validates": 6b4a3064a4f525bf
+      "requirements/R-10/tests/compose: mode (b) serves a local board read-only and reports healthy": 96767bd080f6fe8b
+      "requirements/R-10/tests/compose: mode (b), local board folders, validates": 79290a6439a1611a
+      "requirements/R-10/tests/deploy/tests/test_serve_sh.py::test_a_folder_without_projects_is_refused": fe02a129102e3ec7
+      "requirements/R-10/tests/deploy/tests/test_serve_sh.py::test_one_board_passes_one_board_flag": ac815f651078b489
+      "requirements/R-10/tests/deploy/tests/test_serve_sh.py::test_several_boards_pass_one_board_flag_each": 657ea0d43b92bdb4
+      requirements/R-11: 384ea45a10bce189
+      "requirements/R-11/tests/manual: the person follows \"Hosting a read-only monitor\" for their site on their own cluster and reads its boards through their ingress": b7750bf5d9c6e46d
+      requirements/R-12: c1e5892b152281b3
+      "requirements/R-12/tests/deploy e2e: a pushed board change shows on the page within one pull interval": e7a1208d1aa271f0
+      requirements/R-2: 097ace71c8c3db19
+      "requirements/R-2/tests/deploy/tests/test_sync_sh.py::test_a_failed_clone_leaves_no_partial_checkout": 740a79385486c858
+      "requirements/R-2/tests/deploy/tests/test_sync_sh.py::test_clone_all_clones_each_board_and_stops_at_a_failure": e75e78add06b7843
+      "requirements/R-2/tests/deploy/tests/test_sync_sh.py::test_clone_makes_a_full_checkout_owned_by_the_runner": 8ed6aa5b02536618
+      "requirements/R-2/tests/deploy/tests/test_sync_sh.py::test_clone_twice_keeps_the_first_checkout": c5c221395c740b00
+      requirements/R-3: 1d5ae41d2cc3a6af
+      "requirements/R-3/tests/deploy e2e: a pushed board change shows on the page within one pull interval": e7a1208d1aa271f0
+      "requirements/R-3/tests/deploy e2e: the page's live refresh fires for a pulled change": 45cf1280488459dc
+      "requirements/R-3/tests/deploy/tests/test_sync_sh.py::test_follow_all_runs_one_loop_per_board": 4acbe14853c3189e
+      "requirements/R-3/tests/deploy/tests/test_sync_sh.py::test_follow_fast_forwards_in_place": e37dd1ac70b19bee
+      requirements/R-4: badf91444aba1e41
+      "requirements/R-4/tests/deploy/tests/test_sync_sh.py::test_follow_backs_off_on_failed_fetches_and_recovers": 1ecf377e9465c36e
+      "requirements/R-4/tests/deploy/tests/test_sync_sh.py::test_follow_keeps_the_checkout_when_the_remote_is_not_a_fast_forward": 0d6d2bc181b4e81c
+      "requirements/R-4/tests/deploy/tests/test_sync_sh.py::test_follow_reports_a_stalled_loop_to_its_probe": 3008fe2c9f8ed763
+      requirements/R-5: b84b7f3843095489
+      "requirements/R-5/tests/deploy e2e: the monitor serves its boards from a read-only mount as a non-root user": c56c041818d431ab
+      requirements/R-5/tests/run "the_monitor_is_non_root_read_only_and_probes_as_localhost"... pass: 2c45832e63daf55e
+      "requirements/R-5/tests/store::tests::a_missing_index_on_a_read_only_board_is_built_in_memory": f556111bf25f5ead
+      requirements/R-6: cfbd0207a5c3c3ff
+      "requirements/R-6/tests/deploy e2e: the ingress host is answered and any other host is refused": 7c9f9ee72b2bdf90
+      requirements/R-7: 1ddbfe8a512feebf
+      requirements/R-7/tests/run "a_token_makes_one_secret_mounted_only_for_its_board"... pass: 4e789ddb00cdd230
+      requirements/R-7/tests/run "an_ssh_remote_needs_a_key_and_known_hosts"... pass: c221a3b6d6fed1a0
+      requirements/R-7/tests/run "anonymous_boards_create_no_secret"... pass: 49b37a3f08ea2ade
+      requirements/R-8: d77fbc830cca4ffc
+      "requirements/R-8/tests/deploy/tests/test_check_tfvars.py::test_a_committed_tfvars_setting_a_sensitive_variable_fails": 33e367bcf3ef7c3d
+      "requirements/R-8/tests/deploy/tests/test_check_tfvars.py::test_a_tracked_sensitive_tfvars_file_fails": 034e411a9fda6008
+      "requirements/R-8/tests/deploy/tests/test_check_tfvars.py::test_a_tracked_state_file_fails": 518c6d1c0871e0cc
+      "requirements/R-8/tests/deploy/tests/test_check_tfvars.py::test_gitignore_covers_secrets_and_state": 66c2982e01d61924
+      "requirements/R-8/tests/deploy/tests/test_check_tfvars.py::test_the_example_holds_only_placeholders": 0f38b76101bbc222
+      "requirements/R-8/tests/deploy/tests/test_check_tfvars.py::test_the_repository_passes": 0bbf18a09220a5bf
+      requirements/R-9: cb3ed379911eea2f
+      requirements/R-9/tests/run "the_network_policy_admits_only_the_ingress_controller"... pass: fae7f98398b20c79
+      statement: 7a7c5376840eedd0
+      zachman/how: 94de05f98b221053
+      zachman/what: e6c7d0ff1b4a4919
+      zachman/when: defc3e1e2df23aac
+      zachman/where: 072721b84b9db8a8
+      zachman/who: 182a212bdb9b6d9e
+      zachman/why: f2c1ee1b065228b3
+    origin: monitor
+  approvals:
+  - at: 2026-11-16T06:10:08.234051981Z
+    by: Venkatraman B
+    verdict: approved
+    rev: cbdff05ec659addb
+    status: Planned
+    origin: monitor
   affects_docs:
   - using/hosting.md
   - using/the-monitor.md
@@ -232,4 +303,4 @@ definition:
   - design/overview.md
   - design/components/hosted-site.md
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-16T06:04:09.049826665Z
+updated_at: 2026-11-16T06:10:08.234051981Z

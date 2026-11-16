@@ -60,8 +60,8 @@ definition:
     tests:
     - name: readiness::tests::spec_sections_gate
       kind: unit
-      state: green
-      checked_rev: d888523eb6c9df9922a006faffb24737ecf05444
+      state: red
+      checked_rev: 09d60a90e52d
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL include `spec_sections` in the gate vocabulary and in the generated working agreement.
@@ -88,4 +88,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-16T13:15:13.53860596Z
-updated_at: 2026-11-14T18:17:29.734115431Z
+updated_at: 2026-11-16T21:38:21.680273106Z

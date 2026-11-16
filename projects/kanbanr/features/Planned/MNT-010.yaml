@@ -26,6 +26,9 @@ todo_lists:
   - key: T3
     text: "T2: api/.config/nextest.toml (new, as specified). scripts/check_junit.py (new) and scripts/tests/test_check_junit.py with class JunitReport and its two tests (R-4); the fixtures are inline strings modelled on the probe's…"
     state: NotStarted
+  - key: T4
+    text: "T3: .github/workflows/ci.yml: the rust job's install step, Test step, JUnit check step, upload step and build-stamp step; the workflows job's step \"The pipeline follows the shared Rust CI practices\". Makefile test, itest,…"
+    state: NotStarted
   created_at: 2026-11-16T18:31:15.639540897Z
 definition:
   statement: The Rust tests run through cargo-nextest locally and in CI, falling back to cargo test, with every test's time kept in a JUnit report and a slow test named on every run, for the maintainer and Claude who run the gate, so that the release gate's test leg takes minutes less and a slow or slowing test is visible instead of unseen
@@ -114,4 +117,4 @@ definition:
   - design/pipeline.md
   - design/overview.md
 created_at: 2026-11-16T15:14:49.460413492Z
-updated_at: 2026-11-16T18:31:16.436711764Z
+updated_at: 2026-11-16T18:31:16.716595514Z

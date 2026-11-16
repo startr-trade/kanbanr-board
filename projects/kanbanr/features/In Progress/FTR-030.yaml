@@ -180,7 +180,8 @@ definition:
       checked_rev: 29ade53
     - name: deploy/tests/test_check_tfvars.py::test_a_tracked_state_file_fails
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 29ade53
     - name: deploy/tests/test_check_tfvars.py::test_a_committed_tfvars_setting_a_sensitive_variable_fails
       kind: unit
       state: planned
@@ -404,4 +405,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-16T22:26:18.44955425Z
+updated_at: 2026-11-16T22:26:19.475566145Z

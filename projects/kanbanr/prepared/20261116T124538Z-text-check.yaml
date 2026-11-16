@@ -1,0 +1,24 @@
+id: 20261116T124538Z-text-check
+kind: text-check
+subject:
+  item: FTR-037
+  target: item:FTR-006
+fields:
+  outcome: confirmed
+  why: person.rs WRITE_ROUTES and every_monitor_write_path_has_a_row exist; no accept_system_baseline decision or system_baseline claim yet, as the spec says
+  covers:
+    text_changed_at: 2026-11-15T20:30:43+05:30
+    commits:
+    - 748241c9c6e8e88ca940eaf10b514fb95e59f84b
+    - ab54a529cdfc4ff8d27aa7cf4d00a03d32a8b50c
+    - 0602f1a7fdb78c90cac7269a9099a0f7409b7b81
+    - 255d1a34f90e41329abe9464008dc41630dd2f3f
+sources:
+- label: A system design baseline, and design at several levels
+  url: item:FTR-006
+- label: FTR-037 change
+  url: commit:255d1a34f90e41329abe9464008dc41630dd2f3f
+by: Claude
+origin: conversation
+at: 2026-11-16T12:45:38.333423307Z
+rev: 255d1a34f90e41329abe9464008dc41630dd2f3f

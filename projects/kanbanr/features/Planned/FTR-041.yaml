@@ -163,7 +163,58 @@ definition:
     - name: web::check_releases_filter_reads_no_closed_table
       kind: unit
       state: planned
+  approval:
+    by: Claude
+    at: 2026-11-16T18:34:00.369708574Z
+    rev: 902ce2f4bdf0574a
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 437417aa3235cb49
+      "requirements/R-1/tests/releases::tests::releases_fall_into_current_planned_and_past": 6f2c700de8d088f9
+      "requirements/R-1/tests/view_daemon::the_releases_summary_counts_each_tab": bb5cf18c8de44b6f
+      "requirements/R-1/tests/web::check_releases_tabs_carry_counts_and_open_current_first": 05cb1308a257f48c
+      requirements/R-10: c08d587a9f9b906e
+      "requirements/R-10/tests/web::check_releases_filter_reads_no_closed_table": d5126698237f741b
+      requirements/R-2: f0687d0a2e4f383a
+      "requirements/R-2/tests/view_daemon::a_releases_tab_lists_only_its_releases_newest_first": 3709dbd6e550e44a
+      "requirements/R-2/tests/web::check_releases_first_release_is_open_unless_the_url_names_others": 23b96479ae16823f
+      requirements/R-3: 0e33431619c8d4e6
+      "requirements/R-3/tests/web::check_release_header_carries_chips_stepper_and_next_step": baffbc32284fd944
+      requirements/R-4: d31c3570022ede33
+      "requirements/R-4/tests/releases::tests::a_release_item_table_lists_its_items_with_tests_and_signoffs": c18a874ae9285b13
+      "requirements/R-4/tests/view_daemon::a_release_items_route_returns_only_that_release": 0bfa36df4f6b76d0
+      "requirements/R-4/tests/web::check_release_item_table_sorts_filters_and_narrows": c3d0e750164a1be1
+      requirements/R-5: b7b35b97d4966c94
+      "requirements/R-5/tests/walkthrough: the Releases page opens on Current with the release in flight open, Released lists newest first, and a link to one release opens it": ed0da981f6f68359
+      "requirements/R-5/tests/web::check_releases_url_names_the_tab_and_open_releases": 9f22b80bf7253b0d
+      requirements/R-6: d016e83fbe459993
+      "requirements/R-6/tests/manual: a release's accordion reads at a glance: its next step, its stage and its items without wrapping": 736c686761481bde
+      "requirements/R-6/tests/web::check_releases_page_reads_only_what_is_open": b0ac3905551562f2
+      requirements/R-7: dbc3fdb23aab3481
+      "requirements/R-7/tests/view_daemon::the_releases_summary_and_a_tab_slice_meet_their_budgets": 2dc594b6f5fb5425
+      requirements/R-8: 4df46de6261e2e8c
+      "requirements/R-8/tests/web::check_release_header_is_two_lines_with_a_dot_stepper": cb9d6b268fe427e4
+      requirements/R-9: 7fdea4966c4845c6
+      "requirements/R-9/tests/web::check_releases_read_plans_only_for_current_and_open_releases": 22b2ed155b6f9abb
+      statement: 68158c68c7a5288f
+      zachman/how: 7b2f27580c45e32d
+      zachman/what: 26c35546dcc90eb1
+      zachman/when: 7566f5c3ee5818e0
+      zachman/where: 77ab432a6e0d35b4
+      zachman/who: 95c3d3f24d568493
+      zachman/why: a8b965af0a57f219
+    origin: delegated
+    delegation: DLG-001
+  approvals:
+  - at: 2026-11-16T18:34:00.369708574Z
+    by: Claude
+    verdict: approved
+    rev: 902ce2f4bdf0574a
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/data-flow.md
 created_at: 2026-11-16T06:07:38.862067635Z
-updated_at: 2026-11-16T18:30:32.588954926Z
+updated_at: 2026-11-16T18:34:00.369708574Z

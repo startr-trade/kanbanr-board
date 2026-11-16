@@ -14,5 +14,50 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A doctor that re-judges the docs_updated gate an item has passed in the same window the move judged it, for the person reading doctor's warnings, so that a doc folded as part of making the move is not reported as unchanged afterwards
+  goals:
+  - G-0
+  - G-5
+  zachman:
+    what: The window docs_updated measures from when doctor re-judges the gate of the item's current stage
+    how: doctor's current-stage check measures from when the item entered the stage it moved from, the start the move itself used; every other caller keeps the entry into the current stage
+    where: kanbanr-core models.rs (FeatureItem), readiness.rs (evaluate_passed, the docs window), doctor.rs (current_stage_gaps), docsbuilt.rs (caller)
+    when: Every doctor run over an item whose current stage's gate lists docs_updated in requires or warns
+    who: The person reading doctor and the truth check; Claude, who folds the docs before the move
+    why: "Walkthrough run togaf-v070-preview-4 (16 Nov 2026, RC4): FEAT-002's ci-pipeline.md was folded 23 s before the move to Migration, and doctor then warned it had not changed since FEAT-002 entered Migration"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN doctor judges docs_updated for the gate of the stage an item is in, THE SYSTEM SHALL measure each declared or linked doc from when the item entered the stage it moved from, as the move did, and SHALL name that stage in the warning
+    tests:
+    - name: doctor::tests::a_doc_folded_before_the_move_does_not_warn_after_it
+      kind: unit
+      state: red
+    - name: doctor::tests::a_doc_not_folded_before_the_move_still_warns_after_it
+      kind: unit
+      state: red
+    - name: readiness::tests::the_passed_gate_measures_docs_from_the_stage_the_item_left
+      kind: unit
+      state: red
+    - name: models::tests::entered_previous_status_is_the_entry_into_the_stage_it_left
+      kind: unit
+      state: red
+    violates: DEF-021/R-4
+  - id: R-2
+    kind: functional
+    text: WHEN a move, check or the docs-folded offer judges docs_updated, THE SYSTEM SHALL keep measuring from when the item entered its current stage
+    tests:
+    - name: readiness::tests::docs_updated_gate
+      kind: unit
+      state: green
+    - name: readiness::tests::docs_updated_reads_board_docs_linked_under_affects_docs
+      kind: unit
+      state: green
+    - name: readiness::tests::the_passed_gate_measures_docs_from_the_stage_the_item_left
+      kind: unit
+      state: red
+  affects_docs:
+  - design/process-as-configuration.md
 created_at: 2026-11-16T02:29:26.917468654Z
-updated_at: 2026-11-16T02:29:47.022221556Z
+updated_at: 2026-11-16T05:30:10.716957166Z

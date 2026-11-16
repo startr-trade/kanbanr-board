@@ -273,10 +273,70 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:33:44.790430069Z
+    rev: 4cce1905d145ad81
+    parts:
+      goals/G-4: ca6587b09b8ed8a7
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 514b3c60c96d44bd
+      "requirements/R-1/tests/katalogr::query::tests::query_blocks_are_found_with_their_lines_and_not_inside_other_fences": 09503fa756384faf
+      "requirements/R-1/tests/katalogr::query::tests::the_shared_query_block_file_is_accepted_and_rejected_as_marked": 3ff4f121afe9df4c
+      requirements/R-10: 7536351fae45b4a4
+      "requirements/R-10/tests/katalogr::client::tests::the_shared_views_file_parses_as_a_view_answer": 185fda93f29c8f38
+      "requirements/R-10/tests/local_mode::kanbanr_works_with_no_katalogr_anywhere": 3802fd4e0ee2de5f
+      "requirements/R-10/tests/walkthrough: a doc with a query block shows its source and says katalogr is not running": a8a61a78079d53a1
+      requirements/R-11: e7971d620622e0e0
+      "requirements/R-11/tests/katalogr::client::tests::an_absent_katalogr_is_detected_within_the_connect_budget": 91894734745c5212
+      "requirements/R-11/tests/katalogr::docviews::tests::a_stored_view_costs_the_daemon_at_most_fifty_milliseconds": 921e9f8614024808
+      requirements/R-12: bbc3a0c74b4a1812
+      "requirements/R-12/tests/katalogr::tests::the_link_is_outside_the_stability_promise": b738e8b42d9cd106
+      requirements/R-13: 5a62d62acb838c6f
+      "requirements/R-13/tests/web::doc_views_figure_is_a_section_with_position_and_source_under_it": 6ea274222a94706e
+      requirements/R-2: 4ab8f3d4fc6ebae3
+      "requirements/R-2/tests/dispatch::tests::a_doc_write_reports_bad_query_blocks_and_still_writes": 2a979f810fd9a3f0
+      "requirements/R-2/tests/doctor::tests::doctor_lists_bad_query_blocks": 138ae058b44587b8
+      requirements/R-3: e59f1c0e666b14aa
+      "requirements/R-3/tests/katalogr::docviews::tests::doc_views_ask_each_block_at_the_position_and_keep_the_answer": bb928966fea3f46d
+      "requirements/R-3/tests/view_daemon::the_doc_views_route_answers_through_a_fake_katalogr": 94cab3e770bb0bfa
+      requirements/R-4: 99304f36aebc2893
+      "requirements/R-4/tests/katalogr::client::tests::capabilities_are_read_by_name_and_unknown_fields_are_ignored": bb8875b1bb83a88d
+      requirements/R-5: 41c425ff77b029df
+      "requirements/R-5/tests/katalogr::client::tests::an_absent_or_older_katalogr_is_reported_plainly": 6840470e9eaddebb
+      "requirements/R-5/tests/katalogr::docviews::tests::a_position_no_context_holds_names_the_missing_position": 55b0fe6c72535f5b
+      "requirements/R-5/tests/web::doc_views_show_source_when_katalogr_is_absent": 040644ca192f36de
+      requirements/R-6: 7b281ba7287ecd36
+      "requirements/R-6/tests/manual: a doc with a structure block reads as one figure: diagram, position, exact or not, source": 4f1339685558e840
+      "requirements/R-6/tests/web::doc_views_draw_with_pele_and_show_position_and_id": 33650354a6d9b1d1
+      requirements/R-7: e260d1623a70cf8c
+      "requirements/R-7/tests/local_mode::a_cut_with_a_stub_katalogr_saves_the_snapshot_and_names_its_repos": b4df2735f7a6482a
+      "requirements/R-7/tests/releases::tests::the_cut_stores_a_katalogr_snapshot_in_the_cut_commit": baf3e2bfaff59793
+      requirements/R-8: df78f8f5d38bc7c6
+      "requirements/R-8/tests/local_mode::a_cut_without_katalogr_ships_with_a_warning": ebc6543d55edb75d
+      "requirements/R-8/tests/releases::tests::a_cut_without_katalogr_ships_and_records_why_there_is_no_snapshot": 98f4338994e0fdde
+      "requirements/R-8/tests/releases::tests::a_snapshot_that_fails_or_times_out_leaves_the_cut_whole": 059d1b5925544b96
+      requirements/R-9: 4725b9ff0a933dbd
+      "requirements/R-9/tests/releases::tests::a_stored_snapshot_holds_no_absolute_path_and_lists_its_repos": 40df8568c355ace4
+      "requirements/R-9/tests/web::releases_page_names_the_snapshot_repos": 96cd29d71f3b4faf
+      statement: 98b29b8c3d0f9ce9
+      zachman/how: 6447ffa8b3926709
+      zachman/what: 71aab9cc759b6958
+      zachman/when: 16cbe40e6377ff65
+      zachman/where: 74370eee93b60e88
+      zachman/who: 8b2fa50385a147ca
+      zachman/why: 04a8887135b0709b
+    spec_rev: 3d50b8b51e2195f9
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/overview.md
   - design/data-model.md
   - design/data-flow.md
   - decisions/0014-code-intelligence-is-linked-by-a-contrac.md
 created_at: 2026-11-03T14:27:48.243604913Z
-updated_at: 2026-11-16T18:33:43.774239591Z
+updated_at: 2026-11-16T18:33:44.790430069Z

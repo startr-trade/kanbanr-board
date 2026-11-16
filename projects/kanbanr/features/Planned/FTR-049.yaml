@@ -35,6 +35,9 @@ todo_lists:
   - key: T6
     text: "T6: planview.rs (PlacedItem.pending, filled from planning::list(pending)), web/src/planTabs.ts (toTimeline marks pending), web/src/pages/plan/RowItems.tsx and PlanRow.tsx (the selection, PlanningAction, the pending and de…"
     state: NotStarted
+  - key: T7
+    text: "T7: web/src/pages/releases/ReleaseBody.tsx: the item table's selection plus \"Move to…\" (PlanningAction, targets = other planned releases). Its case is in web::check_planning_action_asks_first_and_posts_one_decision (R-1).…"
+    state: NotStarted
   created_at: 2026-11-16T18:30:49.483187099Z
 definition:
   statement: A planning decision the person records from a monitor page (plan these items into a sprint, move them to a release, take them out), kept on the board as the person's, shown as pending until Claude carries it out with the CLI or declines it with a reason and the nearest valid move, for the person planning from the pages, so that planning is decided by the person, written by the CLI alone, and never lost between sessions
@@ -152,4 +155,4 @@ definition:
   - design/data-flow.md
   - decisions/0016-verdicts-are-taken-on-the-monitor-never.md
 created_at: 2026-11-16T08:08:08.488993913Z
-updated_at: 2026-11-16T18:30:51.184981609Z
+updated_at: 2026-11-16T18:30:51.436940205Z

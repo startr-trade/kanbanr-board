@@ -31,7 +31,8 @@ todo_lists:
     changed_at: 2026-11-16T08:02:15.588096253Z
   - key: T4
     text: "T4: Docs and changelog: the docs/src/using/living-docs.md sentence and the CHANGELOG.md line exactly as under Monitor / CLI / skill / docs, then tools/docs/sync.sh. Depends on T3."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T08:02:15.826276625Z
   - key: T5
     text: "T5: Targeted run: cargo fmt --check; cargo clippy -p kanbanr-core --tests -- -D warnings; cargo test -p kanbanr-core models:: readiness:: doctor:: docsbuilt:: review:: -- --test-threads 8, reporting the review:: history-b…"
     state: NotStarted
@@ -153,4 +154,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T02:29:26.917468654Z
-updated_at: 2026-11-16T08:02:15.588096253Z
+updated_at: 2026-11-16T08:02:15.826276625Z

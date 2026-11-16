@@ -1,0 +1,6 @@
+note: An internal tool run by one team in containers on a host, with a short-lived audit need
+answers:
+  - {area: observability-needs, options: [general, audit]}
+  - {area: general-observability, option: logs-only}
+  - {area: audit-trail, option: tagged-in-general-logs, value: "90 days"}
+  - {area: dashboards, options: [none-yet]}

@@ -20,6 +20,9 @@ todo_lists:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/models.rs: FeatureDefinition.affects_no_docs, excluded in content_rev and part_revs; the template line. Test models::tests::affects_no_docs_round_trips_and_is_outside_the_content (R-1). Dep…"
     state: NotStarted
+  - key: T2
+    text: "T2: api/crates/kanbanr-core/src/readiness.rs: undeclared_docs_warning; next_gates pushes it. Tests readiness::tests::affects_no_docs_silences_the_undeclared_docs_warning (R-1), readiness::tests::the_next_stage_warns_befor…"
+    state: NotStarted
   created_at: 2026-11-16T18:29:24.319149962Z
 definition:
   statement: A recorded confirmation that an item changes no docs, and a docs warning given before the move rather than after it, for Claude and the person working an item through a stage that asks for docs_updated, so that a doc-free item is confirmed once and no stage is entered with the question unasked
@@ -91,4 +94,4 @@ definition:
       kind: unit
       state: planned
 created_at: 2026-11-16T02:29:27.263233334Z
-updated_at: 2026-11-16T18:29:24.573481649Z
+updated_at: 2026-11-16T18:29:24.821365063Z

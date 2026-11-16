@@ -125,6 +125,30 @@ definition:
     spec_rev: bccf46d4b231fb7d
     status: Planned
     origin: monitor
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-16T02:26:54.036907195Z
+    rev: 9877fd75950545d4
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 90e0e85509b32872
+      "requirements/R-1/tests/config::tests::gate_for_kind_strips_what_the_path_leaves_out": 0554e9e3901faf43
+      "requirements/R-1/tests/doctor::tests::a_chore_is_judged_by_its_own_path": e0211201baa11917
+      requirements/R-2: dc59596bf5f4cdd0
+      "requirements/R-2/tests/doctor::tests::a_chore_is_judged_by_its_own_path": e0211201baa11917
+      "requirements/R-2/tests/doctor::tests::a_feature_at_the_build_stage_still_needs_its_design": d7d5f273ee2dd6a0
+      statement: de0c09af84861044
+      zachman/how: 4a30e4846604e0ba
+      zachman/what: 5ecaa193bc08615f
+      zachman/when: 9455e21d9436c021
+      zachman/where: 5070efb3f46f3564
+      zachman/who: 821b456d03e1f824
+      zachman/why: eeb8f788134529fa
+    status: In Progress
+    origin: monitor
+    branch_heads:
+      fix/DEF-069-doctor-warns-that-a-chore-has-no-design: 16284acc1546e7703aecfe87bced3417fc4d74ab
   affects_docs:
   - design/process-as-configuration.md
 history:
@@ -132,4 +156,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T17:58:24.41033718Z
-updated_at: 2026-11-15T20:19:09.703221674Z
+updated_at: 2026-11-16T02:26:54.037451849Z

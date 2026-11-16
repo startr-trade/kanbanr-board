@@ -67,7 +67,7 @@ definition:
     - name: test_ci_local.WorkflowsAreClassified.test_ci_local_every_step_is_classified_and_every_vars_value_has_a_local_stand_in
       kind: integration
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: "1187585"
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL set `CARGO_INCREMENTAL=0`, `CARGO_PROFILE_DEV_DEBUG=0` and `CARGO_PROFILE_TEST_DEBUG=0` on every job that compiles Rust in ci.yml, release.yml and deps.yml, and SHALL give every such job `timeout-minutes` of 60 and every other job one of at most 30
@@ -254,4 +254,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-16T22:08:44.020861103Z
+updated_at: 2026-11-16T22:08:53.494559179Z

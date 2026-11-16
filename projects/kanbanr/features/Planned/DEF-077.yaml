@@ -14,5 +14,71 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A release that is never ready to move main or be cut while a planned item's branch is not merged into it, for the person promoting a release, so that pressing Promote to main can never fast-forward main to a release that lacks the fix it was made for
+  goals:
+  - G-6
+  - G-3
+  - G-5
+  zachman:
+    what: The items_merged condition, implied on the stage that moves main (or the cut, where no stage moves main); the plan's fix naming the integrating move; the DEF-019 reason for that move
+    how: Cadence::implied_requires adds items_merged to that stage when the project uses the git model; the plan evaluates it as it does a declared items_merged and names `kanbanr feature move`; integrating a planned item into its own open release branch needs no cut-wait reason
+    where: kanbanr-core releasegates.rs (Cadence::implied_requires, ReleaseStageView.implied), releases.rs (work_out, PlanCondition.implied, merged_fix), gitmodel.rs (integrates_into_release), store.rs (gated_move_on's cut-wait); kanbanr-cli main.rs (release stages); the Releases page's plan conditions (web/src/releaseAction.ts)
+    when: Every promotion plan and promotion that enters a stage moving main or the cut stage; every move of a planned item to the status that merges it
+    who: The person, who presses Promote; Claude, who integrates the fix
+    why: "v0.6.1, 16 Nov 2026: the plan read ready for Promote to main while DEF-067's branch was not merged into release/v0.6.1"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHILE a project uses the git model, WHEN a promotion would enter the stage that moves main, or the cut stage where no stage moves main, THE SYSTEM SHALL require every planned item that is not in a no-op status to be merged into the release, whether or not the project's stages name items_merged
+    tests:
+    - name: releasegates::tests::the_stage_that_moves_main_implies_items_merged
+      kind: unit
+      state: planned
+    - name: releases::tests::promote_to_main_is_not_ready_while_a_finished_fix_is_unmerged
+      kind: unit
+      state: red
+    - name: releases::tests::a_patch_with_its_fix_merged_is_ready_for_main
+      kind: unit
+      state: planned
+    violates: FTR-021/R-1
+  - id: R-2
+    kind: functional
+    text: WHEN the plan's items_merged condition does not hold, THE SYSTEM SHALL name, for each unmerged item, the command that integrates it into the release branch
+    tests:
+    - name: releases::tests::the_unmerged_fix_names_the_move_that_integrates_it
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a planned item is moved to the status that merges its branch into its own release's branch, and that release is not tagged, THE SYSTEM SHALL make the move without asking for a cut-wait reason
+    tests:
+    - name: tests::integrating_a_planned_item_into_its_open_release_needs_no_reason
+      kind: unit
+      state: planned
+    - name: tests::a_planned_item_with_no_branch_still_needs_a_reason_to_end
+      kind: unit
+      state: planned
+    violates: DEF-019/R-5
+  - id: R-4
+    kind: functional
+    text: WHEN the release stages are listed, THE SYSTEM SHALL show the implied items_merged on the stage it applies to, marked as implied
+    tests:
+    - name: local_mode::release_stages_show_the_implied_items_merged
+      kind: integration
+      state: planned
+  - id: R-5
+    kind: functional
+    text: "WHERE a release check is implied by kanbanr rather than named by the project's stages, THE SYSTEM SHALL label it '(implied)' wherever it is shown: release stages, the promotion plan and the Releases page (the person's choice, 16 Nov 2026: the word the CLI uses, so one word means one thing on every surface)"
+    tests:
+    - name: releases::tests::an_implied_condition_is_marked_implied_on_the_plan
+      kind: unit
+      state: planned
+    - name: local_mode::release_stages_show_the_implied_items_merged
+      kind: integration
+      state: planned
+    - name: web::check_release_action_marks_an_implied_check
+      kind: unit
+      state: planned
 created_at: 2026-11-16T05:37:30.711200742Z
-updated_at: 2026-11-16T17:12:00.776786756Z
+updated_at: 2026-11-16T18:29:28.577437332Z

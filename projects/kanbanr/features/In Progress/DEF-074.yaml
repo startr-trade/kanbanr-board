@@ -23,7 +23,8 @@ todo_lists:
     changed_at: 2026-11-16T07:55:23.467528577Z
   - key: T2
     text: "T2: api/crates/kanbanr-core/src/readiness.rs: add pub struct DocsWindow<'a> with current and passed. Add the window argument to docs_updated_gaps, linked_docs_gaps and docs_unchanged_gaps, using window.since and window.st…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T07:55:23.699870681Z
   - key: T3
     text: "T3: api/crates/kanbanr-core/src/doctor.rs: in current_stage_gaps, replace both evaluate_entering(…, status) calls with evaluate_passed(…). Add doctor::tests::a_doc_folded_before_the_move_does_not_warn_after_it and doctor:…"
     state: NotStarted
@@ -151,4 +152,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T02:29:26.917468654Z
-updated_at: 2026-11-16T07:55:23.467528577Z
+updated_at: 2026-11-16T07:55:23.699870681Z

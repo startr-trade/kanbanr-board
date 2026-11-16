@@ -38,6 +38,9 @@ todo_lists:
   - key: T7
     text: "T6: dispatch.rs routes GET /projects/{p}/timings and GET /projects/{p}/timings/report; openapi.rs entries; regenerate docs/guide/reference/openapi.json (cargo run --locked -p kanbanr-core --features schema --example opena…"
     state: NotStarted
+  - key: T8
+    text: "T7: scripts/ci_local.py scoped_write (timings/), capture_kept_run, the call in main next to record_gate. scripts/tests/test_ci_local.py: ScopedWrites.test_a_capture_record_with_a_timings_file_passes and KeptRuns.test_a_cl…"
+    state: NotStarted
   created_at: 2026-11-16T18:31:01.892088398Z
 definition:
   statement: Each tracked test's duration, kept from every run whose runner prints one as a file per run beside the results, and read back as each test's last time and a list of the slowest tests and those that slowed most since the last release, for the person and Claude planning and guarding the release gate, so that a slow or slowing proof is seen on the board instead of discarded
@@ -185,4 +188,4 @@ definition:
   - design/data-model.md
   - design/data-flow.md
 created_at: 2026-11-16T15:15:32.527469757Z
-updated_at: 2026-11-16T18:31:03.866626975Z
+updated_at: 2026-11-16T18:31:04.130736567Z

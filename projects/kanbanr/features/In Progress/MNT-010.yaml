@@ -116,7 +116,7 @@ definition:
     - name: test_pipeline_practices.Tests.test_ci_installs_a_pinned_nextest_checks_and_uploads_each_systems_junit_report
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: 83453b5
   - id: R-6
     kind: functional
     text: "WHEN make ci runs ci.yml's Test step, THE SYSTEM SHALL keep the step's full output and its JUnit report in a new folder per run under the make ci cache, named for the time and the commit, SHALL print the folder, and SHALL never delete a kept run (the person's choice, 16 Nov 2026: raw data is never discarded)"
@@ -232,4 +232,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:14:49.460413492Z
-updated_at: 2026-11-16T20:15:47.181879551Z
+updated_at: 2026-11-16T20:15:48.068184414Z

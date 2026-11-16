@@ -97,7 +97,7 @@ definition:
     - name: agentscope::tests::requested_maps_routes_and_batch_ops
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 981eec4faea4
     - name: scoped_agent_records_task_and_test_but_cannot_move
       kind: integration
       state: green
@@ -109,7 +109,7 @@ definition:
     - name: agentscope::tests::resolve_fails_closed
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 981eec4faea4
     - name: agent_worktree_without_scope_is_refused
       kind: integration
       state: green
@@ -153,7 +153,7 @@ definition:
     - name: agentscope::tests::scope_state_derives_issued_active_expired_revoked
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 981eec4faea4
     - name: revoked_and_expired_scopes_refuse
       kind: integration
       state: green
@@ -165,7 +165,7 @@ definition:
     - name: agentscope::tests::drift_counts_commits_after_last_task_change
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 981eec4faea4
     - name: scope_drift_is_reported
       kind: integration
       state: green
@@ -256,4 +256,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-21T17:16:38.620410017Z
-updated_at: 2026-11-16T07:54:59.415846597Z
+updated_at: 2026-11-16T23:52:24.850268393Z

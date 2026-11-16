@@ -26,6 +26,9 @@ todo_lists:
   - key: T3
     text: "T3: api/crates/kanbanr-core/src/coderepo.rs: claude_block_refresh(root, worktree) after staged_paths, with the fail-safe reads above (run, never git, which trims). repo_facts sets block_refresh: claude_block_refresh(root,…"
     state: NotStarted
+  - key: T4
+    text: "T4: api/crates/kanbanr-cli/tests/local_mode.rs: the_charter_agreed_after_setup_commits_its_block_on_main (R-1, R-2), right after setup_commits_its_marker_in_a_repository_with_history, as the test plan says. Copy that test…"
+    state: NotStarted
   created_at: 2026-11-16T11:07:06.162647856Z
 definition:
   statement: One recorded commit on the default branch that holds only the refreshed kanbanr block in CLAUDE.md, for the person who agrees the charter after setup's commit, so that the checkout is clean again and Promote to main is not refused for a file they never touched
@@ -74,4 +77,4 @@ definition:
       kind: unit
       state: planned
 created_at: 2026-11-16T10:47:11.115470972Z
-updated_at: 2026-11-16T11:07:06.791585427Z
+updated_at: 2026-11-16T11:07:06.993439688Z

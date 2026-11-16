@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: api/crates/kanbanr-cli/tests/fixtures/ask_user_question.json, api/crates/kanbanr-cli/src/hooks.rs, api/crates/kanbanr-cli/src/main.rs (runs_from_a_hook, the apply_hook_board list at about line 3998, Access for Decisio…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T22:46:15.297665953Z
   - key: T2
     text: "T2: api/crates/kanbanr-core/src/passes.rs (new), lib.rs (pub mod passes;), git.rs (pub fn git_dir(dir: &Path) -> PathBuf unless a helper exists; a .git file's gitdir: line is followed): TTL_MINUTES, DIR, Tag, parse_tag, t…"
     state: Completed
@@ -203,4 +204,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-12T12:40:34.664447235Z
-updated_at: 2026-11-16T22:46:14.773228048Z
+updated_at: 2026-11-16T22:46:15.297665953Z

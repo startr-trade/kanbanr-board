@@ -79,10 +79,12 @@ definition:
     tests:
     - name: judgement::tests::a_second_manual_test_is_refused
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: judgement::tests::observable_wording_is_refused_with_the_kind_to_use
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
   approval:
     by: Venkatraman B
     at: 2026-11-16T19:21:31.104788798Z
@@ -172,4 +174,4 @@ definition:
   affects_docs:
   - notes/judgement-pass-2026-11.md
 created_at: 2026-11-16T18:29:00.610181207Z
-updated_at: 2026-11-16T20:19:36.675494471Z
+updated_at: 2026-11-16T22:46:07.896514118Z

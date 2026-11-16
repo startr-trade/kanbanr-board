@@ -58,10 +58,12 @@ definition:
     tests:
     - name: judgement::tests::a_second_manual_test_is_refused
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: judgement::tests::an_item_that_already_had_two_keeps_them_until_one_is_added_or_renamed
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: local_mode::feature_define_refuses_a_second_manual_test
       kind: integration
       state: planned
@@ -71,13 +73,15 @@ definition:
     tests:
     - name: judgement::tests::observable_wording_is_refused_with_the_kind_to_use
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
     - name: judgement::tests::a_manual_test_must_say_what_the_person_judges
       kind: unit
       state: planned
     - name: judgement::tests::a_test_that_says_what_a_person_judges_is_accepted
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL not hold an item at any of its gates, Completed included, for a manual test that is not green, and SHALL name such a test in kanbanr check as a judgement test asked at the release's cut or in a walkthrough
@@ -114,7 +118,8 @@ definition:
     tests:
     - name: judgement::tests::findings_name_an_item_with_two_manual_tests_or_observable_wording
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: doctor::tests::doctor_reports_manual_tests_that_break_the_judgement_rule
       kind: unit
       state: planned
@@ -225,4 +230,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T17:43:08.799193711Z
-updated_at: 2026-11-16T22:36:54.759516168Z
+updated_at: 2026-11-16T22:46:07.896591813Z

@@ -67,7 +67,8 @@ definition:
       state: red
     - name: recover::tests::sections_are_dropped_lowest_first_to_fit_the_budget
       kind: unit
-      state: red
+      state: green
+      checked_rev: 981eec4faea4
   - id: R-2
     kind: functional
     text: WHEN the full summary does not fit the budget, THE SYSTEM SHALL lead with every in-progress item by code (with its title while it fits), the count and codes of what waits for the person, the active sprint and the open release with its next stage, the count of items in each other status, and the commands to read more (`kanbanr board`, `kanbanr ready`, `kanbanr review --pending`), and SHALL list no planned or finished item
@@ -182,4 +183,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:21:06.552318381Z
-updated_at: 2026-11-16T20:06:34.206507929Z
+updated_at: 2026-11-16T20:10:26.690265645Z

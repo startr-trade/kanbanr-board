@@ -249,8 +249,63 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:34:26.353008086Z
+    rev: 5015b6012aaf285e
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 059be3412ede28ce
+      "requirements/R-1/tests/evidence::tests::nextest_lines_keep_their_durations": 1e765cf22f35be55
+      "requirements/R-1/tests/evidence::tests::nextest_output_is_read_as_the_boards_test_names": a98a492faa5bf2d5
+      requirements/R-10: 9592a9bf6eaeb62e
+      requirements/R-10/tests/test_ci_local.KeptRuns.test_a_clean_run_captures_its_kept_report_at_head: d706e45df55ab664
+      requirements/R-10/tests/test_ci_local.ScopedWrites.test_a_capture_record_with_a_timings_file_passes: 32c6a57a0604313f
+      requirements/R-11: 65abfe0f78335a99
+      "requirements/R-11/tests/timings::tests::reads_stay_within_budget_on_500_runs": 3d71ac076231556f
+      requirements/R-12: ba1f62ad63c76dd3
+      "requirements/R-12/tests/evidence::tests::a_junit_report_with_a_doctype_or_entity_is_refused": 330b67521791b31a
+      requirements/R-2: 0c731fa09c318589
+      "requirements/R-2/tests/evidence::tests::vitest_and_playwright_lines_keep_their_durations": acb8139fac04fbd1
+      requirements/R-3: d4bd965b93409e0b
+      "requirements/R-3/tests/evidence::tests::cargo_test_integration_output_is_read_as_the_boards_test_names": 121590239faa17a8
+      requirements/R-4: 1562568afcc8c745
+      "requirements/R-4/tests/local_mode::capture_records_results_from_a_nextest_run": ceeda9320a91e997
+      "requirements/R-4/tests/store::tests::a_timed_result_is_kept_in_a_run_file_and_an_unchanged_state_leaves_the_item_alone": dbacb96aea8af028
+      "requirements/R-4/tests/timings::tests::a_run_file_is_written_once_and_read_back": c9d93b93b21f1bfd
+      requirements/R-5: 022a7a3b7fa988d3
+      "requirements/R-5/tests/evidence::tests::a_run_without_durations_records_results_and_no_timing": cea8831d134c9b60
+      "requirements/R-5/tests/local_mode::a_cargo_test_run_records_results_and_keeps_no_timing": 200716fb92b51197
+      requirements/R-6: 883b779f9c309c2d
+      "requirements/R-6/tests/tests::an_agents_capture_keeps_only_its_own_items_durations": 6b9182f4f778fbdc
+      requirements/R-7: 48f33b23cecf64b8
+      "requirements/R-7/tests/evidence::tests::a_nextest_junit_report_is_read_with_names_results_and_durations": 67c07c48577af363
+      "requirements/R-7/tests/local_mode::capture_reads_a_junit_report_into_results_and_durations": 1f2d39a851557162
+      requirements/R-8: 511d03e5ec057faf
+      "requirements/R-8/tests/local_mode::feature_show_and_check_name_the_last_durations": 85e2145f993dd1e0
+      "requirements/R-8/tests/timings::tests::the_last_duration_is_the_newest_kept_one": b6ad56519a418320
+      "requirements/R-8/tests/web::check_item_page_shows_a_tests_last_duration": c201ec3cc31b5ea6
+      requirements/R-9: 0250defe1d5d45b4
+      "requirements/R-9/tests/timings::tests::the_report_ranks_slowest_and_slowing_from_kept_runs_only": f8f2ceab2e7e03a9
+      "requirements/R-9/tests/timings::tests::with_no_shipped_release_the_report_says_there_is_no_baseline": a44794e21487eaab
+      "requirements/R-9/tests/view_daemon::the_timings_routes_answer_last_durations_and_the_report": 22eba13f9ac8fbea
+      statement: 612453e9de0f65a2
+      zachman/how: 5dd547e279b3a599
+      zachman/what: f3b4ce2ec85d00bb
+      zachman/when: 60288812639fc4f6
+      zachman/where: 49911e1dc60d2b51
+      zachman/who: 3bac9c064b53cf96
+      zachman/why: a5c34282e834670b
+    spec_rev: 0ca575dd28b4b523
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/data-model.md
   - design/data-flow.md
 created_at: 2026-11-16T15:15:32.527469757Z
-updated_at: 2026-11-16T18:34:25.480841207Z
+updated_at: 2026-11-16T18:34:26.353008086Z

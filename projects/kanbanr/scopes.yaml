@@ -3665,3 +3665,18 @@
   note: v0.8.0 lane
   worktree: .claude/worktrees/mnt-010
   claimed_at: 2026-11-16T23:00:44.713724384Z
+- id: SC-214
+  role: build
+  item: FTR-060
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/FTR-060-tasks-carry-their-dependencies-and-file
+  base: 636b39d4f6cf1f456b6ed887d80151ec2d6cc221
+  issued_by: Venkatraman B
+  issued_at: 2026-11-16T23:03:53.376132815Z
+  expires_at: 2026-11-17T23:03:53.376132815Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/ftr-060
+  claimed_at: 2026-11-16T23:03:53.376132815Z

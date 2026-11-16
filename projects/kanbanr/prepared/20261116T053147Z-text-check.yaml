@@ -1,0 +1,23 @@
+id: 20261116T053147Z-text-check
+kind: text-check
+subject:
+  item: FTR-037
+  target: item:FTR-006
+fields:
+  outcome: confirmed
+  why: Its R-10 runbook step (press Accept, then a system_baseline board claim) and the route-table row still hold after only_if, re-approval and truth changes
+  covers:
+    text_changed_at: 2026-11-15T20:30:43+05:30
+    commits:
+    - 748241c9c6e8e88ca940eaf10b514fb95e59f84b
+    - ab54a529cdfc4ff8d27aa7cf4d00a03d32a8b50c
+    - 0602f1a7fdb78c90cac7269a9099a0f7409b7b81
+sources:
+- label: A system design baseline, and design at several levels
+  url: item:FTR-006
+- label: FTR-037 change
+  url: commit:0602f1a7fdb78c90cac7269a9099a0f7409b7b81
+by: Claude
+origin: conversation
+at: 2026-11-16T05:31:47.214212175Z
+rev: 0602f1a7fdb78c90cac7269a9099a0f7409b7b81

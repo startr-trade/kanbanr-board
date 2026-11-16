@@ -13,7 +13,11 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks: []
+  created_at: 2026-11-16T15:32:03.46407435Z
 definition:
   statement: The fence check and the tests hold on Windows and macOS as on Linux, for the maintainer releasing kanbanr, so that CI on main passes on every system and a walkthrough run is not refused on Windows
   goals:
@@ -73,4 +77,4 @@ defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T15:30:43.703033017Z
-updated_at: 2026-11-16T15:32:03.179404217Z
+updated_at: 2026-11-16T15:32:03.464077509Z

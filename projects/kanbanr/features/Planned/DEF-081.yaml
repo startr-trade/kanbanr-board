@@ -14,5 +14,161 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A monitor that reads only what each page shows, compressed and revalidated by board revision, for the person deciding and planning on its pages, so that a page opens in under 300 ms instead of moving 8 to 12 MB
+  goals:
+  - G-5
+  - G-0
+  zachman:
+    what: A compact project index, per-item and per-status reads, a memo of every read per board revision with an ETag, gzip on the wire, slice tags on the live stream, and one client cache keyed by URL
+    how: Core read routes for the index, config and items; a server memo and compression layer keyed by a stamp of watcher generation, board HEAD, code HEAD and day; watcher paths mapped to slice tags; pages read through useQuery and re-read only matching slices
+    where: kanbanr-core monitorindex.rs, store.rs, dispatch.rs, openapi.rs; kanbanr-server memo.rs, watcher.rs, routes.rs, lib.rs; web/src/data/*, api.ts, types.ts, App.tsx, useBoardIndex.ts and the Board, Milestone, Milestones, Charter, Status, Feature and Workflow pages
+    when: On every monitor page view and every live update; a read is computed once per board revision
+    who: The person reading and deciding on the monitor; a reviewer on a hosted read-only monitor
+    why: "The UI audit (16 Nov 2026): GET /projects/kanbanr is 4.05 MB, uncompressed and uncached, fetched two or three times per page and again on every live tick; the person: 'The pages are slow because it loads everything.'"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN any project page other than Review and Releases is opened or live-updated, THE SYSTEM SHALL draw it without requesting the whole project (GET /api/projects/{p})
+    tests:
+    - name: web::check_pages_never_fetch_the_whole_board
+      kind: unit
+      state: planned
+    - name: monitor_reads::the_shell_and_link_index_read_only_the_compact_index
+      kind: integration
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL serve, for each project, a compact index holding every item's code, title, kind, status, milestone, sprint, release, goals, requirement ids, task counts and dependencies, the milestones, sprints, releases, ADRs, doc paths and goals, and no specification, definition text, history or todo-list
+    tests:
+    - name: monitorindex::tests::the_index_carries_card_fields_and_no_bodies
+      kind: unit
+      state: planned
+    - name: monitorindex::tests::an_empty_board_has_an_empty_index
+      kind: unit
+      state: planned
+    - name: monitorindex::tests::one_item_reads_with_its_spec_and_a_status_slice_without_specs
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a client's request accepts gzip, THE SYSTEM SHALL send JSON and text responses gzip-compressed, and SHALL leave the event stream uncompressed
+    tests:
+    - name: monitor_reads::json_reads_are_gzipped_when_asked_and_the_event_stream_is_not
+      kind: integration
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN a read is repeated with the ETag it was given and nothing it depends on has changed, THE SYSTEM SHALL answer 304 Not Modified with no body
+    tests:
+    - name: monitor_reads::an_unchanged_read_revalidates_as_not_modified
+      kind: integration
+      state: planned
+    - name: memo::tests::a_stamp_changes_with_a_board_event_a_commit_or_the_day
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: IF a board file of a project changes or the board gains a commit, THEN THE SYSTEM SHALL give that project's reads a new ETag and a body computed after the change, and SHALL keep other projects' ETags
+    tests:
+    - name: monitor_reads::a_board_write_changes_the_etag_of_its_project_only
+      kind: integration
+      state: planned
+    - name: memo::tests::a_body_computed_before_a_change_is_never_served_after_it
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: THE SYSTEM SHALL compute a read at most once per board revision, however many requests ask for it at once, and SHALL hold the kept bodies within a byte cap, dropping the least recently used first
+    tests:
+    - name: memo::tests::two_requests_at_one_stamp_compute_once
+      kind: unit
+      state: planned
+    - name: memo::tests::the_memo_evicts_the_least_recently_used_beyond_its_byte_cap
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN board files of a project change, THE SYSTEM SHALL send one slices event per burst naming the slices that changed, and SHALL keep sending the changed event as before
+    tests:
+    - name: watcher::tests::a_changed_path_maps_to_its_slice_tags
+      kind: unit
+      state: planned
+    - name: watcher::tests::a_burst_of_changes_sends_one_slices_event
+      kind: unit
+      state: planned
+    - name: monitor_reads::the_event_stream_still_sends_changed_and_adds_slices
+      kind: integration
+      state: planned
+  - id: R-8
+    kind: functional
+    text: WHEN a slices event arrives, THE monitor SHALL re-read only the cached reads whose slices it names, and two parts of a page asking for one URL SHALL share one request
+    tests:
+    - name: web::check_cache_rereads_only_matching_slices
+      kind: unit
+      state: planned
+    - name: web::check_cache_shares_one_request_per_url
+      kind: unit
+      state: planned
+  - id: R-9
+    kind: functional
+    text: WHILE a read has returned no data yet, THE monitor SHALL show it as loading and never as empty
+    tests:
+    - name: web::check_query_keeps_loading_apart_from_empty
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: nfr
+    text: WHERE the monitor serves a board the size of this one, THE SYSTEM SHALL keep the compact index under 25 KB and a page view's API reads under 150 KB on the wire
+    iso25010:
+    - Performance efficiency
+    scenario:
+      stimulus: A cold page view of each project page
+      environment: A generated board of 400 items, 1,100 requirements and 2.6 MB of specs, gzip accepted
+      response: The page draws from the index and its own slice
+      measure: Index ≤ 25 KB gzip and ≤ 120 KB raw; sum of API bodies per page ≤ 150 KB gzip; checked by monitor_reads::reads_on_a_board_this_size_stay_within_the_byte_budget
+    tests:
+    - name: monitor_reads::reads_on_a_board_this_size_stay_within_the_byte_budget
+      kind: integration
+      state: planned
+  - id: R-11
+    kind: nfr
+    text: WHERE the monitor serves this board on localhost, THE SYSTEM SHALL answer a warm summary read in under 50 ms and a tab's slice in under 150 ms, and a page SHALL show something useful in under 300 ms
+    iso25010:
+    - Performance efficiency
+    scenario:
+      stimulus: Opening each project page cold, then again after one CLI write
+      environment: A temporary copy of this board, release binary, headless Chromium, localhost
+      response: Reads are served from the memo or computed once
+      measure: p95 of 5 samples per read under the budget, by tools/bench/monitor-reads.sh, recorded by the walkthrough run
+    tests:
+    - name: "walkthrough: monitor reads on a copy of this board stay within their time budgets"
+      kind: walkthrough
+      state: planned
+  - id: R-12
+    kind: functional
+    text: THE SYSTEM SHALL describe GET /projects/{p}/config, with the full project configuration, and the other monitor read routes in the public OpenAPI document, so that the configuration's shape falls under the API v1 stability promise (ADR-0012)
+    tests:
+    - name: openapi::tests::the_monitor_read_routes_are_public_and_described
+      kind: unit
+      state: planned
+  - id: R-13
+    kind: nfr
+    text: WHERE a read depends on the code repository, THE SYSTEM SHALL show a new commit there on the next read and an uncommitted change within 30 seconds
+    iso25010:
+    - Functional suitability
+    scenario:
+      stimulus: A commit, or an uncommitted edit, in the code repository while a page that reads it is open
+      environment: The daemon serving a board with a code repository; the memo warm
+      response: The read is recomputed under a new stamp
+      measure: New code HEAD changes the stamp at once; the same HEAD keeps it for under 30 s (CODE_BUCKET_SECS); checked by memo::tests::a_code_repository_read_is_restamped_by_its_head_and_every_thirty_seconds
+    tests:
+    - name: memo::tests::a_code_repository_read_is_restamped_by_its_head_and_every_thirty_seconds
+      kind: unit
+      state: planned
+  affects_docs:
+  - design/components/monitor.md
+  - design/data-flow.md
+  - design/overview.md
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-16T08:08:17.867790333Z
+updated_at: 2026-11-16T18:29:38.437691213Z

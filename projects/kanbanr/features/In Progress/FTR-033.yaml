@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "P1: The profile model and libraries. profile.rs: the types, problems, content_rev, versioned, check_name, starter, personal_dir, list_personal, get, save, resolve, listing, list, copy_in, diff, Drift, drift; store.rs:…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T21:34:16.233888688Z
   - key: T2
     text: "P2: Detection, touches and ask. profile.rs: Detect matching (Path, Text, and Fact over [FTR-005](/p/kanbanr/feature/FTR-005)'s facts::load) and the bounded walk, detect, touches (with docdrift::name_on_line made pub(c…"
     state: NotStarted
@@ -324,4 +325,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-11T12:41:49.064067778Z
-updated_at: 2026-11-16T21:33:32.481519101Z
+updated_at: 2026-11-16T21:34:16.233888688Z

@@ -79,7 +79,7 @@ definition:
     - name: taskgraph::tests::an_unknown_or_cyclic_task_dependency_is_refused
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: 6e5062b2934852e8d74b0c02ab6b68cf5d4ce9e5
   - id: R-3
     kind: functional
     text: WHEN `kanbanr ready --tasks` runs, THE SYSTEM SHALL list each not-started task whose dependencies are all Completed, whose item is at its build stage, and whose written files overlap no task in progress, and SHALL say for every other open task what it waits on
@@ -313,4 +313,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:21.761566411Z
-updated_at: 2026-11-16T23:40:18.392207672Z
+updated_at: 2026-11-16T23:42:47.328723147Z

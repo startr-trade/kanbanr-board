@@ -1,0 +1,14 @@
+id: 20261116T064627Z-gate-result
+kind: gate-result
+subject:
+  gate: local
+  commit: 21aa04ad997f2c5499f9f2221011e3397f55fd0e
+fields:
+  passed: true
+  note: The one failed check, 'the real board did not move during the run', was caused by the coordinator's own three board writes at 12:10 (28cf340 add FTR-044, 4bcc928 plan SP-005, 6f1fd9b plan v0.9.0), not by a test reaching the board. The first run's three packaging failures came from the build wrapper's separate target folder and passed on this rerun, with the build in the repository's target/. Accepted as passed by the person's choice on 16 Nov 2026.
+sources:
+- label: "make ci rerun on release/v0.6.1 at 21aa04a: 84 of 85 checks passed; log in the coordinator's scratchpad (gate-v061-2.log)"
+by: Claude
+origin: conversation
+at: 2026-11-16T06:46:27.055962483Z
+rev: 21aa04ad997f2c5499f9f2221011e3397f55fd0e

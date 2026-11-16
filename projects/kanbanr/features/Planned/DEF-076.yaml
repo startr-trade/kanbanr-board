@@ -107,5 +107,34 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:33:02.307735638Z
+    rev: 0eac77ff36499ae5
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: 5a181116a8b8e036
+      "requirements/R-1/tests/manual::tests::a_manual_check_is_not_due_before_its_item_reaches_its_build_stage": 7a00c2a043699729
+      requirements/R-2: b842de5e12cd34b8
+      "requirements/R-2/tests/local_mode::a_manual_result_for_an_item_before_its_build_stage_is_refused": dc4de74b84530c99
+      "requirements/R-2/tests/prepared::tests::a_manual_test_record_is_not_prepared_for_an_item_before_its_build_stage": e8b164b0401cc1de
+      requirements/R-3: 4a3dbce00e270f35
+      "requirements/R-3/tests/walkthrough: a manual check of an item still in design shows no Passed, and the scripted person cannot record it": 0dc51360b39c3733
+      "requirements/R-3/tests/web::check_manual_check_offers_no_result_before_its_item_is_built": 42afa887217a549e
+      statement: 38357d05bc06a8a4
+      zachman/how: 5314ed16916fd610
+      zachman/what: cd3048df38b00e21
+      zachman/when: 3f5ad73b65c2ab51
+      zachman/where: 6991cb08169e5b98
+      zachman/who: 52e450d4d8a0b0db
+      zachman/why: e85e8565a5b43ada
+    spec_rev: 2698405fb92cf6e7
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
 created_at: 2026-11-16T02:29:27.60629966Z
-updated_at: 2026-11-16T18:33:01.59396222Z
+updated_at: 2026-11-16T18:33:02.307735638Z

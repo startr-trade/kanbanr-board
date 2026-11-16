@@ -16,5 +16,127 @@ depends_on:
 - DEF-081
 - FTR-046
 todo_lists: []
+definition:
+  statement: One Plan page in place of the Gantt and the Schedule, with Current, Planned and Past tabs whose rows are sprints, releases and milestones on a timeline with today in focus, each row opening to its items drawn where they belong, for the person planning and following the work, so that the plan is a page they look at and can act from
+  goals:
+  - G-5
+  - G-1
+  - G-4
+  zachman:
+    what: "Rows of sprints, releases and milestones per tab (Current: the running sprint and releases in flight or due in a four-week window centred on today; Planned: upcoming sprints, unshipped releases and open milestones on a quarter timeline, soonest first; Past: closed sprints and shipped releases, newest first, planned against delivered and carried); a row's items placed by their sprint, their own moves or their start and estimate, the rest listed as undated; the critical path marked within a row"
+    how: planview::summary, planview::slice(scope) and planview::row(kind, id) are core read routes memoised per board revision (DEF-081); the page reads the summary, then the open tab, then each opened row; A1's Timeline draws lanes and bands with a today line, AccordionRow opens a row; /schedule and /gantt redirect to the Plan page
+    where: api/crates/kanbanr-core/src/planview.rs (new), dispatch.rs, openapi.rs, lib.rs; api/crates/kanbanr-server/src/background.rs; web/src/planTabs.ts (new), web/src/pages/PlanPage.tsx (new), web/src/pages/plan/*.tsx (new), web/src/pages/PortfolioPage.tsx, web/src/main.tsx, web/src/nav.ts; GanttPage.tsx and SchedulePage.tsx removed
+    when: Whenever the Plan page or the portfolio's timeline is opened, a tab or row in it is opened, or the board changes while it is open
+    who: The person planning and following the project; Claude, which reads the same rows to say what is happening now
+    why: "16 Nov 2026: the Gantt is one 393-line Mermaid chart of 11 milestone sections and about 370 rows, undated items stacked at one synthetic date, sprints and releases below every item row, so the person stopped looking at it; it has no current focus and the Schedule only lists milestones by status"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the Plan page opens, THE SYSTEM SHALL read one summary of the plan's rows per tab (Current, Planned, Past) and SHALL show the three tabs labelled with their counts, opening on the tab the URL names, else Current when a sprint is running or a release is in flight, else Planned
+    tests:
+    - name: planview::tests::rows_fall_into_current_planned_and_past
+      kind: unit
+      state: planned
+    - name: view_daemon::the_plan_summary_counts_each_tab
+      kind: integration
+      state: planned
+    - name: web::check_plan_tabs_carry_counts_and_open_current_when_work_runs
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN the Current tab is shown, THE SYSTEM SHALL draw a fixed four-week window centred on today with a today line, widened to cover the running sprint, with a row for each running sprint carrying its burndown and a row for each release in flight or due in the window
+    tests:
+    - name: planview::tests::the_current_window_centres_on_today_and_covers_the_running_sprint
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a row is opened, THE SYSTEM SHALL read that row's items alone and draw each within its sprint's dates when it is in one, at the dates of its own moves when it is finished, at its start and estimate when it has them, and SHALL list the rest as undated rather than at a made-up date, marking the items on the dependency critical path
+    tests:
+    - name: planview::tests::an_item_is_placed_by_its_sprint_its_moves_or_its_start_and_never_at_a_made_up_date
+      kind: unit
+      state: planned
+    - name: planview::tests::a_rows_items_mark_the_critical_path
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN the Planned tab is shown, THE SYSTEM SHALL draw the upcoming sprints, unshipped releases at no stage and open milestones on a quarter timeline, soonest first, a milestone placed by the latest target of the releases its items are planned into, else listed undated, and a milestone row SHALL open to its items by status as the Schedule showed them
+    tests:
+    - name: planview::tests::planned_rows_are_soonest_first_and_milestones_carry_their_items_by_status
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN the Past tab is shown, THE SYSTEM SHALL list closed sprints and shipped releases newest first, each compact with what was planned against what was delivered and what was carried over, and where it went
+    tests:
+    - name: planview::tests::past_rows_are_newest_first_with_planned_delivered_and_carried
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: THE SYSTEM SHALL serve the Plan page in place of the Gantt and Schedule pages, the old addresses opening the Plan page's matching tab, and SHALL keep the open tab and the opened rows in the URL
+    tests:
+    - name: web::check_plan_replaces_the_gantt_and_schedule_pages
+      kind: unit
+      state: planned
+    - name: web::check_plan_url_names_the_tab_and_open_rows
+      kind: unit
+      state: planned
+    - name: "walkthrough: the Plan page opens on Current with today in view and the running sprint's row, a row opens to its items, and /gantt opens the Plan page"
+      kind: walkthrough
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN the Portfolio page shows its timeline, THE SYSTEM SHALL draw one row per project with its running sprint and its releases in flight, in the same Current window
+    tests:
+    - name: planview::tests::the_portfolio_timeline_has_one_row_per_project
+      kind: unit
+      state: planned
+    - name: web::check_portfolio_timeline_has_one_row_per_project
+      kind: unit
+      state: planned
+  - id: R-8
+    kind: functional
+    text: WHEN the board changes while the Plan page is open, THE SYSTEM SHALL re-read the summary and only the tab and rows on screen
+    tests:
+    - name: web::check_plan_page_reads_only_what_is_open
+      kind: unit
+      state: planned
+    - name: "manual: the Plan page's Current tab shows what is happening now at a glance"
+      kind: manual
+      state: planned
+  - id: R-9
+    kind: nfr
+    text: WHERE the board holds 400 items, 6 sprints and 12 releases, THE SYSTEM SHALL answer the plan summary in under 50 ms and a tab's slice in under 150 ms once the board revision is warm
+    iso25010:
+    - Performance efficiency
+    scenario:
+      stimulus: GET /projects/{p}/plan/summary and GET /projects/{p}/plan?scope=planned
+      environment: a generated board under temp_dir, after one warming read at the same revision
+      response: the summary and the slice
+      measure: median of 20 warm reads under 50 ms and 150 ms, timed by view_daemon::the_plan_summary_and_a_tab_slice_meet_their_budgets
+    tests:
+    - name: view_daemon::the_plan_summary_and_a_tab_slice_meet_their_budgets
+      kind: integration
+      state: planned
+  - id: R-10
+    kind: nfr
+    text: THE Plan page SHALL draw sprints and milestones as tall bands labelled beside them with their progress as a filled part, releases as diamonds on their own lane, and today as one solid accent line, because the person chose to read a sprint's progress without opening it and to keep releases clear of the bands (decided 16 Nov 2026)
+    iso25010:
+    - Interaction capability
+    scenario:
+      stimulus: The Current tab with a running sprint half done and a release in flight
+      environment: A desktop window, either theme
+      response: The sprint band shows half filled, the release is a diamond on its lane, today is a line
+      measure: toTimeline gives Band.progress and diamond marks on a release lane; the rendered timeline draws 24 px bands and one accent today line; checked by web::check_plan_timeline_draws_tall_bands_with_progress_a_release_lane_and_a_today_line
+    tests:
+    - name: web::check_plan_timeline_draws_tall_bands_with_progress_a_release_lane_and_a_today_line
+      kind: unit
+      state: planned
+  affects_docs:
+  - design/data-flow.md
+  - design/overview.md
 created_at: 2026-11-16T06:21:45.218479505Z
-updated_at: 2026-11-16T08:08:44.421813671Z
+updated_at: 2026-11-16T18:30:32.844288727Z

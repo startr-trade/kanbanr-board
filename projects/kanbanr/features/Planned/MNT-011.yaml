@@ -141,7 +141,35 @@ definition:
     spec_rev: d24581199ae4e394
     status: Planned
     origin: monitor
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T20:19:36.675494471Z
+    rev: 53b55e61129bc461
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 846b1ff32f57a5f3
+      "requirements/R-1/tests/manual: the person judges, in one grouped approval, that each reclassified test is proven by the test that replaces or covers it": 6f05ffd221828581
+      requirements/R-2: 1cf3440e816d24c7
+      "requirements/R-2/tests/models::tests::a_change_to_tests_only_is_told_apart": aebed926fdf3eb53
+      "requirements/R-2/tests/store::tests::approving_a_tests_only_change_records_its_scope": d7f5cbe37313c66a
+      requirements/R-3: 1bc7ea34af7df366
+      "requirements/R-3/tests/judgement::tests::a_second_manual_test_is_refused": 3c03ebe0ef208b15
+      "requirements/R-3/tests/judgement::tests::observable_wording_is_refused_with_the_kind_to_use": 80ad338aec2ea731
+      statement: 0fe70252fccb444d
+      zachman/how: 6337e23e62a5b7cc
+      zachman/what: ecf245ba6be17f9b
+      zachman/when: e5d1af1360c151d3
+      zachman/where: 3dc98fc41f2b4e41
+      zachman/who: 4babda4cbdf1cb24
+      zachman/why: 625155c9eb1ba8ea
+    spec_rev: d24581199ae4e394
+    note: v0.8.0 design wave; decisions in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-002
   affects_docs:
   - notes/judgement-pass-2026-11.md
 created_at: 2026-11-16T18:29:00.610181207Z
-updated_at: 2026-11-16T19:23:28.485382801Z
+updated_at: 2026-11-16T20:19:36.675494471Z

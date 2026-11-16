@@ -14,5 +14,61 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Patch release notes that list only the patch's own items and say in one line that it holds everything in its parent, drafted again when its fix merges, for anyone reading a release's notes, so that a patch never reads as if it shipped every item of the release it patches
+  goals:
+  - G-6
+  - G-2
+  - G-5
+  zachman:
+    what: "A patch's draft and shipped notes: the parent line with a link to the parent's notes, the patch's own items; the redraft of an untouched draft"
+    how: notes() writes one parent line and no parent item list; an untouched kanbanr draft is recognised by regenerating it from the codes it names, and is drafted again when a planned item merges into the release branch or when a preparation runs; the plan warns when the draft no longer matches what ships
+    where: kanbanr-core releases.rs (notes, work_prepare, ship_release, work_out warnings, a new redraft_notes), releaseprep.rs (relative_link), gitmodel.rs (move_item, Moved); kanbanr-cli main.rs (the move's message)
+    when: At `release add --patch-of`, at each preparation, when a planned item's branch merges into the release branch, at each plan, and at the cut
+    who: The person and the project's users, who read the notes; Claude, who writes them
+    why: "v0.6.1, 16 Nov 2026: the notes ended with 'Included from v0.6.0' and 53 bare codes, and said nothing planned was finished because they were drafted before the fix merged"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a patch release's notes are written, THE SYSTEM SHALL say in one line that the patch contains everything in its parent, link the parent's notes where they are known, and list only the items planned into the patch, never the parent's items
+    tests:
+    - name: releases::tests::patch_release_notes_show_parent_and_additions
+      kind: unit
+      state: red
+    - name: releaseprep::tests::a_relative_link_reaches_the_parents_notes
+      kind: unit
+      state: planned
+    violates: FEAT-184/R-2
+  - id: R-2
+    kind: functional
+    text: WHEN a planned item's branch is merged into a release branch whose notes are still kanbanr's untouched draft, THE SYSTEM SHALL draft the notes again from what would now ship, in its own commit on that branch, and say so
+    tests:
+    - name: releases::tests::a_merge_into_the_release_drafts_untouched_notes_again
+      kind: unit
+      state: red
+    - name: releases::tests::notes_written_by_hand_are_never_drafted_again
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a release is prepared and its notes are an untouched draft that no longer names what would ship, THE SYSTEM SHALL draft them again instead of keeping them
+    tests:
+    - name: releases::tests::preparing_again_replaces_a_stale_untouched_draft
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHILE a release's notes are an untouched draft that names other items than would ship, THE SYSTEM SHALL warn in the promotion plan, naming the items missing from the draft and those it names that would not ship
+    tests:
+    - name: releases::tests::the_plan_warns_when_the_draft_notes_are_stale
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: "THE SYSTEM SHALL word a patch's parent line as 'Patch of <P>. Everything in [<P>](<link to P's notes>) is included; this patch adds:', and without the link where P's notes are not known (the person's choice, 16 Nov 2026: shorter, with the link on the version)"
+    tests:
+    - name: releases::tests::patch_release_notes_show_parent_and_additions
+      kind: unit
+      state: red
 created_at: 2026-11-16T05:54:56.381247291Z
-updated_at: 2026-11-16T17:12:00.916789121Z
+updated_at: 2026-11-16T18:29:31.120317696Z

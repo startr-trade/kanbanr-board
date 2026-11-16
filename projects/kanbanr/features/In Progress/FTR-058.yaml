@@ -76,7 +76,7 @@ definition:
     - name: evidence::tests::nextest_lines_keep_their_durations
       kind: unit
       state: green
-      checked_rev: 10bc865
+      checked_rev: 981eec4faea4
   - id: R-2
     kind: functional
     text: WHEN a run's output holds Vitest 5 verbose lines or Playwright list-reporter lines that end in a duration, THE SYSTEM SHALL keep that duration in milliseconds with the result it already reads
@@ -92,7 +92,7 @@ definition:
     - name: evidence::tests::cargo_test_integration_output_is_read_as_the_boards_test_names
       kind: unit
       state: green
-      checked_rev: 10bc865
+      checked_rev: 981eec4faea4
   - id: R-4
     kind: functional
     text: "WHEN a captured run gives a tracked test a duration, THE SYSTEM SHALL keep it, with the test's item, requirement, result, the run's time and revision, in one file per run under the project's timings folder, written once in the same commit as the results, and SHALL leave the item's file untouched for a test whose state and revision did not change; the file keeps tracked tests only (the person's choice, 16 Nov 2026: untracked tests' times stay in the JUnit report make ci keeps)"
@@ -114,7 +114,7 @@ definition:
     - name: evidence::tests::a_run_without_durations_records_results_and_no_timing
       kind: unit
       state: green
-      checked_rev: 10bc865
+      checked_rev: 981eec4faea4
     - name: local_mode::a_cargo_test_run_records_results_and_keeps_no_timing
       kind: integration
       state: planned
@@ -132,7 +132,7 @@ definition:
     - name: evidence::tests::a_nextest_junit_report_is_read_with_names_results_and_durations
       kind: unit
       state: green
-      checked_rev: 72bbcf9
+      checked_rev: 981eec4faea4
     - name: local_mode::capture_reads_a_junit_report_into_results_and_durations
       kind: integration
       state: planned
@@ -327,4 +327,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:15:32.527469757Z
-updated_at: 2026-11-16T22:36:38.466406177Z
+updated_at: 2026-11-16T23:07:22.135055006Z

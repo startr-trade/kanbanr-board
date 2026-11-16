@@ -23,6 +23,9 @@ todo_lists:
   - key: T2
     text: "T2: api/crates/kanbanr-core/src/manual.rs: ManualWaiting.{release, holds}, holding, and waiting filling them. reviewgroups.rs: the manual slice carries holding. docs/src/reference/openapi.json: regenerated. Tests:"
     state: NotStarted
+  - key: T3
+    text: "T3: web/src/types.ts, web/src/manualTests.ts (ItemGroup, ManualSections, manualGroups), web/scripts/check-manual-groups.mjs (new; prints each name below), web/package.json (check:manual-groups), .github/workflows/ci.yml (…"
+    state: NotStarted
   created_at: 2026-11-16T18:30:59.115524066Z
 definition:
   statement: Manual checks grouped under their item, with the items of the release being shipped first under Holding v<V> and the checks that hold its next promotion named as such, for the person working through manual checks, so that the check blocking a release is the first thing they see and one item's checks are read and taken together
@@ -75,4 +78,4 @@ definition:
       kind: walkthrough
       state: planned
 created_at: 2026-11-16T14:27:30.68463813Z
-updated_at: 2026-11-16T18:30:59.710852367Z
+updated_at: 2026-11-16T18:30:59.963495104Z

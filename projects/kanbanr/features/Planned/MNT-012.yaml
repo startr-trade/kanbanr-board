@@ -14,5 +14,63 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A scripted privacy scan of each board's content at HEAD and in its history, with the fixes made through normal board writes and one confirmation by the person, for the person who publishes the boards on a public address, so that nothing on the hosted site names a person, account, repository, server or home path, or quotes the person, unless the person has read it and let it stand
+  goals:
+  - G-0
+  - G-6
+  - G-2
+  zachman:
+    what: Patterns (built-in categories home-path, email, scratch-path, identity, quotation, plus the person's own listed patterns and allow lines); hits (board, head or history, place, category, pattern, text) in hits.tsv kept outside both boards; a summary with counts and each board's HEAD, with no matched text, on the board
+    how: scripts/privacy_scan.py reads each board's tracked files at HEAD through git archive and its history through git log -p (added lines, messages, identities), never writing to a board; Claude fixes each HEAD hit with kanbanr writes; the person reads the hit list and records the one judgement on the Review page
+    where: scripts/privacy_scan.py, scripts/tests/test_privacy_scan.py, scripts/ci_local.py, .github/workflows/ci.yml, docs/guide/using/hosting.md; board doc notes/privacy-pass-2026-11.md; the kanbanr and katalogr boards
+    when: Once in v0.8.0, last in wave 5b after MNT-001's board pass; again, only for what changed, before the ingress host is published if either board's HEAD has moved
+    who: The person, who lists the patterns and confirms once; Claude, who runs the scan and makes the fixes
+    why: FTR-040 and FTR-030 serve both boards read-only on a public address (B-33, 16 Nov 2026); the boards were written for a private reader first
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the scan runs over a board, THE SYSTEM SHALL list every match of every pattern in every tracked text file of the board at HEAD, each with the board's name, the path, the line, the category and the pattern
+    tests:
+    - name: test_privacy_scan.HeadScan.test_every_match_in_a_tracked_file_is_listed_with_its_place
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL match the built-in categories (home paths, email addresses outside the example domains, scratch paths, quotations attributed to the person) with no pattern file, add the patterns the person's file lists, and leave out every match an `allow:` line of that file covers
+    tests:
+    - name: test_privacy_scan.Patterns.test_built_in_patterns_match_and_allow_lines_suppress
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a pattern matches in a board's history (an added line of an earlier commit, a commit message, or a commit's author or committer), THE SYSTEM SHALL report it as a history hit naming the commit and whether the same text is still at HEAD, and SHALL leave the board's repository unchanged
+    tests:
+    - name: test_privacy_scan.HistoryScan.test_a_history_only_match_is_reported_and_the_repository_is_unchanged
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: THE SYSTEM SHALL write the hit list only to the output folder it is given, and a summary naming each board's HEAD and the counts per board, category and place that contains no matched text
+    tests:
+    - name: test_privacy_scan.Report.test_the_summary_names_no_matched_text
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: IF the output folder is inside a scanned board or inside the repository that holds the script, THEN THE SYSTEM SHALL refuse to scan, exit with status 2, and write nothing
+    tests:
+    - name: test_privacy_scan.Report.test_an_output_folder_inside_a_board_is_refused
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN the pass is done, THE SYSTEM SHALL hold no hit at either board's HEAD that the person has not let stand, with every history hit reported, before the ingress host is published
+    tests:
+    - name: "manual: the person reads the privacy pass's hit list and summary and judges that nothing left on either board should not be public"
+      kind: manual
+      state: planned
+  affects_docs:
+  - notes/privacy-pass-2026-11.md
 created_at: 2026-11-16T18:35:14.154610208Z
-updated_at: 2026-11-16T18:35:24.443856152Z
+updated_at: 2026-11-16T18:47:53.606244628Z

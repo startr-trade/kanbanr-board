@@ -2426,3 +2426,18 @@
   revoked_at: 2026-11-16T17:23:31.075390789Z
   revoked_by: Venkatraman B
   revoked_reason: item shipped in v0.7.0; worktree removed
+- id: SC-144
+  role: build
+  item: MNT-002
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/MNT-002-lay-out-docs-guide-and-docs-system
+  base: 981eec4faea492d7f5061ce9b813b71f09ea4417
+  issued_by: Venkatraman B
+  issued_at: 2026-11-16T19:15:38.335599671Z
+  expires_at: 2026-11-17T19:15:38.335599671Z
+  note: "v0.8.0 batch 1: the docs rename, alone (X7)"
+  worktree: .claude/worktrees/mnt-002
+  claimed_at: 2026-11-16T19:15:38.335599671Z

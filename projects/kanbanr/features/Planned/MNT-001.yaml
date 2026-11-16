@@ -41,6 +41,9 @@ todo_lists:
   - key: T8
     text: "T8: Skill, docs, changelog, board doc: skill/kanbanr/SKILL.md evidence paragraph (the sections, the rename rule, the re-run), docs/guide/using/the-method.md \"Evidence, not intentions\", docs/guide/reference/cli.md kanbanr…"
     state: NotStarted
+  - key: T9
+    text: "T0 (design numbering): return this item's ten tests recorded red with no revision to planned; done by the corrected definition staged on 17 Nov"
+    state: NotStarted
   created_at: 2026-11-14T19:40:28.373799144Z
 definition:
   statement: A reconciliation of the board's test evidence against the code — every recorded result whose test is not defined under that name, every green at a revision that never held the test, every named test that has never run, the open manual checks per item and per release, and the finished items with no definition — for the maintainer, so that a green on the board is a test that exists and ran, and the manual load is seen before it grows
@@ -179,4 +182,4 @@ definition:
   affects_docs:
   - design/data-flow.md
 created_at: 2026-11-03T14:27:48.243177075Z
-updated_at: 2026-11-16T18:31:09.11133232Z
+updated_at: 2026-11-16T18:31:54.515992358Z

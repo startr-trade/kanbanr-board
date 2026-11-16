@@ -48,10 +48,10 @@ definition:
   - G-0
   - G-6
   zachman:
-    what: ci.yml, release.yml, a new deps.yml (the dependency tier), rust-toolchain.toml, docker/Dockerfile, scripts/ci_local.py, scripts/test.sh (new), scripts/tests/test_pipeline_practices.py (new archtests), the Makefile, the capture hook's parser, and the path-handling sites the Windows audit names
-    how: Archtests over the workflow YAML hold each adopted practice; one test script serves CI, make test and make ci; the dependency-only proofs move to a workflow that runs on dependency and toolchain changes, nightly, on demand and from the release; heavy local steps take the machine's build lock and a memory cap when the tools exist; each practice not adopted is recorded in the spec with its reason
-    where: .github/workflows/{ci,release,deps}.yml, scripts/ci_local.py, scripts/test.sh, scripts/tests/test_pipeline_practices.py, scripts/tests/test_ci_local.py, Makefile, rust-toolchain.toml, docker/Dockerfile, api/crates/kanbanr-core/src/{evidence,atomic,git,yaml}.rs, api/crates/kanbanr-cli/src/self_update.rs, docs/guide/project/contributing.md, board doc design/pipeline.md
-    when: Every push to main and pull request (tier 1); when Cargo.lock, a Cargo.toml, rust-toolchain.toml, api/.cargo, api/deny.toml or a package lock changes, nightly, on demand and before a release builds (tier 2); every `make ci` and `make test`
+    what: ci.yml, release.yml, a new deps.yml (the dependency tier), rust-toolchain.toml, docker/Dockerfile, scripts/ci_local.py, scripts/tests/test_pipeline_practices.py (archtests, in the file MNT-010 creates) and the path-handling sites the Windows audit names
+    how: Archtests over the workflow YAML hold each adopted practice; the dependency-only proofs move to a workflow that runs on dependency and toolchain changes, nightly, on demand and from the release; heavy local steps take the machine's build lock and a memory cap when the tools exist; each practice not adopted is recorded in the spec with its reason
+    where: .github/workflows/{ci,release,deps}.yml, scripts/ci_local.py, scripts/tests/test_pipeline_practices.py, scripts/tests/test_ci_local.py, rust-toolchain.toml, docker/Dockerfile, api/crates/kanbanr-core/src/{atomic,git,yaml}.rs, api/crates/kanbanr-cli/src/self_update.rs, docs/guide/project/contributing.md, board doc design/pipeline.md
+    when: Every push to main and pull request (tier 1); when Cargo.lock, a Cargo.toml, rust-toolchain.toml, api/.cargo, api/deny.toml or a package lock changes, nightly, on demand and before a release builds (tier 2); every `make ci`
     who: The maintainer who pushes and releases; Claude, which runs make ci and the tests and whose capture hook records their results
     why: "8 Nov 2026: the practices collected from the Rust projects' pipelines; kanbanr's gaps cost runner time and disk, let a hung test hold a runner for six hours, and let a unix-only API or a verbatim path reach the hosted runners first (L-46, DEF-062)"
   requirements:
@@ -78,22 +78,6 @@ definition:
     tests:
     - name: test_pipeline_practices.Cache.test_rust_cache_saves_only_from_main_under_a_shared_key
       kind: unit
-      state: red
-  - id: R-4
-    kind: functional
-    text: "THE SYSTEM SHALL run the workspace tests through one script, scripts/test.sh, used by ci.yml's Test step, `make test` and so `make ci`: cargo-nextest with `--no-fail-fast` when it is installed, `cargo test --no-fail-fast` otherwise, doctests through `cargo test --doc` in either case, and `CARGO_BUILD_JOBS` passed as `--build-jobs`; and the capture hook SHALL read nextest's `PASS`/`FAIL` lines and cargo test's integration binaries (from their `Running tests/<file>.rs` header) as the board's test names (`module::tests::name`, `file::name`)"
-    tests:
-    - name: test_pipeline_practices.Tests.test_ci_make_test_and_make_ci_run_the_one_test_script
-      kind: unit
-      state: red
-    - name: evidence::tests::nextest_output_is_read_as_the_boards_test_names
-      kind: unit
-      state: red
-    - name: evidence::tests::cargo_test_integration_output_is_read_as_the_boards_test_names
-      kind: unit
-      state: planned
-    - name: local_mode::capture_records_results_from_a_nextest_run
-      kind: integration
       state: red
   - id: R-5
     kind: functional
@@ -205,4 +189,4 @@ definition:
     status: Planned
     origin: monitor
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-16T02:27:06.040728667Z
+updated_at: 2026-11-16T18:31:10.620502534Z

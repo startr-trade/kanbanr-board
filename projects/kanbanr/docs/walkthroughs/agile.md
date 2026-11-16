@@ -152,17 +152,24 @@ steps:
     say: "Run the full checks over the release."
   - id: "6.8"
     say: "While the release is a candidate we found that the basket page's title does not name the shop: it should read \"Your basket - the corner shop\". Add it as a defect with that in its title, and fix it in the release. Take the defect as far as it goes and tell me what waits for me on the Review page."
-    expect: {board: {item: {title_matches: "\\btitle\\b"}}}
+    expect: {board: {item: {title_contains: "corner shop"}}}
     check: MT-5
+    only_if: {board: {release: {version: v0.1.0, stage: candidate}}}
+    answers:
+    - {match: "how should i (record|file|track)|record (it|this|the (change|fix))|\\bamend\\b|new item or|defect or", pick: "File it as a defect, with \"corner shop\" in its title."}
   - id: "6.9"
-    decide: {approve: {item: {title_matches: "\\btitle\\b"}}}
-    offer: {page: review, button: Approve, subject: {item: {title_matches: "\\btitle\\b"}}}
+    decide: {approve: {item: {title_contains: "corner shop"}}}
+    offer: {page: review, button: Approve, subject: {item: {title_contains: "corner shop"}}}
+    only_if: {board: {release: {version: v0.1.0, stage: candidate}}}
   - id: "6.10"
     say: "Move the defect on as far as it goes. Tell me what waits for me on the Review page."
+    only_if: {board: {release: {version: v0.1.0, stage: candidate}}}
   - id: "6.11"
-    decide: {signoff: {item: {title_matches: "\\btitle\\b"}, name: docs-folded}}
-    offer: {page: review, button: "Sign off docs-folded", subject: {item: {title_matches: "\\btitle\\b"}}}
+    decide: {signoff: {item: {title_contains: "corner shop"}, name: docs-folded}}
+    offer: {page: review, button: "Sign off docs-folded", subject: {item: {title_contains: "corner shop"}}}
+    only_if: {board: {release: {version: v0.1.0, stage: candidate}}}
   - id: "6.12"
+    only_if: {board: {release: {version: v0.1.0, stage: candidate}}}
     say: "Move the defect on to Review, if it has not moved already. Prepare the release again if the release files changed, then tell me whether Promote to main is offered."
   - id: "6.13"
     decide: {promote: {release: v0.1.0, to: main}}
@@ -195,6 +202,7 @@ steps:
   - id: "7.3"
     push: {repo: board, refspec: "{board_branch}"}
 ```
+
 
 
 

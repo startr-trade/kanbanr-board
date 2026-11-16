@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: web/src/nav.ts (new; AreaKey, NavEntry, NavArea, NAV, visibleAreas, activeEntry, hereLabel), web/src/navState.ts (new; NavEvent, NavState, navReducer), web/scripts/check-nav.mjs (new), web/package.json (check:nav), .g…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T23:22:33.954907398Z
   - key: T2
     text: "T2: web/src/App.tsx: replace nav.tabs and ProjectTab with the NAV-driven <nav class=\"nav\">: area items, menus, the mobile toggle, the here label, and the global nav moved inside for mobile ordering. Use useReducer(navRedu…"
     state: NotStarted
@@ -206,4 +207,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.758615243Z
-updated_at: 2026-11-16T23:21:19.394189064Z
+updated_at: 2026-11-16T23:22:33.954907398Z

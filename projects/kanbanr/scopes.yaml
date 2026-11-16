@@ -3707,3 +3707,18 @@
   note: v0.8.0 lane
   worktree: .claude/worktrees/ftr-006
   claimed_at: 2026-11-16T23:14:14.767615494Z
+- id: SC-216
+  role: build
+  item: DEF-080
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: fix/DEF-080-git-history-reads-return-nothing-when-li
+  base: 16d133cfd80141540f343a2be4428b9436c02f37
+  issued_by: Venkatraman B
+  issued_at: 2026-11-16T23:17:32.396273016Z
+  expires_at: 2026-11-17T23:17:32.396273016Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/def-080
+  claimed_at: 2026-11-16T23:17:32.396273016Z

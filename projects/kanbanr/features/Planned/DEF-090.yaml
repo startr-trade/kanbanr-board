@@ -20,6 +20,9 @@ todo_lists:
   - key: T1
     text: "T1: web/src/inFlight.ts (new): guardInFlight. web/scripts/check-review-outcome.mjs (new), its R-2 part: it prints web::check_prepared_panel_sends_one_request_per_click_until_it_returns. Also web/package.json (check:review…"
     state: NotStarted
+  - key: T2
+    text: "T2: web/src/components/PreparedPanel.tsx: the prop types, the guard, and both buttons disabled while in flight. The check's source assertions for R-2. Depends on T1."
+    state: NotStarted
   created_at: 2026-11-16T18:29:57.184162781Z
 definition:
   statement: A Review page that shows the outcome of every answer to a prepared result, a rejection included, and sends one request per press, for the person rejecting what Claude prepared, so that a rejected record never leaves its form on screen inviting a second click
@@ -54,4 +57,4 @@ defect:
   found_in: v0.6.1
   escaped: false
 created_at: 2026-11-16T12:19:31.006852627Z
-updated_at: 2026-11-16T18:29:57.432678149Z
+updated_at: 2026-11-16T18:29:57.672704819Z

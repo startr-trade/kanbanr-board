@@ -28,6 +28,9 @@ todo_lists:
   - key: T3
     text: "T3: api/crates/kanbanr-core/src/attention.rs (new: Attention, AttentionLine, Section, attention), src/lib.rs, src/dispatch.rs (GET /projects/{p}/attention), src/openapi.rs; api/crates/kanbanr-server/src/routes.rs (reads_c…"
     state: NotStarted
+  - key: T4
+    text: "T4: api/crates/kanbanr-core/src/overview.rs (new: every type in Schema and overview), src/lib.rs, src/dispatch.rs (GET /projects/{p}/overview), src/openapi.rs; api/crates/kanbanr-server/src/routes.rs (reads_code_repo gain…"
+    state: NotStarted
   created_at: 2026-11-16T18:30:45.695773779Z
 definition:
   statement: A Project Overview as each project's landing page, led by what needs the person and what is happening now, with a Needs-you badge and drawer on every page, for the person and anyone they show the board to, so that one screen says what to decide, where the work stands and how much the board holds, every number leading to its list
@@ -176,4 +179,4 @@ definition:
   - design/components/monitor.md
   - design/data-flow.md
 created_at: 2026-11-16T08:08:08.127420259Z
-updated_at: 2026-11-16T18:30:46.474336913Z
+updated_at: 2026-11-16T18:30:46.776859795Z

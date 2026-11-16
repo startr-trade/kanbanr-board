@@ -65,7 +65,7 @@ definition:
     - name: releasegates::tests::a_stage_gate_from_the_baseline_counts_as_asking_for_the_gate
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: 8788b2d86f1131b137f5d491771fda8d8cf6631c
     - name: prepared::tests::preparing_a_gate_no_stage_asks_for_warns_and_names_the_stages
       kind: unit
       state: red
@@ -200,4 +200,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T16:44:02.338686391Z
-updated_at: 2026-11-16T23:35:41.131796634Z
+updated_at: 2026-11-16T23:35:41.70373202Z

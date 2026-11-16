@@ -112,7 +112,8 @@ definition:
     tests:
     - name: hooks::tests::the_stop_check_blocks_once_and_never_after_another_hooks_block
       kind: unit
-      state: planned
+      state: green
+      checked_rev: cd02674
   - id: R-7
     kind: functional
     text: WHEN kanbanr's Claude Code hooks are installed or removed, THE SYSTEM SHALL add or remove only entries whose command is a kanbanr CLI hook or runs a script in kanbanr's skill hooks folder, and SHALL leave every other entry on the same events and matchers, and their order, as they were
@@ -269,4 +270,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:27:47.964505745Z
-updated_at: 2026-11-16T22:17:55.383883424Z
+updated_at: 2026-11-16T22:17:56.566587386Z

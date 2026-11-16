@@ -69,7 +69,8 @@ definition:
     tests:
     - name: web::check_nav_menus_open_one_at_a_time_and_close_on_escape
       kind: unit
-      state: planned
+      state: green
+      checked_rev: ae594c6
     - name: web::check_nav_menus_are_disclosure_buttons
       kind: unit
       state: planned
@@ -210,4 +211,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.758615243Z
-updated_at: 2026-11-16T23:37:27.376450849Z
+updated_at: 2026-11-16T23:37:27.863526373Z

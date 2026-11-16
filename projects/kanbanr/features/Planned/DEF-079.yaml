@@ -60,7 +60,37 @@ definition:
     - name: origin::the_image_health_check_request_passes_the_host_check
       kind: integration
       state: red
+  approval:
+    by: Claude
+    at: 2026-11-16T18:33:07.295911796Z
+    rev: 089a10ee114367b9
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: 95f0d5fdc4cde04f
+      "requirements/R-1/tests/image: a serving monitor reports healthy": a1c4d6e070069c93
+      "requirements/R-1/tests/origin::the_image_health_check_request_passes_the_host_check": 9a71fe1f646f069e
+      requirements/R-2: 9fa6beb45cf8007a
+      "requirements/R-2/tests/origin::a_request_for_another_host_is_refused": 94d1b88ef6ce7587
+      "requirements/R-2/tests/origin::the_image_health_check_request_passes_the_host_check": 9a71fe1f646f069e
+      statement: 268ca48dcf4a086b
+      zachman/how: 622f96f0b7272f08
+      zachman/what: 9fe5c22996ea5be4
+      zachman/when: e02563c9cb10c705
+      zachman/where: 78374f8dd240c383
+      zachman/who: 5b7d2b74540dcca3
+      zachman/why: af0d86a00df01ef6
+    origin: delegated
+    delegation: DLG-001
+  approvals:
+  - at: 2026-11-16T18:33:07.295911796Z
+    by: Claude
+    verdict: approved
+    rev: 089a10ee114367b9
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - using/the-monitor.md
 created_at: 2026-11-16T06:04:09.599835188Z
-updated_at: 2026-11-16T18:29:35.46298321Z
+updated_at: 2026-11-16T18:33:07.295911796Z

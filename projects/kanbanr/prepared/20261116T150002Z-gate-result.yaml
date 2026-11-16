@@ -1,0 +1,14 @@
+id: 20261116T150002Z-gate-result
+kind: gate-result
+subject:
+  gate: local
+  commit: 1b4d4b2133dccad8a597eee54f7e45fdb339bd30
+fields:
+  passed: true
+  note: 90 of 91 checks passed. The one failure, 'the real board did not move during the run', was two board commits Claude made mid-run at 19:57 (f4c5ad1 filing FTR-057, a8d3c03 planning it into v0.8.0); no test reached the board. Accepted with this note by the person's choice, as for the v0.6.x gate.
+sources:
+- label: make ci over release/v0.7.0 in a detached worktree, 16 Nov 2026 19:55-20:13; log kept in the session scratchpad (gate-v070.log)
+by: Claude
+origin: conversation
+at: 2026-11-16T15:00:02.273105833Z
+rev: 1b4d4b2133dccad8a597eee54f7e45fdb339bd30

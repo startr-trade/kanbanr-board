@@ -62,15 +62,15 @@ definition:
     - name: test_ci_local.ImageBuild.test_the_gate_pulls_and_refreshes_the_package_layer
       kind: unit
       state: green
-      checked_rev: 93f17e8b43329ceabce476dab4f5f3b6f3dc5eb2
+      checked_rev: 981eec4faea4
     - name: test_ci_local.ImageBuild.test_each_run_refreshes_with_a_new_value
       kind: unit
       state: green
-      checked_rev: 93f17e8b43329ceabce476dab4f5f3b6f3dc5eb2
+      checked_rev: 981eec4faea4
     - name: test_ci_local.ImageBuild.test_the_dockerfile_declares_the_refresh_before_its_package_layer
       kind: unit
       state: green
-      checked_rev: 93f17e8b43329ceabce476dab4f5f3b6f3dc5eb2
+      checked_rev: 981eec4faea4
   - id: R-2
     kind: functional
     text: WHEN the test-capture hook records results from a test run made in a build agent's worktree, THE SYSTEM SHALL resolve the agent scope from the directory the tool ran in, keep only that scope's item's results, and commit the board write with that scope's Agent-Scope trailer
@@ -144,4 +144,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-08T04:37:31.885057588Z
-updated_at: 2026-11-16T21:29:42.312344242Z
+updated_at: 2026-11-16T21:58:05.18715584Z

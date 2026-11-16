@@ -65,6 +65,7 @@ definition:
     - name: test_ci_local.WorkflowsAreClassified.test_ci_local_every_step_is_classified_and_every_vars_value_has_a_local_stand_in
       kind: integration
       state: green
+      checked_rev: 981eec4faea4
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL set `CARGO_INCREMENTAL=0`, `CARGO_PROFILE_DEV_DEBUG=0` and `CARGO_PROFILE_TEST_DEBUG=0` on every job that compiles Rust in ci.yml, release.yml and deps.yml, and SHALL give every such job `timeout-minutes` of 60 and every other job one of at most 30
@@ -88,10 +89,12 @@ definition:
     tests:
     - name: test_ci_local.HeavySteps.test_heavy_steps_take_the_lock_and_the_memory_cap_when_the_tools_exist
       kind: unit
-      state: red
+      state: green
+      checked_rev: 981eec4faea4
     - name: test_ci_local.HeavySteps.test_heavy_steps_run_plainly_without_flock_or_systemd_run
       kind: unit
-      state: red
+      state: green
+      checked_rev: 981eec4faea4
   - id: R-6
     kind: functional
     text: THE SYSTEM SHALL run the proofs only a dependency or toolchain change can affect — cargo deny, cargo audit, npm audit, the locked-build and clean-install check, the SBOM build, the TLS-backend check and a `cargo check --locked --workspace --all-targets` on the declared `rust-version` — in deps.yml, triggered by a change to api/Cargo.lock, any Cargo.toml, rust-toolchain.toml, api/.cargo/**, api/deny.toml, web or editor package files or deps.yml itself, nightly, on `workflow_dispatch`, and from release.yml before anything is built; and ci.yml SHALL hold none of them
@@ -136,6 +139,7 @@ definition:
     - name: test_ci_local.ImageBuild.test_the_dockerfile_declares_the_refresh_before_its_package_layer
       kind: unit
       state: green
+      checked_rev: 981eec4faea4
   approval:
     by: Claude
     at: 2026-11-16T18:34:34.332836588Z
@@ -243,4 +247,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-16T21:56:18.610583867Z
+updated_at: 2026-11-16T21:58:05.187079732Z

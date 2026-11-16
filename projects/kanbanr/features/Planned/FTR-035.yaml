@@ -99,6 +99,9 @@ definition:
     - name: skill::tests::skill_asks_for_a_verdict_only_in_conversation_mode_with_the_boards_question
       kind: unit
       state: planned
+    - name: hooks::tests::status_warns_of_a_pre_tool_use_hook_on_ask_user_question_but_not_the_walkthroughs
+      kind: unit
+      state: planned
     - name: "manual: in a walkthrough in conversation mode, an approval given in chat is recorded with no monitor click"
       kind: manual
       state: planned
@@ -149,4 +152,4 @@ definition:
   - design/overview.md
   - decisions/0019-decisions-are-taken-where-the-project-ch.md
 created_at: 2026-11-12T12:40:34.664447235Z
-updated_at: 2026-11-15T20:32:51.849243617Z
+updated_at: 2026-11-16T18:30:19.082726952Z

@@ -109,7 +109,8 @@ definition:
       state: planned
     - name: memo::tests::a_body_computed_before_a_change_is_never_served_after_it
       kind: unit
-      state: planned
+      state: green
+      checked_rev: f9c0dee
   - id: R-6
     kind: functional
     text: THE SYSTEM SHALL compute a read at most once per board revision, however many requests ask for it at once, and SHALL hold the kept bodies within a byte cap, dropping the least recently used first
@@ -322,4 +323,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-16T20:17:41.776509665Z
+updated_at: 2026-11-16T20:17:42.683547265Z

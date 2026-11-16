@@ -19,8 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T0: Measure, change nothing. On main, warm cache, under flock ~/.cache/heavy-build.lock: (a) wall time of cd api && cargo test --locked (today's make test); (b) the \"Test\" step's time in a make ci run (from its timestamps…"
-    state: InProgress
-    changed_at: 2026-11-16T19:18:05.486527455Z
+    state: Completed
+    changed_at: 2026-11-16T19:52:20.900227958Z
   - key: T2
     text: "T1: scripts/test.sh (new, chmod +x, LF) exactly as in \"Public signatures\". scripts/tests/test_ci_local.py class TestScript(unittest.TestCase): a setUp that writes a stub cargo into a temp dir (it appends \"$*\" to $STUB_LOG…"
     state: NotStarted
@@ -213,4 +213,4 @@ definition:
   - design/pipeline.md
   - design/overview.md
 created_at: 2026-11-16T15:14:49.460413492Z
-updated_at: 2026-11-16T19:18:05.48734605Z
+updated_at: 2026-11-16T19:52:20.901843793Z

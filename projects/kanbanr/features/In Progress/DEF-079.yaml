@@ -47,7 +47,8 @@ definition:
     tests:
     - name: origin::the_image_health_check_request_passes_the_host_check
       kind: integration
-      state: red
+      state: green
+      checked_rev: 483743b
     - name: "image: a serving monitor reports healthy"
       kind: integration
       state: red
@@ -124,4 +125,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:04:09.599835188Z
-updated_at: 2026-11-16T19:42:55.914964721Z
+updated_at: 2026-11-16T19:43:12.14059749Z

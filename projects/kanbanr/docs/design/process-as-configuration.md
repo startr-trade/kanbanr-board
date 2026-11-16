@@ -137,8 +137,9 @@ refuses such a board (`SchemaTooNew`) instead of silently ignoring its guardrail
   task write reports why. It also does not fire for an item planned into a release that has not
   shipped: that item ends when the release is cut (see Part 3,
   [DEF-019](/p/kanbanr/feature/DEF-019)).
-- **doctor** becomes phase-aware: it warns about the gaps for the item's **next** gate, not
-  every possible gap. The `warns:` lists feed it too.
+- **doctor** becomes phase-aware: it warns about the gaps of the gate the item passed to reach its
+  **current** stage, and counts what its **next** gate still asks apart from the warnings
+  ([DEF-021](/p/kanbanr/feature/DEF-021)). The `warns:` lists feed it too.
 - **Review queue:** it lists items blocked at their next gate for want of `approved` or a
   sign-off, with a button for each: Approve, Ratify or Sign off.
 - **`query --gap`** uses the engine.
@@ -269,6 +270,12 @@ the checks can't see. For `docs-folded` that work is the item's documents, so th
    ([DEF-046](/p/kanbanr/feature/DEF-046));
 4. every board doc linked under the Design's `### Affects docs` has changed since the item entered
    its stage, as for `affects_docs` (DEF-046).
+
+The offer, `kanbanr check` and a move measure from when the item entered the stage it is in; a move
+judges its gate before the item leaves. doctor, re-judging the gate an item passed to reach its
+stage, measures `docs_updated` over the window that move used, from when the item entered the stage
+it moved from, so a doc folded just before the move is not reported as unchanged after it, and its
+warning names that stage ([DEF-074](/p/kanbanr/feature/DEF-074)).
 
 When the sign-off is given it records the item's branch tips (`branch_heads`). A commit on the
 branch after that lapses it: the Review page, `kanbanr check` and the gated move all say so, and a

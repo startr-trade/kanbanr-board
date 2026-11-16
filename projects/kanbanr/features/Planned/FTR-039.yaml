@@ -172,8 +172,52 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:33:56.972652748Z
+    rev: 92fb9e1f96fab31e
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: d0b3f7a9917c03ef
+      "requirements/R-1/tests/judgement::tests::a_second_manual_test_is_refused": 3c03ebe0ef208b15
+      "requirements/R-1/tests/judgement::tests::an_item_that_already_had_two_keeps_them_until_one_is_added_or_renamed": 12ad8df39950884d
+      "requirements/R-1/tests/local_mode::feature_define_refuses_a_second_manual_test": 0c9ca03798d0bdbd
+      requirements/R-2: 924e75c472fa6652
+      "requirements/R-2/tests/judgement::tests::a_manual_test_must_say_what_the_person_judges": e9f30220a5634626
+      "requirements/R-2/tests/judgement::tests::a_test_that_says_what_a_person_judges_is_accepted": fe401698f999e42d
+      "requirements/R-2/tests/judgement::tests::observable_wording_is_refused_with_the_kind_to_use": 80ad338aec2ea731
+      requirements/R-3: 8e1d2faecf3a36ce
+      "requirements/R-3/tests/local_mode::finish_completes_an_item_whose_only_open_test_is_a_judgement_test": 9967507f7957c370
+      "requirements/R-3/tests/readiness::tests::a_judgement_test_never_holds_an_items_gate": 124182bd33665311
+      requirements/R-4: 2662a7b429c57489
+      "requirements/R-4/tests/releases::tests::an_open_judgement_test_is_asked_at_the_cut": 0a1840f3498b6e88
+      requirements/R-5: 87ed8f9c7232c078
+      "requirements/R-5/tests/models::tests::a_change_to_tests_only_is_told_apart": aebed926fdf3eb53
+      "requirements/R-5/tests/review::tests::a_tests_only_change_is_marked_on_its_review_entry": c68f1de361c40580
+      "requirements/R-5/tests/store::tests::approving_a_tests_only_change_records_its_scope": d7f5cbe37313c66a
+      requirements/R-6: ea2bd9dad7383c9a
+      "requirements/R-6/tests/doctor::tests::doctor_reports_manual_tests_that_break_the_judgement_rule": 8da36e09381b85f2
+      "requirements/R-6/tests/judgement::tests::findings_name_an_item_with_two_manual_tests_or_observable_wording": d0fe479b3bfc0755
+      requirements/R-7: 914f07312d0b640d
+      "requirements/R-7/tests/models::tests::no_definition_template_offers_a_manual_test": 60c371e25e146ca2
+      statement: 06cdabf11d9862d2
+      zachman/how: 01972ff303a1fe8b
+      zachman/what: 6add08fcc034907b
+      zachman/when: c18b3202d63a956e
+      zachman/where: 6a06ac7f38532f7f
+      zachman/who: b9bbd095b9af354e
+      zachman/why: 625155c9eb1ba8ea
+    spec_rev: 0cbbfa2b23c4b97c
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/data-model.md
   - notes/feature-definition-method.md
 created_at: 2026-11-15T17:43:08.799193711Z
-updated_at: 2026-11-16T18:33:56.114197675Z
+updated_at: 2026-11-16T18:33:56.972652748Z

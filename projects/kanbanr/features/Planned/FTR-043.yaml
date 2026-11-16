@@ -166,8 +166,60 @@ definition:
     - name: web::check_plan_timeline_draws_tall_bands_with_progress_a_release_lane_and_a_today_line
       kind: unit
       state: planned
+  approval:
+    by: Claude
+    at: 2026-11-16T18:34:02.661241705Z
+    rev: b133db309f868812
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-4: ca6587b09b8ed8a7
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 07d2e0149d97d49c
+      "requirements/R-1/tests/planview::tests::rows_fall_into_current_planned_and_past": 54a15b1cf82b8eb0
+      "requirements/R-1/tests/view_daemon::the_plan_summary_counts_each_tab": d3c50c9cbc37ac52
+      "requirements/R-1/tests/web::check_plan_tabs_carry_counts_and_open_current_when_work_runs": 431937447d845374
+      requirements/R-10: ea3fc701d18b1bb5
+      "requirements/R-10/tests/web::check_plan_timeline_draws_tall_bands_with_progress_a_release_lane_and_a_today_line": 7a90de56803e4ec1
+      requirements/R-2: df3b14e169607475
+      "requirements/R-2/tests/planview::tests::the_current_window_centres_on_today_and_covers_the_running_sprint": e7de412ba18f7aed
+      requirements/R-3: b2487a66f4759294
+      "requirements/R-3/tests/planview::tests::a_rows_items_mark_the_critical_path": 4003bfd10cfa9070
+      "requirements/R-3/tests/planview::tests::an_item_is_placed_by_its_sprint_its_moves_or_its_start_and_never_at_a_made_up_date": a021720cfd7f8c2e
+      requirements/R-4: 78ea02a3852e3593
+      "requirements/R-4/tests/planview::tests::planned_rows_are_soonest_first_and_milestones_carry_their_items_by_status": 566555c774b4ead3
+      requirements/R-5: e79a0c1ec94d5a10
+      "requirements/R-5/tests/planview::tests::past_rows_are_newest_first_with_planned_delivered_and_carried": f0096afcf4ee2f2f
+      requirements/R-6: 25b9e49b70f27163
+      "requirements/R-6/tests/walkthrough: the Plan page opens on Current with today in view and the running sprint's row, a row opens to its items, and /gantt opens the Plan page": 5bf925dde559b246
+      "requirements/R-6/tests/web::check_plan_replaces_the_gantt_and_schedule_pages": f82930574e1480a1
+      "requirements/R-6/tests/web::check_plan_url_names_the_tab_and_open_rows": b31155cce0a62323
+      requirements/R-7: f6f6a93931e8006d
+      "requirements/R-7/tests/planview::tests::the_portfolio_timeline_has_one_row_per_project": a0d5927449b498c7
+      "requirements/R-7/tests/web::check_portfolio_timeline_has_one_row_per_project": fae3a9d122a1f3b7
+      requirements/R-8: 7972fd708c6bcbc6
+      "requirements/R-8/tests/manual: the Plan page's Current tab shows what is happening now at a glance": 4a6036e6b0362e18
+      "requirements/R-8/tests/web::check_plan_page_reads_only_what_is_open": 974bc5b225b77cd5
+      requirements/R-9: 3711d5658f46ae23
+      "requirements/R-9/tests/view_daemon::the_plan_summary_and_a_tab_slice_meet_their_budgets": 03ad4276c6a2d89a
+      statement: dddde80a607af0bf
+      zachman/how: e5a64e3086963f22
+      zachman/what: ec205118ed78e7cc
+      zachman/when: d5f38bca176cd6a9
+      zachman/where: af268914c4614e15
+      zachman/who: 76ac8da9f661b5cf
+      zachman/why: 1c4ea00b787777fe
+    origin: delegated
+    delegation: DLG-001
+  approvals:
+  - at: 2026-11-16T18:34:02.661241705Z
+    by: Claude
+    verdict: approved
+    rev: b133db309f868812
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/data-flow.md
   - design/overview.md
 created_at: 2026-11-16T06:21:45.218479505Z
-updated_at: 2026-11-16T18:30:36.09441185Z
+updated_at: 2026-11-16T18:34:02.661241705Z

@@ -23,6 +23,9 @@ todo_lists:
   - key: T2
     text: "T2: web/src/components/PreparedPanel.tsx: the prop types, the guard, and both buttons disabled while in flight. The check's source assertions for R-2. Depends on T1."
     state: NotStarted
+  - key: T3
+    text: "T3: web/src/manualTests.ts (Outcome, outcomeLine) and web/src/pages/ReviewPage.tsx:"
+    state: NotStarted
   created_at: 2026-11-16T18:29:57.184162781Z
 definition:
   statement: A Review page that shows the outcome of every answer to a prepared result, a rejection included, and sends one request per press, for the person rejecting what Claude prepared, so that a rejected record never leaves its form on screen inviting a second click
@@ -57,4 +60,4 @@ defect:
   found_in: v0.6.1
   escaped: false
 created_at: 2026-11-16T12:19:31.006852627Z
-updated_at: 2026-11-16T18:29:57.672704819Z
+updated_at: 2026-11-16T18:29:57.941814325Z

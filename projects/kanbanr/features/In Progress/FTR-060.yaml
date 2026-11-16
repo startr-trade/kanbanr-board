@@ -66,7 +66,8 @@ definition:
       state: planned
     - name: models::tests::a_tasks_new_fields_are_skipped_when_empty_and_round_trip
       kind: unit
-      state: planned
+      state: green
+      checked_rev: d1f08e8ab24bf0c681ee8e111e9d2070fed90073
     - name: local_mode::task_add_and_edit_record_dependencies_files_and_estimate
       kind: integration
       state: planned
@@ -304,4 +305,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:21.761566411Z
-updated_at: 2026-11-16T23:04:56.364184286Z
+updated_at: 2026-11-16T23:14:28.115305423Z

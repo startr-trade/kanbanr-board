@@ -63,7 +63,7 @@ definition:
     - name: docsbuilt::tests::a_merged_branch_that_changed_nothing_still_reads_as_not_built
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: ebf51457a8f18ad30843db562dc6e02acc883b1b
     - name: coderepo::tests::changed_files_lists_what_a_branch_changed_since_the_merge_base
       kind: unit
       state: green
@@ -134,4 +134,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T13:09:24.98666713Z
-updated_at: 2026-11-16T20:26:32.73784982Z
+updated_at: 2026-11-16T20:26:33.548613386Z

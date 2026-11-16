@@ -14,5 +14,46 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A manual check that opens only once its item has reached its build stage, shown before then as not yet due with the stage it waits for, and refused as a result on every surface, for the person recording manual checks, so that a recorded pass always means someone checked the built thing
+  goals:
+  - G-2
+  - G-6
+  - G-3
+  zachman:
+    what: "When a manual test is due: from the workflow's build-role status onward (readiness::Context::builds), always when the workflow declares no build role; the ManualWaiting row's opens_at; the refusal of a manual result, and of a prepared manual-test record, before then"
+    how: manual::waiting marks each test with opens_at (empty when due); the tests route and prepare refuse a green or red manual result for an item not yet at its build stage, naming the stage; the Review page shows such a check without Passed or Failed, with one sentence on what it waits for
+    where: api/crates/kanbanr-core/src/manual.rs, dispatch.rs (the tests route), prepared.rs (prepare of manual-test); web/src/manualTests.ts, web/src/pages/ReviewPage.tsx (ManualCheck), web/scripts/check-manual-tests.mjs
+    when: Whenever manual checks are listed, a manual result is recorded (monitor, kanbanr test, a batch's test.state operation) or a manual-test record is prepared or confirmed
+    who: The person who records manual checks; Claude, which prepares manual-test records and is refused one for an unbuilt item; a walkthrough's scripted person
+    why: "16 Nov 2026, walkthrough run togaf-v070-preview-4: MT-4 passed because the scripted person recorded FEAT-003's manual test as passed on the Review page while FEAT-003 was still in System Design, before its code existed"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHILE an item's status is before its workflow's build stage, THE SYSTEM SHALL list each of its manual tests as not yet due, naming the item's status and the stage the check opens at, and SHALL not count it among the checks waiting for a person
+    tests:
+    - name: manual::tests::a_manual_check_is_not_due_before_its_item_reaches_its_build_stage
+      kind: unit
+      state: red
+  - id: R-2
+    kind: functional
+    text: IF a manual test's result (green or red) is recorded, or a manual-test record prepared or confirmed, for an item before its build stage, THEN THE SYSTEM SHALL refuse it, change nothing, and say which stage the check opens at, whoever sends it and on every surface (the monitor, kanbanr test, a batch, prepare and confirm)
+    tests:
+    - name: local_mode::a_manual_result_for_an_item_before_its_build_stage_is_refused
+      kind: integration
+      state: red
+    - name: prepared::tests::a_manual_test_record_is_not_prepared_for_an_item_before_its_build_stage
+      kind: unit
+      state: red
+  - id: R-3
+    kind: functional
+    text: WHILE a manual check is not yet due, THE SYSTEM SHALL offer no Passed or Failed for it on the Review page and SHALL show instead one sentence saying the item's status and the stage its check opens at
+    tests:
+    - name: web::check_manual_check_offers_no_result_before_its_item_is_built
+      kind: unit
+      state: red
+    - name: "walkthrough: a manual check of an item still in design shows no Passed, and the scripted person cannot record it"
+      kind: walkthrough
+      state: planned
 created_at: 2026-11-16T02:29:27.60629966Z
-updated_at: 2026-11-16T02:29:48.22910017Z
+updated_at: 2026-11-16T18:29:26.104929542Z

@@ -14,5 +14,67 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: History reads that say why they could not read a board's git history, for the person and Claude relying on delegations and release notes, so that an unreadable repository is reported as unreadable instead of read as no history and a granted delegation as not granted
+  goals:
+  - G-3
+  - G-0
+  zachman:
+    what: git::file_history and git::file_versions results; a delegation's provenance (granted through kanbanr, not, or cannot be checked)
+    how: Both history reads return a Result whose error names the repository and the reason (not a repository, owned by another user under git's safe.directory rule, history incomplete, other); the delegation check becomes three-valued and keeps refusing Claude's verdict, naming the reason
+    where: kanbanr-core git.rs, decisions.rs, write.rs, releases.rs (notes templates); kanbanr-cli decisions show; web ReviewPage delegations panel and types.ts
+    when: "Whenever a history read is made: a Claude verdict under a delegation, the Review page's delegations panel, decisions show, a release's notes lookup"
+    who: The person, who reads the delegations panel; Claude, whose verdicts are checked; an operator whose board checkout is owned by another user (a hosted site)
+    why: "Found designing FTR-030 (16 Nov 2026): libgit2 refusing a repository owned by another user gave an empty history, so a delegation granted through kanbanr read as not granted, with no reason shown"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: IF the board's git history cannot be read, THEN THE SYSTEM SHALL return an error from the history read that names the repository and the reason (not a git repository; owned by another user, which git refuses under its safe.directory rule; history incomplete; or the git library's own message), and SHALL treat a repository with no commits as an empty history, not an error
+    tests:
+    - name: git::tests::file_history_names_the_folder_and_says_it_is_not_a_repository
+      kind: unit
+      state: red
+    - name: git::tests::an_owner_refusal_is_named_as_another_users_repository
+      kind: unit
+      state: red
+    - name: git::tests::a_repository_with_no_commits_has_an_empty_history
+      kind: unit
+      state: red
+    - name: git::tests::a_walk_that_cannot_read_a_commit_is_reported_incomplete
+      kind: unit
+      state: red
+    violates: FTR-028/R-2
+  - id: R-2
+    kind: functional
+    text: WHILE a delegation is granted but the board's history cannot be read, THE SYSTEM SHALL show it as one that cannot be checked, with the reason, never as not granted through kanbanr, and SHALL refuse Claude's verdicts under it with a message naming the reason
+    tests:
+    - name: decisions::tests::an_unreadable_history_reads_as_unverifiable_not_as_not_granted
+      kind: unit
+      state: red
+    - name: decisions::tests::a_verdict_under_a_grant_whose_history_cannot_be_read_is_refused_naming_the_reason
+      kind: unit
+      state: red
+    - name: web::check_review_page_says_a_grant_cannot_be_checked_and_why
+      kind: unit
+      state: red
+    violates: FTR-028/R-2
+  - id: R-3
+    kind: functional
+    text: IF a release's notes lookup cannot read the board's history for earlier notes templates, THEN THE SYSTEM SHALL use today's template alone and say once, on standard error, which repository could not be read and why
+    tests:
+    - name: releases::tests::notes_templates_fall_back_to_todays_when_the_history_cannot_be_read
+      kind: unit
+      state: red
+  - id: R-4
+    kind: functional
+    text: IF a delegation's provenance cannot be checked, THEN THE SYSTEM SHALL fail closed, never honouring the grant for a verdict by Claude, rather than step aside as a guardrail does under ADR-0004
+    tests:
+    - name: decisions::tests::a_verdict_under_a_grant_whose_history_cannot_be_read_is_refused_naming_the_reason
+      kind: unit
+      state: red
+  affects_docs:
+  - using/the-monitor.md
+  - using/with-claude.md
+  - decisions/0004-a-guardrail-that-cannot-run-steps-aside.md
 created_at: 2026-11-16T06:04:10.215882358Z
-updated_at: 2026-11-16T06:04:19.75235267Z
+updated_at: 2026-11-16T18:29:35.692233072Z

@@ -199,7 +199,7 @@ definition:
     - name: openapi::tests::the_monitor_read_routes_are_public_and_described
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: "6570494"
   - id: R-13
     kind: nfr
     text: WHERE a read depends on the code repository, THE SYSTEM SHALL show a new commit there on the next read and an uncommitted change within 30 seconds
@@ -338,4 +338,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-16T23:30:34.674317694Z
+updated_at: 2026-11-16T23:30:35.167551791Z

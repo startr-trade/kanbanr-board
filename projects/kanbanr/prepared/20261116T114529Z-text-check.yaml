@@ -1,0 +1,24 @@
+id: 20261116T114529Z-text-check
+kind: text-check
+subject:
+  item: DEF-083
+  target: item:DEF-063
+fields:
+  outcome: confirmed
+  why: DEF-083's coderepo change touches no drift, branch or merge-base function; nothing in DEF-063 depends on the commit rules
+  covers:
+    text_changed_at: 2026-11-16T00:40:12+05:30
+    commits:
+    - d87e80d77a618f9c5221818249bcbf5baa972266
+    - acb7d4b6789fc1d48dd979ac6f9d31ee538ca887
+    - 623a37f628b7d52075053666ae5db8455b4e8f80
+    - 123254e704e646695a79e09488c2cb757b634b65
+sources:
+- label: The stop check counts a sprint catch-up merge as agent work ahead of the board
+  url: item:DEF-063
+- label: DEF-083 change
+  url: commit:123254e704e646695a79e09488c2cb757b634b65
+by: Claude
+origin: conversation
+at: 2026-11-16T11:45:29.814528756Z
+rev: 123254e704e646695a79e09488c2cb757b634b65

@@ -27,6 +27,9 @@ todo_lists:
   - key: T3
     text: "T3: buildplan.rs (BuildEnv, build_env, base_dirs, Restart, needs_restart, parse_base_dirs), buildrun.rs (ensure_cache_server, the env applied in run, the status cache lines). Tests buildplan::tests::the_build_env_points_c…"
     state: NotStarted
+  - key: T4
+    text: "T4: buildplan.rs (web_key), buildrun.rs (web, KANBANR_UI_DIST into build_env when a bundle for the current key exists), main.rs (BuildCmd::Web). Tests buildplan::tests::the_web_bundle_key_follows_its_sources_only, local_m…"
+    state: NotStarted
   created_at: 2026-11-16T18:40:48.595888036Z
 definition:
   statement: Build co-ordination owned by kanbanr on one machine — build slots with a priority queue, a project-sized compiler cache shared by every worktree, an optional faster linker, a content-keyed cache of the built monitor, checks chosen by what a change touches, and a merge queue that integrates one checked branch at a time — for Claude running several build agents and the person whose machine they share, so that parallel agents spend their time building the work rather than waiting on cold builds, full suites and broken lines
@@ -162,4 +165,4 @@ definition:
   - design/data-flow.md
   - design/overview.md
 created_at: 2026-11-16T18:15:22.775171094Z
-updated_at: 2026-11-16T18:40:49.918940794Z
+updated_at: 2026-11-16T18:40:50.390258558Z

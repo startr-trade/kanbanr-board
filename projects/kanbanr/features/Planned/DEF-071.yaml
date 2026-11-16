@@ -115,7 +115,37 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:32:56.5662752Z
+    rev: 98965bb4b9eb40bc
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 810c5364ac297580
+      "requirements/R-1/tests/releases::tests::a_blocked_branch_step_reaches_the_plans_missing_list": fda5f5d11edc7781
+      "requirements/R-1/tests/web::release_disabled_button_says_why": 341fcc20ad973588
+      requirements/R-2: 2f495b5115e58493
+      "requirements/R-2/tests/local_mode::release_promote_adopts_an_identical_hand_made_branch": 64e11ab671a15845
+      "requirements/R-2/tests/releases::tests::an_existing_branch_at_the_base_lines_tip_is_adopted_not_blocked": cf35d2f418ce2c78
+      requirements/R-3: 32fe34288b1690d3
+      "requirements/R-3/tests/releases::tests::an_existing_branch_that_differs_from_the_base_is_refused_with_how_it_differs": 3e8abf3a20da641d
+      requirements/R-4: "208154410e329202"
+      "requirements/R-4/tests/releases::tests::undo_keeps_an_adopted_release_branch": c11effadbbe56be6
+      statement: e1470b6645d97b23
+      zachman/how: f0c7f3392bc71ab8
+      zachman/what: daa7d1a273ca460d
+      zachman/when: c4904bb378aa70b6
+      zachman/where: 1201bf66c4716cfa
+      zachman/who: 785a0bb01cb2c5a4
+      zachman/why: eeffecab14382b59
+    spec_rev: 1b3223c79b49e033
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/data-model.md
 created_at: 2026-11-15T19:03:59.206619428Z
-updated_at: 2026-11-16T18:32:55.883457324Z
+updated_at: 2026-11-16T18:32:56.5662752Z

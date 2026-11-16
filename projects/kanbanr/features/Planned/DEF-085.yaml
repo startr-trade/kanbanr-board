@@ -48,8 +48,35 @@ definition:
       kind: unit
       state: red
     violates: DEF-083/R-1
+  approval:
+    by: Claude
+    at: 2026-11-16T18:33:15.124658021Z
+    rev: 3b96cf704cd2fc75
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 5468699453818f1c
+      "requirements/R-1/tests/scm::tests::a_refusal_with_both_hints_names_no_one_exception": 8397a1fbd99b67e1
+      "requirements/R-1/tests/scm::tests::the_setup_window_takes_only_the_setup_files": e023bdb634de346b
+      statement: 6f77f234aceadfb3
+      zachman/how: b1bb65a6b3a4c53e
+      zachman/what: 60a7c03a04ca7ce1
+      zachman/when: 274db0629688f52d
+      zachman/where: f574b98cdea975bc
+      zachman/who: e03fef799366f533
+      zachman/why: b7fce215a7a00c6c
+    origin: delegated
+    delegation: DLG-001
+  approvals:
+  - at: 2026-11-16T18:33:15.124658021Z
+    by: Claude
+    verdict: approved
+    rev: 3b96cf704cd2fc75
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
 defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T11:46:14.120032043Z
-updated_at: 2026-11-16T18:29:46.243780837Z
+updated_at: 2026-11-16T18:33:15.124658021Z

@@ -3731,3 +3731,18 @@
   note: v0.8.0 lane
   worktree: .claude/worktrees/def-080
   claimed_at: 2026-11-16T23:17:32.396273016Z
+- id: SC-217
+  role: build
+  item: DEF-077
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: fix/DEF-077-a-patch-release-plans-ready-for-promote
+  base: 4a8e42c19a9a3c93f0ea7a2c729cf2f08fb491cc
+  issued_by: Venkatraman B
+  issued_at: 2026-11-16T23:21:13.557721705Z
+  expires_at: 2026-11-17T23:21:13.557721705Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/def-077
+  claimed_at: 2026-11-16T23:21:13.557721705Z

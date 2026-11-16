@@ -26,6 +26,9 @@ todo_lists:
   - key: T3
     text: "T3: api/crates/kanbanr-server/src/lib.rs: AppState.background: Arc<OnceLock<Arc<Background>>>, set after the state is built, since the worker needs the state. Start the worker with CoreRunner and code_repo as the repo lis…"
     state: NotStarted
+  - key: T4
+    text: "T4: web/src/driftAge.ts (new: driftLabel, ago; the unavailable text is \"Drift unavailable: this monitor has no code repository\"), web/src/types.ts (DriftLatest, DriftAsOf), web/src/api.ts (getDriftLatest), web/src/data/ur…"
+    state: NotStarted
   created_at: 2026-11-16T18:30:37.242673359Z
 definition:
   statement: Docs drift computed by the monitor in the background after each board or code change and served at once with the revisions and time it was computed at, for the person reading the Overview and the pages built on it, so that a page can show what drifted without waiting 48.7 s
@@ -131,4 +134,4 @@ definition:
   - design/components/monitor.md
   - design/data-flow.md
 created_at: 2026-11-16T08:08:06.663147461Z
-updated_at: 2026-11-16T18:30:38.00829416Z
+updated_at: 2026-11-16T18:30:38.252506915Z

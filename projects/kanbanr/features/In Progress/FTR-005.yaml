@@ -99,7 +99,7 @@ definition:
     - name: catalog::tests::rows_parse_and_validate
       kind: unit
       state: green
-      checked_rev: 79e00a9
+      checked_rev: 981eec4faea4
     - name: tests::set_catalog_refuses_invalid_rows
       kind: unit
       state: planned
@@ -110,7 +110,7 @@ definition:
     - name: catalog::tests::the_starter_catalog_is_valid_and_every_question_has_a_row
       kind: unit
       state: green
-      checked_rev: 79e00a9
+      checked_rev: 981eec4faea4
     - name: local_mode::catalog_init_writes_the_starter_and_refuses_twice
       kind: integration
       state: planned
@@ -121,21 +121,23 @@ definition:
     - name: catalog::tests::applicability_follows_the_facts_and_overrides
       kind: unit
       state: green
-      checked_rev: 79e00a9
+      checked_rev: 981eec4faea4
     - name: catalog::tests::switching_a_row_off_needs_a_reason
       kind: unit
       state: green
-      checked_rev: 79e00a9
+      checked_rev: 981eec4faea4
   - id: R-7
     kind: functional
     text: WHEN the catalog is read, THE SYSTEM SHALL derive from the board's files alone each row's applicability, whether its source is present, which of its protections are in force, and the question-and-perspective cells no applying row answers, and SHALL store none of it
     tests:
     - name: catalog::tests::status_is_derived_from_board_files_and_names_the_gaps
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: catalog::tests::the_same_board_gives_the_same_status_bytes
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: tests::the_catalog_route_answers_with_the_same_status_as_the_command
       kind: unit
       state: planned
@@ -145,7 +147,8 @@ definition:
     tests:
     - name: catalog::tests::no_catalog_no_effect
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: local_mode::catalog_is_silent_without_one
       kind: integration
       state: planned
@@ -189,7 +192,8 @@ definition:
     tests:
     - name: catalog::tests::status_reads_each_source_once_within_budget
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
   - id: R-13
     kind: functional
     text: "WHERE the monitor lists a project's pages, THE SYSTEM SHALL list the Catalog page in the Records area, after Docs (the person's choice, 16 Nov 2026: the catalog is the list of what the project records, and Records already holds the charter and the docs it names)"
@@ -331,4 +335,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243344775Z
-updated_at: 2026-11-16T20:08:17.949461322Z
+updated_at: 2026-11-16T20:11:37.013793902Z

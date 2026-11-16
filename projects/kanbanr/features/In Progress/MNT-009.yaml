@@ -57,10 +57,12 @@ definition:
     tests:
     - name: vocab::tests::iso_tags_are_stored_in_their_canonical_spelling
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: vocab::tests::a_tag_carried_unchanged_is_kept_as_stored
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: local_mode::feature_define_stores_the_canonical_iso_spelling
       kind: integration
       state: planned
@@ -70,7 +72,8 @@ definition:
     tests:
     - name: vocab::tests::an_unknown_iso_tag_is_refused_with_the_nine_and_portability_names_flexibility
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
   - id: R-3
     kind: functional
     text: WHEN adr new writes a decision, THE SYSTEM SHALL store its Zachman columns as What, How, Where, Who, When or Why, its quality tags in canonical ISO 25010 spelling and its layer as conceptual, logical or physical, and SHALL refuse any other value, naming the known ones
@@ -97,7 +100,8 @@ definition:
       state: planned
     - name: vocab::tests::the_tallies_count_each_value_once_whatever_its_spelling
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
   - id: R-6
     kind: functional
     text: "WHEN the doctor runs, THE SYSTEM SHALL warn of each ADR that names a Zachman column other than What, How, Where, Who, When or Why, naming the ADR and the value, and SHALL never hold anything for it (the person's choice, 16 Nov 2026: an unknown value is kept as written so the board loads, so it must be shown)"
@@ -190,4 +194,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:10.320667042Z
-updated_at: 2026-11-16T20:41:51.369320262Z
+updated_at: 2026-11-16T20:44:48.742761027Z

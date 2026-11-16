@@ -29,6 +29,9 @@ todo_lists:
   - key: T4
     text: "T4: web/src/ui/AccordionRow.tsx (new), urlState.ts (useOpenRows, parseOpen, writeOpen), web/scripts/check-ui-accordion.mjs (new), package.json, ci.yml."
     state: NotStarted
+  - key: T5
+    text: "T5: web/src/ui/table.ts, DataTable.tsx (new), web/scripts/check-ui-table.mjs (new), package.json, ci.yml."
+    state: NotStarted
   created_at: 2026-11-16T18:30:39.721025604Z
 definition:
   statement: One set of shared monitor components on one set of design tokens, for the person reading and deciding on the monitor and the items that build its pages, so that every page looks and behaves alike and no page invents its own tabs, tables or pills
@@ -185,4 +188,4 @@ definition:
   affects_docs:
   - design/components/monitor.md
 created_at: 2026-11-16T08:08:07.035079768Z
-updated_at: 2026-11-16T18:30:40.765298781Z
+updated_at: 2026-11-16T18:30:41.056342621Z

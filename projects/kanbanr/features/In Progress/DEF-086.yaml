@@ -23,8 +23,8 @@ todo_lists:
     changed_at: 2026-11-16T23:02:44.376106929Z
   - key: T2
     text: "T2: Changelog: CHANGELOG.md Fixed: \"The skill no longer reads as ruling out walkthrough and manual tests when it says a test is never a kanbanr command (DEF-086).\"; tools/docs/sync.sh. Wave 1. Depends on T1."
-    state: InProgress
-    changed_at: 2026-11-16T23:02:46.145232265Z
+    state: Completed
+    changed_at: 2026-11-16T23:02:51.233535487Z
   created_at: 2026-11-16T18:29:47.300243927Z
 definition:
   statement: A skill sentence on settling test names that sets the item's one manual test and walkthrough tests apart from the runner rule, for Claude naming an item's tests before approval, so that it never drops or renames a walkthrough or manual test because the rule below appears to forbid it
@@ -104,4 +104,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T11:46:14.728178955Z
-updated_at: 2026-11-16T23:02:46.145232265Z
+updated_at: 2026-11-16T23:02:51.233535487Z

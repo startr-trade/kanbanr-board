@@ -119,7 +119,8 @@ definition:
       checked_rev: 2752f65
     - name: walkthrough::two_runs_prepare_one_batch
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 96c8509
   - id: R-5
     kind: functional
     text: "THE SYSTEM SHALL show a result's check id on the Review page as a plain field row labelled Check (\"Check MT-6\") with the record's other fields, and the batch's check ids in its summary as \"(checks MT-1, MT-4)\", with no new style (the person's choice, 16 Nov 2026: it follows the panel's existing layout)"
@@ -233,4 +234,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T12:14:40.143521872Z
-updated_at: 2026-11-16T22:24:51.662527513Z
+updated_at: 2026-11-16T22:35:20.284293965Z

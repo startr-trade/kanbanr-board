@@ -137,9 +137,9 @@ definition:
       kind: manual
       state: planned
   approval:
-    by: Venkatraman B
-    at: 2026-11-15T02:46:41.49649653Z
-    rev: 01a6c7caade4fa1b
+    by: Claude
+    at: 2026-11-16T18:34:30.053382655Z
+    rev: 1e6d3509955c1ba3
     parts:
       goals/G-0: ca57efb09b834c03
       goals/G-2: ca5e7fb09b88ac61
@@ -164,15 +164,17 @@ definition:
       requirements/R-8: 68f97f1dd38ef02f
       "requirements/R-8/tests/local_mode::doctor_summarises_the_evidence_when_run_from_the_project_folder": fe84ed42e6808460
       requirements/R-9: 3c0c2deced068eba
-      "requirements/R-9/tests/manual: on the kanbanr board, `kanbanr tests` lists no vanished and no misattributed result, and `kanbanr doctor` lists no merged item branch; the person judges the renames and the pre-method decision": ed5bcfcdfae3678a
+      "requirements/R-9/tests/manual: the person judges the renames and the pre-method decision recorded on the kanbanr board": 022952d2b51b2125
+      "requirements/R-9/tests/walkthrough: on the kanbanr board, kanbanr tests lists no vanished and no misattributed result, and kanbanr doctor lists no merged item branch": 1b19c6cd05edcea2
       statement: adf255d3cef20b0a
       zachman/how: 0fae3e61586ac309
       zachman/what: e18ead75effb62cf
       zachman/when: 6189f1d5829ec909
-      zachman/where: 554b9a518f5d5cdf
+      zachman/where: 62c251227b732de9
       zachman/who: 927769da64195178
       zachman/why: daea73d67da65e1d
-    origin: monitor
+    origin: delegated
+    delegation: DLG-001
   approvals:
   - at: 2026-11-15T02:46:41.49649653Z
     by: Venkatraman B
@@ -180,7 +182,14 @@ definition:
     rev: 01a6c7caade4fa1b
     status: Planned
     origin: monitor
+  - at: 2026-11-16T18:34:30.053382655Z
+    by: Claude
+    verdict: approved
+    rev: 1e6d3509955c1ba3
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/data-flow.md
 created_at: 2026-11-03T14:27:48.243177075Z
-updated_at: 2026-11-16T18:32:11.094545336Z
+updated_at: 2026-11-16T18:34:30.053382655Z

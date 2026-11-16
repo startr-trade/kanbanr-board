@@ -15,7 +15,11 @@ labels: []
 depends_on:
 - DEF-081
 - FTR-046
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks: []
+  created_at: 2026-11-16T18:30:33.705030835Z
 definition:
   statement: One Plan page in place of the Gantt and the Schedule, with Current, Planned and Past tabs whose rows are sprints, releases and milestones on a timeline with today in focus, each row opening to its items drawn where they belong, for the person planning and following the work, so that the plan is a page they look at and can act from
   goals:
@@ -139,4 +143,4 @@ definition:
   - design/data-flow.md
   - design/overview.md
 created_at: 2026-11-16T06:21:45.218479505Z
-updated_at: 2026-11-16T18:30:33.194906471Z
+updated_at: 2026-11-16T18:30:33.705033378Z

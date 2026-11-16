@@ -31,7 +31,8 @@ todo_lists:
     state: NotStarted
   - key: T5
     text: "T5: releases.rs: StageChange.undoes, undo_stage, Undone, entered_stages replay; tests undo_steps_the_newest_stage_back_and_deletes_a_branch_only_kanbanr_wrote, undo_refuses_a_tagged_pushed_or_main_moving_stage_and_a_forei…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T19:36:22.636244244Z
   - key: T6
     text: "T6: dispatch.rs (route, describe), origin.rs (verdict_of_command, is_verdict_route), main.rs (ReleaseCmd::Undo, output), api/crates/kanbanr-cli/tests/local_mode.rs release_undo_steps_a_mistaken_candidate_back_from_the_cli…"
     state: NotStarted
@@ -181,4 +182,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T14:48:59.876747942Z
-updated_at: 2026-11-16T19:33:50.391457102Z
+updated_at: 2026-11-16T19:36:22.636244244Z

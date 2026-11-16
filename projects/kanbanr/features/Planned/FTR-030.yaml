@@ -14,5 +14,191 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: An OpenTofu/Terraform module, and a docker-compose file, that run one read-only kanbanr site over a list of boards and keep each board current from its git remote, for collaborators and reviewers who read boards without running kanbanr, so that they read every board at one address that is never more than one pull interval behind its remote.
+  goals:
+  - G-5
+  - G-0
+  zachman:
+    what: "One module instance per site, taking a list of boards (one board is a list of one): a Deployment (one replica) whose pod clones each board's remote in its own init container, follows each by fast-forward pulls in its own sync container, and serves them all with FTR-040's `kanbanr serve --board /boards/<name> …` (read-only) from a read-only mount; a ClusterIP Service, one Ingress host, an optional NetworkPolicy, and a Secret per board only when that board has a credential. The same as docker-compose, from remote URLs or local board folders."
+    how: HCL with nothing specific to OpenTofu or Terraform, on the hashicorp/kubernetes provider; the sync logic is one POSIX shell script (`deploy/modules/kanbanr-site/files/sync.sh`) run by a pinned git image, used unchanged by Kubernetes and compose; ordinary settings in a committed `terraform.tfvars`, secrets only in a git-ignored `terraform.sensitive.auto.tfvars`.
+    where: "`deploy/modules/kanbanr-site/` (module and its `tofu test` file), `deploy/examples/site/` (a root listing two boards), `deploy/compose/` (compose files, `serve.sh`, `.env.example`, `boards.conf.example`), `deploy/tests/` (checks and the kind end-to-end), `.github/workflows/deploy.yml`, `scripts/ci_local.py`, `docker/Dockerfile` (health check), `api/crates/kanbanr-core/src/store.rs` (index on a read-only board), `docs/src/using/hosting.md`."
+    when: Applied by a person with `tofu apply` (or `terraform apply`) or `docker compose up`; each board's sync fetches every `pull_interval_seconds` (default 60, per board); the module's static checks run on every push and pull request, the kind end-to-end on pushes to main, on demand and in `make ci` before a release.
+    who: The person (operator) who applies the module for the site; collaborators and reviewers who read the hosted board through the ingress; Claude, which builds and tests it.
+    why: A team reads a board without each person running the monitor (the person, 8 Nov 2026); one site shows several boards (the person, 16 Nov 2026; FTR-040).
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHERE the module is applied for a site with a list of one or more boards, THE SYSTEM SHALL create one Deployment with one replica, one ClusterIP Service and one Ingress for `ingress_host`, with one clone init container and one sync container per board in list order, and SHALL run the monitor as `kanbanr serve --board /boards/<name>` once per board, so that one server shows every listed board.
+    tests:
+    - name: run "a_list_of_one_makes_one_deployment_and_one_sync_per_board"... pass
+      kind: unit
+      state: planned
+    - name: run "two_boards_make_two_clones_two_syncs_and_one_monitor"... pass
+      kind: unit
+      state: planned
+    - name: "deploy e2e: one site serves two boards' projects"
+      kind: integration
+      state: planned
+    - name: "deploy: the module, the example root and the e2e root validate under OpenTofu and Terraform"
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN the pod starts, THE SYSTEM SHALL clone every board's remote, each in its own init container, before the monitor starts, anonymously over HTTPS for a board with no credential; IF a clone fails THEN its init container SHALL exit non-zero leaving no partial checkout, so the pod waits in its init stage with the board and the reason in its log.
+    tests:
+    - name: deploy/tests/test_sync_sh.py::test_clone_makes_a_full_checkout_owned_by_the_runner
+      kind: unit
+      state: planned
+    - name: deploy/tests/test_sync_sh.py::test_a_failed_clone_leaves_no_partial_checkout
+      kind: unit
+      state: planned
+    - name: deploy/tests/test_sync_sh.py::test_clone_twice_keeps_the_first_checkout
+      kind: unit
+      state: planned
+    - name: deploy/tests/test_sync_sh.py::test_clone_all_clones_each_board_and_stops_at_a_failure
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHILE the monitor runs, THE SYSTEM SHALL fetch each board's branch every `pull_interval_seconds` of that board, in a loop of its own, and update that board's checkout in place by fast-forward only, so that the monitor's folder watcher sees each pulled change and its pages refresh live.
+    tests:
+    - name: deploy/tests/test_sync_sh.py::test_follow_fast_forwards_in_place
+      kind: unit
+      state: planned
+    - name: deploy/tests/test_sync_sh.py::test_follow_all_runs_one_loop_per_board
+      kind: unit
+      state: planned
+    - name: "deploy e2e: a pushed board change shows on the page within one pull interval"
+      kind: integration
+      state: planned
+    - name: "deploy e2e: the page's live refresh fires for a pulled change"
+      kind: integration
+      state: planned
+  - id: R-4
+    kind: functional
+    text: IF a fetch fails, or the remote's branch is not a fast-forward of the checkout, THEN THE SYSTEM SHALL leave that board's checkout exactly as it was, keep serving it and the other boards, log the reason, and retry with a delay that doubles from the pull interval up to 600 seconds, returning to the pull interval after the next successful fetch.
+    tests:
+    - name: deploy/tests/test_sync_sh.py::test_follow_keeps_the_checkout_when_the_remote_is_not_a_fast_forward
+      kind: unit
+      state: planned
+    - name: deploy/tests/test_sync_sh.py::test_follow_backs_off_on_failed_fetches_and_recovers
+      kind: unit
+      state: planned
+    - name: deploy/tests/test_sync_sh.py::test_follow_reports_a_stalled_loop_to_its_probe
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: "THE SYSTEM SHALL run the monitor container with writes off, every board mounted read-only, as user 10001 with a read-only root filesystem, no capabilities, no privilege escalation and no service account token, probing `/healthz` with `Host: localhost`; and the monitor SHALL serve boards it cannot write, an absent `index.yaml` included."
+    tests:
+    - name: run "the_monitor_is_non_root_read_only_and_probes_as_localhost"... pass
+      kind: unit
+      state: planned
+    - name: store::tests::a_missing_index_on_a_read_only_board_is_built_in_memory
+      kind: unit
+      state: planned
+    - name: "deploy e2e: the monitor serves its boards from a read-only mount as a non-root user"
+      kind: integration
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN a request names the Ingress host, THE SYSTEM SHALL answer it, and WHEN it names any other host that is not a loopback name, THE SYSTEM SHALL refuse it, because the module sets `KANBANR_ALLOWED_HOSTS` to the Ingress host.
+    tests:
+    - name: "deploy e2e: the ingress host is answered and any other host is refused"
+      kind: integration
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHERE a board has an entry in the sensitive `board_credentials` map, THE SYSTEM SHALL create one Secret holding it and mount it only into that board's clone and sync containers (a token through a credential helper, a deploy key with strict host-key checking against that board's known hosts); WHERE a board has none, THE SYSTEM SHALL create no Secret and mount none for it.
+    tests:
+    - name: run "anonymous_boards_create_no_secret"... pass
+      kind: unit
+      state: planned
+    - name: run "a_token_makes_one_secret_mounted_only_for_its_board"... pass
+      kind: unit
+      state: planned
+    - name: run "an_ssh_remote_needs_a_key_and_known_hosts"... pass
+      kind: unit
+      state: planned
+  - id: R-8
+    kind: functional
+    text: IF a `*.sensitive.auto.tfvars` file or a state file is tracked, or a committed `.tfvars` file sets a variable marked sensitive, or the shipped example holds anything but placeholders, or `.gitignore` stops covering them, THEN THE SYSTEM SHALL fail the deploy check, naming the file and the variable.
+    tests:
+    - name: deploy/tests/test_check_tfvars.py::test_a_tracked_sensitive_tfvars_file_fails
+      kind: unit
+      state: planned
+    - name: deploy/tests/test_check_tfvars.py::test_a_tracked_state_file_fails
+      kind: unit
+      state: planned
+    - name: deploy/tests/test_check_tfvars.py::test_a_committed_tfvars_setting_a_sensitive_variable_fails
+      kind: unit
+      state: planned
+    - name: deploy/tests/test_check_tfvars.py::test_the_example_holds_only_placeholders
+      kind: unit
+      state: planned
+    - name: deploy/tests/test_check_tfvars.py::test_gitignore_covers_secrets_and_state
+      kind: unit
+      state: planned
+    - name: deploy/tests/test_check_tfvars.py::test_the_repository_passes
+      kind: unit
+      state: planned
+  - id: R-9
+    kind: functional
+    text: WHERE `network_policy_enabled` is true, THE SYSTEM SHALL create a NetworkPolicy that admits traffic to the monitor's port only from pods with the given labels in the given ingress-controller namespace.
+    tests:
+    - name: run "the_network_policy_admits_only_the_ingress_controller"... pass
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: functional
+    text: "WHERE the compose file is used, THE SYSTEM SHALL run the same site from a list of remote URLs (mode a: `boards.conf`, each board cloned and then followed on its interval) or serve one or more local board folders read-only with no sync container (mode b), passing one `--board` per board, with every setting read from a `.env` file of which a `.env.example` is committed; and the image's own health check SHALL report a serving monitor healthy."
+    tests:
+    - name: "compose: mode (a), remote URLs, validates"
+      kind: unit
+      state: planned
+    - name: "compose: mode (b), local board folders, validates"
+      kind: unit
+      state: planned
+    - name: "compose: mode (b) serves a local board read-only and reports healthy"
+      kind: integration
+      state: planned
+    - name: deploy/tests/test_serve_sh.py::test_one_board_passes_one_board_flag
+      kind: unit
+      state: planned
+    - name: deploy/tests/test_serve_sh.py::test_several_boards_pass_one_board_flag_each
+      kind: unit
+      state: planned
+    - name: deploy/tests/test_serve_sh.py::test_a_folder_without_projects_is_refused
+      kind: unit
+      state: planned
+  - id: R-11
+    kind: functional
+    text: THE SYSTEM SHALL document, in a page "Hosting a read-only monitor", every module and compose setting, how fresh the board is, how to keep state and the credential safe, and how to add authentication at the ingress.
+    tests:
+    - name: "manual: the person follows \"Hosting a read-only monitor\" for their site on their own cluster and reads its boards through their ingress"
+      kind: manual
+      state: planned
+  - id: R-12
+    kind: nfr
+    text: WHILE the remote is reachable, THE SYSTEM SHALL show a change pushed to the board's remote within the pull interval plus 15 seconds.
+    iso25010:
+    - Reliability
+    - Performance efficiency
+    scenario:
+      stimulus: a commit that adds an item is pushed to one board's remote
+      environment: a kind cluster, pull interval 5 seconds, remote served over plain HTTP inside the cluster
+      response: the project's read API lists the new item
+      measure: elapsed time from the push to the first response listing the item is at most 20 seconds (5 + 15), checked by the e2e case named below
+    tests:
+    - name: "deploy e2e: a pushed board change shows on the page within one pull interval"
+      kind: integration
+      state: planned
+  affects_docs:
+  - using/hosting.md
+  - using/the-monitor.md
+  - architecture/testing.md
+  - design/overview.md
+  - design/components/hosted-site.md
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-16T05:56:39.014034938Z
+updated_at: 2026-11-16T06:04:05.247415634Z

@@ -13,7 +13,11 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks: []
+  created_at: 2026-11-16T18:29:19.466670226Z
 definition:
   statement: A release button that, when disabled, says beside it why in one sentence, and a promotion that adopts an existing release branch when it is exactly the line kanbanr would make it from, for the person promoting releases, so that a blocked promotion is never a dead button and a hand-made branch identical to kanbanr's never has to be deleted
   goals:
@@ -65,4 +69,4 @@ definition:
   affects_docs:
   - design/data-model.md
 created_at: 2026-11-15T19:03:59.206619428Z
-updated_at: 2026-11-16T18:29:19.023150163Z
+updated_at: 2026-11-16T18:29:19.466673343Z

@@ -106,9 +106,9 @@ definition:
       kind: manual
       state: planned
   approval:
-    by: Venkatraman B
-    at: 2026-11-15T02:46:30.822627056Z
-    rev: 657520aeeab44302
+    by: Claude
+    at: 2026-11-16T18:33:51.097133146Z
+    rev: 9bc9ba3a94e35dcd
     parts:
       goals/G-3: ca5b55b09b862f2c
       goals/G-5: ca61e5b09b8b8f8a
@@ -120,6 +120,7 @@ definition:
       requirements/R-2: 93f06adfb91ff67d
       "requirements/R-2/tests/decisions::tests::a_conversation_verdict_needs_a_matching_pass_and_keeps_the_question_and_answer": 045fd15da760bf45
       "requirements/R-2/tests/decisions::tests::leaving_conversation_mode_drops_every_pass": ac0249f746ae5302
+      "requirements/R-2/tests/hooks::tests::status_warns_of_a_pre_tool_use_hook_on_ask_user_question_but_not_the_walkthroughs": d27a6d638fb6a686
       "requirements/R-2/tests/local_mode::decisions_question_prints_the_tagged_question_only_in_conversation_mode": d22490331b10717a
       "requirements/R-2/tests/manual: in a walkthrough in conversation mode, an approval given in chat is recorded with no monitor click": 8edd3f074cd3ea99
       "requirements/R-2/tests/models::tests::the_question_and_answer_survive_an_older_reader": 7eb7318dfced092f
@@ -133,7 +134,8 @@ definition:
       zachman/where: 2cc1866e708f8b23
       zachman/who: af95c10203786212
       zachman/why: ea9d7b96dd1afb73
-    origin: monitor
+    origin: delegated
+    delegation: DLG-001
   approvals:
   - at: 2026-11-12T12:40:58.488518114Z
     by: Venkatraman B
@@ -146,10 +148,17 @@ definition:
     rev: 657520aeeab44302
     status: Planned
     origin: monitor
+  - at: 2026-11-16T18:33:51.097133146Z
+    by: Claude
+    verdict: approved
+    rev: 9bc9ba3a94e35dcd
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/data-model.md
   - design/data-flow.md
   - design/overview.md
   - decisions/0019-decisions-are-taken-where-the-project-ch.md
 created_at: 2026-11-12T12:40:34.664447235Z
-updated_at: 2026-11-16T18:30:19.538227132Z
+updated_at: 2026-11-16T18:33:51.097133146Z

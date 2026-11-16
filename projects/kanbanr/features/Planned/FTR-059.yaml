@@ -207,8 +207,57 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:34:28.746850701Z
+    rev: a840a79887bdf0a0
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: 73c0970b6624c0d3
+      "requirements/R-1/tests/hookhealth::tests::a_replaced_missing_or_redirected_git_hook_is_named_with_its_fix": 93ce3a10e210db38
+      "requirements/R-1/tests/local_mode::doctor_git_status_and_recover_name_a_hook_another_tool_replaced": 484f4a10f30da1c8
+      requirements/R-10: ec3353bb1a3eab86
+      "requirements/R-10/tests/evidence::tests::a_condensed_test_run_names_the_wrapper_that_condensed_it": c7e2e4368b5d35ec
+      "requirements/R-10/tests/evidence::tests::test_runner_sees_through_known_wrappers": 3ce7b1da04b01654
+      "requirements/R-10/tests/local_mode::capture_says_when_a_wrapper_condensed_a_test_run": 31cbd05aad584287
+      requirements/R-11: 163f91cd8a5fcfd5
+      "requirements/R-11/tests/shellwrap::tests::known_wrappers_are_set_aside_by_whole_word": 662f3b68f2964dee
+      requirements/R-2: f7a0c0c76b49bcdc
+      "requirements/R-2/tests/scm::tests::a_chained_hook_runs_first_and_its_failure_fails_the_commit": 4c06e8dfd7302ffb
+      requirements/R-3: 33e2db32fca2d621
+      "requirements/R-3/tests/local_mode::a_wrapped_commit_is_judged_by_the_guard_like_a_bare_one": 49c35d3e1a9241f8
+      "requirements/R-3/tests/shellwrap::tests::known_wrappers_are_set_aside_by_whole_word": 662f3b68f2964dee
+      "requirements/R-3/tests/tests::the_guard_judges_a_wrapped_command_as_the_bare_one": caa515526967c899
+      requirements/R-4: 5c980dc36f4e209c
+      "requirements/R-4/tests/tests::kanbanr_guards_only_ever_deny_or_stay_silent": 85f6b75698f08949
+      requirements/R-5: a3101cea89cb4435
+      "requirements/R-5/tests/scm::tests::every_commit_rule_the_guard_applies_a_git_hook_applies_too": 5d59307097385aa9
+      requirements/R-6: 63d559d0ebb7ca83
+      "requirements/R-6/tests/hooks::tests::the_stop_check_blocks_once_and_never_after_another_hooks_block": 71afbfd1a48eb931
+      requirements/R-7: cae3654b1c07ba93
+      "requirements/R-7/tests/hooks::tests::install_and_uninstall_leave_other_tools_entries_in_place": 739fcd3a9ae109a0
+      requirements/R-8: 57d4ca0bedba3d78
+      "requirements/R-8/tests/hookhealth::tests::kanbanr_claude_hooks_dropped_from_settings_are_named": c0b7a007cad25ea1
+      "requirements/R-8/tests/local_mode::doctor_git_status_and_recover_name_a_hook_another_tool_replaced": 484f4a10f30da1c8
+      requirements/R-9: 6ebcb79ca0b7fe08
+      "requirements/R-9/tests/git::tests::the_board_gitignore_gains_lines_and_never_loses_or_reorders_one": 659ca31f0f42ac9e
+      statement: 6e302b323b4dbacb
+      zachman/how: 440207d33c951ef1
+      zachman/what: 90ffd5c85aeeba36
+      zachman/when: 57c037310563bb0c
+      zachman/where: b5020d4938ea8ac3
+      zachman/who: 2064a04ac8159589
+      zachman/why: 3fb59e3b10925edf
+    spec_rev: 65ddc1671b5ddc34
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/data-flow.md
   - design/overview.md
 created_at: 2026-11-16T15:27:47.964505745Z
-updated_at: 2026-11-16T18:34:27.74786468Z
+updated_at: 2026-11-16T18:34:28.746850701Z

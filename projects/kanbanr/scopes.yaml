@@ -2750,3 +2750,18 @@
   revoked_at: 2026-11-16T20:24:01.00244314Z
   revoked_by: Venkatraman B
   revoked_reason: DOC-011 merged
+- id: SC-163
+  role: build
+  item: FTR-030
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/FTR-030-host-a-read-only-monitor-on-kubernetes-k
+  base: ca18112808d155daab9b152241c155d63fb9b2ab
+  issued_by: Venkatraman B
+  issued_at: 2026-11-16T20:24:02.074104023Z
+  expires_at: 2026-11-17T20:24:02.074104023Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/ftr-030
+  claimed_at: 2026-11-16T20:24:02.074104023Z

@@ -27,7 +27,8 @@ todo_lists:
     changed_at: 2026-11-16T23:36:42.226632967Z
   - key: T3
     text: "T3: api/crates/kanbanr-core/src/decisions.rs: Provenance and grant_provenance; granted_through_kanbanr re-expressed on top of it; DelegationView.grant_unverifiable; view as specified. api/crates/kanbanr-core/src/write.rs:…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T23:36:42.702710154Z
   - key: T4
     text: "T4: api/crates/kanbanr-cli/src/main.rs, decisions show text output: the can't be checked: line. Regenerate docs/guide/reference/openapi.json (cargo run -p kanbanr-core --features schema --example openapi); server::contrac…"
     state: NotStarted
@@ -180,4 +181,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:04:10.215882358Z
-updated_at: 2026-11-16T23:36:42.226632967Z
+updated_at: 2026-11-16T23:36:42.702710154Z

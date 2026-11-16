@@ -101,8 +101,8 @@ definition:
     tests:
     - name: test_pipeline_practices.Tests.test_nextest_config_writes_junit_names_slow_tests_and_never_fails_fast
       kind: unit
-      state: green
-      checked_rev: 83453b5
+      state: red
+      checked_rev: 981eec4faea4
     - name: test_check_junit.JunitReport.test_a_report_with_a_time_on_every_test_passes
       kind: unit
       state: green
@@ -237,4 +237,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:14:49.460413492Z
-updated_at: 2026-11-16T21:41:53.127614872Z
+updated_at: 2026-11-16T21:55:46.726063403Z

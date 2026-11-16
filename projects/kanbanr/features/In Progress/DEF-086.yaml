@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: skill/kanbanr/SKILL.md (the sentence), api/crates/kanbanr-cli/src/skill.rs (skill_sets_manual_and_walkthrough_tests_apart_from_the_runner_rule, R-1). Wave 1 (S1). Depends on DEF-097 (chain order only; no shared code)."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T22:56:21.623129006Z
   - key: T2
     text: "T2: Changelog: CHANGELOG.md Fixed: \"The skill no longer reads as ruling out walkthrough and manual tests when it says a test is never a kanbanr command (DEF-086).\"; tools/docs/sync.sh. Wave 1. Depends on T1."
     state: NotStarted
@@ -101,4 +102,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T11:46:14.728178955Z
-updated_at: 2026-11-16T22:56:01.700163962Z
+updated_at: 2026-11-16T22:56:21.623129006Z

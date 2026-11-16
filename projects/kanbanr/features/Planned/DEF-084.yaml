@@ -20,6 +20,9 @@ todo_lists:
   - key: T1
     text: "T1: api/crates/kanbanr-cli/src/skill.rs: the five tests above, each with a /// line naming its requirement (\"DEF-084 R-n: …\"), right after skill_settles_test_names_in_runner_form_before_approval. Run cargo test -p kanbanr…"
     state: NotStarted
+  - key: T2
+    text: "T2: skill/kanbanr/SKILL.md: texts 1 and 2, word for word, at the places given. Depends on T1."
+    state: NotStarted
   created_at: 2026-11-16T11:07:10.014866072Z
 definition:
   statement: "Five skill rules for the coordinator: still ask the styling approach, have build agents format and lint, read the queue before saying what waits, link pages with the project prefix, and name only tests capture can read, for the person working with Claude, so that nothing is decided for them, reported to them wrongly or renamed after their approval"
@@ -75,4 +78,4 @@ definition:
       state: planned
     violates: DEF-073/R-3
 created_at: 2026-11-16T10:47:12.093909113Z
-updated_at: 2026-11-16T11:07:10.226445212Z
+updated_at: 2026-11-16T11:07:10.423800917Z

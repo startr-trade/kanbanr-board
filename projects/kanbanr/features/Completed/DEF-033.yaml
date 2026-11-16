@@ -79,11 +79,11 @@ definition:
     - name: docsbuilt::tests::board_docs_repository_docs_and_docs_tasks_are_each_needed
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 981eec4faea4
     - name: docsbuilt::tests::repository_docs_are_read_from_the_affects_docs_section_only
       kind: unit
       state: green
-      checked_rev: 66a198ea23ff469fb2b03ffb0af147dd8e5bb80f
+      checked_rev: 981eec4faea4
     - name: docsbuilt::tests::a_task_writes_docs_when_it_names_a_listed_document
       kind: unit
       state: green
@@ -95,7 +95,7 @@ definition:
     - name: docsbuilt::tests::an_item_with_no_documents_is_offered_the_signoff_once_its_tasks_are_done
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 981eec4faea4
     - name: the_review_queue_says_an_item_changes_no_documents
       kind: unit
       state: green
@@ -123,7 +123,7 @@ definition:
     - name: docsbuilt::tests::unreadable_repository_docs_hold_the_signoff_and_say_why
       kind: unit
       state: green
-      checked_rev: 66a198ea23ff469fb2b03ffb0af147dd8e5bb80f
+      checked_rev: 981eec4faea4
   - id: R-6
     kind: functional
     text: WHEN a docs-folded sign-off was given before this check existed, THE SYSTEM SHALL keep it recorded and counted, and SHALL NOT rewrite it when reading
@@ -172,4 +172,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-08T04:10:17.249552037Z
-updated_at: 2026-11-16T20:19:09.418864172Z
+updated_at: 2026-11-16T20:26:23.911281712Z

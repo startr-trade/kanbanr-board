@@ -20,6 +20,9 @@ todo_lists:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/docdrift.rs: LatestState, AsOf, Latest, Latest::summary. src/openapi.rs: a RouteDoc { path: \"/api/projects/{project}/drift/latest\", summary: \"The latest background drift result, with its re…"
     state: NotStarted
+  - key: T2
+    text: "T2: api/crates/kanbanr-server/src/background.rs (new): DriftRunner, CoreRunner (the daemon's, calling docdrift::report(store, p, None, None, Some(repo))), Background::{start, start_with, poke, latest}, Timing, warm_routes…"
+    state: NotStarted
   created_at: 2026-11-16T18:30:37.242673359Z
 definition:
   statement: Docs drift computed by the monitor in the background after each board or code change and served at once with the revisions and time it was computed at, for the person reading the Overview and the pages built on it, so that a page can show what drifted without waiting 48.7 s
@@ -125,4 +128,4 @@ definition:
   - design/components/monitor.md
   - design/data-flow.md
 created_at: 2026-11-16T08:08:06.663147461Z
-updated_at: 2026-11-16T18:30:37.501159145Z
+updated_at: 2026-11-16T18:30:37.739433701Z

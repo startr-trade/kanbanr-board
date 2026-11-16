@@ -16,7 +16,10 @@ depends_on: []
 todo_lists:
 - code: TL-001
   description: Build (from the Design's implementation tasks)
-  tasks: []
+  tasks:
+  - key: T1
+    text: "T1: api/crates/kanbanr-core/src/recover.rs (new, registered in lib.rs): Inputs, Section, Line, Waiting, DEFAULT_BUDGET, MIN_BUDGET, render as specified. Tests recover::tests::sections_are_dropped_lowest_first_to_fit_the_b…"
+    state: NotStarted
   created_at: 2026-11-16T18:30:03.94324558Z
 definition:
   statement: A session-start summary with a size budget that leads with work in progress, what waits for the person, the active sprint and release and where to read more, for Claude starting or resuming a session, so that the recovered plan reaches it inline instead of being cut to a 2 KB preview
@@ -89,4 +92,4 @@ defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T15:21:06.552318381Z
-updated_at: 2026-11-16T18:30:03.943249469Z
+updated_at: 2026-11-16T18:30:04.179126922Z

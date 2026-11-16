@@ -98,7 +98,8 @@ definition:
     tests:
     - name: readiness::tests::system_system_baseline_accepted_gate
       kind: unit
-      state: planned
+      state: green
+      checked_rev: af095d6
     - name: tests::the_first_build_waits_for_the_system_baseline
       kind: unit
       state: planned
@@ -327,4 +328,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243367992Z
-updated_at: 2026-11-16T22:07:42.828883235Z
+updated_at: 2026-11-16T22:07:43.786782524Z

@@ -187,9 +187,50 @@ definition:
     origin: monitor
     branch_heads:
       fix/DEF-050-a-sign-off-can-rest-on-a-text-edited-onl: 2e45705474a523919a1b8998b89e15676bc78dcf
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-16T14:25:31.749084872Z
+    rev: 6d69ea4297eb8d6f
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-3: ca5b55b09b862f2c
+      requirements/R-1: ece8ed01ad3036b1
+      "requirements/R-1/tests/docdrift::tests::a_move_between_status_folders_is_not_an_edit": 5df8da47bcdc93a8
+      "requirements/R-1/tests/docdrift::tests::a_text_written_after_the_change_is_not_flagged": 113d2a0a42f171ca
+      "requirements/R-1/tests/docdrift::tests::an_edit_to_a_flagged_text_leaves_the_flag_open_and_is_shown": 50f0b631c153f558
+      "requirements/R-1/tests/docdrift::tests::unreadable_history_falls_back_to_the_old_rule": 9376288ca427d96f
+      "requirements/R-1/tests/models::tests::a_checked_text_records_the_edits_it_rested_on": 34c8c585ab9dd1b8
+      "requirements/R-1/tests/prepared::tests::a_settlement_covers_the_edits_it_saw_and_a_later_edit_reopens_the_flag": 12d4dac3d34b1151
+      "requirements/R-1/tests/prepared::tests::a_settlement_made_before_this_version_covers_a_flag_with_no_edits": 8e2a7765bd6d4b95
+      "requirements/R-1/tests/web::drift_edits_shown": 8ac4f8c1b12f5168
+      requirements/R-2: efaf3a19eba5df37
+      "requirements/R-2/tests/write::tests::an_edit_to_the_current_items_own_spec_or_an_unapproved_items_spec_is_allowed": 56d906a55ca703e9
+      "requirements/R-2/tests/write::tests::claude_is_refused_an_edit_to_another_items_approved_spec": 6ba17078f30acc5f
+      "requirements/R-2/tests/write::tests::with_no_current_item_no_spec_edit_is_refused": ba15bcbaaee663e6
+      statement: fc2314b2e61beab4
+      zachman/how: eb10727fc8a8fa6b
+      zachman/what: a77219afa8f3201e
+      zachman/when: 9acfed2b1286d301
+      zachman/where: dd22993e0fcc1b0f
+      zachman/who: e7e5484ae504dc91
+      zachman/why: 068426636a461274
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: item:FTR-034
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-16T14:24:21.917494Z
+      rev: 29b4f98523091015bc992d6ec069ff0e473a993c
+      text_changed_at: 2026-11-16T17:46:27+05:30
+      why: DEF-050's new commits add DEF-051's agent_branch field and one test literal; FTR-034's text-check and write::apply_as sentences still match the code
+      prepared: 20261116T142421Z-text-check
+    branch_heads:
+      fix/DEF-050-a-sign-off-can-rest-on-a-text-edited-onl: 29b4f98523091015bc992d6ec069ff0e473a993c
 history:
 - at: 2026-11-14T18:08:32.426146702Z
   from: Planned
   to: In Progress
 created_at: 2026-11-13T14:58:04.388126076Z
-updated_at: 2026-11-16T13:08:31.929490496Z
+updated_at: 2026-11-16T14:25:31.749784255Z

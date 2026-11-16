@@ -23,6 +23,9 @@ todo_lists:
   - key: T2
     text: "T2: api/crates/kanbanr-core/src/prepared.rs: test prepared::tests::a_batch_of_ratifications_is_confirmed_in_one_action (R-2). If it fails, the failure is a defect in the batch confirm: stop and report it, and do not widen…"
     state: NotStarted
+  - key: T3
+    text: "T3: Skill, docs, changelog: skill/kanbanr/SKILL.md (the prepare lines and the ratification paragraph), docs/guide/reference/cli.md (the four rows), CHANGELOG.md Added line; tools/docs/sync.sh, commit the mirror (L-38). De…"
+    state: NotStarted
   created_at: 2026-11-16T18:30:53.120223407Z
 definition:
   statement: A --batch option on every prepare command the person confirms, for Claude preparing several decisions at once, so that a backlog of ratifications, sign-offs, gate results or promotions is confirmed in one action
@@ -62,4 +65,4 @@ definition:
       kind: integration
       state: planned
 created_at: 2026-11-16T12:51:00.308584065Z
-updated_at: 2026-11-16T18:30:53.66149014Z
+updated_at: 2026-11-16T18:30:53.911820989Z

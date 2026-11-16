@@ -65,7 +65,8 @@ definition:
       checked_rev: 4bc9a43e6fb8b5da7926df664db8ab94aff2c9b5
     - name: scm::tests::a_block_refresh_lands_on_the_default_branch
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 4bc9a43e6fb8b5da7926df664db8ab94aff2c9b5
     - name: coderepo::tests::a_block_refresh_is_read_from_the_index_and_the_tree
       kind: unit
       state: planned
@@ -154,4 +155,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T10:47:11.115470972Z
-updated_at: 2026-11-16T11:31:35.081040597Z
+updated_at: 2026-11-16T11:31:35.431462128Z

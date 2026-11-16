@@ -29,6 +29,9 @@ todo_lists:
   - key: T4
     text: "T4: api/crates/kanbanr-cli/src/main.rs:"
     state: NotStarted
+  - key: T5
+    text: "T5: web/src/types.ts, api.ts (recordPlanning, getPlanning, checkPlanning), data/urls.ts, web/src/planning.ts (new), web/src/components/PlanningAction.tsx (new). web/scripts/check-planning.mjs (new; prints each name below)…"
+    state: NotStarted
   created_at: 2026-11-16T18:30:49.483187099Z
 definition:
   statement: A planning decision the person records from a monitor page (plan these items into a sprint, move them to a release, take them out), kept on the board as the person's, shown as pending until Claude carries it out with the CLI or declines it with a reason and the nearest valid move, for the person planning from the pages, so that planning is decided by the person, written by the CLI alone, and never lost between sessions
@@ -146,4 +149,4 @@ definition:
   - design/data-flow.md
   - decisions/0016-verdicts-are-taken-on-the-monitor-never.md
 created_at: 2026-11-16T08:08:08.488993913Z
-updated_at: 2026-11-16T18:30:50.549863052Z
+updated_at: 2026-11-16T18:30:50.842065982Z

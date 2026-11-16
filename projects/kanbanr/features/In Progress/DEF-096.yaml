@@ -27,8 +27,8 @@ todo_lists:
     changed_at: 2026-11-16T21:10:33.877932126Z
   - key: T3
     text: "T3: Skill, docs, changelog: skill/kanbanr/SKILL.md (the tidy paragraph), docs/guide/reference/cli.md (the git tidy row), CHANGELOG.md Fixed line; tools/docs/sync.sh, commit the mirror (L-38). Depends on T2. [haiku] Wave 1…"
-    state: InProgress
-    changed_at: 2026-11-16T21:10:36.857809795Z
+    state: Completed
+    changed_at: 2026-11-16T21:10:39.315211057Z
   created_at: 2026-11-16T18:30:09.513554053Z
 definition:
   statement: A git tidy that deletes a finished item's merged branch even while an agent scope issued for that item is still in force, and names that scope, for Claude tidying after a release, so that branches never pile up behind scopes that outlived their work
@@ -150,4 +150,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T17:15:54.87880067Z
-updated_at: 2026-11-16T21:10:36.857809795Z
+updated_at: 2026-11-16T21:10:39.315211057Z

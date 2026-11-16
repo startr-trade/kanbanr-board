@@ -232,6 +232,62 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:33:59.013585426Z
+    rev: e10f062149220c30
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 1fd5427c74ab5a65
+      "requirements/R-1/tests/boards::tests::open_lists_each_boards_projects_in_list_order": 5252fe626bd44fca
+      "requirements/R-1/tests/several_boards::a_project_route_answers_from_its_own_board": 8937c366c4e99a90
+      "requirements/R-1/tests/several_boards::one_server_lists_both_boards_projects": ae25628816ba6e5e
+      requirements/R-10: ca989ddcc2c40f33
+      "requirements/R-10/tests/several_boards::a_list_of_one_board_serves_as_the_data_folder_did": c1bd2bba45f07191
+      "requirements/R-10/tests/view_daemon::view_daemon_serves_local_data_without_auth": 44bb18c0bad42a53
+      requirements/R-11: 7171190baa724811
+      "requirements/R-11/tests/several_boards::a_global_read_answers_the_first_board_unless_one_is_named": 6bee1585bcac5b02
+      requirements/R-2: e8009f9a028c4a06
+      "requirements/R-2/tests/several_boards::no_board_folder_changes_while_served": 44cb14dd1a298892
+      "requirements/R-2/tests/several_boards::write_routes_are_absent_with_boards": 623ec4439b60a291
+      "requirements/R-2/tests/view_daemon::serve_with_board_refuses_allow_writes": 9babdba17c32c92f
+      requirements/R-3: 05e213e8c35f46a2
+      "requirements/R-3/tests/boards::tests::a_folder_without_projects_is_refused": d7e95e461808b431
+      "requirements/R-3/tests/boards::tests::a_project_on_two_boards_is_refused_naming_both": 5a462b6bc1a2cf38
+      "requirements/R-3/tests/boards::tests::two_boards_with_one_name_are_refused": 94d93af356f37fc1
+      "requirements/R-3/tests/view_daemon::serve_with_board_and_data_dir_is_refused": 4baa54e5fc6c452d
+      requirements/R-4: 7d459e763b7b32d2
+      "requirements/R-4/tests/boards::tests::each_boards_store_reads_its_own_folder": f9b5dcee9c1b3057
+      "requirements/R-4/tests/several_boards::each_projects_activity_comes_from_its_own_board": b16f7523236dfd75
+      requirements/R-5: f6f4dfe0cd9c3a92
+      "requirements/R-5/tests/several_boards::a_dependency_on_another_boards_project_is_not_resolved": f4996ffbd173127a
+      "requirements/R-5/tests/web::check_feature_page_marks_a_dependency_on_another_board_external": db16f955e6451354
+      requirements/R-6: 8be647b76dee5caf
+      "requirements/R-6/tests/several_boards::a_change_on_the_second_board_fires_its_projects_event": 71255b5a604c6f58
+      requirements/R-7: 36a9a31651258ff9
+      "requirements/R-7/tests/boards::tests::a_project_added_later_to_a_second_board_is_served_from_the_first": e2764236b6686475
+      "requirements/R-7/tests/several_boards::the_board_list_reports_a_later_conflict": 73a785470ca8425c
+      requirements/R-8: a2e4c563016d6ffb
+      "requirements/R-8/tests/boards::tests::a_board_that_is_not_a_repository_is_served_and_says_why_it_has_no_history": a7f2d1263ad9e610
+      "requirements/R-8/tests/server::contract_matches_openapi": 9b9c44a5b2234c1d
+      "requirements/R-8/tests/several_boards::the_board_list_names_each_boards_projects_and_last_commit": 1af318aede9f3c87
+      requirements/R-9: 30d4f523a3aea3df
+      "requirements/R-9/tests/manual: the person opens the home page of a two-board site and can tell, without help, which board each project comes from and how recent each board is": 4a7a57f9a21684f9
+      "requirements/R-9/tests/web::check_home_groups_projects_by_board": ee9e3bddc785edf6
+      statement: 783fda1c61a8482e
+      zachman/how: b10cd6a359c5b232
+      zachman/what: d5ba6dfc6905b027
+      zachman/when: 1c5c4b4b8aed0a28
+      zachman/where: 36db23df69eaad1e
+      zachman/who: b498071ebd5c7718
+      zachman/why: 0435cfc4d46642b9
+    spec_rev: 82e5347999faa947
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - using/the-monitor.md
   - using/hosting.md
@@ -240,4 +296,4 @@ definition:
   - design/overview.md
   - decisions/0007-a-data-folder-is-the-sharing-boundary.md
 created_at: 2026-11-16T05:53:06.779654382Z
-updated_at: 2026-11-16T18:33:58.212575662Z
+updated_at: 2026-11-16T18:33:59.013585426Z

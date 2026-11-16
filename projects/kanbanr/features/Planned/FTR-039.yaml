@@ -26,6 +26,9 @@ todo_lists:
   - key: T3
     text: "T3: readiness.rs Check::TestsGreen and the check note text (in main.rs's check printing, manual test not run → judgement test open: … (asked at the release's cut, or in a walkthrough)). Tests readiness::tests::a_judgement…"
     state: NotStarted
+  - key: T4
+    text: "T4: models.rs tests_only_change, ApprovalEvent.scope; store.rs approve_feature_as sets it; review.rs ReviewEntry.tests_only; openapi.rs and the regenerated docs/guide/reference/openapi.json; web/src/types.ts field tests_o…"
+    state: NotStarted
   created_at: 2026-11-16T18:30:24.570417977Z
 definition:
   statement: A rule kanbanr enforces that a manual test is a judgement test (at most one per item, saying what only a person can judge, never holding an item back, asked at the release's cut), and a tests-only mark on a lapsed approval so a change to tests alone is confirmed as such, for the person whose attention is the scarcest step in the loop, so that man-in-the-loop never becomes the bottleneck and every item still records how it is verified and who agreed
@@ -119,4 +122,4 @@ definition:
   - design/data-model.md
   - notes/feature-definition-method.md
 created_at: 2026-11-15T17:43:08.799193711Z
-updated_at: 2026-11-16T18:30:25.301610955Z
+updated_at: 2026-11-16T18:30:25.544327212Z

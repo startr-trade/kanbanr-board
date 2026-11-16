@@ -2,6 +2,7 @@
 title: Walkthroughs that run themselves
 items:
 - FTR-037
+- DEF-073
 adrs:
 - ADR-0016
 - ADR-0018
@@ -50,6 +51,11 @@ the repository; `readiness.rs` hints "proved by a walkthrough run" for one not y
 kanbanr-server: `serve --bind 127.0.0.1:0` now binds before it builds its guard and prints the port
 it got. web: `Prepared.batch`, `api.confirmPreparedBatch`, `api.rejectPreparedBatch`, the Review
 page's `BatchBar` ("Confirm all N", "Reject all N"), checked by `web::check_review_page_offers_one_click_for_a_batch`.
+
+Which tests may take the `walkthrough` kind is the skill's rule
+([DEF-073](/p/kanbanr/feature/DEF-073)): only what a runbook can observe on the board, the monitor
+or the remote. A runbook drives kanbanr, never the project's app, so the project's own pages and
+behaviour are proved by tests in its own runner, or by the item's one manual test.
 
 ## A run, step by step
 

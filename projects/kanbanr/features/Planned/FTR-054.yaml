@@ -25,6 +25,9 @@ todo_lists:
   - key: T1
     text: "T1: run the togaf and agile runbooks on the v0.8.0 candidate's build, once FTR-039, DEF-087, DEF-088 and DEF-089 are in; both reach their cut and prepare the eight v0.6.0 checks as one batch (FTR-037's T11, carried)"
     state: NotStarted
+  - key: T2
+    text: "Design T1: Runbooks' MT-10: built as DEF-087 T5 (wave 3, S4), test walkthrough::runbook::tests::both_guide_runbooks_check_that_they_reach_their_cut under DEF-087 R-3. the_guide_runbooks_parse_and_lint_clean_with"
+    state: NotStarted
   created_at: 2026-11-16T12:37:58.464346738Z
 definition:
   statement: Both guide runbooks run to a cut release with no person present, for the maintainer who accepts a release, so that a guide's whole path is proved on every release
@@ -73,4 +76,4 @@ definition:
     status: Planned
     origin: monitor
 created_at: 2026-11-16T12:29:51.664220026Z
-updated_at: 2026-11-16T18:31:36.34736921Z
+updated_at: 2026-11-16T18:31:53.138691598Z

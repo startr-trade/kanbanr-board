@@ -1,8 +1,9 @@
 ---
 id: ADR-0029
-status: proposed
+status: accepted
 date: 2026-11-16
-deciders: []
+deciders:
+- Venkatraman B
 affects:
 - FTR-035
 - FTR-028
@@ -14,6 +15,8 @@ zachman:
 - who
 - how
 layer: logical
+decided: 2026-11-16
+decided_origin: monitor
 ---
 
 # A decision taken in the conversation is the person's answer, carried by a one-time pass the hook makes

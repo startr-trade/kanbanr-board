@@ -83,7 +83,8 @@ definition:
     tests:
     - name: test_pipeline_practices.Cache.test_rust_cache_saves_only_from_main_under_a_shared_key
       kind: unit
-      state: red
+      state: green
+      checked_rev: 981eec4faea4
   - id: R-5
     kind: functional
     text: WHEN `make ci` runs a step that builds or tests Rust, builds the monitor or builds the image, THE SYSTEM SHALL run it under `flock ~/.cache/heavy-build.lock` and `systemd-run --user --scope -p MemoryMax=<cap>` when those tools exist, with `CARGO_BUILD_JOBS` defaulting to the machine's CPUs minus two, and SHALL run it plainly when they do not
@@ -112,7 +113,8 @@ definition:
     tests:
     - name: test_pipeline_practices.Toolchain.test_every_workflow_and_the_dockerfile_name_the_pinned_toolchain
       kind: unit
-      state: red
+      state: green
+      checked_rev: 981eec4faea4
   - id: R-8
     kind: functional
     text: THE SYSTEM SHALL strip the `\\?\` prefix from every canonicalized path before it is joined with a relative path or shown (atomic.rs's symlink case, git.rs's workdir and path resolution, self_update's executable path), SHALL build every stored or reported path from `components()` joined with `/`, SHALL write a path with backslashes into YAML so that it reads back unchanged, and SHALL keep every unix-only API (`std::os::unix`, `PermissionsExt`, `symlink`) behind `#[cfg(unix)]` or `cfg!(unix)` outside tests
@@ -136,7 +138,8 @@ definition:
     tests:
     - name: test_pipeline_practices.Release.test_the_release_has_its_own_concurrency_group_and_a_layer_cache
       kind: unit
-      state: red
+      state: green
+      checked_rev: 981eec4faea4
     - name: test_ci_local.ImageBuild.test_the_dockerfile_declares_the_refresh_before_its_package_layer
       kind: unit
       state: green
@@ -248,4 +251,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-16T22:06:19.661955692Z
+updated_at: 2026-11-16T22:07:08.257881529Z

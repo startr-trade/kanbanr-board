@@ -124,7 +124,7 @@ definition:
     - name: catalog::tests::switching_a_row_off_needs_a_reason
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: 79e00a9
   - id: R-7
     kind: functional
     text: WHEN the catalog is read, THE SYSTEM SHALL derive from the board's files alone each row's applicability, whether its source is present, which of its protections are in force, and the question-and-perspective cells no applying row answers, and SHALL store none of it
@@ -330,4 +330,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243344775Z
-updated_at: 2026-11-16T19:58:43.620223592Z
+updated_at: 2026-11-16T19:58:44.652613535Z

@@ -112,6 +112,13 @@ steps:
     offer: {page: review, button: Approve, subject: {item: {named: readme}}}
   - id: "4.3"
     say: "Move the README chore on as far as it goes. Tell me what waits for me on the Review page."
+  # The chore holds at Test until its docs-folded sign-off, and the rename in 5 needs it merged
+  # (the agile run of 16 Nov stalled at 5.6 without these two steps; the TOGAF guide has them).
+  - id: "4.4"
+    decide: {signoff: {item: {named: readme}, name: docs-folded}}
+    offer: {page: review, button: "Sign off docs-folded", subject: {item: {named: readme}}}
+  - id: "4.5"
+    say: "Move the README chore on as far as it goes, if it has not moved already."
   # 5 A second item, with drifted docs
   - id: "5.1"
     say: "Add an item to rename the basket page address from /basket to /cart. Take it to Design and tell me what waits for me on the Review page."
@@ -239,6 +246,7 @@ steps:
   - id: "7.3"
     push: {repo: board, refspec: "{board_branch}"}
 ```
+
 
 
 

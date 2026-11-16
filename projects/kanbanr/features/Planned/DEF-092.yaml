@@ -80,10 +80,44 @@ definition:
     - name: claude::tests::a_change_confined_to_any_generated_block_is_a_block_only_change
       kind: unit
       state: red
+  approval:
+    by: Claude
+    at: 2026-11-16T18:33:26.973029514Z
+    rev: 7d9c8a0469a895e5
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 14f4b75905c43815
+      "requirements/R-1/tests/claude::tests::a_change_confined_to_any_generated_block_is_a_block_only_change": ae0fc64e5e2afbf9
+      "requirements/R-1/tests/coderepo::tests::a_katalogr_block_refresh_is_read_from_the_index_and_the_tree": 3b0b6fbc945132c3
+      "requirements/R-1/tests/local_mode::a_katalogr_block_refresh_commits_on_main_and_an_author_edit_does_not": dfad2b76a01f85ed
+      requirements/R-2: 3e554f740eddf7af
+      "requirements/R-2/tests/claude::tests::a_block_only_change_leaves_the_authors_text_alone": 9231930aade23039
+      "requirements/R-2/tests/claude::tests::a_generated_block_is_read_by_its_whole_markers": 753a9661962d9af6
+      "requirements/R-2/tests/local_mode::a_katalogr_block_refresh_commits_on_main_and_an_author_edit_does_not": dfad2b76a01f85ed
+      requirements/R-3: ad46753aeb056742
+      "requirements/R-3/tests/claude::tests::a_change_confined_to_any_generated_block_is_a_block_only_change": ae0fc64e5e2afbf9
+      statement: 742f45c54f9e671d
+      zachman/how: 5f8183acc1fa3cae
+      zachman/what: b2f3fa2906e43c37
+      zachman/when: ae93022a019b596d
+      zachman/where: fafb2f5d67b6632d
+      zachman/who: dd64700778eaad6f
+      zachman/why: e7de95646ff39114
+    origin: delegated
+    delegation: DLG-001
+  approvals:
+  - at: 2026-11-16T18:33:26.973029514Z
+    by: Claude
+    verdict: approved
+    rev: 7d9c8a0469a895e5
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/data-flow.md
 defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T15:09:51.255695264Z
-updated_at: 2026-11-16T18:30:02.694310249Z
+updated_at: 2026-11-16T18:33:26.973029514Z

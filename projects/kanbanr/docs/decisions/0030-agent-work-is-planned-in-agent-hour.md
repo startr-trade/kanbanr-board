@@ -1,8 +1,9 @@
 ---
 id: ADR-0030
-status: proposed
+status: accepted
 date: 2026-11-16
-deciders: []
+deciders:
+- Venkatraman B
 affects:
 - FTR-061
 - FTR-060
@@ -15,6 +16,8 @@ zachman:
 - how
 - when
 layer: logical
+decided: 2026-11-16
+decided_origin: monitor
 ---
 
 # Agent work is planned in agent-hours over its task graph; a calendar date is only ever one a person set

@@ -14,5 +14,55 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A release button that, when disabled, says beside it why in one sentence, and a promotion that adopts an existing release branch when it is exactly the line kanbanr would make it from, for the person promoting releases, so that a blocked promotion is never a dead button and a hand-made branch identical to kanbanr's never has to be deleted
+  goals:
+  - G-5
+  - G-3
+  zachman:
+    what: "The reason a release button is disabled, shown beside it and in its title; the Branch step of a promotion when release/<V> already exists and the release does not name it: adopted when its tip is the base line's tip, refused with a fix otherwise"
+    how: releaseAction gains disabledWhy, the first missing text (NO_REPO when the repository is not there); the Releases page renders it next to the disabled button; work_out compares an unrecorded existing branch's tip with the line it would make it from and, when equal, plans 'adopts release/<V>' instead of a block; apply records the branch without creating it and marks it adopted
+    where: api/crates/kanbanr-core/src/releases.rs (work_out, Worked, promote_with's Branch step, undo_stage's keep condition, Release.branch_adopted, Promoted.branch_adopted); web/src/releaseAction.ts, web/src/pages/ReleasesPage.tsx, web/scripts/check-release-action.mjs
+    when: Whenever a release's plan is shown on the Releases page or by release promote --plan, and whenever a promotion makes the release branch
+    who: The person promoting releases on the monitor or in a terminal; Claude, which reads the plan
+    why: "16 Nov 2026, katalogr v0.2.0: a hand-made release/v0.2.0 the release did not name blocked the branch step; the CLI's --plan said so, the page showed only a disabled Promote, and the only way through was deleting the branch"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHILE a release's next-step button is disabled, THE SYSTEM SHALL show beside it, and in its title, one sentence naming what stops it, taken from the plan's first missing item (a blocked step's reason included), and SHALL keep the full list of what is missing below
+    tests:
+    - name: releases::tests::a_blocked_branch_step_reaches_the_plans_missing_list
+      kind: unit
+      state: red
+    - name: web::release_disabled_button_says_why
+      kind: unit
+      state: red
+    violates: FEAT-212/R-12
+  - id: R-2
+    kind: functional
+    text: "WHEN a promotion would make release/<V> and a branch of that name already exists, unnamed by the release, whose tip is the tip of the line kanbanr would make it from, THE SYSTEM SHALL adopt it: plan the step as adopting the branch, record it as the release's branch on promotion without creating or moving it, and mark it adopted"
+    tests:
+    - name: releases::tests::an_existing_branch_at_the_base_lines_tip_is_adopted_not_blocked
+      kind: unit
+      state: red
+    - name: local_mode::release_promote_adopts_an_identical_hand_made_branch
+      kind: integration
+      state: red
+  - id: R-3
+    kind: functional
+    text: "IF an existing unnamed release/<V> differs from the line kanbanr would make it from, THEN THE SYSTEM SHALL refuse the step, change nothing, and say how it differs (commits ahead, behind) and the two ways on: delete it if it is a leftover, or make it the base line's tip"
+    tests:
+    - name: releases::tests::an_existing_branch_that_differs_from_the_base_is_refused_with_how_it_differs
+      kind: unit
+      state: red
+  - id: R-4
+    kind: functional
+    text: WHEN kanbanr release undo steps back the stage that made a release's branch and that branch was adopted rather than made by kanbanr, THE SYSTEM SHALL keep the branch where it is and say that it was kept because it was adopted
+    tests:
+    - name: releases::tests::undo_keeps_an_adopted_release_branch
+      kind: unit
+      state: red
+  affects_docs:
+  - design/data-model.md
 created_at: 2026-11-15T19:03:59.206619428Z
-updated_at: 2026-11-15T19:04:05.058948879Z
+updated_at: 2026-11-16T18:29:18.635379328Z

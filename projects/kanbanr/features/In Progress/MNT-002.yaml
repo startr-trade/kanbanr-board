@@ -88,8 +88,8 @@ definition:
       checked_rev: ac9df93fc73f2f415821ac1ba302e168fc7cb721
     - name: server::contract_matches_openapi
       kind: integration
-      state: green
-      checked_rev: ac9df93fc73f2f415821ac1ba302e168fc7cb721
+      state: red
+      checked_rev: 981eec4faea4
   - id: R-3
     kind: functional
     text: WHEN a patch release branches from a tag whose book is at an earlier path, THE SYSTEM SHALL prepare its notes, changelog copy and notes listings at the paths that branch has, and SHALL say which earlier path it used
@@ -226,4 +226,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243298163Z
-updated_at: 2026-11-16T19:31:59.881052643Z
+updated_at: 2026-11-16T20:36:52.287910697Z

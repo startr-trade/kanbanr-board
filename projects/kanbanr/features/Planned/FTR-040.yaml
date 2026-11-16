@@ -144,7 +144,8 @@ definition:
       state: planned
     - name: server::contract_matches_openapi
       kind: integration
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
   - id: R-9
     kind: functional
     text: WHERE more than one board is served, THE SYSTEM SHALL group the monitor's home page by board, each group under a level-2 heading with the board's name and a line saying when it last changed, using no new design token
@@ -296,4 +297,4 @@ definition:
   - design/overview.md
   - decisions/0007-a-data-folder-is-the-sharing-boundary.md
 created_at: 2026-11-16T05:53:06.779654382Z
-updated_at: 2026-11-16T18:33:59.013585426Z
+updated_at: 2026-11-16T20:36:52.28786354Z

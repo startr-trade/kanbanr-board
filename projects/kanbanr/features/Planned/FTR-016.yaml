@@ -204,9 +204,9 @@ definition:
       kind: integration
       state: planned
   approval:
-    by: Venkatraman B
-    at: 2026-11-15T02:46:24.31030862Z
-    rev: c80ce8e1885e069c
+    by: Claude
+    at: 2026-11-16T18:33:43.774239591Z
+    rev: 4cce1905d145ad81
     parts:
       goals/G-4: ca6587b09b8ed8a7
       goals/G-5: ca61e5b09b8b8f8a
@@ -223,6 +223,8 @@ definition:
       "requirements/R-11/tests/katalogr::docviews::tests::a_stored_view_costs_the_daemon_at_most_fifty_milliseconds": 921e9f8614024808
       requirements/R-12: bbc3a0c74b4a1812
       "requirements/R-12/tests/katalogr::tests::the_link_is_outside_the_stability_promise": b738e8b42d9cd106
+      requirements/R-13: 5a62d62acb838c6f
+      "requirements/R-13/tests/web::doc_views_figure_is_a_section_with_position_and_source_under_it": 6ea274222a94706e
       requirements/R-2: 4ab8f3d4fc6ebae3
       "requirements/R-2/tests/dispatch::tests::a_doc_write_reports_bad_query_blocks_and_still_writes": 2a979f810fd9a3f0
       "requirements/R-2/tests/doctor::tests::doctor_lists_bad_query_blocks": 138ae058b44587b8
@@ -252,10 +254,11 @@ definition:
       zachman/how: 6447ffa8b3926709
       zachman/what: 71aab9cc759b6958
       zachman/when: 16cbe40e6377ff65
-      zachman/where: d968b40a3c42b679
+      zachman/where: 74370eee93b60e88
       zachman/who: 8b2fa50385a147ca
       zachman/why: 04a8887135b0709b
-    origin: monitor
+    origin: delegated
+    delegation: DLG-001
   approvals:
   - at: 2026-11-15T02:46:24.31030862Z
     by: Venkatraman B
@@ -263,10 +266,17 @@ definition:
     rev: c80ce8e1885e069c
     status: Planned
     origin: monitor
+  - at: 2026-11-16T18:33:43.774239591Z
+    by: Claude
+    verdict: approved
+    rev: 4cce1905d145ad81
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/overview.md
   - design/data-model.md
   - design/data-flow.md
   - decisions/0014-code-intelligence-is-linked-by-a-contrac.md
 created_at: 2026-11-03T14:27:48.243604913Z
-updated_at: 2026-11-16T18:30:16.911544023Z
+updated_at: 2026-11-16T18:33:43.774239591Z

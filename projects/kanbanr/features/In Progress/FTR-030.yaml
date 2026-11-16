@@ -81,7 +81,8 @@ definition:
     tests:
     - name: deploy/tests/test_sync_sh.py::test_clone_makes_a_full_checkout_owned_by_the_runner
       kind: unit
-      state: planned
+      state: green
+      checked_rev: e44ad44
     - name: deploy/tests/test_sync_sh.py::test_a_failed_clone_leaves_no_partial_checkout
       kind: unit
       state: planned
@@ -385,4 +386,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-16T20:14:48.600600681Z
+updated_at: 2026-11-16T20:19:07.598893404Z

@@ -90,7 +90,8 @@ definition:
     tests:
     - name: background::tests::without_a_code_repository_drift_is_unavailable_and_never_runs
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 4d05982
   - id: R-5
     kind: functional
     text: IF a drift run fails, THEN THE SYSTEM SHALL keep serving the previous result and SHALL report the error and when it happened
@@ -240,4 +241,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.663147461Z
-updated_at: 2026-11-16T20:35:19.169087574Z
+updated_at: 2026-11-16T20:35:20.09338603Z

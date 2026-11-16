@@ -202,6 +202,15 @@ steps:
   - id: "6.9"
     say: "Move the defect on as far as it goes. Tell me what waits for me on the Review page."
     only_if: {board: {release: {version: v0.1.0, stage: candidate}}}
+  # Under TOGAF a defect passes System Design too: its design-review comes before the build
+  # (the release run of 16 Nov waited at 6.10 for it).
+  - id: "6.9a"
+    decide: {signoff: {item: {named: defect}, name: design-review}}
+    offer: {page: review, button: "Sign off design-review", subject: {item: {named: defect}}}
+    only_if: {board: {release: {version: v0.1.0, stage: candidate}}}
+  - id: "6.9b"
+    say: "Build the defect yourself and take it as far as it goes. Tell me what waits for me on the Review page."
+    only_if: {board: {release: {version: v0.1.0, stage: candidate}}}
   - id: "6.10"
     decide: {signoff: {item: {named: defect}, name: docs-folded}}
     offer: {page: review, button: "Sign off docs-folded", subject: {item: {named: defect}}}
@@ -263,6 +272,7 @@ steps:
   - id: "7.3"
     push: {repo: board, refspec: "{board_branch}"}
 ```
+
 
 
 

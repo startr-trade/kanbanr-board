@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/models.rs, config.rs: the four Task fields and has_footprint; TaskConfig { append_only } with is_default and the [\"CHANGELOG.md\"] default read; every Task { … } literal (store.rs:2212, mirr…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T23:04:56.364184286Z
   - key: T2
     text: "T2: api/crates/kanbanr-core/src/taskgraph.rs (new), lib.rs: TaskId, parse_task_ref, TaskNode, TaskGraph::build, validate_task, overlaps, Wait, ReadyTask, WaitingTask, TaskReadiness, readiness, critical_path, chain_h, issu…"
     state: NotStarted
@@ -303,4 +304,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:21.761566411Z
-updated_at: 2026-11-16T23:03:52.723241796Z
+updated_at: 2026-11-16T23:04:56.364184286Z

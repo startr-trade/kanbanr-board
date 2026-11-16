@@ -22,7 +22,8 @@ todo_lists:
     state: NotStarted
   - key: T2
     text: "T2: api/crates/kanbanr-core/src/prepared.rs: fixed(\"check\", false) on manual-test. Test prepared::tests::a_manual_test_record_carries_its_check_id (R-3). Wave 3. Depends on —."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T20:18:16.780496819Z
   - key: T3
     text: "T3: api/crates/kanbanr-cli/src/walkthrough/mod.rs prepare_batch(…, rev: &str): checked_rev and check on both paths, the source label and the note. Wave 3. Depends on T1, T2."
     state: NotStarted
@@ -217,4 +218,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T12:14:40.143521872Z
-updated_at: 2026-11-16T20:17:34.863136214Z
+updated_at: 2026-11-16T20:18:16.780496819Z

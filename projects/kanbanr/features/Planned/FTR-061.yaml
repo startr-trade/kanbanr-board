@@ -15,5 +15,113 @@ labels: []
 depends_on:
 - FTR-060
 todo_lists: []
+definition:
+  statement: A plan of agent-built work by its task graph — total work and critical path in agent-hours, the widest conflict-free parallelism, a forecast for a number of lanes and build slots, and actuals recorded per task — on the Plan page and in `kanbanr plan`, for the person and Claude planning and following the work, so that plans are stated in what bounds agentic work rather than in calendar days
+  goals:
+  - G-7
+  - G-1
+  - G-5
+  zachman:
+    what: "FlowPlan: remaining and total agent-hours, the critical path (tasks and hours), the parallelism profile and its widest point, running, ready and blocked tasks with what each waits on, forecasts (hours from now) for given lanes and build slots, unestimated tasks and untasked items named; TaskEvent day log (state changes with reported tokens, cost, model and build time); actuals per task and estimate-to-actual ratios per kind of task; Sprint.lanes and Sprint.build_slots"
+    how: forecast::plan builds FTR-060's TaskGraph for a sprint, release, milestone or the open board and runs a deterministic list-scheduling simulation, critical path first, with conflicts from write sets; tasklog keeps every task state change as a raw day log and derives actuals from it; GET /projects/{p}/plan/flow serves FlowPlan to the Plan page's Flow panel and to `kanbanr plan`
+    where: api/crates/kanbanr-core/src/forecast.rs (new), tasklog.rs (new), store.rs, sprints.rs, dispatch.rs, openapi.rs, doctor.rs, lib.rs; api/crates/kanbanr-cli/src/main.rs; web/src/planFlow.ts (new), web/src/pages/plan/FlowPanel.tsx (new), web/src/pages/PlanPage.tsx, web/src/types.ts, web/src/api.ts, web/src/data/urls.ts; web/scripts/check-plan-flow.mjs (new)
+    when: Whenever the Plan page's Current tab or `kanbanr plan` is opened, whenever a task changes state, and when a sprint is added or edited with lanes or build slots
+    who: The person deciding how many agents to run and what to cut; Claude planning a wave and saying what runs next
+    why: "16 Nov 2026: the person does not want plans quoted in calendar days as for human teams; for agent-built work the numbers that matter are total agent-hours, the critical path, how many tasks can run at once given file conflicts and build capacity, and what the work cost"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a plan is computed for a sprint, a release, a milestone or the open board, THE SYSTEM SHALL report the total and remaining work in agent-hours, the critical path's tasks and length, and the widest number of tasks that can run at once without overlapping written files, and SHALL name every task without an estimate and every item without tasks rather than invent their size
+    tests:
+    - name: forecast::tests::the_critical_path_and_widest_parallelism_of_a_fixture_graph
+      kind: unit
+      state: planned
+    - name: forecast::tests::unestimated_tasks_and_untasked_items_are_named_not_invented
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a forecast is asked for a number of lanes and build slots, THE SYSTEM SHALL give the hours from now until the last task finishes under a deterministic schedule that starts critical-path tasks first, never starts two tasks with overlapping written files together, and runs no more tasks at once than the build slots can serve
+    tests:
+    - name: forecast::tests::the_forecast_for_one_four_and_eight_lanes
+      kind: unit
+      state: planned
+    - name: forecast::tests::build_slots_bound_the_lanes_that_help
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a task changes state, THE SYSTEM SHALL keep the change with its time, and with the tokens, cost, model and build time the agent reports when it completes the task, in the project's task log, never trimmed
+    tests:
+    - name: store::tests::a_task_state_change_is_logged_with_its_reported_cost
+      kind: unit
+      state: planned
+    - name: local_mode::task_state_records_tokens_and_build_time_on_completion
+      kind: integration
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN actuals are read, THE SYSTEM SHALL derive each task's agent time, build time, time waiting for a build slot, rework count and reported cost from the task log alone, and SHALL compare estimates with actuals per kind of task
+    tests:
+    - name: tasklog::tests::actuals_are_derived_from_recorded_task_events
+      kind: unit
+      state: planned
+    - name: tasklog::tests::estimates_are_compared_with_actuals_per_kind_of_task
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN `kanbanr plan` runs, THE SYSTEM SHALL print the running, ready and blocked tasks with what each blocked task waits on, the critical path, the forecast for 1, 4 and 8 lanes and for the sprint's own lanes, and the estimate-to-actual ratios, and SHALL print the same as JSON with `--json`
+    tests:
+    - name: local_mode::plan_shows_running_ready_blocked_the_critical_path_and_the_forecast
+      kind: integration
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN the Plan page's Current tab is shown, THE SYSTEM SHALL show a Flow panel with the running, ready and blocked tasks, the critical path, the widest parallelism and the forecast table, read through one route
+    tests:
+    - name: view_daemon::the_plan_flow_route_answers_the_forecast
+      kind: integration
+      state: planned
+    - name: web::check_plan_flow_shows_running_ready_blocked_and_the_forecast
+      kind: unit
+      state: planned
+    - name: "manual: the Plan page's Flow panel reads as what can run now, what holds the rest, and how long the work takes with more agents"
+      state: planned
+  - id: R-7
+    kind: functional
+    text: THE SYSTEM SHALL state plan sizes and forecasts in agent-hours and SHALL show a calendar date in a plan only where a person set it, as a sprint's dates or a release's target
+    tests:
+    - name: forecast::tests::a_forecast_is_in_hours_and_names_only_dates_a_person_set
+      kind: unit
+      state: planned
+    - name: web::check_plan_flow_quotes_no_calendar_days
+      kind: unit
+      state: planned
+  - id: R-8
+    kind: functional
+    text: WHEN a sprint is added or edited with lanes or build slots, THE SYSTEM SHALL record them as its capacity, use them as the sprint's forecast, and keep a sprint's capacity in days working as before
+    tests:
+    - name: sprints::tests::a_sprint_can_state_lanes_and_build_slots_and_day_capacity_still_works
+      kind: unit
+      state: planned
+  - id: R-9
+    kind: nfr
+    text: WHERE a plan covers 3,000 tasks, THE SYSTEM SHALL compute it with forecasts for four lane counts within 300 ms in a debug build
+    iso25010:
+    - Performance efficiency
+    scenario:
+      stimulus: forecast::plan with lanes 1, 4, 8 and 16
+      environment: a generated board of 300 items of 10 tasks with 200 cross-item edges and write sets drawn from 400 paths
+      response: the FlowPlan
+      measure: median of 5 runs under 300 ms, checked by forecast::tests::the_plan_stays_within_budget_on_3000_tasks
+    tests:
+    - name: forecast::tests::the_plan_stays_within_budget_on_3000_tasks
+      kind: unit
+      state: planned
+  affects_docs:
+  - design/data-model.md
+  - design/data-flow.md
+  - design/overview.md
 created_at: 2026-11-16T18:15:22.298515794Z
-updated_at: 2026-11-16T18:15:35.371476767Z
+updated_at: 2026-11-16T18:40:41.426703651Z

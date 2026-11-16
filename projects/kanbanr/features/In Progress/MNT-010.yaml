@@ -71,7 +71,8 @@ definition:
       checked_rev: a11cff59511bc9acf7139b34ca8f8ed2ae1ed740
     - name: test_ci_local.TestScript.test_doctests_run_after_a_failed_nextest_run_and_the_script_fails
       kind: unit
-      state: planned
+      state: green
+      checked_rev: a11cff59511bc9acf7139b34ca8f8ed2ae1ed740
   - id: R-2
     kind: functional
     text: WHERE KANBANR_TEST_RUNNER is set to nextest or cargo, THE SYSTEM SHALL run that runner and no other, failing with a message when nextest is asked for and absent
@@ -220,4 +221,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:14:49.460413492Z
-updated_at: 2026-11-16T19:56:55.571002502Z
+updated_at: 2026-11-16T19:56:56.375647306Z

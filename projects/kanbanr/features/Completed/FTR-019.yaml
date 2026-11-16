@@ -101,8 +101,8 @@ definition:
       checked_rev: f24e539f11ab74b7232d904c34dcd57131ec3cae
     - name: tests::a_chore_with_a_statement_goals_and_requirements_moves_on
       kind: unit
-      state: green
-      checked_rev: f24e539f11ab74b7232d904c34dcd57131ec3cae
+      state: red
+      checked_rev: 15c87b0a7377
   - id: R-3
     kind: functional
     text: WHEN an item has a kind with no path, THE SYSTEM SHALL let it walk every stage with every gate exactly as before
@@ -161,8 +161,8 @@ definition:
     tests:
     - name: tests::a_chore_still_needs_the_users_approval_to_start_building
       kind: unit
-      state: green
-      checked_rev: f24e539f11ab74b7232d904c34dcd57131ec3cae
+      state: red
+      checked_rev: 15c87b0a7377
   - id: R-10
     kind: functional
     text: WHEN the Workflow page or `process show` describes a process with paths, THE SYSTEM SHALL show each kind's stages, the conditions it adds and the method parts it leaves out
@@ -207,4 +207,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-05T16:29:53.887114791Z
-updated_at: 2026-11-15T19:10:11.715827865Z
+updated_at: 2026-11-16T21:43:39.550949519Z

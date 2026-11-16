@@ -15,5 +15,138 @@ labels: []
 depends_on:
 - FTR-060
 todo_lists: []
+definition:
+  statement: Build co-ordination owned by kanbanr on one machine — build slots with a priority queue, a project-sized compiler cache shared by every worktree, an optional faster linker, a content-keyed cache of the built monitor, checks chosen by what a change touches, and a merge queue that integrates one checked branch at a time — for Claude running several build agents and the person whose machine they share, so that parallel agents spend their time building the work rather than waiting on cold builds, full suites and broken lines
+  goals:
+  - G-7
+  - G-5
+  - G-0
+  zachman:
+    what: BuildConfig (slots, jobs per slot, CPUs and memory kept free, compiler cache, linker, web cache, merge batch, line check); slot locks and queue tickets in the machine's cache folder; BuildRow per run (task, kind, tier, wait, run, exit, cache hits) in the repository's machine-local build log; the web bundle key; Affected (tier, crates, commands); the merge queue's entries and their states; bench rows before and after
+    how: "`kanbanr build run -- <cmd>` waits for a slot (priority from FTR-060's critical path, then arrival; CPU load and free memory kept), sets the job caps, the project's sccache server (its own port and cache, every worktree root a base dir) and the cached monitor, runs the command and records the row; buildplan::affected maps changed paths through cargo metadata to the commands of a task, merge or line tier; `kanbanr build queue run` merges queued branches onto the target's tip in a detached worktree, runs the tier's check, and moves the target only on green"
+    where: api/crates/kanbanr-core/src/buildplan.rs (new), config.rs, dispatch.rs, openapi.rs, lib.rs; api/crates/kanbanr-cli/src/buildrun.rs (new), mergequeue.rs (new), main.rs; api/crates/kanbanr-cli/tests/local_mode.rs; skill/kanbanr/SKILL.md; docs/guide/using/with-claude.md, docs/guide/reference/cli.md, docs/guide/reference/data-layout.md
+    when: Every build, test or check an agent or the coordinator runs; whenever a worktree is added; whenever a task or item branch is ready to integrate; once per sprint for the bench
+    who: Claude co-ordinating build agents; the build agents; the person whose desktop must stay usable while they run
+    why: "16 Nov 2026: parallel agents build through a scratch wrapper with a cold vendored libgit2 and OpenSSL build per worktree, two fixed slots and a full test run per check; measured that day, a cold `cargo check -p kanbanr-core` in a new folder took 95 s with 104 of 1,577 compilations served by the shared cache (0 of 92 Rust), because the cache keys each worktree's paths"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN `kanbanr build run -- <command>` starts, THE SYSTEM SHALL run the command only in a free build slot, with no more commands at once across the machine than the configured slots, each capped at the configured jobs, and WHILE the machine's load is above its limit or (on Linux) its available memory is below the reserve, SHALL wait
+    tests:
+    - name: buildplan::tests::default_slots_leave_two_vcpus_free
+      kind: unit
+      state: planned
+    - name: buildrun::tests::a_job_waits_for_a_free_slot_and_no_more_than_the_slots_run_at_once
+      kind: unit
+      state: planned
+    - name: local_mode::config_build_shows_and_sets_the_build_settings
+      kind: integration
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN several commands wait for a slot, THE SYSTEM SHALL give the next free slot to a task on the critical path first, then to any other task, then to a command for no task, each in order of arrival
+    tests:
+    - name: buildplan::tests::waiting_jobs_are_served_by_priority_then_arrival
+      kind: unit
+      state: planned
+    - name: buildrun::tests::a_critical_path_task_takes_the_next_free_slot_first
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a command run through `kanbanr build run` ends, THE SYSTEM SHALL append a row with its task, kind, tier, command, slot, time waiting, time running, exit status and compiler-cache hits and misses to the repository's build log, never trimmed
+    tests:
+    - name: buildplan::tests::build_rows_are_appended_and_read_back_by_task
+      kind: unit
+      state: planned
+    - name: buildrun::tests::each_run_is_recorded_with_its_task_wait_and_run_time
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHERE sccache is installed and not turned off, THE SYSTEM SHALL compile every worktree's cargo commands through the project's own sccache server and cache, started with the main checkout and every worktree as base directories, restarting it for a new worktree only when no build of the project is running
+    tests:
+    - name: buildplan::tests::the_build_env_points_cargo_at_the_projects_compiler_cache_with_every_worktree_as_a_base_dir
+      kind: unit
+      state: planned
+    - name: buildrun::tests::the_cache_server_is_restarted_for_new_worktrees_only_when_no_build_runs
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHERE the project configures the mold linker and mold is on the PATH of a Linux machine, THE SYSTEM SHALL link through it, and otherwise SHALL leave the toolchain's linker
+    tests:
+    - name: buildplan::tests::mold_is_used_only_where_configured_and_present
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN the monitor is built through `kanbanr build web`, THE SYSTEM SHALL key the bundle by the content of the web sources and package files, reuse a cached bundle with the same key from any worktree instead of building, and point cargo builds run through `kanbanr build run` at it
+    tests:
+    - name: buildplan::tests::the_web_bundle_key_follows_its_sources_only
+      kind: unit
+      state: planned
+    - name: local_mode::build_web_reuses_the_cached_bundle_for_unchanged_sources
+      kind: integration
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN `kanbanr build affected` or `kanbanr build check` runs for a tier, THE SYSTEM SHALL choose, from the files changed since the base and cargo's dependency graph, the changed modules' tests and the dependents' compile checks for a task, the changed crates' and their dependents' tests for a merge into an item, and the full suite for a merge into the line or for a change to the lockfile, the toolchain, cargo's configuration or a build script
+    tests:
+    - name: buildplan::tests::a_task_check_runs_the_changed_modules_tests_and_checks_dependents
+      kind: unit
+      state: planned
+    - name: buildplan::tests::a_merge_check_tests_the_changed_crates_and_their_dependents
+      kind: unit
+      state: planned
+    - name: buildplan::tests::a_lockfile_toolchain_or_build_script_change_runs_the_full_suite
+      kind: unit
+      state: planned
+    - name: buildplan::tests::web_and_docs_changes_run_their_checks_only
+      kind: unit
+      state: planned
+  - id: R-8
+    kind: functional
+    text: WHEN `kanbanr build queue run` processes queued branches, THE SYSTEM SHALL merge them onto their target's current tip one batch at a time, critical path first, run the tier's check on the merged result in a detached worktree, move the target only when the check passes and the tip has not moved, and IF the check fails or a branch conflicts THEN SHALL leave the target unchanged, refuse that branch with its reason and go on with the next
+    tests:
+    - name: buildplan::tests::the_queue_takes_entries_by_priority_and_batches_one_target
+      kind: unit
+      state: planned
+    - name: buildplan::tests::a_red_batch_is_retried_one_entry_at_a_time
+      kind: unit
+      state: planned
+    - name: local_mode::the_merge_queue_integrates_branches_one_at_a_time_on_the_last
+      kind: integration
+      state: planned
+    - name: local_mode::the_merge_queue_refuses_a_red_or_conflicting_branch_and_leaves_the_line
+      kind: integration
+      state: planned
+  - id: R-9
+    kind: functional
+    text: WHEN `kanbanr build bench` runs, THE SYSTEM SHALL time a cold and a warm worktree build and a typical task's check, each without and with the co-ordination settings, and SHALL keep every timing as a raw row
+    tests:
+    - name: local_mode::build_bench_records_before_and_after_rows_for_each_scenario
+      kind: integration
+      state: planned
+    - name: "walkthrough: build bench on the repository records cold, warm and task-check rows before and after, and the rows are kept in a board doc"
+      kind: walkthrough
+      state: planned
+  - id: R-10
+    kind: nfr
+    text: WHERE a build slot is free, THE SYSTEM SHALL start the command within 200 ms of `kanbanr build run` starting
+    iso25010:
+    - Performance efficiency
+    scenario:
+      stimulus: "`kanbanr build run -- true` with every slot free and no queue"
+      environment: a temporary machine folder and repository, sccache turned off
+      response: the command runs and its row is written
+      measure: median overhead of 10 runs under 200 ms, checked by buildrun::tests::a_free_slot_adds_under_200_ms
+    tests:
+    - name: buildrun::tests::a_free_slot_adds_under_200_ms
+      kind: unit
+      state: planned
+  affects_docs:
+  - design/data-flow.md
+  - design/overview.md
 created_at: 2026-11-16T18:15:22.775171094Z
-updated_at: 2026-11-16T18:15:35.806014239Z
+updated_at: 2026-11-16T18:40:47.041448525Z

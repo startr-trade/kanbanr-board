@@ -68,7 +68,7 @@ definition:
     - name: gitdrift::tests::an_item_branch_merged_through_a_release_is_listed
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: 6edd921
   - id: R-4
     kind: functional
     text: "THE SYSTEM SHALL not revoke an agent scope when its item is finished, its release is cut or git tidy deletes its branch; git tidy names the scope for the person or Claude to revoke (the person's choice, 16 Nov 2026: no write side effect on the move and the cut, and an agent may still be finishing follow-ups under its scope)"
@@ -146,4 +146,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T17:15:54.87880067Z
-updated_at: 2026-11-16T20:53:57.395711426Z
+updated_at: 2026-11-16T20:53:58.025431514Z

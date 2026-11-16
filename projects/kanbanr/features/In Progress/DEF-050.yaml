@@ -55,7 +55,8 @@ todo_lists:
     changed_at: 2026-11-14T19:25:54.629186222Z
   - key: T10
     text: "At the v0.7.0 merge: DEF-050's write.rs test (~line 1353) builds a Scope without DEF-051's new agent_branch field; clippy fails on the merged tree. Add the field in the test (found by the 15 Nov preview merge)"
-    state: NotStarted
+    state: Completed
+    changed_at: 2026-11-16T13:02:58.913774231Z
   - key: T11
     text: "At the v0.7.0 preview merge: atomic_writes named docdrift.rs's two scratch texts for git diff --no-index (system temp, removed after); one EXCEPTIONS line (6043d8a)"
     state: Completed
@@ -190,4 +191,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-13T14:58:04.388126076Z
-updated_at: 2026-11-16T13:02:58.722175258Z
+updated_at: 2026-11-16T13:02:58.914431405Z

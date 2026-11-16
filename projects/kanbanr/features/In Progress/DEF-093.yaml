@@ -107,7 +107,8 @@ definition:
     tests:
     - name: local_mode::the_session_summary_of_a_400_item_board_stays_under_budget
       kind: integration
-      state: red
+      state: green
+      checked_rev: 8f026ed
     - name: hooks::tests::the_session_start_scripts_print_the_budgeted_summary
       kind: unit
       state: green
@@ -192,4 +193,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:21:06.552318381Z
-updated_at: 2026-11-16T20:56:52.573668261Z
+updated_at: 2026-11-16T20:56:53.411077312Z

@@ -127,7 +127,8 @@ definition:
       checked_rev: e44ad44
     - name: deploy/tests/test_sync_sh.py::test_follow_reports_a_stalled_loop_to_its_probe
       kind: unit
-      state: planned
+      state: green
+      checked_rev: e44ad44
   - id: R-5
     kind: functional
     text: "THE SYSTEM SHALL run the monitor container with writes off, every board mounted read-only, as user 10001 with a read-only root filesystem, no capabilities, no privilege escalation and no service account token, probing `/healthz` with `Host: localhost`; and the monitor SHALL serve boards it cannot write, an absent `index.yaml` included."
@@ -393,4 +394,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-16T20:19:19.917664751Z
+updated_at: 2026-11-16T20:19:22.266498486Z

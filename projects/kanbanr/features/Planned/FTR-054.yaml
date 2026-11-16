@@ -17,5 +17,26 @@ depends_on:
 - DEF-088
 - DEF-089
 todo_lists: []
+definition:
+  statement: Both guide runbooks run to a cut release with no person present, for the maintainer who accepts a release, so that a guide's whole path is proved on every release
+  goals:
+  - G-5
+  - G-6
+  - G-7
+  zachman:
+    what: the TOGAF and agile runbooks and one batch of the eight v0.6.0 checks
+    how: "`kanbanr walkthrough run` on each runbook against the release candidate's build"
+    where: the scratch boards and private remotes under the walkthrough fence
+    when: once per release, on the candidate's final code
+    who: Claude runs it; the person confirms the batch
+    why: "G-6: what is installed is what was built, and can be shown to be"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN both guide runbooks (TOGAF and agile) are run on the installed kanbanr with no person present, THE SYSTEM SHALL complete each from an empty folder to a cut release with zero stops, and SHALL prepare the eight v0.6.0 walkthrough checks as one batch
+    tests:
+    - name: "walkthrough: the togaf and agile runbooks complete headlessly with zero stops and prepare the eight v0.6.0 checks"
+      kind: walkthrough
+      state: planned
 created_at: 2026-11-16T12:29:51.664220026Z
-updated_at: 2026-11-16T12:29:51.819866061Z
+updated_at: 2026-11-16T12:29:59.337705118Z

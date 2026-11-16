@@ -26,6 +26,9 @@ todo_lists:
   - key: T3
     text: "T3: deploy/modules/kanbanr-site/files/sync.sh: clone, follow, alive, clone-all, follow-all, alive-all and setup_git, as specified, with the log texts verbatim. [sonnet] Depends on —."
     state: NotStarted
+  - key: T4
+    text: "T4: deploy/examples/site/* and the .gitignore additions, as specified; deploy/tests/check_tfvars.py and test_check_tfvars.py (six tests, R-8, on scratch git repositories under the temp dir). [haiku] Depends on T2."
+    state: NotStarted
   created_at: 2026-11-16T06:04:06.337943907Z
 definition:
   statement: An OpenTofu/Terraform module, and a docker-compose file, that run one read-only kanbanr site over a list of boards and keep each board current from its git remote, for collaborators and reviewers who read boards without running kanbanr, so that they read every board at one address that is never more than one pull interval behind its remote.
@@ -214,4 +217,4 @@ definition:
   - design/overview.md
   - design/components/hosted-site.md
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-16T06:04:07.274202169Z
+updated_at: 2026-11-16T06:04:07.54470342Z

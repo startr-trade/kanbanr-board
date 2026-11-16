@@ -5,6 +5,7 @@ date: 2026-11-15
 deciders:
 - Venkatraman B
 affects:
+- DEF-073
 - FTR-037
 - SPK-004
 driven_by:
@@ -81,6 +82,8 @@ The scripted person exists only inside a run, and a run exists only inside a fen
 
 - A walkthrough-kind test (a `walkthrough:` test a run proves, such as [DEF-056](/p/kanbanr/feature/DEF-056)'s) is not a person's verdict. The run records it directly on the target board as automated evidence, as `kanbanr test` records any automated result, and it names the run, the step and the binary's commit. Only manual tests are prepared for the person. This is a deliberate exception to ADR-0018's "only prepared records". A check whose step observed nothing is "not measured" and is not put on the board at all ([FTR-037](/p/kanbanr/feature/FTR-037) T21, 15 Nov 2026).
 
+- Which tests take the walkthrough kind is the skill's rule ([DEF-073](/p/kanbanr/feature/DEF-073)): only what a kanbanr runbook can observe on the board, the monitor or the remote, never the product's own behaviour. A test the person named keeps the kind they gave it.
+
 ## Compliance
 
 - `walkthrough::guard::tests::a_board_outside_the_fence_refuses_to_start` (FTR-037/R-1).
@@ -90,4 +93,5 @@ The scripted person exists only inside a run, and a run exists only inside a fen
 - `walkthrough::guard::tests::a_push_to_a_remote_that_is_not_the_runs_is_refused` and the integration
   test `walkthrough: a fake-claude run leaves the public board and the kanbanr repository untouched`
   (FTR-037/R-10).
+
 

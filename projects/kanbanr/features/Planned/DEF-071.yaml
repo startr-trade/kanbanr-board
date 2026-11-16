@@ -29,6 +29,9 @@ todo_lists:
   - key: T4
     text: "T4: web/src/releaseAction.ts (disabledWhy, again.disabledWhy), web/src/pages/ReleasesPage.tsx (the title and the sentence beside both buttons), web/scripts/check-release-action.mjs (new cases; also prints web::release_dis…"
     state: NotStarted
+  - key: T5
+    text: "T5: docs/src/using/the-monitor.md, docs/src/using/processes.md, CHANGELOG.md Fixed line (above), tools/docs/sync.sh (L-38). Depends on T3 and T4."
+    state: NotStarted
   created_at: 2026-11-16T18:29:19.466670226Z
 definition:
   statement: A release button that, when disabled, says beside it why in one sentence, and a promotion that adopts an existing release branch when it is exactly the line kanbanr would make it from, for the person promoting releases, so that a blocked promotion is never a dead button and a hand-made branch identical to kanbanr's never has to be deleted
@@ -81,4 +84,4 @@ definition:
   affects_docs:
   - design/data-model.md
 created_at: 2026-11-15T19:03:59.206619428Z
-updated_at: 2026-11-16T18:29:20.572423819Z
+updated_at: 2026-11-16T18:29:20.891005573Z

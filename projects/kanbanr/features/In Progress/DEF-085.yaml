@@ -23,7 +23,8 @@ todo_lists:
     changed_at: 2026-11-16T21:47:26.430399408Z
   - key: T2
     text: "T2: Changelog: CHANGELOG.md Fixed: \"A refusal on the default branch no longer calls setup's commit the one exception when it also names the block refresh (DEF-085).\"; tools/docs/sync.sh (mirrors into docs/guide/project/ch…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T21:47:28.821672237Z
   created_at: 2026-11-16T18:29:45.772715433Z
 definition:
   statement: A default-branch refusal whose setup hint no longer claims to be the only exception, for the developer and Claude reading a refused commit, so that the refusal does not contradict itself when it also names the block refresh
@@ -109,4 +110,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T11:46:14.120032043Z
-updated_at: 2026-11-16T21:47:28.108664836Z
+updated_at: 2026-11-16T21:47:28.821672237Z

@@ -14,8 +14,74 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A talk expectation that covers a span of steps, a lint that refuses a span it cannot measure, and doc comments that say what the walkthrough code does, for the maintainer who reads a run's checks, so that a question Claude asks before its check step is measured as asked instead of failing the check
+  goals:
+  - G-6
+  - G-7
+  - G-0
+  zachman:
+    what: the runbook's `expect.talk` claim (a new `since` key), runbook lint, the run's per-step record of the questions asked, the agile runbook's MT-6 (and MT-7) steps, three doc comments in the walkthrough module, a lint warning for a subject-less press on the Review page
+    how: "the run keeps every step's asked questions in order; a talk claim with `since: <step id>` reads the questions of every step from that one to its own; lint refuses an unknown or later `since`, and a `since` with neither `asked` nor `not_asked`"
+    where: api/crates/kanbanr-cli/src/walkthrough/runbook.rs, mod.rs, answer.rs, driver.rs; tests/walkthrough.rs; tests/fixtures/walkthroughs/agile.md; board doc walkthroughs/agile.md
+    when: at every step of a `kanbanr walkthrough run` that carries a talk claim, and at `kanbanr walkthrough lint` and the start of every run
+    who: the maintainer who writes runbooks and confirms a run's batch; Claude, who runs the walkthrough
+    why: in the v0.7.0 release runs (16 Nov 2026) Claude asked the style question while scoping, before the MT-6 step, which is what DOC-008 R-1 wants, and MT-6 still failed because a talk claim read only its own step
+  requirements:
+  - id: R-1
+    kind: functional
+    text: "WHEN a step's talk claim names `since: <step id>`, THE SYSTEM SHALL judge its `asked` and `not_asked` patterns against every question asked in each step from that step to the claim's own step, in runbook order and including steps skipped by `only_if` (which contribute none), and SHALL judge `said` against the claim's own step's final text only"
+    tests:
+    - name: walkthrough::tests::a_talk_expectation_reads_every_step_of_its_span
+      kind: unit
+      state: red
+    - name: walkthrough::runbook::tests::talk_since_is_read_from_the_runbook
+      kind: unit
+      state: red
+    - name: walkthrough::a_talk_expectation_over_a_span_passes_on_an_earlier_question
+      kind: integration
+      state: red
+    violates: FTR-037/R-3
+  - id: R-2
+    kind: functional
+    text: IF a talk claim's `since` names no step of the runbook, a step after the claim's own, or is given with neither `asked` nor `not_asked`, THEN THE SYSTEM SHALL report it as a lint error naming the step and the `since`, and `kanbanr walkthrough run` SHALL refuse to start
+    tests:
+    - name: walkthrough::runbook::tests::a_talk_since_names_an_earlier_step
+      kind: unit
+      state: red
+  - id: R-3
+    kind: functional
+    text: THE SYSTEM SHALL keep the agile runbook's MT-6 style-question claim over the span from step 2.1 to step 3.3, the step before the design-review sign-off, so that the question counts wherever Claude first scopes the screen, before any design or code is signed off; its MT-7 no-question claim over the span from step 6.1 to step 6.15, so that a question anywhere on the way to the cut counts against it; and in each guide runbook a check MT-10 for FTR-054 R-1 on the step right after its cut
+    tests:
+    - name: walkthrough::runbook::tests::the_agile_runbook_measures_the_style_question_over_its_span
+      kind: unit
+      state: red
+    - name: walkthrough::runbook::tests::the_agile_runbook_measures_mt7_over_its_release_span
+      kind: unit
+      state: red
+    - name: walkthrough::runbook::tests::both_guide_runbooks_check_that_they_reach_their_cut
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHERE a `press` step on the Review page names no subject, THE SYSTEM SHALL warn at lint that the press clicks the first button whose label starts with its text, and SHALL name the step
+    tests:
+    - name: walkthrough::runbook::tests::a_press_with_no_subject_on_the_review_page_is_warned
+      kind: unit
+      state: red
+  - id: R-5
+    kind: functional
+    text: "THE SYSTEM SHALL describe in its doc comments what the walkthrough code does: a title selector that several items fit equally is ambiguous (never the newest), a pick's policy includes `runbook-context`, and `parse_text_question` also returns a request sentence"
+    tests:
+    - name: walkthrough::tests::the_walkthrough_doc_comments_match_the_code
+      kind: unit
+      state: red
+  affects_docs:
+  - design/components/walkthrough.md
+  - walkthroughs/agile.md
+  - walkthroughs/togaf.md
 defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T11:57:09.603177893Z
-updated_at: 2026-11-16T17:12:10.454190333Z
+updated_at: 2026-11-16T18:29:47.981064156Z

@@ -1,0 +1,21 @@
+id: 20261116T111354Z-text-check
+kind: text-check
+subject:
+  item: DOC-010
+  target: item:DOC-009
+fields:
+  outcome: confirmed
+  why: DOC-009 recommends agile first and says a patch starts at candidate; DOC-010 changes the agile chore path and adds the docs-folded and delegation-mode sentences, contradicting neither
+  covers:
+    text_changed_at: 2026-11-15T12:19:55+05:30
+    commits:
+    - bf6c5613d889cd5ffc72623dad527e0e893c527d
+sources:
+- label: The guides name agile as the default process, and say a patch starts as a candidate
+  url: item:DOC-009
+- label: DOC-010 change
+  url: commit:bf6c5613d889cd5ffc72623dad527e0e893c527d
+by: Claude
+origin: conversation
+at: 2026-11-16T11:13:54.249464555Z
+rev: bf6c5613d889cd5ffc72623dad527e0e893c527d

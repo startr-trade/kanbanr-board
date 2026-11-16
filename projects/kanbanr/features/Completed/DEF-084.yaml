@@ -88,7 +88,7 @@ definition:
     - name: skill::tests::skill_reads_the_queue_before_saying_what_waits
       kind: unit
       state: green
-      checked_rev: 8309cc650c5f60c62ac7660489e5ddd24be05026
+      checked_rev: 981eec4faea4
     violates: FTR-024/R-1
   - id: R-4
     kind: functional
@@ -106,7 +106,7 @@ definition:
     - name: skill::tests::skill_names_no_kanbanr_command_as_a_test
       kind: unit
       state: green
-      checked_rev: 8309cc650c5f60c62ac7660489e5ddd24be05026
+      checked_rev: 981eec4faea4
     violates: DEF-073/R-3
   approval:
     by: Venkatraman B
@@ -253,4 +253,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T10:47:12.093909113Z
-updated_at: 2026-11-16T16:44:30.005786785Z
+updated_at: 2026-11-16T22:52:40.45704996Z

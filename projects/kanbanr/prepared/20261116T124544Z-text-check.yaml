@@ -1,0 +1,22 @@
+id: 20261116T124544Z-text-check
+kind: text-check
+subject:
+  item: FTR-037
+  target: item:DEF-034
+fields:
+  outcome: corrected
+  correction: FTR-037
+  covers:
+    text_changed_at: 2026-11-15T18:55:37+05:30
+    commits:
+    - 17dad643f7acff02e00bc2df992e6fea212fe5ab
+sources:
+- label: "FTR-037 branch at 17dad64: answer.rs, driver.rs, mod.rs, runbook.rs, person.rs and main.rs, read against the text"
+- label: The Releases page lists releases in the order they were added, and a stage button has no confirmation
+  url: item:DEF-034
+- label: FTR-037 change
+  url: commit:17dad643f7acff02e00bc2df992e6fea212fe5ab
+by: Claude
+origin: conversation
+at: 2026-11-16T12:45:44.691851826Z
+rev: 17dad643f7acff02e00bc2df992e6fea212fe5ab

@@ -154,6 +154,70 @@ definition:
     spec_rev: 5fc8652b997f1d93
     status: Planned
     origin: monitor
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-16T10:01:05.478661274Z
+    rev: 0dec72b4c3263580
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 442e851b856b3677
+      "requirements/R-1/tests/doctor::tests::a_doc_folded_before_the_move_does_not_warn_after_it": 5b26460a4d1658fe
+      "requirements/R-1/tests/doctor::tests::a_doc_not_folded_before_the_move_still_warns_after_it": 6f28618c22034c14
+      "requirements/R-1/tests/models::tests::entered_previous_status_is_the_entry_into_the_stage_it_left": 409697d26dda4a24
+      "requirements/R-1/tests/readiness::tests::the_passed_gate_measures_docs_from_the_stage_the_item_left": 8637e38b09b6f232
+      requirements/R-2: f6fb4049d0c70cf2
+      "requirements/R-2/tests/readiness::tests::docs_updated_gate": 6a61a7f35866cbe7
+      "requirements/R-2/tests/readiness::tests::docs_updated_reads_board_docs_linked_under_affects_docs": 36b8973238c8dc4a
+      "requirements/R-2/tests/readiness::tests::the_passed_gate_measures_docs_from_the_stage_the_item_left": 8637e38b09b6f232
+      statement: 25c2e1b5fb0088d5
+      zachman/how: 1885b4f9fcae6138
+      zachman/what: 40c3751fc864ad0f
+      zachman/when: 1b5665c9b1227239
+      zachman/where: d54abf08b8b51cde
+      zachman/who: e6821336c430a715
+      zachman/why: ef783c8e6a81f1e4
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: item:DEF-022
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-16T08:23:43.874922777Z
+      rev: f36196607468aa319d54d09e61b03f0a42a5374b
+      text_changed_at: 2026-11-13T12:20:47+05:30
+      why: "Read against DEF-074 at 0385705: the move keeps the current-stage window; only doctor's re-judgement of a passed gate uses the window the move used"
+      prepared: 20261116T082343Z-text-check-2
+    - target: item:DEF-047
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-16T08:23:44.486784665Z
+      rev: f36196607468aa319d54d09e61b03f0a42a5374b
+      text_changed_at: 2026-11-15T08:15:15+05:30
+      why: "Read against DEF-074 at 0385705: the move keeps the current-stage window; only doctor's re-judgement of a passed gate uses the window the move used"
+      prepared: 20261116T082344Z-text-check
+    - target: item:DEF-069
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-16T08:23:45.697900779Z
+      rev: f36196607468aa319d54d09e61b03f0a42a5374b
+      text_changed_at: 2026-11-16T07:57:19+05:30
+      why: "Read against DEF-074 at 0385705: the move keeps the current-stage window; only doctor's re-judgement of a passed gate uses the window the move used"
+      prepared: 20261116T082345Z-text-check
+    - target: item:FEAT-180
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-16T08:23:46.331633548Z
+      rev: f36196607468aa319d54d09e61b03f0a42a5374b
+      text_changed_at: 2026-11-15T00:53:51+05:30
+      why: "Read against DEF-074 at 0385705: the move keeps the current-stage window; only doctor's re-judgement of a passed gate uses the window the move used"
+      prepared: 20261116T082346Z-text-check
+    branch_heads:
+      fix/DEF-074-doctor-judges-a-stage-s-docs-updated-fro: 0385705263b0bb0a9fac0782bde79f6fb1810d9d
   affects_docs:
   - design/process-as-configuration.md
 history:
@@ -161,4 +225,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T02:29:26.917468654Z
-updated_at: 2026-11-16T08:14:05.432394475Z
+updated_at: 2026-11-16T10:01:05.479351727Z

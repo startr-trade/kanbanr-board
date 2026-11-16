@@ -21,6 +21,9 @@ todo_lists:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/boards.rs (new) and lib.rs (pub mod boards;): Board, Boards, BoardsError, BoardInfo, as specified. Add git::head_time to api/crates/kanbanr-core/src/git.rs. [sonnet] Depends on DEF-080 T1 (…"
     state: NotStarted
+  - key: T2
+    text: "T2: api/crates/kanbanr-core/src/dispatch.rs: list_summaries_for(store, board) and ProjectSummary.board. api/crates/kanbanr-core/src/server.rs: Meta::for_boards. No test of its own (covered in T3). [haiku] Depends on T1."
+    state: NotStarted
   created_at: 2026-11-16T18:30:27.275882439Z
 definition:
   statement: One read-only kanbanr server over a list of boards, for collaborators and reviewers who read several projects' boards whose writers differ, so that they read every board at one address, each project from its own board and history, without the boards depending on each other
@@ -162,4 +165,4 @@ definition:
   - design/overview.md
   - decisions/0007-a-data-folder-is-the-sharing-boundary.md
 created_at: 2026-11-16T05:53:06.779654382Z
-updated_at: 2026-11-16T18:30:27.584477918Z
+updated_at: 2026-11-16T18:30:27.914082425Z

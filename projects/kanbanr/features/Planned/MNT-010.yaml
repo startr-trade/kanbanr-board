@@ -29,6 +29,9 @@ todo_lists:
   - key: T4
     text: "T3: .github/workflows/ci.yml: the rust job's install step, Test step, JUnit check step, upload step and build-stamp step; the workflows job's step \"The pipeline follows the shared Rust CI practices\". Makefile test, itest,…"
     state: NotStarted
+  - key: T5
+    text: "T4: api/crates/kanbanr-core/src/project.rs tests: every_test_process_runs_inside_the_board_fence asserts std::env::var(\"KANBANR_BOARD_FENCE\").as_deref() == Ok(\"temp\") (R-7). Depends on —."
+    state: NotStarted
   created_at: 2026-11-16T18:31:15.639540897Z
 definition:
   statement: The Rust tests run through cargo-nextest locally and in CI, falling back to cargo test, with every test's time kept in a JUnit report and a slow test named on every run, for the maintainer and Claude who run the gate, so that the release gate's test leg takes minutes less and a slow or slowing test is visible instead of unseen
@@ -117,4 +120,4 @@ definition:
   - design/pipeline.md
   - design/overview.md
 created_at: 2026-11-16T15:14:49.460413492Z
-updated_at: 2026-11-16T18:31:16.716595514Z
+updated_at: 2026-11-16T18:31:16.976715203Z

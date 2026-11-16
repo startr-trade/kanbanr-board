@@ -56,7 +56,8 @@ definition:
       state: red
     - name: web::release_disabled_button_says_why
       kind: unit
-      state: red
+      state: green
+      checked_rev: 2831ee0
     violates: FEAT-212/R-12
   - id: R-2
     kind: functional
@@ -153,4 +154,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T19:03:59.206619428Z
-updated_at: 2026-11-16T22:29:20.273733145Z
+updated_at: 2026-11-16T22:34:56.357326629Z

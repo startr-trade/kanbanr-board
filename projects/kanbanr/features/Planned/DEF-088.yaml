@@ -13,7 +13,11 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks: []
+  created_at: 2026-11-16T18:29:51.440984474Z
 definition:
   statement: A changelog write that leaves exactly one section per version, for Claude writing a release's changelog section, so that a body that carries its own heading never duplicates the version and an already duplicated changelog is repaired by the same command, never by hand
   goals:
@@ -55,4 +59,4 @@ defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T12:06:49.117716136Z
-updated_at: 2026-11-16T18:29:50.994162388Z
+updated_at: 2026-11-16T18:29:51.440987755Z

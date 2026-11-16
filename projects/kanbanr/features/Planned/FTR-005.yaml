@@ -256,8 +256,66 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:33:40.258934519Z
+    rev: b183b72d0b40c865
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-4: ca6587b09b8ed8a7
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 307a232e82915b18
+      "requirements/R-1/tests/facts::tests::a_facts_record_round_trips_and_refuses_unknown_values": 4d33d21aba662ea4
+      "requirements/R-1/tests/local_mode::facts_set_and_show_round_trip": ff5ea5525929c8f7
+      requirements/R-10: 7e0e24dc13d096d4
+      "requirements/R-10/tests/manual: the Catalog page reads as the list of what this project must document, not as a form to fill": efe758719afbc09a
+      "requirements/R-10/tests/walkthrough: setup asks the facts once, the plan drafts a source for each applying row, and the Catalog page lists the gaps first": 153537eef4d30946
+      "requirements/R-10/tests/web::catalog": d7422af60a3c5d84
+      requirements/R-11: 984c03baf150b6e8
+      "requirements/R-11/tests/catalog::tests::the_skill_and_the_guide_name_the_facts_questions_and_the_catalog_commands": f03c921dbb1e041a
+      requirements/R-12: 1d88112a7a63d0d8
+      "requirements/R-12/tests/catalog::tests::status_reads_each_source_once_within_budget": 271c6059c31aeb65
+      requirements/R-13: 34374fcd70e14a2c
+      "requirements/R-13/tests/web::catalog_sits_under_records_in_the_navigation": 2193eb99ba95592d
+      requirements/R-2: fb8f1e444dfb4031
+      "requirements/R-2/tests/facts::tests::the_same_answers_give_the_same_rev": 16469688f2c07c86
+      requirements/R-3: 024384415ae79502
+      "requirements/R-3/tests/local_mode::where_suggests_the_facts_and_asks_for_them": e76202a230f2962d
+      "requirements/R-3/tests/project::tests::manifests_suggest_the_facts": 76c3d6a41301da72
+      requirements/R-4: 03dafd7981659ed8
+      "requirements/R-4/tests/catalog::tests::rows_parse_and_validate": 1fa72413dd274465
+      "requirements/R-4/tests/tests::set_catalog_refuses_invalid_rows": 0b7cd90242427614
+      requirements/R-5: c92bcf21eee6cc1b
+      "requirements/R-5/tests/catalog::tests::the_starter_catalog_is_valid_and_every_question_has_a_row": 9ccb871674354fef
+      "requirements/R-5/tests/local_mode::catalog_init_writes_the_starter_and_refuses_twice": 3739a1cf850bc68e
+      requirements/R-6: 92e44317b1a41646
+      "requirements/R-6/tests/catalog::tests::applicability_follows_the_facts_and_overrides": f5f0b17c9738e2a7
+      "requirements/R-6/tests/catalog::tests::switching_a_row_off_needs_a_reason": 7b5d7ba876d2fc01
+      requirements/R-7: 7f5bba7892fb979b
+      "requirements/R-7/tests/catalog::tests::status_is_derived_from_board_files_and_names_the_gaps": 6fb0a720d5dc1b1f
+      "requirements/R-7/tests/catalog::tests::the_same_board_gives_the_same_status_bytes": cc11cb5f559addc3
+      "requirements/R-7/tests/tests::the_catalog_route_answers_with_the_same_status_as_the_command": 639aff668861c2a5
+      requirements/R-8: 11a5431fe25192e0
+      "requirements/R-8/tests/catalog::tests::no_catalog_no_effect": 2ab4973dc37e57f4
+      "requirements/R-8/tests/local_mode::catalog_is_silent_without_one": ab0dac0e31c8f5f6
+      requirements/R-9: 91c647133c4f18ed
+      "requirements/R-9/tests/doctor::tests::doctor_reports_missing_facts_and_unsourced_rows": 093bc5ef916c755c
+      statement: d2f5888e61152553
+      zachman/how: 7c7344d97bca8ab6
+      zachman/what: 95cd300c2f0f1b9c
+      zachman/when: 00e96f8b5a65fd71
+      zachman/where: 6ef43988ab662959
+      zachman/who: 5aae4b4fa30030fd
+      zachman/why: aa341b96ef98c12e
+    spec_rev: 9891e0ac2deb0d41
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/data-model.md
   - design/overview.md
 created_at: 2026-11-03T14:27:48.243344775Z
-updated_at: 2026-11-16T18:33:39.487114675Z
+updated_at: 2026-11-16T18:33:40.258934519Z

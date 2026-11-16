@@ -34,6 +34,9 @@ todo_lists:
   - key: T5
     text: "T5: web/src/main.tsx (plan route and the two redirects), web/src/nav.ts (the plan entry replaces schedule and gantt; coordinate with FTR-047's file), delete web/src/pages/GanttPage.tsx and web/src/pages/SchedulePage.tsx,…"
     state: NotStarted
+  - key: T6
+    text: "T6: web/src/pages/PortfolioPage.tsx (the \"Now\" timeline section). Test web::check_portfolio_timeline_has_one_row_per_project (R-7). Depends on T2 and T4."
+    state: NotStarted
   created_at: 2026-11-16T18:30:33.705030835Z
 definition:
   statement: One Plan page in place of the Gantt and the Schedule, with Current, Planned and Past tabs whose rows are sprints, releases and milestones on a timeline with today in focus, each row opening to its items drawn where they belong, for the person planning and following the work, so that the plan is a page they look at and can act from
@@ -158,4 +161,4 @@ definition:
   - design/data-flow.md
   - design/overview.md
 created_at: 2026-11-16T06:21:45.218479505Z
-updated_at: 2026-11-16T18:30:35.017412471Z
+updated_at: 2026-11-16T18:30:35.276155189Z

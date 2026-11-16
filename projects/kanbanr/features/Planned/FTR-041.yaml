@@ -17,5 +17,125 @@ depends_on:
 - DEF-081
 - FTR-046
 todo_lists: []
+definition:
+  statement: A Releases page with Current, Planned and Released tabs, each listing its releases newest first as accordions whose header carries the release's chips, stage stepper and next step and whose body is a full-width table of its items, loaded tab by tab and release by release, for the person releasing from the monitor, so that the release that needs them is open on arrival and item titles read without wrapping
+  goals:
+  - G-5
+  - G-1
+  zachman:
+    what: "Three tabs of releases (current: at a stage, not shipped or superseded; planned: at no stage; released: shipped or superseded) with counts; per release a header (chips, stepper, next-step button with its one-line effect or why it is disabled) and an on-demand body (an item table with ID, title, kind, status, sprint, tests green of named, approval / design-review / docs-folded pills, carried-to; then tag, CI and notes sections)"
+    how: releases::summary, releases::slice(scope) and releases::items_table(version) are core read routes memoised per board revision (DEF-081); the page reads the summary, then the open tab's slice, then each open release's plan and table; the ui kit's Tabs, AccordionRow, StageStepper and DataTable draw it; the selected tab and open releases live in the URL
+    where: api/crates/kanbanr-core/src/releases.rs, dispatch.rs, openapi.rs; api/crates/kanbanr-server/src/background.rs; web/src/pages/ReleasesPage.tsx, web/src/pages/releases/*.tsx (new), web/src/releaseTabs.ts (new), web/src/data/urls.ts, web/src/api.ts, web/src/types.ts
+    when: Whenever the Releases page is opened, a tab or release in it is opened, or the board changes while it is open
+    who: The person, who promotes and cuts releases; a reader of a public board sent a link to one release (FTR-040)
+    why: "16 Nov 2026: every release is a tile in one grid in the order added; with 11 releases of up to 53 items the page is long, titles wrap in narrow tiles, and the release that needs the person sits among shipped ones"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: "WHEN the Releases page opens, THE SYSTEM SHALL read one summary of the releases per tab (Current: at a stage and neither shipped nor superseded; Planned: at no stage; Released: shipped or superseded) and SHALL show the three tabs labelled with their counts, opening on the tab the URL names, else Current when it holds a release, else Planned, else Released"
+    tests:
+    - name: releases::tests::releases_fall_into_current_planned_and_past
+      kind: unit
+      state: planned
+    - name: view_daemon::the_releases_summary_counts_each_tab
+      kind: integration
+      state: planned
+    - name: web::check_releases_tabs_carry_counts_and_open_current_first
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL list each tab's releases newest first by version, a pre-release before its release, by the one order DEF-034 R-1 sets, with the first release open and the rest closed unless the URL names the open ones
+    tests:
+    - name: view_daemon::a_releases_tab_lists_only_its_releases_newest_first
+      kind: integration
+      state: planned
+    - name: web::check_releases_first_release_is_open_unless_the_url_names_others
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: THE SYSTEM SHALL show in each release's accordion header its version, name, state, stage, target, shipped date, finished count, carried-over and superseded chips, a stage stepper with the date and the person of each stage reached, and for an unshipped release its next-step button with its one-line effect, or beside the disabled button why it is disabled
+    tests:
+    - name: web::check_release_header_carries_chips_stepper_and_next_step
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN a release's accordion is opened, THE SYSTEM SHALL read that release's items alone and show them in a full-width table of ID (linked), title, kind, status, sprint, tests green out of named, approval, design-review and docs-folded pills and carried-to, sortable by each column and filtered by the tab's filter box, with the tag, CI and notes panels below as sections that open on demand
+    tests:
+    - name: releases::tests::a_release_item_table_lists_its_items_with_tests_and_signoffs
+      kind: unit
+      state: planned
+    - name: view_daemon::a_release_items_route_returns_only_that_release
+      kind: integration
+      state: planned
+    - name: web::check_release_item_table_sorts_filters_and_narrows
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: THE SYSTEM SHALL keep the selected tab, the open releases and the table's filter and sort in the page's URL, so that /p/<project>/releases?tab=planned#v0.8.0 opens that tab with that release open
+    tests:
+    - name: web::check_releases_url_names_the_tab_and_open_releases
+      kind: unit
+      state: planned
+    - name: "walkthrough: the Releases page opens on Current with the release in flight open, Released lists newest first, and a link to one release opens it"
+      kind: walkthrough
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN the board changes while the page is open, THE SYSTEM SHALL re-read the summary and only the slices, plans and tables on screen
+    tests:
+    - name: web::check_releases_page_reads_only_what_is_open
+      kind: unit
+      state: planned
+    - name: "manual: a release's accordion reads at a glance: its next step, its stage and its items without wrapping"
+      kind: manual
+      state: planned
+  - id: R-7
+    kind: nfr
+    text: WHERE the board holds 12 releases and 400 items, THE SYSTEM SHALL answer the releases summary in under 50 ms and a tab's slice in under 150 ms once the board revision is warm
+    iso25010:
+    - Performance efficiency
+    scenario:
+      stimulus: GET /projects/{p}/releases/summary and GET /projects/{p}/releases?scope=past
+      environment: a generated board of 12 releases and 400 items under temp_dir, after one warming read at the same revision
+      response: the summary and the slice
+      measure: median of 20 warm reads under 50 ms and 150 ms, timed by view_daemon::the_releases_summary_and_a_tab_slice_meet_their_budgets
+    tests:
+    - name: view_daemon::the_releases_summary_and_a_tab_slice_meet_their_budgets
+      kind: integration
+      state: planned
+  - id: R-8
+    kind: nfr
+    text: THE Releases page SHALL draw a release's header on two lines, its chips and a stage stepper of dots joined by a line with the date and person under each stage reached on the first, and its next-step button with its one-line effect on the second, because the person chose to keep the button and its line, which are read first, from being squeezed (decided 16 Nov 2026)
+    iso25010:
+    - Interaction capability
+    scenario:
+      stimulus: A Current release's accordion header
+      environment: A desktop window, either theme
+      response: Chips and stepper on one line; button and its line on the next
+      measure: The rendered header has two rows and a dot stepper with dates under reached steps; checked by web::check_release_header_is_two_lines_with_a_dot_stepper
+    tests:
+    - name: web::check_release_header_is_two_lines_with_a_dot_stepper
+      kind: unit
+      state: planned
+  - id: R-9
+    kind: functional
+    text: THE Releases page SHALL read a release's plan only for each release in Current and each release whose accordion is open, and SHALL show a closed Planned release's next step as text without reading its plan
+    tests:
+    - name: web::check_releases_read_plans_only_for_current_and_open_releases
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: functional
+    text: WHEN the person types in the Releases filter, THE page SHALL filter the tables of open releases and hide closed releases whose version or name does not match, and SHALL read no closed release's items to search them
+    tests:
+    - name: web::check_releases_filter_reads_no_closed_table
+      kind: unit
+      state: planned
+  affects_docs:
+  - design/data-flow.md
 created_at: 2026-11-16T06:07:38.862067635Z
-updated_at: 2026-11-16T08:08:44.080099787Z
+updated_at: 2026-11-16T18:30:29.452124871Z

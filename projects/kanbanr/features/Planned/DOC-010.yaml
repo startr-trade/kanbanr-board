@@ -14,5 +14,41 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Agile and Scrum guides that state the chore path the process really has, when docs-folded is offered after a manual check, and that a granted delegation waits for the delegated mode, for a developer following a guide with Claude, so that the guide's main path matches what the monitor offers
+  goals:
+  - G-5
+  zachman:
+    what: The agile guide's chore path and its merge at Review; the stage table's docs-folded row in the agile and scrum guides; the delegation bullet of both guides
+    how: Three sentence-level corrections that copy the presets and the TOGAF guide's wording, each held by a guide test in scripts/tests/test_guides.py that reads the guide (and, for the chore path, the preset) instead of trusting either
+    where: docs/src/guides/agile-with-claude.md, docs/src/guides/scrum-with-claude.md, scripts/tests/test_guides.py, CHANGELOG.md
+    when: "When a developer reads the guide: filing a chore, waiting for docs-folded on an item with a manual check, and granting setup's proposed delegations"
+    who: A developer following the agile or scrum guide with Claude
+    why: "Walkthrough triage-7 RC6 (16 Nov 2026): the agile guide says chores skip Review while presets/agile.yaml puts them through Review, where they merge and need docs-folded; neither guide says docs-folded waits for a passed manual check, or that a granted delegation does nothing until the mode is delegated (the agile run granted DLG-002 with modes: [])"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: THE SYSTEM SHALL state in each with-claude guide that has a Chores section the chore path its process preset defines, and in the agile guide that a chore merges at Review after the docs-folded sign-off
+    tests:
+    - name: ProcessTests.every_guide_states_the_chore_path_its_preset_has
+      kind: unit
+      state: planned
+    - name: ProcessTests.the_agile_chore_merges_at_review_after_docs_folded
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL say in the agile and scrum guides that the docs-folded sign-off is offered only once every requirement has a green test, a manual check counting once the person clicks Passed under Manual checks on the Review page
+    tests:
+    - name: ProcessTests.every_sprint_guide_says_a_manual_check_comes_before_docs_folded
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: THE SYSTEM SHALL say in the agile and scrum guides that a granted delegation does nothing until the person sets Mode to delegated on the Review page and clicks Change
+    tests:
+    - name: ProcessTests.every_sprint_guide_says_a_granted_delegation_waits_for_the_mode
+      kind: unit
+      state: planned
 created_at: 2026-11-16T10:47:11.574225385Z
-updated_at: 2026-11-16T10:47:14.112862024Z
+updated_at: 2026-11-16T11:07:07.586671451Z

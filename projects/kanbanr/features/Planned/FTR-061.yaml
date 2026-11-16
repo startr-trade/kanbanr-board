@@ -33,6 +33,9 @@ todo_lists:
   - key: T5
     text: "T5: dispatch.rs (GET /projects/{p}/plan/flow), openapi.rs, docs/guide/reference/openapi.json (regenerated); api/crates/kanbanr-cli/tests/view_daemon.rs. Test view_daemon::the_plan_flow_route_answers_the_forecast (R-6). De…"
     state: NotStarted
+  - key: T6
+    text: "T6: main.rs: Command::Plan and fn run_plan; task state --tokens, --cost-usd, --model and the build totals read through kanbanr_core::buildplan::read_rows for the task since its last InProgress. Tests local_mode::plan_show…"
+    state: NotStarted
   created_at: 2026-11-16T18:40:42.951523258Z
 definition:
   statement: A plan of agent-built work by its task graph — total work and critical path in agent-hours, the widest conflict-free parallelism, a forecast for a number of lanes and build slots, and actuals recorded per task — on the Plan page and in `kanbanr plan`, for the person and Claude planning and following the work, so that plans are stated in what bounds agentic work rather than in calendar days
@@ -143,4 +146,4 @@ definition:
   - design/data-flow.md
   - design/overview.md
 created_at: 2026-11-16T18:15:22.298515794Z
-updated_at: 2026-11-16T18:40:45.266967667Z
+updated_at: 2026-11-16T18:40:45.708066063Z

@@ -126,5 +126,38 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:32:58.464306494Z
+    rev: 5ddc98eb1c2508fd
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: ed3e3342ab9eec4c
+      "requirements/R-1/tests/docsbuilt::tests::a_commit_to_shipped_code_or_a_named_doc_lapses_docs_folded": bc3ab08366353e95
+      "requirements/R-1/tests/docsbuilt::tests::a_test_only_commit_keeps_docs_folded": aa11e4bc635a29da
+      "requirements/R-1/tests/readiness::tests::a_docs_folded_signoff_lapses_when_the_branch_moves_on": 7fdf609f47484827
+      requirements/R-2: 72a9e0dc835eab86
+      "requirements/R-2/tests/docsbuilt::tests::a_rewritten_branch_still_lapses_docs_folded": 9f7dfb33d0686bc7
+      requirements/R-3: c127bd955c8a0a42
+      "requirements/R-3/tests/docdrift::tests::a_test_only_commit_names_nothing": 704da6164d914cf5
+      requirements/R-4: 6df56a670a193ad1
+      "requirements/R-4/tests/docdrift::tests::test_paths_are_told_by_folder_and_file_name": a368134c4cebfcf5
+      requirements/R-5: b90f20bc4876146f
+      "requirements/R-5/tests/docdrift::tests::test_paths_are_told_by_folder_and_file_name": a368134c4cebfcf5
+      statement: 8a8ff1bd9e172711
+      zachman/how: 7ab1a0c093e47c5b
+      zachman/what: 31b17984a344577c
+      zachman/when: 0336d433801c17d6
+      zachman/where: c587b3676f1f17a1
+      zachman/who: baa55e030fb03b46
+      zachman/why: 884f7dc3855d6e15
+    spec_rev: a476d9ce55e16556
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
 created_at: 2026-11-15T20:19:40.56415398Z
-updated_at: 2026-11-16T18:32:57.743439151Z
+updated_at: 2026-11-16T18:32:58.464306494Z

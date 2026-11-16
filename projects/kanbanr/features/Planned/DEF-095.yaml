@@ -20,6 +20,9 @@ todo_lists:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/releasegates.rs: Cadence::stages_asking_gate, reading requires and FTR-033's ReleaseGate.gates. Tests releasegates::tests::stages_asking_a_gate_follow_gate_passed_and_tag_passed (R-1), rele…"
     state: NotStarted
+  - key: T2
+    text: "T2: api/crates/kanbanr-core/src/prepared.rs: unrequired_gate_warning; api/crates/kanbanr-core/src/dispatch.rs: the prepare route adds warning. Test prepared::tests::preparing_a_gate_no_stage_asks_for_warns_and_names_the_s…"
+    state: NotStarted
   created_at: 2026-11-16T18:30:06.595327159Z
 definition:
   statement: Prepared gate results that are always shown somewhere for the person, warned about when no release stage asks for them, and marked stale once their release is cut or its branch moves on, for the person confirming CI results, so that nothing Claude prepares waits unseen and open for good
@@ -95,4 +98,4 @@ defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T16:44:02.338686391Z
-updated_at: 2026-11-16T18:30:06.911701704Z
+updated_at: 2026-11-16T18:30:07.141222971Z

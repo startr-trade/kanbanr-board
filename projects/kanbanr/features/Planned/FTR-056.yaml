@@ -255,6 +255,67 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:34:21.983968838Z
+    rev: 7c705f37870c095b
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-1: ca544db09b8002e6
+      goals/G-4: ca6587b09b8ed8a7
+      requirements/R-1: 5c31356beef0cd8a
+      "requirements/R-1/tests/store::tests::a_rename_rewrites_dependencies_on_the_old_code_across_the_board": 3fa1d9993273ad22
+      "requirements/R-1/tests/store::tests::a_renamed_item_keeps_its_old_code_as_an_alias": ab5de3c90f0571c1
+      "requirements/R-1/tests/store::tests::renaming_back_to_an_earlier_code_keeps_every_code": 4366fab7c53ce916
+      requirements/R-10: 8b6ad0ff720d3c81
+      "requirements/R-10/tests/aliases::tests::an_aliased_board_needs_no_new_schema_version": 62d482bcbd6c6a28
+      requirements/R-11: 7e80a8145e2e0f40
+      "requirements/R-11/tests/web::check_review_page_shows_a_recode_plan_to_confirm": 36532d8a6596bc5d
+      requirements/R-2: ca4fc2c48b728f58
+      "requirements/R-2/tests/aliases::tests::an_alias_resolves_to_the_item_that_carries_it": fb79b9367a9fb786
+      "requirements/R-2/tests/docdrift::tests::item_changes_finds_commits_that_name_an_earlier_code": c73bd8082ade3b87
+      "requirements/R-2/tests/local_mode::feature_show_answers_an_old_code_with_the_renamed_item": 86b21f783e4e7306
+      "requirements/R-2/tests/local_mode::why_traces_a_commit_trailer_naming_an_old_code": 35b3d85ab38a99b6
+      "requirements/R-2/tests/refs::tests::a_link_to_an_old_code_resolves_and_points_at_the_new_code": 4a20e8a3edef0caf
+      requirements/R-3: 2450a4243026f85c
+      "requirements/R-3/tests/web::check_feature_page_redirects_an_earlier_code": 53c5c6d3bcbb859d
+      requirements/R-4: 66a6f9bffa127c2f
+      "requirements/R-4/tests/aliases::tests::records_naming_an_earlier_code_count_for_the_item": f268a9907515ee2e
+      "requirements/R-4/tests/store::tests::a_rename_keeps_the_items_approval_and_sign_offs_current": 779cccd47f0a802c
+      "requirements/R-4/tests/store::tests::a_sign_off_pin_kept_under_an_earlier_code_is_found": cba4a1b10b4dd6cf
+      requirements/R-5: d7a58f93ff5fb79e
+      "requirements/R-5/tests/store::tests::an_earlier_code_is_never_given_to_a_new_item": b5f1a4cf5aac4edc
+      "requirements/R-5/tests/store::tests::renaming_to_another_items_earlier_code_is_refused": 14f934f37bb02194
+      "requirements/R-5/tests/store::tests::the_counter_skips_numbers_held_as_aliases": 1d421cc80e477453
+      requirements/R-6: 512947668343e3b9
+      "requirements/R-6/tests/aliases::tests::the_recode_plan_gives_each_mismatched_item_its_kinds_next_code": 13d844130e0f6a96
+      "requirements/R-6/tests/aliases::tests::the_recode_plan_is_empty_when_every_code_fits": fae11c1615cede4b
+      "requirements/R-6/tests/local_mode::feature_recode_prints_the_plan_and_writes_nothing": af45f910b5b2c4ed
+      requirements/R-7: 8726d81ccc2d8142
+      "requirements/R-7/tests/local_mode::feature_recode_apply_makes_one_board_commit": 07529b1d87b67276
+      "requirements/R-7/tests/prepared::tests::confirming_a_recode_plan_applies_it_as_the_person": d933e1dbc3b61282
+      "requirements/R-7/tests/reviewgroups::tests::a_prepared_recode_plan_is_its_own_group": 034aeca8e0dfba01
+      "requirements/R-7/tests/store::tests::a_stale_recode_plan_is_refused_and_changes_nothing": 8195d4825b808253
+      "requirements/R-7/tests/store::tests::applying_a_recode_plan_renames_every_item_in_one_write": cc684ef5621cff45
+      "requirements/R-7/tests/web::check_review_page_shows_a_recode_plan_to_confirm": 36532d8a6596bc5d
+      "requirements/R-7/tests/write::tests::claude_cannot_apply_a_recode_plan": ec21f99cb453f1c5
+      requirements/R-8: f505f5e0c7efd5ed
+      "requirements/R-8/tests/aliases::tests::the_contract_example_resolves_as_documented": 67a5e7c4cc230f1f
+      requirements/R-9: 20fb79c052181e79
+      "requirements/R-9/tests/doctor::tests::an_alias_that_breaks_one_code_one_item_is_reported": 00fbed34fae6bbd7
+      statement: b6f5b96545bb13d0
+      zachman/how: 892a682f77890175
+      zachman/what: a8dfd09014b7e55a
+      zachman/when: 39c7ae55d64639f5
+      zachman/where: 35af1b549316b2ed
+      zachman/who: 81b0da7852981d9d
+      zachman/why: 87cc2871831fe898
+    spec_rev: e7021605d4d6825d
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - reference/data-layout.md
   - reference/cli.md
@@ -262,4 +323,4 @@ definition:
   - using/traceability.md
   - using/the-monitor.md
 created_at: 2026-11-16T14:22:10.573701353Z
-updated_at: 2026-11-16T18:34:20.831661097Z
+updated_at: 2026-11-16T18:34:21.983968838Z

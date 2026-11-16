@@ -97,7 +97,8 @@ definition:
     tests:
     - name: catalog::tests::rows_parse_and_validate
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: tests::set_catalog_refuses_invalid_rows
       kind: unit
       state: planned
@@ -107,7 +108,8 @@ definition:
     tests:
     - name: catalog::tests::the_starter_catalog_is_valid_and_every_question_has_a_row
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: local_mode::catalog_init_writes_the_starter_and_refuses_twice
       kind: integration
       state: planned
@@ -117,10 +119,12 @@ definition:
     tests:
     - name: catalog::tests::applicability_follows_the_facts_and_overrides
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: catalog::tests::switching_a_row_off_needs_a_reason
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
   - id: R-7
     kind: functional
     text: WHEN the catalog is read, THE SYSTEM SHALL derive from the board's files alone each row's applicability, whether its source is present, which of its protections are in force, and the question-and-perspective cells no applying row answers, and SHALL store none of it
@@ -326,4 +330,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243344775Z
-updated_at: 2026-11-16T19:51:55.059243428Z
+updated_at: 2026-11-16T19:54:05.266886198Z

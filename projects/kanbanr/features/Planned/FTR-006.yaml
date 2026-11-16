@@ -50,7 +50,7 @@ definition:
   - G-4
   - G-7
   zachman:
-    what: "A system baseline (the catalog's system-level rows, each source pinned by content revision at the person's acceptance), a system_system_baseline_accepted gate check, a Design skeleton per item kind with a design_sections check, and affects_views: the catalog rows an item's design changes"
+    what: "A system baseline (the catalog's system-level rows, each source pinned by content revision at the person's acceptance), a system_baseline_accepted gate check, a Design skeleton per item kind with a design_sections check, and affects_views: the catalog rows an item's design changes"
     how: A YAML side file beside the catalog, written at init and appended at each acceptance; acceptance is a person's verdict on the monitor (Claude prepares it); the method's new system-baseline part puts the check on the build role of every built-in process, so new projects carry it and existing ones opt in; the views an item changes are derived from its affects_docs and named row ids; a design-review entry lists the baseline rows the item changes with their pinned revisions, for FTR-007 to compare
     where: kanbanr-core systembaseline.rs and design.rs (new), readiness.rs, method.rs, models.rs, origin.rs, prepared.rs, review.rs, dispatch.rs; the CLI's catalog baseline and feature design commands; the Review, Catalog and item pages; the skill; docs/guide/using/processes.md and living-docs.md
     when: At setup after the catalog (init), before the first item enters the build role (acceptance), at each design-review and build gate, and whenever the baseline is read
@@ -59,7 +59,7 @@ definition:
   requirements:
   - id: R-1
     kind: functional
-    text: WHEN kanbanr catalog catalog baseline init runs, THE SYSTEM SHALL write projects/<id>/system-baseline.yaml listing the catalog's system-level rows that apply, switch the method's system-baseline part on for the project, and SHALL refuse when the project has no catalog or already has a baseline
+    text: WHEN kanbanr catalog baseline init runs, THE SYSTEM SHALL write projects/<id>/system-baseline.yaml listing the catalog's system-level rows that apply, switch the method's system-baseline part on for the project, and SHALL refuse when the project has no catalog or already has a baseline
     tests:
     - name: systembaseline::tests::init_lists_the_applying_system_rows_and_needs_a_catalog
       kind: unit
@@ -89,7 +89,7 @@ definition:
       state: planned
   - id: R-4
     kind: functional
-    text: WHERE a stage's gate requires system_baseline_accepted, THE SYSTEM SHALL refuse entry until the project's system baseline has been accepted at least once, SHALL name kanbanr catalog catalog baseline init when the project has none, and SHALL warn, not refuse, when a pinned source changed since the acceptance
+    text: WHERE a stage's gate requires system_baseline_accepted, THE SYSTEM SHALL refuse entry until the project's system baseline has been accepted at least once, SHALL name kanbanr catalog baseline init when the project has none, and SHALL warn, not refuse, when a pinned source changed since the acceptance
     tests:
     - name: readiness::tests::system_system_baseline_accepted_gate
       kind: unit
@@ -99,7 +99,7 @@ definition:
       state: planned
   - id: R-5
     kind: functional
-    text: THE SYSTEM SHALL add system_baseline_accepted to the build role's gate of every built-in process through the method's system-baseline part, so a new project carries it, and SHALL leave an existing project's gates unchanged until kanbanr catalog catalog baseline init or kanbanr config method --on system-baseline
+    text: THE SYSTEM SHALL add system_baseline_accepted to the build role's gate of every built-in process through the method's system-baseline part, so a new project carries it, and SHALL leave an existing project's gates unchanged until kanbanr catalog baseline init or kanbanr config method --on system-baseline
     tests:
     - name: method::tests::the_system_baseline_part_lands_on_the_build_role_and_leaves_an_existing_config_alone
       kind: unit
@@ -170,6 +170,16 @@ definition:
     - name: design::tests::the_skill_names_the_setup_order_and_each_kinds_skeleton
       kind: unit
       state: planned
+  - id: R-12
+    kind: functional
+    text: "THE SYSTEM SHALL show the system baseline's acceptance on the Review page as its own group, keyed system-baseline, among the Review page's decision groups and never as a page-level panel (the person's choice, 16 Nov 2026: a project-level decision that holds every first build is not an item's, so it reads apart from the item groups and can be linked by its key)"
+    tests:
+    - name: reviewgroups::tests::the_system_baseline_acceptance_is_its_own_group
+      kind: unit
+      state: planned
+    - name: web::system_baseline
+      kind: unit
+      state: planned
   approval:
     by: Venkatraman B
     at: 2026-11-15T02:46:21.153844771Z
@@ -233,4 +243,4 @@ definition:
   - design/overview.md
   - design/process-as-configuration.md
 created_at: 2026-11-03T14:27:48.243367992Z
-updated_at: 2026-11-15T15:00:43.141889041Z
+updated_at: 2026-11-16T18:30:15.741247957Z

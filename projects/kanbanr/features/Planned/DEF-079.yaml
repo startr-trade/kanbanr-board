@@ -16,7 +16,10 @@ depends_on: []
 todo_lists:
 - code: TL-001
   description: Build (from the Design's implementation tasks)
-  tasks: []
+  tasks:
+  - key: T1
+    text: "T1: docker/Dockerfile: change the HEALTHCHECK printf text as above. In api/crates/kanbanr-server/tests/origin.rs, add #[test] fn the_image_health_check_request_passes_the_host_check() as specified (R-1, R-2: its control c…"
+    state: NotStarted
   created_at: 2026-11-16T18:29:34.698430988Z
 definition:
   statement: A health check in the kanbanr image that names localhost, for the person who runs the image under docker or compose, so that a serving monitor reports healthy instead of being refused by its own host check
@@ -54,4 +57,4 @@ definition:
   affects_docs:
   - using/the-monitor.md
 created_at: 2026-11-16T06:04:09.599835188Z
-updated_at: 2026-11-16T18:29:34.698433584Z
+updated_at: 2026-11-16T18:29:34.94209828Z

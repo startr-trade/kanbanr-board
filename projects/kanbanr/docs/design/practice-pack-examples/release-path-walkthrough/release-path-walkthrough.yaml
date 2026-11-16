@@ -1,0 +1,116 @@
+# An example walkthrough pack for the practice-pack spec (design/practice-pack-spec.md, section 6).
+# Its answers add walkthrough tests that prove a project's baseline reaches a release the way a
+# person would take it there. The runbooks run only on a scratch board inside the fence.
+
+profile:
+  name: release-path-walkthrough
+  description: Walkthroughs that prove the project's baseline holds on the way to each release
+  version: 0.3.0
+  requires: [core, observability]
+  kanbanr: ">=0.8.0, <0.10.0"
+  licence: Apache-2.0
+  authors:
+    - role: maintainer
+    - role: reviewer, developer experience
+  tags:
+    kinds: [any]
+    concerns: [walkthrough, release, baseline]
+  runbooks:                                   # proposed (6.1)
+    - file: runbooks/first-release.md
+      title: From an empty folder to a first release, with the baseline asked and enforced
+      proves: [first-release-walked, setup-reads-as-advice]
+
+areas:
+  - id: walkthrough-coverage
+    title: What the walkthroughs prove before a release
+    asks: setup
+    select: many
+    question: Which paths should a walkthrough prove before each release candidate is signed off?
+    explain: >
+      A walkthrough is an agent using the product the way a person would, with a scripted person
+      taking the decisions on a scratch board. It proves what a list of unit tests cannot: that the
+      questions are asked at the right moment, and that a release really stops until its promises
+      are kept. It costs model time, so choose the paths that matter.
+    options:
+      - id: first-release
+        label: From an empty folder to a first release
+        recommended: true
+        mentions: [first-release walkthrough]
+        why: Proves that setup asks the baseline, designs name it, and the first release waits for its gates.
+        fits_when: Any project that follows packs with release gates.
+        costs: One headless run per release candidate, within the runbook's budget.
+        records:
+          - kind: practice
+            text: "Each release candidate is walked through by the first-release runbook before its sign-off"
+        adds:
+          requirements:
+            - id: first-release-walked
+              kind: functional
+              text: "WHEN a release becomes a candidate, THE SYSTEM SHALL have passed the first-release walkthrough at the candidate's commit"
+              test: {kind: walkthrough, describe: "walkthrough: the first-release runbook reaches a cut release with zero findings"}
+            - id: setup-reads-as-advice
+              kind: functional
+              text: "WHEN setup asks the baseline areas, THE SYSTEM SHALL show each option's reason in words a newcomer can act on"
+              test: {kind: manual, describe: "manual: the setup dialog's explanations read as advice a newcomer would follow"}
+          checks:
+            - id: first-release-walked-at-candidate
+              at: {release_stage: candidate}
+              kind: test_result
+              template: first-release-walked
+              message: "The first-release walkthrough has not passed at this candidate's commit."
+              fix: "Run kanbanr walkthrough run walkthroughs/packs/release-path-walkthrough/first-release.md, then confirm its batch on the Review page."
+      - id: gate-refusal
+        label: A release refused until its gate passes
+        mentions: [refusal walkthrough]
+        why: Proves that a stage the baseline guards refuses to move without its gate result.
+        fits_when: Packs with release gates are followed and nobody has yet seen a refusal happen.
+        costs: The same run, with one extra promotion attempted before the gate result is recorded.
+        records:
+          - kind: practice
+            text: "The first-release walkthrough also tries a promotion before its gate passes and expects a refusal"
+        adds:
+          requirements:
+            - id: refusal-walked
+              kind: functional
+              text: "IF a promotion to main is attempted before the dashboards-provisioned gate has passed, THEN THE SYSTEM SHALL refuse it and name the baseline entry"
+              test: {kind: walkthrough, describe: "walkthrough: promoting to main before the gate result is refused with the entry named"}
+      - id: none
+        label: No walkthroughs
+        why: Releases rely on unit and integration tests and the person's own look.
+        fits_when: A library or a tool with no dialog and no release stages beyond a tag.
+        costs: Nobody sees the release path as a person would until a person does.
+        records:
+          - kind: non_goal
+            text: "No walkthrough runs before a release"
+        excludes:
+          - {area: walkthrough-coverage, options: [first-release, gate-refusal]}
+
+  - id: walkthrough-budget
+    title: The walkthrough's budget
+    asks: first_need
+    when: {area: walkthrough-coverage, options: [first-release, gate-refusal]}
+    touches: [walkthrough, runbook, budget, model, headless run]
+    question: How much may one walkthrough run spend?
+    options:
+      - id: capped-per-run
+        label: A fixed cap per run
+        recommended: true
+        asks_value: The cap in US dollars and minutes, for example "40 USD, 180 minutes"
+        why: A run stops at its cap with a finding, so a runaway session never costs more than agreed.
+        fits_when: Always.
+        costs: A run that needs more is stopped and must be rerun with a raised cap, deliberately.
+        records:
+          - kind: constraint
+            text: "A walkthrough run stops at {value}"
+          - kind: nfr
+            text: "A full walkthrough run finishes within its time cap on the developer's machine"
+            iso25010: [Performance Efficiency]
+            measure: "wall time recorded in the run's setup.log is under the cap"
+      - id: watched-no-cap
+        label: No cap, a person watches the run
+        why: The run goes on until it ends; a person watches its cost and stops it by hand.
+        fits_when: The first run of a new runbook, when nobody yet knows what it costs.
+        costs: A runaway session is stopped only when someone notices.
+        records:
+          - kind: practice
+            text: "A walkthrough run without a cap is watched by a person from start to end"

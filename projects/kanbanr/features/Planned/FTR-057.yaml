@@ -20,6 +20,9 @@ todo_lists:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/releases.rs: DueTest, tests_due, button_text, and work_out calling both. Test releases::tests::the_tests_a_promotion_waits_for_are_the_same_for_the_plan_and_the_manual_list (R-3), its plan…"
     state: NotStarted
+  - key: T2
+    text: "T2: api/crates/kanbanr-core/src/manual.rs: ManualWaiting.{release, holds}, holding, and waiting filling them. reviewgroups.rs: the manual slice carries holding. docs/src/reference/openapi.json: regenerated. Tests:"
+    state: NotStarted
   created_at: 2026-11-16T18:30:59.115524066Z
 definition:
   statement: Manual checks grouped under their item, with the items of the release being shipped first under Holding v<V> and the checks that hold its next promotion named as such, for the person working through manual checks, so that the check blocking a release is the first thing they see and one item's checks are read and taken together
@@ -72,4 +75,4 @@ definition:
       kind: walkthrough
       state: planned
 created_at: 2026-11-16T14:27:30.68463813Z
-updated_at: 2026-11-16T18:30:59.390993948Z
+updated_at: 2026-11-16T18:30:59.710852367Z

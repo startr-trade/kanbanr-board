@@ -83,7 +83,8 @@ definition:
       checked_rev: 4f907a9
     - name: decisions::tests::a_verdict_under_a_grant_whose_history_cannot_be_read_is_refused_naming_the_reason
       kind: unit
-      state: red
+      state: green
+      checked_rev: 4f907a9
     - name: web::check_review_page_says_a_grant_cannot_be_checked_and_why
       kind: unit
       state: red
@@ -182,4 +183,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:04:10.215882358Z
-updated_at: 2026-11-16T23:47:31.173042646Z
+updated_at: 2026-11-16T23:47:31.603272055Z

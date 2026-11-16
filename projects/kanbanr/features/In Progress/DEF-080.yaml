@@ -64,7 +64,8 @@ definition:
       checked_rev: 8ade773
     - name: git::tests::a_repository_with_no_commits_has_an_empty_history
       kind: unit
-      state: red
+      state: green
+      checked_rev: 8ade773
     - name: git::tests::a_walk_that_cannot_read_a_commit_is_reported_incomplete
       kind: unit
       state: red
@@ -176,4 +177,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:04:10.215882358Z
-updated_at: 2026-11-16T23:25:06.439236337Z
+updated_at: 2026-11-16T23:25:06.942874138Z

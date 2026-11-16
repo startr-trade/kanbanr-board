@@ -35,6 +35,9 @@ todo_lists:
   - key: T6
     text: "T6: api/crates/kanbanr-cli/src/walkthrough/mod.rs (FTR-054's T2): checks_across; prepare_batch taking &BTreeMap<String, CheckRef> (the single-run call passes &runbook.checks); RunArgs.no_batch and its message. Test walkth…"
     state: NotStarted
+  - key: T7
+    text: "T7: api/crates/kanbanr-cli/src/walkthrough/mod.rs (FTR-054's T3): WalkthroughCmd::Prepare { runs, batch } and its arm in run_command, with the refusals specified in \"Joint batch\" (setup failed, differing or missing eviden…"
+    state: NotStarted
   created_at: 2026-11-16T18:29:53.509354981Z
 definition:
   statement: Walkthrough results that name the commit of the build the run tested, a refusal to prepare any when that commit is unknown or dirty unless one is named, and the check id beside each result, for the maintainer who confirms a run's batch on the Review page, so that the evidence they confirm is recorded against the code it proved and they can match each result to the run's report
@@ -120,4 +123,4 @@ defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T12:14:40.143521872Z
-updated_at: 2026-11-16T18:29:55.175138839Z
+updated_at: 2026-11-16T18:29:55.431205685Z

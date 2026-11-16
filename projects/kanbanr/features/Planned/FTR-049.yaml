@@ -23,6 +23,9 @@ todo_lists:
   - key: T2
     text: "T2: origin.rs (Verdict::PlanningDecision; verdict_of_route, is_verdict_route, stamps_origin, verdict_refusal) and dispatch.rs (the four routes). Also openapi.rs (the two GETs public), docs/src/reference/openapi.json, and…"
     state: NotStarted
+  - key: T3
+    text: "T3: sprints.rs and releases.rs (plan_for_decision), and dispatch.rs (the sprint plan, sprint unplan and release plan routes read decision). Test planning::tests::carrying_out_records_the_outcome_with_the_change (R-4). Dep…"
+    state: NotStarted
   created_at: 2026-11-16T18:30:49.483187099Z
 definition:
   statement: A planning decision the person records from a monitor page (plan these items into a sprint, move them to a release, take them out), kept on the board as the person's, shown as pending until Claude carries it out with the CLI or declines it with a reason and the nearest valid move, for the person planning from the pages, so that planning is decided by the person, written by the CLI alone, and never lost between sessions
@@ -140,4 +143,4 @@ definition:
   - design/data-flow.md
   - decisions/0016-verdicts-are-taken-on-the-monitor-never.md
 created_at: 2026-11-16T08:08:08.488993913Z
-updated_at: 2026-11-16T18:30:49.989982561Z
+updated_at: 2026-11-16T18:30:50.283520292Z

@@ -108,7 +108,8 @@ definition:
     tests:
     - name: method::tests::the_system_baseline_part_lands_on_the_build_role_and_leaves_an_existing_config_alone
       kind: unit
-      state: planned
+      state: green
+      checked_rev: af095d6
     - name: method::tests::remove_all_restores_the_bare_preset
       kind: unit
       state: planned
@@ -325,4 +326,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243367992Z
-updated_at: 2026-11-16T21:47:36.513887681Z
+updated_at: 2026-11-16T22:07:41.939445351Z

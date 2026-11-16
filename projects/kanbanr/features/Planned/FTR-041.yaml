@@ -29,6 +29,9 @@ todo_lists:
   - key: T3
     text: "T3: web/src/types.ts (ReleasesSummary, ReleaseItemRow, Scope), web/src/api.ts, web/src/data/urls.ts (releasesSummary, releases(p, scope), releaseItems, releasePlan), and web/src/releaseTabs.ts (new): TAB_OF, releaseTabs,…"
     state: NotStarted
+  - key: T4
+    text: "T4: web/src/pages/releases/ReleaseActions.tsx and ReleaseNotesSection.tsx (new): move ReleaseButton, TagPanel, RecordResult, CutPreviewList, Inline and ReleaseNotesSection out of ReleasesPage.tsx unchanged. Add ReleaseBut…"
+    state: NotStarted
   created_at: 2026-11-16T18:30:30.316615421Z
 definition:
   statement: A Releases page with Current, Planned and Released tabs, each listing its releases newest first as accordions whose header carries the release's chips, stage stepper and next step and whose body is a full-width table of its items, loaded tab by tab and release by release, for the person releasing from the monitor, so that the release that needs them is open on arrival and item titles read without wrapping
@@ -151,4 +154,4 @@ definition:
   affects_docs:
   - design/data-flow.md
 created_at: 2026-11-16T06:07:38.862067635Z
-updated_at: 2026-11-16T18:30:31.185476756Z
+updated_at: 2026-11-16T18:30:31.426998967Z

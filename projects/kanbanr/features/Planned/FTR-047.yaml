@@ -14,5 +14,94 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: The monitor's project pages grouped into named areas in one navigation that collapses into a menu on a narrow screen, for the person on a desktop or a phone, so that every page can be found and reached at any width
+  goals:
+  - G-5
+  zachman:
+    what: The navigation as data (areas Overview, Work, Plan, Evidence, Architecture, Records and their entries), the active area and page, and one shell that shows the areas as menus on a wide screen and as one menu button on a narrow one, with the Needs-you slot always visible
+    how: web/src/nav.ts lists areas and entries with visibility rules read from the compact index; App.tsx renders one nav element from it; a pure reducer drives which menu is open; CSS at the existing 720 px breakpoint collapses the areas behind a menu button
+    where: web/src/nav.ts (new), web/src/navState.ts (new), web/src/App.tsx, web/src/components/NeedsYou.tsx (new, an empty slot FTR-048 fills), web/src/styles.css, web/scripts/check-nav.mjs (new), web/scripts/check-affordance.mjs
+    when: On every page of a project, at every screen width
+    who: The person, at a desk or on a phone; a reviewer on a hosted board
+    why: "The UI audit (16 Nov 2026): nine flat tabs; at 390 px the tab bar is cut off at 'Schedu', and Gantt, Releases, Workflow and Docs cannot be reached on a phone"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: THE monitor SHALL group a project's pages into the areas Overview, Work, Plan, Evidence, Architecture and Records, list every project page in exactly one area, and show an area only when it has a page this project uses
+    tests:
+    - name: web::check_nav_lists_every_page_route_once
+      kind: unit
+      state: planned
+    - name: web::check_nav_hides_releases_without_cadence_and_empty_areas
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a project page is shown, THE monitor SHALL mark its area and its entry as current, including on an item, milestone, status or document page reached from that entry
+    tests:
+    - name: web::check_nav_marks_the_active_area
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN an area's menu is opened by pointer or keyboard, THE monitor SHALL show its pages, close any other open menu, and close it again on Escape, on choosing a page or on a click outside, returning focus to the menu's button on Escape
+    tests:
+    - name: web::check_nav_menus_open_one_at_a_time_and_close_on_escape
+      kind: unit
+      state: planned
+    - name: web::check_nav_menus_are_disclosure_buttons
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHILE the screen is 720 px wide or narrower, THE monitor SHALL collapse the areas behind one menu button, show where the person is beside it, keep the Needs-you slot and the theme toggle visible, and clip nothing in the top bar
+    tests:
+    - name: web::check_nav_collapses_behind_one_button_at_the_narrow_breakpoint
+      kind: unit
+      state: planned
+    - name: "walkthrough: at 390 px every project page is reachable from the menu and nothing in the top bar is clipped"
+      kind: walkthrough
+      state: planned
+  - id: R-5
+    kind: functional
+    text: THE monitor SHALL keep each destination once in the shell, as the existing affordance rule requires
+    tests:
+    - name: web::check_shell_links_are_not_duplicated
+      kind: unit
+      state: planned
+    - name: "manual: the six areas and their pages are where the person expects to find them"
+      kind: manual
+      state: planned
+  - id: R-6
+    kind: nfr
+    text: WHILE the screen is wider than 720 px, THE monitor SHALL show each area that has several pages as one menu button opening a list of its pages, on a single-line top bar, because the person chose menus over two rows or a left sidebar to keep the bar one line at 1,280 px (decided 16 Nov 2026; a sidebar is revisited with the v0.9.0 views)
+    iso25010:
+    - Interaction capability
+    scenario:
+      stimulus: A project page on a desktop window
+      environment: 1,280 px wide or more, either theme
+      response: Areas show as menu buttons on one row
+      measure: Every multi-page area is one button.nav-area with its list; no second nav row or sidebar rule; checked by web::check_nav_areas_with_several_pages_are_menu_buttons
+    tests:
+    - name: web::check_nav_areas_with_several_pages_are_menu_buttons
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: THE monitor SHALL list Review in the Work area as its second entry, after Board
+    tests:
+    - name: web::check_nav_puts_review_second_under_work
+      kind: unit
+      state: planned
+  - id: R-8
+    kind: functional
+    text: WHERE an area has only one page, THE monitor SHALL render it as a plain link to that page labelled with the area's name, not as a menu
+    tests:
+    - name: web::check_nav_renders_a_one_page_area_as_a_link_named_for_the_area
+      kind: unit
+      state: planned
+  affects_docs:
+  - design/components/monitor.md
 created_at: 2026-11-16T08:08:07.758615243Z
-updated_at: 2026-11-16T08:08:20.567707194Z
+updated_at: 2026-11-16T18:30:42.454374171Z

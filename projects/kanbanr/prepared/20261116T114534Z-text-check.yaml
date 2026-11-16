@@ -1,0 +1,25 @@
+id: 20261116T114534Z-text-check
+kind: text-check
+subject:
+  item: DEF-083
+  target: item:DEF-067
+fields:
+  outcome: corrected
+  correction: DEF-083
+  covers:
+    text_changed_at: 2026-11-16T11:23:01+05:30
+    commits:
+    - d87e80d77a618f9c5221818249bcbf5baa972266
+    - acb7d4b6789fc1d48dd979ac6f9d31ee538ca887
+    - 623a37f628b7d52075053666ae5db8455b4e8f80
+    - 123254e704e646695a79e09488c2cb757b634b65
+sources:
+- label: "DEF-083 Design and refuse_with_hint in scm.rs: two hints can be appended, and a block refresh also passes the default-branch rule"
+- label: Setup can't commit its marker in a repository that already has a commit
+  url: item:DEF-067
+- label: DEF-083 change
+  url: commit:123254e704e646695a79e09488c2cb757b634b65
+by: Claude
+origin: conversation
+at: 2026-11-16T11:45:34.014615493Z
+rev: 123254e704e646695a79e09488c2cb757b634b65

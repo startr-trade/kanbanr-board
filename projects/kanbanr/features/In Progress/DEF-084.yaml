@@ -31,7 +31,8 @@ todo_lists:
     changed_at: 2026-11-16T11:18:36.722866943Z
   - key: T4
     text: "T4: skill/kanbanr/SKILL.md: text 5, word for word. Depends on T1."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T11:18:37.032688238Z
   - key: T5
     text: "T5: CHANGELOG.md: the Fixed line, word for word. Run tools/docs/sync.sh and commit the mirror (L-38). Run cargo test -p kanbanr-cli skill::tests and python3 -m unittest scripts/tests/test_guides.py, all green. Record the…"
     state: NotStarted
@@ -168,4 +169,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T10:47:12.093909113Z
-updated_at: 2026-11-16T11:18:36.722866943Z
+updated_at: 2026-11-16T11:18:37.032688238Z

@@ -1,7 +1,9 @@
 ---
 id: ADR-0020
-status: proposed
+status: accepted
 date: 2026-11-15
+deciders:
+- Venkatraman B
 affects:
 - FTR-037
 - SPK-004
@@ -13,6 +15,8 @@ zachman:
 - who
 - where
 layer: logical
+decided: 2026-11-16
+decided_origin: monitor
 ---
 
 # A walkthrough's scripted person acts only inside the fence

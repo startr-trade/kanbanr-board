@@ -43,7 +43,8 @@ todo_lists:
     changed_at: 2026-11-16T21:01:07.88811851Z
   - key: T7
     text: "T6: Skill, docs, changelog. skill/kanbanr/SKILL.md testing paragraph (text in \"Monitor / CLI / skill / docs\"). docs/guide/project/contributing.md \"Build, test, lint\". Board doc design/pipeline.md: \"Tests\" section, created…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T21:41:53.127614872Z
   created_at: 2026-11-16T18:31:15.639540897Z
 definition:
   statement: The Rust tests run through cargo-nextest locally and in CI, falling back to cargo test, with every test's time kept in a JUnit report and a slow test named on every run, for the maintainer and Claude who run the gate, so that the release gate's test leg takes minutes less and a slow or slowing test is visible instead of unseen
@@ -236,4 +237,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:14:49.460413492Z
-updated_at: 2026-11-16T21:41:15.827597035Z
+updated_at: 2026-11-16T21:41:53.127614872Z

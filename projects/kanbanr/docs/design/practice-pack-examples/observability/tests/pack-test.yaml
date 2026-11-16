@@ -1,0 +1,61 @@
+# Proposed format (spec 9.3). Run with `kanbanr profile test observability/` on a scratch
+# board inside the fence; never on a real board.
+pack: observability
+fixture:
+  facts: {languages: [go], runtimes: [native], production: [kubernetes], parts: [api, web-ui], data: [sql, object-store]}
+  packs: [core]
+  answers:
+    - {area: project-kind, option: both}
+    - {area: runs-where, options: [kubernetes]}
+cases:
+  - answers: answers/saas-with-audit.yaml
+    expect:
+      entries:
+        - {kind: practice, text: "Logs are structured, and every request carries a correlation id"}
+        - {kind: constraint, text: "Telemetry leaves the service over OTLP to the organisation's OTLP endpoint"}
+        - {kind: nfr, iso25010: ["Performance Efficiency: Time Behaviour"], text: "Telemetry export never blocks or slows a request by more than 1 ms at p99"}
+        - {kind: constraint, text: "Audit events go to object storage with object lock, 7 years, append-only, readable by the audit role only"}
+        - {kind: nfr, iso25010: [Security, Reliability], text: "An audit event is never sampled, edited or dropped"}
+        - {kind: practice, text: "Every telemetry stream carries the release version"}
+      adrs: 2
+      release_stages:
+        main: {requires: [dashboards-provisioned]}
+      asked_at_first_need:
+        - {design: "The orders service exports traces over OTLP to the collector", areas: [general-observability]}
+        - {design: "Account changes write an audit event to the append-only sink", areas: [audit-trail]}
+  - answers: answers/internal-tool-logs-only.yaml
+    expect:
+      entries:
+        - {kind: constraint, text: "The service writes structured logs to standard output and nothing else"}
+        - {kind: constraint, text: "Audit events are tagged `audit` in the general logs, kept 90 days"}
+        - {kind: non_goal, text: "No dashboards are provisioned yet"}
+      adrs: 2
+      release_stages: {main: {requires: []}}
+  - answers: answers/own-stack-deferred.yaml
+    expect:
+      open_areas: [dashboards]
+      release_stages: {main: {requires: []}}
+  - answers: answers/prototype.yaml
+    expect:
+      entries:
+        - {kind: non_goal, text: "No observability yet; revisit at the first incident or the first assessor"}
+      not_asked: [audit-trail, dashboards]
+  - answers: {answers: [{area: observability-needs, options: [none-yet, general]}]}
+    expect:
+      refused: "excludes"            # none-yet cannot hold with general
+reach:
+  - case: answers/saas-with-audit.yaml
+    stage: candidate
+    with:
+      repo: {files: ["dashboards/service-health.json", "dashboards/release-view.json"]}
+      docs: ["design/components/audit-trail.md"]
+      tests_green: [audit-event-before-answer]
+    refused_without: [dashboards-in-repo, audit-doc-written, audit-tests-green]
+  - case: answers/saas-with-audit.yaml
+    stage: main
+    with: {gate_results: [{gate: ci, passed: true}, {gate: dashboards-provisioned, passed: true}]}
+    refused_without: [dashboards-provisioned, ci-passed-for-logging]
+remove:
+  expect:
+    release_stages: {main: {requires: []}}
+    entries_kept_marked_removed: true

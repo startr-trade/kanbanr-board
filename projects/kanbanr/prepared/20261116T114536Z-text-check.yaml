@@ -1,0 +1,21 @@
+id: 20261116T114536Z-text-check
+kind: text-check
+subject:
+  item: DEF-084
+  target: item:DEF-060
+fields:
+  outcome: confirmed
+  why: DEF-060's skill text is not on DEF-084's branch and none of DEF-084's five rules touches delegations or permission rules
+  covers:
+    text_changed_at: 2026-11-16T00:40:12+05:30
+    commits:
+    - 75c71f3320d51fe00310cf56fe19db2aec2d4294
+sources:
+- label: A granted delegation can't be used when Claude Code runs in auto mode
+  url: item:DEF-060
+- label: DEF-084 change
+  url: commit:75c71f3320d51fe00310cf56fe19db2aec2d4294
+by: Claude
+origin: conversation
+at: 2026-11-16T11:45:36.352738301Z
+rev: 75c71f3320d51fe00310cf56fe19db2aec2d4294

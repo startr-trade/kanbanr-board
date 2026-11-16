@@ -134,7 +134,7 @@ definition:
     - name: sprints::tests::a_sprint_can_state_lanes_and_build_slots_and_day_capacity_still_works
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: 507bf91
   - id: R-9
     kind: nfr
     text: WHERE a plan covers 3,000 tasks, THE SYSTEM SHALL compute it with forecasts for four lane counts within 300 ms in a debug build
@@ -295,4 +295,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.298515794Z
-updated_at: 2026-11-16T22:29:29.911607913Z
+updated_at: 2026-11-16T22:34:59.10051867Z

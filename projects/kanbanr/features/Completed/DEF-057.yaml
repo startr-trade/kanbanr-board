@@ -1,6 +1,6 @@
 code: DEF-057
 title: The Releases page can't promote a release to candidate again
-status: In Progress
+status: Completed
 milestone: MS-004
 kind: bug
 priority: null
@@ -103,6 +103,7 @@ definition:
     rev: 58aafdff1a0e6302
     status: Planned
     origin: monitor
+  started_unapproved: docs built and merged; DEF-091 misreads a merged branch
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -148,5 +149,10 @@ history:
 - at: 2026-11-15T10:24:48.322065869Z
   from: Planned
   to: In Progress
+- at: 2026-11-16T14:25:10.929036425Z
+  from: In Progress
+  to: Completed
+  override: docs built and merged; DEF-091 misreads a merged branch
+  origin: terminal
 created_at: 2026-11-14T06:57:46.125423367Z
-updated_at: 2026-11-16T13:08:32.130667897Z
+updated_at: 2026-11-16T14:25:10.929036425Z

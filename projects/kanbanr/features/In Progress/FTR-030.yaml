@@ -167,7 +167,8 @@ definition:
       checked_rev: c0d7d57
     - name: run "an_ssh_remote_needs_a_key_and_known_hosts"... pass
       kind: unit
-      state: planned
+      state: green
+      checked_rev: c0d7d57
   - id: R-8
     kind: functional
     text: IF a `*.sensitive.auto.tfvars` file or a state file is tracked, or a committed `.tfvars` file sets a variable marked sensitive, or the shipped example holds anything but placeholders, or `.gitignore` stops covering them, THEN THE SYSTEM SHALL fail the deploy check, naming the file and the variable.
@@ -400,4 +401,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-16T20:30:04.342435184Z
+updated_at: 2026-11-16T20:30:05.28017421Z

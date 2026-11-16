@@ -123,7 +123,8 @@ definition:
     tests:
     - name: web::check_drift_age_label
       kind: unit
-      state: planned
+      state: green
+      checked_rev: d066b96
   - id: R-9
     kind: nfr
     text: WHERE the monitor serves this board with its code repository, THE SYSTEM SHALL answer the latest drift read in under 50 ms
@@ -246,4 +247,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.663147461Z
-updated_at: 2026-11-16T23:25:28.324425812Z
+updated_at: 2026-11-16T23:25:29.147559448Z

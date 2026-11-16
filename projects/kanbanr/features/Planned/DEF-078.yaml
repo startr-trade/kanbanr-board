@@ -35,6 +35,9 @@ todo_lists:
   - key: T6
     text: "T6: api/crates/kanbanr-cli/src/main.rs: the move's output prints notes_redrafted. No new test; T4's tests cover the field, and the builder runs one move by hand in a temp board and pastes the line into the task note. Depe…"
     state: NotStarted
+  - key: T7
+    text: "T7: Skill, docs, changelog: skill/kanbanr/SKILL.md (release section, the sentence above); docs/guide/using/processes.md (the patch paragraph); CHANGELOG.md Fixed line; tools/docs/sync.sh, commit the mirror (L-38). Depends…"
+    state: NotStarted
   created_at: 2026-11-16T18:29:31.974579199Z
 definition:
   statement: Patch release notes that list only the patch's own items and say in one line that it holds everything in its parent, drafted again when its fix merges, for anyone reading a release's notes, so that a patch never reads as if it shipped every item of the release it patches
@@ -93,4 +96,4 @@ definition:
       kind: unit
       state: red
 created_at: 2026-11-16T05:54:56.381247291Z
-updated_at: 2026-11-16T18:29:33.489774187Z
+updated_at: 2026-11-16T18:29:33.701125666Z

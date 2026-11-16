@@ -61,7 +61,8 @@ definition:
     tests:
     - name: web::check_nav_marks_the_active_area
       kind: unit
-      state: planned
+      state: green
+      checked_rev: ae594c6
   - id: R-3
     kind: functional
     text: WHEN an area's menu is opened by pointer or keyboard, THE monitor SHALL show its pages, close any other open menu, and close it again on Escape, on choosing a page or on a click outside, returning focus to the menu's button on Escape
@@ -209,4 +210,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.758615243Z
-updated_at: 2026-11-16T23:37:26.871609079Z
+updated_at: 2026-11-16T23:37:27.376450849Z

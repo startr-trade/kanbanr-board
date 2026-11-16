@@ -3827,3 +3827,18 @@
   revoked_at: 2026-11-16T23:28:13.769086585Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-223
+  role: build
+  item: DEF-095
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: fix/DEF-095-a-prepared-gate-result-is-shown-nowhere
+  base: f134e76672d5879e77da551a389cb419276c04e4
+  issued_by: Venkatraman B
+  issued_at: 2026-11-16T23:28:33.834055257Z
+  expires_at: 2026-11-17T23:28:33.834055257Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/def-095
+  claimed_at: 2026-11-16T23:28:33.834055257Z

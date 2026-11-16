@@ -155,10 +155,45 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:33:51.990820759Z
+    rev: 9bc9ba3a94e35dcd
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 8c61cec87b946c23
+      "requirements/R-1/tests/hooks::tests::install_registers_the_ask_user_question_hook": 36a6608db753b837
+      "requirements/R-1/tests/local_mode::decisions_heard_makes_a_pass_and_the_verdict_uses_it_once": 104b9dcb9bc43413
+      "requirements/R-1/tests/passes::tests::a_tag_is_read_by_its_tokens_and_nothing_else": 553aa6c2e435309f
+      "requirements/R-1/tests/passes::tests::an_approving_answer_makes_a_matching_one_time_pass": 7ee2ecb86ab1d623
+      requirements/R-2: 93f06adfb91ff67d
+      "requirements/R-2/tests/decisions::tests::a_conversation_verdict_needs_a_matching_pass_and_keeps_the_question_and_answer": 045fd15da760bf45
+      "requirements/R-2/tests/decisions::tests::leaving_conversation_mode_drops_every_pass": ac0249f746ae5302
+      "requirements/R-2/tests/hooks::tests::status_warns_of_a_pre_tool_use_hook_on_ask_user_question_but_not_the_walkthroughs": d27a6d638fb6a686
+      "requirements/R-2/tests/local_mode::decisions_question_prints_the_tagged_question_only_in_conversation_mode": d22490331b10717a
+      "requirements/R-2/tests/manual: in a walkthrough in conversation mode, an approval given in chat is recorded with no monitor click": 8edd3f074cd3ea99
+      "requirements/R-2/tests/models::tests::the_question_and_answer_survive_an_older_reader": 7eb7318dfced092f
+      "requirements/R-2/tests/skill::tests::skill_asks_for_a_verdict_only_in_conversation_mode_with_the_boards_question": 1804f276c072c7ea
+      "requirements/R-2/tests/tests::the_docs_guard_refuses_writing_a_pass": f4340449ed47477a
+      "requirements/R-2/tests/tests::the_guard_refuses_claude_making_a_pass": 2b9bd4669e026170
+      statement: 75a7faf559c8df06
+      zachman/how: 79a84a973fd8c78b
+      zachman/what: 0dc978da6e491ea1
+      zachman/when: 6a9ef007ac159177
+      zachman/where: 2cc1866e708f8b23
+      zachman/who: af95c10203786212
+      zachman/why: ea9d7b96dd1afb73
+    spec_rev: 7a3fd1bfeebd27e3
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/data-model.md
   - design/data-flow.md
   - design/overview.md
   - decisions/0019-decisions-are-taken-where-the-project-ch.md
 created_at: 2026-11-12T12:40:34.664447235Z
-updated_at: 2026-11-16T18:33:51.097133146Z
+updated_at: 2026-11-16T18:33:51.990820759Z

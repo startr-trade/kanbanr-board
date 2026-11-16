@@ -73,7 +73,8 @@ definition:
       checked_rev: f361966
     - name: readiness::tests::the_passed_gate_measures_docs_from_the_stage_the_item_left
       kind: unit
-      state: red
+      state: green
+      checked_rev: f361966
     - name: models::tests::entered_previous_status_is_the_entry_into_the_stage_it_left
       kind: unit
       state: green
@@ -157,4 +158,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T02:29:26.917468654Z
-updated_at: 2026-11-16T08:08:27.634682032Z
+updated_at: 2026-11-16T08:08:28.291704275Z

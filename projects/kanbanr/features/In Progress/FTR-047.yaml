@@ -53,7 +53,8 @@ definition:
       checked_rev: ae594c6
     - name: web::check_nav_hides_releases_without_cadence_and_empty_areas
       kind: unit
-      state: planned
+      state: green
+      checked_rev: ae594c6
   - id: R-2
     kind: functional
     text: WHEN a project page is shown, THE monitor SHALL mark its area and its entry as current, including on an item, milestone, status or document page reached from that entry
@@ -208,4 +209,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.758615243Z
-updated_at: 2026-11-16T23:37:26.372362436Z
+updated_at: 2026-11-16T23:37:26.871609079Z

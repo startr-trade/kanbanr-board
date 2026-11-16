@@ -29,6 +29,9 @@ todo_lists:
   - key: T4
     text: "T4: web/src/pages/review/ManualGroup.tsx (new), web/src/pages/review/GroupView.tsx (renders it for manual), web/src/styles.css. Tests:"
     state: NotStarted
+  - key: T5
+    text: "T5: The walkthrough step in the agile runbook (board doc walkthroughs/agile.md) (R-4). Then docs/src/using/the-monitor.md \"Manual checks\", the CHANGELOG.md Changed line (above), and tools/docs/sync.sh (L-38). Depends on T4."
+    state: NotStarted
   created_at: 2026-11-16T18:30:59.115524066Z
 definition:
   statement: Manual checks grouped under their item, with the items of the release being shipped first under Holding v<V> and the checks that hold its next promotion named as such, for the person working through manual checks, so that the check blocking a release is the first thing they see and one item's checks are read and taken together
@@ -81,4 +84,4 @@ definition:
       kind: walkthrough
       state: planned
 created_at: 2026-11-16T14:27:30.68463813Z
-updated_at: 2026-11-16T18:31:00.282870395Z
+updated_at: 2026-11-16T18:31:00.595079824Z

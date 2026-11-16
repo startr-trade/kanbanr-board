@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: api/crates/kanbanr-cli/src/walkthrough/mod.rs: evidence_rev; RunArgs.rev; the call in run before preflight; the two setup.log lines. Test walkthrough::tests::the_evidence_rev_is_the_builds_commit_or_the_named_one (R-1…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T20:23:09.248265853Z
   - key: T2
     text: "T2: api/crates/kanbanr-core/src/prepared.rs: fixed(\"check\", false) on manual-test. Test prepared::tests::a_manual_test_record_carries_its_check_id (R-3). Wave 3. Depends on —."
     state: Completed
@@ -219,4 +220,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T12:14:40.143521872Z
-updated_at: 2026-11-16T20:23:08.768064304Z
+updated_at: 2026-11-16T20:23:09.248265853Z

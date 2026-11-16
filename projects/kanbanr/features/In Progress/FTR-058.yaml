@@ -69,11 +69,11 @@ definition:
     tests:
     - name: evidence::tests::nextest_output_is_read_as_the_boards_test_names
       kind: unit
-      state: red
+      state: green
       checked_rev: 981eec4faea4
     - name: evidence::tests::nextest_lines_keep_their_durations
       kind: unit
-      state: red
+      state: green
       checked_rev: 981eec4faea4
   - id: R-2
     kind: functional
@@ -81,7 +81,7 @@ definition:
     tests:
     - name: evidence::tests::vitest_and_playwright_lines_keep_their_durations
       kind: unit
-      state: red
+      state: green
       checked_rev: 981eec4faea4
   - id: R-3
     kind: functional
@@ -89,7 +89,7 @@ definition:
     tests:
     - name: evidence::tests::cargo_test_integration_output_is_read_as_the_boards_test_names
       kind: unit
-      state: red
+      state: green
       checked_rev: 981eec4faea4
   - id: R-4
     kind: functional
@@ -318,4 +318,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:15:32.527469757Z
-updated_at: 2026-11-16T19:44:51.669512904Z
+updated_at: 2026-11-16T20:00:48.827584428Z

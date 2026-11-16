@@ -73,10 +73,12 @@ definition:
     tests:
     - name: test_pipeline_practices.BuildEnvironment.test_every_compiling_job_sets_the_ci_build_environment
       kind: unit
-      state: red
+      state: green
+      checked_rev: 981eec4faea4
     - name: test_pipeline_practices.Timeouts.test_every_job_has_a_timeout_and_compiling_jobs_get_sixty_minutes
       kind: unit
-      state: red
+      state: green
+      checked_rev: 981eec4faea4
   - id: R-3
     kind: functional
     text: "THE SYSTEM SHALL save the rust-cache only from main (`save-if: ${{ github.ref == 'refs/heads/main' }}`) under a `shared-key` per runner image in ci.yml, and the release SHALL use a `shared-key` of its own per target, so a pull request restores main's cache and never saves its own"
@@ -251,4 +253,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-16T22:07:08.257881529Z
+updated_at: 2026-11-16T22:07:15.742330323Z

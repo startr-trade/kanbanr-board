@@ -14,8 +14,29 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A skill sentence on settling test names that sets the item's one manual test and walkthrough tests apart from the runner rule, for Claude naming an item's tests before approval, so that it never drops or renames a walkthrough or manual test because the rule below appears to forbid it
+  goals:
+  - G-2
+  - G-5
+  zachman:
+    what: the sentence "A test is something the project's runner runs …" in SKILL.md's "Settle test names before asking for approval" paragraph
+    how: the sentence starts "Apart from the item's one manual test and a `walkthrough:` test, …"; a skill test asserts the new wording and that it comes before "It is never a kanbanr command"
+    where: skill/kanbanr/SKILL.md; api/crates/kanbanr-cli/src/skill.rs (tests); CHANGELOG.md
+    when: whenever Claude names an item's tests while drafting a definition
+    who: Claude, drafting definitions; the person, whose approval a rename would lapse
+    why: DEF-084's sentence, read literally, rules out the walkthrough tests the paragraph above it describes and the item's one manual test
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN Claude names a test before asking for approval, THE SYSTEM SHALL have the skill set the item's one manual test and a `walkthrough:` test apart before it says a test is something the project's runner runs and never a kanbanr command
+    tests:
+    - name: skill::tests::skill_sets_manual_and_walkthrough_tests_apart_from_the_runner_rule
+      kind: unit
+      state: red
+    violates: DEF-084/R-5
 defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T11:46:14.728178955Z
-updated_at: 2026-11-16T17:12:10.317531481Z
+updated_at: 2026-11-16T18:29:46.50438245Z

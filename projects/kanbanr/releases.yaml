@@ -188,8 +188,39 @@
   branch: release/v0.6.0
 - version: v0.7.0
   name: The system view
-  state: planned
-  stage: main
+  state: shipped
+  shipped_at: 2026-11-16T16:44:31.228607755Z
+  shipped:
+  - DEF-047
+  - DEF-049
+  - DEF-050
+  - DEF-051
+  - DEF-053
+  - DEF-056
+  - DEF-057
+  - DEF-058
+  - DEF-060
+  - DEF-061
+  - DEF-063
+  - DEF-064
+  - DEF-065
+  - DEF-066
+  - DEF-068
+  - DEF-069
+  - DEF-073
+  - DEF-074
+  - DEF-083
+  - DEF-084
+  - DEF-094
+  - DOC-009
+  - DOC-010
+  - FTR-003
+  - FTR-031
+  - FTR-036
+  - FTR-037
+  - SPK-001
+  notes_doc: releases/v0.7.0.md
+  stage: production
   stages:
   - stage: candidate
     by: Venkatraman B
@@ -208,7 +239,15 @@
     by: Venkatraman B
     at: 2026-11-16T16:12:35.599907257Z
     origin: monitor
+  - stage: production
+    by: Venkatraman B
+    at: 2026-11-16T16:44:26.102150896Z
+    origin: monitor
   branch: release/v0.7.0
+  tagged_at: 2026-11-16T16:44:26.3823301Z
+  tag_commit: 981eec4faea492d7f5061ce9b813b71f09ea4417
+  shipped_by: Venkatraman B
+  shipped_origin: monitor
   notes_path: docs/src/releases/v0.7.0.md
 - version: v0.5.1
   state: shipped

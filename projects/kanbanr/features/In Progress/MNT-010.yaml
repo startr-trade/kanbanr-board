@@ -87,7 +87,8 @@ definition:
     tests:
     - name: test_ci_local.TestScript.test_the_ignored_suite_runs_through_the_script_both_ways
       kind: unit
-      state: planned
+      state: green
+      checked_rev: a11cff59511bc9acf7139b34ca8f8ed2ae1ed740
   - id: R-4
     kind: functional
     text: "WHEN cargo-nextest runs the workspace tests, THE SYSTEM SHALL write a JUnit report with one testcase and its time for each test run, SHALL name in the run's output every test still running after 60 seconds, and SHALL not stop at the first failure, and SHALL not end a slow test itself, leaving a hung test to the job's timeout (the person's choice, 16 Nov 2026: the scope asks only that a slow test be named)"
@@ -222,4 +223,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:14:49.460413492Z
-updated_at: 2026-11-16T19:56:57.200341311Z
+updated_at: 2026-11-16T19:56:58.136192Z

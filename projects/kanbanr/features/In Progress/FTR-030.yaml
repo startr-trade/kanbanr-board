@@ -138,7 +138,8 @@ definition:
     tests:
     - name: run "the_monitor_is_non_root_read_only_and_probes_as_localhost"... pass
       kind: unit
-      state: planned
+      state: green
+      checked_rev: c0d7d57
     - name: store::tests::a_missing_index_on_a_read_only_board_is_built_in_memory
       kind: unit
       state: planned
@@ -397,4 +398,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-16T20:30:01.154262059Z
+updated_at: 2026-11-16T20:30:02.323144187Z

@@ -1,0 +1,313 @@
+# An example pack for the practice-pack spec (design/practice-pack-spec.md).
+# It uses every schema feature the spec defines. Fields marked "proposed" are
+# proposals that FTR-033's design review settles; the rest is FTR-033's format.
+# As a board or shared pack named `observability`, it would shadow the built-in pack.
+
+profile:
+  name: observability
+  description: What the project records about itself while it runs, who reads it, and what each release must provision
+  version: 1.2.0                       # proposed: semver (spec 8.1)
+  requires: [core]                     # gates on core's runs-where and project-kind
+  kanbanr: ">=0.8.0, <0.10.0"          # proposed (3.3)
+  licence: Apache-2.0                  # proposed
+  authors:                             # proposed: roles, never names
+    - role: maintainer
+    - role: reviewer, site reliability
+    - role: reviewer, security and audit
+  tags:                                # proposed
+    kinds: [saas-paas, business]
+    concerns: [observability, audit, operations, dashboards]
+  conflicts: [logs-only-house-pack]    # proposed (4.9): a pack answering the same concern differently
+  gates:                               # proposed (5.2): gate names this pack introduces
+    - name: dashboards-provisioned
+      records: "the release pipeline's publish stage, passed when every chosen dashboard definition applied without error"
+  homepage: "https://example.org/packs/observability"
+
+areas:
+  # ---------------------------------------------------------------- setup, many
+  - id: observability-needs
+    title: What the project needs to observe
+    asks: setup
+    select: many
+    touches: [log, logging, metric, trace, telemetry, audit, dashboard, alert, who did what]
+    question: What does the project need to record about itself while it runs?
+    explain: >                         # proposed (4.2)
+      General observability helps the team see what the system does: logs, metrics and traces.
+      An audit trail is a different need: an unalterable record of who did what, read by someone
+      outside the team. They are often confused, and one pipeline rarely serves both well, so they
+      are asked apart.
+    options:
+      - id: general
+        label: General observability (logs, metrics, traces)
+        recommended: true
+        mentions: [logs, metrics, traces, telemetry]
+        detect:
+          - {fact: production, any: [server, container, kubernetes, serverless]}
+          - {file: compose.yaml, contains: "otel-collector"}
+        why: The team can see what the system does and find out why it failed.
+        fits_when: Anything that runs unattended, on a server or for other people.
+        costs: A place to send telemetry, which someone runs or pays for.
+        records:
+          - kind: practice
+            text: "Logs are structured, and every request carries a correlation id"
+        adds:
+          checks:
+            - id: touching-items-tested
+              at: {release_stage: candidate}
+              kind: board_check
+              check: tests_green
+              items: touching
+              message: "An item in this release that touches logging has a requirement without a green test."
+              fix: "Run and record the item's tests, or name the entry under its Design's Baseline with a reason."
+            - id: ci-passed-for-logging
+              at: {release_stage: main}
+              kind: gate_result
+              gate: ci
+              message: "No passed CI result is recorded for the release's commit."
+              fix: "Let the pipeline finish on main, then record its result on the Releases page."
+      - id: audit
+        label: An audit trail (who did what)
+        mentions: [audit trail, audit log, who did what, compliance]
+        detect:
+          - "audit/"
+        why: An unalterable record of who did what, which an outsider can rely on.
+        fits_when: Regulated data, money, user accounts, or anything an assessor will ask about.
+        costs: A separate append-only sink, an access rule and a retention rule.
+        explain: >                     # proposed (4.4)
+          Audit questions come months after the event, from someone who does not trust the team's
+          own tools. If the trail can be edited by the people it records, it is not evidence.
+        records:
+          - kind: practice
+            text: "Every design that stores or changes personal, financial or account data names the audit event it emits"
+      - id: none-yet
+        label: Nothing yet
+        why: Nothing is recorded while the project is small or not yet running for anyone.
+        fits_when: A prototype, a library, or a tool that only its author runs.
+        costs: No record to look at when something goes wrong, and a later retrofit.
+        records:
+          - kind: non_goal
+            text: "No observability yet; revisit at the first incident or the first assessor"
+        excludes:                      # proposed (4.9): cannot hold with the other two
+          - {area: observability-needs, options: [general, audit]}
+
+  # ---------------------------------------------------------------- first_need, one, asks_value
+  - id: general-observability
+    title: Where general telemetry goes
+    asks: first_need
+    when: {area: observability-needs, options: [general]}
+    touches: [OpenTelemetry, OTLP, collector, Grafana, Prometheus, Loki, Tempo, tracing, exporter]
+    question: Where do logs, metrics and traces go?
+    options:
+      - id: otel-to-shared-instance
+        label: OpenTelemetry to a shared instance
+        recommended: true
+        mentions: [shared instance, OTLP endpoint]
+        asks_value: The instance's OTLP endpoint, as configuration (for example "the organisation's collector")
+        why: Telemetry goes to the instance the team already watches.
+        fits_when: An organisation runs a shared observability instance and this service is one of many.
+        costs: An OTLP exporter in the service, and that instance's retention and access rules.
+        records:
+          - kind: constraint
+            text: "Telemetry leaves the service over OTLP to {value}"
+            why: "One place to look during an incident, already run and backed up by someone"
+          - kind: nfr
+            text: "Telemetry export never blocks or slows a request by more than 1 ms at p99"
+            iso25010: ["Performance Efficiency: Time Behaviour"]
+            measure: "p99 request overhead with the exporter on, under 1 ms; telemetry::bench::export_overhead"   # proposed
+        adds:
+          tasks: ["Add the OTLP exporter with the endpoint read from configuration, never from code"]
+          tests: ["the service starts and serves when the OTLP endpoint is unreachable"]
+          gate: null
+      - id: otel-own-stack
+        label: OpenTelemetry to the project's own stack
+        mentions: [own collector, self-hosted Grafana]
+        detect:
+          - {file: compose.yaml, contains: "grafana"}
+          - "deploy/observability/"
+        why: The project runs its own collector and store beside the service.
+        fits_when: No shared instance exists, or the data must stay isolated.
+        costs: Operating, upgrading and backing up the stack yourself.
+        records:
+          - kind: constraint
+            text: "The project runs its own OpenTelemetry collector and stores, deployed with the service"
+        adds:
+          tasks: ["Deploy the collector and stores with the service, with their own retention settings"]
+          tests: ["the collector receives a trace from the service in the integration environment"]
+      - id: logs-only
+        label: Structured logs only
+        mentions: [logs only, stdout logs]
+        why: Structured logs to standard output, collected by the platform, and nothing else.
+        fits_when: A small service with low traffic and one team.
+        costs: No metrics or traces when latency or a chain of calls has to be explained.
+        records:
+          - kind: constraint
+            text: "The service writes structured logs to standard output and nothing else"
+
+  # ---------------------------------------------------------------- first_need, one, requirements and checks
+  - id: audit-trail
+    title: The audit trail
+    asks: first_need
+    when: {area: observability-needs, options: [audit]}
+    touches: [audit, who did what, append-only, tamper, retention, compliance, evidence, WORM]
+    question: Where do audit events go, and how long are they kept?
+    options:
+      - id: separate-append-only-sink
+        label: A separate, append-only audit sink
+        recommended: true
+        mentions: [append-only, WORM, object lock, audit sink]
+        detect:
+          - {fact: data, any: [object-store]}
+        asks_value: The sink and its retention, for example "object storage with object lock, 7 years"
+        why: Audit events cannot be edited, and are not lost when the general logs roll over.
+        fits_when: An assessor, a regulator or money is involved, or accounts can be changed.
+        costs: A second sink to run, an access rule for the audit role, and a retention rule.
+        records:
+          - kind: constraint
+            text: "Audit events go to {value}, append-only, readable by the audit role only"
+            why: "An audit trail is only evidence if nobody it records can change it"
+          - kind: nfr
+            text: "An audit event is never sampled, edited or dropped"
+            iso25010: [Security, Reliability]
+            measure: "zero audit events lost across a restore rehearsal; audit::tests::events_survive_a_restore"
+        adds:
+          tasks: ["Write the audit event schema and the client that writes to the sink before the request answers"]
+          gate: docs_updated           # a readiness check: the audit doc must change with the item
+          tests: ["a changed account leaves exactly one audit event in the sink"]
+          requirements:                # proposed (4.5.1)
+            - id: audit-event-before-answer
+              kind: functional
+              text: "WHEN a request changes account data, THE SYSTEM SHALL write its audit event to {value} before it answers"
+              test: {kind: integration, describe: "a changed account leaves one audit event in the sink before the response is sent"}
+            - id: audit-retention
+              kind: nfr
+              text: "THE SYSTEM SHALL keep every audit event for the stated retention"
+              iso25010: [Security]
+              scenario:
+                stimulus: an assessor asks for an event recorded a year ago
+                environment: production, after a restore from backup
+                response: the event is returned unchanged
+                measure: "100 % of a sample of 50 events present and unchanged; audit::tests::retention_sample"
+              test: {kind: integration, describe: "a sample of old events is returned unchanged after a restore"}
+          checks:                      # proposed (5.3)
+            - id: audit-doc-written
+              at: {stage_role: integrate}
+              kind: doc
+              path: "design/components/audit-trail.md"
+              message: "The audit trail has no component doc on the board."
+              fix: "Write design/components/audit-trail.md: the sink, the retention, who can read it (B-{entry})."
+            - id: audit-tests-green
+              at: {release_stage: candidate}
+              kind: test_result
+              template: audit-event-before-answer
+              message: "The audit-event requirement has no green test at this commit."
+              fix: "Run the integration test that proves audit events are written before the answer, and record it."
+            - id: audit-writes-through-one-client
+              at: {release_stage: candidate}
+              kind: katalogr_view
+              query: 'callers "audit::sink::write" --level module'
+              expect: {max_nodes: 1}
+              unknown: allow
+              message: "More than one module writes to the audit sink directly."
+              fix: "Route every audit write through the audit client, so the schema and the ordering hold (B-{entry})."
+      - id: tagged-in-general-logs
+        label: Audit events tagged in the general logs
+        mentions: [audit tag, tagged audit events]
+        asks_value: The retention of the general logs, for example "90 days"
+        why: Audit events travel in the general logs with an `audit` tag; one pipeline, cheaper.
+        fits_when: No external assessor, and a retention of weeks rather than years is enough.
+        costs: The trail is only as trustworthy as the logs' retention and access rules.
+        records:
+          - kind: constraint
+            text: "Audit events are tagged `audit` in the general logs, kept {value}"
+          - kind: practice
+            text: "A log pipeline change names what it does to events tagged `audit`"
+
+  # ---------------------------------------------------------------- first_need, many, release gate, several checks
+  - id: dashboards
+    title: Dashboards provisioned with each release
+    asks: first_need
+    select: many
+    when: {area: observability-needs, options: [general, audit]}
+    touches: [dashboard, panel, Grafana, Kibana, SLO, golden signals, "dashboards/", provisioned]
+    question: Which dashboards does each release provision?
+    options:
+      - id: service-health
+        label: Service health (latency, traffic, errors, saturation)
+        recommended: true              # several recommended in a many area: proposed (4.8)
+        mentions: [golden signals, service health]
+        detect: ["dashboards/service-health.json"]
+        why: The four golden signals per service, the first thing anyone looks at in an incident.
+        fits_when: Any service that others depend on.
+        costs: One dashboard definition, kept and reviewed with the code.
+        records:
+          - kind: practice
+            text: "The {label} dashboard is provisioned as code with the release, and the release notes link it"
+        adds:
+          tasks: ["Provision the chosen dashboards as code and apply them in the release pipeline's publish stage"]
+          tests: ["the release pipeline applies every dashboard definition and fails on an invalid one"]
+          release_gate: {stage: main, gate: dashboards-provisioned}
+          checks:
+            - id: dashboards-in-repo
+              at: {release_stage: candidate}
+              kind: repo_file
+              path: "dashboards/"
+              message: "The release has no dashboard definitions in the repository."
+              fix: "Add the chosen dashboards under dashboards/ as versioned definitions (B-{entry})."
+            - id: observability-row-sourced
+              at: {release_stage: candidate}
+              kind: catalog_row
+              row: observability
+              message: "The content catalog's observability row has no source."
+              fix: "Write the observability doc the catalog names, or mark the row not applicable with a reason."
+      - id: release-view
+        label: Release view (deployments and error rate by version)
+        recommended: true
+        mentions: [release view, by version, deployment markers]
+        why: Shows what each release changed in behaviour, which is how a bad release is caught early.
+        fits_when: Anything released more than once.
+        costs: A version label on every telemetry stream.
+        records:
+          - kind: practice
+            text: "Every telemetry stream carries the release version"
+          - kind: practice
+            text: "The {label} dashboard is provisioned as code with the release, and the release notes link it"
+        adds:
+          release_gate: {stage: main, gate: dashboards-provisioned}
+      - id: audit-review
+        label: Audit review (who did what, access, anomalies)
+        mentions: [audit review, access review]
+        why: An auditor's view over the audit trail, without access to the raw sink.
+        fits_when: The audit need was stated and someone reviews access regularly.
+        costs: A dashboard over the audit sink, with its own access rule.
+        records:
+          - kind: practice
+            text: "The audit review dashboard reads the audit sink through the audit role only"
+        adds:
+          release_gate: {stage: main, gate: dashboards-provisioned}
+          checks:
+            - id: audit-area-answered
+              at: {release_stage: candidate}
+              kind: baseline
+              area: audit-trail
+              state: in_force
+              message: "The audit review dashboard is chosen, but the audit trail's answer is not in force."
+              fix: "Answer and accept the audit-trail area, or drop the audit review dashboard by revision."
+        excludes:                      # proposed (4.9)
+          - {area: observability-needs, options: [none-yet]}
+      - id: none-yet
+        label: No dashboards yet
+        why: Dashboards are left for later; the telemetry is there to query by hand.
+        fits_when: Before the first user, or for a short-lived service.
+        costs: Every incident starts with writing queries instead of reading a page.
+        records:
+          - kind: non_goal
+            text: "No dashboards are provisioned yet"
+        adds:
+          checks:
+            - id: no-dashboards-for-a-server
+              at: {release_stage: main}
+              kind: fact
+              fact: production
+              none: [kubernetes]
+              message: "The product runs on Kubernetes with no dashboards provisioned."
+              fix: "Choose at least the service health dashboard by revision, or record why none is needed."

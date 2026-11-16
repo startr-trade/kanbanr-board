@@ -44,7 +44,8 @@ definition:
     tests:
     - name: test_guides.ProcessTests.every_with_claude_guide_says_a_granted_delegation_waits_for_the_mode
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 000750f
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL name each guide test with its module, in the form the runner prints (test_guides.ProcessTests.<method>), so that a captured run records it (decided by the person, 16 Nov 2026, B-41)
@@ -109,4 +110,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T11:07:11.493688036Z
-updated_at: 2026-11-16T20:20:13.68908895Z
+updated_at: 2026-11-16T20:20:38.832137464Z

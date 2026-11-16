@@ -76,7 +76,8 @@ definition:
     tests:
     - name: systembaseline::tests::acceptance_pins_each_source_and_is_refused_while_a_row_has_none
       kind: unit
-      state: planned
+      state: green
+      checked_rev: b3c1010223bfd0f00a99a1998e6a7415fe3acba9
     - name: system_baseline::accepting_the_system_baseline_on_the_monitor_records_the_person_and_the_pins
       kind: integration
       state: planned
@@ -322,4 +323,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243367992Z
-updated_at: 2026-11-16T21:22:22.500939267Z
+updated_at: 2026-11-16T21:22:23.231598311Z

@@ -179,10 +179,17 @@ definition:
     scenario:
       stimulus: a repository doc read with a path outside the repository, at a commit the repository lacks, or while git refuses
       environment: the monitor or CLI started in the project folder, with branches and a working tree that may be dirty
-      response: an error naming the path, the position and git's reason; no branch moves, no file changes, no checkout
+      response: an error naming the path, the position and the reason (git's reason, or, for a commit the repository lacks, that the position is unavailable, naming the commit and the position it has); no branch moves, no file changes, no checkout
       measure: "zero: the tests compare `git for-each-ref` output and `git status --porcelain` before and after each failing read (repodocs::tests::a_failed_read_changes_nothing_and_names_the_reason)"
     tests:
     - name: repodocs::tests::a_failed_read_changes_nothing_and_names_the_reason
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: functional
+    text: "WHERE the monitor offers the position picker, THE SYSTEM SHALL show it in the Docs page header as a select in the style of the UI kit's tabs, and on no other page (the person's choice, 16 Nov 2026: the Docs page is where a reader chooses what to read, and one place keeps the pages calm)"
+    tests:
+    - name: web::position_picker_sits_in_the_docs_page_header_as_a_select
       kind: unit
       state: planned
   approval:
@@ -249,4 +256,4 @@ definition:
   - design/overview.md
   - design/data-flow.md
 created_at: 2026-11-03T14:27:48.243319086Z
-updated_at: 2026-11-15T02:46:12.65642275Z
+updated_at: 2026-11-16T18:30:13.938230415Z

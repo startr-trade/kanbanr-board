@@ -16,5 +16,151 @@ depends_on:
 - DEF-081
 - FTR-046
 todo_lists: []
+definition:
+  statement: A Project Overview as each project's landing page, led by what needs the person and what is happening now, with a Needs-you badge and drawer on every page, for the person and anyone they show the board to, so that one screen says what to decide, where the work stands and how much the board holds, every number leading to its list
+  goals:
+  - G-1
+  - G-3
+  - G-4
+  - G-5
+  zachman:
+    what: Attention lines (review groups, releases at a stage, red tests, doctor errors, retros due, git doctor, drift), the running sprint, the release in flight as stages, milestone progress, counts of items, requirements, tests, coverage, flow, defects, architecture and records, goals with done/open and proven, recent decisions and ADRs, and activity in words; an Items list filtered by any of those
+    how: Core derives /attention, /overview and /items in one read each from the board (memoised and warmed in the daemon); the monitor draws them with the shared components at /p/{p}; the shell's badge reads /attention; the empty states offer an 'Ask Claude to…' sentence
+    where: kanbanr-core attention.rs, overview.rs, items.rs (new), report.rs, activity.rs, dispatch.rs, openapi.rs; kanbanr-server background.rs, routes.rs; web/src/pages/OverviewPage.tsx and ItemsPage.tsx (new), components/NeedsYou.tsx, homeTarget.ts (new), HomePage.tsx, nav.ts, main.tsx
+    when: On opening a project, and on every page through the badge; live as the board changes
+    who: The person, who decides; a reviewer or someone the person recommends kanbanr to, reading a hosted board
+    why: "The UI audit (16 Nov 2026): nothing says what needs the person, 12 of 43 kinds of data have no page, and the project report no page reads; the person wants to decide and plan from the pages and be convinced enough to recommend kanbanr"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: "THE SYSTEM SHALL list what is waiting for the person, by kind: each review group with its count, each release at a stage, red tests, doctor errors, retros due and git-doctor findings, each with a link to the exact page and group, or an 'Ask Claude to…' sentence where no page shows it"
+    tests:
+    - name: attention::tests::lines_cover_every_waiting_kind_with_counts_and_links
+      kind: unit
+      state: planned
+    - name: attention::tests::an_empty_board_needs_nothing
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL count in the Needs-you badge only the decisions that are the person's (review groups and releases at a stage), and SHALL give each review group the same count the Review page shows for it
+    tests:
+    - name: attention::tests::the_badge_counts_only_the_persons_decisions
+      kind: unit
+      state: planned
+    - name: monitor_reads::attention_counts_match_the_review_groups
+      kind: integration
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN any project page is shown, THE monitor SHALL show the Needs-you badge with its count, and WHEN the badge is pressed it SHALL open a drawer that lists the waiting lines by section, each leading to its page or offering its sentence
+    tests:
+    - name: web::check_needs_you_badge_and_drawer
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: "WHEN a project is opened, THE monitor SHALL land on its Overview, showing in order: Needs you, Now, what the board holds, Goals, Recent decisions and ADRs, and Activity; and the Board SHALL move to its own path"
+    tests:
+    - name: web::check_project_root_is_the_overview_and_the_board_moved
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: THE SYSTEM SHALL show as Now the running sprint with its days left and done against committed, each release at a stage as a stage stepper with who and when, and each milestone in progress with its done and total
+    tests:
+    - name: overview::tests::now_shows_the_running_sprint_the_release_in_flight_and_open_milestones
+      kind: unit
+      state: planned
+    - name: overview::tests::with_no_sprint_or_release_now_is_empty_not_an_error
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: "THE SYSTEM SHALL count what the board holds: items by kind as recorded (no kind mapped onto another) with untyped apart, requirements by EARS kind and pattern with ISO 25010 tags, tests by state and kind, requirement coverage and stale evidence, cycle time and rework, defects and escapes, ADRs by status, design and component docs, retros, release notes, lessons and releases, by the same rules as the project report"
+    tests:
+    - name: overview::tests::the_board_holds_counts_match_the_report
+      kind: unit
+      state: planned
+    - name: overview::tests::items_by_kind_count_untyped_apart
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: THE SYSTEM SHALL list each charter goal with the items serving it done and open, and their requirements proven of total
+    tests:
+    - name: overview::tests::goals_count_items_done_open_and_requirements_proven
+      kind: unit
+      state: planned
+  - id: R-8
+    kind: functional
+    text: THE SYSTEM SHALL list the most recent ADRs, verdicts and release stages as a timeline in words, newest first, and the most recent activity in words naming the item and what happened
+    tests:
+    - name: overview::tests::recent_lists_adrs_verdicts_and_releases_newest_first_in_words
+      kind: unit
+      state: planned
+    - name: activity::tests::a_message_reads_as_the_item_and_what_happened
+      kind: unit
+      state: planned
+  - id: R-9
+    kind: functional
+    text: WHEN the person follows a number on the Overview, THE monitor SHALL open the list behind it, and THE SYSTEM SHALL list items filtered by kind, status, milestone, goal, sprint, release and evidence state by the report's rules
+    tests:
+    - name: web::check_overview_numbers_all_link
+      kind: unit
+      state: planned
+    - name: items::tests::filters_by_kind_status_goal_and_evidence
+      kind: unit
+      state: planned
+    - name: items::tests::evidence_uses_the_reports_rule
+      kind: unit
+      state: planned
+    - name: web::check_items_page_reads_its_filters_from_the_url
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: functional
+    text: WHILE a section of the Overview has nothing to show, THE monitor SHALL say so and offer an 'Ask Claude to…' sentence the person can copy, and WHILE it is loading it SHALL say loading, never empty
+    tests:
+    - name: web::check_overview_empty_states_ask_claude
+      kind: unit
+      state: planned
+  - id: R-11
+    kind: nfr
+    text: WHERE the monitor serves this board, THE SYSTEM SHALL answer the overview and attention reads in under 50 ms once warmed, and the Overview SHALL show Needs you and Now within 300 ms of opening
+    iso25010:
+    - Performance efficiency
+    scenario:
+      stimulus: Opening /p/kanbanr cold, after the daemon's background pass
+      environment: A temporary copy of this board and its code repository, release binary, headless Chromium, localhost
+      response: Both reads come from the memo; the page draws from them
+      measure: "p95 of 5 samples: /overview and /attention < 50 ms, first draw of Needs you < 300 ms; bodies ≤ 20 KB gzip together, asserted by monitor_reads::overview_and_attention_stay_small"
+    tests:
+    - name: monitor_reads::overview_and_attention_stay_small
+      kind: integration
+      state: planned
+    - name: "walkthrough: the Overview lists every waiting kind with Review's counts, shows the running sprint and release, and every tile opens its list, within budget"
+      kind: walkthrough
+      state: planned
+    - name: "manual: read cold, the Overview tells the person what needs them and where the work stands"
+      kind: manual
+      state: planned
+  - id: R-12
+    kind: functional
+    text: WHEN the monitor's home page is opened and it serves exactly one project on one board, THE monitor SHALL open that project's Overview instead of the project list
+    tests:
+    - name: web::check_home_redirects_to_the_only_project
+      kind: unit
+      state: planned
+  - id: R-13
+    kind: functional
+    text: WHERE a number on the Overview has no list page (cycle time, rework), THE monitor SHALL show it without a link and offer the sentence 'Ask Claude for the flow report.' to copy
+    tests:
+    - name: web::check_flow_tiles_offer_the_flow_report_sentence
+      kind: unit
+      state: planned
+  affects_docs:
+  - design/components/monitor.md
+  - design/data-flow.md
 created_at: 2026-11-16T08:08:08.127420259Z
-updated_at: 2026-11-16T08:08:44.77655479Z
+updated_at: 2026-11-16T18:30:44.703770628Z

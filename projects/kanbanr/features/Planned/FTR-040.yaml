@@ -33,6 +33,9 @@ todo_lists:
   - key: T5
     text: "T5: Regenerate docs/guide/reference/openapi.json, and add /boards to the contract test's request list (api/crates/kanbanr-server/tests/contract.rs requests). server::contract_matches_openapi must pass (R-8). [haiku] Depen…"
     state: NotStarted
+  - key: T6
+    text: "T6: web/src/boards.ts (new), web/src/api.ts, web/src/types.ts, web/src/pages/HomePage.tsx, web/src/pages/FeaturePage.tsx and web/src/pages/PortfolioPage.tsx, as specified, in the look the person chose: a level-2 heading p…"
+    state: NotStarted
   created_at: 2026-11-16T18:30:27.275882439Z
 definition:
   statement: One read-only kanbanr server over a list of boards, for collaborators and reviewers who read several projects' boards whose writers differ, so that they read every board at one address, each project from its own board and history, without the boards depending on each other
@@ -174,4 +177,4 @@ definition:
   - design/overview.md
   - decisions/0007-a-data-folder-is-the-sharing-boundary.md
 created_at: 2026-11-16T05:53:06.779654382Z
-updated_at: 2026-11-16T18:30:28.660508744Z
+updated_at: 2026-11-16T18:30:28.916726077Z

@@ -1,0 +1,22 @@
+id: 20261116T124534Z-text-check
+kind: text-check
+subject:
+  item: FTR-037
+  target: item:DEF-057
+fields:
+  outcome: confirmed
+  why: Its one FTR-037 claim, that the TOGAF runbook step closing the DOC-001 finding is FTR-037's scope, is a dated decision; runbooks stay FTR-037's
+  covers:
+    text_changed_at: 2026-11-15T20:44:43+05:30
+    commits:
+    - 255d1a34f90e41329abe9464008dc41630dd2f3f
+    - 17dad643f7acff02e00bc2df992e6fea212fe5ab
+sources:
+- label: The Releases page can't promote a release to candidate again
+  url: item:DEF-057
+- label: FTR-037 change
+  url: commit:17dad643f7acff02e00bc2df992e6fea212fe5ab
+by: Claude
+origin: conversation
+at: 2026-11-16T12:45:34.116584952Z
+rev: 17dad643f7acff02e00bc2df992e6fea212fe5ab

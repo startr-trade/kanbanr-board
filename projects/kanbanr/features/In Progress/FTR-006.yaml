@@ -117,7 +117,8 @@ definition:
     tests:
     - name: systembaseline::tests::state_is_derived_and_names_the_changed_rows
       kind: unit
-      state: planned
+      state: green
+      checked_rev: b3c1010223bfd0f00a99a1998e6a7415fe3acba9
     - name: tests::the_system_baseline_route_answers_with_the_same_state_as_the_command
       kind: unit
       state: planned
@@ -323,4 +324,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243367992Z
-updated_at: 2026-11-16T21:22:23.231598311Z
+updated_at: 2026-11-16T21:22:23.926531346Z

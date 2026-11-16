@@ -31,8 +31,8 @@ todo_lists:
     changed_at: 2026-11-16T19:57:41.653541723Z
   - key: T4
     text: "T3: .github/workflows/ci.yml: the rust job's install step, Test step, JUnit check step, upload step and build-stamp step; the workflows job's step \"The pipeline follows the shared Rust CI practices\". Makefile test, itest,…"
-    state: InProgress
-    changed_at: 2026-11-16T20:13:32.031814151Z
+    state: Completed
+    changed_at: 2026-11-16T20:15:51.490031136Z
   - key: T5
     text: "T4: api/crates/kanbanr-core/src/project.rs tests: every_test_process_runs_inside_the_board_fence asserts std::env::var(\"KANBANR_BOARD_FENCE\").as_deref() == Ok(\"temp\") (R-7). Depends on —."
     state: Completed
@@ -235,4 +235,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:14:49.460413492Z
-updated_at: 2026-11-16T20:15:50.759373205Z
+updated_at: 2026-11-16T20:15:51.490031136Z

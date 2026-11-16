@@ -39,6 +39,9 @@ todo_lists:
   - key: T7
     text: "T7: api/crates/kanbanr-cli/src/mergequeue.rs (new: add, list, remove, run as in Algorithms), main.rs (BuildCmd::Queue). Tests local_mode::the_merge_queue_integrates_branches_one_at_a_time_on_the_last, local_mode::the_merg…"
     state: NotStarted
+  - key: T8
+    text: "T8: buildrun.rs (bench), main.rs (BuildCmd::Bench); test local_mode::build_bench_records_before_and_after_rows_for_each_scenario (R-9). Then run kanbanr build bench once on the repository (one heavy job, nothing else buil…"
+    state: NotStarted
   created_at: 2026-11-16T18:40:48.595888036Z
 definition:
   statement: Build co-ordination owned by kanbanr on one machine — build slots with a priority queue, a project-sized compiler cache shared by every worktree, an optional faster linker, a content-keyed cache of the built monitor, checks chosen by what a change touches, and a merge queue that integrates one checked branch at a time — for Claude running several build agents and the person whose machine they share, so that parallel agents spend their time building the work rather than waiting on cold builds, full suites and broken lines
@@ -174,4 +177,4 @@ definition:
   - design/data-flow.md
   - design/overview.md
 created_at: 2026-11-16T18:15:22.775171094Z
-updated_at: 2026-11-16T18:40:51.743939543Z
+updated_at: 2026-11-16T18:40:52.263733394Z

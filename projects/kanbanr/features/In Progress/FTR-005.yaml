@@ -67,7 +67,8 @@ definition:
     tests:
     - name: facts::tests::a_facts_record_round_trips_and_refuses_unknown_values
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: local_mode::facts_set_and_show_round_trip
       kind: integration
       state: planned
@@ -77,7 +78,8 @@ definition:
     tests:
     - name: facts::tests::the_same_answers_give_the_same_rev
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
   - id: R-3
     kind: functional
     text: WHEN kanbanr where --json runs in a folder that is not yet tracked, THE SYSTEM SHALL read the facts record the folder's manifests suggest as suggested_facts and SHALL list the facts record among ask_the_user, after the charter question
@@ -323,4 +325,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243344775Z
-updated_at: 2026-11-16T19:36:05.530027974Z
+updated_at: 2026-11-16T19:51:15.382215616Z

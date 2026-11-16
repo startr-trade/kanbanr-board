@@ -1,0 +1,21 @@
+id: 20261116T114540Z-text-check
+kind: text-check
+subject:
+  item: DEF-084
+  target: item:FTR-037
+fields:
+  outcome: confirmed
+  why: The skill still treats a walkthrough test as automated evidence proved by kanbanr walkthrough run; FTR-037 does not depend on the new sentence
+  covers:
+    text_changed_at: 2026-11-16T16:38:40+05:30
+    commits:
+    - 75c71f3320d51fe00310cf56fe19db2aec2d4294
+sources:
+- label: "Walkthroughs that run themselves: the guide's runs driven headlessly, decisions taken on the scratch board by a scripted person, every question and board claim captured"
+  url: item:FTR-037
+- label: DEF-084 change
+  url: commit:75c71f3320d51fe00310cf56fe19db2aec2d4294
+by: Claude
+origin: conversation
+at: 2026-11-16T11:45:40.426611016Z
+rev: 75c71f3320d51fe00310cf56fe19db2aec2d4294

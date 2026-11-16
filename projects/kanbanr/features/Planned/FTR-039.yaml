@@ -16,7 +16,10 @@ depends_on: []
 todo_lists:
 - code: TL-001
   description: Build (from the Design's implementation tasks)
-  tasks: []
+  tasks:
+  - key: T1
+    text: "T1: api/crates/kanbanr-core/src/judgement.rs (new; pub mod judgement; in lib.rs): PREFIX, OBSERVABLE, JUDGED, is_judgement, Finding with message, assess, findings and check_write, exactly as in \"Public signatures\". Tests…"
+    state: NotStarted
   created_at: 2026-11-16T18:30:24.570417977Z
 definition:
   statement: A rule kanbanr enforces that a manual test is a judgement test (at most one per item, saying what only a person can judge, never holding an item back, asked at the release's cut), and a tests-only mark on a lapsed approval so a change to tests alone is confirmed as such, for the person whose attention is the scarcest step in the loop, so that man-in-the-loop never becomes the bottleneck and every item still records how it is verified and who agreed
@@ -110,4 +113,4 @@ definition:
   - design/data-model.md
   - notes/feature-definition-method.md
 created_at: 2026-11-15T17:43:08.799193711Z
-updated_at: 2026-11-16T18:30:24.570420331Z
+updated_at: 2026-11-16T18:30:24.8177619Z

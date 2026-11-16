@@ -119,9 +119,9 @@ definition:
       kind: unit
       state: green
   approval:
-    by: Venkatraman B
-    at: 2026-11-15T02:46:45.698854547Z
-    rev: f5c7802eb1bea383
+    by: Claude
+    at: 2026-11-16T18:34:32.209768889Z
+    rev: f3a02e2051ce85b1
     parts:
       goals/G-0: ca57efb09b834c03
       goals/G-5: ca61e5b09b8b8f8a
@@ -129,8 +129,8 @@ definition:
       requirements/R-1/tests/test_docs_layout.TestLayout.test_book_source_is_docs_guide: 182e7d94bed63d78
       requirements/R-1/tests/test_docs_layout.TestLayout.test_summary_paths_match_the_pre_rename_summary: 57e3388d8c268eee
       requirements/R-2: 96641e41664d320a
-      "requirements/R-2/tests/contract::contract_matches_openapi": c735b8442828b064
       "requirements/R-2/tests/diagrams::tests::the_books_diagrams_pass_the_lint": 2d5d9939ffeb82c9
+      "requirements/R-2/tests/server::contract_matches_openapi": 9b9c44a5b2234c1d
       requirements/R-2/tests/test_docs_layout.TestLayout.test_no_live_reference_to_docs_src_remains: e1ab073f6899f40c
       requirements/R-3: 58f75da9c5c53822
       "requirements/R-3/tests/releaseprep::tests::resolve_on_branch_prefers_todays_path_then_the_newest_earlier_one": deef0cca7cb4a239
@@ -146,12 +146,13 @@ definition:
       requirements/R-5/tests/test_docs_layout.TestLayout.test_docs_system_exists_and_is_not_in_the_book: a0dea942e85eb5a8
       statement: 8b0c809f103ed67a
       zachman/how: cfb3ed16120589e7
-      zachman/what: 284539a1ccf0116b
+      zachman/what: 9043f12100b5d5d5
       zachman/when: e238a1e00a9a28df
-      zachman/where: 8ec514486df2216a
+      zachman/where: 236b4996093d6ccf
       zachman/who: 8e68cb1de338e283
       zachman/why: 935ab0163b0a369e
-    origin: monitor
+    origin: delegated
+    delegation: DLG-001
   approvals:
   - at: 2026-11-15T02:46:45.698854547Z
     by: Venkatraman B
@@ -159,7 +160,14 @@ definition:
     rev: f5c7802eb1bea383
     status: Planned
     origin: monitor
+  - at: 2026-11-16T18:34:32.209768889Z
+    by: Claude
+    verdict: approved
+    rev: f3a02e2051ce85b1
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/overview.md
 created_at: 2026-11-03T14:27:48.243298163Z
-updated_at: 2026-11-16T18:31:54.779106144Z
+updated_at: 2026-11-16T18:34:32.209768889Z

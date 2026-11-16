@@ -27,8 +27,8 @@ todo_lists:
     changed_at: 2026-11-16T20:52:09.596939582Z
   - key: T3
     text: "T3: adr.rs: create calls canonicalise_adr(&mut adr, true)?; parse calls canonicalise_adr(&mut adr, false) before returning. Tests adr::tests::adr_new_writes_one_spelling_and_refuses_an_unknown_value (R-3) and adr::tests::…"
-    state: InProgress
-    changed_at: 2026-11-16T20:52:10.509877518Z
+    state: Completed
+    changed_at: 2026-11-16T20:58:37.65097488Z
   - key: T4
     text: "T4: doctor.rs:465-485: measured and served through vocab::iso. Test doctor::tests::a_quality_spelled_two_ways_counts_as_one (R-5), seen red at main first. New function fn unknown_zachman_columns(adrs: &[Adr]) -> Vec<Strin…"
     state: NotStarted
@@ -200,4 +200,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:10.320667042Z
-updated_at: 2026-11-16T20:58:36.869275532Z
+updated_at: 2026-11-16T20:58:37.65097488Z

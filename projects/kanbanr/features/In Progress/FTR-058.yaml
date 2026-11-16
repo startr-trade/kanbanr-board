@@ -82,7 +82,7 @@ definition:
     - name: evidence::tests::vitest_and_playwright_lines_keep_their_durations
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: 10bc865
   - id: R-3
     kind: functional
     text: WHEN cargo test prints a Running tests/<file>.rs header, THE SYSTEM SHALL read the bare test names that follow as <file>::name until the next Running header, so an integration test has one board name under either runner
@@ -318,4 +318,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:15:32.527469757Z
-updated_at: 2026-11-16T20:05:52.277883082Z
+updated_at: 2026-11-16T20:05:53.705531014Z

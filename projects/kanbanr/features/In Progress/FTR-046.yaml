@@ -80,7 +80,8 @@ definition:
     tests:
     - name: web::check_accordion_body_renders_only_when_open
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 9b78cbb75402eb0e6d318b04d2fe497d8eea98ad
     - name: web::check_accordion_header_is_a_heading_with_aria_expanded
       kind: unit
       state: planned
@@ -324,4 +325,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.035079768Z
-updated_at: 2026-11-16T23:48:40.586396246Z
+updated_at: 2026-11-16T23:54:31.692306043Z

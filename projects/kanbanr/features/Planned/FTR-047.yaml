@@ -23,6 +23,9 @@ todo_lists:
   - key: T2
     text: "T2: web/src/App.tsx: replace nav.tabs and ProjectTab with the NAV-driven <nav class=\"nav\">: area items, menus, the mobile toggle, the here label, and the global nav moved inside for mobile ordering. Use useReducer(navRedu…"
     state: NotStarted
+  - key: T3
+    text: "T3: web/scripts/check-affordance.mjs: shellLinks also reads nav.ts. Collect each NAV entry's path as the destination, plus the remaining literal Link/NavLinks in App.tsx, so the FEAT-083 duplicate rule keeps covering the…"
+    state: NotStarted
   created_at: 2026-11-16T18:30:43.329034746Z
 definition:
   statement: The monitor's project pages grouped into named areas in one navigation that collapses into a menu on a narrow screen, for the person on a desktop or a phone, so that every page can be found and reached at any width
@@ -114,4 +117,4 @@ definition:
   affects_docs:
   - design/components/monitor.md
 created_at: 2026-11-16T08:08:07.758615243Z
-updated_at: 2026-11-16T18:30:43.820632868Z
+updated_at: 2026-11-16T18:30:44.057821477Z

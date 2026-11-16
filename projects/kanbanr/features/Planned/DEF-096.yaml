@@ -105,8 +105,37 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:33:33.844005508Z
+    rev: f853c1203457187e
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 6955ededa9d1bfab
+      "requirements/R-1/tests/gitdrift::tests::a_finished_items_branch_held_only_by_its_own_scope_is_listed": cd17802449cb7128
+      "requirements/R-1/tests/local_mode::git_tidy_names_the_scope_left_on_a_finished_item": 13da1580ae390cb4
+      requirements/R-2: 75e8c61b482f49d1
+      "requirements/R-2/tests/gitdrift::tests::a_live_scope_on_unfinished_work_still_holds_its_branch": a2ae14cc96408d10
+      requirements/R-3: b633205fa36da1b9
+      "requirements/R-3/tests/gitdrift::tests::an_item_branch_merged_through_a_release_is_listed": 2a7d93884db6b8c7
+      requirements/R-4: e93a308699c77da5
+      "requirements/R-4/tests/local_mode::git_tidy_names_the_scope_left_on_a_finished_item": 13da1580ae390cb4
+      statement: f6fafb26f079fbf2
+      zachman/how: 1b235fecd49d903f
+      zachman/what: 9cc9e7effe18d290
+      zachman/when: 97559932696a0132
+      zachman/where: d055e709637d9fb1
+      zachman/who: eed64c2be7a7a65c
+      zachman/why: 6fbb5869583e66fb
+    spec_rev: bd3ad1f4b6bbfa84
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
 defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T17:15:54.87880067Z
-updated_at: 2026-11-16T18:33:33.025339094Z
+updated_at: 2026-11-16T18:33:33.844005508Z

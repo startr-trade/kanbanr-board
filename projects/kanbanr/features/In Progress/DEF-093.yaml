@@ -68,7 +68,8 @@ definition:
     tests:
     - name: local_mode::the_session_summary_of_a_400_item_board_stays_under_budget
       kind: integration
-      state: red
+      state: green
+      checked_rev: 8f026ed
     - name: recover::tests::sections_are_dropped_lowest_first_to_fit_the_budget
       kind: unit
       state: green
@@ -190,4 +191,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:21:06.552318381Z
-updated_at: 2026-11-16T20:54:32.186033735Z
+updated_at: 2026-11-16T20:56:51.846580214Z

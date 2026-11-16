@@ -1,0 +1,34 @@
+pack: release-path-walkthrough
+fixture:
+  facts: {languages: [python], runtimes: [python], production: [container], parts: [api, web-ui], data: [none]}
+  packs: [core, observability]
+  answers:
+    - {area: project-kind, option: both}
+    - {area: runs-where, options: [containers]}
+    - {area: observability-needs, options: [general]}
+    - {area: general-observability, option: logs-only}
+    - {area: dashboards, options: [service-health]}
+cases:
+  - answers: answers/full-coverage.yaml
+    expect:
+      entries:
+        - {kind: practice, text: "Each release candidate is walked through by the first-release runbook before its sign-off"}
+        - {kind: constraint, text: "A walkthrough run stops at 40 USD, 180 minutes"}
+      adrs: 1
+      docs: ["walkthroughs/packs/release-path-walkthrough/first-release.md"]
+      manual_tests: 1
+  - answers: answers/library-none.yaml
+    expect:
+      entries: [{kind: non_goal, text: "No walkthrough runs before a release"}]
+      not_asked: [walkthrough-budget]
+  - answers: answers/first-release-budget-later.yaml
+    expect: {open_areas: [walkthrough-budget]}
+  - answers: answers/not-applicable-budget.yaml
+    expect: {not_applicable: [walkthrough-budget]}
+reach:
+  - case: answers/full-coverage.yaml
+    stage: candidate
+    with: {tests_green: [first-release-walked]}
+    refused_without: [first-release-walked-at-candidate]
+lint:
+  runbooks: [runbooks/first-release.md]     # kanbanr walkthrough lint must pass

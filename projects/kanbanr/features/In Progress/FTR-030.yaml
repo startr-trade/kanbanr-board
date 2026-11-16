@@ -230,7 +230,8 @@ definition:
       checked_rev: f782f5a
     - name: deploy/tests/test_serve_sh.py::test_a_folder_without_projects_is_refused
       kind: unit
-      state: planned
+      state: green
+      checked_rev: f782f5a
   - id: R-11
     kind: functional
     text: THE SYSTEM SHALL document, in a page "Hosting a read-only monitor", every module and compose setting, how fresh the board is, how to keep state and the credential safe, and how to add authentication at the ingress.
@@ -412,4 +413,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-16T22:29:24.449604025Z
+updated_at: 2026-11-16T22:29:25.162713303Z

@@ -23,6 +23,9 @@ todo_lists:
   - key: T2
     text: "T2: docdrift.rs names_in_diff: skip test paths. Test docdrift::tests::a_test_only_commit_names_nothing (R-3), written first and seen failing. All docdrift::tests green. Depends on T1. [haiku] Wave 2 (S3, merge 13, after D…"
     state: NotStarted
+  - key: T3
+    text: "T3: api/crates/kanbanr-core/src/coderepo.rs: changed_between. No test of its own: T4's tests cover both outcomes. Depends on —. [haiku] Wave 2 (S3, merge 13, after DEF-091 on the same slot); predecessor items: DEF-091 (do…"
+    state: NotStarted
   created_at: 2026-11-16T18:29:21.970475999Z
 definition:
   statement: A docs-folded sign-off and an item's text flags that lapse only when a later commit changes shipped code or a doc the item names, for the person who signs, so that a commit changing only tests never asks them to sign again
@@ -81,4 +84,4 @@ definition:
       kind: unit
       state: planned
 created_at: 2026-11-15T20:19:40.56415398Z
-updated_at: 2026-11-16T18:29:22.44589689Z
+updated_at: 2026-11-16T18:29:22.674279845Z

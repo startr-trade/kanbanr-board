@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/git.rs: HistoryReason, HistoryError (with Display and reason_text), reason_of, open_history, warn_once. file_history and file_versions return Result as specified. Tests git::tests::file_his…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T23:18:18.611342489Z
   - key: T2
     text: "T2: api/crates/kanbanr-core/src/releases.rs:notes_templates: the fallback with warn_once. Test releases::tests::notes_templates_fall_back_to_todays_when_the_history_cannot_be_read (R-3). Depends on T1."
     state: NotStarted
@@ -173,4 +174,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:04:10.215882358Z
-updated_at: 2026-11-16T23:17:31.852416718Z
+updated_at: 2026-11-16T23:18:18.611342489Z

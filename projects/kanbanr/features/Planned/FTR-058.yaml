@@ -35,6 +35,9 @@ todo_lists:
   - key: T6
     text: "T5: main.rs: capture_plan and run_capture with parse_timed_results; the --junit and --rev flags; the printed line; feature show durations; the check slowest line; report --tests [--top] with --json; the duration formatter…"
     state: NotStarted
+  - key: T7
+    text: "T6: dispatch.rs routes GET /projects/{p}/timings and GET /projects/{p}/timings/report; openapi.rs entries; regenerate docs/guide/reference/openapi.json (cargo run --locked -p kanbanr-core --features schema --example opena…"
+    state: NotStarted
   created_at: 2026-11-16T18:31:01.892088398Z
 definition:
   statement: Each tracked test's duration, kept from every run whose runner prints one as a file per run beside the results, and read back as each test's last time and a list of the slowest tests and those that slowed most since the last release, for the person and Claude planning and guarding the release gate, so that a slow or slowing proof is seen on the board instead of discarded
@@ -182,4 +185,4 @@ definition:
   - design/data-model.md
   - design/data-flow.md
 created_at: 2026-11-16T15:15:32.527469757Z
-updated_at: 2026-11-16T18:31:03.555241039Z
+updated_at: 2026-11-16T18:31:03.866626975Z

@@ -150,8 +150,8 @@ definition:
       state: green
   approval:
     by: Venkatraman B
-    at: 2026-11-15T02:46:51.505105171Z
-    rev: 439c7a8ab9e4bf02
+    at: 2026-11-16T02:27:06.040728667Z
+    rev: 5669367106bb23d6
     parts:
       goals/G-0: ca57efb09b834c03
       goals/G-6: ca6c57b09b94a5c5
@@ -162,8 +162,8 @@ definition:
       requirements/R-2/tests/test_pipeline_practices.Timeouts.test_every_job_has_a_timeout_and_compiling_jobs_get_sixty_minutes: 9146e3a8802d45cb
       requirements/R-3: 8a63ad9d590d72d8
       requirements/R-3/tests/test_pipeline_practices.Cache.test_rust_cache_saves_only_from_main_under_a_shared_key: f70b37ef0085ac57
-      requirements/R-4: 5588f93ae7e77611
-      "requirements/R-4/tests/evidence::tests::cargo_test_integration_and_unittest_output_are_read_as_the_boards_test_names": 52e0b3a9273ccec3
+      requirements/R-4: f8a9bfb313449db2
+      "requirements/R-4/tests/evidence::tests::cargo_test_integration_output_is_read_as_the_boards_test_names": 121590239faa17a8
       "requirements/R-4/tests/evidence::tests::nextest_output_is_read_as_the_boards_test_names": a98a492faa5bf2d5
       "requirements/R-4/tests/local_mode::capture_records_results_from_a_nextest_run": ceeda9320a91e997
       requirements/R-4/tests/test_pipeline_practices.Tests.test_ci_make_test_and_make_ci_run_the_one_test_script: efb2b876955a8277
@@ -198,5 +198,11 @@ definition:
     rev: 439c7a8ab9e4bf02
     status: Planned
     origin: monitor
+  - at: 2026-11-16T02:27:06.040728667Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 5669367106bb23d6
+    status: Planned
+    origin: monitor
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-15T20:19:08.377218972Z
+updated_at: 2026-11-16T02:27:06.040728667Z

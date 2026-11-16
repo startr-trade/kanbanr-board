@@ -159,7 +159,8 @@ definition:
     tests:
     - name: doctor::tests::doctor_reports_missing_facts_and_unsourced_rows
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 22add6e
   - id: R-10
     kind: functional
     text: WHEN the monitor shows a project with a catalog, THE SYSTEM SHALL show a Catalog page with the cells no row answers first, then the rows by level, each with its applicability, source and protections, and each source as a link to its doc or generator
@@ -336,4 +337,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243344775Z
-updated_at: 2026-11-16T20:16:05.807941521Z
+updated_at: 2026-11-16T20:23:51.369990823Z

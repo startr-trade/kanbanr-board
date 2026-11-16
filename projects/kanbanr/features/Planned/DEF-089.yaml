@@ -14,8 +14,88 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Walkthrough results that name the commit of the build the run tested, a refusal to prepare any when that commit is unknown or dirty unless one is named, and the check id beside each result, for the maintainer who confirms a run's batch on the Review page, so that the evidence they confirm is recorded against the code it proved and they can match each result to the run's report
+  goals:
+  - G-6
+  - G-2
+  - G-7
+  zachman:
+    what: the revision every result a walkthrough run puts on the target board carries (`checked_rev`), a `--rev` option, the build-commit rule, a `check` field on a prepared manual-test record, the Review page's batch and result text, and one batch prepared from several runs of one build (`kanbanr walkthrough prepare --batch`, `walkthrough run --no-batch`)
+    how: the run takes its revision from the binary under test (`KANBANR_GIT_SHA`, the commit its `--version` prints), refuses before the session starts when that is `unknown` or `-dirty` and no `--rev` is given, and writes the revision and the check marker into every prepared or recorded result
+    where: api/crates/kanbanr-cli/src/walkthrough/mod.rs (RunArgs, run, prepare_batch, checks_across, WalkthroughCmd::Prepare); kanbanr-core prepared.rs (the manual-test kind's fields); web/src/prepared.ts, components/PreparedPanel.tsx, pages/ReviewPage.tsx; web/scripts
+    when: at the start of every `kanbanr walkthrough run`, and when it puts its checks on the target board
+    who: the maintainer who confirms a run's batch; Claude, who runs the walkthrough and reports its checks by id
+    why: the v0.7.0 release walkthroughs ran the e6dd865 preview binary from a checkout at 21aa04a, and every prepared result said 'checked at 21aa04a', a commit holding none of the code the run proved (G-6); the Review page never showed the MT-n id the run log and Claude's report use
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a walkthrough run puts its checks on the target board, THE SYSTEM SHALL give every prepared manual-test record and every recorded walkthrough-kind result the revision of the build under test (the commit its version line names), or the commit `--rev` names, and never the HEAD of the checkout the run was started from
+    tests:
+    - name: walkthrough::tests::the_evidence_rev_is_the_builds_commit_or_the_named_one
+      kind: unit
+      state: red
+    - name: walkthrough::a_run_prepares_its_results_at_the_named_commit_not_the_checkout
+      kind: integration
+      state: red
+    - name: walkthrough::a_run_without_rev_uses_the_builds_commit_or_refuses
+      kind: integration
+      state: red
+    violates: FTR-037/R-5
+  - id: R-2
+    kind: functional
+    text: IF the build under test names no commit (`unknown`) or was built from a modified tree (`-dirty`), and no `--rev` is given, THEN THE SYSTEM SHALL refuse the run before the session starts, saying why and naming `--rev`, and SHALL put nothing on the target board
+    tests:
+    - name: walkthrough::tests::the_evidence_rev_is_the_builds_commit_or_the_named_one
+      kind: unit
+      state: red
+    - name: walkthrough::a_run_without_rev_uses_the_builds_commit_or_refuses
+      kind: integration
+      state: red
+  - id: R-3
+    kind: functional
+    text: WHEN a walkthrough run prepares a check's result, THE SYSTEM SHALL record the runbook's check id (`MT-n`) with it, and the Review page SHALL show that id with the result and list the batch's check ids in the batch's summary
+    tests:
+    - name: prepared::tests::a_manual_test_record_carries_its_check_id
+      kind: unit
+      state: red
+    - name: walkthrough::a_run_prepares_its_results_at_the_named_commit_not_the_checkout
+      kind: integration
+      state: red
+    - name: web::check_review_page_shows_a_results_check_id
+      kind: unit
+      state: red
+  - id: R-4
+    kind: functional
+    text: WHEN several walkthrough runs of one build are prepared together (`kanbanr walkthrough prepare --batch <name> <run>…`), THE SYSTEM SHALL prepare one batch with one result per check marker, passed only if every run that measured it passed, and SHALL refuse runs of different builds
+    tests:
+    - name: walkthrough::tests::checks_from_two_runs_merge_into_one_result_per_marker
+      kind: unit
+      state: planned
+    - name: walkthrough::two_runs_prepare_one_batch
+      kind: integration
+      state: planned
+  - id: R-5
+    kind: functional
+    text: "THE SYSTEM SHALL show a result's check id on the Review page as a plain field row labelled Check (\"Check MT-6\") with the record's other fields, and the batch's check ids in its summary as \"(checks MT-1, MT-4)\", with no new style (the person's choice, 16 Nov 2026: it follows the panel's existing layout)"
+    tests:
+    - name: web::check_review_page_shows_a_results_check_id
+      kind: unit
+      state: red
+  - id: R-6
+    kind: functional
+    text: "THE SYSTEM SHALL accept a `--rev` of 7 to 40 hex digits as given, without resolving it in the run's checkout, and record it in setup.log as the person's statement (`evidence_rev_from --rev`), and SHALL refuse a run without a usable revision before its session starts (the person's choice, 16 Nov 2026: the build's repository may not be the run's checkout, and a refused run should spend nothing)"
+    tests:
+    - name: walkthrough::tests::the_evidence_rev_is_the_builds_commit_or_the_named_one
+      kind: unit
+      state: red
+    - name: walkthrough::a_run_without_rev_uses_the_builds_commit_or_refuses
+      kind: integration
+      state: red
+  affects_docs:
+  - design/components/walkthrough.md
 defect:
   found_in: v0.7.0
   escaped: false
 created_at: 2026-11-16T12:14:40.143521872Z
-updated_at: 2026-11-16T17:12:10.721477027Z
+updated_at: 2026-11-16T18:29:52.620265763Z

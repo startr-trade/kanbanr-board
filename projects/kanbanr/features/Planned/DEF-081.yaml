@@ -38,6 +38,9 @@ todo_lists:
   - key: T7
     text: "T7: web/src/components/bits.tsx (CardItem, toCard, FeatureCard, isBlockedBySiblings) and these pages:"
     state: NotStarted
+  - key: T8
+    text: "T8: api/crates/kanbanr-server/tests/monitor_reads.rs (new; top-level #[test] fns, so names print as monitor_reads::<name>), and tools/bench/monitor-reads.sh (new)."
+    state: NotStarted
   created_at: 2026-11-16T18:29:39.396230566Z
 definition:
   statement: A monitor that reads only what each page shows, compressed and revalidated by board revision, for the person deciding and planning on its pages, so that a page opens in under 300 ms instead of moving 8 to 12 MB
@@ -196,4 +199,4 @@ definition:
   - design/data-flow.md
   - design/overview.md
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-16T18:29:41.218025437Z
+updated_at: 2026-11-16T18:29:41.443387733Z

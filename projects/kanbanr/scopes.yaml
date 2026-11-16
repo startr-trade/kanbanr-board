@@ -2945,3 +2945,18 @@
   note: v0.8.0 lane
   worktree: .claude/worktrees/def-096
   claimed_at: 2026-11-16T20:45:33.653314258Z
+- id: SC-174
+  role: build
+  item: MNT-010
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/MNT-010-run-the-rust-tests-with-cargo-nextest-lo
+  base: c4944acf27e9e6a9bcb856c4d88cbc4dfb58362d
+  issued_by: Venkatraman B
+  issued_at: 2026-11-16T21:00:08.604388046Z
+  expires_at: 2026-11-17T21:00:08.604388046Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/mnt-010
+  claimed_at: 2026-11-16T21:00:08.604388046Z

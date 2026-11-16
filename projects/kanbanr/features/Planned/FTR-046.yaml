@@ -254,7 +254,60 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:34:08.100884152Z
+    rev: 726184efc9f3c79f
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 045e0810439f0838
+      "requirements/R-1/tests/web::check_tabs_markup_is_a_tablist_with_counts": 4eb144513e3d395c
+      "requirements/R-1/tests/web::check_tabs_pick_requested_then_preferred_then_largest": 8d7ac807d42eea5a
+      requirements/R-10: 983c5977fa2e3f6f
+      "requirements/R-10/tests/web::check_severity_palette_is_the_chosen_values": cb941f73c78f35be
+      requirements/R-11: db8d37cfe835a6f0
+      "requirements/R-11/tests/web::check_pages_are_uncapped_with_prose_at_80ch_and_rows_at_36px": de8d827190fa3977
+      requirements/R-12: cd9465809c3c1c80
+      "requirements/R-12/tests/web::check_tabs_are_underlined_with_an_accent_bar": 7b338bc3539da324
+      requirements/R-2: bbca00dc930028e4
+      "requirements/R-2/tests/web::check_accordion_body_renders_only_when_open": 4cf23514af0103ce
+      "requirements/R-2/tests/web::check_accordion_header_is_a_heading_with_aria_expanded": 0a29a1b3af382b33
+      requirements/R-3: f11ab0427ccfe91c
+      "requirements/R-3/tests/web::check_table_csv_quotes_and_neutralises_formulas": c01ba41bce1b098b
+      "requirements/R-3/tests/web::check_table_filter_matches_every_token": de3e8df8cde9bd5f
+      "requirements/R-3/tests/web::check_table_markup_has_caption_and_sort_state": 72cbc1e9705ceb2c
+      "requirements/R-3/tests/web::check_table_sorts_stably_with_nulls_last": f2928b998b4e8b29
+      requirements/R-4: 1fb3d1b50554a103
+      "requirements/R-4/tests/web::check_pills_and_tiles_carry_text_not_colour_alone": 43b3e2c52e1a8785
+      "requirements/R-4/tests/web::check_progress_percentages_sum_to_100": 157703e95806fa23
+      requirements/R-5: 40f23027a9f3718a
+      "requirements/R-5/tests/web::check_matrix_cells_link_to_their_lists": 5706ff09060c166d
+      "requirements/R-5/tests/web::check_stepper_marks_done_current_and_next": 554051779519f77b
+      "requirements/R-5/tests/web::check_timeline_scales_and_clamps_to_its_window": d31f2199bb7d69f8
+      requirements/R-6: f64ea4531bafc98a
+      "requirements/R-6/tests/web::check_states_are_distinct_and_empty_offers_a_sentence": a42cfb087c8b19ee
+      requirements/R-7: 5126789c8b19d196
+      "requirements/R-7/tests/web::check_ui_uses_tokens_only": 197aab187ad55d8d
+      requirements/R-8: ad5b930eab1ddeef
+      "requirements/R-8/tests/manual: the gallery reads as one system in light and dark, and each component is clear at a glance": 6641ff018a981c60
+      "requirements/R-8/tests/web::check_gallery_shows_every_exported_component": baff4241b4440b8b
+      requirements/R-9: 49059f38753de7b9
+      "requirements/R-9/tests/web::check_type_scale_is_the_chosen_five_steps": 2d660540c7ce5cba
+      statement: c8019dd107848a93
+      zachman/how: d434bf83953852fd
+      zachman/what: 9485a1b11b62891d
+      zachman/when: f1a9ed42c1809681
+      zachman/where: 71a021228da28073
+      zachman/who: 949e652f81e39405
+      zachman/why: f9a7c9bcfd9285fe
+    spec_rev: f37a57a5cdc6e3bf
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/components/monitor.md
 created_at: 2026-11-16T08:08:07.035079768Z
-updated_at: 2026-11-16T18:34:07.131867385Z
+updated_at: 2026-11-16T18:34:08.100884152Z

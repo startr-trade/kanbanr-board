@@ -14,5 +14,40 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A health check in the kanbanr image that names localhost, for the person who runs the image under docker or compose, so that a serving monitor reports healthy instead of being refused by its own host check
+  goals:
+  - G-0
+  - G-6
+  zachman:
+    what: The image's HEALTHCHECK request to /healthz, and the host check (DEF-024) it must pass
+    how: "The request sends `Host: localhost`, which the host check always allows; a cheap test sends the Dockerfile's exact bytes to a running monitor, and an image test waits for docker to report the container healthy"
+    where: docker/Dockerfile (HEALTHCHECK), api/crates/kanbanr-server/tests/origin.rs, scripts/check-image-health.sh, scripts/ci_local.py, .github/workflows/release.yml
+    when: Every health-check interval of a running container; the byte test on every landing, the image test once per release (make ci, and the release workflow's image job before the push)
+    who: The person (operator) running the image; Claude, which builds and tests it
+    why: Since v0.5.0 the HEALTHCHECK sends no Host header, the host check answers 403, and docker, compose and swarm report the container unhealthy (found designing FTR-030, 16 Nov 2026)
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN docker runs the image's health check against a monitor that is serving, THE SYSTEM SHALL report the container healthy, the host check (DEF-024) unchanged
+    tests:
+    - name: origin::the_image_health_check_request_passes_the_host_check
+      kind: integration
+      state: red
+    - name: "image: a serving monitor reports healthy"
+      kind: integration
+      state: red
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL keep /healthz behind the host check (DEF-024) with no exemption, so that a health probe is answered only when it names an allowed host such as localhost
+    tests:
+    - name: origin::a_request_for_another_host_is_refused
+      kind: integration
+      state: green
+    - name: origin::the_image_health_check_request_passes_the_host_check
+      kind: integration
+      state: red
+  affects_docs:
+  - using/the-monitor.md
 created_at: 2026-11-16T06:04:09.599835188Z
-updated_at: 2026-11-16T06:04:18.509350006Z
+updated_at: 2026-11-16T18:29:33.926295737Z

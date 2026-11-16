@@ -30,7 +30,8 @@ todo_lists:
     changed_at: 2026-11-16T20:19:24.155834751Z
   - key: T4
     text: "T4: deploy/examples/site/* and the .gitignore additions, as specified; deploy/tests/check_tfvars.py and test_check_tfvars.py (six tests, R-8, on scratch git repositories under the temp dir). [haiku] Depends on T2."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-16T22:22:56.49341103Z
   - key: T5
     text: "T5: deploy/tests/tf.sh and deploy/tests/validate.sh. [haiku] Depends on T2, T4."
     state: NotStarted
@@ -402,4 +403,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-16T20:30:07.003173098Z
+updated_at: 2026-11-16T22:22:56.49341103Z

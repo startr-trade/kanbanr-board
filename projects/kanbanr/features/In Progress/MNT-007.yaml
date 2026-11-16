@@ -112,7 +112,7 @@ definition:
     - name: test_pipeline_practices.Tiers.test_ci_yml_holds_no_dependency_only_proof
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: b8575db
   - id: R-7
     kind: functional
     text: "THE SYSTEM SHALL name one toolchain: every `dtolnay/rust-toolchain` step in the workflows passes `toolchain:` equal to rust-toolchain.toml's channel (the MSRV job alone passes api/Cargo.toml's `rust-version`), and docker/Dockerfile's builder image names that exact version"
@@ -257,4 +257,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-16T22:18:50.113379539Z
+updated_at: 2026-11-16T22:18:51.334224526Z

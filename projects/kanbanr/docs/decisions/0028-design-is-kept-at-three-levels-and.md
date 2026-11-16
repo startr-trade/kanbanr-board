@@ -1,8 +1,9 @@
 ---
 id: ADR-0028
-status: proposed
+status: accepted
 date: 2026-11-16
-deciders: []
+deciders:
+- Venkatraman B
 affects:
 - FTR-006
 - FTR-007
@@ -18,6 +19,8 @@ zachman:
 - when
 - who
 layer: logical
+decided: 2026-11-16
+decided_origin: monitor
 ---
 
 # Design is kept at three levels, and the system level is accepted once before the first build

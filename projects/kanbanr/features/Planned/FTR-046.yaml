@@ -14,5 +14,159 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: One set of shared monitor components on one set of design tokens, for the person reading and deciding on the monitor and the items that build its pages, so that every page looks and behaves alike and no page invents its own tabs, tables or pills
+  goals:
+  - G-5
+  - G-0
+  zachman:
+    what: Tabs with counts, accordion rows, a sortable and filterable table with CSV, stat tiles, stacked progress bars, severity pills, a matrix, a timeline, a stage stepper, empty/loading/error states, a URL-state hook, and colour, type, spacing and radius tokens
+    how: Thin React components over pure TypeScript models in web/src/ui; tokens in one stylesheet; checks import the models directly and render the components through Vite's SSR loader; a gallery page shows every component with fixture data
+    where: web/src/ui/* (new), web/src/styles.css, web/src/main.tsx (gallery route), web/scripts/lib/render.mjs and web/scripts/check-ui-*.mjs
+    when: "Used by every page built or rebuilt from v0.8.0: FTR-038, FTR-041, FTR-043, FTR-048 and the v0.9.0 views"
+    who: The person, who reads the pages; Claude and build agents, who compose pages from them
+    why: "The UI audit (16 Nov 2026): Review has 17 one-off components and Releases 6, 16 class names have no rule, and no page shares tabs, tables or pills"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: THE monitor SHALL provide tabs that show a count per tab, keep the selected tab in the URL, hide empty tabs that ask to be hidden, and open on the requested tab, else the preferred one, else the largest non-empty one, else the first
+    tests:
+    - name: web::check_tabs_pick_requested_then_preferred_then_largest
+      kind: unit
+      state: planned
+    - name: web::check_tabs_markup_is_a_tablist_with_counts
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE monitor SHALL provide an accordion row whose header is a heading with a disclosure button, whose open rows are kept in the URL, and whose body is rendered only while it is open
+    tests:
+    - name: web::check_accordion_body_renders_only_when_open
+      kind: unit
+      state: planned
+    - name: web::check_accordion_header_is_a_heading_with_aria_expanded
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: THE monitor SHALL provide a table that sorts by any sortable column, filters by text across its columns, keeps sort and filter in the URL, and exports the rows shown as CSV
+    tests:
+    - name: web::check_table_sorts_stably_with_nulls_last
+      kind: unit
+      state: planned
+    - name: web::check_table_filter_matches_every_token
+      kind: unit
+      state: planned
+    - name: web::check_table_csv_quotes_and_neutralises_formulas
+      kind: unit
+      state: planned
+    - name: web::check_table_markup_has_caption_and_sort_state
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: THE monitor SHALL provide stat tiles, stacked progress bars and severity pills that each state their meaning in text, never by colour alone, and whose progress segments add up to the whole
+    tests:
+    - name: web::check_progress_percentages_sum_to_100
+      kind: unit
+      state: planned
+    - name: web::check_pills_and_tiles_carry_text_not_colour_alone
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: THE monitor SHALL provide a matrix whose cells link to the lists behind them, a timeline drawn within a window around today with bands, marks and pending bands, and a stage stepper that marks the stages done, current and next with who and when
+    tests:
+    - name: web::check_matrix_cells_link_to_their_lists
+      kind: unit
+      state: planned
+    - name: web::check_timeline_scales_and_clamps_to_its_window
+      kind: unit
+      state: planned
+    - name: web::check_stepper_marks_done_current_and_next
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: THE monitor SHALL provide distinct loading, empty and error states, where the empty state can offer an 'Ask Claude to…' sentence the person can copy
+    tests:
+    - name: web::check_states_are_distinct_and_empty_offers_a_sentence
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: THE monitor SHALL define colour, type, spacing and radius once as tokens, and the shared components SHALL use only those tokens
+    tests:
+    - name: web::check_ui_uses_tokens_only
+      kind: unit
+      state: planned
+  - id: R-8
+    kind: functional
+    text: THE monitor SHALL show every shared component, in both themes, on one gallery page built from fixture data, at /ui, unlinked, in every build
+    tests:
+    - name: web::check_gallery_shows_every_exported_component
+      kind: unit
+      state: planned
+    - name: "manual: the gallery reads as one system in light and dark, and each component is clear at a glance"
+      kind: manual
+      state: planned
+  - id: R-9
+    kind: nfr
+    text: THE monitor SHALL use a five-step type scale of 13, 14, 16, 18 and 22 px, with 13 px the smallest, because the person chose the scale closest to today's look and to Linear's and GitHub's density, with 13 px as the floor (decided 16 Nov 2026)
+    iso25010:
+    - Interaction capability
+    scenario:
+      stimulus: Any text the monitor draws
+      environment: Both themes, every page built on the kit
+      response: Its size is one of the five steps
+      measure: tokens.css defines --fs-1..--fs-5 as 0.8125, 0.875, 1, 1.125 and 1.375rem; checked by web::check_type_scale_is_the_chosen_five_steps
+    tests:
+    - name: web::check_type_scale_is_the_chosen_five_steps
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: nfr
+    text: "THE monitor SHALL draw severity in red for errors (#b3262f light, #ff7b72 dark), amber for warnings (#875f00, #d29922), green for success (#177233, #3fb950) and the accent for information, with pill backgrounds at 12% of their colour, because the person chose the computed set that meets 4.5:1 on every surface without an outside palette (decided 16 Nov 2026)"
+    iso25010:
+    - Interaction capability
+    scenario:
+      stimulus: A pill, tile or line drawn with a severity tone
+      environment: Light and dark theme
+      response: The tone's colour is the chosen value
+      measure: tokens.css values equal the chosen set in both themes; checked by web::check_severity_palette_is_the_chosen_values (and held to 4.5:1 by DEF-082's web::check_contrast_pairs)
+    tests:
+    - name: web::check_severity_palette_is_the_chosen_values
+      kind: unit
+      state: planned
+  - id: R-11
+    kind: nfr
+    text: THE monitor SHALL use the full window width with no page-width cap, hold prose to 80 characters, and draw list rows as single lines 36 px high with properties as pills, because the person chose width and density over the 1,200 px cap and two-line cards that the audit measured at 17,200 px on Review (decided 16 Nov 2026)
+    iso25010:
+    - Interaction capability
+    scenario:
+      stimulus: A page with a table, rows and prose
+      environment: A 1,440 px or wider window
+      response: Tables take the width, prose stays readable, rows stay on one line
+      measure: --page-max none, --prose-max 80ch, --row-h 36px, no 1200px max-width in styles.css; checked by web::check_pages_are_uncapped_with_prose_at_80ch_and_rows_at_36px
+    tests:
+    - name: web::check_pages_are_uncapped_with_prose_at_80ch_and_rows_at_36px
+      kind: unit
+      state: planned
+  - id: R-12
+    kind: nfr
+    text: THE monitor SHALL mark the selected in-page tab with a 2 px accent bar under its text and never with a filled accent background, because the person chose the underline so that tabs never depend on text over the accent colour (decided 16 Nov 2026)
+    iso25010:
+    - Interaction capability
+    scenario:
+      stimulus: A tab list with one tab selected
+      environment: Light and dark theme
+      response: The selected tab is underlined in the accent colour
+      measure: ui.css's selected-tab rule draws a 2 px --accent bar and no tab rule fills with an accent token; checked by web::check_tabs_are_underlined_with_an_accent_bar
+    tests:
+    - name: web::check_tabs_are_underlined_with_an_accent_bar
+      kind: unit
+      state: planned
+  affects_docs:
+  - design/components/monitor.md
 created_at: 2026-11-16T08:08:07.035079768Z
-updated_at: 2026-11-16T08:08:19.206577886Z
+updated_at: 2026-11-16T18:30:38.751028158Z

@@ -1,0 +1,21 @@
+id: 20261116T142421Z-text-check
+kind: text-check
+subject:
+  item: DEF-050
+  target: item:FTR-034
+fields:
+  outcome: confirmed
+  why: DEF-050's new commits add DEF-051's agent_branch field and one test literal; FTR-034's text-check and write::apply_as sentences still match the code
+  covers:
+    text_changed_at: 2026-11-16T17:46:27+05:30
+    commits:
+    - 29b4f98523091015bc992d6ec069ff0e473a993c
+sources:
+- label: Claude prepares each decision's evidence; the person confirms it with one click
+  url: item:FTR-034
+- label: DEF-050 change
+  url: commit:29b4f98523091015bc992d6ec069ff0e473a993c
+by: Claude
+origin: conversation
+at: 2026-11-16T14:24:21.917494Z
+rev: 29b4f98523091015bc992d6ec069ff0e473a993c

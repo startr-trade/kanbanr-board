@@ -29,6 +29,9 @@ todo_lists:
   - key: T4
     text: "T4: models.rs tests_only_change, ApprovalEvent.scope; store.rs approve_feature_as sets it; review.rs ReviewEntry.tests_only; openapi.rs and the regenerated docs/guide/reference/openapi.json; web/src/types.ts field tests_o…"
     state: NotStarted
+  - key: T5
+    text: "T5: doctor.rs: the warning; main.rs check: the findings note; models.rs definition_template(\"docs\"). Tests doctor::tests::doctor_reports_manual_tests_that_break_the_judgement_rule (R-6) and models::tests::no_definition_te…"
+    state: NotStarted
   created_at: 2026-11-16T18:30:24.570417977Z
 definition:
   statement: A rule kanbanr enforces that a manual test is a judgement test (at most one per item, saying what only a person can judge, never holding an item back, asked at the release's cut), and a tests-only mark on a lapsed approval so a change to tests alone is confirmed as such, for the person whose attention is the scarcest step in the loop, so that man-in-the-loop never becomes the bottleneck and every item still records how it is verified and who agreed
@@ -122,4 +125,4 @@ definition:
   - design/data-model.md
   - notes/feature-definition-method.md
 created_at: 2026-11-15T17:43:08.799193711Z
-updated_at: 2026-11-16T18:30:25.544327212Z
+updated_at: 2026-11-16T18:30:25.821966989Z

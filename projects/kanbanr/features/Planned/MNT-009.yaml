@@ -20,6 +20,9 @@ todo_lists:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/vocab.rs (new) and pub mod vocab; in lib.rs: the constants and the eight functions in \"Public signatures\", with unit tests vocab::tests::iso_tags_are_stored_in_their_canonical_spelling (R-1…"
     state: NotStarted
+  - key: T2
+    text: "T2: store.rs set_feature_definition_on: turn the definition.map(...) closure into a match/if let so canonicalise_iso(previous.as_ref(), &mut def)? can run after assign_requirement_ids. Integration test local_mode::feature…"
+    state: NotStarted
   created_at: 2026-11-16T18:31:12.522453759Z
 definition:
   statement: One spelling for each ISO/IEC 25010 tag on requirements and ADRs, and for each Zachman column and TOGAF layer on ADRs, checked when written and read the same way when counted, for the person deciding and planning from the board's views, so that a quality or a column is counted once, not split by its case
@@ -92,4 +95,4 @@ definition:
   affects_docs:
   - design/data-model.md
 created_at: 2026-11-16T08:08:10.320667042Z
-updated_at: 2026-11-16T18:31:12.861796455Z
+updated_at: 2026-11-16T18:31:13.12744391Z

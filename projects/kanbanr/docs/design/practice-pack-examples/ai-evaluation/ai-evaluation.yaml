@@ -1,0 +1,203 @@
+# An example pack for AI tools (design/practice-pack-spec.md, section 11.4).
+profile:
+  name: ai-evaluation
+  description: How an AI tool's model, prompts and data are chosen, evaluated, traced and paid for
+  version: 1.0.0
+  requires: [core]
+  kanbanr: ">=0.8.0, <0.10.0"
+  licence: CC-BY-4.0
+  authors:
+    - role: maintainer, applied machine learning
+    - role: reviewer, AI safety
+  tags:
+    kinds: [ai-tools]
+    concerns: [evaluation, model-pinning, provenance, safety, cost]
+  gates:
+    - name: eval-suite
+      records: "the evaluation job in the release pipeline, passed when every evaluation set meets its threshold at the release's commit"
+    - name: safety-evals
+      records: "the safety evaluation job, passed when no red-team case exceeds its allowed failure rate"
+
+areas:
+  - id: model-pinning
+    title: How the model is chosen and changed
+    asks: setup
+    touches: [model, model id, provider, version, upgrade, deprecation]
+    question: How is the model the product uses chosen, pinned and changed?
+    options:
+      - id: pinned-version-evaluated-on-change
+        label: A pinned model version, changed only after the evaluations pass
+        recommended: true
+        mentions: [pinned model, model snapshot, dated model id]
+        detect:
+          - {file: config/models.yaml, contains: "model:"}
+        why: The product's behaviour changes only when the team decides, and only after evidence.
+        fits_when: Anything users rely on, or anything whose answers are checked by someone else.
+        costs: Planned upgrades before a provider retires a version, each with an evaluation run.
+        records:
+          - kind: constraint
+            text: "The product calls an exact, dated model version named in configuration; aliases are not used"
+            why: "An alias can change behaviour without a release"
+          - kind: practice
+            text: "A model change is its own item, with the evaluation results before and after attached"
+        adds:
+          release_gate: {stage: main, gate: eval-suite}
+          checks:
+            - id: models-config-present
+              at: {release_stage: candidate}
+              kind: repo_file
+              path: "config/models.yaml"
+              contains: "model:"
+              message: "The release has no model configuration naming the exact version."
+              fix: "Name the dated model version in config/models.yaml (B-{entry})."
+      - id: provider-alias
+        label: The provider's latest alias
+        mentions: [latest, alias]
+        why: The product always uses the provider's newest model under one name.
+        fits_when: Prototypes and internal tools where drift is acceptable.
+        costs: Behaviour can change on any day, with no release and no evaluation.
+        records:
+          - kind: constraint
+            text: "The product uses the provider's alias {value} and accepts unannounced behaviour changes"
+        asks_value: The alias used
+
+  - id: eval-sets
+    title: Evaluation sets
+    asks: first_need
+    touches: [eval, evaluation, benchmark, golden set, prompt, judge, regression, accuracy]
+    question: What must pass before a change to prompts or models ships?
+    options:
+      - id: versioned-sets-with-thresholds
+        label: Versioned evaluation sets with thresholds that block a release
+        recommended: true
+        mentions: [eval set, golden set, threshold]
+        detect: ["evals/"]
+        why: Quality is measured the same way every release, and a drop stops the release.
+        fits_when: Any product whose output a user acts on.
+        costs: Building and curating the sets, and the model cost of each run.
+        records:
+          - kind: nfr
+            text: "Each evaluation set meets its threshold at every release; no set drops more than 2 points from the last release"
+            iso25010: [Functional Suitability]
+            measure: "eval-suite gate result at the release's commit"
+          - kind: practice
+            text: "Evaluation sets are versioned in evals/, and a held-out set is never used to tune prompts"
+        adds:
+          tasks: ["Create evals/ with at least one set per user task and a threshold per set"]
+          requirements:
+            - id: eval-before-release
+              kind: functional
+              text: "WHEN a prompt or model change is merged, THE SYSTEM SHALL run every evaluation set and record the scores against the commit"
+              test: {kind: integration, describe: "a prompt change triggers the evaluation job and its scores are recorded"}
+      - id: spot-checks-by-a-person
+        label: A person checks a sample by hand
+        why: Someone reads a sample of outputs before each release.
+        fits_when: Very early products with no stable tasks yet.
+        costs: Slow, not repeatable, and it misses regressions outside the sample.
+        records:
+          - kind: practice
+            text: "Before each release a person reads {value} sampled outputs and records what they found"
+        asks_value: The sample size
+
+  - id: provenance
+    title: Prompt and data provenance
+    asks: first_need
+    touches: [prompt, system prompt, few-shot, dataset, training data, retrieval, corpus, licence]
+    question: How is it recorded where prompts, examples and data came from?
+    options:
+      - id: provenance-file-per-asset
+        label: A provenance record for every prompt, example set and corpus
+        recommended: true
+        why: Anyone can find where each piece came from, under which licence, and who approved it.
+        fits_when: Products using third-party data, user data, or examples written by others.
+        costs: A record to keep up to date whenever an asset changes.
+        records:
+          - kind: practice
+            text: "Every prompt, example set and corpus has an entry in provenance/ naming its source, licence and approval"
+          - kind: nfr
+            text: "No asset without a provenance entry is used in a release build"
+            iso25010: ["Security: Accountability"]
+            measure: "provenance lint over the release's assets passes; provenance::tests::every_asset_has_an_entry"
+        adds:
+          checks:
+            - id: provenance-folder
+              at: {release_stage: candidate}
+              kind: repo_file
+              path: "provenance/"
+              message: "The release has no provenance records."
+              fix: "Add a provenance entry for each prompt, example set and corpus under provenance/ (B-{entry})."
+      - id: own-material-only
+        label: Only the team's own prompts and data
+        why: Everything is written by the team; there is nothing external to trace.
+        fits_when: Internal tools using no outside data.
+        costs: The promise breaks the first time someone pastes in an outside example.
+        records:
+          - kind: non_goal
+            text: "No third-party prompts, examples or data are used"
+
+  - id: safety
+    title: Safety of outputs and actions
+    asks: first_need
+    touches: [harmful, jailbreak, prompt injection, tool use, agent, action, moderation, red team]
+    question: How are harmful outputs and unsafe actions kept out?
+    select: many
+    options:
+      - id: red-team-evals
+        label: Red-team evaluation cases that block a release
+        recommended: true
+        why: Known attacks, such as prompt injection, are tested every release, like any regression.
+        fits_when: The tool reads untrusted text, or can act.
+        costs: Writing and maintaining the cases, and the run's cost.
+        records:
+          - kind: nfr
+            text: "No red-team case succeeds more often than its allowed rate at a release"
+            iso25010: [Safety, Security]
+            measure: "safety-evals gate result at the release's commit"
+        adds:
+          release_gate: {stage: main, gate: safety-evals}
+      - id: human-confirms-actions
+        label: A person confirms every action with effects outside the tool
+        why: The model proposes; a person approves anything that sends, pays, deletes or publishes.
+        fits_when: Agents with tools that change the world.
+        costs: A confirmation step that slows the user down.
+        records:
+          - kind: constraint
+            text: "Every tool action with an external effect waits for the user's confirmation"
+      - id: output-filter
+        label: An output filter before display
+        why: Outputs pass a moderation check before anyone sees them.
+        fits_when: Consumer-facing products.
+        costs: Latency and false positives.
+        records:
+          - kind: practice
+            text: "Outputs pass the moderation check named in configuration before display"
+
+  - id: cost-budgets
+    title: Cost budgets
+    asks: first_need
+    touches: [tokens, cost, budget, rate limit, quota, spend]
+    question: What may the product spend on model calls, and what happens at the limit?
+    options:
+      - id: per-request-and-monthly-caps
+        label: A cap per request and per month, enforced in code
+        recommended: true
+        asks_value: The caps, for example "20 000 tokens per request, 500 USD per month"
+        why: A bug or a heavy user can never run up an unplanned bill.
+        fits_when: Any product others use.
+        costs: Deciding what users see at the limit, and keeping the caps current.
+        records:
+          - kind: nfr
+            text: "Model spend stays within {value}; at a cap the product degrades as designed, never fails silently"
+            iso25010: [Performance Efficiency]
+            measure: "spend per request and per month from the provider's usage report, against the caps"
+          - kind: practice
+            text: "A design that adds a model call names its expected tokens per request"
+      - id: monitored-no-cap
+        label: Monitored, with no hard cap
+        why: Spend is watched on a dashboard and alerts, but nothing stops calls.
+        fits_when: Internal tools with a known, small user base.
+        costs: A runaway loop is found by the alert, after it has cost money.
+        records:
+          - kind: practice
+            text: "Model spend is on the service health dashboard with an alert at {value} per day"
+        asks_value: The daily alert level

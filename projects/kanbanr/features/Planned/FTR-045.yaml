@@ -181,8 +181,52 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  signoffs:
+  - id: design-review
+    by: Claude
+    at: 2026-11-16T18:34:05.74653556Z
+    rev: 7a9492159d1c912b
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-4: ca6587b09b8ed8a7
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: fb7a64959f02cd0c
+      "requirements/R-1/tests/background::tests::a_burst_of_triggers_runs_drift_once_more_after_the_current_run": 8353d3e7c39d55b6
+      "requirements/R-1/tests/background::tests::a_code_head_change_triggers_a_run": 6261cb4ac56c559b
+      requirements/R-10: 1521b80255643575
+      "requirements/R-10/tests/background::tests::a_new_worker_starts_computing_and_reads_no_earlier_result": 5a1a46eb676de147
+      requirements/R-2: 42534472c218e91d
+      "requirements/R-2/tests/background::tests::the_latest_result_carries_its_revisions_and_time": b613c0cfa0b0ece7
+      "requirements/R-2/tests/monitor_reads::drift_latest_answers_from_the_last_run_without_computing": 29df47705930ada2
+      requirements/R-3: 546b595c4afd3665
+      "requirements/R-3/tests/background::tests::a_run_in_progress_is_reported_beside_the_last_result": 9bf7f30f2253995e
+      "requirements/R-3/tests/background::tests::before_the_first_run_finishes_the_state_is_computing": 4cbae42b924f01fe
+      requirements/R-4: 5749e02a45b0eb97
+      "requirements/R-4/tests/background::tests::without_a_code_repository_drift_is_unavailable_and_never_runs": f6838ab7501a1735
+      requirements/R-5: 3657e5f4b6317285
+      "requirements/R-5/tests/background::tests::a_failed_run_keeps_the_last_result_and_names_the_error": feb5d77d037fc99f
+      requirements/R-6: d87521783b8168c4
+      "requirements/R-6/tests/background::tests::a_run_writes_nothing_to_the_board": dfdca0e07c0d79e9
+      requirements/R-7: 6984ca3d6bc74ee1
+      "requirements/R-7/tests/background::tests::a_pass_warms_the_summary_routes_before_drift": c034c46ffa15cbd2
+      requirements/R-8: 65bd0b45e7c3c6a4
+      "requirements/R-8/tests/web::check_drift_age_label": 8ef0ecfeac61913e
+      requirements/R-9: 860e9e926a7b5ed1
+      "requirements/R-9/tests/walkthrough: drift on a copy of this board is served within 50 ms with its age": a02248b692ea5a0e
+      statement: 0906805b07366c68
+      zachman/how: ff9a60c60239a0fb
+      zachman/what: f742fb97e5fbc444
+      zachman/when: 13cb709511fc211e
+      zachman/where: 8dbf847d3724b2d9
+      zachman/who: 78a8c19931a2fd92
+      zachman/why: 937ea64abecd3320
+    spec_rev: 40d88287b1a1fc4b
+    note: v0.8.0 design wave of 16-17 Nov 2026; the person's decisions are in notes/v080-design-decisions-2026-11-16.md
+    status: Planned
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/components/monitor.md
   - design/data-flow.md
 created_at: 2026-11-16T08:08:06.663147461Z
-updated_at: 2026-11-16T18:34:04.792950681Z
+updated_at: 2026-11-16T18:34:05.74653556Z

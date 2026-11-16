@@ -39,6 +39,9 @@ todo_lists:
   - key: T7
     text: "T7: web/src/types.ts, web/src/api.ts, web/src/data/urls.ts (planFlow(p, scope?)), web/src/planFlow.ts (new: statsLine, waitText, forecastRows, dateChips, hoursText), web/src/pages/plan/FlowPanel.tsx (new), web/src/pages/P…"
     state: NotStarted
+  - key: T8
+    text: "T8: Skill, docs, changelog: skill/kanbanr/SKILL.md (planning in agent-hours, kanbanr plan, reporting tokens), docs/guide/using/the-monitor.md (Flow panel), docs/guide/reference/cli.md, docs/guide/reference/data-layout.md,…"
+    state: NotStarted
   created_at: 2026-11-16T18:40:42.951523258Z
 definition:
   statement: A plan of agent-built work by its task graph — total work and critical path in agent-hours, the widest conflict-free parallelism, a forecast for a number of lanes and build slots, and actuals recorded per task — on the Plan page and in `kanbanr plan`, for the person and Claude planning and following the work, so that plans are stated in what bounds agentic work rather than in calendar days
@@ -149,4 +152,4 @@ definition:
   - design/data-flow.md
   - design/overview.md
 created_at: 2026-11-16T18:15:22.298515794Z
-updated_at: 2026-11-16T18:40:46.168420579Z
+updated_at: 2026-11-16T18:40:46.578831473Z

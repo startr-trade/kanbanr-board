@@ -1,0 +1,24 @@
+id: 20261116T114532Z-text-check
+kind: text-check
+subject:
+  item: DEF-083
+  target: item:SPK-001
+fields:
+  outcome: confirmed
+  why: claude_block_refresh uses run with cat-file and no position; a newly ignored worktree folder only drops out of the untracked list
+  covers:
+    text_changed_at: 2026-11-15T23:33:05+05:30
+    commits:
+    - d87e80d77a618f9c5221818249bcbf5baa972266
+    - acb7d4b6789fc1d48dd979ac6f9d31ee538ca887
+    - 623a37f628b7d52075053666ae5db8455b4e8f80
+    - 123254e704e646695a79e09488c2cb757b634b65
+sources:
+- label: "Prove a view at a position: main, a branch and uncommitted"
+  url: item:SPK-001
+- label: DEF-083 change
+  url: commit:123254e704e646695a79e09488c2cb757b634b65
+by: Claude
+origin: conversation
+at: 2026-11-16T11:45:32.810241019Z
+rev: 123254e704e646695a79e09488c2cb757b634b65

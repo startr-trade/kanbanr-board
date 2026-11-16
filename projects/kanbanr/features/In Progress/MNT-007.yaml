@@ -124,7 +124,7 @@ definition:
     - name: test_pipeline_practices.Portability.test_unix_only_apis_are_behind_cfg_unix
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: e7081dc
   - id: R-9
     kind: functional
     text: "THE SYSTEM SHALL give release.yml a concurrency group of its own that never cancels a run in progress, and SHALL build the release image with a BuildKit cache (`cache-from`/`cache-to: type=gha`, one scope) so the cooked dependency layer is reused across releases while MNT-006's package-layer refresh still applies"
@@ -242,4 +242,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-16T21:55:46.726021248Z
+updated_at: 2026-11-16T21:56:10.91589772Z

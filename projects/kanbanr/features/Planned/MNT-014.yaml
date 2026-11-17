@@ -13,7 +13,29 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks:
+  - key: T1
+    text: "T1 Core: PathHistory answers exact-path questions and knows whether it is linear — `api/crates/kanbanr-core/src/git.rs` (after DEF-106 T2 has landed; its walk format and `CommitMeta` are extended, nothing else of DEF-106's is changed): the format `%x1e%H%x1f%cI%x1f%ct%x1f%P%x1f%s` without `--no-merges`, `CommitMeta.unix`, `CommitMeta.merge`, `PathHistory.merges`, `is_linear`, `PathTouch`, `touches`, `baseline`, `blob_at`, `path_history_walks_of`. Tests (red first; fixtures under `std::env::temp_dir()`): `git::tests::touches_list_exact_path_changes_newest_first` (R-2), `git::tests::blob_at_gives_the_tree_state_at_a_commit` (R-2), `git::tests::path_history_versions_ignore_merge_records` (R-2). Rerun DEF-106's `git::tests::path_history_*` and `git::tests::one_revision_walks_history_once_for_every_path_asked`. Depends on DEF-106 T2. [sonnet] 2.5 agent-hours."
+    state: NotStarted
+  - key: T2
+    text: "T2 Core: DocHistory, file_history and file_versions answer from the shared walk — `api/crates/kanbanr-core/src/git.rs`: `Opened::Shared`, `DocHistory::judge` over `baseline`/`blob_at`, its stats and doc comment; `file_history` and `file_versions` over `touches`, with today's bodies kept as `file_history_walk` and `file_versions_walk` for histories with merges and as the test reference. Tests (red first): `git::tests::one_read_walks_history_once` (R-1), `git::tests::shared_walk_gives_the_answers_of_file_history` (R-2), `git::tests::shared_walk_gives_the_answers_of_file_versions` (R-2), `git::tests::doc_history_from_the_shared_walk_matches_the_single_walk` (R-2), `git::tests::a_history_with_merges_falls_back_to_the_full_walk` (R-2). Rerun `git::tests::*`, `readiness::tests::*`, `decisions::tests::*`, `baseline::tests::*`, `releases::tests::*` and `doctor::tests::*`. Depends on T1. [sonnet] 3 agent-hours."
+    state: NotStarted
+  - key: T3
+    text: "T3 Core: the kept walk grows by new commits — `api/crates/kanbanr-core/src/git.rs`: the extension in `path_history` (ancestor check, `H0..HEAD` log, the merge of commits and touches, `path_history_extends_of`). Tests (red first): `git::tests::a_new_commit_extends_the_walk` (R-1), `git::tests::a_rewritten_head_walks_in_full` (R-1); the extended history equals a fresh full walk, field by field. Rerun `git::tests::*`. Depends on T2 (same file). [sonnet] 2 agent-hours."
+    state: NotStarted
+  - key: T4
+    text: "T4 Core: kanbanr check asks drift once per run; whole-read walk counts — `api/crates/kanbanr-core/src/readiness.rs` (`check_board` in two passes over one `docdrift::drift_ctx`, plus a `#[cfg(test)]` switch to the per-item path for the parity test), `api/crates/kanbanr-core/tests/history_walks.rs` (new). Tests (red first): `history_walks::check_walks_board_history_once_for_every_item` (R-1), `history_walks::prepare_text_walks_history_once` (R-1), `history_walks::doctor_walks_board_history_once` (R-1), `history_walks::check_answers_as_before` (R-2). Rerun `readiness::tests::*` and the CLI's check tests (`cargo test -p kanbanr-cli check`). Depends on T2 and DEF-106 T4 (`drift_ctx`, `flags_for_item_in`, `split_settled_in`). [sonnet] 2.5 agent-hours."
+    state: NotStarted
+  - key: T5
+    text: "T5 Budget — `api/crates/kanbanr-core/src/git.rs` (a `perf` test module only, after T3): `git::perf::board_read_on_ten_thousand_commits` (R-3) as in the Test plan, reusing DEF-106 T10's `generated_board_with_history` if it has landed. Measure on the line with the release build before T1 (record it) and after T4, and put both in the task's note, with `kanbanr board`, `kanbanr doctor`, `kanbanr check FTR-076` and `kanbanr check` timed on a copy of this board (the design's `measure/run.sh`). Depends on T3 and T4. [sonnet] 2 agent-hours."
+    state: NotStarted
+  - key: T6
+    text: "T6 Docs and changelog — `CHANGELOG.md` (HOT) under Unreleased, Changed: \"History questions (has a doc changed since its sign-off, what did an approval or a grant cover, past notes settings, the texts to settle) are answered from one walk of the board's history per revision, kept by the monitor and grown by each new commit, so `kanbanr check`, `kanbanr doctor` and the monitor's reads no longer slow down with every question asked (MNT-014).\" Then run `tools/docs/sync.sh` and commit `docs/guide/project/changelog.md` with it (L-38). At docs-folded (by the coordinator), fold the Design into [design/data-flow.md](/p/kanbanr/docs/file/design/data-flow.md). Tests: `kanbanr check MNT-014`, `docs::tests::*`. Depends on T5. [haiku] 0.5 agent-hour."
+    state: NotStarted
+  created_at: 2026-11-17T10:17:18.618223031Z
 definition:
   statement: History reads answered from one shared walk per board revision, for the person and Claude reading the board, so that a read stops slowing down with every commit
   goals:
@@ -110,4 +132,4 @@ definition:
   affects_docs:
   - design/data-flow.md
 created_at: 2026-11-17T06:59:51.99977916Z
-updated_at: 2026-11-17T10:17:18.138038378Z
+updated_at: 2026-11-17T10:17:18.618244433Z

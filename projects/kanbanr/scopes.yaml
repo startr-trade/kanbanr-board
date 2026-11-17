@@ -5432,3 +5432,18 @@
   revoked_at: 2026-11-17T04:22:06.998572614Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-312
+  role: build
+  item: MNT-001
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/MNT-001-reconcile-kanbanr-s-evidence-against-its
+  base: 4b4fcc2e246294bba270564e7239502df2fa5f31
+  issued_by: Venkatraman B
+  issued_at: 2026-11-17T04:28:39.695609842Z
+  expires_at: 2026-11-18T04:28:39.695609842Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/mnt-001
+  claimed_at: 2026-11-17T04:28:39.695609842Z

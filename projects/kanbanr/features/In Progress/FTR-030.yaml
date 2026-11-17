@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: docker/Dockerfile (HEALTHCHECK) and api/crates/kanbanr-core/src/store.rs (load_index). [haiku] Depends on —."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T00:08:09.918352198Z
   - key: T2
     text: "T2: deploy/modules/kanbanr-site/{versions,variables,locals,main,outputs}.tf. [sonnet] Depends on T3."
     state: Completed
@@ -416,4 +417,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-16T22:40:31.960992998Z
+updated_at: 2026-11-17T00:08:09.918352198Z

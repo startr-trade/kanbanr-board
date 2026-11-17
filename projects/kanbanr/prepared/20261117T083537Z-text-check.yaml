@@ -1,0 +1,22 @@
+id: 20261117T083537Z-text-check
+kind: text-check
+subject:
+  item: DEF-097
+  target: doc:notes/v080-design-decisions-2026-11-16.md
+fields:
+  outcome: confirmed
+  why: "B-30 and B-38 against the merged coderepo::check_ignored: default mode, no --no-index, so a tracked settings.local.json keeps the warning, as B-38 records"
+  covers:
+    text_changed_at: 2026-11-16T23:39:06+05:30
+    commits:
+    - 30ef4527ad84378efb05ea841032b41ea4a11bf1
+    edits: []
+sources:
+- label: "v0.8.0 design wave: the decisions (16 Nov 2026)"
+  url: doc:notes/v080-design-decisions-2026-11-16.md
+- label: DEF-097 change
+  url: commit:30ef4527ad84378efb05ea841032b41ea4a11bf1
+by: Claude
+origin: conversation
+at: 2026-11-17T08:35:37.577599523Z
+rev: 30ef4527ad84378efb05ea841032b41ea4a11bf1

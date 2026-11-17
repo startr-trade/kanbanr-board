@@ -108,7 +108,8 @@ definition:
     tests:
     - name: docsbuilt::tests::a_name_that_is_no_file_says_so
       kind: unit
-      state: planned
+      state: green
+      checked_rev: e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b
   - id: R-6
     kind: nfr
     text: THE SYSTEM SHALL judge an item's repository docs with one Refs log of the code repository and at most one log of its renames, made only when a listed name is missing
@@ -220,4 +221,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T08:28:45.281157488Z
-updated_at: 2026-11-17T10:42:50.146709892Z
+updated_at: 2026-11-17T10:42:50.735901512Z

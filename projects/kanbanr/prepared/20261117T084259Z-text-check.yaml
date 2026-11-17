@@ -1,0 +1,24 @@
+id: 20261117T084259Z-text-check
+kind: text-check
+subject:
+  item: DEF-077
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: names a file DEF-077 changed (releases.rs, releasegates.rs, store.rs, gitmodel.rs, main.rs or releaseAction.ts) but states nothing about items_merged, merged_fix's text, the implied checks or the cut-wait reason; compared with the merged code
+  covers:
+    text_changed_at: 2026-11-17T13:14:17+05:30
+    commits:
+    - f950b67c75db7c2fdac4668115686eda60360df8
+    - 09891d4ed3fc1374831a2e4100031e186fa74fac
+    - 57ee30d8cbfdc18a076f17d71243f06e07c8af39
+    edits: []
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: DEF-077 change
+  url: commit:57ee30d8cbfdc18a076f17d71243f06e07c8af39
+by: Claude
+origin: conversation
+at: 2026-11-17T08:42:59.641363198Z
+rev: 57ee30d8cbfdc18a076f17d71243f06e07c8af39

@@ -123,8 +123,8 @@ definition:
     tests:
     - name: buildplan::tests::mold_is_used_only_where_configured_and_present
       kind: unit
-      state: red
-      checked_rev: 981eec4faea4
+      state: green
+      checked_rev: b0e5fa0
   - id: R-6
     kind: functional
     text: WHEN the monitor is built through `kanbanr build web`, THE SYSTEM SHALL key the bundle by the content of the web sources and package files, reuse a cached bundle with the same key from any worktree instead of building, and point cargo builds run through `kanbanr build run` at it
@@ -367,4 +367,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.775171094Z
-updated_at: 2026-11-17T02:31:28.656891767Z
+updated_at: 2026-11-17T02:31:29.412876661Z

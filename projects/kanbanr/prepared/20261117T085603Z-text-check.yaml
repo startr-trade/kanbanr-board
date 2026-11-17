@@ -1,0 +1,23 @@
+id: 20261117T085603Z-text-check
+kind: text-check
+subject:
+  item: DEF-096
+  target: item:DEF-051
+fields:
+  outcome: corrected
+  correction: DEF-096
+  covers:
+    text_changed_at: 2026-11-17T05:22:25+05:30
+    commits:
+    - 6edd921359be4181de246e4b41e6e0c9d0a8804c
+    - a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+    edits: []
+sources:
+- label: Sprint close asks about each merged branch, and agent branches are left behind
+  url: item:DEF-051
+- label: DEF-096 change
+  url: commit:a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+by: Claude
+origin: conversation
+at: 2026-11-17T08:56:03.506936865Z
+rev: a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8

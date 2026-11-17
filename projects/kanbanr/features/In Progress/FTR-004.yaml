@@ -167,7 +167,8 @@ definition:
       checked_rev: 6b52d63
     - name: local_mode::doctor_checks_repository_links_at_the_items_position
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 3c008e4
   - id: R-7
     kind: functional
     text: WHEN a sign-off is given with the code repository, THE SYSTEM SHALL record the position it read the item's repository docs at and the blob of each one it found there
@@ -356,4 +357,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243319086Z
-updated_at: 2026-11-17T06:41:22.291086655Z
+updated_at: 2026-11-17T06:41:22.734828426Z

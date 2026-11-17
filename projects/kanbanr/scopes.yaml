@@ -7106,3 +7106,18 @@
   revoked_at: 2026-11-17T17:23:54.590231146Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-404
+  role: build
+  item: FTR-038
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/FTR-038-the-review-page-groups-waiting-decisions
+  base: 67d929db2f5ca4285f7e7a3c6699183e35e0a424
+  issued_by: Venkatraman B
+  issued_at: 2026-11-17T18:41:52.161464298Z
+  expires_at: 2026-11-18T18:41:52.161464298Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/ftr-038
+  claimed_at: 2026-11-17T18:41:52.161464298Z

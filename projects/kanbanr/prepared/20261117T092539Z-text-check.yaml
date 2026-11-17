@@ -1,0 +1,24 @@
+id: 20261117T092539Z-text-check
+kind: text-check
+subject:
+  item: FTR-061
+  target: doc:design/overview.md
+fields:
+  outcome: confirmed
+  why: "re-read after folding FTR-060, FTR-061 and FTR-062 into it: the new sections and rows match taskgraph.rs, forecast.rs, tasklog.rs, sprints.rs (lanes, build_slots) and buildplan.rs/buildrun.rs/mergequeue.rs as merged"
+  covers:
+    text_changed_at: 2026-11-17T14:54:09+05:30
+    commits:
+    - f6621d31253e6e3338296e1b702f49575d61de8d
+    edits:
+    - 2f6abf323a102693e55000795eab76ec88174afa
+    - 9c1b7449b967ee3dbbd5607492efa202c1f30678
+sources:
+- label: Architecture overview
+  url: doc:design/overview.md
+- label: FTR-061 change
+  url: commit:f6621d31253e6e3338296e1b702f49575d61de8d
+by: Claude
+origin: conversation
+at: 2026-11-17T09:25:39.856924261Z
+rev: f6621d31253e6e3338296e1b702f49575d61de8d

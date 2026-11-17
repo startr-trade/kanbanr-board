@@ -51,7 +51,8 @@ todo_lists:
     changed_at: 2026-11-17T11:48:24.773591974Z
   - key: T9
     text: "T9 The Review page reads through the cache and draws at once — Files: `web/src/reviewGroups.ts` (`reviewTabs`), `web/src/pages/ReviewPage.tsx` (the reads of Public signatures, `ReviewGroupsHead`, the body states; `useLiveTick` and the `tick` dependencies removed), `pages/review/GroupView.tsx`, `EntryEvidence.tsx`, `ReviewRow.tsx` (`useDiagramCheck` through `useQuery`), `ManualGroup.tsx` (`ManualGroupLive` through `useQuery`), and `web/scripts/check-review-groups.mjs` (new cases: render with the repository's existing render helper, source scan). Tests (red first): `web::check_review_tabs_merge_outline_and_counts` (R-1), `web::check_review_draws_groups_before_counts` (R-1, R-10), `web::check_review_page_reads_only_through_the_cache` (R-3). Rerun `check:review-groups`, `check:review-batch`, `check:review-outcome`, `check:review-blocked`, `check:review-check-id`, `check:diagram-review` and `npm run build`. Depends on T7 and T8. [sonnet] 3.5 agent-hours."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T11:50:53.649407341Z
   - key: T10
     text: "T10 Budgets and the bench — Files: `api/crates/kanbanr-core/src/reviewgroups.rs` (a `perf` test module only, with a `generated_board_with_history(items, prepared, manual, delegations, docs_folded, texts_each, board_commits, code_commits)` helper that builds history with `git fast-import`), `api/crates/kanbanr-server/tests/review_groups.rs` (extend `the_summary_and_a_group_slice_meet_their_budgets` with a code repository and a short recheck through a test-only constructor, as Public signatures allows), and `tools/bench/review-reads.sh` (new, as in Bench). Tests: `reviewgroups::perf::the_summary_answers_cold_within_budget` (R-8), `reviewgroups::perf::the_outline_answers_cold_within_budget` (R-10), `review_groups::the_summary_and_a_group_slice_meet_their_budgets` (R-9). Run the bench on a copy of this board before T1 lands (on the line) and after T9, and record both tables in the item's evidence. Depends on T5 and T6 (the bench's \"before\" run depends on nothing). Coordinate `reviewgroups.rs` with T5: T10 adds only the `perf` module after T5 has landed. [sonnet] 3 agent-hours."
     state: NotStarted
@@ -392,4 +393,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T09:14:10.91457062Z
-updated_at: 2026-11-17T11:48:27.048016606Z
+updated_at: 2026-11-17T11:50:53.649407341Z

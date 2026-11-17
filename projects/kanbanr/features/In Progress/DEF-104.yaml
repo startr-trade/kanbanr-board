@@ -23,8 +23,8 @@ todo_lists:
     changed_at: 2026-11-17T09:52:36.813949801Z
   - key: T2
     text: "T2 Core: the card's next stage splits off what a delegation holds — `api/crates/kanbanr-core/src/readiness.rs`: `DelegatedGap`, `signoff_name`, `verdict_of_gap`, `delegated_gaps`; `NextStage.delegated`; `for_you` = sign-off and approval gaps minus held ones; `ProjectReadiness::load_in` reads `decisions::load` once (error → default) and `now_rfc3339()` once; `for_you` doc comment. Tests (red first, `readiness::tests`, a helper `delegated_board(until, revoked, mode)` writing `decisions.yaml` with `crate::yaml::to_string(&Decisions{..})` under the temp board): `readiness::tests::a_delegated_signoff_is_not_counted_as_the_persons` (R-1), `readiness::tests::an_expired_delegation_returns_the_gap_to_the_person` (R-2), `readiness::tests::a_signoff_gap_names_its_signoff` (supporting: the four label forms and a label without quotes); rerun the DEF-020 `for_you` tests. Depends on T1. [sonnet] 2 agent-hours."
-    state: InProgress
-    changed_at: 2026-11-17T09:52:50.749240132Z
+    state: Completed
+    changed_at: 2026-11-17T09:56:15.933869839Z
   - key: T3
     text: "T3 Core: the queue, the groups and Needs you say what Claude holds — `api/crates/kanbanr-core/src/review.rs`: `Held`, `ReviewEntry::asked`, `ReviewEntry.held`, `ReviewEntry.claudes`, `Inputs.decisions`/`now`; `api/crates/kanbanr-core/src/reviewgroups.rs`: `ReviewRow.held_by`/`held_until` + pill, held rows `counted: false` and ordered last, `GroupCount.held`, `summary` keeps held-only groups, `Holds`, `HeldDecision`, `summary_with_holds`, `Board.all`/`now`; `api/crates/kanbanr-core/src/attention.rs`: `Attention.delegated`, `DelegatedAttention`, `DelegationHold`, `HeldCount`, `DelegationEnding`, `ENDING_SOON_HOURS = 72`, `DECIDED_MAX = 50`, `delegated_attention`, the `delegated` group line `yours: false` while any delegation is in force. Tests (red first): `review::tests::an_entry_says_which_of_its_decisions_a_delegation_holds` (supporting R-4: approve held → `held` [approve], `claudes` true; approve held + which-release → `claudes` false; two sign-offs, one held → `claudes` false), `reviewgroups::tests::a_row_a_delegation_holds_is_shown_last_and_not_counted` (supporting R-4: count, held, ready, row order, pill text, a held-only group still listed with count 0), `attention::tests::delegated_mode_counts_only_the_persons_decisions` (supporting R-4, R-5: `total` excludes held rows and the delegated line; `delegated.in_force`, `holds` totals by verdict, `decided` newest first), `attention::tests::a_delegation_ending_within_three_days_is_listed_with_what_returns` (R-6 core half); rerun `reviewgroups::tests`, `attention::tests`, `review::tests`. Depends on T1. [sonnet] 4 agent-hours."
     state: NotStarted
@@ -179,4 +179,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:24:43.564058326Z
-updated_at: 2026-11-17T09:54:42.706150793Z
+updated_at: 2026-11-17T09:56:15.933869839Z

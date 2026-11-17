@@ -12,5 +12,51 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: The board says which decisions are the person's and which Claude holds under a delegation, for the person in delegated mode, so that 'waiting on you' only ever means them
+  goals:
+  - G-3
+  - G-5
+  zachman:
+    what: the readiness answer's per-stage count of the person's decisions, and the cards and lists that show it
+    how: subtract the gaps a granted, unexpired delegation covers; show them as Claude's, naming the delegation
+    where: kanbanr-core readiness.rs (NextStage), web cardText.ts, FeatureCard, Overview Needs you, Review page
+    when: every read of readiness while a delegation is granted
+    who: the person reading the board in delegated mode
+    why: "under DLG-001/002 the board shows 'waiting on you: design-review' for decisions Claude was trusted with"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHILE a granted, unexpired delegation covers an item's sign-off or approval, THE SYSTEM SHALL count that gap as the delegation's and not as the person's
+    tests:
+    - name: readiness::tests::a_delegated_signoff_is_not_counted_as_the_persons
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a delegation expires or is revoked, THE SYSTEM SHALL count the gaps it covered as the person's again
+    tests:
+    - name: readiness::tests::an_expired_delegation_returns_the_gap_to_the_person
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: THE SYSTEM SHALL show a delegated gap on a card as Claude's, naming and linking the delegation, and SHALL show 'waiting on you' only for the person's gaps
+    tests:
+    - name: web::check_card_shows_delegated_gaps_as_claudes
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: "THE SYSTEM SHALL apply the same split wherever the person's decisions are counted: the Overview's Needs you, the Review page and the session-start summary"
+    tests:
+    - name: web::check_needs_you_leaves_out_delegated_gaps
+      kind: unit
+      state: planned
+    - name: local_mode::session_start_counts_only_the_persons_decisions
+      kind: integration
+      state: planned
+  affects_docs:
+  - design/components/monitor.md
 created_at: 2026-11-17T07:24:43.564058326Z
-updated_at: 2026-11-17T07:24:43.821036465Z
+updated_at: 2026-11-17T07:24:44.4385799Z

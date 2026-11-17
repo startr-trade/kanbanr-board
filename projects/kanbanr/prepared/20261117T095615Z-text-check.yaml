@@ -1,0 +1,29 @@
+id: 20261117T095615Z-text-check
+kind: text-check
+subject:
+  item: FTR-048
+  target: item:DEF-081
+fields:
+  outcome: confirmed
+  why: "its cache and tag rules hold: the Overview and attention reads are memoised per stamp and tagged through watcher::tags_for as it says"
+  covers:
+    text_changed_at: 2026-11-17T14:20:29+05:30
+    commits:
+    - 07b177c2f41393d719329e2cb8f3f725d2320dd7
+    - 2925d70cc36d09c3452424fb0a67ca753dffe84c
+    - 152898faf5941cedc9cc930719f5453579a4e360
+    - 868c1d7a5e255f1f36145d6a30c093f9c70f46ac
+    - 36b3326431e5dc4c35caa36d89817d06281aca48
+    - ac5110d10af3ce53ee5c230fe2b0ba85b5695961
+    - 972be08d39df7ca2199c3fd2de02a79869b143d4
+    - 2c17f56227dadc9514f7ae4082d64b615b51f6d5
+    edits: []
+sources:
+- label: Every monitor page fetches the whole 4 MB board two or three times, uncompressed and uncached
+  url: item:DEF-081
+- label: FTR-048 change
+  url: commit:2c17f56227dadc9514f7ae4082d64b615b51f6d5
+by: Claude
+origin: conversation
+at: 2026-11-17T09:56:15.03075483Z
+rev: 2c17f56227dadc9514f7ae4082d64b615b51f6d5

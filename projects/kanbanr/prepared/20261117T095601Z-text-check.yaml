@@ -1,0 +1,24 @@
+id: 20261117T095601Z-text-check
+kind: text-check
+subject:
+  item: FTR-048
+  target: item:DEF-066
+fields:
+  outcome: confirmed
+  why: nothing in it names the Overview, Needs you or the Items read; FTR-048's changes do not touch what it states
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    commits:
+    - 07b177c2f41393d719329e2cb8f3f725d2320dd7
+    - 152898faf5941cedc9cc930719f5453579a4e360
+    - 868c1d7a5e255f1f36145d6a30c093f9c70f46ac
+    edits: []
+sources:
+- label: A position on a checkout with line-ending conversion reads dirty, where katalogr's contract now says clean
+  url: item:DEF-066
+- label: FTR-048 change
+  url: commit:868c1d7a5e255f1f36145d6a30c093f9c70f46ac
+by: Claude
+origin: conversation
+at: 2026-11-17T09:56:01.955957941Z
+rev: 868c1d7a5e255f1f36145d6a30c093f9c70f46ac

@@ -1,0 +1,24 @@
+id: 20261117T134344Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:MNT-010
+fields:
+  outcome: confirmed
+  why: MNT-010 writes docs/guide/project/contributing.md and lists MNT-002 M1-M4 and DEF-079 as the ci.yml/Makefile/Dockerfile chain predecessors, which is the order MNT-002 and the plan use.
+  covers:
+    text_changed_at: 2026-11-17T01:24:38+05:30
+    text_hash: 6140acb7f16e4e9e
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    edits: []
+sources:
+- label: Run the Rust tests with cargo-nextest, locally and in CI
+  url: item:MNT-010
+- label: MNT-002 change
+  url: commit:3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+by: Claude
+origin: conversation
+at: 2026-11-17T13:43:44.699637169Z
+rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef

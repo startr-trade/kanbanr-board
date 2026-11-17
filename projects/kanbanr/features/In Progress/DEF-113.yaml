@@ -134,7 +134,7 @@ definition:
     - name: manual::tests::a_check_is_retired_only_on_a_shipped_release_with_a_reason
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: d0f5361
   - id: R-5
     kind: nfr
     text: THE SYSTEM SHALL count a retired check as not proven, never green, in readiness and in the evidence of manual checks owed
@@ -255,4 +255,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T16:00:14.37660951Z
-updated_at: 2026-11-17T17:27:38.333456286Z
+updated_at: 2026-11-17T17:27:39.673133722Z

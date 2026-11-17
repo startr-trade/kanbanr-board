@@ -1,0 +1,30 @@
+id: 20261117T132949Z-text-check
+kind: text-check
+subject:
+  item: FTR-058
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: Compared the plan's FTR-058 lines (todo T1 as the wave note, X6 evidence.rs order FTR-058 T1 before MNT-010 T3, T7-T9 after MNT-001) with FTR-058's Implementation tasks and its 9/10 todo-list; they match
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    text_hash: d44c43513720e0cc
+    commits:
+    - 10bc865927e927518988097e74a8cbe13aa11761
+    - a2dcf176b5a714bac49bdc64a5e5aec0b128d5f8
+    - 72bbcf970c1d819f3bda614588cb5a88643f75e1
+    - 3baf817b50dca282f7549db6fe2f5d644c7b6164
+    - 0cc082c536f2bbfb9e05ae7a0e45a0c52a4cb318
+    - 7280c525e33331e4b5830a46a8f4c2f60bdf90f3
+    - b46c751f504da6ced06724316635d844dc1ce82c
+    - 089c3c4dcce0093a80a46f59d3e8032729db3b9c
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: FTR-058 change
+  url: commit:089c3c4dcce0093a80a46f59d3e8032729db3b9c
+by: Claude
+origin: conversation
+at: 2026-11-17T13:29:49.802003159Z
+rev: 089c3c4dcce0093a80a46f59d3e8032729db3b9c

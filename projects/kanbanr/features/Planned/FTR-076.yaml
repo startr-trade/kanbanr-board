@@ -30,7 +30,7 @@ definition:
   requirements:
   - id: R-1
     kind: functional
-    text: WHEN the Charter page is shown, THE monitor SHALL show every charter field the board holds (purpose and vision at the top in their own wording, each goal's id, statement, measure and horizon, every non-goal, every stakeholder's name, role and interest, every constraint, and the adoption date), and every lesson's text, kind, confidence, origin, evidence and tags, with none dropped and a long entry folded behind an expander rather than cut
+    text: WHEN the Charter page is shown, THE SYSTEM SHALL show every charter field the board holds (purpose and vision at the top in their own wording, each goal's id, statement, measure and horizon, every non-goal, every stakeholder's name, role and interest, every constraint, and the adoption date), and every lesson's text, kind, confidence, origin, evidence and tags, with none dropped and a long entry folded behind an expander rather than cut
     tests:
     - name: web::check_charter_page_shows_every_charter_field
       kind: unit
@@ -50,7 +50,7 @@ definition:
       state: planned
   - id: R-3
     kind: functional
-    text: THE monitor SHALL show the non-goals, the stakeholders and the constraints as compact tables, one row per entry, with nothing dropped
+    text: THE SYSTEM SHALL show the non-goals, the stakeholders and the constraints as compact tables, one row per entry, with nothing dropped
     tests:
     - name: web::check_charter_lists_are_tables_with_nothing_dropped
       kind: unit
@@ -159,4 +159,4 @@ definition:
   - design/components/monitor.md
   - design/data-flow.md
 created_at: 2026-11-17T06:16:46.6844283Z
-updated_at: 2026-11-17T06:38:01.440362913Z
+updated_at: 2026-11-17T06:38:13.711078156Z

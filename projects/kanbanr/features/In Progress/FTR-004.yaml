@@ -25,8 +25,8 @@ todo_lists:
     changed_at: 2026-11-17T02:55:22.976431081Z
   - key: T2
     text: "T2: Repository doc reads. repodocs.rs (new): RepoDoc, read, read_bytes, RepoTree, tree, blob_id; coderepo.rs: read_blob_bytes (with read_blob as its wrapper), ls_tree_paths. Tests, written first: repodocs::tests::a_do…"
-    state: InProgress
-    changed_at: 2026-11-17T02:55:23.323292565Z
+    state: Completed
+    changed_at: 2026-11-17T03:00:28.253568502Z
   - key: T3
     text: "T3: Record the commits. models.rs: Transition.merge_commit, FeatureItem::merge_commit; store.rs: record_merge_commit; sprints.rs: Sprint.closed_commit, close_at; gitmodel.rs: move_item records after the move (note on…"
     state: Completed
@@ -345,4 +345,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243319086Z
-updated_at: 2026-11-17T03:00:27.82057727Z
+updated_at: 2026-11-17T03:00:28.253568502Z

@@ -32,7 +32,8 @@ todo_lists:
     changed_at: 2026-11-17T02:31:30.504654096Z
   - key: T4
     text: "T4: buildplan.rs (web_key), buildrun.rs (web, KANBANR_UI_DIST into build_env when a bundle for the current key exists), main.rs (BuildCmd::Web). Tests buildplan::tests::the_web_bundle_key_follows_its_sources_only, local_m…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T02:59:27.406119717Z
   - key: T5
     text: "T5: buildplan.rs (Tier, CrateInfo, workspace_from_metadata, Check, Affected, RepoShape, affected), buildrun.rs (check, the base rule), main.rs (BuildCmd::Affected, BuildCmd::Check). Fixture metadata JSON inline in the tes…"
     state: Completed
@@ -367,4 +368,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.775171094Z
-updated_at: 2026-11-17T02:31:30.504654096Z
+updated_at: 2026-11-17T02:59:27.406119717Z

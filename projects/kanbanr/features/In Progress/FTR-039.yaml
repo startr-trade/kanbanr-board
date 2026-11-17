@@ -23,8 +23,8 @@ todo_lists:
     changed_at: 2026-11-16T22:47:36.738293102Z
   - key: T2
     text: "T2: store.rs set_feature_definition_on: the check_write call, placed after MNT-009's canonicalise_iso and before check_test_stages. Test local_mode::feature_define_refuses_a_second_manual_test (R-1). Depends on T1."
-    state: InProgress
-    changed_at: 2026-11-17T00:30:20.404945186Z
+    state: Completed
+    changed_at: 2026-11-17T00:55:23.140491364Z
   - key: T3
     text: "T3: readiness.rs Check::TestsGreen and the check note text (in main.rs's check printing, manual test not run → judgement test open: … (asked at the release's cut, or in a walkthrough)). Tests readiness::tests::a_judgement…"
     state: NotStarted
@@ -237,4 +237,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T17:43:08.799193711Z
-updated_at: 2026-11-17T00:55:22.775049778Z
+updated_at: 2026-11-17T00:55:23.140491364Z

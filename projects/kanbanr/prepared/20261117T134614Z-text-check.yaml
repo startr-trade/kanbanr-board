@@ -1,0 +1,27 @@
+id: 20261117T134614Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:FTR-049
+fields:
+  outcome: confirmed
+  why: FTR-049 puts its T1-T5 before FTR-016 T6-T9 and its T3 plan_for_decision between MNT-002 M5 and FTR-016 T6 in the releases.rs chain; FTR-016's task list orders T6 the same way and FTR-049 says nothing about katalogr
+  covers:
+    text_changed_at: 2026-11-17T09:35:04+05:30
+    text_hash: 362aa7b15d0c0fde
+    commits:
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    - a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+    - 6b24a0262e5ae5b540afffcb565021685c6ab67c
+    - 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+    edits: []
+sources:
+- label: The person's planning decisions from the monitor pages, carried out by Claude
+  url: item:FTR-049
+- label: FTR-016 change
+  url: commit:5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+by: Claude
+origin: conversation
+at: 2026-11-17T13:46:14.983074512Z
+rev: 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c

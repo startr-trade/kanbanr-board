@@ -347,6 +347,14 @@ shorter route is data in the process (`paths:`, described in
   output: "the chore path never enters Review, where items merge into their line: with releases
   on, a chore merges only at the cut". The file still loads.
 
+### 8. Parts and reads added in v0.8.0 ([FTR-006](/p/kanbanr/feature/FTR-006), [FTR-035](/p/kanbanr/feature/FTR-035), [FTR-078](/p/kanbanr/feature/FTR-078), [DEF-104](/p/kanbanr/feature/DEF-104), [DEF-105](/p/kanbanr/feature/DEF-105))
+
+- **A sixth method part, `system-baseline`** ([FTR-006](/p/kanbanr/feature/FTR-006), [ADR-0028](/p/kanbanr/docs/file/decisions/0028-design-is-kept-at-three-levels-and.md)). `method::Part::SystemBaseline` puts the check `system_baseline_accepted` in the `@build` role gate: no item enters the build role until the person has accepted the project's system baseline ([the data model](/p/kanbanr/docs/file/design/data-model.md#the-system-baseline-ftr-006)), and a baseline row that changed since the latest acceptance is a warning per row, which a gate never blocks on. An exempt item is asked nothing. It is one of the five gate parts (`Part::GATES`); `links` is the only part that is not a gate fragment. Built-in processes carry it for a new project; an existing project opts in with `kanbanr catalog baseline init` or `kanbanr config method --on system-baseline`, and a project that never opts in is asked nothing (`ctx.system_baseline` is empty). The acceptance is a verdict of the person's, prepared by Claude as a `system-baseline` record and confirmed on the Review page in its own group. The check counts in the `definition` family of the next-stage read.
+- **A rule that names more than one doc root** ([DEF-105](/p/kanbanr/feature/DEF-105)). A repository doc counts as written by an item when any commit carrying the item's `Refs` trailer, or sitting on one of its branches, touched it since the item first entered its build stage, merged or not; each doc is named by its path today, following the repository's renames.
+- **A third decision mode** ([FTR-035](/p/kanbanr/feature/FTR-035), [ADR-0029](/p/kanbanr/docs/file/decisions/0029-a-decision-taken-in-the-conversatio.md)). `conversation` joins `monitor` and `delegated`: the verdicts `approve`, `ratify` and sign-offs are asked in the conversation and carried out by Claude with a one-time pass the hook made from the person's answer (`decisions::authorize` returns `Authorized::Heard`). Everything still goes through the verdict's own route and every check it makes; the monitor refuses a person's verdict in this mode with the way to decide.
+- **What the next stage lacks, by family** ([FTR-078](/p/kanbanr/feature/FTR-078)). `NextStage.checks` tallies the gaps by `CheckFamily` (`definition`, `approval`, `signoffs`, `tests`, `docs`); `family_of` has no catch-all over `Check`, so a new check must be placed in a family before it compiles. A card says what its next stage asks in those words.
+- **What a delegation holds** ([DEF-104](/p/kanbanr/feature/DEF-104)). `NextStage.delegated` lists the sign-off and approval gaps a delegation in force holds for Claude; they count in `missing` and not in `for_you`, so "waiting on you" only means the person's own.
+
 ## Board items (shipped in milestone [MS-007](/p/kanbanr/milestone/MS-007) "Process as configuration")
 
 This was the plan; it has been built. A is [FEAT-112](/p/kanbanr/feature/FEAT-112), B is [FEAT-113](/p/kanbanr/feature/FEAT-113), C is [FEAT-114](/p/kanbanr/feature/FEAT-114) (with [FEAT-182](/p/kanbanr/feature/FEAT-182)), D is
@@ -963,5 +971,6 @@ approved by the user, and built on its own branch.
 - Multi-approver quorum or roles (enterprise RBAC is a charter non-goal).
 - Workflow editing in the monitor (the monitor stays a viewer, except for the verdict buttons).
 - Any claim of ISO compliance.
+
 
 

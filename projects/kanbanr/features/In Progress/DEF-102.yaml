@@ -31,8 +31,8 @@ todo_lists:
     changed_at: 2026-11-17T11:00:09.316677191Z
   - key: T4
     text: "T4 The write recipe commits or undoes — (HOT `write.rs`). `api/crates/kanbanr-core/src/write.rs`: `LOCK_WAIT` (+ `KANBANR_LOCK_WAIT_SECS`), `Holder`, `with_lock_for`, `with_lock` over it, `WriteError::{NotCommitted, Busy}` and their `status()` 503, `FAULT_STEPS`, `fault`, `commit_or_restore`; the ten steps of The write recipe in `apply_as`, and the same around `apply_verdict_ops`' commit (used by `confirm_batch` and `decide_group`). `api/crates/kanbanr-core/src/migrate.rs`: `commit_write`, with `report.problem` and restore on failure. `api/crates/kanbanr-cli/src/backend.rs`: `write_doc_asset_locked` through recover, begin, `commit_or_restore` and end; `with_write_lock` prints `Busy`'s text. Check that `kanbanr-server/src/write.rs` maps `WriteError::status()` to 503 with no change of its own; if it matches on the variants, add the two arms. Tests (red first, in `write::tests`): `write::tests::a_write_whose_commit_meets_a_locked_index_waits_and_commits` (R-1), `write::tests::a_write_whose_commit_cannot_be_made_leaves_the_board_as_it_was` (R-2), `write::tests::a_dispatch_that_fails_halfway_leaves_the_board_as_it_was` (R-2), `write::tests::a_write_waits_for_the_lock_at_most_its_bound_and_names_the_holder` (R-4), `write::tests::changes_made_outside_kanbanr_are_named_in_the_commit_that_takes_them` (R-7), `write::tests::a_write_after_a_dead_one_reports_what_was_put_back` (R-5; the journal and leftovers are set up by hand). Rerun all `write::tests`, `migrate::tests` and the server's write tests. Depends on T2, T3. [opus] 5 agent-hours."
-    state: InProgress
-    changed_at: 2026-11-17T11:23:11.500843585Z
+    state: Completed
+    changed_at: 2026-11-17T11:41:43.183859897Z
   - key: T5
     text: "T5 End to end: the crash at each step and the stress test — (HOT `local_mode.rs`). `api/crates/kanbanr-cli/tests/local_mode.rs`: `local_mode::a_write_killed_at_each_step_is_committed_once_or_not_at_all` (R-5): one sub-case per `FAULT_STEPS` entry, with `KANBANR_FAULT=<step>` on the first `kanbanr test` and an abort exit expected; `local_mode::concurrent_writers_and_readers_commit_every_write_exactly_once` (R-6), as the test plan says, printing p50, p99 and the longest lock wait, and asserting `LOCK_WAIT ≥ 10 × p99` and the added cost ≤ 50 ms median against a run with `KANBANR_FAULT` unset on the same board before the journal (measure on the line first and record both numbers in the task log); `local_mode::a_write_that_cannot_commit_exits_non_zero_and_changes_nothing` (R-2), with `KANBANR_COMMIT_WAIT_MS=200` and `index.lock` created by the test. Write all three first, against the line's code, and record the red results; then rerun after T4. Depends on T4 (green), — (red). [sonnet] 3 agent-hours."
     state: NotStarted
@@ -293,4 +293,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T23:19:40.449979573Z
-updated_at: 2026-11-17T11:41:42.576605533Z
+updated_at: 2026-11-17T11:41:43.183859897Z

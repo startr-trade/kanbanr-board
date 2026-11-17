@@ -73,7 +73,8 @@ definition:
       checked_rev: b13d834
     - name: local_mode::release_promote_adopts_an_identical_hand_made_branch
       kind: integration
-      state: red
+      state: green
+      checked_rev: cfc8942
   - id: R-3
     kind: functional
     text: "IF an existing unnamed release/<V> differs from the line kanbanr would make it from, THEN THE SYSTEM SHALL refuse the step, change nothing, and say how it differs (commits ahead, behind) and the two ways on: delete it if it is a leftover, or make it the base line's tip"
@@ -161,4 +162,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T19:03:59.206619428Z
-updated_at: 2026-11-17T00:11:08.560533973Z
+updated_at: 2026-11-17T00:27:14.743704894Z

@@ -1,0 +1,22 @@
+id: 20261117T083550Z-text-check
+kind: text-check
+subject:
+  item: DEF-097
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: MNT-002 names coderepo.rs for read_blob/ls-tree in release prepare paths; DEF-097's check_ignored leaves those unchanged
+  covers:
+    text_changed_at: 2026-11-17T13:14:17+05:30
+    commits:
+    - 30ef4527ad84378efb05ea841032b41ea4a11bf1
+    edits: []
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: DEF-097 change
+  url: commit:30ef4527ad84378efb05ea841032b41ea4a11bf1
+by: Claude
+origin: conversation
+at: 2026-11-17T08:35:50.823644555Z
+rev: 30ef4527ad84378efb05ea841032b41ea4a11bf1

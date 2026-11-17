@@ -189,7 +189,8 @@ definition:
       checked_rev: 089c3c4
     - name: test_ci_local.ScopedWrites.test_a_capture_record_with_a_timings_file_passes
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 089c3c4
   - id: R-11
     kind: nfr
     text: WHERE a board keeps timings files, THE SYSTEM SHALL read an item's last durations and the report within the budgets named in the scenario
@@ -342,4 +343,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:15:32.527469757Z
-updated_at: 2026-11-17T07:47:11.846018462Z
+updated_at: 2026-11-17T07:47:12.399955635Z

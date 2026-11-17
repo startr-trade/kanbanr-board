@@ -174,9 +174,9 @@ definition:
       state: green
       checked_rev: f6621d31253e6e3338296e1b702f49575d61de8d
   approval:
-    by: Venkatraman B
-    at: 2026-11-16T19:21:19.544906822Z
-    rev: cf751f616be3b765
+    by: Claude
+    at: 2026-11-17T13:04:19.5892367Z
+    rev: 41b5662ec756d93f
     parts:
       goals/G-1: ca544db09b8002e6
       goals/G-5: ca61e5b09b8b8f8a
@@ -191,6 +191,7 @@ definition:
       "requirements/R-3/tests/local_mode::task_state_records_tokens_and_build_time_on_completion": d73871d3c5130e69
       "requirements/R-3/tests/store::tests::a_task_state_change_is_logged_with_its_reported_cost": 2a1b98a394932c41
       requirements/R-4: 99dbe7258d7dd0b0
+      "requirements/R-4/tests/tasklog::tests::a_task_of_another_project_with_the_same_local_id_is_never_paired": d9b89ec90ece3e7c
       "requirements/R-4/tests/tasklog::tests::actuals_are_derived_from_recorded_task_events": 475d701228c58407
       "requirements/R-4/tests/tasklog::tests::estimates_are_compared_with_actuals_per_kind_of_task": 0ba0e6b9d8471f69
       requirements/R-5: 410e60e0c8f193a7
@@ -204,7 +205,7 @@ definition:
       "requirements/R-7/tests/web::check_plan_flow_quotes_no_calendar_days": 7c6fce7d44399fa9
       requirements/R-8: c767d9c8053877da
       "requirements/R-8/tests/sprints::tests::a_sprint_can_state_lanes_and_build_slots_and_day_capacity_still_works": 189cae28701998cd
-      requirements/R-9: c4599b2d467f532c
+      requirements/R-9: 909cbc9dddca03af
       "requirements/R-9/tests/forecast::tests::the_plan_stays_within_budget_on_3000_tasks": 57e7bc2a4f808856
       statement: d7f9d40314f9a40e
       zachman/how: c4294e860ab0b0a0
@@ -213,7 +214,8 @@ definition:
       zachman/where: 75aa768aebdc086c
       zachman/who: da8489f41c21827e
       zachman/why: 04738ae120799394
-    origin: monitor
+    origin: delegated
+    delegation: DLG-002
   approvals:
   - at: 2026-11-16T19:21:19.544906822Z
     by: Venkatraman B
@@ -221,6 +223,13 @@ definition:
     rev: cf751f616be3b765
     status: Planned
     origin: monitor
+  - at: 2026-11-17T13:04:19.5892367Z
+    by: Claude
+    verdict: approved
+    rev: 41b5662ec756d93f
+    status: In Progress
+    origin: delegated
+    delegation: DLG-002
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -319,4 +328,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.298515794Z
-updated_at: 2026-11-17T13:04:03.016715886Z
+updated_at: 2026-11-17T13:04:19.5892367Z

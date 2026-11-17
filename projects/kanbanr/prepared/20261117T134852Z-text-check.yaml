@@ -1,0 +1,26 @@
+id: 20261117T134852Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:DEF-034
+fields:
+  outcome: confirmed
+  why: DEF-034 edits origin.rs (T6) first in the X14 chain, ahead of FTR-006 T4's AcceptSystemBaseline; its text names no system-baseline verdict, and its Releases-page confirmation rules do not touch the build gate FTR-006 changed
+  covers:
+    text_changed_at: 2026-11-17T01:03:50+05:30
+    text_hash: 2cbf97c51b34db11
+    commits:
+    - af095d62cfc2c3657c10c119798d8c0b4762d357
+    - c250d7210b113e2025063805114a8c5c99eeee8f
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits: []
+sources:
+- label: The Releases page lists releases in the order they were added, and a stage button has no confirmation
+  url: item:DEF-034
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-17T13:48:52.734395919Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

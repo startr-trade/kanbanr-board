@@ -35,7 +35,8 @@ todo_lists:
     changed_at: 2026-11-17T10:33:14.260050877Z
   - key: T5
     text: "T5 Contract and monitor types — regenerate `docs/guide/reference/openapi.json` (HOT) with `cargo run -p kanbanr-core --features schema --example openapi`; `web/src/types.ts` (HOT): `DelegatedGap`, `Held`, `DelegatedAttention`, `DelegationHold`, `HeldCount`, `DelegationEnding`, `Readiness` next-stage `delegated?`, `PendingReview.held?`/`claudes?`, `ReviewRow.held_by?`/`held_until?`, `GroupCount.held?`, `Attention.delegated?`; `web/src/data/urls.ts` (HOT): `TAGS.readiness` gains `\"decisions\"`; `web/src/cardText.ts`: `NextStage.delegated?` (type only). Tests: `npm run check:api-types`, `contract::server::contract_matches_openapi`. Depends on T2, T3. [haiku] 1 agent-hour."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T10:41:17.220914826Z
   - key: T6
     text: "T6 The card: Claude's gaps in words, with a link, and the styles — `web/src/cardText.ts`: `liveDelegated`, `nextStageHint(n, now)` as in the card-words table, `DelegatedHint`, `delegatedHints`, `dayMonth`; `web/src/overviewLinks.ts`: `to.delegation`; `web/src/components/bits.tsx`: `FeatureCard` as a stretched-link `<article>` with the delegated `<Link>`s; `web/src/styles.css` (HOT, tokens only): `.card { position: relative }`, `.card-link` + `::after { content: \"\"; position: absolute; inset: 0 }`, `.card-above { position: relative; z-index: 1 }`, `.card:has(.card-link:focus-visible)` ring, `.hint-delegated { color: var(--text-muted); font-style: normal }`, and the Needs-you classes T7 uses (`.needs-you-part`, `.needs-you-decided`, `.needs-you-held`, `.needs-you-ending`, `.needs-you-empty`). Tests (red first): `web::check_card_shows_delegated_gaps_as_claudes` (R-3) in `web/scripts/check-card-text.mjs` (pure cases + a `FeatureCard` render via `scripts/lib/render.mjs`); update the file's \"waiting while work remains\" rule to `missing − held > for_you`; rerun `web::card_says_what_is_next`, `web::check_cards_and_rows_have_headings`, `npm run check:a11y-focus`, `web::check_ui_uses_tokens_only`, `web::check_contrast_pairs`, `web::sprint_filter`. Depends on T5. [sonnet] 2.5 agent-hours."
     state: NotStarted
@@ -183,4 +184,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:24:43.564058326Z
-updated_at: 2026-11-17T10:33:29.459875146Z
+updated_at: 2026-11-17T10:41:17.220914826Z

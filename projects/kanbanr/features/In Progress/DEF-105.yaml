@@ -123,8 +123,8 @@ definition:
     tests:
     - name: docsbuilt::tests::the_repository_docs_cost_one_log_and_at_most_one_rename_log
       kind: unit
-      state: red
-      checked_rev: 981eec4faea4
+      state: green
+      checked_rev: e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b
   - id: R-7
     kind: functional
     text: WHEN the person runs kanbanr check on an item of SP-004 whose branch is merged into the sprint, THE SYSTEM SHALL list under still needed only the documents really not written
@@ -221,4 +221,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T08:28:45.281157488Z
-updated_at: 2026-11-17T10:42:50.735901512Z
+updated_at: 2026-11-17T10:42:51.319355869Z

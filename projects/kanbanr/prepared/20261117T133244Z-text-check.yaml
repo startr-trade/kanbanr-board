@@ -1,0 +1,24 @@
+id: 20261117T133244Z-text-check
+kind: text-check
+subject:
+  item: DEF-105
+  target: item:FTR-060
+fields:
+  outcome: confirmed
+  why: FTR-060 already writes its docs under docs/guide (it says MNT-002 renames docs/src first) and lists them under Affects docs, so DEF-105's rename resolution leaves its text true.
+  covers:
+    text_changed_at: 2026-11-17T04:33:53+05:30
+    text_hash: 9c57bc1d293f15d6
+    commits:
+    - e299ee9fa5f28fa6c956209d2363db6fad17e18d
+    - e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b
+    edits: []
+sources:
+- label: Tasks carry their dependencies and file footprint, so agents can take every task that is free to run
+  url: item:FTR-060
+- label: DEF-105 change
+  url: commit:e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b
+by: Claude
+origin: conversation
+at: 2026-11-17T13:32:44.971965691Z
+rev: e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b

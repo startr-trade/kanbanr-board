@@ -1,0 +1,28 @@
+id: 20261117T135351Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: doc:design/practice-pack-spec.md
+fields:
+  outcome: confirmed
+  why: "Re-read the katalogr_view row and example after the correction: the row now lists the nine ops of query-block-v1.md (katalogr::query::OPS) and the example block uses callers with --depth 1, a flag the callers op accepts, instead of the unknown --level"
+  covers:
+    text_changed_at: 2026-11-17T19:11:41+05:30
+    text_hash: 625f9f4f0b6e1a51
+    commits:
+    - f087a243436d3224246ddd5d5700889b35b33cd8
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    - a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+    - 6b24a0262e5ae5b540afffcb565021685c6ab67c
+    edits:
+    - 32e2ca635a447aa92da89746ba4ed34ac473a4bb
+    - ebe056cf338ea01e801d1dc96d8225606f0781a5
+sources:
+- label: "Practice packs: an authoring specification"
+  url: doc:design/practice-pack-spec.md
+- label: FTR-016 change
+  url: commit:6b24a0262e5ae5b540afffcb565021685c6ab67c
+by: Claude
+origin: conversation
+at: 2026-11-17T13:53:51.041473134Z
+rev: 6b24a0262e5ae5b540afffcb565021685c6ab67c

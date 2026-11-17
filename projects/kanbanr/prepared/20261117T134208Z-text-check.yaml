@@ -1,0 +1,30 @@
+id: 20261117T134208Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:FTR-033
+fields:
+  outcome: confirmed
+  why: FTR-033 says the book's source moves from docs/src to docs/guide on day 1 so every docs path is docs/guide, which MNT-002 did; the remaining docs/src mention in it is that same sentence.
+  covers:
+    text_changed_at: 2026-11-17T03:03:33+05:30
+    text_hash: f41118034c9db7ae
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    - 15e5561579db1049939cc964df82f54cd2445b74
+    - 7b6354e1fd41abea0d5e7194611e307ded768ec7
+    - 421229ebdcce61b6a9326ac70204f9d0daaed563
+    - 85c805b02ad704b21a056480b0850c0d07519ad3
+    - 43ebf640a84ce813b1a98cb08908fea2a9568777
+    edits: []
+sources:
+- label: A project's engineering baseline, built from a practice profile asked at setup or when first needed
+  url: item:FTR-033
+- label: MNT-002 change
+  url: commit:43ebf640a84ce813b1a98cb08908fea2a9568777
+by: Claude
+origin: conversation
+at: 2026-11-17T13:42:08.666233039Z
+rev: 43ebf640a84ce813b1a98cb08908fea2a9568777

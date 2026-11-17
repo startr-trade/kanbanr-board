@@ -1,0 +1,24 @@
+id: 20261117T084311Z-text-check
+kind: text-check
+subject:
+  item: DEF-077
+  target: item:DEF-056
+fields:
+  outcome: confirmed
+  why: DEF-056 says gated_move_on records an override only when a gate needed one; DEF-077 removes the cut-wait need for an integrating move, so no override is asked or recorded there, which keeps DEF-056's rule true
+  covers:
+    text_changed_at: 2026-11-17T04:22:40+05:30
+    commits:
+    - b97bdccd6b74341fbd92b03bed2f3bd9654fa0fc
+    - 09891d4ed3fc1374831a2e4100031e186fa74fac
+    - 57ee30d8cbfdc18a076f17d71243f06e07c8af39
+    edits: []
+sources:
+- label: "Claude doesn't prepare a project's first release: release files, the pipeline and override checks"
+  url: item:DEF-056
+- label: DEF-077 change
+  url: commit:57ee30d8cbfdc18a076f17d71243f06e07c8af39
+by: Claude
+origin: conversation
+at: 2026-11-17T08:43:11.271518088Z
+rev: 57ee30d8cbfdc18a076f17d71243f06e07c8af39

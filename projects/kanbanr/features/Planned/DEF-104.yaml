@@ -58,7 +58,21 @@ definition:
     - name: local_mode::session_start_counts_only_the_persons_decisions
       kind: integration
       state: planned
+  - id: R-5
+    kind: functional
+    text: "WHILE a delegation is granted, THE SYSTEM SHALL show Needs you in three parts: the person's own decisions first (the only ones the badge counts), then the verdicts Claude recorded under a delegation since the person last looked, then the gaps each delegation still holds with its expiry"
+    tests:
+    - name: web::check_needs_you_in_delegated_mode_reads_yours_decided_held
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN a delegation ends within three days or is revoked, THE SYSTEM SHALL list under the person's own decisions how many decisions return to them and when
+    tests:
+    - name: web::check_needs_you_warns_when_a_delegation_ends_soon
+      kind: unit
+      state: planned
   affects_docs:
   - design/components/monitor.md
 created_at: 2026-11-17T07:24:43.564058326Z
-updated_at: 2026-11-17T07:24:46.127027989Z
+updated_at: 2026-11-17T07:31:41.040379157Z

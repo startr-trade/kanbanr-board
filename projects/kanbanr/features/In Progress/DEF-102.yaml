@@ -132,7 +132,8 @@ definition:
       checked_rev: 25c88a3
     - name: write::tests::a_write_after_a_dead_one_reports_what_was_put_back
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 596a770793efa573a22ca6a23e3e0fb97a2ca4ef
   - id: R-6
     kind: nfr
     text: WHILE several kanbanr processes write one board and other programs run git on it, THE SYSTEM SHALL commit every write that reports success exactly once, holding only that write's files, and leave the board with no uncommitted change
@@ -292,4 +293,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T23:19:40.449979573Z
-updated_at: 2026-11-17T11:41:41.82905772Z
+updated_at: 2026-11-17T11:41:42.576605533Z

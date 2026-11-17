@@ -123,7 +123,8 @@ definition:
       checked_rev: 3945bc3
     - name: web::doc_views_show_source_when_katalogr_is_absent
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 6b24a02
   - id: R-6
     kind: functional
     text: WHEN the daemon answers a view, THE SYSTEM SHALL draw its Mermaid with the pinned Pele through the sanitiser and show the position, the view ID, whether it is exact and the query source.
@@ -367,4 +368,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243604913Z
-updated_at: 2026-11-17T08:50:50.017507137Z
+updated_at: 2026-11-17T08:50:50.538163953Z

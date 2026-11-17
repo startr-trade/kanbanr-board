@@ -83,7 +83,8 @@ definition:
     tests:
     - name: scm::tests::a_chained_hook_runs_first_and_its_failure_fails_the_commit
       kind: unit
-      state: planned
+      state: green
+      checked_rev: fea0125
   - id: R-3
     kind: functional
     text: WHEN a guarded or captured command is run through a known wrapper (`rtk`, `rtk proxy`, `sudo`, `env`, `command`, `exec`, `nohup`, `time`, `nice`, or leading `NAME=value` assignments), THE SYSTEM SHALL judge it exactly as the command without the wrapper, recognising each wrapper as a whole word only
@@ -283,4 +284,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:27:47.964505745Z
-updated_at: 2026-11-17T01:10:44.997351225Z
+updated_at: 2026-11-17T01:28:52.682139573Z

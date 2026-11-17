@@ -148,7 +148,8 @@ definition:
     tests:
     - name: web::check_board_insight_is_one_line_chosen_by_rule
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 3c8951a
   - id: R-10
     kind: functional
     text: THE SYSTEM SHALL draw on each full card a bar of its tasks done of all, and for its immediate next stage a five-step stepper (definition, approval, sign-offs, tests green, docs) where each step says in text whether it is met, still to do with its count, or not asked, the counts adding up to everything the stage still lacks
@@ -442,4 +443,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T09:14:33.270356426Z
+updated_at: 2026-11-17T09:14:34.240375293Z

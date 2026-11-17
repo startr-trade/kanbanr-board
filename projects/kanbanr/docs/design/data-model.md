@@ -37,6 +37,16 @@ through its gates, and not while it is planned into a release that has not shipp
 is and the reason is reported ([DEF-019](/p/kanbanr/feature/DEF-019); see
 [Data flow](/p/kanbanr/docs/file/design/data-flow.md)).
 
+A **task** ([FTR-060](/p/kanbanr/feature/FTR-060)) keeps `key`, `text`, `state` and `changed_at`, and
+may record, each omitted when empty: `depends_on` (task refs: `T3`, `TL-002/T3`, `CODE/TL-001/T3` or
+`project:CODE/TL-001/T3`), `writes` and `reads` (repository-relative paths, `/`-separated, a folder
+ending in `/`) and `estimate_h` (agent-hours, more than 0). The project config's `tasks.append_only`
+(absent reads as `["CHANGELOG.md"]`) lists files whose overlap is no conflict. A scope in
+`scopes.yaml` may carry `task` (`"TL-001/T3"`): a build scope for that one task, on its own branch.
+The scope that works a task is derived from the live scopes, never written on the task. An older
+binary keeps every one of these keys in `extra`. The rules are in
+[the task graph](/p/kanbanr/docs/file/design/components/task-graph.md).
+
 ## What a docs-folded sign-off checked
 
 A `docs-folded` sign-off carries `checked: [{target, kind, outcome, correction}]`, one entry per

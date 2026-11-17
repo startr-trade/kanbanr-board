@@ -1,0 +1,25 @@
+id: 20261117T090226Z-text-check
+kind: text-check
+subject:
+  item: DEF-087
+  target: item:DEF-089
+fields:
+  outcome: confirmed
+  why: DEF-089 names MT ids and the joint batch with MT-10 (FTR-054); the merged runbooks define MT-10 after each cut as DEF-089 assumes; nothing about talk spans
+  covers:
+    text_changed_at: 2026-11-17T07:16:42+05:30
+    commits:
+    - d6024f99bb39d9d35566ad420251f81c894c52a8
+    - ef651431e5f6e206da465901340d1b1b97a94920
+    - 760198ad3fcf8661407cddb9a85a1267dc51d12b
+    - 4a47d87b217de791a4ebd936fc1d4af7bf7fd719
+    edits: []
+sources:
+- label: A walkthrough's prepared results name the commit checked out where it ran, not the build it tested
+  url: item:DEF-089
+- label: DEF-087 change
+  url: commit:4a47d87b217de791a4ebd936fc1d4af7bf7fd719
+by: Claude
+origin: conversation
+at: 2026-11-17T09:02:26.830821453Z
+rev: 4a47d87b217de791a4ebd936fc1d4af7bf7fd719

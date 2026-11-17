@@ -77,7 +77,8 @@ definition:
       checked_rev: 9e9886dd820fa610c31a6ca10e5400f5f280e58b
     - name: web::check_board_has_no_pager
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 9e9886dd820fa610c31a6ca10e5400f5f280e58b
   - id: R-2
     kind: functional
     text: WHEN a lane is the first displayed status that is not terminal, THE SYSTEM SHALL show its groups in the order Waiting on you, Ready to start, Needs definition or design, Waiting on another item, and SHALL put each item in the first group whose rule it meets in the precedence waiting on you, waiting on another item, ready to start, needs definition or design
@@ -458,4 +459,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T09:32:22.727215107Z
+updated_at: 2026-11-17T09:32:35.616364451Z

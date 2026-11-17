@@ -109,7 +109,8 @@ definition:
     tests:
     - name: web::check_data_cache_never_starts_a_second_read_of_a_url_in_flight
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 53026ea
     - name: web::check_review_page_reads_only_through_the_cache
       kind: unit
       state: planned
@@ -388,4 +389,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T09:14:10.91457062Z
-updated_at: 2026-11-17T11:45:20.596420289Z
+updated_at: 2026-11-17T11:45:21.327541571Z

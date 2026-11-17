@@ -1,0 +1,26 @@
+id: 20261117T133020Z-text-check
+kind: text-check
+subject:
+  item: FTR-078
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: Compared the StageStepper and ProgressBar behaviour with the merged ui/StageStepper.tsx, whose default words (done, now, next) are unchanged and to which FTR-078 added only an optional words prop
+  covers:
+    text_changed_at: 2026-11-17T04:51:17+05:30
+    text_hash: 7fc6a3bca8f4ec8f
+    commits:
+    - 09a5c6167db22a71c58d2b3bedd91a126df25835
+    - a674fe1dc7d0c253b2854dd626c4302e9026ba73
+    - 3c8951ae4a7fcea71c9deac0efab50167f280fde
+    - e9459834d0e6333667b0cee4aa97cb16d6fec8fd
+    edits: []
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: FTR-078 change
+  url: commit:e9459834d0e6333667b0cee4aa97cb16d6fec8fd
+by: Claude
+origin: conversation
+at: 2026-11-17T13:30:20.192808947Z
+rev: e9459834d0e6333667b0cee4aa97cb16d6fec8fd

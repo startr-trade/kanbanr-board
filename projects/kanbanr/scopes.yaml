@@ -6962,3 +6962,18 @@
   revoked_at: 2026-11-17T13:59:50.486232798Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-396
+  role: build
+  item: DEF-110
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: fix/DEF-110-in-conversation-mode-a-declined-question
+  base: c13a8c4064fb22793d548d5918620f409d7179f0
+  issued_by: Venkatraman B
+  issued_at: 2026-11-17T14:25:24.479402648Z
+  expires_at: 2026-11-18T14:25:24.479402648Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/def-110
+  claimed_at: 2026-11-17T14:25:24.479402648Z

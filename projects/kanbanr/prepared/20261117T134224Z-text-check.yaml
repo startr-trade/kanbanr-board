@@ -1,0 +1,27 @@
+id: 20261117T134224Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: adr:ADR-0014
+fields:
+  outcome: confirmed
+  why: Compared ADR-0014's 'Built (17 Nov 2026, FTR-016)' note (katalogr::query parser with katalogr absent, GET /api/v1/meta and views/<op>?at=, KANBANR_KATALOGR_URL and serve --katalogr-url, capability names views and web-view, snapshot at the cut under docs/releases/<V>/views as Release.snapshot, absolute-path snapshot refused, kanbanr katalogr status, fixtures, fake server, outside the 1.0 promise) with the katalogr module, releases.rs and main.rs; each is as built
+  covers:
+    text_changed_at: 2026-11-17T18:50:55+05:30
+    text_hash: a09f3da097697922
+    commits:
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    - a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+    edits:
+    - c500b2984af2ebc1ed9160472a8e3df2fdd946fa
+    - 7ef6b62cc23ab9a37260a145b450aad168d5faaf
+sources:
+- label: Code intelligence is linked by a contract, and docs follow the code
+  url: doc:decisions/0014-code-intelligence-is-linked-by-a-contrac.md
+- label: FTR-016 change
+  url: commit:a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+by: Claude
+origin: conversation
+at: 2026-11-17T13:42:24.349508148Z
+rev: a1398ec28c8879fc1b62eff876a02d6c4fa522b4

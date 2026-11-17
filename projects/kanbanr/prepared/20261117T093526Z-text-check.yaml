@@ -1,0 +1,22 @@
+id: 20261117T093526Z-text-check
+kind: text-check
+subject:
+  item: FTR-047
+  target: doc:notes/v080-design-decisions-2026-11-16.md
+fields:
+  outcome: confirmed
+  why: names nav.ts, NAV entries, App.tsx or a page area FTR-047 changed; what it states (Catalog under Records after Docs, Baseline under Architecture, Plan replacing Schedule and Gantt, the shell reading /index) matches the merged web/src/nav.ts
+  covers:
+    text_changed_at: 2026-11-16T23:39:06+05:30
+    commits:
+    - 4719737bf1e151b087e5cc3d46d2649aea8b1b44
+    edits: []
+sources:
+- label: "v0.8.0 design wave: the decisions (16 Nov 2026)"
+  url: doc:notes/v080-design-decisions-2026-11-16.md
+- label: FTR-047 change
+  url: commit:4719737bf1e151b087e5cc3d46d2649aea8b1b44
+by: Claude
+origin: conversation
+at: 2026-11-17T09:35:26.590499769Z
+rev: 4719737bf1e151b087e5cc3d46d2649aea8b1b44

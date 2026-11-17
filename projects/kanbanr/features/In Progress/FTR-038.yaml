@@ -160,7 +160,8 @@ definition:
     tests:
     - name: review_groups::the_summary_and_a_group_slice_meet_their_budgets
       kind: integration
-      state: planned
+      state: green
+      checked_rev: ec00eb0
   - id: R-9
     kind: nfr
     text: THE Review page SHALL draw each waiting decision as a single-line row 36 px high with its properties as pills, and SHALL keep the open group's header with its selection and action button in view at the top of the group while its rows scroll, because the person chose dense rows over cards (the page measured 17,200 px) and an action bar beside the selection it acts on (decided 16 Nov 2026)
@@ -305,4 +306,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T15:14:07.757743325Z
-updated_at: 2026-11-17T00:49:39.562868625Z
+updated_at: 2026-11-17T00:49:40.027391575Z

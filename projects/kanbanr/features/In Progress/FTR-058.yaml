@@ -40,8 +40,8 @@ todo_lists:
     state: NotStarted
   - key: T7
     text: "T6: dispatch.rs routes GET /projects/{p}/timings and GET /projects/{p}/timings/report; openapi.rs entries; regenerate docs/guide/reference/openapi.json (cargo run --locked -p kanbanr-core --features schema --example opena…"
-    state: InProgress
-    changed_at: 2026-11-17T01:05:01.50609247Z
+    state: Completed
+    changed_at: 2026-11-17T01:30:10.759780296Z
   - key: T8
     text: "T7: scripts/ci_local.py scoped_write (timings/), capture_kept_run, the call in main next to record_gate. scripts/tests/test_ci_local.py: ScopedWrites.test_a_capture_record_with_a_timings_file_passes and KeptRuns.test_a_cl…"
     state: NotStarted
@@ -329,4 +329,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:15:32.527469757Z
-updated_at: 2026-11-17T01:11:34.495990033Z
+updated_at: 2026-11-17T01:30:10.759780296Z

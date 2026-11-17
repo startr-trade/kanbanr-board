@@ -1,0 +1,22 @@
+id: 20261117T085854Z-text-check
+kind: text-check
+subject:
+  item: DEF-070
+  target: item:MNT-009
+fields:
+  outcome: confirmed
+  why: names doctor.rs for its own checks (scan_repository_links, query blocks, Zachman values, affects_no_docs) and none says scan_declared_docs ignores the kind's path; DEF-070's change is that function's asks closure over gate_for_kind, as merged
+  covers:
+    text_changed_at: 2026-11-17T02:38:19+05:30
+    commits:
+    - b34f0fd1f63672d1f744678cad63b3db49befc16
+    edits: []
+sources:
+- label: Normalise the ISO 25010 tags on requirements and the Zachman tags on ADRs
+  url: item:MNT-009
+- label: DEF-070 change
+  url: commit:b34f0fd1f63672d1f744678cad63b3db49befc16
+by: Claude
+origin: conversation
+at: 2026-11-17T08:58:54.828915771Z
+rev: b34f0fd1f63672d1f744678cad63b3db49befc16

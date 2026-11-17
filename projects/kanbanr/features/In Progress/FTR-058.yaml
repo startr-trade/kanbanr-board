@@ -159,7 +159,8 @@ definition:
       checked_rev: b8bb85e
     - name: web::check_item_page_shows_a_tests_last_duration
       kind: unit
-      state: planned
+      state: green
+      checked_rev: b46c751
   - id: R-9
     kind: functional
     text: WHEN the timings report is asked for (kanbanr report --tests, GET /projects/{p}/timings/report), THE SYSTEM SHALL list the N slowest tracked tests by their last duration and the N whose last duration grew most since the newest shipped release, ranked by absolute growth in milliseconds with no threshold (the person's choice, 16 Nov 2026), each derived from the kept files only, and SHALL say when no release has shipped to compare with
@@ -338,4 +339,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:15:32.527469757Z
-updated_at: 2026-11-17T07:28:45.150358351Z
+updated_at: 2026-11-17T07:28:45.766242884Z

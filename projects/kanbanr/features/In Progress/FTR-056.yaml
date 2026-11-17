@@ -121,7 +121,8 @@ definition:
       checked_rev: "5853e14"
     - name: aliases::tests::records_naming_an_earlier_code_count_for_the_item
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 7e65e41
   - id: R-5
     kind: functional
     text: IF a code given to a new item, or a rename's new code, is the code or an alias of any item in the project, THEN THE SYSTEM SHALL refuse it, naming that item, and the code counter SHALL skip numbers held as aliases
@@ -341,4 +342,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T14:22:10.573701353Z
-updated_at: 2026-11-17T07:28:37.587470911Z
+updated_at: 2026-11-17T07:28:38.087301399Z

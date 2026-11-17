@@ -474,6 +474,33 @@ set only that task's state. While the work goes on, `scope drift` and `git docto
 task's commits with its declared files. Nothing on the read side writes; the graph is derived each
 time. The rules are in [the task graph](/p/kanbanr/docs/file/design/components/task-graph.md).
 
+## How the plan is read ([FTR-061](/p/kanbanr/feature/FTR-061))
+
+`kanbanr plan` and the Plan page's Flow panel read `GET /projects/{p}/plan/flow`, which
+`forecast::plan` answers from the task graph ([FTR-060](/p/kanbanr/feature/FTR-060)), the sprints and
+releases, and the task log (`tasklog/`). The task log is written by the task write itself:
+`set_task_state_on` queues an event and `flush` appends it in the same commit, with any tokens,
+cost, model and build totals the agent reported (`task state … completed --tokens --cost-usd
+--model`; the CLI adds the build log's totals for the task since it went In progress). Nothing is
+stored from the plan: it is simulated on each read, memoised per board revision like any core GET,
+and the watcher tags a `tasklog/` change `tasklog` so the panel re-reads. Forecasts are hours from
+now; the only dates in the answer are a running sprint's end and a release's `target`, both set by
+a person. The rules are in
+[the plan and its forecast](/p/kanbanr/docs/file/design/components/plan-forecast.md).
+
+## How builds share the machine ([FTR-062](/p/kanbanr/feature/FTR-062))
+
+Beside the board's writes, agents' builds go through `kanbanr build run -- <cmd>`: a ticket in the
+machine's queue (critical-path tasks first), a slot lock, the build environment and the project's
+sccache server, then one row appended to the repository's build log
+(`<git-common-dir>/kanbanr/builds/<day>.jsonl`), never to the board. `kanbanr build check` picks the
+checks a change needs. A finished branch is queued with `kanbanr build queue add`; `queue run`
+merges a batch onto the target's tip in its own worktree, checks it, and moves the target through
+`kanbanr move` (the git model's integrate merge) or a fast-forward; it never pushes. When a task
+completes, the CLI copies its build totals into the board's task log
+([FTR-061](/p/kanbanr/feature/FTR-061)). The rules are in
+[build coordination](/p/kanbanr/docs/file/design/components/build-coordination.md).
+
 ## Who may write, and through which path
 
 A write reaches the board by one of two paths, and each has its own question about who is asking.

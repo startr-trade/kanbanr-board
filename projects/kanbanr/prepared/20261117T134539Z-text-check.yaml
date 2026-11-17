@@ -1,0 +1,28 @@
+id: 20261117T134539Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:FTR-006
+fields:
+  outcome: confirmed
+  why: "FTR-006's example pin lists code-structure with source katalogr:structure and an empty rev 'not pinned: needs katalogr (FTR-016)', and says structure is an op of FTR-016's catalogue; katalogr::query::OPS includes structure and data-model says a katalogr: view cannot be pinned"
+  covers:
+    text_changed_at: 2026-11-17T02:12:50+05:30
+    text_hash: cf63aeed1bab337f
+    commits:
+    - f087a243436d3224246ddd5d5700889b35b33cd8
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    - a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+    - 6b24a0262e5ae5b540afffcb565021685c6ab67c
+    - 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+    edits: []
+sources:
+- label: A system design baseline, and design at several levels
+  url: item:FTR-006
+- label: FTR-016 change
+  url: commit:5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+by: Claude
+origin: conversation
+at: 2026-11-17T13:45:39.592493759Z
+rev: 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c

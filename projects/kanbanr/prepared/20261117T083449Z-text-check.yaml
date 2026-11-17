@@ -1,0 +1,22 @@
+id: 20261117T083449Z-text-check
+kind: text-check
+subject:
+  item: DEF-086
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: MNT-002 names SKILL.md and skill.rs only for docs/src -> docs/guide path moves; DEF-086's one-sentence change touches none of those lines
+  covers:
+    text_changed_at: 2026-11-17T13:14:17+05:30
+    commits:
+    - bf3c9fc17437e0be9258660b9c690c18d39816c9
+    edits: []
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: DEF-086 change
+  url: commit:bf3c9fc17437e0be9258660b9c690c18d39816c9
+by: Claude
+origin: conversation
+at: 2026-11-17T08:34:49.300411751Z
+rev: bf3c9fc17437e0be9258660b9c690c18d39816c9

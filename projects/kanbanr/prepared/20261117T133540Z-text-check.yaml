@@ -1,0 +1,30 @@
+id: 20261117T133540Z-text-check
+kind: text-check
+subject:
+  item: DEF-106
+  target: item:MNT-014
+fields:
+  outcome: confirmed
+  why: MNT-014 builds on DEF-106's PathHistory (PATH_HISTORY_SLOTS 4, single flight, per-HEAD) and extends it by H0..HEAD; git.rs as built has exactly that shape and the same constants.
+  covers:
+    text_changed_at: 2026-11-17T16:12:23+05:30
+    text_hash: d6f670325e43572e
+    commits:
+    - 86c3055eaa50e4dec9f55b6efb83e40cba86e02b
+    - 1ad6a395d60fed46064a6dd72ae7cc2c3c9b4491
+    - b860b26c554cb72409685f39ea7f4031d55a84bf
+    - dfe5aa52258c3eeab66b66d9a1710cdfc78c775a
+    - 299a91bc4dca02f103b8495bceb5f09538d6591d
+    - 2ec2a55bb69c89886a4a52bf989ff05e2b3a9842
+    - e257f552c19634a69a6fe7090e67cf504608905e
+    - c162a2ca8fe8d2836a4043959d4114d64ab7cff0
+    edits: []
+sources:
+- label: Each history read walks every commit, so reads slow down as the board grows
+  url: item:MNT-014
+- label: DEF-106 change
+  url: commit:c162a2ca8fe8d2836a4043959d4114d64ab7cff0
+by: Claude
+origin: conversation
+at: 2026-11-17T13:35:40.831910523Z
+rev: c162a2ca8fe8d2836a4043959d4114d64ab7cff0

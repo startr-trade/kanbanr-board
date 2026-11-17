@@ -99,14 +99,16 @@ definition:
     tests:
     - name: katalogr::client::tests::capabilities_are_read_by_name_and_unknown_fields_are_ignored
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
   - id: R-5
     kind: functional
     text: IF katalogr is absent, too old (no `/api/v1/meta` or no `views` capability) or answers 409 position-unavailable, THEN THE SYSTEM SHALL say so plainly per block, keep the block's source as written, and carry on.
     tests:
     - name: katalogr::client::tests::an_absent_or_older_katalogr_is_reported_plainly
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
     - name: katalogr::docviews::tests::a_position_no_context_holds_names_the_missing_position
       kind: unit
       state: planned
@@ -162,7 +164,8 @@ definition:
     tests:
     - name: katalogr::client::tests::the_shared_views_file_parses_as_a_view_answer
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: local_mode::kanbanr_works_with_no_katalogr_anywhere
       kind: integration
       state: planned
@@ -182,7 +185,8 @@ definition:
     tests:
     - name: katalogr::client::tests::an_absent_katalogr_is_detected_within_the_connect_budget
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: katalogr::docviews::tests::a_stored_view_costs_the_daemon_at_most_fifty_milliseconds
       kind: unit
       state: planned
@@ -347,4 +351,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243604913Z
-updated_at: 2026-11-17T07:22:48.421594116Z
+updated_at: 2026-11-17T07:24:40.707360963Z

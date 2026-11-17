@@ -531,6 +531,23 @@ background pass so the first open after a change is served from memory. Drift co
 `drift/latest`. Nothing on this path writes. See
 [the monitor](/p/kanbanr/docs/file/design/components/monitor.md).
 
+## How a planning decision travels ([FTR-049](/p/kanbanr/feature/FTR-049))
+
+A planning action on a page (Plan into, Move to…, Take out of the sprint, or dragging an item's row
+in an opened Plan row onto a sprint or release row) asks first, then posts `POST
+/projects/{p}/planning` through the write path: `planning::record` validates and writes
+`planning/PD-n.yaml` as the person's, and changes no plan state. Recording one is refused to Claude
+in every mode, by the hook and by core. Claude finds pending decisions in `kanbanr board`, the
+Overview's Needs-you drawer and the Plan page's rows, reads `kanbanr planning check PD-n`
+(`GET …/planning/{id}/check`: problems that decline it, such as a frozen release or a closed
+sprint; warnings it judges, such as a dependency planned later, capacity, or an item due before
+the sprint ends or the release's target; the nearest valid move), and then either carries it out
+with `sprint plan|unplan … --decision PD-n` or `release plan … --decision PD-n`, which writes the
+plan change and the `carried` outcome in one commit, or declines it with `kanbanr planning decline`
+(`POST …/planning/{id}/decline`), a reason and the nearest move, which the page offers as a one-press
+new request. A decision whose items, action or target differ from the command is refused. See
+[ADR-0026](/p/kanbanr/docs/file/decisions/0026-a-planning-decision-is-the-persons.md).
+
 ## How the plan is read ([FTR-061](/p/kanbanr/feature/FTR-061))
 
 `kanbanr plan` and the Plan page's Flow panel read `GET /projects/{p}/plan/flow`, which

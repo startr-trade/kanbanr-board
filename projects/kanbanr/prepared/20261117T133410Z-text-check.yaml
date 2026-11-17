@@ -1,0 +1,28 @@
+id: 20261117T133410Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: item:FEAT-185
+fields:
+  outcome: corrected
+  correction: FTR-038
+  covers:
+    text_changed_at: 2026-10-20T17:13:02+05:30
+    text_hash: 5d5d40ad01620e42
+    commits:
+    - 993a2a832ce1625947bd5f9f38584eaa3cf6e24f
+    - ec00eb0a90bc0f66f49e7939ba69b657485868e2
+    - bb3a9241ea13dbc9b966b3a169eaca3dbd9fdd65
+    - db171d7102df0e16fb9b8064d138fa42fc8d886f
+    - 44f8ee2e48cc152521578c8cce99cfd1596c1c63
+    - c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159
+    edits: []
+sources:
+- label: "Monitor: add an item to a release when it is ready, and promote a release between stages"
+  url: item:FEAT-185
+- label: FTR-038 change
+  url: commit:c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159
+by: Claude
+origin: conversation
+at: 2026-11-17T13:34:10.084514437Z
+rev: c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159

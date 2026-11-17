@@ -159,7 +159,8 @@ definition:
       checked_rev: ed3c17b
     - name: prepare_test_retired_needs_a_note_and_a_shipped_release
       kind: integration
-      state: red
+      state: green
+      checked_rev: ed3c17b
   - id: R-7
     kind: functional
     text: WHEN the person selects checks in the Shipped without a judgement section and presses Retire N, THE SYSTEM SHALL ask first, naming the checks, take one reason for all of them, and retire each selected check in one group decision
@@ -259,4 +260,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T16:00:14.37660951Z
-updated_at: 2026-11-17T17:36:09.375213694Z
+updated_at: 2026-11-17T17:36:10.302244093Z

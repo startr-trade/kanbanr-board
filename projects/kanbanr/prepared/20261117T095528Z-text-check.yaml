@@ -1,0 +1,28 @@
+id: 20261117T095528Z-text-check
+kind: text-check
+subject:
+  item: FTR-048
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: "a dated plan: FTR-048's lane order and place in the file chains are a record of the plan, not a claim about the built Overview"
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    commits:
+    - 07b177c2f41393d719329e2cb8f3f725d2320dd7
+    - 2925d70cc36d09c3452424fb0a67ca753dffe84c
+    - 152898faf5941cedc9cc930719f5453579a4e360
+    - 868c1d7a5e255f1f36145d6a30c093f9c70f46ac
+    - 36b3326431e5dc4c35caa36d89817d06281aca48
+    - 972be08d39df7ca2199c3fd2de02a79869b143d4
+    - 2c17f56227dadc9514f7ae4082d64b615b51f6d5
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: FTR-048 change
+  url: commit:2c17f56227dadc9514f7ae4082d64b615b51f6d5
+by: Claude
+origin: conversation
+at: 2026-11-17T09:55:28.450280599Z
+rev: 2c17f56227dadc9514f7ae4082d64b615b51f6d5

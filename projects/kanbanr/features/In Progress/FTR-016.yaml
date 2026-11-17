@@ -66,10 +66,12 @@ definition:
     tests:
     - name: katalogr::query::tests::the_shared_query_block_file_is_accepted_and_rejected_as_marked
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: katalogr::query::tests::query_blocks_are_found_with_their_lines_and_not_inside_other_fences
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
   - id: R-2
     kind: functional
     text: WHEN a markdown doc is written (doc add, batch doc.write) or `kanbanr doctor` runs, THE SYSTEM SHALL report each query block that does not parse with its doc, line and reason, and complete the write.
@@ -344,4 +346,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243604913Z
-updated_at: 2026-11-17T07:09:31.911475055Z
+updated_at: 2026-11-17T07:13:44.11812221Z

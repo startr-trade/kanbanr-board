@@ -116,7 +116,8 @@ definition:
     tests:
     - name: web::check_feature_page_redirects_an_earlier_code
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 5cfd799
   - id: R-4
     kind: functional
     text: THE SYSTEM SHALL keep every record made under an earlier code as it was written (approvals, sign-offs and their spec pins, manual and prepared records, activity and events, agent scopes, delegations, sprint carry-overs and shipped release lists) and SHALL count each one for the item through its alias
@@ -360,4 +361,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T14:22:10.573701353Z
-updated_at: 2026-11-17T08:21:07.579923715Z
+updated_at: 2026-11-17T08:21:08.147425532Z

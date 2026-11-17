@@ -103,7 +103,8 @@ definition:
       checked_rev: 53026ea
     - name: web::check_still_working_shows_elapsed_seconds
       kind: unit
-      state: planned
+      state: green
+      checked_rev: b531caf
   - id: R-3
     kind: functional
     text: WHEN a live change or a refresh asks for a read whose URL is already in flight, THE SYSTEM SHALL start no second request for it; and THE SYSTEM SHALL make every read of the Review page through the shared cache, opening no event stream of its own
@@ -390,4 +391,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T09:14:10.91457062Z
-updated_at: 2026-11-17T11:48:24.773591974Z
+updated_at: 2026-11-17T11:48:25.92882848Z

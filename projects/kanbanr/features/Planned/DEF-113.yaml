@@ -116,9 +116,51 @@ definition:
     - name: web::check_manual_shipped_checks_retire_together
       kind: unit
       state: red
+  approval:
+    by: Venkatraman B
+    at: 2026-11-17T17:16:23.742568523Z
+    rev: d222a12ae0ea2bac
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: d66c5fff7814da06
+      "requirements/R-1/tests/web::check_manual_checks_say_what_they_are_for": 63196a13a9cd78dd
+      requirements/R-2: 99750b8303b0e406
+      "requirements/R-2/tests/manual: the person opens Manual checks on the kanbanr board, reads the line on top and the sections, retires the checks left on shipped releases with one reason, and judges that the group's purpose and what to judge first are plain, and that nothing retired reads as passed": 725f334c2062b1ed
+      "requirements/R-2/tests/reviewgroups::tests::the_manual_slice_names_the_shipped_releases": 339334c6ff17be89
+      "requirements/R-2/tests/web::check_manual_checks_split_the_rest_by_release": 171949b58b0b47ee
+      requirements/R-3: a64e7c56fe096b05
+      "requirements/R-3/tests/manual::tests::a_retired_check_is_not_waiting": a994440ebd111fa1
+      "requirements/R-3/tests/manual::tests::a_retired_check_keeps_its_reason_and_leaves_its_state": 7e4e5339dca1ce45
+      requirements/R-4: ccccc95e3cb149c3
+      "requirements/R-4/tests/manual::tests::a_check_is_retired_only_on_a_shipped_release_with_a_reason": 118a81e0cb170892
+      requirements/R-5: 058deb2be408f1de
+      "requirements/R-5/tests/manual::tests::a_retired_check_is_never_proven": 65d0d52fa7614ad7
+      requirements/R-6: f65dac64f6018269
+      "requirements/R-6/tests/origin::tests::retiring_a_manual_check_is_the_persons_own": a40993fbc0d4321f
+      requirements/R-6/tests/prepare_test_retired_needs_a_note_and_a_shipped_release: 4d6550eadfe9e7a6
+      "requirements/R-6/tests/prepared::tests::a_retirement_is_prepared_with_its_reason_and_confirmed_by_the_person": dbe6aa045757c944
+      requirements/R-7: 1369dc5c6870e7d6
+      "requirements/R-7/tests/reviewgroups::tests::retire_over_a_selection_keeps_one_reason_for_each": ae4e6b2dc2fa4198
+      "requirements/R-7/tests/web::check_manual_shipped_checks_retire_together": 4a57142666bd618b
+      statement: cd2506892b811e48
+      zachman/how: 06f593d9ba34f98a
+      zachman/what: e5f3f0538dc13645
+      zachman/when: f81e30231d16f720
+      zachman/where: cddad92259e0886c
+      zachman/who: b26bf0c9b1b01769
+      zachman/why: 55c5a9426995d75b
+    origin: terminal
+  approvals:
+  - at: 2026-11-17T17:16:23.742568523Z
+    by: Venkatraman B
+    verdict: approved
+    rev: d222a12ae0ea2bac
+    status: Planned
+    origin: terminal
   affects_docs:
   - design/data-model.md
   - design/data-flow.md
   - design/components/monitor.md
 created_at: 2026-11-17T16:00:14.37660951Z
-updated_at: 2026-11-17T16:00:34.232984734Z
+updated_at: 2026-11-17T17:16:23.742568523Z

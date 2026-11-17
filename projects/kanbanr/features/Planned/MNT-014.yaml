@@ -54,7 +54,35 @@ definition:
     - name: git::perf::board_read_on_ten_thousand_commits
       kind: integration
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-17T07:11:30.120039088Z
+    rev: 9477b279a7d54dd7
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 760ab06643ed9e44
+      "requirements/R-1/tests/git::tests::one_read_walks_history_once": 5bb093444c5145a9
+      requirements/R-2: c5a82f6614f67cae
+      "requirements/R-2/tests/git::tests::shared_walk_gives_the_answers_of_file_history": 1a97f407f0021266
+      requirements/R-3: 487f3706c3280f48
+      "requirements/R-3/tests/git::perf::board_read_on_ten_thousand_commits": b862879b72bc724b
+      statement: 23e1708e77da51dc
+      zachman/how: 6c790b74fc9aa754
+      zachman/what: c2d572af50cdd0fa
+      zachman/when: 5f50f248756d393a
+      zachman/where: fae3c0b13f9c9571
+      zachman/who: b090b298268c8bed
+      zachman/why: 4ae7d10eeb40999b
+    origin: monitor
+  approvals:
+  - at: 2026-11-17T07:11:30.120039088Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 9477b279a7d54dd7
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/data-flow.md
 created_at: 2026-11-17T06:59:51.99977916Z
-updated_at: 2026-11-17T07:00:00.678869157Z
+updated_at: 2026-11-17T07:11:30.120039088Z

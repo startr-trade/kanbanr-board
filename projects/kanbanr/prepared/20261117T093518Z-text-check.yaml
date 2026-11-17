@@ -1,0 +1,23 @@
+id: 20261117T093518Z-text-check
+kind: text-check
+subject:
+  item: FTR-047
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: names nav.ts, NAV entries, App.tsx or a page area FTR-047 changed; what it states (Catalog under Records after Docs, Baseline under Architecture, Plan replacing Schedule and Gantt, the shell reading /index) matches the merged web/src/nav.ts
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    commits:
+    - ae594c6c691309e712aadcb71828916381cf17b3
+    - 4719737bf1e151b087e5cc3d46d2649aea8b1b44
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: FTR-047 change
+  url: commit:4719737bf1e151b087e5cc3d46d2649aea8b1b44
+by: Claude
+origin: conversation
+at: 2026-11-17T09:35:18.322404151Z
+rev: 4719737bf1e151b087e5cc3d46d2649aea8b1b44

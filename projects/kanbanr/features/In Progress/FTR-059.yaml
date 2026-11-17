@@ -39,7 +39,8 @@ todo_lists:
     changed_at: 2026-11-16T23:01:24.685105516Z
   - key: T6
     text: "T6: api/crates/kanbanr-cli/src/main.rs (run_doctor warnings, GitCmd::Status lines) and api/crates/kanbanr-cli/src/recover.rs (the Hooks section, DEF-093). Test local_mode::doctor_git_status_and_recover_name_a_hook_another…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T02:15:32.123828156Z
   - key: T7
     text: "T7: Pinning tests: api/crates/kanbanr-cli/src/scm.rs a_chained_hook_runs_first_and_its_failure_fails_the_commit (R-2), api/crates/kanbanr-core/src/scm.rs every_commit_rule_the_guard_applies_a_git_hook_applies_too (R-5), a…"
     state: Completed
@@ -286,4 +287,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:27:47.964505745Z
-updated_at: 2026-11-17T01:28:54.733863453Z
+updated_at: 2026-11-17T02:15:32.123828156Z

@@ -6725,3 +6725,18 @@
   revoked_at: 2026-11-17T11:15:14.065952407Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-383
+  role: build
+  item: DEF-102
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: fix/DEF-102-a-board-write-can-land-without-its-commi
+  base: 7241bb4449d18968b009bf77d408f5764373c75c
+  issued_by: Venkatraman B
+  issued_at: 2026-11-17T11:17:19.84851695Z
+  expires_at: 2026-11-18T11:17:19.84851695Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/def-102
+  claimed_at: 2026-11-17T11:17:19.84851695Z

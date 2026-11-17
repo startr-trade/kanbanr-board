@@ -1,0 +1,24 @@
+id: 20261117T134109Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:DEF-097
+fields:
+  outcome: confirmed
+  why: DEF-097 says MNT-002's claude.rs comment edits had already landed before its change; MNT-002's M2 lists claude.rs comments at :199 and :247, both completed, so the order it states holds.
+  covers:
+    text_changed_at: 2026-11-17T04:26:05+05:30
+    text_hash: 02a1b195f7e51e44
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    edits: []
+sources:
+- label: kanbanr claude permissions warns that .claude/settings.local.json is not ignored when a root-anchored line ignores it
+  url: item:DEF-097
+- label: MNT-002 change
+  url: commit:89fc67cbb9feec4d43e159171f51a8913c22be02
+by: Claude
+origin: conversation
+at: 2026-11-17T13:41:09.033254316Z
+rev: 89fc67cbb9feec4d43e159171f51a8913c22be02

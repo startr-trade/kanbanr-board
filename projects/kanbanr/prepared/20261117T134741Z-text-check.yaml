@@ -1,0 +1,24 @@
+id: 20261117T134741Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: doc:notes/v080-design-decisions-2026-11-16.md
+fields:
+  outcome: confirmed
+  why: Compared the log's FTR-006 rows (kept in v0.8.0 under A-S1, the acceptance card in its own group keyed system-baseline, 'design at three levels, system level accepted once' accepted with the item, A-K1 undoing the doubled rename while keeping the approved test name readiness::tests::system_system_baseline_accepted_gate) with FTR-006's R-4, R-12 test names and reviewgroups.rs's SYSTEM_BASELINE key; the what-line fix A-K1 asked for is in the current definition
+  covers:
+    text_changed_at: 2026-11-16T23:39:06+05:30
+    text_hash: 8e1c7347572c8555
+    commits:
+    - 657a7d9f36747222dde5dd14487b2fcf2ae5b982
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits: []
+sources:
+- label: "v0.8.0 design wave: the decisions (16 Nov 2026)"
+  url: doc:notes/v080-design-decisions-2026-11-16.md
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-17T13:47:41.253659672Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

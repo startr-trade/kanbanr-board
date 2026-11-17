@@ -55,6 +55,9 @@ todo_lists:
     text: "T9: Skill, docs, changelog:"
     state: Completed
     changed_at: 2026-11-17T03:14:22.102577583Z
+  - key: T10
+    text: "T10 Select all crashes when toggled off (found in the 17 Nov sitting) — `web/src/pages/review/GroupView.tsx` line ~297: read `e.currentTarget.checked` into a const in the onChange handler before calling `setSel`, never inside the updater (React clears currentTarget after the handler returns, so the deferred updater read null: 'Cannot read properties of null (reading checked)'). Same hygiene in `web/src/pages/releases/ReleaseBody.tsx` ~198 (capture `e.target.checked` first). Test (red first): `web::check_review_select_all_ticks_and_unticks_without_error` (R-2) in `web/scripts/check-review-groups.mjs`, rendered through scripts/lib/render.mjs: tick Select all, untick it, the page still renders and nothing is selected. Rerun check:review-groups, check:review-batch, check:releases (if present), check:ui, tsc -b. [sonnet] 1h."
+    state: NotStarted
   created_at: 2026-11-16T18:30:20.862975567Z
 definition:
   statement: A Review page that groups waiting decisions by the decision they need, as tabs with counts, where the person selects items within one group and records that one decision for all of them with one confirmation, for the person clearing a backlog of decisions, so that agreeing stays cheap enough that it is never bypassed
@@ -440,4 +443,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T15:14:07.757743325Z
-updated_at: 2026-11-17T15:32:25.60181386Z
+updated_at: 2026-11-17T15:32:26.457958718Z

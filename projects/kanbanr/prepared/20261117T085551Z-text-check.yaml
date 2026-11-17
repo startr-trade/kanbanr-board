@@ -1,0 +1,22 @@
+id: 20261117T085551Z-text-check
+kind: text-check
+subject:
+  item: DEF-096
+  target: item:MNT-001
+fields:
+  outcome: confirmed
+  why: MNT-001 says git tidy after DEF-096 removes merged item branches, including those that reached the line through a release; the merged tidy_candidates lists them (R-3 test an_item_branch_merged_through_a_release_is_listed)
+  covers:
+    text_changed_at: 2026-11-17T11:37:39+05:30
+    commits:
+    - a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+    edits: []
+sources:
+- label: Reconcile kanbanr's evidence against its code
+  url: item:MNT-001
+- label: DEF-096 change
+  url: commit:a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+by: Claude
+origin: conversation
+at: 2026-11-17T08:55:51.150169434Z
+rev: a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8

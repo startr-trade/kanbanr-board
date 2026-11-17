@@ -1,0 +1,25 @@
+id: 20261117T090623Z-text-check
+kind: text-check
+subject:
+  item: DEF-071
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: names a file DEF-071 changed (releases.rs, releaseAction.ts, ReleasesPage.tsx, main.rs or local_mode.rs) but states nothing about adopting an existing release branch or the disabled button's reason that the merged code contradicts
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    commits:
+    - 2831ee09b6dedebe13bf13af3264029c155ade9c
+    - fb9e2de654b06e8dc0c1572e04d5c1e69be70bb9
+    - 04d499e94dac27ad7af06d43f044feb7a68a2b7e
+    - cfc8942e372f3d66d172a78f548478b3bc90281a
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: DEF-071 change
+  url: commit:cfc8942e372f3d66d172a78f548478b3bc90281a
+by: Claude
+origin: conversation
+at: 2026-11-17T09:06:23.405172113Z
+rev: cfc8942e372f3d66d172a78f548478b3bc90281a

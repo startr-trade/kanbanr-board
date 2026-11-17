@@ -1,0 +1,34 @@
+id: 20261117T134721Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: doc:design/process-as-configuration.md
+fields:
+  outcome: confirmed
+  why: Compared section 8's sixth-part bullet (Part::SystemBaseline puts system_baseline_accepted in the @build gate, one of five GATES with links the only non-gate part, Part::ALL six, existing projects opt in via catalog baseline init or config method --on system-baseline, warning per changed row never a block, exempt asked nothing) with method.rs Part::ALL/GATES and readiness.rs system_baseline_gaps; as built
+  covers:
+    text_changed_at: 2026-11-17T19:02:04+05:30
+    text_hash: a93dfd9e8b337695
+    commits:
+    - 92a23082cc902950712d885d3c92f4a8f0dbdc40
+    - af095d62cfc2c3657c10c119798d8c0b4762d357
+    - c250d7210b113e2025063805114a8c5c99eeee8f
+    - 657a7d9f36747222dde5dd14487b2fcf2ae5b982
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits:
+    - be5310368855d364602c8f798408fce1bf3ebd99
+    - b9523beb9085f4ae8814cf3c03a4776619f85ae6
+    - 8339d3fc6f11ac4dde29eeb7a899557845f56539
+    - 7781701ba1bc47550550b072988948e4c789a059
+    - 007ac34d375ef58a1038dff3bb71046dfc12c40f
+    - bb3ffc3fd21d57cfba9f41a4a85d90a5b50e7c6c
+sources:
+- label: "Process is configuration: declarable guardrails on workflow transitions"
+  url: doc:design/process-as-configuration.md
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-17T13:47:21.041233333Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

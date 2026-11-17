@@ -232,8 +232,8 @@ definition:
       checked_rev: 6b24a02
   approval:
     by: Claude
-    at: 2026-11-17T12:59:20.597757057Z
-    rev: babbc629e8209457
+    at: 2026-11-17T15:45:50.61849061Z
+    rev: cb1f403104519a22
     parts:
       goals/G-4: ca6587b09b8ed8a7
       goals/G-5: ca61e5b09b8b8f8a
@@ -264,7 +264,6 @@ definition:
       "requirements/R-5/tests/katalogr::docviews::tests::a_position_no_context_holds_names_the_missing_position": 55b0fe6c72535f5b
       "requirements/R-5/tests/web::doc_views_show_source_when_katalogr_is_absent": 040644ca192f36de
       requirements/R-6: 7b281ba7287ecd36
-      "requirements/R-6/tests/manual: a doc with a structure block reads as one figure: diagram, position, exact or not, source": 4f1339685558e840
       "requirements/R-6/tests/web::doc_views_draw_with_pele_and_show_position_and_id": 33650354a6d9b1d1
       requirements/R-7: e260d1623a70cf8c
       "requirements/R-7/tests/local_mode::a_cut_with_a_stub_katalogr_saves_the_snapshot_and_names_its_repos": b4df2735f7a6482a
@@ -306,6 +305,14 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - at: 2026-11-17T15:45:50.61849061Z
+    by: Claude
+    verdict: approved
+    rev: cb1f403104519a22
+    status: In Progress
+    origin: delegated
+    delegation: DLG-001
+    scope: tests
   signoffs:
   - id: design-review
     by: Claude
@@ -434,4 +441,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243604913Z
-updated_at: 2026-11-17T15:45:48.747229191Z
+updated_at: 2026-11-17T15:45:50.61849061Z

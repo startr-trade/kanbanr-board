@@ -189,7 +189,8 @@ definition:
     tests:
     - name: monitor_reads::overview_and_attention_stay_small
       kind: integration
-      state: planned
+      state: green
+      checked_rev: ac5110d
     - name: "walkthrough: the Overview lists every waiting kind with Review's counts, shows the running sprint and release, and every tile opens its list, within budget"
       kind: walkthrough
       state: planned
@@ -338,4 +339,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.127420259Z
-updated_at: 2026-11-17T03:27:04.406181458Z
+updated_at: 2026-11-17T03:27:04.991124585Z

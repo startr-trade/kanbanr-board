@@ -63,7 +63,8 @@ definition:
       state: red
     - name: releaseprep::tests::a_relative_link_reaches_the_parents_notes
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 188f4cb
     violates: FEAT-184/R-2
   - id: R-2
     kind: functional
@@ -171,4 +172,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:54:56.381247291Z
-updated_at: 2026-11-17T01:16:21.025782417Z
+updated_at: 2026-11-17T01:30:06.683883958Z

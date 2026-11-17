@@ -129,7 +129,8 @@ definition:
     tests:
     - name: web::check_board_lane_bar_has_a_table_and_filters
       kind: unit
-      state: planned
+      state: green
+      checked_rev: e9459834d0e6333667b0cee4aa97cb16d6fec8fd
   - id: R-8
     kind: functional
     text: THE SYSTEM SHALL give, from the board's recorded moves, each displayed status's moves in and out on each of the last 28 days and the day each item entered its current status, and SHALL say under each lane's name how many items came in and went out in the last 7 days and how many days the oldest item has been in the lane
@@ -450,4 +451,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T09:27:49.129720031Z
+updated_at: 2026-11-17T09:27:49.892809355Z

@@ -1,0 +1,24 @@
+id: 20261117T084120Z-text-check
+kind: text-check
+subject:
+  item: DEF-077
+  target: item:DEF-034
+fields:
+  outcome: confirmed
+  why: names a file DEF-077 changed (releases.rs, releasegates.rs, store.rs, gitmodel.rs, main.rs or releaseAction.ts) but states nothing about items_merged, merged_fix's text, the implied checks or the cut-wait reason; compared with the merged code
+  covers:
+    text_changed_at: 2026-11-17T13:12:45+05:30
+    commits:
+    - 09891d4ed3fc1374831a2e4100031e186fa74fac
+    - 57ee30d8cbfdc18a076f17d71243f06e07c8af39
+    - 1bef95424ee7346b7df1515a3e283c89026660a8
+    edits: []
+sources:
+- label: The Releases page lists releases in the order they were added, and a stage button has no confirmation
+  url: item:DEF-034
+- label: DEF-077 change
+  url: commit:1bef95424ee7346b7df1515a3e283c89026660a8
+by: Claude
+origin: conversation
+at: 2026-11-17T08:41:20.901448988Z
+rev: 1bef95424ee7346b7df1515a3e283c89026660a8

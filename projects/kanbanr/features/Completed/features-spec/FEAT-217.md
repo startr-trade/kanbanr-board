@@ -31,7 +31,7 @@ not read as features.
    - An absent or empty kind counts as `feature`, because `feature add` with no `--kind` is a feature (`definition_template` defaults to `"feature"`, main.rs:6421).
    - A kind that is not mapped gets `codes.default`, which itself defaults to `FEAT`.
    - With no `codes` configured at all, every item gets `FEAT-`, exactly as today.
-4. **Codes are never renamed.** Changing a kind (`feature edit --kind`, batch `feature.edit`, `defect`) leaves the code alone. An explicit `--code` / `new_code` behaves as today.
+4. **A kind change never renames a code.** Changing a kind (`feature edit --kind`, batch `feature.edit`, `defect`) leaves the code alone. An explicit `--code` / `new_code` renames the item and keeps the old code as an alias, so references to it still resolve ([ADR-0027](/p/kanbanr/docs/file/decisions/0027-a-code-names-one-item-for-ever.md), [FTR-056](/p/kanbanr/feature/FTR-056)).
 5. **"Distinct" means distinct kind keys.** Two kind keys may not be the same after trim and lowercase. Several kinds may map to the same prefix on purpose, because that is how `bug` → `DEF` works.
 
 ### Format: `projects/<p>/config.yaml`

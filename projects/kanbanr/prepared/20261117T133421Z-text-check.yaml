@@ -1,0 +1,29 @@
+id: 20261117T133421Z-text-check
+kind: text-check
+subject:
+  item: FTR-056
+  target: item:FTR-030
+fields:
+  outcome: confirmed
+  why: FTR-030's only 'rename' is the clone's directory mv of the board folder, unrelated to item codes; it names no code lookup or alias behaviour
+  covers:
+    text_changed_at: 2026-11-17T01:43:01+05:30
+    text_hash: 79c3ac0262f581de
+    commits:
+    - 8b09b420d67161e89af8945b5e4c0382200110c2
+    - 5853e141e1b907d6e884205c546c51f115b577c7
+    - 1cbbe12f1caf21d9f06023b18736aa2ec29f3793
+    - d16e7e57fd80bf5f37cc9ca500891641d0e89667
+    - 6752136f5cb1289059c9c6f4803972d6c95e2daf
+    - 5cfd799c619ac8ac16633bfa4db2138afe1c3b6b
+    - 804b082b063dc22c5f1a528ecce536a7d97a5696
+    edits: []
+sources:
+- label: Host a read-only monitor on Kubernetes, kept current from the board's git remote
+  url: item:FTR-030
+- label: FTR-056 change
+  url: commit:804b082b063dc22c5f1a528ecce536a7d97a5696
+by: Claude
+origin: conversation
+at: 2026-11-17T13:34:21.590834348Z
+rev: 804b082b063dc22c5f1a528ecce536a7d97a5696

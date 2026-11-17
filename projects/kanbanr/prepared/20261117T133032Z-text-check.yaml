@@ -1,0 +1,23 @@
+id: 20261117T133032Z-text-check
+kind: text-check
+subject:
+  item: DEF-102
+  target: item:FEAT-029
+fields:
+  outcome: confirmed
+  why: FEAT-029 asks for an OS advisory lock around mutate-then-commit; DEF-102 keeps that flock (with_lock_for, same .kanbanr.lock) and only bounds the wait, so the text still describes what exists.
+  covers:
+    text_changed_at: 2026-09-28T12:28:07+05:30
+    text_hash: e1e7c1a98d677100
+    commits:
+    - 596a770793efa573a22ca6a23e3e0fb97a2ca4ef
+    edits: []
+sources:
+- label: "Concurrency: write lock"
+  url: item:FEAT-029
+- label: DEF-102 change
+  url: commit:596a770793efa573a22ca6a23e3e0fb97a2ca4ef
+by: Claude
+origin: conversation
+at: 2026-11-17T13:30:32.568742028Z
+rev: 596a770793efa573a22ca6a23e3e0fb97a2ca4ef

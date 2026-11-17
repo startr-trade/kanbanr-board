@@ -109,7 +109,8 @@ definition:
     tests:
     - name: write::tests::a_write_waits_for_the_lock_at_most_its_bound_and_names_the_holder
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 596a770793efa573a22ca6a23e3e0fb97a2ca4ef
   - id: R-5
     kind: functional
     text: IF a board write stops at any step before its commit (killed, crashed or power lost), THEN THE SYSTEM SHALL, at the next write, put that write's changes back as the last commit has them and say which write and files it put back; and IF it stopped after its commit, THEN THE SYSTEM SHALL keep that commit as the write's only record
@@ -290,4 +291,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T23:19:40.449979573Z
-updated_at: 2026-11-17T11:41:40.37298487Z
+updated_at: 2026-11-17T11:41:41.078058103Z

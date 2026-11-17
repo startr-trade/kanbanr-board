@@ -139,7 +139,8 @@ definition:
     tests:
     - name: local_mode::doctor_summarises_the_evidence_when_run_from_the_project_folder
       kind: integration
-      state: planned
+      state: green
+      checked_rev: b394d65
   - id: R-9
     kind: functional
     text: "THE SYSTEM's own board SHALL be reconciled: the suite re-run on main so every green names the revision it ran at, each vanished green renamed to the test's current name (approved by the person) or returned to planned with a defect filed where a shipped requirement lost its proof, every merged item branch `kanbanr doctor` lists deleted locally, and the decision on pre-method items recorded in this spec"
@@ -253,4 +254,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243177075Z
-updated_at: 2026-11-17T05:55:14.217997223Z
+updated_at: 2026-11-17T06:07:38.169516534Z

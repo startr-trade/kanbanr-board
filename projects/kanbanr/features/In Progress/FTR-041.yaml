@@ -181,7 +181,8 @@ definition:
     tests:
     - name: web::check_releases_filter_reads_no_closed_table
       kind: unit
-      state: planned
+      state: green
+      checked_rev: ef8a810
   approval:
     by: Claude
     at: 2026-11-16T18:34:00.369708574Z
@@ -287,4 +288,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:07:38.862067635Z
-updated_at: 2026-11-17T06:25:39.595969861Z
+updated_at: 2026-11-17T06:25:40.425055451Z

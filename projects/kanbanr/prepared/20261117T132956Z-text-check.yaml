@@ -1,0 +1,24 @@
+id: 20261117T132956Z-text-check
+kind: text-check
+subject:
+  item: FTR-058
+  target: doc:notes/v080-design-decisions-2026-11-16.md
+fields:
+  outcome: confirmed
+  why: Compared the decision log's FTR-058 rows (Q3 muted '· 4 ms', A-C5 make ci records at HEAD, B-43 tracked tests only, hand-written JUnit reader, no threshold, T8 split only if late) with FTR-058's R-4, R-8, R-9, R-10, R-12 and the built timings routes; they match
+  covers:
+    text_changed_at: 2026-11-16T23:39:06+05:30
+    text_hash: 8e1c7347572c8555
+    commits:
+    - b8bb85ed382717279bfa3b39aa8daa718df00db9
+    - 089c3c4dcce0093a80a46f59d3e8032729db3b9c
+    edits: []
+sources:
+- label: "v0.8.0 design wave: the decisions (16 Nov 2026)"
+  url: doc:notes/v080-design-decisions-2026-11-16.md
+- label: FTR-058 change
+  url: commit:089c3c4dcce0093a80a46f59d3e8032729db3b9c
+by: Claude
+origin: conversation
+at: 2026-11-17T13:29:56.689096568Z
+rev: 089c3c4dcce0093a80a46f59d3e8032729db3b9c

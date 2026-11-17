@@ -1,0 +1,24 @@
+id: 20261117T135033Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: FTR-046's tokens and UI kit are what FTR-006's Review acceptance card and Catalog state use; FTR-046 states nothing about baselines, and its component names are unchanged by FTR-006 T7
+  covers:
+    text_changed_at: 2026-11-17T04:51:17+05:30
+    text_hash: 7fc6a3bca8f4ec8f
+    commits:
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits: []
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-17T13:50:33.957551313Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

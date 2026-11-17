@@ -1,0 +1,29 @@
+id: 20261117T134233Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:FTR-041
+fields:
+  outcome: confirmed
+  why: FTR-041's docs/src paths are covered by its own Wave and order line (read docs/src as docs/guide, X7) and its releases.rs chain slot before MNT-002 M5 matches the plan; MNT-002's move changes none of the Releases-page facts it states.
+  covers:
+    text_changed_at: 2026-11-17T08:22:42+05:30
+    text_hash: 28022d56759e7bb5
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    - 7b6354e1fd41abea0d5e7194611e307ded768ec7
+    - 421229ebdcce61b6a9326ac70204f9d0daaed563
+    - 85c805b02ad704b21a056480b0850c0d07519ad3
+    - 43ebf640a84ce813b1a98cb08908fea2a9568777
+    edits: []
+sources:
+- label: The Releases page groups releases into Current, Planned and Released tabs, each release an accordion with a table of its items
+  url: item:FTR-041
+- label: MNT-002 change
+  url: commit:43ebf640a84ce813b1a98cb08908fea2a9568777
+by: Claude
+origin: conversation
+at: 2026-11-17T13:42:33.778868136Z
+rev: 43ebf640a84ce813b1a98cb08908fea2a9568777

@@ -1,0 +1,33 @@
+id: 20261117T133654Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: doc:design/process-as-configuration.md
+fields:
+  outcome: confirmed
+  why: Compared section 8's third-decision-mode bullet (conversation joins monitor and delegated, one-time pass from the person's answer, decisions::authorize returns Authorized::Heard, monitor refuses a person's verdict in this mode) with decisions.rs, where Authorized::Heard exists and authorize returns it; the origin list in section 2 already names conversation
+  covers:
+    text_changed_at: 2026-11-17T19:02:04+05:30
+    text_hash: a93dfd9e8b337695
+    commits:
+    - 6d1e3bc9e75b37773af12dc4fc5675e92a8a5aa8
+    - 26d9f33f3f5e5a9362599073a7921ed7280001ac
+    - 34c47ce1f07454f1f03fa2268735353959e05517
+    - 73628de691ce83c086ab94b3deb401e77049ccf9
+    - 601381902e53a1011556e9746b8c22d4b5069baa
+    edits:
+    - be5310368855d364602c8f798408fce1bf3ebd99
+    - b9523beb9085f4ae8814cf3c03a4776619f85ae6
+    - 8339d3fc6f11ac4dde29eeb7a899557845f56539
+    - 7781701ba1bc47550550b072988948e4c789a059
+    - 007ac34d375ef58a1038dff3bb71046dfc12c40f
+    - bb3ffc3fd21d57cfba9f41a4a85d90a5b50e7c6c
+sources:
+- label: "Process is configuration: declarable guardrails on workflow transitions"
+  url: doc:design/process-as-configuration.md
+- label: FTR-035 change
+  url: commit:601381902e53a1011556e9746b8c22d4b5069baa
+by: Claude
+origin: conversation
+at: 2026-11-17T13:36:54.445201055Z
+rev: 601381902e53a1011556e9746b8c22d4b5069baa

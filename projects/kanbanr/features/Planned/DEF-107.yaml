@@ -13,7 +13,17 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks:
+  - key: T1
+    text: "T1 Pick the named record — `api/crates/kanbanr-cli/src/main.rs`: `enum Recorded<'a>`, `recorded_by(resp, asked, which)` per Behaviour; both callers updated; unit tests `cli::recorded_by_reads_the_named_signoff` (R-1) in the file's tests module (red first). Depends on —. [haiku] 0.75 agent-hour."
+    state: NotStarted
+  - key: T2
+    text: "T2 The terminal case — `api/crates/kanbanr-cli/tests/local_mode.rs`: `cli::signoff_by_the_person_prints_the_person_when_an_earlier_signoff_was_delegated` (R-1) and keep `cli::signoff_under_a_delegation_still_prints_claude_under_it` (R-1, rename or reuse the case at ~13272); `CHANGELOG.md` (HOT) Fixed line (DEF-107). Depends on T1. [haiku] 0.75 agent-hour."
+    state: NotStarted
+  created_at: 2026-11-17T12:07:17.009120352Z
 definition:
   statement: A sign-off or approval whose confirmation line names the person or delegation that recorded that very record, for the person who runs kanbanr signoff or approve in a terminal, so that a person's own sign-off is never printed as Claude's delegated one
   goals:
@@ -41,4 +51,4 @@ definition:
       kind: unit
       state: planned
 created_at: 2026-11-17T10:02:31.719764009Z
-updated_at: 2026-11-17T12:07:16.044227103Z
+updated_at: 2026-11-17T12:07:17.009141774Z

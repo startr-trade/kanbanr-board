@@ -1,0 +1,22 @@
+id: 20261117T083439Z-text-check
+kind: text-check
+subject:
+  item: DEF-086
+  target: item:DEF-084
+fields:
+  outcome: confirmed
+  why: "read DEF-084's R-5 and its skill.rs needles against the merged SKILL.md: the three needles are kept; the new opening exempts only the manual and walkthrough: tests, which R-5 does not cover"
+  covers:
+    text_changed_at: 2026-11-17T04:22:40+05:30
+    commits:
+    - bf3c9fc17437e0be9258660b9c690c18d39816c9
+    edits: []
+sources:
+- label: The skill leaves the styling approach undecided, skips the formatter, misreports what is waiting, and names tests capture can't read
+  url: item:DEF-084
+- label: DEF-086 change
+  url: commit:bf3c9fc17437e0be9258660b9c690c18d39816c9
+by: Claude
+origin: conversation
+at: 2026-11-17T08:34:39.631701991Z
+rev: bf3c9fc17437e0be9258660b9c690c18d39816c9

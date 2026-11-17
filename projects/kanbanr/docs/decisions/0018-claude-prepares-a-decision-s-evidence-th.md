@@ -88,6 +88,8 @@ command's words. Nothing in core decided it.
 
 - A ratification is a repeat only while no override Claude made waits for one, so a prepared ratification stays live (`doctor::awaiting_ratification`) until the person's one click closes every waiting override on the item, a batch of them included ([DEF-064](/p/kanbanr/feature/DEF-064)).
 
+- A prepared text check lasts as long as the text it checked ([DEF-102](/p/kanbanr/feature/DEF-102), 17 Nov 2026). The record stores a stable hash of the checked text (`Flag.target_hash`) and settles the flag while the hash matches; a task, test, history or status write on the target item no longer counts as a change to its text, and a check made before hashes were recorded counts while the text is unchanged since the time it recorded. A check whose target text changes lapses. See [ADR-0033](/p/kanbanr/docs/file/decisions/0033-a-board-write-is-committed-or-undone.md) for the write side.
+
 ## Compliance
 
 - `origin::tests::claude_is_refused_every_verdict_and_a_person_none` and
@@ -96,5 +98,6 @@ command's words. Nothing in core decided it.
   `prepared::tests::rejecting_keeps_the_record_and_makes_no_verdict` (FTR-034/R-3).
 - `web::prepared`, the web check that the panel shows its sources and has one primary button
   (FTR-034/R-2).
+
 
 

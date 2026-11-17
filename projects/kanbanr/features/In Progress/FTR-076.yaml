@@ -102,7 +102,7 @@ definition:
     - name: charterview::tests::goal_marks_per_release_count_what_the_items_list_shows
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: 1c9a096
   - id: R-5
     kind: functional
     text: "WHERE the project works in releases, THE SYSTEM SHALL give each goal one point per shipped release: the requirements proven, of total, of the items serving the goal that shipped in that release or an earlier one, read from the evidence recorded today, and THE monitor SHALL draw it as one single-series chart per goal on one axis, captioned as read from today's evidence"
@@ -315,4 +315,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T06:16:46.6844283Z
-updated_at: 2026-11-17T07:10:30.640719988Z
+updated_at: 2026-11-17T07:10:31.369887983Z

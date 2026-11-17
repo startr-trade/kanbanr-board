@@ -1,0 +1,27 @@
+id: 20261117T133933Z-text-check
+kind: text-check
+subject:
+  item: FTR-049
+  target: item:FTR-043
+fields:
+  outcome: confirmed
+  why: Its PlacedItem.pending and Band.pending fields, left empty until FTR-049, are filled by planview.rs from planning::list pending decisions and drawn in RowItems.tsx, as the text says FTR-049 does
+  covers:
+    text_changed_at: 2026-11-17T09:35:01+05:30
+    text_hash: 0984d05788f8ae7a
+    commits:
+    - 6c8c1e4da83c1f9f5cc2dc85953227f382bff07c
+    - 685e457b1af3dda6efb1c00962123bd8fae1467c
+    - 5ea28bbcb10c522b283a6123312c396a5b2066dd
+    - 4419a51052295ba8a44f76ddbd36fc625e1501ef
+    - 04a291349abc292db8ddfe9c86c49bd93dc58ee3
+    edits: []
+sources:
+- label: One Plan page joins the Gantt and the Schedule, with Current, Planned and Past tabs and today in focus
+  url: item:FTR-043
+- label: FTR-049 change
+  url: commit:04a291349abc292db8ddfe9c86c49bd93dc58ee3
+by: Claude
+origin: conversation
+at: 2026-11-17T13:39:33.204525327Z
+rev: 04a291349abc292db8ddfe9c86c49bd93dc58ee3

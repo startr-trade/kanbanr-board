@@ -66,7 +66,8 @@ definition:
     tests:
     - name: store::tests::a_tasks_dependencies_footprint_and_estimate_are_recorded
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 4fb5302
     - name: models::tests::a_tasks_new_fields_are_skipped_when_empty_and_round_trip
       kind: unit
       state: green
@@ -319,4 +320,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:21.761566411Z
-updated_at: 2026-11-17T03:10:29.212555431Z
+updated_at: 2026-11-17T03:39:43.781865724Z

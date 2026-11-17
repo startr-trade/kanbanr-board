@@ -1,0 +1,23 @@
+id: 20261117T133256Z-text-check
+kind: text-check
+subject:
+  item: DEF-105
+  target: item:FTR-062
+fields:
+  outcome: confirmed
+  why: FTR-062 lists its repository docs under docs/guide already (noting MNT-002's rename) and says nothing on how docs-folded judges them, so DEF-105's resolution leaves it true.
+  covers:
+    text_changed_at: 2026-11-17T04:51:21+05:30
+    text_hash: b7eb6115c876d41a
+    commits:
+    - e299ee9fa5f28fa6c956209d2363db6fad17e18d
+    edits: []
+sources:
+- label: "Co-ordinate builds across agents: shared caches, build slots and only the tests a change needs"
+  url: item:FTR-062
+- label: DEF-105 change
+  url: commit:e299ee9fa5f28fa6c956209d2363db6fad17e18d
+by: Claude
+origin: conversation
+at: 2026-11-17T13:32:56.686036116Z
+rev: e299ee9fa5f28fa6c956209d2363db6fad17e18d

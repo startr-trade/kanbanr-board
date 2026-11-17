@@ -120,7 +120,8 @@ definition:
     tests:
     - name: local_mode::a_write_killed_at_each_step_is_committed_once_or_not_at_all
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 2edb542
     - name: writejournal::tests::recover_after_a_commit_only_clears_the_journal
       kind: unit
       state: green
@@ -301,4 +302,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T23:19:40.449979573Z
-updated_at: 2026-11-17T12:43:38.148505932Z
+updated_at: 2026-11-17T12:43:38.894124572Z

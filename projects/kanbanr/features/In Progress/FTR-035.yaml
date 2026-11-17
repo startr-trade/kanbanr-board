@@ -92,7 +92,8 @@ definition:
       state: planned
     - name: models::tests::the_question_and_answer_survive_an_older_reader
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: tests::the_guard_refuses_claude_making_a_pass
       kind: unit
       state: planned
@@ -206,4 +207,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-12T12:40:34.664447235Z
-updated_at: 2026-11-17T07:53:41.769158282Z
+updated_at: 2026-11-17T07:59:00.735434908Z

@@ -1,0 +1,24 @@
+id: 20261117T134031Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:DEF-086
+fields:
+  outcome: confirmed
+  why: DEF-086 states its docs live under docs/guide per MNT-002 and its change is skill wording and a changelog line; the move leaves both true.
+  covers:
+    text_changed_at: 2026-11-17T04:26:02+05:30
+    text_hash: 40e7e721bbcf0937
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    edits: []
+sources:
+- label: The skill says a test is never a kanbanr command, just below the rule that kanbanr proves walkthrough tests
+  url: item:DEF-086
+- label: MNT-002 change
+  url: commit:89fc67cbb9feec4d43e159171f51a8913c22be02
+by: Claude
+origin: conversation
+at: 2026-11-17T13:40:31.695524585Z
+rev: 89fc67cbb9feec4d43e159171f51a8913c22be02

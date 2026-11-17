@@ -1,0 +1,23 @@
+id: 20261117T093954Z-text-check
+kind: text-check
+subject:
+  item: FTR-004
+  target: item:DEF-062
+fields:
+  outcome: confirmed
+  why: names a file, type or route FTR-004 changed (store.rs signoff_feature_pinned_as, doctor run_project, refs, position read_at/tree_at, --at, sprints, models) and what it states matches the merged picks.rs, repodocs.rs and the sign-off route; FTR-004's new fields are additive
+  covers:
+    text_changed_at: 2026-11-14T22:09:22+05:30
+    commits:
+    - 6b52d63a4c94e4a2d566eed4897a69aa7c1e0a35
+    - 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+    edits: []
+sources:
+- label: Five v0.6.0 tests fail on macOS and Windows
+  url: item:DEF-062
+- label: FTR-004 change
+  url: commit:3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+by: Claude
+origin: conversation
+at: 2026-11-17T09:39:54.331694349Z
+rev: 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52

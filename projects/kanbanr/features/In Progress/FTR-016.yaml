@@ -94,7 +94,8 @@ definition:
       checked_rev: 3945bc3
     - name: view_daemon::the_doc_views_route_answers_through_a_fake_katalogr
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 3945bc3
   - id: R-4
     kind: functional
     text: THE SYSTEM SHALL decide what katalogr can do from the capability names in `GET /api/v1/meta` (`views`, `web-view`), never from a version number, and ignore fields it does not know.
@@ -355,4 +356,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243604913Z
-updated_at: 2026-11-17T08:00:03.945891482Z
+updated_at: 2026-11-17T08:00:04.479636849Z

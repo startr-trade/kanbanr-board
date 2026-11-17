@@ -1,0 +1,23 @@
+id: 20261117T133739Z-text-check
+kind: text-check
+subject:
+  item: FTR-048
+  target: item:FTR-076
+fields:
+  outcome: confirmed
+  why: Compared its claim that goal progress reuses the Overview's overview::goal_facts (pub(crate) at overview.rs:577) with charterview.rs, which calls it, so the Charter and the Overview read the same goal counts
+  covers:
+    text_changed_at: 2026-11-17T12:28:51+05:30
+    text_hash: 72d37b5d89af04bf
+    commits:
+    - 2c17f56227dadc9514f7ae4082d64b615b51f6d5
+    edits: []
+sources:
+- label: "The Charter page is compact and visual: goals, non-goals and constraints as tables, the way travelled toward each goal, and lessons drawn as growth"
+  url: item:FTR-076
+- label: FTR-048 change
+  url: commit:2c17f56227dadc9514f7ae4082d64b615b51f6d5
+by: Claude
+origin: conversation
+at: 2026-11-17T13:37:39.805108523Z
+rev: 2c17f56227dadc9514f7ae4082d64b615b51f6d5

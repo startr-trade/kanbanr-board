@@ -1,0 +1,25 @@
+id: 20261117T133148Z-text-check
+kind: text-check
+subject:
+  item: DEF-104
+  target: item:DEF-020
+fields:
+  outcome: confirmed
+  why: R-3's rule (the user for a sign-off or an approval, Claude for the rest) still holds wherever no delegation is in force; DEF-104 refines it only in delegated mode, where readiness.rs subtracts delegated gaps from for_you and design/components/monitor.md (Needs you in delegated mode) records the split
+  covers:
+    text_changed_at: 2026-11-08T00:02:59+05:30
+    text_hash: 3265159be9edb26d
+    commits:
+    - 1a65fe4402e898223c06b625abb9c687410dfcad
+    - 68cec39ec016c3f03f8573aff881332105437a37
+    - 7bff2be850c443d3c91abda4cbfc6610095e466c
+    edits: []
+sources:
+- label: The monitor's stage counts leave out sign-offs
+  url: item:DEF-020
+- label: DEF-104 change
+  url: commit:7bff2be850c443d3c91abda4cbfc6610095e466c
+by: Claude
+origin: conversation
+at: 2026-11-17T13:31:48.60030884Z
+rev: 7bff2be850c443d3c91abda4cbfc6610095e466c

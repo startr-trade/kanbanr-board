@@ -226,8 +226,8 @@ definition:
       checked_rev: b3f17ffa197516ae630df382bdda1cb0cb89f536
   approval:
     by: Claude
-    at: 2026-11-17T12:57:37.030817565Z
-    rev: 012c2ea49f0778be
+    at: 2026-11-17T14:53:45.33505825Z
+    rev: 81b0556743a39dbe
     parts:
       goals/G-1: ca544db09b8002e6
       goals/G-4: ca6587b09b8ed8a7
@@ -246,7 +246,7 @@ definition:
       "requirements/R-2/tests/repodocs::tests::a_path_outside_the_repository_is_refused": ee4e15708de8b56d
       "requirements/R-2/tests/view_daemon::repo_doc_routes_answer_at_a_position_and_say_what_they_read": 8a13118b987420d5
       requirements/R-3: 07f9146c00630bd6
-      "requirements/R-3/tests/manual: the banner on a doc page is understood without explanation": d2626d0817d39ddf
+      "requirements/R-3/tests/manual: the person opens a doc page at an earlier position and judges that the banner's wording tells them, without explanation, which version they are reading and how to return to the current one": 0b4bf071a11d30a7
       "requirements/R-3/tests/web::position": 3015af6936c61632
       requirements/R-4: a42dabd5787a812d
       "requirements/R-4/tests/repodocs::tests::a_doc_missing_at_a_position_says_so_and_whether_main_has_it": 1cc34b85c42e5ce7
@@ -299,6 +299,14 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - at: 2026-11-17T14:53:45.33505825Z
+    by: Claude
+    verdict: approved
+    rev: 81b0556743a39dbe
+    status: In Progress
+    origin: delegated
+    delegation: DLG-001
+    scope: tests
   signoffs:
   - id: design-review
     by: Claude
@@ -424,4 +432,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243319086Z
-updated_at: 2026-11-17T14:53:14.942780693Z
+updated_at: 2026-11-17T14:53:45.33505825Z

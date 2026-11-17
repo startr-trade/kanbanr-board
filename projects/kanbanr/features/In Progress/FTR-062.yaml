@@ -100,7 +100,8 @@ definition:
       checked_rev: 981eec4faea4
     - name: buildrun::tests::each_run_is_recorded_with_its_task_wait_and_run_time
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 2be2d5f
   - id: R-4
     kind: functional
     text: WHERE sccache is installed and not turned off, THE SYSTEM SHALL compile every worktree's cargo commands through the project's own sccache server and cache, started with the main checkout and every worktree as base directories, restarting it for a new worktree only when no build of the project is running
@@ -355,4 +356,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.775171094Z
-updated_at: 2026-11-17T01:01:45.722991306Z
+updated_at: 2026-11-17T01:01:46.203090815Z

@@ -83,7 +83,7 @@ definition:
     - name: web::check_planning_action_asks_first_and_posts_one_decision
       kind: unit
       state: green
-      checked_rev: 6eed909
+      checked_rev: 04a2913
   - id: R-2
     kind: functional
     text: IF Claude records a planning decision, by the route or by the CLI, THEN THE SYSTEM SHALL refuse it, as it refuses Claude a verdict
@@ -296,4 +296,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.488993913Z
-updated_at: 2026-11-17T07:04:40.924294716Z
+updated_at: 2026-11-17T07:04:41.433315853Z

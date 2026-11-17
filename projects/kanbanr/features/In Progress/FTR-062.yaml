@@ -136,7 +136,8 @@ definition:
       checked_rev: 8dbc2bb
     - name: local_mode::build_web_reuses_the_cached_bundle_for_unchanged_sources
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 8dbc2bb
   - id: R-7
     kind: functional
     text: WHEN `kanbanr build affected` or `kanbanr build check` runs for a tier, THE SYSTEM SHALL choose, from the files changed since the base and cargo's dependency graph, the changed modules' tests and the dependents' compile checks for a task, the changed crates' and their dependents' tests for a merge into an item, and the full suite for a merge into the line or for a change to the lockfile, the toolchain, cargo's configuration or a build script
@@ -369,4 +370,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.775171094Z
-updated_at: 2026-11-17T03:27:12.692217131Z
+updated_at: 2026-11-17T03:27:13.510825615Z

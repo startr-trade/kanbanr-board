@@ -36,6 +36,8 @@ served by the view daemon — markdown image embedding works for any local diagr
   and their own slices (`/index`, `/config`, `/features/{code}`, `/features?status=`) through one
   shared client cache. The cache re-reads only what a `slices` event names. See
   [the component](/p/kanbanr/docs/file/design/components/monitor.md).
+- **Plans in agent-hours** ([FTR-060](/p/kanbanr/feature/FTR-060), [FTR-061](/p/kanbanr/feature/FTR-061), [ADR-0030](/p/kanbanr/docs/file/decisions/0030-agent-work-is-planned-in-agent-hour.md)): tasks carry their dependencies, files and estimates; `kanbanr ready --tasks --lanes N` proposes conflict-free lanes and a build scope can cover one task; `kanbanr plan` and the Flow panel forecast in hours from now, bounded by build slots, and show a date only where a person set one. See [the task graph](/p/kanbanr/docs/file/design/components/task-graph.md) and [the plan and its forecast](/p/kanbanr/docs/file/design/components/plan-forecast.md).
+- **Builds on one machine** ([FTR-062](/p/kanbanr/feature/FTR-062), [ADR-0031](/p/kanbanr/docs/file/decisions/0031-kanbanr-co-ordinates-builds-on-one.md)): `kanbanr build` gives agents' builds slots from a priority queue, a per-project compiler cache shared across worktrees, a cached monitor bundle, checks chosen by what changed and a merge queue that integrates one checked batch at a time; its state is machine-local, never on the board. See [build coordination](/p/kanbanr/docs/file/design/components/build-coordination.md).
 
 ## Positions and views
 

@@ -1,0 +1,30 @@
+id: 20261117T092734Z-text-check
+kind: text-check
+subject:
+  item: FTR-062
+  target: item:FTR-060
+fields:
+  outcome: confirmed
+  why: FTR-060's critical path and task branches are what the build queue and merge queue read, as merged
+  covers:
+    text_changed_at: 2026-11-17T12:41:16+05:30
+    commits:
+    - c616e37cac95bedfda4af8ebbf203b32acc81989
+    - 2be2d5f7079ef1115473da832478e67650292013
+    - e44bdac864960b16a197d900fc1bbe28c216c2ea
+    - b0e5fa0557afb72b6de8a121e5efaf51b5bee5d3
+    - 8dbc2bb8505ac2064e33a013d4d89aaf066a7010
+    - 84175c04125a87d026a9d6d7850127905783a08b
+    - 609281611cc66e0b2668dcd8b2df2e6c0a70878a
+    - fa2abeb829c44ec58bf11cd78c6c83da3bee4877
+    - bda8440afb8f6464cefa21e990d9cf1fc54b73e5
+    edits: []
+sources:
+- label: Tasks carry their dependencies and file footprint, so agents can take every task that is free to run
+  url: item:FTR-060
+- label: FTR-062 change
+  url: commit:bda8440afb8f6464cefa21e990d9cf1fc54b73e5
+by: Claude
+origin: conversation
+at: 2026-11-17T09:27:34.936893459Z
+rev: bda8440afb8f6464cefa21e990d9cf1fc54b73e5

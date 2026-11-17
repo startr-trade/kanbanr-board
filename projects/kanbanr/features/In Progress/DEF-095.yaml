@@ -89,7 +89,8 @@ definition:
       checked_rev: 981eec4faea4
     - name: web::check_releases_page_lists_prepared_records_no_form_shows
       kind: unit
-      state: planned
+      state: green
+      checked_rev: a8e6acc
     - name: "walkthrough: a gate result prepared for a gate no stage asks for appears in the release's Prepared, not required panel and is confirmed there"
       kind: walkthrough
       state: planned
@@ -212,4 +213,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T16:44:02.338686391Z
-updated_at: 2026-11-17T02:51:32.253501848Z
+updated_at: 2026-11-17T02:51:36.910124696Z

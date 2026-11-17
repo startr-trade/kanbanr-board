@@ -1,0 +1,24 @@
+id: 20261117T090813Z-text-check
+kind: text-check
+subject:
+  item: DEF-071
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: names a file DEF-071 changed (releases.rs, releaseAction.ts, ReleasesPage.tsx, main.rs or local_mode.rs) but states nothing about adopting an existing release branch or the disabled button's reason that the merged code contradicts
+  covers:
+    text_changed_at: 2026-11-17T13:14:17+05:30
+    commits:
+    - fb9e2de654b06e8dc0c1572e04d5c1e69be70bb9
+    - 04d499e94dac27ad7af06d43f044feb7a68a2b7e
+    - cfc8942e372f3d66d172a78f548478b3bc90281a
+    edits: []
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: DEF-071 change
+  url: commit:cfc8942e372f3d66d172a78f548478b3bc90281a
+by: Claude
+origin: conversation
+at: 2026-11-17T09:08:13.723781125Z
+rev: cfc8942e372f3d66d172a78f548478b3bc90281a

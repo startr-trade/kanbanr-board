@@ -155,6 +155,9 @@ definition:
       kind: unit
       state: green
       checked_rev: 560d3c9
+    - name: web::check_timeline_marks_on_one_day_draw_as_one_mark
+      kind: unit
+      state: planned
   - id: R-9
     kind: functional
     text: WHEN the person follows a number on the Overview, THE monitor SHALL open the list behind it, and THE SYSTEM SHALL list items filtered by kind, status, milestone, goal, sprint, release and evidence state by the report's rules
@@ -463,4 +466,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.127420259Z
-updated_at: 2026-11-17T14:02:45.048186406Z
+updated_at: 2026-11-17T17:19:30.80602203Z

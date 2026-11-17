@@ -74,7 +74,8 @@ definition:
       state: planned
     - name: monitor_reads::the_shell_and_link_index_read_only_the_compact_index
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 3c45db3
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL serve, for each project, a compact index holding every item's code, title, kind, status, milestone, sprint, release, goals, requirement ids, task counts and dependencies, the milestones, sprints, releases, ADRs, doc paths and goals, and no specification, definition text, history or todo-list
@@ -341,4 +342,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-16T23:46:03.629461355Z
+updated_at: 2026-11-17T00:05:56.636548159Z

@@ -43,8 +43,8 @@ todo_lists:
     changed_at: 2026-11-17T10:48:41.066186728Z
   - key: T7
     text: "T7 Needs you in delegated mode: yours, decided, held — `web/src/needsYouState.ts`: `SEEN_AFTER_MS`, `DECIDED_SHOWN`, `seenKey`, `NeedsYouParts`, `needsYouParts`, `heldWords`, `endingWords`, `decidedWords`, `verdictNoun`; `web/src/components/DelegatedParts.tsx` (new): `DelegatedParts`, `EndingLines`, `useLastLook`; `web/src/components/NeedsYou.tsx`: `project`/`seen` props, the drawer over `needsYouParts`; `web/src/pages/OverviewPage.tsx`: `NeedsYouCards` and `OverviewBody` over the same parts, `seen` prop. Uses the classes T6 adds (renders and checks without them). Tests (red first) in `web/scripts/check-needs-you.mjs`: `web::check_needs_you_leaves_out_delegated_gaps` (R-4, drawer and Overview), `web::check_needs_you_in_delegated_mode_reads_yours_decided_held` (R-5), `web::check_needs_you_warns_when_a_delegation_ends_soon` (R-6); rerun `web::check_needs_you_badge_and_drawer`, `npm run check:overview`, `npm run check:a11y-structure`. Depends on T5. [sonnet] 4 agent-hours."
-    state: InProgress
-    changed_at: 2026-11-17T10:48:42.923587677Z
+    state: Completed
+    changed_at: 2026-11-17T10:53:52.238946466Z
   - key: T8
     text: "T8 Review page: what Claude holds, shown and decidable — `web/src/reviewGroups.ts`: `groupTabs` hidden/label rule; `web/src/pages/review/GroupView.tsx`: `sentenceOf` held sentence; `web/src/pages/review/DecisionsHere.tsx`: `id={g.id}` and \"Holds now: …\" per granted delegation (`verdictNoun` from `needsYouState.ts`). Tests (red first): `web::check_review_groups_show_what_claude_holds` (supporting R-4) in `web/scripts/check-review-groups.mjs` (a held-only group's tab is shown with count 0 and \" · 4 Claude's\"; a held row stays selectable; the sentence names the delegation; `DecisionsHere` renders `#DLG-001` and \"Holds now: 4 design reviews, 2 approvals\"); rerun `npm run check:review-groups`, `check:review-blocked`, `check:review-batch`, `web::standalone_is_read_only`. Depends on T5, T7 (`verdictNoun`). [sonnet] 2 agent-hours."
     state: NotStarted
@@ -187,4 +187,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:24:43.564058326Z
-updated_at: 2026-11-17T10:48:42.923587677Z
+updated_at: 2026-11-17T10:53:52.238946466Z

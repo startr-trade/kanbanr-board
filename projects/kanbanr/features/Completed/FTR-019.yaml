@@ -126,7 +126,7 @@ definition:
     - name: readiness::tests::next_gates_for_a_chore_follow_its_path
       kind: unit
       state: green
-      checked_rev: f24e539f11ab74b7232d904c34dcd57131ec3cae
+      checked_rev: 981eec4faea4
   - id: R-6
     kind: functional
     text: WHEN a workflow whose path names an unknown stage, a no-op stage, a stage twice, stages out of workflow order, or a first stage other than the default state is saved or checked, THE SYSTEM SHALL refuse it and name the problem
@@ -207,4 +207,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-05T16:29:53.887114791Z
-updated_at: 2026-11-16T21:43:39.550949519Z
+updated_at: 2026-11-17T08:45:56.766101269Z

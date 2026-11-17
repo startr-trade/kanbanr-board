@@ -103,7 +103,7 @@ definition:
     - name: readiness::tests::spec_pin_ignores_trailing_whitespace
       kind: unit
       state: green
-      checked_rev: 32d5203fe90a21f5cf83a0b0df77400760d05a3e
+      checked_rev: 981eec4faea4
   - id: R-4
     kind: functional
     text: WHEN the review queue is read, THE SYSTEM SHALL list an item that has passed the gate asking for a sign-off whose pinned spec changed since it was given, as 'spec_changed', naming the sign-off
@@ -218,4 +218,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-05T16:29:53.887225574Z
-updated_at: 2026-11-17T07:44:47.983918591Z
+updated_at: 2026-11-17T08:45:56.766119185Z

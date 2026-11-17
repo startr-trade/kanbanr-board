@@ -104,7 +104,8 @@ definition:
       checked_rev: 981eec4faea4
     - name: tests::set_catalog_refuses_invalid_rows
       kind: unit
-      state: planned
+      state: green
+      checked_rev: e1f9964
   - id: R-5
     kind: functional
     text: WHEN kanbanr catalog init runs on a project with no catalog, THE SYSTEM SHALL write the starter catalog kanbanr carries, and SHALL refuse to overwrite an existing catalog unless --force is given
@@ -338,4 +339,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243344775Z
-updated_at: 2026-11-17T03:07:23.433848422Z
+updated_at: 2026-11-17T03:36:20.08475316Z

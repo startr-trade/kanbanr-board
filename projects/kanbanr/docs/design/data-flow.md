@@ -115,8 +115,8 @@ also fills the version's changelog section:
   none. Claude rewrites it when asked.
 
 **A patch's draft notes** ([DEF-078](/p/kanbanr/feature/DEF-078)). A patch's notes list only its own
-items, under "## What this patch adds", after one line that names and links its parent: "Patch of
-v0.6.0. Everything in [v0.6.0](v0.6.0.md) is included; this patch adds:" (no link when the parent's
+items, under "## What this patch adds", after one line that names and links its parent: `Patch of
+v0.6.0. Everything in [v0.6.0](v0.6.0.md) is included; this patch adds:` (no link when the parent's
 notes path is unknown). The link is `releaseprep::relative_link` from the notes file to the parent's
 recorded `notes_path` (or the template expanded for the parent; for the board doc, the parent's
 `notes_doc`). The parent's items are never listed.

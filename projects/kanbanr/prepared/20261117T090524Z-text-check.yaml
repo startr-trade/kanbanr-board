@@ -1,0 +1,23 @@
+id: 20261117T090524Z-text-check
+kind: text-check
+subject:
+  item: DEF-089
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: names a file DEF-089 changed (walkthrough/mod.rs, tests/walkthrough.rs, prepared.rs, prepared.ts, the Review page or the walkthrough docs) but states nothing about the evidence revision, --rev, the check id, the joint batch or --no-batch that the merged code contradicts
+  covers:
+    text_changed_at: 2026-11-17T13:14:17+05:30
+    commits:
+    - d330685f5a7a107e705f2e1d464e14309e6e21d1
+    - 95a9a0c4f4da9f188c08d1ede4fc9f8f8f6a0eae
+    edits: []
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: DEF-089 change
+  url: commit:95a9a0c4f4da9f188c08d1ede4fc9f8f8f6a0eae
+by: Claude
+origin: conversation
+at: 2026-11-17T09:05:24.578096062Z
+rev: 95a9a0c4f4da9f188c08d1ede4fc9f8f8f6a0eae

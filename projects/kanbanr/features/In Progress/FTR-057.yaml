@@ -63,7 +63,7 @@ definition:
     - name: manual::tests::holding_releases_are_those_in_flight_else_the_next_planned
       kind: unit
       state: green
-      checked_rev: d232d66
+      checked_rev: 7eef7ff
     - name: web::check_manual_checks_put_the_release_being_shipped_first
       kind: unit
       state: planned
@@ -159,4 +159,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T14:27:30.68463813Z
-updated_at: 2026-11-17T05:04:16.537177713Z
+updated_at: 2026-11-17T05:16:59.243467837Z

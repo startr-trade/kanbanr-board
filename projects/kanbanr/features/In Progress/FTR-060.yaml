@@ -161,7 +161,8 @@ definition:
       checked_rev: fbace78
     - name: local_mode::todo_from_design_mirrors_the_design_and_changes_no_state
       kind: integration
-      state: planned
+      state: green
+      checked_rev: fbace78
   - id: R-8
     kind: nfr
     text: WHERE a board holds 3,000 tasks, THE SYSTEM SHALL build the task graph and answer the ready set and four lanes within 100 ms in a debug build
@@ -328,4 +329,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:21.761566411Z
-updated_at: 2026-11-17T06:51:55.082109866Z
+updated_at: 2026-11-17T06:51:55.737441234Z

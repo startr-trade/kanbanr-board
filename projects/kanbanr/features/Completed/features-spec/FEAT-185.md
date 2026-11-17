@@ -25,7 +25,7 @@ Both need the writes-enabled monitor. Without writes, the monitor shows the matc
   - `planIntoRelease(project, version, code)` → `POST /api/write/projects/:p/releases/:v/plan {items:[code]}`;
   - `addRelease(project, version, target, name)`;
   - `promoteRelease(project, version, stage?)` → FEAT-183's route.
-- `web/src/pages/ReviewPage.tsx`: in `Brief`, the "release" kind renders one button per choice, plus
+- `web/src/pages/review/EntryEvidence.tsx` (as built; it moved out of `ReviewPage.tsx` when the Review page was split into groups): the "release" kind renders one button per choice, plus
   "New release…", an inline form for version and target date that adds the release then plans the
   item into it.
 - `web/src/pages/ReleasesPage.tsx`: a stage chip, stage history in a tooltip, and the Promote
@@ -61,7 +61,7 @@ Plus: `check:ui` for the new buttons, and `npm run build`.
 1. **Queue.** dispatch.rs review route: the release kind and choices; a `ReviewEntry` field
    (typed, per FEAT-177). Test: R-1. Depends on FEAT-182 task 3.
 2. **API client.** types.ts and api.ts additions. Check: build. Depends on 1 and FEAT-183 task 4.
-3. **ReviewPage.** Release choice buttons and the New release form. Check: `check:ui`. Depends on 2.
+3. **Review page.** Release choice buttons and the New release form, in `web/src/pages/review/EntryEvidence.tsx`; the which-release group plans several selected items at once. Check: `check:ui`. Depends on 2.
 4. **ReleasesPage.** Stage chip, history, Promote with the production confirm. Check: `check:ui`.
    Depends on 2.
 5. **Daemon test.** view_daemon.rs R-2. Depends on 4 and FEAT-183 task 6.

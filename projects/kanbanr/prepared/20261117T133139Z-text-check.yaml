@@ -1,0 +1,27 @@
+id: 20261117T133139Z-text-check
+kind: text-check
+subject:
+  item: FTR-058
+  target: item:MNT-009
+fields:
+  outcome: confirmed
+  why: MNT-009 (vocabulary canonical forms in store.rs definition writes) names no capture or timings behaviour; its only touchpoint with FTR-058 is a different function in store.rs, and the sentences about definition writes still describe what FTR-058 left alone
+  covers:
+    text_changed_at: 2026-11-17T02:10:48+05:30
+    text_hash: a2a3f4b1b8898d0f
+    commits:
+    - a2dcf176b5a714bac49bdc64a5e5aec0b128d5f8
+    - 3baf817b50dca282f7549db6fe2f5d644c7b6164
+    - 0cc082c536f2bbfb9e05ae7a0e45a0c52a4cb318
+    - 7280c525e33331e4b5830a46a8f4c2f60bdf90f3
+    - b8bb85ed382717279bfa3b39aa8daa718df00db9
+    edits: []
+sources:
+- label: Normalise the ISO 25010 tags on requirements and the Zachman tags on ADRs
+  url: item:MNT-009
+- label: FTR-058 change
+  url: commit:b8bb85ed382717279bfa3b39aa8daa718df00db9
+by: Claude
+origin: conversation
+at: 2026-11-17T13:31:39.837216667Z
+rev: b8bb85ed382717279bfa3b39aa8daa718df00db9

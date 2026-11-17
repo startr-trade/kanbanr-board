@@ -1,0 +1,23 @@
+id: 20261117T133043Z-text-check
+kind: text-check
+subject:
+  item: DEF-102
+  target: item:FEAT-183
+fields:
+  outcome: confirmed
+  why: Read FEAT-183's promotion design (tag, fast-forward main, roll git steps back on board failure) and found no statement about board commits, the write lock or git reads; DEF-102 leaves code-repository promotion outside its journal.
+  covers:
+    text_changed_at: 2026-10-19T16:00:16+05:30
+    text_hash: 265f9dda572a51d2
+    commits:
+    - 192ab1af900b137c5b24ed155f0b4579c89ea165
+    edits: []
+sources:
+- label: "Release stages: a release moves through environments (e.g. test, staging, production); production is the cut, with a tag and a merge to the main branch"
+  url: item:FEAT-183
+- label: DEF-102 change
+  url: commit:192ab1af900b137c5b24ed155f0b4579c89ea165
+by: Claude
+origin: conversation
+at: 2026-11-17T13:30:43.371832565Z
+rev: 192ab1af900b137c5b24ed155f0b4579c89ea165

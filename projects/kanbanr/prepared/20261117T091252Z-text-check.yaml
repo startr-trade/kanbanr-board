@@ -1,0 +1,23 @@
+id: 20261117T091252Z-text-check
+kind: text-check
+subject:
+  item: DEF-075
+  target: item:DEF-077
+fields:
+  outcome: confirmed
+  why: names a file DEF-075 changed (doctor.rs, readiness.rs, store.rs, models.rs, export.rs, FeaturePage.tsx or the skill) but states nothing about the 'declares no docs' warning or affects_no_docs that the merged code contradicts
+  covers:
+    text_changed_at: 2026-11-17T07:18:48+05:30
+    commits:
+    - cc9382eee81937083239b30a81e9f205c86d55ae
+    - ed735840547f81ff8575de6b9f0ee6444a80b1f1
+    edits: []
+sources:
+- label: A patch release plans ready for Promote to main while its fix is not yet merged into the release branch
+  url: item:DEF-077
+- label: DEF-075 change
+  url: commit:ed735840547f81ff8575de6b9f0ee6444a80b1f1
+by: Claude
+origin: conversation
+at: 2026-11-17T09:12:52.519728706Z
+rev: ed735840547f81ff8575de6b9f0ee6444a80b1f1

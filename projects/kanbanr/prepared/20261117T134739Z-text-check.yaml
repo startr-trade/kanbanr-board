@@ -1,0 +1,27 @@
+id: 20261117T134739Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: Compared the plan's FTR-006 task references (T1-T8 across models.rs, lib.rs, store, doctor.rs T5, origin.rs T4 after FTR-049 T2, ReviewPage T7 after FTR-057 T4, FeaturePage T7, SKILL.md T8, local_mode T6) with FTR-006's eight tasks T1-T8, all completed; the single-writer chains name them as built
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    text_hash: d44c43513720e0cc
+    commits:
+    - af095d62cfc2c3657c10c119798d8c0b4762d357
+    - c250d7210b113e2025063805114a8c5c99eeee8f
+    - 657a7d9f36747222dde5dd14487b2fcf2ae5b982
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-17T13:47:39.378350019Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

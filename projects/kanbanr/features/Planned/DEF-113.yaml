@@ -11,6 +11,28 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks:
+  - key: T1
+    text: "T1 The retired result — `api/crates/kanbanr-core/src/manual.rs`: `RETIRED`, `check` accepting `retired` with a reason, `retirable`, `retire`, `shipped`, `waiting_in` leaving retired checks out, and the `ManualResult.state` doc. Tests `manual::tests::a_retired_check_keeps_its_reason_and_leaves_its_state` (R-3), `a_retired_check_is_not_waiting` (R-3), `a_check_is_retired_only_on_a_shipped_release_with_a_reason` (R-4) and `a_retired_check_is_never_proven` (R-5), red first; the fixture gains a shipped release via `releases` helpers. Regenerate `docs/guide/reference/openapi.json` (doc change) and run `contract::server::contract_matches_openapi`. Depends on —. [sonnet] 3 agent-hours."
+    state: NotStarted
+  - key: T2
+    text: "T2 The route and the guard — `api/crates/kanbanr-core/src/dispatch.rs`: the POST retire route; `api/crates/kanbanr-core/src/origin.rs`: `guarded_verdict`, `stamps_origin`, the refusal sentence. Test `origin::tests::retiring_a_manual_check_is_the_persons_own` (R-6), red first; rerun `origin::tests` and `decisions::tests`. Depends on T1. [sonnet] 1.5 agent-hours."
+    state: NotStarted
+  - key: T3
+    text: "T3 Prepared retirement and the CLI flag — `api/crates/kanbanr-core/src/prepared.rs`: `check_field`, `prepare`, `still_waiting`, `expand`/`finish_manual` (method and suffix), `equivalent_command`; `api/crates/kanbanr-cli/src/main.rs` (HOT): `PrepareCmd::Test --retired` and `run_prepare`. Tests `prepared::tests::a_retirement_is_prepared_with_its_reason_and_confirmed_by_the_person` (R-6) and `prepare_test_retired_needs_a_note_and_a_shipped_release` in `api/crates/kanbanr-cli/tests/local_mode.rs` (R-6), red first; rerun `prepared::tests` and the CLI tests matching `prepare`. Depends on T1, T2. [sonnet] 2.5 agent-hours."
+    state: NotStarted
+  - key: T4
+    text: "T4 The slice and the group action — `api/crates/kanbanr-core/src/reviewgroups.rs`: `GroupSlice.shipped`, `RETIRE`, `ops` for `retire`, the `GroupDecision.reason` doc. Tests `reviewgroups::tests::the_manual_slice_names_the_shipped_releases` (R-2) and `retire_over_a_selection_keeps_one_reason_for_each` (R-7), red first. Regenerate `docs/guide/reference/openapi.json` (`cargo run -p kanbanr-core --features schema --example openapi`), then run `contract::server::contract_matches_openapi`, `typed_responses_put_the_same_bytes_on_the_wire` and `reviewgroups::tests`. Depends on T1, T2. May run beside T3 (disjoint files; both touch no shared file but `openapi.json`, which only T1 and T4 regenerate: T4 regenerates after T1 lands). [sonnet] 2.5 agent-hours."
+    state: NotStarted
+  - key: T5
+    text: "T5 The page — `web/src/types.ts`, `web/src/manualTests.ts`, `web/src/reviewGroups.ts`, `web/src/pages/review/GroupView.tsx`, `web/src/pages/review/ManualGroup.tsx`, `web/src/pages/review/ManualEvidence.tsx`, and `web/src/styles.css` if needed, as in Files and signatures. `web/scripts/check-manual-groups.mjs`: `web::check_manual_checks_say_what_they_are_for` (R-1), `web::check_manual_checks_split_the_rest_by_release` (R-2) and `web::check_manual_shipped_checks_retire_together` (R-7), red first, with their header lines; the rendered FTR-057 R-2 assertion updated to the new titles. Rerun `npm run check:manual-groups`, `check:manual-tests`, `check:review-groups`, `check:review-batch`, `check:api-types` (after T4's openapi), `check:ui` and `tsc`. Depends on T4 for `shipped` on the wire only: the checks use fixed slices, so T5 may start at once and finish with `check:api-types` after T4. [sonnet] 4 agent-hours."
+    state: NotStarted
+  - key: T6
+    text: T6 Docs and changelog — `docs/guide/using/the-monitor.md` "Manual checks" (the line, the sections, retiring and what it does not do); `docs/guide/reference/cli.md` prepare test row (`--retired --note`); `skill/kanbanr/SKILL.md` (HOT) ~1388 and ~1794, one line each; `CHANGELOG.md` (HOT) Fixed line. Depends on T3, T5. [haiku] 0.75 agent-hour.
+    state: NotStarted
+  created_at: 2026-11-17T16:00:17.283401558Z
 created_at: 2026-11-17T16:00:14.37660951Z
-updated_at: 2026-11-17T16:00:16.690250474Z
+updated_at: 2026-11-17T16:00:17.283425466Z

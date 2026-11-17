@@ -51,7 +51,8 @@ todo_lists:
     changed_at: 2026-11-17T09:33:52.322494328Z
   - key: T9
     text: "T9 Docs, changelog, screenshots — `docs/guide/using/the-monitor.md`: the Board line at the navigation list and the \"The Board\" subsection (Docs above, in words for the person, no CLI steps); redo `docs/guide/images/board.png` and `board-dark.png` with `tools/screenshots` (this board, default view); `CHANGELOG.md` (HOT) under Unreleased, Changed: \"The Board no longer pages its lanes: each lane is grouped by what its items need next (waiting on you, ready, an agent on it, blocked or stalled, building, needs definition, waiting on another item), with a bar of its groups, its flow over the last 7 days and at most one insight; cards draw their tasks and the next stage's checks in words, and at most one curious fact. Open groups and the order are kept in the URL (FTR-078).\"; run `tools/docs/sync.sh` and commit `docs/guide/project/changelog.md` with it (L-38). Board docs at docs-folded (by the coordinator, not the build agent): `design/data-flow.md` (the two reads' new fields and their sources) and the monitor component doc (questions Q5 of FTR-076: whichever item lands first creates it). Depends on T8. [haiku] 1.5 agent-hours."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T09:34:18.554928467Z
   created_at: 2026-11-17T07:36:24.75575462Z
 definition:
   statement: A Board whose lanes are grouped by what each item needs next instead of paged, with a lane header that draws its groups, its flow this week and one insight, and cards that draw their tasks and the next stage's checks in words with at most one curious fact, for the person who opens the board to see where the work stands, so that what needs them, what is ready and what is stuck is seen at a glance and nothing hides behind a page number
@@ -465,4 +466,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T09:34:04.748819012Z
+updated_at: 2026-11-17T09:34:18.554928467Z

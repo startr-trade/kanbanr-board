@@ -1,0 +1,25 @@
+id: 20261117T134427Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:DEF-075
+fields:
+  outcome: confirmed
+  why: DEF-075's doctor.rs scan_declared_docs and FeaturePage changes sit beside, not inside, FTR-016's doctor.rs query-block scan and Markdown/DocPage changes; DEF-075 makes no claim about doc pages or query blocks
+  covers:
+    text_changed_at: 2026-11-17T01:04:03+05:30
+    text_hash: 7daa496bd66455f1
+    commits:
+    - a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+    - 6b24a0262e5ae5b540afffcb565021685c6ab67c
+    - 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+    edits: []
+sources:
+- label: The 'declares no docs it affects' warning names no way to confirm a doc-free item, and fires only after the move
+  url: item:DEF-075
+- label: FTR-016 change
+  url: commit:5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+by: Claude
+origin: conversation
+at: 2026-11-17T13:44:27.679748511Z
+rev: 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c

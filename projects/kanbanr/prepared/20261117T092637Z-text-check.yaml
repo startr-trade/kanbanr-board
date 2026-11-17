@@ -1,0 +1,28 @@
+id: 20261117T092637Z-text-check
+kind: text-check
+subject:
+  item: FTR-061
+  target: item:FTR-060
+fields:
+  outcome: confirmed
+  why: FTR-060's graph is what forecast::plan reads; nothing FTR-060 states changed
+  covers:
+    text_changed_at: 2026-11-17T12:41:16+05:30
+    commits:
+    - 507bf91f3113453b3841746d4cd01b0e0cce51a7
+    - 22bcc6c737cc26bfb550b6aa91dcd4a0829f60c2
+    - dba04c3818b6c33ff210663bdbb259d7c270834f
+    - bb86eb4f01185e48265c2663f75a506b97ea6b6a
+    - 045916919fe7b784e792e31223cec146564441ea
+    - f6621d31253e6e3338296e1b702f49575d61de8d
+    - 1ed6270d7c35ee1dc39af3d71c27d3942b8a0ce1
+    edits: []
+sources:
+- label: Tasks carry their dependencies and file footprint, so agents can take every task that is free to run
+  url: item:FTR-060
+- label: FTR-061 change
+  url: commit:1ed6270d7c35ee1dc39af3d71c27d3942b8a0ce1
+by: Claude
+origin: conversation
+at: 2026-11-17T09:26:37.572601761Z
+rev: 1ed6270d7c35ee1dc39af3d71c27d3942b8a0ce1

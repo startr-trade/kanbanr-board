@@ -1,0 +1,27 @@
+id: 20261117T100150Z-text-check
+kind: text-check
+subject:
+  item: DEF-087
+  target: doc:design/components/walkthrough.md
+fields:
+  outcome: confirmed
+  why: "Re-checked 17 Nov 15:3x: the 14:33 edit (8c3c258) added DEF-089's evidence-revision, check-id and joint-batch notes; DEF-087's finding kinds (offer-present, subject-unknown) and the board runbooks matching the fixtures are still as described"
+  covers:
+    text_changed_at: 2026-11-17T14:33:54+05:30
+    commits:
+    - 157760fb480dd7d6f39cbd351133653903685bdd
+    - ef651431e5f6e206da465901340d1b1b97a94920
+    - 4b772a85050e282a3633f81966c8710ba946fd4b
+    - 4a47d87b217de791a4ebd936fc1d4af7bf7fd719
+    edits:
+    - 5af878c3ae5dff6246caee97bc4a5da597b8a576
+    - 8c3c2586e0eac3775e5c0f4a872c58e6bd6000a2
+sources:
+- label: Walkthroughs that run themselves
+  url: doc:design/components/walkthrough.md
+- label: DEF-087 change
+  url: commit:4a47d87b217de791a4ebd936fc1d4af7bf7fd719
+by: Claude
+origin: conversation
+at: 2026-11-17T10:01:50.799980975Z
+rev: 4a47d87b217de791a4ebd936fc1d4af7bf7fd719

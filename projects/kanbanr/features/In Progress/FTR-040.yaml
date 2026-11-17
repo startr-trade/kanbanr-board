@@ -177,7 +177,8 @@ definition:
     tests:
     - name: web::check_home_groups_projects_by_board
       kind: unit
-      state: planned
+      state: green
+      checked_rev: aa7ef9f
     - name: "manual: the person opens the home page of a two-board site and can tell, without help, which board each project comes from and how recent each board is"
       kind: manual
       state: planned
@@ -329,4 +330,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:53:06.779654382Z
-updated_at: 2026-11-17T07:14:51.010250147Z
+updated_at: 2026-11-17T07:14:51.816888246Z

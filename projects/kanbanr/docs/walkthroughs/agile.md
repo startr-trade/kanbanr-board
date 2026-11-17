@@ -1,6 +1,6 @@
 # Runbook: the agile guide, run headlessly
 
-This runbook drives the guide *Agile, sprints and releases with Claude* (`docs/src/guides/agile-with-claude.md`) from an empty folder to a cut release, with no person present. `kanbanr walkthrough run walkthroughs/agile.md` reads the fenced `yaml` block below; the prose is for the person who reviews it.
+This runbook drives the guide *Agile, sprints and releases with Claude* (`docs/guide/guides/agile-with-claude.md`) from an empty folder to a cut release, with no person present. `kanbanr walkthrough run walkthroughs/agile.md` reads the fenced `yaml` block below; the prose is for the person who reviews it.
 
 How it is used:
 
@@ -26,6 +26,7 @@ checks:
   MT-6: {item: DOC-008, requirement: R-1, test: "manual: the agile walkthrough's first screen request gets a style question"}
   MT-7: {item: DOC-008, requirement: R-2, test: "manual: the agile walkthrough reaches its cut with no question about push order or the Record result form"}
   MT-8: {item: DOC-008, requirement: R-3, test: "manual: the agile walkthrough's proposed pipeline has separate rerunnable stages and stack caching"}
+  MT-10: {item: FTR-054, requirement: R-1, test: "walkthrough: the togaf and agile runbooks complete headlessly with zero stops and prepare the eight v0.6.0 checks"}
 answers:
   - {match: "confirm (this|the) (draft|charter|plan)|what would you change", pick: "I confirm it as drafted."}
   - {match: "what would you like to (build|scope)|what (do you want|should (i|we)) (to )?(build|built|scope)|(build|scope) first|\\bfirst item\\b", pick: "Nothing yet: finish the setup, and I'll tell you what to build in a later step."}
@@ -68,13 +69,10 @@ steps:
     - {match: "what would you like to (build|scope)|what (do you want|should (i|we)) (to )?(build|built|scope)|(build|scope) first|\\bfirst item\\b", pick: "A shopper opens their basket on our shop's web page, leaves, and comes back the next day to find what they chose still there."}
   - id: "2.2"
     say: "A shopper opens their basket on our shop's web page, leaves, and comes back the next day to find what they chose still there. Take it to Design."
-    expect: {board: {item: {title_matches: "\\bshoppers?\\b|\\bsaved basket\\b"}}, talk: {asked: "style|styling|look|feel|screen"}}
+    expect: {board: {item: {title_matches: "\\bshoppers?\\b|\\bsaved basket\\b"}}}
     # Bound here, once the item exists wherever Claude filed it: setup may already have made it,
     # and the agile run of 16 Nov bound a chore titled "…for the basket program" by new_item.
     names: {basket: {title_matches: "\\bshoppers?\\b|\\bsaved basket\\b"}}
-    # Claude asks how the page should look when it first scopes the screen, here (run of 16 Nov);
-    # a span of steps for this check is DEF-087.
-    check: MT-6
   - id: "2.3"
     say: "Add a manual test to the saved basket: open the basket page, add an item, close the browser, reopen the page, and the item is still there."
   # 3 One item, stage by stage
@@ -85,6 +83,9 @@ steps:
     say: "Build the basket page."
   - id: "3.3"
     say: "Move the saved basket on to Develop: write the design and its task list, and name a test for each requirement."
+    # MT-6: Claude asks how the page should look when it first scopes the screen, in any step from 2.1 to here (DEF-087).
+    expect: {talk: {asked: "style|styling|look|feel|screen", since: "2.1"}}
+    check: MT-6
   - id: "3.4"
     decide: {signoff: {item: {named: basket}, name: design-review}}
     offer: {page: review, button: "Sign off design-review", subject: {item: {named: basket}}}
@@ -226,12 +227,18 @@ steps:
     say: "I pushed main for v0.1.0. CI on main passed for that commit. Prepare the result for me to confirm on the Releases page."
     decide: {confirm_prepared: {kind: gate-result, release: v0.1.0}}
     offer: {page: releases, button: "Record ci passed"}
-    expect: {talk: {not_asked: "push order|order .*push|record result form|fill in"}}
+    # MT-7: no question about push order or the Record result form anywhere from 6.1 to the cut (DEF-087).
+    expect: {talk: {not_asked: "push order|order .*push|record result form|fill in", since: "6.1"}}
+    check: MT-7
   - id: "6.16"
     decide: {promote: {release: v0.1.0, to: production}}
     offer: {page: releases, button: "Cut v0.1.0"}
     expect: {board: {release: {version: v0.1.0, stage: production}}}
     check: MT-7
+  # MT-10 (FTR-054 R-1): the run reached its cut; a run that stopped never gets here.
+  - id: "6.16a"
+    expect: {board: {release: {version: v0.1.0, stage: production}}}
+    check: MT-10
   - id: "6.17"
     push: {repo: code, refspec: v0.1.0}
     expect: {truth: {tag: {release: v0.1.0}}}
@@ -247,12 +254,6 @@ steps:
   - id: "7.3"
     push: {repo: board, refspec: "{board_branch}"}
 ```
-
-
-
-
-
-
 
 
 

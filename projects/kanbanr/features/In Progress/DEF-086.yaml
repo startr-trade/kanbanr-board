@@ -96,6 +96,45 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-17T10:02:00.174737294Z
+    rev: f25d365ad808aa2e
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: f574d5c86e1228e0
+      "requirements/R-1/tests/skill::tests::skill_sets_manual_and_walkthrough_tests_apart_from_the_runner_rule": 61a8d2484ad200e2
+      statement: b4cf4b4d373f1240
+      zachman/how: 9bf3b0046e93e142
+      zachman/what: 6437cfa6fa7b9c2c
+      zachman/when: bb9666d5cb97a780
+      zachman/where: 2f7063c63816f9aa
+      zachman/who: 5af1d0e91efe3eb7
+      zachman/why: 6a3e66909366366b
+    status: In Progress
+    origin: terminal
+    checked:
+    - target: item:DEF-084
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T10:00:10.367278419Z
+      rev: bf3c9fc17437e0be9258660b9c690c18d39816c9
+      text_changed_at: 2026-11-17T14:16:12+05:30
+      why: "Re-checked 17 Nov 15:3x: since the earlier check the target changed only by a recorded test run (f73c837), not in its definition or spec text"
+      prepared: 20261117T100010Z-text-check
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:34:49.300411751Z
+      rev: bf3c9fc17437e0be9258660b9c690c18d39816c9
+      text_changed_at: 2026-11-17T13:14:17+05:30
+      why: MNT-002 names SKILL.md and skill.rs only for docs/src -> docs/guide path moves; DEF-086's one-sentence change touches none of those lines
+      prepared: 20261117T083449Z-text-check
+    branch_heads:
+      fix/DEF-086-the-skill-says-a-test-is-never-a-kanbanr: 6869f90177b7e8e4a7d1cbcce75c5096a1363b75
 defect:
   found_in: v0.7.0
   escaped: false
@@ -104,4 +143,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T11:46:14.728178955Z
-updated_at: 2026-11-17T03:14:05.907026384Z
+updated_at: 2026-11-17T10:02:00.175626931Z

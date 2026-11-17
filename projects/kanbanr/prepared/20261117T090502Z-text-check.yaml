@@ -1,0 +1,28 @@
+id: 20261117T090502Z-text-check
+kind: text-check
+subject:
+  item: DEF-089
+  target: item:DEF-087
+fields:
+  outcome: confirmed
+  why: names a file DEF-089 changed (walkthrough/mod.rs, tests/walkthrough.rs, prepared.rs, prepared.ts, the Review page or the walkthrough docs) but states nothing about the evidence revision, --rev, the check id, the joint batch or --no-batch that the merged code contradicts
+  covers:
+    text_changed_at: 2026-11-17T14:00:04+05:30
+    commits:
+    - 85602fe748b66139b7dc4e52ee59c4e87b572620
+    - ae5ad4ef18eb59c79ece1fd45f56b73f2e0c1bb1
+    - 2752f65439952128fac29dd1b1143f636a4f41f7
+    - 48ae973048d5d76b6be25377ffef1173f415fc2e
+    - d330685f5a7a107e705f2e1d464e14309e6e21d1
+    - 96c85099c6f473897ad9c56cbe4f48347e2d2f43
+    - ef5679e658b442f974d6485ace41b5c8902a7168
+    edits: []
+sources:
+- label: A walkthrough can expect a question only in one step, but Claude asks the style question when it first scopes the screen
+  url: item:DEF-087
+- label: DEF-089 change
+  url: commit:ef5679e658b442f974d6485ace41b5c8902a7168
+by: Claude
+origin: conversation
+at: 2026-11-17T09:05:02.194495376Z
+rev: ef5679e658b442f974d6485ace41b5c8902a7168

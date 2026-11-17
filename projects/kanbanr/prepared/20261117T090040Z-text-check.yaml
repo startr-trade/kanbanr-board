@@ -1,0 +1,23 @@
+id: 20261117T090040Z-text-check
+kind: text-check
+subject:
+  item: DEF-095
+  target: item:FTR-041
+fields:
+  outcome: confirmed
+  why: FTR-041 says DEF-095's 'Prepared, not required' panel is carried into pages/releases/ReleaseBody.tsx inside the release's body; the merged web has it in ReleaseBody.tsx (and ReleaseActions.tsx)
+  covers:
+    text_changed_at: 2026-11-17T12:10:22+05:30
+    commits:
+    - 1cc231dd2eb1ee3b5a88fe5a72a69e282c95861a
+    - a8e6acc76dd832f620b239e5ac7913c5848572e3
+    edits: []
+sources:
+- label: The Releases page groups releases into Current, Planned and Released tabs, each release an accordion with a table of its items
+  url: item:FTR-041
+- label: DEF-095 change
+  url: commit:a8e6acc76dd832f620b239e5ac7913c5848572e3
+by: Claude
+origin: conversation
+at: 2026-11-17T09:00:40.721492192Z
+rev: a8e6acc76dd832f620b239e5ac7913c5848572e3

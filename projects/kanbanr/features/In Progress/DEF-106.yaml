@@ -269,8 +269,8 @@ definition:
       state: planned
   approval:
     by: Venkatraman B
-    at: 2026-11-17T10:07:46.691493602Z
-    rev: aca843f20da12deb
+    at: 2026-11-17T14:19:53.206461247Z
+    rev: 9dfed9c834063af0
     parts:
       goals/G-0: ca57efb09b834c03
       goals/G-5: ca61e5b09b8b8f8a
@@ -284,7 +284,7 @@ definition:
       "requirements/R-10/tests/reviewgroups::perf::the_outline_answers_cold_within_budget": 749d9cbbd01d49d9
       "requirements/R-10/tests/web::check_review_draws_groups_before_counts": d4f6f6430369bcda
       requirements/R-11: edad6e8a1bcc3e97
-      "requirements/R-11/tests/manual: the person opens the Review page cold on this board and sees the groups at once, the counts within a few seconds, and the still-working line with its seconds while waiting": b38f102be8425a16
+      "requirements/R-11/tests/manual: the person opens the Review page cold and judges that the decision groups appear at once and the counts fill in afterwards, without the page going blank": f81ce46610267383
       requirements/R-2: ddb9a4626cfc2795
       "requirements/R-2/tests/web::check_data_cache_records_when_a_read_started": e281270bf38dfcf0
       "requirements/R-2/tests/web::check_still_working_shows_elapsed_seconds": 7b9c6afe003a2d12
@@ -331,6 +331,12 @@ definition:
     verdict: approved
     rev: aca843f20da12deb
     status: Planned
+    origin: terminal
+  - at: 2026-11-17T14:19:53.206461247Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 9dfed9c834063af0
+    status: In Progress
     origin: terminal
   signoffs:
   - id: design-review
@@ -463,4 +469,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T09:14:10.91457062Z
-updated_at: 2026-11-17T14:18:47.997847337Z
+updated_at: 2026-11-17T14:19:53.206461247Z

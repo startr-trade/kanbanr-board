@@ -14,5 +14,149 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A compact, visual Charter page that keeps every charter field, draws each goal's progress, the releases travelled toward the goals and the lessons learned along the way, for the person who comes to the charter for motivation to do more, learn and grow, so that the page shows the project getting where it said it would, from the board's own records and nothing invented
+  goals:
+  - G-1
+  - G-5
+  - G-7
+  zachman:
+    what: The charter's fields as tables (goals with measure, horizon and progress; non-goals; stakeholders; constraints); per-goal counts (items done and open, requirements proven of total); shipped releases in ship order with the next planned one; goal x release item counts; per-goal requirements proven across releases; lessons by theme with origin, citations and growth per release cycle; recent wins; when the page was read
+    how: Core derives one read, GET /projects/{p}/charter/progress (new module charterview.rs), reusing overview::goal_facts so the goal counts are the Overview's; the monitor draws it with the FTR-046 kit (DataTable, AccordionRow, ProgressBar, StageStepper, Matrix, one new single-series GrowthChart) in the accent hue only, every chart with a table view and every number linking to /items or the record behind it
+    where: kanbanr-core charterview.rs (new), overview.rs, dispatch.rs, openapi.rs, lib.rs; kanbanr-server background.rs and tests; web/src/pages/CharterPage.tsx, web/src/charterModel.ts (new), web/src/ui/GrowthChart.tsx and growth.ts (new), web/scripts/check-charter-page.mjs (new); docs/guide/using/the-monitor.md
+    when: When the person opens the Charter page; live as items, releases, lessons or the charter change
+    who: The person, reading why the project exists and whether it is getting there; anyone they show the board to
+    why: "The person, 17 Nov 2026: the Charter page is too textual; it should be compact without hiding anything, draw progress toward the goals and the lessons learned, and be a solace to find when they need motivation (FTR-074 principles 1, 3, 4, 9, 10, 11, 12)"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the Charter page is shown, THE monitor SHALL show every charter field the board holds (purpose and vision at the top in their own wording, each goal's id, statement, measure and horizon, every non-goal, every stakeholder's name, role and interest, every constraint, and the adoption date), and every lesson's text, kind, confidence, origin, evidence and tags, with none dropped and a long entry folded behind an expander rather than cut
+    tests:
+    - name: web::check_charter_page_shows_every_charter_field
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL give each charter goal the items serving it done and open and their requirements proven of total by the same rule as the Overview's goal counts, and WHEN a goal has no item serving it THE monitor SHALL say so in words on its row
+    tests:
+    - name: charterview::tests::goal_progress_matches_the_overview_goal_counts
+      kind: unit
+      state: planned
+    - name: charterview::tests::a_goal_no_item_serves_reads_as_unserved
+      kind: unit
+      state: planned
+    - name: web::check_charter_goal_rows_link_to_their_items
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: THE monitor SHALL show the non-goals, the stakeholders and the constraints as compact tables, one row per entry, with nothing dropped
+    tests:
+    - name: web::check_charter_lists_are_tables_with_nothing_dropped
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHERE the project works in releases, THE SYSTEM SHALL list every shipped release in the order it shipped, leaving out a release superseded before it shipped, followed by the next planned release marked as not yet shipped and carrying only a date the person set, and SHALL count for each goal and release the items the Items list shows for that goal and release
+    tests:
+    - name: charterview::tests::the_way_travelled_lists_shipped_releases_in_ship_order_and_the_next_one
+      kind: unit
+      state: planned
+    - name: charterview::tests::an_undated_next_release_carries_no_date
+      kind: unit
+      state: planned
+    - name: charterview::tests::goal_marks_per_release_count_what_the_items_list_shows
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: "WHERE the project works in releases, THE SYSTEM SHALL give each goal one point per shipped release: the requirements proven, of total, of the items serving the goal that shipped in that release or an earlier one, read from the evidence recorded today, and THE monitor SHALL draw it as one single-series chart per goal on one axis, captioned as read from today's evidence"
+    tests:
+    - name: charterview::tests::goal_series_rises_with_each_release_from_todays_evidence
+      kind: unit
+      state: planned
+    - name: web::check_growth_chart_has_a_table_and_one_axis
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: THE SYSTEM SHALL group the lessons by theme, give each lesson the item or retrospective it was learned from and the items whose specification cites its id as a whole token, count lessons in force by the rule `kanbanr lessons` uses and all lessons by the rule `kanbanr lessons --all` uses, and count the lessons recorded in each release cycle, cumulatively
+    tests:
+    - name: charterview::tests::lesson_counts_match_the_lessons_list
+      kind: unit
+      state: planned
+    - name: charterview::tests::a_citation_is_a_whole_token_never_a_substring
+      kind: unit
+      state: planned
+    - name: charterview::tests::lessons_fall_into_the_release_cycle_they_were_learned_in
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: THE SYSTEM SHALL give each charter goal the lessons that name it (their count, the themes they fall in and a link to them), and THE monitor SHALL show that count on the goal's row and each lesson's goals beside it, so the lessons serving a goal are found from the goal and from the lesson
+    tests:
+    - name: charterview::tests::each_goal_carries_the_lessons_that_name_it
+      kind: unit
+      state: planned
+    - name: web::check_charter_goal_rows_show_their_lessons
+      kind: unit
+      state: planned
+  - id: R-8
+    kind: functional
+    text: THE SYSTEM SHALL list the five most recently finished items that serve a goal, newest first, and WHEN the person has opened the Charter page before on this browser THE monitor SHALL say in one line what changed since then (items finished toward which goals, releases shipped, lessons recorded), and say nothing when nothing changed
+    tests:
+    - name: charterview::tests::recent_wins_are_the_latest_finished_items_that_serve_a_goal
+      kind: unit
+      state: planned
+    - name: web::check_charter_since_last_visit_counts_what_changed
+      kind: unit
+      state: planned
+  - id: R-9
+    kind: functional
+    text: IF the project has no releases, no lessons, no finished items or no goals, THEN THE SYSTEM SHALL answer with empty sections rather than an error, and THE monitor SHALL say in each such section, in a plain sentence, what is missing instead of drawing an empty chart
+    tests:
+    - name: charterview::tests::a_fresh_project_has_empty_sections_not_errors
+      kind: unit
+      state: planned
+    - name: web::check_charter_fresh_project_says_so_plainly
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: functional
+    text: THE monitor SHALL give every chart on the Charter page a table view with the same numbers, link every count to the list or record behind it, draw data marks only in the accent hue from the monitor's tokens, and show when the page's data was read and from which board revision
+    tests:
+    - name: web::check_charter_charts_have_tables_and_links
+      kind: unit
+      state: planned
+    - name: web::check_charter_says_when_it_was_read
+      kind: unit
+      state: planned
+  - id: R-11
+    kind: nfr
+    text: WHERE the board holds 400 items with 60 lessons and 12 releases, THE SYSTEM SHALL answer the Charter page's reads in at most 32 KB gzipped together, and a warm read of the charter progress within 50 ms
+    iso25010:
+    - Performance Efficiency
+    scenario:
+      stimulus: The person opens the Charter page
+      environment: The daemon on a generated board of 400 items, 4 requirements each, 60 lessons and 12 releases, after the first read
+      response: /charter and /charter/progress answer; nothing else is read
+      measure: Gzipped bytes of both reads <= 32 KB and the median of 20 warm reads of /charter/progress < 50 ms, checked by the two integration tests named here
+    tests:
+    - name: monitor_reads::the_charter_page_reads_stay_within_their_byte_budget
+      kind: integration
+      state: planned
+    - name: view_daemon::the_charter_progress_read_meets_its_budget
+      kind: integration
+      state: planned
+  - id: R-12
+    kind: functional
+    text: WHEN the person opens the Charter page to see the project moving forward, THE page SHALL read as encouragement, not as a form
+    tests:
+    - name: "manual: the person opens the Charter page when they want to see the project moving forward, and it reads as encouragement, not as a form"
+      kind: manual
+      state: planned
+  affects_docs:
+  - design/components/monitor.md
+  - design/data-flow.md
 created_at: 2026-11-17T06:16:46.6844283Z
-updated_at: 2026-11-17T06:17:57.591566895Z
+updated_at: 2026-11-17T06:38:00.861001006Z

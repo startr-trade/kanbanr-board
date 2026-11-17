@@ -147,7 +147,8 @@ definition:
     tests:
     - name: web::check_plan_page_reads_only_what_is_open
       kind: unit
-      state: planned
+      state: green
+      checked_rev: d818e7f
     - name: "manual: the Plan page's Current tab shows what is happening now at a glance"
       kind: manual
       state: planned
@@ -288,4 +289,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:21:45.218479505Z
-updated_at: 2026-11-17T05:55:36.631839091Z
+updated_at: 2026-11-17T06:08:40.877849816Z

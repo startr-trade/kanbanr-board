@@ -12,5 +12,25 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: The person's judgement of a katalogr figure on a doc page, for the person reading a doc with a katalogr query block, so that FTR-016's figure is seen to read as one figure once katalogr is installed
+  goals:
+  - G-5
+  zachman:
+    what: "FTR-016 R-6's manual judgement, moved from v0.8.0: a doc's katalogr query block drawn as one figure (diagram, position, exact or not, source)"
+    how: With katalogr installed and running, the person opens a board doc holding a valid katalogr-query block on the monitor and judges the drawn figure
+    where: The monitor's doc page (web/src/pages/docs), FTR-016's view drawing
+    when: Once katalogr is installed on the machine that runs the monitor
+    who: The person, who judges; Claude, which stages a doc with a valid block on a scratch board
+    why: katalogr was not installed at the v0.8.0 sitting (17 Nov 2026); the person chose to defer the judgement rather than build katalogr then
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN katalogr answers a view, THE SYSTEM SHALL draw a doc's katalogr query block as one figure with its diagram, position, exactness and query source (FTR-016 R-6)
+    tests:
+    - name: "manual: the person opens a doc with a katalogr query block while katalogr runs and judges that the diagram, its position, whether it is exact and its source read as one figure"
+      kind: manual
+      state: planned
+  affects_no_docs: "A judgement only: no doc changes; the person chose to move it (17 Nov 2026)"
 created_at: 2026-11-17T15:45:36.278324469Z
-updated_at: 2026-11-17T15:45:36.564571802Z
+updated_at: 2026-11-17T15:45:37.533292543Z

@@ -159,7 +159,7 @@ definition:
     tests:
     - name: forecast::tests::the_plan_stays_within_budget_on_3000_tasks
       kind: unit
-      state: red
+      state: green
       checked_rev: 981eec4faea4
   approval:
     by: Venkatraman B
@@ -307,4 +307,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.298515794Z
-updated_at: 2026-11-17T03:23:42.19383564Z
+updated_at: 2026-11-17T03:36:56.854226861Z

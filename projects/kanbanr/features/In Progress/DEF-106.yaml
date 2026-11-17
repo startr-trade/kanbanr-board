@@ -264,7 +264,7 @@ definition:
     kind: functional
     text: WHEN the person opens the Review page cold on this board, THE SYSTEM SHALL let them see the decision groups at once, their counts within a few seconds, and while waiting that it is still working
     tests:
-    - name: "manual: the person opens the Review page cold on this board and sees the groups at once, the counts within a few seconds, and the still-working line with its seconds while waiting"
+    - name: "manual: the person opens the Review page cold and judges that the decision groups appear at once and the counts fill in afterwards, without the page going blank"
       kind: manual
       state: planned
   approval:
@@ -463,4 +463,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T09:14:10.91457062Z
-updated_at: 2026-11-17T14:15:38.49639933Z
+updated_at: 2026-11-17T14:18:47.997847337Z

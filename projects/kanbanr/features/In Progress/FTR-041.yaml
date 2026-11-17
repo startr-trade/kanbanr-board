@@ -97,7 +97,8 @@ definition:
     tests:
     - name: web::check_release_header_carries_chips_stepper_and_next_step
       kind: unit
-      state: planned
+      state: green
+      checked_rev: ef8a810
   - id: R-4
     kind: functional
     text: WHEN a release's accordion is opened, THE SYSTEM SHALL read that release's items alone and show them in a full-width table of ID (linked), title, kind, status, sprint, tests green out of named, approval, design-review and docs-folded pills and carried-to, sortable by each column and filtered by the tab's filter box, with the tag, CI and notes panels below as sections that open on demand
@@ -281,4 +282,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:07:38.862067635Z
-updated_at: 2026-11-17T06:25:34.381193329Z
+updated_at: 2026-11-17T06:25:35.238927591Z

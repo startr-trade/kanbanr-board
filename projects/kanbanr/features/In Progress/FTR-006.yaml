@@ -74,7 +74,8 @@ definition:
       checked_rev: 981eec4faea4
     - name: local_mode::baseline_init_turns_the_build_gate_on
       kind: integration
-      state: planned
+      state: green
+      checked_rev: b7e2628
   - id: R-2
     kind: functional
     text: WHEN the person accepts the system baseline, THE SYSTEM SHALL append who, when, from where, a note and the content revision of every applying system row's source at that moment, and SHALL refuse the acceptance while an applying system row with a written source has none, naming the rows
@@ -345,4 +346,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243367992Z
-updated_at: 2026-11-17T08:30:09.610390982Z
+updated_at: 2026-11-17T08:30:10.614423537Z

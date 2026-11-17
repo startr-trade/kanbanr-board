@@ -65,8 +65,8 @@ todo_lists:
     changed_at: 2026-11-17T02:27:23.456242993Z
   - key: T13
     text: "T13 (P13): the baseline's stage gates where people see them, as the Design's Behaviour promises (found missing at P9). (a) kanbanr release stages and the Releases page show a StageGate from the baseline as \"requires `<gate>` (baseline B-n)\"; (b) kanbanr check on a project whose baseline requires a gate at a stage before the first release, and with no gate result of that name on the board, says \"the baseline requires the `<gate>` gate at <stage>; nothing records it yet: add the pipeline step (see the practice text) or revise the entry\"; (c) Cadence::stages_asking_gate (DEF-095) reads ReleaseGate.gates as well as requires: gate_passed, with releasegates::tests::a_stage_gate_from_the_baseline_counts_as_asking_for_the_gate. Tests: a release-stages test (R-3), a check test (R-3), and the releasegates test. Files: releases.rs / releasegates or prepared.rs (stages_asking_gate), main.rs print_release_stages and check, web/src/pages/releases/*. Coordinator decision, 17 Nov."
-    state: InProgress
-    changed_at: 2026-11-17T06:16:50.007197436Z
+    state: Completed
+    changed_at: 2026-11-17T06:28:06.96573986Z
   created_at: 2026-11-14T19:41:12.783539549Z
 definition:
   statement: A project-level engineering baseline, built from a practice profile of stack and engineering questions asked at setup or at the first design that needs each, accepted by the person as a whole and changed only by accepted revisions, for the developer setting up and building a project with Claude, so that project-wide technical choices are made once, held in one place every item builds on, and never buried in one item's requirements
@@ -366,4 +366,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-11T12:41:49.064067778Z
-updated_at: 2026-11-17T06:28:06.337597646Z
+updated_at: 2026-11-17T06:28:06.96573986Z

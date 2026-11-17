@@ -1,0 +1,23 @@
+id: 20261117T134425Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:DEF-070
+fields:
+  outcome: confirmed
+  why: DEF-070 changes doctor.rs scan_declared_docs only; FTR-016's doctor.rs addition (listing unparseable query blocks) is a separate scan, so DEF-070's custom-path rule is not touched
+  covers:
+    text_changed_at: 2026-11-17T03:21:43+05:30
+    text_hash: f8e1a96e047bf0b9
+    commits:
+    - a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+    edits: []
+sources:
+- label: doctor's docs-declared check ignores a custom path that leaves docs out
+  url: item:DEF-070
+- label: FTR-016 change
+  url: commit:a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+by: Claude
+origin: conversation
+at: 2026-11-17T13:44:25.824444544Z
+rev: a1398ec28c8879fc1b62eff876a02d6c4fa522b4

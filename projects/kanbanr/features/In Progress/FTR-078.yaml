@@ -193,7 +193,8 @@ definition:
       checked_rev: 09a5c61
     - name: web::check_board_card_fact_follows_the_priority_order
       kind: unit
-      state: planned
+      state: green
+      checked_rev: e9459834d0e6333667b0cee4aa97cb16d6fec8fd
   - id: R-13
     kind: functional
     text: WHEN the person has opened the Board before on this browser, THE SYSTEM SHALL count as changed since you last looked the items changed after that visit, keeping the visit's time only in this browser and never on the board
@@ -453,4 +454,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T09:27:51.255826095Z
+updated_at: 2026-11-17T09:27:51.991929943Z

@@ -281,7 +281,8 @@ definition:
     tests:
     - name: web::check_board_is_keyboard_and_screen_reader_friendly
       kind: unit
-      state: planned
+      state: green
+      checked_rev: e9459834d0e6333667b0cee4aa97cb16d6fec8fd
     - name: web::check_ui_uses_tokens_only
       kind: unit
       state: planned
@@ -455,4 +456,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T09:27:52.670934872Z
+updated_at: 2026-11-17T09:27:53.313801629Z

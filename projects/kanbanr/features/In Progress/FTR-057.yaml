@@ -80,7 +80,8 @@ definition:
       checked_rev: 7eef7ff
     - name: web::check_manual_checks_mark_a_check_that_blocks_promote
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 80d2cda
   - id: R-4
     kind: functional
     text: WHEN an item's group holds two or more prepared results, THE SYSTEM SHALL offer one action on its heading that confirms them together, asking first and naming the checks, one verdict per check in one commit
@@ -162,4 +163,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T14:27:30.68463813Z
-updated_at: 2026-11-17T05:48:19.995366921Z
+updated_at: 2026-11-17T05:48:20.5924339Z

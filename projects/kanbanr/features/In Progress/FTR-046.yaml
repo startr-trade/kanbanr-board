@@ -132,7 +132,8 @@ definition:
       checked_rev: a711348
     - name: web::check_stepper_marks_done_current_and_next
       kind: unit
-      state: planned
+      state: green
+      checked_rev: a711348
   - id: R-6
     kind: functional
     text: THE monitor SHALL provide distinct loading, empty and error states, where the empty state can offer an 'Ask Claude to…' sentence the person can copy
@@ -334,4 +335,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.035079768Z
-updated_at: 2026-11-17T00:35:41.202508589Z
+updated_at: 2026-11-17T00:35:41.631190874Z

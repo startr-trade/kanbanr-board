@@ -1,0 +1,28 @@
+id: 20261117T133539Z-text-check
+kind: text-check
+subject:
+  item: DEF-106
+  target: item:DEF-105
+fields:
+  outcome: confirmed
+  why: DEF-105 says it touches docsbuilt.rs only and avoids DEF-106's git::PathHistory; docsbuilt.rs as built has no PathHistory use and DEF-106 did write coderepo, docdrift and git.
+  covers:
+    text_changed_at: 2026-11-17T15:46:51+05:30
+    text_hash: d1a49bb4da884599
+    commits:
+    - 86c3055eaa50e4dec9f55b6efb83e40cba86e02b
+    - b860b26c554cb72409685f39ea7f4031d55a84bf
+    - 299a91bc4dca02f103b8495bceb5f09538d6591d
+    - 2ec2a55bb69c89886a4a52bf989ff05e2b3a9842
+    - e257f552c19634a69a6fe7090e67cf504608905e
+    - c162a2ca8fe8d2836a4043959d4114d64ab7cff0
+    edits: []
+sources:
+- label: check reports an item's repository docs as unchanged once its branch is merged into the sprint
+  url: item:DEF-105
+- label: DEF-106 change
+  url: commit:c162a2ca8fe8d2836a4043959d4114d64ab7cff0
+by: Claude
+origin: conversation
+at: 2026-11-17T13:35:39.347986382Z
+rev: c162a2ca8fe8d2836a4043959d4114d64ab7cff0

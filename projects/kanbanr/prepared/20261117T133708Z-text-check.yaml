@@ -1,0 +1,25 @@
+id: 20261117T133708Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: doc:releases/v0.6.0.md
+fields:
+  outcome: confirmed
+  why: The 'Conversation decision mode is not built' line sits under 'Does not meet yet' in the notes of the shipped 14 Nov 2026 v0.6.0 release and was true of that release (set_mode refused it until FTR-035); FTR-035 is planned for v0.8.0, so the shipped notes stay as written
+  covers:
+    text_changed_at: 2026-11-14T21:53:54+05:30
+    text_hash: f81f6dc06a767bf6
+    commits:
+    - 34c47ce1f07454f1f03fa2268735353959e05517
+    - 73628de691ce83c086ab94b3deb401e77049ccf9
+    - 601381902e53a1011556e9746b8c22d4b5069baa
+    edits: []
+sources:
+- label: kanbanr 0.6.0 — Claude prepares, you confirm; delegated decisions; docs that stay true
+  url: doc:releases/v0.6.0.md
+- label: FTR-035 change
+  url: commit:601381902e53a1011556e9746b8c22d4b5069baa
+by: Claude
+origin: conversation
+at: 2026-11-17T13:37:08.736495732Z
+rev: 601381902e53a1011556e9746b8c22d4b5069baa

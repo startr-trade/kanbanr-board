@@ -159,7 +159,8 @@ definition:
       state: planned
     - name: web::check_stepper_takes_its_words
       kind: unit
-      state: planned
+      state: green
+      checked_rev: a674fe1
   - id: R-11
     kind: functional
     text: THE SYSTEM SHALL say on each card in words what its next stage still lacks by family, the milestone's name rather than its code, and what every badge means (kind, priority, owner, team, label)
@@ -434,4 +435,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T08:50:39.494378435Z
+updated_at: 2026-11-17T08:51:25.638071845Z

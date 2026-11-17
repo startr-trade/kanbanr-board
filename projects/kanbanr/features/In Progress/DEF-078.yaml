@@ -105,7 +105,8 @@ definition:
     tests:
     - name: releases::tests::patch_release_notes_show_parent_and_additions
       kind: unit
-      state: red
+      state: green
+      checked_rev: ed78e22
   approval:
     by: Claude
     at: 2026-11-16T18:33:05.355730167Z
@@ -181,4 +182,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:54:56.381247291Z
-updated_at: 2026-11-17T02:28:45.493998442Z
+updated_at: 2026-11-17T02:33:40.965011654Z

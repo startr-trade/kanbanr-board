@@ -1,0 +1,26 @@
+id: 20261117T133002Z-text-check
+kind: text-check
+subject:
+  item: FTR-058
+  target: item:DEF-061
+fields:
+  outcome: confirmed
+  why: DEF-061's Vitest 5 and Playwright readers still record each result under its name with the duration dropped from the name; FTR-058 keeps the duration beside the result through parse_timed_results, with parse_results a wrapper, so DEF-061's recorded results are unchanged
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    text_hash: 5e0f9eaacfddb19b
+    commits:
+    - 10bc865927e927518988097e74a8cbe13aa11761
+    - 72bbcf970c1d819f3bda614588cb5a88643f75e1
+    - 7280c525e33331e4b5830a46a8f4c2f60bdf90f3
+    - b8bb85ed382717279bfa3b39aa8daa718df00db9
+    edits: []
+sources:
+- label: kanbanr capture records nothing from Vitest 5, pytest -v or Playwright runs
+  url: item:DEF-061
+- label: FTR-058 change
+  url: commit:b8bb85ed382717279bfa3b39aa8daa718df00db9
+by: Claude
+origin: conversation
+at: 2026-11-17T13:30:02.134020572Z
+rev: b8bb85ed382717279bfa3b39aa8daa718df00db9

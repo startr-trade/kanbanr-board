@@ -12,5 +12,37 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Walkthrough steps that set the browser's width, for Claude running walkthroughs and the person judging their results, so that a requirement about a narrow screen can be shown in a headless run
+  goals:
+  - G-5
+  - G-6
+  zachman:
+    what: A runbook step option giving the width (and height) of the browser window its page is opened at, and FTR-047 R-4's 390 px walkthrough test run with it
+    how: The harness opens the step's page at the width the step names and returns to the default afterwards; a step without the option keeps today's window
+    where: api/crates/kanbanr-cli/src/walkthrough/person.rs (the browser is launched at a fixed 1400x1000 window, about line 1380), api/crates/kanbanr-cli/src/walkthrough/runbook.rs (the step's fields), board doc design/components/walkthrough.md
+    when: On every walkthrough step that names a width; in the v0.10.0 walkthrough runs
+    who: Claude, which writes and runs the runbooks; the person, who judges the prepared results
+    why: "The walkthrough inventory of 17 Nov 2026: the harness browser is fixed at 1400x1000 and the runbook has no viewport step kind, so FTR-047 R-4's 390 px check cannot run headlessly in any release; the person chose a harness item over dropping the step"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a runbook step names a browser width, THE SYSTEM SHALL open that step's page in a browser window of that width, and SHALL keep the default 1400x1000 window for every step that names none
+    tests:
+    - name: walkthrough::runbook::tests::a_step_reads_its_browser_width
+      kind: unit
+      state: planned
+    - name: walkthrough::person::tests::a_page_opens_at_the_width_its_step_names
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHILE the screen is 720 px wide or narrower, THE SYSTEM SHALL collapse the monitor's areas behind one menu button, show where the person is beside it, keep the Needs-you slot and the theme toggle visible, and clip nothing in the top bar (restates [FTR-047](/p/kanbanr/feature/FTR-047) R-4, shown in a walkthrough run)
+    tests:
+    - name: "walkthrough: at 390 px every project page is reachable from the menu and nothing in the top bar is clipped"
+      kind: walkthrough
+      state: planned
+  affects_docs:
+  - design/components/walkthrough.md
 created_at: 2026-11-17T13:05:43.290234851Z
-updated_at: 2026-11-17T13:05:43.490956048Z
+updated_at: 2026-11-17T13:05:44.005662546Z

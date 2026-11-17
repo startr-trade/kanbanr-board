@@ -1,0 +1,27 @@
+id: 20261117T133949Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: item:FTR-016
+fields:
+  outcome: confirmed
+  why: FTR-016 (katalogr views) names no decision mode, pass or conversation behaviour, and its only link to FTR-035 is shared SKILL.md and docs/guide files in the build order, unaffected by what FTR-035 built
+  covers:
+    text_changed_at: 2026-11-17T12:37:32+05:30
+    text_hash: 51bfcec23311cbe9
+    commits:
+    - 6d1e3bc9e75b37773af12dc4fc5675e92a8a5aa8
+    - 26d9f33f3f5e5a9362599073a7921ed7280001ac
+    - 34c47ce1f07454f1f03fa2268735353959e05517
+    - 73628de691ce83c086ab94b3deb401e77049ccf9
+    - 601381902e53a1011556e9746b8c22d4b5069baa
+    edits: []
+sources:
+- label: An optional link to katalogr
+  url: item:FTR-016
+- label: FTR-035 change
+  url: commit:601381902e53a1011556e9746b8c22d4b5069baa
+by: Claude
+origin: conversation
+at: 2026-11-17T13:39:49.373733249Z
+rev: 601381902e53a1011556e9746b8c22d4b5069baa

@@ -121,17 +121,20 @@ definition:
     tests:
     - name: manual::tests::a_retired_check_keeps_its_reason_and_leaves_its_state
       kind: unit
-      state: red
+      state: green
+      checked_rev: 981eec4faea4
     - name: manual::tests::a_retired_check_is_not_waiting
       kind: unit
-      state: red
+      state: green
+      checked_rev: 981eec4faea4
   - id: R-4
     kind: functional
     text: IF a retirement names a check that is not a manual test, is green, is already retired, belongs to an item outside a shipped release, or gives no reason, THEN THE SYSTEM SHALL refuse it, saying why, and keep nothing
     tests:
     - name: manual::tests::a_check_is_retired_only_on_a_shipped_release_with_a_reason
       kind: unit
-      state: red
+      state: green
+      checked_rev: 981eec4faea4
   - id: R-5
     kind: nfr
     text: THE SYSTEM SHALL count a retired check as not proven, never green, in readiness and in the evidence of manual checks owed
@@ -252,4 +255,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T16:00:14.37660951Z
-updated_at: 2026-11-17T17:24:01.283807567Z
+updated_at: 2026-11-17T17:25:13.858075712Z

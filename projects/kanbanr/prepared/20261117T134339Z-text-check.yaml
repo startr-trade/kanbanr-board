@@ -1,0 +1,23 @@
+id: 20261117T134339Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:MNT-008
+fields:
+  outcome: confirmed
+  why: MNT-008 is the whole-second commit-time lesson (L-45) MNT-002 cites for committing the config change as its own commit; its fix to docs_board and the readiness test says nothing about the docs layout and still holds.
+  covers:
+    text_changed_at: 2026-11-13T19:12:48+05:30
+    text_hash: 28b97d40931fac9d
+    commits:
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    edits: []
+sources:
+- label: A readiness test fails under load
+  url: item:MNT-008
+- label: MNT-002 change
+  url: commit:89fc67cbb9feec4d43e159171f51a8913c22be02
+by: Claude
+origin: conversation
+at: 2026-11-17T13:43:39.647292847Z
+rev: 89fc67cbb9feec4d43e159171f51a8913c22be02

@@ -173,15 +173,34 @@ while any of these is true. Each is named in the same sentence by the route, the
   docs (`/p/<project>/docs/file/<path>`, any `#fragment` or `?query` cut), has not changed since the
   item entered its stage. A link to another project, an item or a milestone is not a doc. A linked
   doc that is not on the board is named as such.
-- A repository doc the Design lists under `Affects docs` has not changed on the item's branch since
-  it left its line (`coderepo::changed_since_fork`, [DEF-091](/p/kanbanr/feature/DEF-091)). For a
-  branch the line does not contain, that is the three-dot diff against the line. For a merged
-  branch it is the diff from the merge base of the branch and the line as it stood just before the
-  merge commit that brought it in (the oldest commit on the line's first-parent history that
-  descends from the branch), so a merged item keeps the answer it had and docs-folded can still be
-  given after the merge; this holds through a chain of lines (release, main, the next sprint line).
-  A branch whose tip is on the line's first-parent history (a fast-forward, or no commits of its
-  own) changed nothing. Any git error holds the sign-off with "cannot be compared with …".
+- A repository doc the Design lists under `Affects docs` has not been written for the item
+  ([DEF-091](/p/kanbanr/feature/DEF-091), [DEF-105](/p/kanbanr/feature/DEF-105)). A doc counts as
+  written when **either** source shows it:
+  1. *The branch diff* (`coderepo::changed_since_fork`): for a branch the line does not contain, the
+     three-dot diff against the line; for a merged branch, the diff from the merge base of the branch
+     and the line as it stood just before the merge commit that brought it in (the oldest commit on
+     the line's first-parent history that descends from the branch), so a merged item keeps the answer
+     it had, through a chain of lines (release, main, the next sprint line). A branch whose tip is on
+     the line's first-parent history (a fast-forward, or no commits of its own) changed nothing.
+  2. *The item's own commits* (`docsbuilt::refs_touched`): one `git log --all --no-merges -M` over the
+     commits whose `Refs:` trailer names the item or one of its earlier codes
+     ([FTR-056](/p/kanbanr/feature/FTR-056)), committed at or after the item first entered the build
+     status (`docsbuilt::build_started_at`, else its creation time), listing the paths they touched. This is what
+     keeps a doc written in an earlier merged wave, or on another branch of the item, reading as built
+     once the branch tip has moved to a sprint merge. Another item's commits never count: a catch-up
+     merge brings commits whose trailers name other items, and a Refs commit dated before the build
+     stage does not count either.
+
+  A listed path is first resolved (`docsbuilt::resolve`): one `git ls-tree` per line and branch; a name
+  missing from every tree is looked up in one `git log --diff-filter=R` of the line
+  (`renames_on`, followed forward up to 16 steps by `moved_to`), so a doc moved since the Design
+  named it (`docs/src/x.md` to `docs/guide/x.md`) is judged at its path today, shown as "`<path>`
+  (listed as `<listed>`)". A name that is no file in any tree is held with its own sentence ("is not
+  a file in the code repository: not written yet, or Affects docs names it wrongly"), kind Repository,
+  never read as "not changed". The same resolution names the docs `docs_read_at` pins and the set
+  `moved_on` lapses on. The cost is one Refs log and at most one rename log per item. Any git error
+  holds the sign-off with "cannot be compared with …" or "the code repository's history could not be
+  read for <CODE>'s commits", as before.
 
 The `docs_updated` gate still reads `affects_docs` only, so no move that passed before is refused by
 the links. Only the offer reads them. The rules are in
@@ -229,11 +248,32 @@ Then, once lapsed:
 that name what the item changed, Claude settles each one with a `text-check` prepared record. The
 Review entry and `kanbanr check` list only the texts still left, and say Claude settles them; the
 sign-off button is offered once none is left, and what Claude settled shows collapsed as "Checked by
-Claude (N)". Signing records those settlements in the sign-off's `checked` list.
+Claude (N)". Signing records those settlements in the sign-off's `checked` list. A text check lasts as
+long as the text it checked, not as long as the item's file ([DEF-102](/p/kanbanr/feature/DEF-102);
+see the drift section below).
+
+**One history walk per board HEAD** ([MNT-014](/p/kanbanr/feature/MNT-014),
+[DEF-106](/p/kanbanr/feature/DEF-106)). Every history question this path asks of the board's git
+repository (when a flagged text last changed, a doc's versions, whether a doc changed since a
+baseline time, the versions of a delegation file for its provenance, a baseline revision's
+provenance) is answered from one shared `git::PathHistory`, built by one
+`git log --raw -M --no-abbrev` and kept process-wide for the last four (git dir, HEAD) pairs
+(`PATH_HISTORY_SLOTS`), single-flight per key. A new commit does not walk again: when the kept HEAD is
+an ancestor of the new one, the walk is **extended** by `H0..HEAD` only (`path_history_extends_of`
+counts these, `path_history_walks_of` the full walks); a rewritten or reset HEAD walks in full. A
+history with merges is not linear (`is_linear`); `DocHistory`, `file_history` and `file_versions` then
+fall back to the libgit2 walks they used before (`file_history_walk`, `file_versions_walk`), so
+answers are the same either way, and the shared walk's own `last_change` and `versions` leave merge
+records out. The working-tree side of a judgement is still read per call, so a doc written a moment
+ago is seen. `kanbanr check` over many docs-folded items builds one drift context for the lot
+(`docdrift::drift_ctx` and `flags_for_item_in`: one board load, one index, one read of the docs, one
+status, one prepared read, one code log attributing every item's commits by trailer), instead of one
+per item. On a 10,000-commit generated board a cold board read takes about 0.18 s, a warm one under
+15 ms and one after a single commit under 20 ms; the walk counts are asserted in tests.
 
 ## How a test run becomes evidence ([DEF-061](/p/kanbanr/feature/DEF-061))
 
-The capture hook (`kanbanr capture`, a PostToolUse hook on Bash) reads a run's output through `evidence::parse_results`, a fixed chain of readers, each owning one runner's line shape and stating its token boundary: `read_unittest` first (unittest `-v`'s `method (module.Class.method) ... ok|FAIL|ERROR|unexpected success`, Python 3.10's `method (module.Class)` form too, recorded as `module.Class.method`; skipped and expected failure record nothing; a line of only `method (module.Class.method)` or `method (module.Class)` is a docstring head, completed by a verdict on the very next line; a subtest's `(params) ... FAIL` turns its test red; it comes before `read_cargo` because a method may be named `test`), then `read_cargo` (cargo test's `test name ... ok|FAILED`), `read_pytest` (`-v` node ids with `PASSED|FAILED|ERROR`; skipped and expected failures record nothing), `read_playwright` (the list reporter's `✓|✘  n [project] › file:line:col › titles (duration)`, recorded under both `file › titles` and `titles`), then `read_marked` (lines that start with `✓`, `×`, `PASS`, `FAIL`, Vitest 5's trailing `Nms` duration dropped). A name seen twice keeps the failure. The chain is the insertion point for later runners ([MNT-007](/p/kanbanr/feature/MNT-007) adds nextest after `read_cargo`). Each reading becomes a `kanbanr test … green|red` record at the run's commit; a test of kind `manual` is never recorded by the hook (DEF-040). When a run's output yields no reading at all and one of the run's simple commands runs tests (its runner named by `evidence::test_runner` from that command's words, heredoc bodies set aside), the hook answers PostToolUse with `additionalContext` from `evidence::unread_run_notice`: nothing was recorded, the runner it saw, and the forms it reads (`READABLE_RUNNERS`). A run with any reading gets no notice. It writes nothing and never blocks ([DEF-068](/p/kanbanr/feature/DEF-068)).
+The capture hook (`kanbanr capture`, a PostToolUse hook on Bash) reads a run's output through `evidence::parse_results`, a fixed chain of readers, each owning one runner's line shape and stating its token boundary: `read_unittest` first (unittest `-v`'s `method (module.Class.method) ... ok|FAIL|ERROR|unexpected success`, Python 3.10's `method (module.Class)` form too, recorded as `module.Class.method`; skipped and expected failure record nothing; a line of only `method (module.Class.method)` or `method (module.Class)` is a docstring head, completed by a verdict on the very next line; a subtest's `(params) ... FAIL` turns its test red; it comes before `read_cargo` because a method may be named `test`), then `read_cargo` (cargo test's `test name ... ok|FAILED`), `read_pytest` (`-v` node ids with `PASSED|FAILED|ERROR`; skipped and expected failures record nothing), `read_playwright` (the list reporter's `✓|✘  n [project] › file:line:col › titles (duration)`, recorded under both `file › titles` and `titles`), then `read_marked` (lines that start with `✓`, `×`, `PASS`, `FAIL`, Vitest 5's trailing `Nms` duration dropped). A name seen twice keeps the failure. The chain is the insertion point for later runners: `read_nextest` ([FTR-058](/p/kanbanr/feature/FTR-058), [MNT-007](/p/kanbanr/feature/MNT-007)) sits after `read_unittest` and before `read_cargo`, and `READABLE_RUNNERS` names "cargo nextest". Each reading becomes a `kanbanr test … green|red` record at the run's commit; a test of kind `manual` is never recorded by the hook (DEF-040). When a run's output yields no reading at all and one of the run's simple commands runs tests (its runner named by `evidence::test_runner` from that command's words, heredoc bodies set aside), the hook answers PostToolUse with `additionalContext` from `evidence::unread_run_notice`: nothing was recorded, the runner it saw, and the forms it reads (`READABLE_RUNNERS`). A run with any reading gets no notice. It writes nothing and never blocks ([DEF-068](/p/kanbanr/feature/DEF-068)).
 
 ## How drift between the code and its texts is found
 
@@ -261,6 +301,19 @@ flowchart LR
   says so.
 - The two drift routes are internal, not in the published OpenAPI: like `git/doctor`, they refuse
   without a code repository.
+- **A text check is keyed on the text** ([DEF-102](/p/kanbanr/feature/DEF-102) R-8, R-9). A `Flag`
+  carries `target_hash`, `hash::stable_hash` of exactly the text it scans (an item's specification, or
+  the doc's text), and `changed_at` reads an item's spec file alone when it exists, so "when the text
+  last changed" no longer includes the item's YAML (tasks, tests, history, status). `prepare text`
+  writes `covers.text_hash` beside the display-only `text_changed_at`. `prepared::settles` holds while
+  `covers.text_hash` equals the flag's `target_hash`, whatever is written to the target's tasks, tests
+  or status, and across a status move that renames the files; an edit of the text reopens it, and so
+  does a newer commit or edit that names it (the `commits` and `edits` rules are unchanged). A record
+  made before hashes were recorded falls back to the time: it settles while
+  `covers.text_changed_at` is not earlier than the flag's `target_changed_at`.
+- **Earlier codes reach the same item.** The `Refs:` grep that attributes commits to an item matches
+  every code the item has had, and attributes the commit to its current code
+  ([FTR-056](/p/kanbanr/feature/FTR-056); below).
 
 ## How a decision's evidence is prepared and confirmed
 
@@ -346,7 +399,7 @@ guard, not a second entry point).
 | conversation, `--under DLG-n` | refused ("not in delegated mode") | allowed if DLG-n covers it; recorded as `delegated`, by `Claude` |
 | terminal or monitor, with `--under` | refused ("`--under` is Claude's") | refused, the same |
 
-`conversation` mode is not built ([FTR-035](/p/kanbanr/feature/FTR-035)); setting it is refused.
+`conversation` mode is built ([FTR-035](/p/kanbanr/feature/FTR-035); the conversation rows are explained in the next section). There, a monitor click on an item verdict is refused, and Claude's verdict is allowed only with a one-time pass from the person's answer to a tagged question.
 
 The **person-only routes** are the mode, a grant, a review, and the answer to a prepared record
 (confirm, reject). They accept the monitor and the terminal in every mode, so the person cannot lock
@@ -406,7 +459,12 @@ Why: [ADR-0019](/p/kanbanr/docs/file/decisions/0019-decisions-are-taken-where-th
 The board-wide drift report takes tens of seconds on this board, so the monitor never computes it
 on a request. The daemon's background worker runs it after a debounce of 2 s from the last
 `slices` event for the project, or when the code repository's HEAD moves (read every 30 s), and at
-start. Each pass first warms the project's summary reads into the memo, then runs drift and keeps
+start. **What it warms** ([DEF-109](/p/kanbanr/feature/DEF-109)): every project of every board the
+daemon serves (`background::served_projects`; the first board wins a repeated id, a board that cannot
+list its projects contributes none), each due at start; the folder marker's (project, repo) pair only
+gives the repository for drift, and only when a board holds that project. A marker project no board
+holds is dropped, so no warm-up warning names a project the board lacks. A project with no
+repository warms and ends with drift "unavailable". Each pass first warms the project's summary reads into the memo, then runs drift and keeps
 the result in memory with the board and code revisions it was computed at. `GET
 /projects/{p}/drift/latest` answers that result, and whether it is fresh, stale, still computing,
 unavailable (no code repository) or failed, without waiting; the memo never keeps it. A finished
@@ -429,6 +487,73 @@ A reader therefore sees either the old file or the new one, never half of either
 
 The flush costs about 18 ms a file on ext4. A test guards the rule: it fails if any write to board data takes another path, apart from a named list of exceptions that don't write board data, such as the lock file.
 
+## How a board write is committed, or undone ([DEF-102](/p/kanbanr/feature/DEF-102))
+
+`atomic::write` keeps one file whole. A board **write** is several files and one commit, and it is
+reported as done only when that commit exists ([ADR-0033](/p/kanbanr/docs/file/decisions/0033-a-board-write-is-committed-or-undone.md)).
+Every recording write (`write::apply_as`, and `apply_verdict_ops` around its one commit) takes these steps:
+
+```mermaid
+flowchart TD
+  L["1. lock: with_lock_for, bounded wait<br/>(holder = pid, op, since, in the lock file)"] --> R["2. writejournal::recover<br/>a dead write's journal"]
+  R --> S["3. scope checks, identity"]
+  S --> J["4. before = changed_paths; journal begin<br/>(pid, op, HEAD, dirty_before)"]
+  J --> X["5. dispatch"]
+  X -->|"fails"| U["restore_to_head(changed - before); end journal; error"]
+  X --> A["6. pass, prepared, activity, events, writer stamp"]
+  A --> M["7. message names changes made outside kanbanr"]
+  M --> C["8. commit_or_restore -> git::commit_write"]
+  C -->|"cannot commit"| U2["restore own paths; end journal;<br/>NotCommitted: nothing was changed"]
+  C --> E["9. journal end"]
+  E --> P["10. push policy, event delivery"]
+```
+
+- **The lock is bounded.** `with_lock_for(data_dir, wait, op, f)` polls `try_lock_exclusive` on
+  `.kanbanr.lock` every 50 ms for `LOCK_WAIT` (120 s, `KANBANR_LOCK_WAIT_SECS`), then returns
+  `WriteError::Busy` (HTTP 503) naming the holder ("pid 1234, `PUT …`, since 23:18:27Z", read from the
+  lock file, or "a kanbanr process" when it is empty) and saying nothing was changed. The OS drops
+  the flock on a death, so a dead holder never blocks. The holder record is written after the lock is
+  taken and the file is never removed. `with_lock` (migrate, sync, push) keeps its signature and
+  maps `Busy` to `WouldBlock`.
+- **The journal** is `<git dir>/kanbanr-write.json` (`writejournal::Journal`: version, pid, start
+  time, HEAD before, the paths already dirty before, and the method and path of the operation, never a
+  body). It lives in the git directory, so `git status` never sees it and a scoped agent is never
+  refused for it; `begin` writes it with `atomic::write`. A body, a secret or a person's text is never in it.
+- **Recovery runs first, under the lock, before the scope checks.** `recover` finds a journal left by
+  a write that died: if HEAD moved, the write had committed, so it clears the journal
+  (`Committed`); otherwise it puts back every path that is changed now and was not dirty before
+  (`restore_to_head`), removes leftover temporary files and clears the journal (`RolledBack`). The next
+  write's answer says so ("an earlier write (`<op>`) stopped before its commit; its changes were put
+  back: <paths>"), as a warning and on stderr. A path that was dirty before the dead write is left as it was.
+- **The commit** is `git::commit_write`, not the old `commit_local` (which swallowed every error as
+  `false`; it remains for tests and helpers). It stages everything, builds the tree and commits on the
+  current HEAD: `Ok(None)` when the tree equals HEAD's. A locked index, `HEAD.lock` or ref lock is
+  retried with 10 ms doubling to a 200 ms cap until `COMMIT_WAIT` (5 s, `KANBANR_COMMIT_WAIT_MS`),
+  then `CommitError::Locked` names the lock file; a HEAD that moved under it is re-read and
+  restaged within the same wait; any other error is `Git`. Stale lock files left by a crashed git are
+  never removed by kanbanr.
+- **A write that cannot commit changes nothing.** `commit_or_restore` puts back exactly the paths this
+  write changed (`changed_paths` now minus the `before` list), ends the journal and returns
+  `WriteError::NotCommitted` (503): "nothing was changed: the board's commit could not be made (…).
+  Run the command again"; the CLI prints it and exits 1. A dispatch that fails halfway restores the
+  same way. `restore_to_head` puts a path back as HEAD has it, deletes a file HEAD lacks (and an empty
+  folder kanbanr made), and refuses a path outside the board. With a locked index it puts files
+  back only when the index already matches HEAD (`index_matches`). If the restore itself fails the
+  message says the next write will put them back, and the journal is kept.
+- **Changes made outside kanbanr.** A scoped write on a board with such changes is refused as before
+  (`git::is_clean`). An unscoped write commits them with its own files and says so: the commit body
+  gains "Also committed, changed outside this write: …", and the answer's `warnings` the same.
+- **Readers take no git lock.** `coderepo::run_with` sets `GIT_OPTIONAL_LOCKS=0` on every git
+  command kanbanr runs, so a `git status` of a read never takes or rewrites the board's index
+  (extending [ADR-0005](/p/kanbanr/docs/file/decisions/0005-reading-a-board-never-rewrites-it.md) to git's index).
+- **Other callers.** `backend::write_doc_asset_locked` takes the same steps; `migrate` records
+  `committed` from `commit_write` and, on an error, restores and reports it in `MigrationReport.problem`
+  so the migration can be rerun. `architecture::BOARD_COMMIT_CALLS` also allows `commit_write(`.
+  Writes to the code repository (release promotion) are outside the journal.
+- **Debug fault points.** In a debug build `KANBANR_FAULT=<step>` aborts the process at
+  `locked`, `journal`, `files`, `activity`, `staged`, `committed` or `done`, which is how the tests
+  show a killed write is committed once or not at all.
+
 ## How the monitor reads the board ([DEF-081](/p/kanbanr/feature/DEF-081))
 
 ```mermaid
@@ -448,8 +573,13 @@ flowchart LR
 
 A page asks the shared client cache for each URL it shows. The cache sends at most one request
 per URL. The daemon's memo answers from memory while the stamp is unchanged. The stamp is the
-project's generation, the board HEAD, the day and, for code-repository reads, the code HEAD with a
-30 s bucket. The browser sends the ETag back, so an unchanged read is a 304 with no body.
+project's generation, the board HEAD, the day and, for code-repository reads, the repository's
+**fingerprint** (`coderepo::fingerprint`: HEAD, every ref and the working-tree status with each
+changed file's size and modification time), re-read at most every 30 s per repository
+(`Memo::code_state`, `CODE_RECHECK_SECS`) and with no time component, so an uncommitted edit shows
+within 30 s and a body is otherwise kept for as long as nothing changed
+([DEF-106](/p/kanbanr/feature/DEF-106)). A Review read's stamp also carries how many granted
+delegations have ended, so a grant that lapses mid-day shows at once. The browser sends the ETag back, so an unchanged read is a 304 with no body.
 
 When the CLI writes a file, the watcher does two things:
 
@@ -507,7 +637,23 @@ The Review page opens on counts alone and reads more only as the person opens it
   when the row is opened.
 
 All three are core GETs in `reads_code_repo`, memoised per board revision; the summary is warmed by
-the background pass. A **group decision** is one `POST /projects/{p}/review/decide` through the
+the background pass. **One snapshot per revision** ([DEF-106](/p/kanbanr/feature/DEF-106)): the
+summary, every slice, the attention read, the decisions' waiting list and the queue all read one
+`reviewgroups::Board` kept per (board, project) (`shared`, `SHARED_SLOTS = 4`), valid for a
+`ReviewRev` of board HEAD, a hash of the project's uncommitted files (with size and modification
+time), the code repository's fingerprint, the UTC day and the count of delegations that have ended.
+Computing holds a per-key lock, so concurrent callers at one revision compute once, and an error is
+not kept. Inside it the queue's docs-folded items share one drift context and the shared path
+history above, `decisions::view_parts` replaces the full view (its `waiting` list reads the same
+snapshot, `queue_shared`), and board loads are cut to a few per cold build (`Store::loads()` counts
+them for tests and the bench). The cold summary measures within its 3 s budget on a board shaped like
+this one; a warm one answers in tens of milliseconds. A new read, `GET /projects/{p}/review/outline`
+(`reviewgroups::outline`), answers the groups the process can have from the configuration alone,
+with no item loaded, so the page draws its tabs at once with "…" in place of counts and fills them
+as the summary arrives; an older daemon answers it 404 and the page draws tabs when the summary
+does. The page reads only through the shared client cache (no live tick, no second read of a URL in
+flight), records when a read started (`QueryState.since`) and shows "Counting what is waiting… · N s"
+once a read takes more than a second. A **group decision** is one `POST /projects/{p}/review/decide` through the
 write path: `reviewgroups::ops` turns each selected item into its own verdict route (a prepared
 record through `prepared::expand`, so it resolves), judging blocks with the code repository exactly
 as the page does, and refuses an empty selection, more than 200 items, an item no longer in the
@@ -749,6 +895,197 @@ flowchart TD
 
 Item: [DEF-043](/p/kanbanr/feature/DEF-043). The checks are in [Process as configuration](/p/kanbanr/docs/file/design/process-as-configuration.md); the keys in [Data model](/p/kanbanr/docs/file/design/data-model.md).
 
+## How a decision is taken in the conversation ([FTR-035](/p/kanbanr/feature/FTR-035))
+
+In `conversation` mode ([ADR-0029](/p/kanbanr/docs/file/decisions/0029-a-decision-taken-in-the-conversatio.md)) the person decides an item's verdict by answering a question Claude asks in the session; the answer is carried to the write path as a one-time **pass** that a hook makes, never as anything Claude says.
+
+```mermaid
+flowchart LR
+  Q["kanbanr decisions question<br/>prints the tagged question"] --> A["Claude asks it<br/>(AskUserQuestion)"]
+  A --> P["the person answers"]
+  P --> H["PostToolUse hook:<br/>kanbanr decisions heard"]
+  H -->|"approving option, valid tag"| S["passes::issue: writes<br/>.git/kanbanr/passes/P-id.json<br/>(15 min)"]
+  H -->|"anything else"| N["context line: nothing recorded"]
+  S --> C["Claude runs the verdict command<br/>--rev REV --pass P-id"]
+  C --> G["write::judge: origin::verdict_refusal<br/>-> decisions::authorize -> Heard"]
+  G --> W["apply_as: body gains heard,<br/>commit trailer Kanbanr-Pass,<br/>pass consumed in the lock"]
+```
+
+- **The question** is printed by `kanbanr decisions question <approve|ratify|signoff> <CODE> [<name>]`
+  (refused outside conversation mode, or when nothing could be decided): text, header and two
+  options (the approving label and "Not yet"), ending in a tag
+  `[kanbanr approve <CODE> --rev <REV> --project <P>]` that is the command the pass stands in for.
+  `passes::parse_tag` accepts only that exact token grammar in the last bracket group.
+- **The hook** (`kanbanr decisions heard`, a fourth `CLI_HOOKS` row: PostToolUse on `AskUserQuestion`)
+  reads the payload and `passes::listen` judges it purely. It hears nothing when the payload is
+  not a PostToolUse on AskUserQuestion, comes from a sub-agent (`agent_id`), or has
+  `tool_input.answers` set (a question answered by a PreToolUse hook is not the person's: a
+  walkthrough run answers that way and so never makes a pass). For each single-select tagged
+  question, the answer is `Answered` when its trimmed text equals the verdict's approving label and
+  that label was among the options; any other answer is `Declined`. As built, when one payload holds
+  both kinds only the approved ones are acted on; a payload with no approval reports each declined
+  one ("nothing is recorded, nothing is pending"). The hook never blocks and never exits non-zero.
+- **The pass** is a file in the board's **git directory** (`<git dir>/kanbanr/passes/<id>.json`),
+  not board data: `git status` and `is_clean` never see it and no commit carries it. `passes::issue`
+  refuses quietly (answering with the reason) when the mode is not conversation, the item does not
+  exist, the sign-off name is not one a gate asks for, there is nothing to ratify, the tag's rev
+  differs from the definition's `content_rev()`, or the question is over 2,000 characters. It stores
+  project, code, verdict, rev, the question and answer, tool-use and session ids, and a 15-minute expiry.
+- **Taking it.** The verdict command carries `--pass <id>`. Under the board lock `write::judge` loads the
+  named pass (unexpired) into the `DecisionContext`, and `decisions::authorize`'s conversation rows
+  accept it only if the project is in conversation mode and the pass names this project, code and
+  verdict and the body's `--rev` equals the pass's. `apply_as` stamps the body with `heard` (question,
+  answer, pass id, when heard, tool-use and session ids), keeps `origin: conversation` with the
+  person's commit identity as `by`, adds the `Kanbanr-Pass` trailer beside `Kanbanr-Origin`, and
+  consumes the pass inside the lock, also when the answer was already recorded; a failed removal is
+  a warning, never a failed verdict. `Store::approve_feature_as`, `ratify_feature_as` and the two
+  sign-off functions take `heard` as a trailing argument.
+- **Leaving the mode** drops every pass of the project (`passes::clear`). The Bash guard refuses
+  `decisions heard` for every caller and any non-reader command naming `kanbanr/passes`; `--pass` is
+  the coordinator's, like `--under`; the Write guard refuses a pass file and Claude Code's settings
+  files (a registered PreToolUse hook could pre-answer a question). `hooks status` warns of a
+  PreToolUse hook on `AskUserQuestion` other than the walkthrough's. A verdict refused in conversation mode points to
+  `decisions question` instead of the Review page. The person-only routes still accept the monitor
+  and terminal in every mode.
+
+## How an earlier code still reaches its item ([FTR-056](/p/kanbanr/feature/FTR-056))
+
+A rename keeps the old code in the item's `aliases` (a list in the item file, mirrored in
+`index.yaml` rows), and a code names one item for ever ([ADR-0027](/p/kanbanr/docs/file/decisions/0027-a-code-names-one-item-for-ever.md)). Every reader resolves through `aliases::find` and `aliases::current`:
+
+- `Project::feature` and `feature_mut` fall back to aliases, so dispatch, `feature show`, `kanbanr why`,
+  readiness and the verdict routes all take an earlier code and act on the current one (a write
+  records the current code; a sign-off pins under it); `refs::BoardIndex` links `/p/{p}/feature/<ALIAS>`
+  to the item.
+- Commit attribution: `docdrift::item_changes` and the one shared `items_changes` log grep the
+  trailer for every code of the item and attribute each commit to its current code; activity,
+  prepared records, release membership, agent scope, spec pins and the sprints'
+  report and velocity compare through the item's codes. The monitor's compact index carries
+  `aliases`, so a page opened at an old code resolves.
+- **Writes**: `edit_feature` resolves the code first, refuses a taken one (`CoreError::CodeTaken`,
+  HTTP 409, message shown as it is), keeps the old code in `aliases` and rewrites dependencies
+  board-wide (other projects' qualified dependencies resolve through the alias). New codes are
+  allocated past every code ever used (`aliases::taken`).
+- **Recode**: `GET /projects/{p}/recode` returns the plan (each mismatched item and the code its
+  kind's next number gives it, with a revision); `POST` applies it as one write, as `Verdict::Recode`
+  (the person's, refused to Claude in every mode), or through a prepared `recode` record the person
+  confirms from the Review page's `recode` group. `doctor` checks the set of codes.
+
+## How a doc's query blocks are answered, and a release's views are saved ([FTR-016](/p/kanbanr/feature/FTR-016))
+
+katalogr is a separate program kanbanr asks over loopback HTTP and, at a release's cut, over a child
+process; kanbanr never writes to its data and a missing katalogr is a state, never an error
+([ADR-0014](/p/kanbanr/docs/file/decisions/0014-code-intelligence-is-linked-by-a-contrac.md)).
+
+```mermaid
+flowchart LR
+  D["GET /docs/views?path="] --> B["find_query_blocks:<br/>katalogr-query fences, parse each"]
+  D --> P["position::read_position of the daemon's repository"]
+  B --> V["Client::view: GET /api/v1/views/op?args&at=&consistency=wait"]
+  P --> V
+  V --> K["DocViews: per block, a view or a one-sentence reason"]
+  T["release tag (promote)"] --> Sn["snapshot_at_tag: katalogr view snapshot<br/>(child, snapshot_secs)"]
+  Sn --> St["store_snapshot: docs/releases/V/views/<br/>(refuses a file holding an absolute path)"]
+  St --> R["Release.snapshot: saved or skipped + reason"]
+```
+
+- **Settings** (`katalogr::Settings::from_env`, read per call): `KANBANR_KATALOGR_URL` (default
+  `http://127.0.0.1:7878`), `KANBANR_KATALOGR_TIMEOUT_SECS` (3), `KANBANR_KATALOGR_BIN` (`katalogr`
+  on PATH), `KANBANR_KATALOGR_SNAPSHOT_SECS` (120); the daemon's `--katalogr-url` overrides the URL.
+- **Reading a doc's blocks.** The grammar is the shared contract (`fixtures/contract/query-block-v1.md`,
+  nine ops). `GET /projects/{p}/docs/views?path=` (in `reads_code_repo`) finds the doc's blocks,
+  parses each (`QuerySpec::parse`, the reason for one that does not), reads the position of the
+  daemon's repository with FTR-003's `read_position`, and asks katalogr once per block at that
+  position, waiting for it to be current. The answer carries the position, katalogr's state
+  (`Ready`, `Absent`, `TooOld`: judged from `GET /api/v1/meta` by capability name) and, per block, the
+  view or why there is none (absent, too old, position unavailable (409), refused, over the cap). An
+  exact answer needs a valid view id; one that is not exact is drawn as "not exact". `GET /projects/{p}/katalogr`
+  answers the state alone; `kanbanr katalogr status` prints it. A doc write returns
+  `query_block_warnings` for a block that does not parse, and `doctor` reports them.
+- **At the cut.** `ReleasePlan.warnings` carries one sentence (`cut_warning`: not installed; no query
+  blocks; or "tagging saves the system views of N query block(s)"). When `promote` tags, after the tag
+  `snapshot_at_tag` runs `katalogr view snapshot --docs <docs> --at <tag commit> --out <temp>` as a
+  child with fixed arguments within `snapshot_secs` (killed on timeout), reads its `index.json`,
+  and `store_snapshot` copies its flat files into the board's `docs/releases/<V>/views/` through
+  `write_doc_bytes`, refusing any file whose bytes hold an absolute path of the repository, the docs
+  or the temp folder (a public board may receive it). The result is `Release.snapshot` (state `saved` or
+  `skipped` with the reason, the folder, the position, the repos named, the block and view counts);
+  the same board write saves it and a failed save removes the folder, and whatever happens the tag
+  stands and the promotion goes on. The plain cut (no tag) records a `skipped` snapshot saying there
+  was no tagged commit. `ship_release` appends a "System views" section to the notes naming the folder
+  and the repos to check before pushing a public board.
+- No board schema change: `snapshot` is optional, an older binary keeps it in `extra`.
+
+## How a test's duration is recorded and read ([FTR-058](/p/kanbanr/feature/FTR-058))
+
+Capture keeps what a run says about time as well as pass or fail.
+
+- **Readers** (`evidence::parse_timed_results`, each reading `Timed { passed, ms }`): the chain above
+  with `read_nextest` (nextest's `PASS [ 0.006s] (2/4) binary test` lines, a `SLOW` line owned and
+  unproven, name by `board_name(binary_id, test)`), Playwright's `(N ms|s)` suffix and Vitest's
+  trailing `Nms`; cargo integration tests get their file as a prefix from `Running tests\<file>.rs`
+  (either path separator). `parse_results` is the same chain without durations. A JUnit report
+  (`kanbanr capture --junit <file> [--rev <rev>]`, the path `make ci`'s `capture_kept_run` takes after a clean run) is read by
+  a bounded hand-written reader (`parse_junit`: refuses `<!DOCTYPE` and `<!ENTITY`, input over 64 MiB).
+- **The write.** `plan_capture` emits a `test.state` op for a tracked, non-manual test whose state or
+  revision changed, and also, when it has a duration and nothing changed, one carrying `ms`. In
+  `Store::apply_batch`, a duration becomes a `TimingRow` in `Pending.timings`; the item is persisted
+  (and activity logged) only when the stored state or `checked_rev` changed. `flush` writes one
+  file `timings/<UTC stamp>-<sha7>.yaml` (`timings::write`: at, rev, and the rows) before the item
+  files, in the same commit; a dry run writes nothing. A run file holds only tracked tests, and for a
+  build agent only its own item's. Timings are not on `TestRef`, so no definition revision moves.
+- **The read.** `GET /projects/{p}/timings?code=` (`timings::last_view`: each test's newest row) and
+  `GET /projects/{p}/timings/report?top=` (`report_read`: slowest, and slowed most since the newest
+  shipped release, with no comparison when none has shipped). Every read is bounded
+  (`TIMINGS_WINDOW = 50`): the run files since the baseline release plus the one at or before it, or
+  the newest 50 when there is no baseline; a test not timed inside the window reads "no timing yet".
+  The CLI shows ` · 4 ms` on `feature show`'s tests, a "slowest test" line on `check <CODE>`, and
+  two tables on `report --tests`; the item page shows the same muted text after the test name, read
+  through the shared cache with the `timings` tag.
+
+## How the first build waits for the system baseline ([FTR-006](/p/kanbanr/feature/FTR-006))
+
+Design is kept at three levels ([ADR-0028](/p/kanbanr/docs/file/decisions/0028-design-is-kept-at-three-levels-and.md)); the system level is accepted once, by the person, before the first item enters the build role.
+
+```mermaid
+flowchart LR
+  I["catalog baseline init<br/>(system-baseline.yaml + method part)"] --> A["state: Awaiting"]
+  A --> PR["Claude: prepare system-baseline<br/>(prepared record, rev = pins rev)"]
+  PR --> RV["Review page: group system-baseline<br/>(first in the order)"]
+  RV --> AC["person accepts: POST catalog/baseline/accept<br/>(a verdict route, person-only in every mode)"]
+  AC --> PN["pins each applying system row's source by hash"]
+  PN --> OK["state: Accepted"]
+  OK -->|"a pinned source changes"| CH["state: Changed: Warning gaps, never blocking"]
+  OK --> G["gate system_baseline_accepted passes<br/>on a move into the build role"]
+```
+
+- **State is derived** (`systembaseline::state`, never stored). No file: `NotInitialised`; a file with
+  no acceptance: `Awaiting`; otherwise `pins_now` (one pin per applying system row, `rev` = the hash of
+  a board doc's, repository doc's or folder's bytes, or of a generator's canonical JSON through
+  `catalog::generate`; a `katalogr:` or enforced source has an empty `rev` and is listed, not pinned)
+  is compared with the latest acceptance's: any differing, new or missing row makes `Changed`.
+  `can_accept` is false while a written source is missing, naming the rows.
+- **The gate.** `Check::SystemBaselineAccepted` is loaded into `Context.system_baseline` only when an
+  effective gate names it, so a project without the part pays nothing. `NotInitialised` and `Awaiting`
+  give one blocking gap each (naming `kanbanr catalog baseline init`, or the Review page and
+  `prepare system-baseline`); `Changed` gives one Warning per changed row; `Accepted`, an exempt item,
+  and no gate asking give none. The part (`method::Part::SystemBaseline`, on the build role) lands in a
+  new project's config; an existing project opts in with `catalog baseline init` or
+  `config method --on system-baseline`. `Check::DesignSections` is judged wherever a gate asks for the
+  Design, per item kind (`design::required_sections`: a feature needs Design, Implementation tasks and
+  Affects docs; a defect Cause, Fix and Affects docs; and so on).
+- **Accepting.** `accept` recomputes the pins, refuses if `!can_accept`, appends an `Acceptance`
+  (time, by, origin, note, the prepared record, the pins and their `rev`), and never rewrites an
+  earlier one. `Verdict::AcceptSystemBaseline` is the person's in every mode; no delegation covers
+  it; the Claude refusal names `kanbanr prepare system-baseline`. The three routes
+  (`GET /projects/{p}/catalog/baseline` returning `SystemBaselineReview`, `…/init`, `…/accept`)
+  answer from state without a repository; a prepared record's `rev` and staleness read the state
+  without one, so an edit of a repository doc alone does not stale it, though accept still pins it
+  and refuses ("changed since you looked") when the accept names a `rev` that no longer holds.
+- **Review.** The Review entry for an item at `design-review` lists the baseline rows its `affects_docs`
+  and `affects_views` change (`system_baseline_rows`, `views_changed`); the `system-baseline` group is
+  shown while the state is `Awaiting` or a record is open. `watcher::tags_for` tags `system-baseline.yaml` as `catalog`.
+
 ## How a position is read and a view answered
 
 `kanbanr position`, `kanbanr view docs` and the daemon's `GET /projects/{p}/position` and `GET /projects/{p}/views/docs` answer for one position of the code repository ([FTR-003](/p/kanbanr/feature/FTR-003); [ADR-0014](/p/kanbanr/docs/file/decisions/0014-code-intelligence-is-linked-by-a-contrac.md) decision 4). They read the repository and the board and write nothing ([ADR-0005](/p/kanbanr/docs/file/decisions/0005-reading-a-board-never-rewrites-it.md)).
@@ -798,4 +1135,5 @@ the position picker, reached from Docs. A relative `docs/` link in a spec is a `
 board doc: the monitor links it at the item's position, and doctor's `scan_repository_links`
 reports one that is not in the code repository at the item's position (at main for an item with no
 branch yet).
+
 

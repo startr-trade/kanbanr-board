@@ -226,8 +226,8 @@ definition:
       checked_rev: b3f17ffa197516ae630df382bdda1cb0cb89f536
   approval:
     by: Claude
-    at: 2026-11-16T18:33:37.322819771Z
-    rev: 6cd02a0b39754a40
+    at: 2026-11-17T12:57:37.030817565Z
+    rev: 012c2ea49f0778be
     parts:
       goals/G-1: ca544db09b8002e6
       goals/G-4: ca6587b09b8ed8a7
@@ -266,7 +266,6 @@ definition:
       "requirements/R-7/tests/web::position": 3015af6936c61632
       requirements/R-8: 7497193a85aa13ca
       "requirements/R-8/tests/local_mode::doc_show_at_reads_a_repository_doc_at_an_item_a_sprint_a_release_and_main": f84c220e0973b845
-      "requirements/R-8/tests/walkthrough: a doc opened from an item, a sprint, a release and main shows the version each position holds": f78fde8ca5c4b68b
       "requirements/R-8/tests/web::position": 3015af6936c61632
       requirements/R-9: f46e079c21dd320d
       "requirements/R-9/tests/repodocs::tests::a_failed_read_changes_nothing_and_names_the_reason": 23c4537d267e6723
@@ -291,6 +290,13 @@ definition:
     verdict: approved
     rev: 6cd02a0b39754a40
     status: Planned
+    origin: delegated
+    delegation: DLG-001
+  - at: 2026-11-17T12:57:37.030817565Z
+    by: Claude
+    verdict: approved
+    rev: 012c2ea49f0778be
+    status: In Progress
     origin: delegated
     delegation: DLG-001
   signoffs:
@@ -361,4 +367,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243319086Z
-updated_at: 2026-11-17T12:57:07.604430081Z
+updated_at: 2026-11-17T12:57:37.030817565Z

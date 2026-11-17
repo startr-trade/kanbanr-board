@@ -1,0 +1,30 @@
+id: 20261117T092704Z-text-check
+kind: text-check
+subject:
+  item: FTR-062
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: names a file FTR-062 changed (config.rs, dispatch.rs, main.rs, local_mode.rs, the skill) but states nothing about build slots, the cache server, affected checks or the merge queue that the merged code contradicts
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    commits:
+    - c616e37cac95bedfda4af8ebbf203b32acc81989
+    - 2be2d5f7079ef1115473da832478e67650292013
+    - e44bdac864960b16a197d900fc1bbe28c216c2ea
+    - 33abb0cd02b286c28eedab7b48a6592840f60c4e
+    - 8dbc2bb8505ac2064e33a013d4d89aaf066a7010
+    - 84175c04125a87d026a9d6d7850127905783a08b
+    - 609281611cc66e0b2668dcd8b2df2e6c0a70878a
+    - fa2abeb829c44ec58bf11cd78c6c83da3bee4877
+    - bda8440afb8f6464cefa21e990d9cf1fc54b73e5
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: FTR-062 change
+  url: commit:bda8440afb8f6464cefa21e990d9cf1fc54b73e5
+by: Claude
+origin: conversation
+at: 2026-11-17T09:27:04.870708939Z
+rev: bda8440afb8f6464cefa21e990d9cf1fc54b73e5

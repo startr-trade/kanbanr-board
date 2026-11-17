@@ -95,10 +95,12 @@ definition:
     tests:
     - name: tasklog::tests::actuals_are_derived_from_recorded_task_events
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: tasklog::tests::estimates_are_compared_with_actuals_per_kind_of_task
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
   - id: R-5
     kind: functional
     text: WHEN `kanbanr plan` runs, THE SYSTEM SHALL print the running, ready and blocked tasks with what each blocked task waits on, the critical path, the forecast for 1, 4 and 8 lanes and for the sprint's own lanes, and the estimate-to-actual ratios, and SHALL print the same as JSON with `--json`
@@ -296,4 +298,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.298515794Z
-updated_at: 2026-11-17T02:42:15.702710888Z
+updated_at: 2026-11-17T02:55:04.940925569Z

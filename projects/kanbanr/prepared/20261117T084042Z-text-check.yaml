@@ -1,0 +1,22 @@
+id: 20261117T084042Z-text-check
+kind: text-check
+subject:
+  item: DEF-077
+  target: doc:notes/v080-design-decisions-2026-11-16.md
+fields:
+  outcome: confirmed
+  why: A-L6 '(implied)', A-P2 option A and B-21 (paragraph, no ADR) match the merged releaseAction.ts label, gated_move_on's integrates_into_release exemption and the folded process-as-configuration paragraph
+  covers:
+    text_changed_at: 2026-11-16T23:39:06+05:30
+    commits:
+    - b97bdccd6b74341fbd92b03bed2f3bd9654fa0fc
+    edits: []
+sources:
+- label: "v0.8.0 design wave: the decisions (16 Nov 2026)"
+  url: doc:notes/v080-design-decisions-2026-11-16.md
+- label: DEF-077 change
+  url: commit:b97bdccd6b74341fbd92b03bed2f3bd9654fa0fc
+by: Claude
+origin: conversation
+at: 2026-11-17T08:40:42.52619901Z
+rev: b97bdccd6b74341fbd92b03bed2f3bd9654fa0fc

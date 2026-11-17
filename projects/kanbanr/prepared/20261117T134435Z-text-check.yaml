@@ -1,0 +1,25 @@
+id: 20261117T134435Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:DEF-088
+fields:
+  outcome: confirmed
+  why: DEF-088 fixes release notes --changelog keeping a section's own heading in releaseprep.rs fill_section; FTR-016's appended '## System views' heading goes into the board's notes doc at ship, not through the changelog fill, so DEF-088's heading rule is unchanged
+  covers:
+    text_changed_at: 2026-11-17T06:00:10+05:30
+    text_hash: 44efa471b889af03
+    commits:
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    - a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+    edits: []
+sources:
+- label: release notes --changelog keeps a section's own heading, so the changelog gets the version twice and no command can remove the copy
+  url: item:DEF-088
+- label: FTR-016 change
+  url: commit:a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+by: Claude
+origin: conversation
+at: 2026-11-17T13:44:35.011716538Z
+rev: a1398ec28c8879fc1b62eff876a02d6c4fa522b4

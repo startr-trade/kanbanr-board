@@ -45,8 +45,8 @@ single guard function and said a delegation counted as Claude until this item de
 ## Decision
 
 1. A project has one decision mode, in `projects/<id>/decisions.yaml`: `monitor` (the default, and
-   ADR-0016's behaviour) or `delegated`. `conversation` is a third value that
-   [FTR-035](/p/kanbanr/feature/FTR-035) will build; until then setting it is refused. No file means
+   ADR-0016's behaviour) or `delegated`. `conversation` is a third value, built in
+   [FTR-035](/p/kanbanr/feature/FTR-035) (see [ADR-0029](/p/kanbanr/docs/file/decisions/0029-a-decision-taken-in-the-conversatio.md)). No file means
    `monitor`.
 2. `delegated` means the person decides on the monitor, and Claude may take a verdict that a granted
    delegation covers. Switching back to `monitor` suspends every delegation without deleting it. The
@@ -124,4 +124,5 @@ single guard function and said a delegation counted as Claude until this item de
   `decisions_routes::delegated_decisions_are_listed_on_the_review_page_to_keep_or_undo` (R-3).
 - `decisions::tests::switching_mode_lists_the_waiting_decisions_in_the_new_place` (R-4).
 - `releases::tests::a_promotion_plan_warns_of_delegated_decisions_not_reviewed` (the release warning).
+
 

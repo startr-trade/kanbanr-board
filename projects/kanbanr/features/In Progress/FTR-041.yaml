@@ -142,7 +142,8 @@ definition:
     tests:
     - name: view_daemon::the_releases_summary_and_a_tab_slice_meet_their_budgets
       kind: integration
-      state: planned
+      state: green
+      checked_rev: c9d0cd9
   - id: R-8
     kind: nfr
     text: THE Releases page SHALL draw a release's header on two lines, its chips and a stage stepper of dots joined by a line with the date and person under each stage reached on the first, and its next-step button with its one-line effect on the second, because the person chose to keep the button and its line, which are read first, from being squeezed (decided 16 Nov 2026)
@@ -276,4 +277,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:07:38.862067635Z
-updated_at: 2026-11-17T05:50:29.717958501Z
+updated_at: 2026-11-17T05:50:30.553464201Z

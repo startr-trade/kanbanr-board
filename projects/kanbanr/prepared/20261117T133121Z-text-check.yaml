@@ -1,0 +1,29 @@
+id: 20261117T133121Z-text-check
+kind: text-check
+subject:
+  item: FTR-058
+  target: item:MNT-001
+fields:
+  outcome: confirmed
+  why: MNT-001 depends on FTR-058 T1's nextest reader and on R-10's make ci recording at HEAD; both were built as it says (read_nextest and board_name in evidence.rs, capture_kept_run in ci_local.py)
+  covers:
+    text_changed_at: 2026-11-17T08:09:09+05:30
+    text_hash: 5d1b1c0bc35e98b4
+    commits:
+    - 10bc865927e927518988097e74a8cbe13aa11761
+    - a2dcf176b5a714bac49bdc64a5e5aec0b128d5f8
+    - 72bbcf970c1d819f3bda614588cb5a88643f75e1
+    - 3baf817b50dca282f7549db6fe2f5d644c7b6164
+    - 0cc082c536f2bbfb9e05ae7a0e45a0c52a4cb318
+    - 7280c525e33331e4b5830a46a8f4c2f60bdf90f3
+    - b8bb85ed382717279bfa3b39aa8daa718df00db9
+    edits: []
+sources:
+- label: Reconcile kanbanr's evidence against its code
+  url: item:MNT-001
+- label: FTR-058 change
+  url: commit:b8bb85ed382717279bfa3b39aa8daa718df00db9
+by: Claude
+origin: conversation
+at: 2026-11-17T13:31:21.768333694Z
+rev: b8bb85ed382717279bfa3b39aa8daa718df00db9

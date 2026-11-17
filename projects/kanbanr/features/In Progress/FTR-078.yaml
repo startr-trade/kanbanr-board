@@ -125,7 +125,8 @@ definition:
     tests:
     - name: web::check_board_state_lives_in_the_url
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 9e9886dd820fa610c31a6ca10e5400f5f280e58b
   - id: R-7
     kind: functional
     text: THE SYSTEM SHALL draw under each live lane's name a stacked bar of its groups, named in words as an image, with a visible legend giving each group's label and count where each entry is a toggle button that shows that group alone, and a Show as table button that gives the same counts as a table
@@ -459,4 +460,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T09:32:35.616364451Z
+updated_at: 2026-11-17T09:32:48.57421201Z

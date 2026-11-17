@@ -1,0 +1,25 @@
+id: 20261117T091349Z-text-check
+kind: text-check
+subject:
+  item: DEF-075
+  target: item:MNT-009
+fields:
+  outcome: confirmed
+  why: names a file DEF-075 changed (doctor.rs, readiness.rs, store.rs, models.rs, export.rs, FeaturePage.tsx or the skill) but states nothing about the 'declares no docs' warning or affects_no_docs that the merged code contradicts
+  covers:
+    text_changed_at: 2026-11-17T02:38:19+05:30
+    commits:
+    - 35c8827c3e56e5806da52f260753cba54e1e69ba
+    - 0a2096dac41a1159b78602ebecbd1c9674e78128
+    - cc9382eee81937083239b30a81e9f205c86d55ae
+    - 1c4da452245f89b1c96b016ac09e0da39a62ef78
+    edits: []
+sources:
+- label: Normalise the ISO 25010 tags on requirements and the Zachman tags on ADRs
+  url: item:MNT-009
+- label: DEF-075 change
+  url: commit:1c4da452245f89b1c96b016ac09e0da39a62ef78
+by: Claude
+origin: conversation
+at: 2026-11-17T09:13:49.749585464Z
+rev: 1c4da452245f89b1c96b016ac09e0da39a62ef78

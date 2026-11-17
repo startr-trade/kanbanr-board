@@ -1,0 +1,22 @@
+id: 20261117T093916Z-text-check
+kind: text-check
+subject:
+  item: FTR-004
+  target: item:DEF-036
+fields:
+  outcome: confirmed
+  why: names a file, type or route FTR-004 changed (store.rs signoff_feature_pinned_as, doctor run_project, refs, position read_at/tree_at, --at, sprints, models) and what it states matches the merged picks.rs, repodocs.rs and the sign-off route; FTR-004's new fields are additive
+  covers:
+    text_changed_at: 2026-11-17T11:14:02+05:30
+    commits:
+    - 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+    edits: []
+sources:
+- label: A release's notes are lost when the project changes its notes path
+  url: item:DEF-036
+- label: FTR-004 change
+  url: commit:3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+by: Claude
+origin: conversation
+at: 2026-11-17T09:39:16.897158151Z
+rev: 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52

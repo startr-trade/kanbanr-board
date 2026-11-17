@@ -175,7 +175,8 @@ definition:
       checked_rev: 001a1ac
     - name: web::releases_page_names_the_snapshot_repos
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 5e0629a
   - id: R-10
     kind: functional
     text: "THE SYSTEM SHALL build, test and run every scenario with katalogr absent: no test or walkthrough needs a katalogr binary or server, the client is tested against the shared files `views-v1.json` and `query-block-v1.md`, and `kanbanr katalogr status` says plainly that katalogr is not running."
@@ -371,4 +372,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243604913Z
-updated_at: 2026-11-17T09:09:35.580680117Z
+updated_at: 2026-11-17T09:09:41.176501489Z

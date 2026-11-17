@@ -124,7 +124,8 @@ definition:
       checked_rev: 5ea28bb
     - name: local_mode::sprint_plan_with_a_decision_carries_it_out
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 8dc7baf
     - name: local_mode::a_plan_command_that_does_not_match_its_decision_is_refused
       kind: integration
       state: planned
@@ -290,4 +291,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.488993913Z
-updated_at: 2026-11-17T06:54:22.502992817Z
+updated_at: 2026-11-17T06:54:22.936799444Z

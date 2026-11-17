@@ -251,7 +251,10 @@ no gate, no readiness and no verdict record. Why it is built this way:
   ([ADR-0005](/p/kanbanr/docs/file/decisions/0005-reading-a-board-never-rewrites-it.md)). A stale record offers no button.
 - **A batch** ([FTR-037](/p/kanbanr/feature/FTR-037)). `batch: Option<String>` names the batch a record was
   prepared in: a walkthrough run prepares its checks as `manual-test` records in one batch named for the
-  run. `POST /projects/{p}/prepared/batch/{batch}/confirm` expands every open record of the batch into
+  run, and Claude passes `--batch <name>` to `kanbanr prepare test`, `signoff`, `promotion`, `gate` and
+  `ratify` ([FTR-055](/p/kanbanr/feature/FTR-055)), and `system-baseline` ([FTR-006](/p/kanbanr/feature/FTR-006)) (one accessor, `batch_of`, sets `body.batch`, and
+  the output ends "in batch {name}"). `prepare text` takes none: a text check is not the person's
+  decision. `POST /projects/{p}/prepared/batch/{batch}/confirm` expands every open record of the batch into
   its verdict's route in one commit; `…/reject` keeps a rejection for each. The listing returns `batch`
   on each record. No slash or whitespace in a batch name, at most 200 characters; absent for a record
   prepared alone.

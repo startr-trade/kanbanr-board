@@ -61,6 +61,11 @@ changes to the process.
 - The guard has a list of verdict commands to keep current: a new verdict command (such as the
   after-tag confirmation) must be added to it in the item that adds it.
 
+- A planning decision recorded on a page sits beside the verdicts: it is the person's, refused to
+  Claude, and changes no plan state; Claude carries it out with the CLI
+  ([ADR-0026](/p/kanbanr/docs/file/decisions/0026-a-planning-decision-is-the-persons.md),
+  [FTR-049](/p/kanbanr/feature/FTR-049)).
+
 - A verdict button the page shows disabled says beside it, in one sentence, what is missing and who provides it, so the person never meets a dead button ([DEF-064](/p/kanbanr/feature/DEF-064)).
 
 ## Compliance

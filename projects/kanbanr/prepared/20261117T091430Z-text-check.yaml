@@ -1,0 +1,26 @@
+id: 20261117T091430Z-text-check
+kind: text-check
+subject:
+  item: DEF-075
+  target: item:FEAT-180
+fields:
+  outcome: confirmed
+  why: "FEAT-180: docs_updated passes vacuously with a 'declares no docs' warning; still true, and the warning now also shows at the next stage and the move (DEF-075), which FEAT-180 R-4 does not exclude"
+  covers:
+    text_changed_at: 2026-11-17T14:15:57+05:30
+    commits:
+    - 35c8827c3e56e5806da52f260753cba54e1e69ba
+    - 0a2096dac41a1159b78602ebecbd1c9674e78128
+    - cc9382eee81937083239b30a81e9f205c86d55ae
+    - 1c4da452245f89b1c96b016ac09e0da39a62ef78
+    - ed735840547f81ff8575de6b9f0ee6444a80b1f1
+    edits: []
+sources:
+- label: "Living architecture docs: component docs fed by each feature's design, and a check that declared docs were updated"
+  url: item:FEAT-180
+- label: DEF-075 change
+  url: commit:ed735840547f81ff8575de6b9f0ee6444a80b1f1
+by: Claude
+origin: conversation
+at: 2026-11-17T09:14:30.093939513Z
+rev: ed735840547f81ff8575de6b9f0ee6444a80b1f1

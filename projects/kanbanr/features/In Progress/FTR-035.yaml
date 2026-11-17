@@ -116,7 +116,8 @@ definition:
       checked_rev: 73628de
     - name: skill::tests::skill_asks_for_a_verdict_only_in_conversation_mode_with_the_boards_question
       kind: unit
-      state: planned
+      state: green
+      checked_rev: "6013819"
     - name: hooks::tests::status_warns_of_a_pre_tool_use_hook_on_ask_user_question_but_not_the_walkthroughs
       kind: unit
       state: green
@@ -219,4 +220,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-12T12:40:34.664447235Z
-updated_at: 2026-11-17T09:13:50.151335437Z
+updated_at: 2026-11-17T09:14:00.225924968Z

@@ -175,7 +175,7 @@ definition:
     - name: web::check_releases_read_plans_only_for_current_and_open_releases
       kind: unit
       state: green
-      checked_rev: ef8a810
+      checked_rev: fc50118
   - id: R-10
     kind: functional
     text: WHEN the person types in the Releases filter, THE page SHALL filter the tables of open releases and hide closed releases whose version or name does not match, and SHALL read no closed release's items to search them
@@ -289,4 +289,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:07:38.862067635Z
-updated_at: 2026-11-17T06:35:17.183355465Z
+updated_at: 2026-11-17T06:35:17.736398785Z

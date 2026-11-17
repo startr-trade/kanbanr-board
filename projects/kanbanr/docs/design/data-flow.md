@@ -451,6 +451,29 @@ everything stale.
 Nothing on this path writes. The memo, the generations and the index are derived and in memory
 ([ADR-0005](/p/kanbanr/docs/file/decisions/0005-reading-a-board-never-rewrites-it.md)).
 
+## How several agents take an item's tasks ([FTR-060](/p/kanbanr/feature/FTR-060))
+
+```mermaid
+flowchart LR
+  D["Design's Implementation tasks"] -->|todo from-design --apply| T[("todo-list tasks<br/>depends_on, writes, estimate_h")]
+  T --> G["TaskGraph::build<br/>refs, implicit item edges"]
+  S[("scopes.yaml<br/>live task scopes")] --> G
+  G -->|readiness, lanes| R["ready --tasks --lanes N"]
+  R -->|one per lane| I["scope issue build CODE --task Tn"]
+  I --> B["task branch<br/>item-branch--tl-001-tn"]
+  B -->|commits| F["footprints<br/>scope drift, git doctor"]
+```
+
+After the Design is approved, `kanbanr todo from-design <CODE> --apply` mirrors its tasks, with
+their dependencies, files and estimates, into the todo-list in one commit. `kanbanr ready --tasks`
+(`GET /projects/{p}/ready/tasks`) builds the task graph from `load_meta` and the live scopes and
+answers running, ready and waiting tasks with each reason; `--lanes N` proposes up to N tasks that
+can start together, critical path first, with no two writing the same files. Each lane gets a
+build scope for its one task (`--task T<n>`) on its own branch from the item branch's tip, and may
+set only that task's state. While the work goes on, `scope drift` and `git doctor` compare each
+task's commits with its declared files. Nothing on the read side writes; the graph is derived each
+time. The rules are in [the task graph](/p/kanbanr/docs/file/design/components/task-graph.md).
+
 ## Who may write, and through which path
 
 A write reaches the board by one of two paths, and each has its own question about who is asking.

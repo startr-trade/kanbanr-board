@@ -1,0 +1,27 @@
+id: 20261117T133048Z-text-check
+kind: text-check
+subject:
+  item: FTR-078
+  target: item:FTR-076
+fields:
+  outcome: confirmed
+  why: Compared its Since-you-last-looked rule (a browser-only visit time under kanbanr-charter-seen:<project>) with the Board's own kanbanr-board-seen:<project> key, which keeps its own time and so leaves the Charter text true
+  covers:
+    text_changed_at: 2026-11-17T12:28:51+05:30
+    text_hash: 72d37b5d89af04bf
+    commits:
+    - 09a5c6167db22a71c58d2b3bedd91a126df25835
+    - a674fe1dc7d0c253b2854dd626c4302e9026ba73
+    - 7bc770ebe6cb9c99d62cefd32adbe992f702f7c6
+    - 3c8951ae4a7fcea71c9deac0efab50167f280fde
+    - e9459834d0e6333667b0cee4aa97cb16d6fec8fd
+    edits: []
+sources:
+- label: "The Charter page is compact and visual: goals, non-goals and constraints as tables, the way travelled toward each goal, and lessons drawn as growth"
+  url: item:FTR-076
+- label: FTR-078 change
+  url: commit:e9459834d0e6333667b0cee4aa97cb16d6fec8fd
+by: Claude
+origin: conversation
+at: 2026-11-17T13:30:48.384183279Z
+rev: e9459834d0e6333667b0cee4aa97cb16d6fec8fd

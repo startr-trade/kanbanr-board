@@ -6422,3 +6422,18 @@
   revoked_at: 2026-11-17T08:21:55.896635131Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-366
+  role: build
+  item: FTR-056
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/FTR-056-rename-an-item-s-code-and-keep-the-old-c
+  base: c3cd270d93caab1e62e302f680152cd4769fe600
+  issued_by: Venkatraman B
+  issued_at: 2026-11-17T08:32:08.456734813Z
+  expires_at: 2026-11-18T08:32:08.456734813Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/ftr-056
+  claimed_at: 2026-11-17T08:32:08.456734813Z

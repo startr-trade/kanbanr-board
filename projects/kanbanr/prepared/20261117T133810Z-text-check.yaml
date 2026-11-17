@@ -1,0 +1,29 @@
+id: 20261117T133810Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: "Read the build plan's X7 rule and the MNT-002 lines (M1-M4, M6a, M7a first and alone, M5 inside the releases.rs chain) against MNT-002's tasks: T1-T7 and T9 are completed in that order and only the M6b board switch is left."
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    text_hash: d44c43513720e0cc
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    - 7b6354e1fd41abea0d5e7194611e307ded768ec7
+    - 421229ebdcce61b6a9326ac70204f9d0daaed563
+    - 85c805b02ad704b21a056480b0850c0d07519ad3
+    - 43ebf640a84ce813b1a98cb08908fea2a9568777
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: MNT-002 change
+  url: commit:43ebf640a84ce813b1a98cb08908fea2a9568777
+by: Claude
+origin: conversation
+at: 2026-11-17T13:38:10.761670012Z
+rev: 43ebf640a84ce813b1a98cb08908fea2a9568777

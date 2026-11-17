@@ -1,0 +1,23 @@
+id: 20261117T134513Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:FEAT-141
+fields:
+  outcome: confirmed
+  why: FEAT-141 (one install carrying the skill) names no katalogr behaviour; its docs path docs/src/getting-started became docs/guide under MNT-002 before FTR-016's docs task, and FTR-016's skill section is an addition to the SKILL.md FEAT-141 installs
+  covers:
+    text_changed_at: 2026-10-01T18:07:01+05:30
+    text_hash: 4b0ac869549d2b7d
+    commits:
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    edits: []
+sources:
+- label: "One install: the program carries its skill, and the installer installs both"
+  url: item:FEAT-141
+- label: FTR-016 change
+  url: commit:3945bc36b4f4fa221f64512cf7f70431835e6ea8
+by: Claude
+origin: conversation
+at: 2026-11-17T13:45:13.019088177Z
+rev: 3945bc36b4f4fa221f64512cf7f70431835e6ea8

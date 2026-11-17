@@ -1,0 +1,27 @@
+id: 20261117T133729Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: doc:notes/design-review-2026-11-15.md
+fields:
+  outcome: confirmed
+  why: "A dated log of the 15 Nov review: its FTR-035 rows (hooking AskUserQuestion beside FTR-037, a pass refused for the updatedInput payload, question 19's settings-file guard with a hooks status warning, trailing heard parameter) were built as decided (ADR-0029, guards, hooks status); its planned ADR numbers 0023 and 0024 were later renumbered to ADR-0028 and ADR-0029, reported to the coordinator, the log keeping the numbers of that day"
+  covers:
+    text_changed_at: 2026-11-15T20:29:37+05:30
+    text_hash: b224f73373150f44
+    commits:
+    - 26d9f33f3f5e5a9362599073a7921ed7280001ac
+    - 83f918db98ee99439f0bc5f627d6e4902c91b49e
+    - 34c47ce1f07454f1f03fa2268735353959e05517
+    - 73628de691ce83c086ab94b3deb401e77049ccf9
+    - 601381902e53a1011556e9746b8c22d4b5069baa
+    edits: []
+sources:
+- label: Design review — the v0.7/v0.8 wave (15 Nov 2026)
+  url: doc:notes/design-review-2026-11-15.md
+- label: FTR-035 change
+  url: commit:601381902e53a1011556e9746b8c22d4b5069baa
+by: Claude
+origin: conversation
+at: 2026-11-17T13:37:29.087367397Z
+rev: 601381902e53a1011556e9746b8c22d4b5069baa

@@ -4,6 +4,7 @@ items:
 - FTR-037
 - DEF-073
 - DEF-087
+- DEF-089
 adrs:
 - ADR-0016
 - ADR-0018
@@ -42,7 +43,7 @@ as automated evidence, the one exception to ADR-0018 it names).
 | `truth.rs` | `truth.txt`: a shipped release's tag on the remote and its CI run, the git doctor, the board doctor; `board_claim` and `claim` for a step's `expect` |
 | `capture.rs` | `snapshot`: transcripts, both bundles, the board copy, remote refs and tags, then `MANIFEST.sha256`; `verify` |
 | `derive.rs` | `decisions.tsv` and `metrics.md` from `raw/` alone, byte for byte repeatable |
-| `mod.rs` | `kanbanr walkthrough run|lint|answer|remotes|verify|derive`; the run loop; `merge_checks` (one result per check marker) and what the run puts on the target board |
+| `mod.rs` | `kanbanr walkthrough run|prepare|lint|answer|remotes|verify|derive`; the run loop; `evidence_rev` (the commit every result names); `merge_checks` (one result per check marker) and `checks_across` (one result per marker across several runs); `prepare_batch`, what a run or `walkthrough prepare` puts on the target board |
 
 kanbanr-core: `prepared.rs` gained `batch` on a record, `open_in_batch`, `resolve_batch`,
 `reject_batch` and the routes `POST /projects/{p}/prepared/batch/{batch}/confirm|reject`
@@ -51,7 +52,16 @@ commit); `evidence.rs` treats the `walkthrough` test kind as automated evidence 
 the repository; `readiness.rs` hints "proved by a walkthrough run" for one not yet green.
 kanbanr-server: `serve --bind 127.0.0.1:0` now binds before it builds its guard and prints the port
 it got. web: `Prepared.batch`, `api.confirmPreparedBatch`, `api.rejectPreparedBatch`, the Review
-page's `BatchBar` ("Confirm all N", "Reject all N"), checked by `web::check_review_page_offers_one_click_for_a_batch`.
+page's group action for exactly one prepared batch ("Confirm all N", "Reject all N"; the
+`BatchBar` it had was folded into the Review groups by [FTR-038](/p/kanbanr/feature/FTR-038)),
+checked by `web::check_review_page_offers_one_click_for_a_batch`.
+
+`prepared.rs`'s `manual-test` kind gained the fixed field `check` (the runbook marker, not
+editable; not copied into the verdict). web: `prepared.ts` labels it "Check" and `batchChecks`
+lists a batch's check ids, which the group's header names once per batch ("<N> results from
+<batch> (checks MT-1, MT-4)") and which the action that confirms exactly that batch appends
+("Confirm all N (checks …)"), checked by `web::check_review_page_shows_a_results_check_id`
+([DEF-089](/p/kanbanr/feature/DEF-089)).
 
 Which tests may take the `walkthrough` kind is the skill's rule
 ([DEF-073](/p/kanbanr/feature/DEF-073)): only what a runbook can observe on the board, the monitor
@@ -109,12 +119,15 @@ behaviour are proved by tests in its own runner, or by the item's one manual tes
 5. **The tail**, whatever happened in the steps: truth, `checks.tsv` (one row per marker; a marker
    named on several steps passed only if each measured step passed, and is `not-measured` when none
    checked anything), `setup.log` with `ended`, `cost_usd`, `turns` and `findings`, the monitor
-   stopped, the snapshot and its manifest, the tables, and the checks on the target board: a check
-   whose test is `walkthrough:` kind is recorded green or red through the tests route at the
-   commit of the run's binary, as `kanbanr test` records any automated result (ADR-0020); a
-   `manual:` one becomes a `manual-test` record in batch `<run name>`, for the person to confirm
-   with one click on the Review page; a not-measured check goes nowhere. A run stopped by
-   `setup-incomplete` puts nothing on the target board.
+   stopped, the snapshot and its manifest, the tables, and the checks on the target board, all at
+   the run's evidence revision: a check whose test is `walkthrough:` kind is recorded green or red
+   through the tests route (ADR-0020), unless the test already holds that state at that revision
+   ("R-n <test>: already recorded at <rev>"); a `manual:` one becomes a `manual-test` record in
+   batch `<run name>`, carrying `checked_rev` and `check` (its marker), with the source
+   `walkthrough run <batch> step <step>, check <marker>`, for the person to confirm with one action
+   on the Review page; a not-measured check goes nowhere. A run stopped by `setup-incomplete`
+   writes `setup_failed true` to `setup.log` and puts nothing on the target board. `--no-batch`
+   puts nothing on the target board either and says to use `walkthrough prepare`.
 
 Four more rules, since the fourth preview run (16 Nov 2026):
 
@@ -153,6 +166,32 @@ refresh token rotates, and a copy goes stale mid-run when the person's own sessi
 - A sign-in failure during the run is the harness stop `harness-auth`. The captures are still made,
   and nothing goes on the target board.
 - `setup.log`'s `credentials:` line names the mode, never the token (`walkthrough/credentials.rs`).
+
+### The revision a result names ([DEF-089](/p/kanbanr/feature/DEF-089))
+
+Every result a run puts on the target board names the commit the binary under test was built from
+(`env!("KANBANR_GIT_SHA")`, the same commit `kanbanr --version` prints), never the HEAD of the
+checkout the run was started from: on 16 Nov 2026 a preview binary built in a worktree ran from a
+checkout at another commit, and every prepared result named the wrong one. `evidence_rev(build_sha,
+flag)` decides it before preflight: `--rev <commit>` (7 to 40 hex digits, lowercased, never
+resolved in any repository, because the build's repository may not be the run's checkout) wins;
+else a clean hex build names itself; a `<hash>-dirty` or `unknown` build is refused before any
+session, remote or monitor exists, so a refused run spends nothing. `setup.log` records
+`evidence_rev <rev>` and `evidence_rev_from --rev|the build`, so a `--rev` claim can be audited.
+
+### One batch from several runs ([DEF-089](/p/kanbanr/feature/DEF-089) R-4, for [FTR-054](/p/kanbanr/feature/FTR-054))
+
+`kanbanr walkthrough prepare --batch <name> <run>…` makes one batch from several runs of one build
+(the two guides share MT-1 to MT-5; MT-6 to MT-8 are agile's, MT-9 TOGAF's, MT-10 both). For each
+run folder it reads `raw/setup.log`, `raw/checks.tsv` and the run's own copied runbook, and
+refuses, naming the folder, when the run's setup failed (`setup_failed`), it has no
+`evidence_rev`, two runs name different revisions ("two builds are not one release's evidence"),
+the folder's `MANIFEST.sha256` does not verify, or a marker is defined differently in two
+runbooks. A run that stopped early is noted, not refused. `checks_across` prefixes each step with
+its run's name (`togaf-v080-1:6.20a`) and merges per marker: passed only if every measured step
+passed, an unmeasured result beside a measured one ignored. It reads only raw files, so the batch
+is derived and repeatable; a rerun prepares nothing twice (`already prepared in batch …` through
+`prepared::open_in_batch`, `already recorded at <rev>` for an unchanged automated result).
 
 ## What a run leaves
 

@@ -21,6 +21,10 @@ todo_lists:
     text: "T1 The retired result — `api/crates/kanbanr-core/src/manual.rs`: `RETIRED`, `check` accepting `retired` with a reason, `retirable`, `retire`, `shipped`, `waiting_in` leaving retired checks out, and the `ManualResult.state` doc. Tests `manual::tests::a_retired_check_keeps_its_reason_and_leaves_its_state` (R-3), `a_retired_check_is_not_waiting` (R-3), `a_check_is_retired_only_on_a_shipped_release_with_a_reason` (R-4) and `a_retired_check_is_never_proven` (R-5), red first; the fixture gains a shipped release via `releases` helpers. Regenerate `docs/guide/reference/openapi.json` (doc change) and run `contract::server::contract_matches_openapi`. Depends on —. [sonnet] 3 agent-hours."
     state: InProgress
     changed_at: 2026-11-17T17:17:49.250713323Z
+    writes:
+    - api/crates/kanbanr-core/src/manual.rs
+    - docs/guide/reference/openapi.json
+    estimate_h: 3.0
   - key: T2
     text: "T2 The route and the guard — `api/crates/kanbanr-core/src/dispatch.rs`: the POST retire route; `api/crates/kanbanr-core/src/origin.rs`: `guarded_verdict`, `stamps_origin`, the refusal sentence. Test `origin::tests::retiring_a_manual_check_is_the_persons_own` (R-6), red first; rerun `origin::tests` and `decisions::tests`. Depends on T1. [sonnet] 1.5 agent-hours."
     state: NotStarted
@@ -206,4 +210,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T16:00:14.37660951Z
-updated_at: 2026-11-17T17:17:49.250713323Z
+updated_at: 2026-11-17T17:18:51.734858803Z

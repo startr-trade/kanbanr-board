@@ -12,5 +12,139 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: "Walkthrough evidence for the v0.8.0 features: the guide-run walkthrough tests of fifteen v0.8.0 requirements, for the person who judges v0.10.0, so that what v0.8.0 shipped on unit, integration and web-check evidence is also shown working in a real TOGAF or agile guide run"
+  goals:
+  - G-5
+  - G-3
+  - G-2
+  - G-6
+  - G-1
+  - G-4
+  - G-7
+  - G-0
+  zachman:
+    what: One requirement per requirement whose walkthrough test left v0.8.0 on 17 Nov 2026, each restating it with a link to its item and carrying that walkthrough test unchanged
+    how: Each test becomes a step and a check marker (MT-n) of the TOGAF or agile guide runbook, run headlessly with kanbanr walkthrough run and prepared for the person with kanbanr walkthrough prepare; the in-repo fixtures stay byte copies of the board runbooks
+    where: Board docs walkthroughs/togaf.md and walkthroughs/agile.md; their fixtures under api/crates/kanbanr-cli/tests/fixtures/walkthroughs/; the runbook count test in api/crates/kanbanr-cli/src/walkthrough/runbook.rs
+    when: In v0.10.0's guide runs, once on the release's final code, after v0.9.0's practice packs have changed what the guide projects look like
+    who: The person, who decided the move and judges the prepared results; Claude, which writes the runbook steps and runs them
+    why: "The person's decision of 17 Nov 2026: the TOGAF and agile guide walkthroughs move to v0.10.0 because v0.9.0's practice packs change what those projects look like, and the v0.8.0 features' own walkthrough tests move with them; each moved requirement keeps automated evidence in v0.8.0"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the person presses a release's button on a write-enabled monitor for a promotion that has no prepared record and no note to give, THE SYSTEM SHALL show the question `<button text>?` with a button of the same text and Cancel, SHALL act only on the second press, and SHALL change nothing on Cancel; a prepared record's confirmation (FTR-034) and a confirmation after the tag (FTR-026) keep their one labelled press (restates [DEF-034](/p/kanbanr/feature/DEF-034) R-3, shown in a walkthrough run)
+    tests:
+    - name: "walkthrough: a release button asks before it acts, Cancel changes nothing, and the second press promotes the release it names"
+      kind: walkthrough
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHILE a manual check is not yet due, THE SYSTEM SHALL offer no Passed or Failed for it on the Review page and SHALL show instead one sentence saying the item's status and the stage its check opens at (restates [DEF-076](/p/kanbanr/feature/DEF-076) R-3, shown in a walkthrough run)
+    tests:
+    - name: "walkthrough: a manual check of an item still in design shows no Passed, and the scripted person cannot record it"
+      kind: walkthrough
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHILE a prepared record for a release is open, THE SYSTEM SHALL show it on that release's entry on the Releases page, with Confirm and Reject, in a Prepared, not required panel when no stage's form already shows it, a promotion record for another stage included (restates [DEF-095](/p/kanbanr/feature/DEF-095) R-2, shown in a walkthrough run)
+    tests:
+    - name: "walkthrough: a gate result prepared for a gate no stage asks for appears in the release's Prepared, not required panel and is confirmed there"
+      kind: walkthrough
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN a spec links a repository doc, THE SYSTEM SHALL open it at the item's position from the item page, and `kanbanr doc show <path> --at <pick>` SHALL print it at that position, headed with what it read (restates [FTR-004](/p/kanbanr/feature/FTR-004) R-8, shown in a walkthrough run)
+    tests:
+    - name: "walkthrough: a doc opened from an item, a sprint, a release and main shows the version each position holds"
+      kind: walkthrough
+      state: planned
+  - id: R-5
+    kind: functional
+    text: "THE SYSTEM SHALL build, test and run every scenario with katalogr absent: no test or walkthrough needs a katalogr binary or server, the client is tested against the shared files `views-v1.json` and `query-block-v1.md`, and `kanbanr katalogr status` says plainly that katalogr is not running.  (restates [FTR-016](/p/kanbanr/feature/FTR-016) R-10, shown in a walkthrough run)"
+    tests:
+    - name: "walkthrough: a doc with a query block shows its source and says katalogr is not running"
+      kind: walkthrough
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN a design first touches an area that is not answered, THE SYSTEM SHALL ask that area's question before the design is offered for review, and SHALL never ask an answered area again (restates [FTR-033](/p/kanbanr/feature/FTR-033) R-2, shown in a walkthrough run)
+    tests:
+    - name: "walkthrough: the first screen and the first table each get their area's question, once"
+      kind: walkthrough
+      state: planned
+  - id: R-7
+    kind: functional
+    text: THE SYSTEM SHALL keep the selected tab, the open releases and the table's filter and sort in the page's URL, so that /p/<project>/releases?tab=planned#v0.8.0 opens that tab with that release open (restates [FTR-041](/p/kanbanr/feature/FTR-041) R-5, shown in a walkthrough run)
+    tests:
+    - name: "walkthrough: the Releases page opens on Current with the release in flight open, Released lists newest first, and a link to one release opens it"
+      kind: walkthrough
+      state: planned
+  - id: R-8
+    kind: functional
+    text: THE SYSTEM SHALL serve the Plan page in place of the Gantt and Schedule pages, the old addresses opening the Plan page's matching tab, and SHALL keep the open tab and the opened rows in the URL (restates [FTR-043](/p/kanbanr/feature/FTR-043) R-6, shown in a walkthrough run)
+    tests:
+    - name: "walkthrough: the Plan page opens on Current with today in view and the running sprint's row, a row opens to its items, and /gantt opens the Plan page"
+      kind: walkthrough
+      state: planned
+  - id: R-9
+    kind: functional
+    text: WHEN an item's group holds two or more prepared results, THE SYSTEM SHALL offer one action on its heading that confirms them together, asking first and naming the checks, one verdict per check in one commit (restates [FTR-057](/p/kanbanr/feature/FTR-057) R-4, shown in a walkthrough run)
+    tests:
+    - name: "walkthrough: the Manual checks group lists the holding release's items first, marks the check that blocks Promote, and confirms one item's prepared results together"
+      kind: walkthrough
+      state: planned
+  - id: R-10
+    kind: functional
+    text: WHEN the person confirms a batch holding ratifications, THE SYSTEM SHALL ratify each item in that one confirmation, as the single ratification verdict would (restates [FTR-055](/p/kanbanr/feature/FTR-055) R-2, shown in a walkthrough run)
+    tests:
+    - name: "walkthrough: two ratifications prepared with --batch show as one batch on the Review page and are ratified by its one confirmation after the page asks first"
+      kind: walkthrough
+      state: planned
+  - id: R-11
+    kind: functional
+    text: WHEN the monitor shows a project with a catalog, THE SYSTEM SHALL show a Catalog page with the cells no row answers first, then the rows by level, each with its applicability, source and protections, and each source as a link to its doc or generator (restates [FTR-005](/p/kanbanr/feature/FTR-005) R-10, shown in a walkthrough run)
+    tests:
+    - name: "walkthrough: setup asks the facts once, the plan drafts a source for each applying row, and the Catalog page lists the gaps first"
+      kind: walkthrough
+      state: planned
+  - id: R-12
+    kind: functional
+    text: WHEN the monitor shows a project with a system baseline, THE SYSTEM SHALL show its state on the Catalog page's system rows, an acceptance card on the Review page while it awaits acceptance or a prepared acceptance is open, and the views an item changes on its page (restates [FTR-006](/p/kanbanr/feature/FTR-006) R-10, shown in a walkthrough run)
+    tests:
+    - name: "walkthrough: a new project's first build waits until the system baseline is accepted on the Review page, then proceeds"
+      kind: walkthrough
+      state: planned
+  - id: R-13
+    kind: functional
+    text: WHEN a row is opened, THE SYSTEM SHALL read that row's evidence alone (the definition's changes since the last decision, the spec's diff since sign-off, the texts settled, the prepared fields and sources, the diagram check) and show it inside the row, never on another page (restates [FTR-038](/p/kanbanr/feature/FTR-038) R-7, shown in a walkthrough run)
+    tests:
+    - name: "walkthrough: the Review page opens on the largest group, a row opens to its evidence, and three items are approved with one confirmation"
+      kind: walkthrough
+      state: planned
+  - id: R-14
+    kind: nfr
+    text: WHERE the monitor serves this board, THE SYSTEM SHALL answer the overview and attention reads in under 50 ms once warmed, and the Overview SHALL show Needs you and Now within 300 ms of opening (restates [FTR-048](/p/kanbanr/feature/FTR-048) R-11, shown in a walkthrough run)
+    iso25010:
+    - Performance efficiency
+    scenario:
+      stimulus: Opening /p/kanbanr cold, after the daemon's background pass
+      environment: A temporary copy of this board and its code repository, release binary, headless Chromium, localhost
+      response: Both reads come from the memo; the page draws from them
+      measure: "p95 of 5 samples: /overview and /attention < 50 ms, first draw of Needs you < 300 ms; bodies ≤ 20 KB gzip together, asserted by monitor_reads::overview_and_attention_stay_small"
+    tests:
+    - name: "walkthrough: the Overview lists every waiting kind with Review's counts, shows the running sprint and release, and every tile opens its list, within budget"
+      kind: walkthrough
+      state: planned
+  - id: R-15
+    kind: functional
+    text: THE SYSTEM SHALL tell Claude, in its skill, to read pending planning decisions at session start and each turn, check each, carry it out with --decision or decline it with a reason and the nearest move, and never record one itself (restates [FTR-049](/p/kanbanr/feature/FTR-049) R-8, shown in a walkthrough run)
+    tests:
+    - name: "walkthrough: a planning decision made on the Plan page shows pending, then lands when Claude carries it out, and a declined one shows its reason"
+      kind: walkthrough
+      state: planned
+  affects_docs:
+  - walkthroughs/togaf.md
+  - walkthroughs/agile.md
 created_at: 2026-11-17T13:05:41.31809929Z
-updated_at: 2026-11-17T13:05:41.55960669Z
+updated_at: 2026-11-17T13:05:42.088736917Z

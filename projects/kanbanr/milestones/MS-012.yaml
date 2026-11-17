@@ -1,0 +1,5 @@
+code: MS-012
+name: P8 — Reads at once, at any history length
+description: "A board's reads stay fast as its history grows: one history walk per revision, then a derived read index (decided 17 Nov 2026: before 1.0)"
+depends_on:
+- MS-008

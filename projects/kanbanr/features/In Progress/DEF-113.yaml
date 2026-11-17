@@ -48,6 +48,13 @@ todo_lists:
   - key: T4
     text: "T4 The slice and the group action — `api/crates/kanbanr-core/src/reviewgroups.rs`: `GroupSlice.shipped`, `RETIRE`, `ops` for `retire`, the `GroupDecision.reason` doc. Tests `reviewgroups::tests::the_manual_slice_names_the_shipped_releases` (R-2) and `retire_over_a_selection_keeps_one_reason_for_each` (R-7), red first. Regenerate `docs/guide/reference/openapi.json` (`cargo run -p kanbanr-core --features schema --example openapi`), then run `contract::server::contract_matches_openapi`, `typed_responses_put_the_same_bytes_on_the_wire` and `reviewgroups::tests`. Depends on T1, T2. May run beside T3 (disjoint files; both touch no shared file but `openapi.json`, which only T1 and T4 regenerate: T4 regenerates after T1 lands). [sonnet] 2.5 agent-hours."
     state: NotStarted
+    depends_on:
+    - T1
+    - T2
+    writes:
+    - api/crates/kanbanr-core/src/reviewgroups.rs
+    - docs/guide/reference/openapi.json
+    estimate_h: 2.5
   - key: T5
     text: "T5 The page — `web/src/types.ts`, `web/src/manualTests.ts`, `web/src/reviewGroups.ts`, `web/src/pages/review/GroupView.tsx`, `web/src/pages/review/ManualGroup.tsx`, `web/src/pages/review/ManualEvidence.tsx`, and `web/src/styles.css` if needed, as in Files and signatures. `web/scripts/check-manual-groups.mjs`: `web::check_manual_checks_say_what_they_are_for` (R-1), `web::check_manual_checks_split_the_rest_by_release` (R-2) and `web::check_manual_shipped_checks_retire_together` (R-7), red first, with their header lines; the rendered FTR-057 R-2 assertion updated to the new titles. Rerun `npm run check:manual-groups`, `check:manual-tests`, `check:review-groups`, `check:review-batch`, `check:api-types` (after T4's openapi), `check:ui` and `tsc`. Depends on T4 for `shipped` on the wire only: the checks use fixed slices, so T5 may start at once and finish with `check:api-types` after T4. [sonnet] 4 agent-hours."
     state: NotStarted
@@ -224,4 +231,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T16:00:14.37660951Z
-updated_at: 2026-11-17T17:18:52.486351625Z
+updated_at: 2026-11-17T17:18:52.85869094Z

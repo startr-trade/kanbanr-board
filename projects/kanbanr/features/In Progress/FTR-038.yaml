@@ -76,6 +76,14 @@ todo_lists:
   - key: T12
     text: "T12 Three Manual-checks faults from the 17–18 Nov sitting. (1) A group action acts on rows the filter hides: with the filter set to DEF-113, the head offered 'Confirm 12' / 'Reject 12 prepared' for SPK-002's preselected prepared records, none of them shown. `web/src/pages/review/GroupView.tsx`: the action button, its count, the ask-first text and the decision body take only selected rows that are shown (selection ∩ shown after filter and sections); hidden selected rows stay selected but are not sent and not counted; the prepared-batch 'Confirm all N' rule applies to the shown part only. Test (red first): `web::check_group_action_takes_only_the_rows_shown` (R-2) in `web/scripts/check-review-groups.mjs`: 12 preselected prepared rows of another item, filter to one unprepared row: no Confirm/Reject button and nothing sent. (2) A Manual check's row draws no ▸ arrow and its long text runs off the page (the page scrolls sideways at 1860 px): `web/src/ui/ui.css` / `web/src/styles.css`: every ReviewRow/AccordionRow title shows its arrow, each line ellipsizes inside the row (min-width: 0 down the flex chain), and no Review page scrolls sideways. Test: `web::check_manual_check_rows_fit_the_page_with_their_arrow` (R-9) in `web/scripts/check-manual-groups.mjs` (stylesheet rules as T11's check reads them). (3) The Manual item heading's ▾ arrow draws on a line of its own above the heading (ManualGroup's item AccordionRow): put it on the heading's first line like T11 did for review rows. Test: `web::check_manual_item_arrow_sits_beside_its_heading` (R-9). Rerun check:review-groups, check:manual-groups, check:manual-tests, check:review-batch, check:ui, check:a11y-structure, tsc -b. [sonnet] 2.5h."
     state: NotStarted
+    writes:
+    - web/src/pages/review/GroupView.tsx
+    - web/src/pages/review/ManualGroup.tsx
+    - web/src/ui/ui.css
+    - web/src/styles.css
+    - web/scripts/check-review-groups.mjs
+    - web/scripts/check-manual-groups.mjs
+    estimate_h: 2.5
   created_at: 2026-11-16T18:30:20.862975567Z
 definition:
   statement: A Review page that groups waiting decisions by the decision they need, as tabs with counts, where the person selects items within one group and records that one decision for all of them with one confirmation, for the person clearing a backlog of decisions, so that agreeing stays cheap enough that it is never bypassed
@@ -475,4 +483,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T15:14:07.757743325Z
-updated_at: 2026-11-17T18:41:39.15208914Z
+updated_at: 2026-11-17T18:41:50.293704846Z

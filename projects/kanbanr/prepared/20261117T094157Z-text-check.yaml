@@ -1,0 +1,22 @@
+id: 20261117T094157Z-text-check
+kind: text-check
+subject:
+  item: FTR-004
+  target: item:DEF-082
+fields:
+  outcome: confirmed
+  why: names a file, type or route FTR-004 changed (store.rs signoff_feature_pinned_as, doctor run_project, refs, position read_at/tree_at, --at, sprints, models) and what it states matches the merged picks.rs, repodocs.rs and the sign-off route; FTR-004's new fields are additive
+  covers:
+    text_changed_at: 2026-11-17T07:38:32+05:30
+    commits:
+    - b3f17ffa197516ae630df382bdda1cb0cb89f536
+    edits: []
+sources:
+- label: The monitor fails contrast, uses 11-12 px text, hides keyboard focus and lacks headings
+  url: item:DEF-082
+- label: FTR-004 change
+  url: commit:b3f17ffa197516ae630df382bdda1cb0cb89f536
+by: Claude
+origin: conversation
+at: 2026-11-17T09:41:57.279954945Z
+rev: b3f17ffa197516ae630df382bdda1cb0cb89f536

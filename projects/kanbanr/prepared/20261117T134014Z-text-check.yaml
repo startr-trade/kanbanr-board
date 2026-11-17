@@ -1,0 +1,27 @@
+id: 20261117T134014Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: item:FTR-059
+fields:
+  outcome: confirmed
+  why: FTR-059's build order puts hooks.rs after DEF-093 and before FTR-035, and its hook-health text treats kanbanr's AskUserQuestion hook as one more registered kanbanr hook; FTR-035 added that CLI_HOOKS entry and hookhealth.rs lists registered events by CLI_HOOKS
+  covers:
+    text_changed_at: 2026-11-17T03:20:47+05:30
+    text_hash: 75abe033807d3d5a
+    commits:
+    - d54985574d2a98ba6b1d3ffce80163173269bd99
+    - 6d1e3bc9e75b37773af12dc4fc5675e92a8a5aa8
+    - 26d9f33f3f5e5a9362599073a7921ed7280001ac
+    - 34c47ce1f07454f1f03fa2268735353959e05517
+    - 73628de691ce83c086ab94b3deb401e77049ccf9
+    edits: []
+sources:
+- label: kanbanr keeps its guarantees when other tools register the same hooks
+  url: item:FTR-059
+- label: FTR-035 change
+  url: commit:73628de691ce83c086ab94b3deb401e77049ccf9
+by: Claude
+origin: conversation
+at: 2026-11-17T13:40:14.823471846Z
+rev: 73628de691ce83c086ab94b3deb401e77049ccf9

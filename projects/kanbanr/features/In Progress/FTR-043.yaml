@@ -124,7 +124,8 @@ definition:
     tests:
     - name: web::check_plan_replaces_the_gantt_and_schedule_pages
       kind: unit
-      state: planned
+      state: green
+      checked_rev: bb102e7
     - name: web::check_plan_url_names_the_tab_and_open_rows
       kind: unit
       state: green
@@ -292,4 +293,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:21:45.218479505Z
-updated_at: 2026-11-17T06:28:29.588119023Z
+updated_at: 2026-11-17T06:33:10.025326016Z

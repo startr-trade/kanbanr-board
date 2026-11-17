@@ -1,0 +1,23 @@
+id: 20261117T134355Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:DEF-001
+fields:
+  outcome: confirmed
+  why: DEF-001's text is about the date in a release's notes and changelog heading; FTR-016 only appends a System views section to the notes at ship and touches no date, so the redate sentences stay true
+  covers:
+    text_changed_at: 2026-11-04T20:44:18+05:30
+    text_hash: bab557b95d1fe7e6
+    commits:
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    edits: []
+sources:
+- label: A release cut later ships the date of its candidate
+  url: item:DEF-001
+- label: FTR-016 change
+  url: commit:001a1ac79d50c11029892a86a9b2485c153e7a07
+by: Claude
+origin: conversation
+at: 2026-11-17T13:43:55.971588416Z
+rev: 001a1ac79d50c11029892a86a9b2485c153e7a07

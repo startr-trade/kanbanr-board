@@ -1,0 +1,27 @@
+id: 20261117T133437Z-text-check
+kind: text-check
+subject:
+  item: DEF-106
+  target: item:DEF-081
+fields:
+  outcome: corrected
+  correction: DEF-106
+  covers:
+    text_changed_at: 2026-11-17T01:03:53+05:30
+    text_hash: 57fe2c21c22131ad
+    commits:
+    - 1ad6a395d60fed46064a6dd72ae7cc2c3c9b4491
+    - e257f552c19634a69a6fe7090e67cf504608905e
+    - 53026ea068f44c231ae5e3f89ca61ddd6585f539
+    - 0de47130ae82e6fce908cdd37908b2dd1c9c4466
+    - c162a2ca8fe8d2836a4043959d4114d64ab7cff0
+    edits: []
+sources:
+- label: Every monitor page fetches the whole 4 MB board two or three times, uncompressed and uncached
+  url: item:DEF-081
+- label: DEF-106 change
+  url: commit:c162a2ca8fe8d2836a4043959d4114d64ab7cff0
+by: Claude
+origin: conversation
+at: 2026-11-17T13:34:37.728546748Z
+rev: c162a2ca8fe8d2836a4043959d4114d64ab7cff0

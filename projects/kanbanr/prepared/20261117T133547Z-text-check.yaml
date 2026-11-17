@@ -1,0 +1,35 @@
+id: 20261117T133547Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: doc:design/data-model.md
+fields:
+  outcome: confirmed
+  why: Compared 'Where a verdict was heard' and the conversation-mode lines (pass in <git dir>/kanbanr/passes, fields id/project/code/verdict/rev/question/answer/tool_use_id/session_id/at/expires, 15 minutes, heard with question/answer/pass/heard_at/tool_use_id/session_id) with passes.rs (TTL_MINUTES 15, DIR) and models::Heard; they match
+  covers:
+    text_changed_at: 2026-11-17T18:59:50+05:30
+    text_hash: 1f3b6b056183732f
+    commits:
+    - 26d9f33f3f5e5a9362599073a7921ed7280001ac
+    - 34c47ce1f07454f1f03fa2268735353959e05517
+    - 601381902e53a1011556e9746b8c22d4b5069baa
+    edits:
+    - a6cdd365b560d9af71631d692f7bf34a6dc52854
+    - e3738bb02bdad92d3f472d02074ed29baf045222
+    - 40d0c3f9e935a09d24a9fe7d764f235c90bc8b0e
+    - 0a9bbbed3662c4aaed7cd2d08fced303a8a28e13
+    - d4b4c1269d96c72c1671725693f1243e37bfb2c0
+    - cc35d156f9d248f8a0ecb7315ad8499188942d3c
+    - 5ab9f6226d75be4dda4798ac561520de5963dc13
+    - c7e23de2d5dfaf824e550f514adaebf0c22ae010
+    - 023153bf2c2ff6aea122a179dd78472390c4725c
+    - f52db2e1323909d403379ede57776ba4d9d43011
+sources:
+- label: Data model
+  url: doc:design/data-model.md
+- label: FTR-035 change
+  url: commit:601381902e53a1011556e9746b8c22d4b5069baa
+by: Claude
+origin: conversation
+at: 2026-11-17T13:35:47.275676133Z
+rev: 601381902e53a1011556e9746b8c22d4b5069baa

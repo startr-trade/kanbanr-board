@@ -28,8 +28,8 @@ todo_lists:
     changed_at: 2026-11-17T01:01:47.745943494Z
   - key: T3
     text: "T3: buildplan.rs (BuildEnv, build_env, base_dirs, Restart, needs_restart, parse_base_dirs), buildrun.rs (ensure_cache_server, the env applied in run, the status cache lines). Tests buildplan::tests::the_build_env_points_c…"
-    state: InProgress
-    changed_at: 2026-11-17T02:09:54.182308534Z
+    state: Completed
+    changed_at: 2026-11-17T02:31:30.504654096Z
   - key: T4
     text: "T4: buildplan.rs (web_key), buildrun.rs (web, KANBANR_UI_DIST into build_env when a bundle for the current key exists), main.rs (BuildCmd::Web). Tests buildplan::tests::the_web_bundle_key_follows_its_sources_only, local_m…"
     state: NotStarted
@@ -367,4 +367,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.775171094Z
-updated_at: 2026-11-17T02:31:30.054348612Z
+updated_at: 2026-11-17T02:31:30.504654096Z

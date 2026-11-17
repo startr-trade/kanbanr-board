@@ -1,0 +1,26 @@
+id: 20261117T134205Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:FTR-030
+fields:
+  outcome: confirmed
+  why: FTR-030 writes docs/guide/using/hosting.md and lists MNT-002 before its workflow task in the X24 chain, which is the order MNT-002's tasks and the build plan give; the move changes no statement about hosting.
+  covers:
+    text_changed_at: 2026-11-17T01:43:01+05:30
+    text_hash: 79c3ac0262f581de
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    - 15e5561579db1049939cc964df82f54cd2445b74
+    edits: []
+sources:
+- label: Host a read-only monitor on Kubernetes, kept current from the board's git remote
+  url: item:FTR-030
+- label: MNT-002 change
+  url: commit:15e5561579db1049939cc964df82f54cd2445b74
+by: Claude
+origin: conversation
+at: 2026-11-17T13:42:05.165241468Z
+rev: 15e5561579db1049939cc964df82f54cd2445b74

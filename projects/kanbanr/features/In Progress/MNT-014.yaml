@@ -23,8 +23,8 @@ todo_lists:
     changed_at: 2026-11-17T10:52:02.979979174Z
   - key: T2
     text: "T2 Core: DocHistory, file_history and file_versions answer from the shared walk — `api/crates/kanbanr-core/src/git.rs`: `Opened::Shared`, `DocHistory::judge` over `baseline`/`blob_at`, its stats and doc comment; `file_history` and `file_versions` over `touches`, with today's bodies kept as `file_history_walk` and `file_versions_walk` for histories with merges and as the test reference. Tests (red first): `git::tests::one_read_walks_history_once` (R-1), `git::tests::shared_walk_gives_the_answers_of_file_history` (R-2), `git::tests::shared_walk_gives_the_answers_of_file_versions` (R-2), `git::tests::doc_history_from_the_shared_walk_matches_the_single_walk` (R-2), `git::tests::a_history_with_merges_falls_back_to_the_full_walk` (R-2). Rerun `git::tests::*`, `readiness::tests::*`, `decisions::tests::*`, `baseline::tests::*`, `releases::tests::*` and `doctor::tests::*`. Depends on T1. [sonnet] 3 agent-hours."
-    state: InProgress
-    changed_at: 2026-11-17T10:52:03.664056061Z
+    state: Completed
+    changed_at: 2026-11-17T11:07:03.121930615Z
   - key: T3
     text: "T3 Core: the kept walk grows by new commits — `api/crates/kanbanr-core/src/git.rs`: the extension in `path_history` (ancestor check, `H0..HEAD` log, the merge of commits and touches, `path_history_extends_of`). Tests (red first): `git::tests::a_new_commit_extends_the_walk` (R-1), `git::tests::a_rewritten_head_walks_in_full` (R-1); the extended history equals a fresh full walk, field by field. Rerun `git::tests::*`. Depends on T2 (same file). [sonnet] 2 agent-hours."
     state: NotStarted
@@ -164,4 +164,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T06:59:51.99977916Z
-updated_at: 2026-11-17T11:07:02.617180003Z
+updated_at: 2026-11-17T11:07:03.121930615Z

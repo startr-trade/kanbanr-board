@@ -1,0 +1,24 @@
+id: 20261117T100746Z-text-check
+kind: text-check
+subject:
+  item: FTR-004
+  target: adr:ADR-0014
+fields:
+  outcome: confirmed
+  why: "decision 4's doctor sentence is met as built: scan_repository_links judges relative docs/ links at the item's position, or at main with no branch yet"
+  covers:
+    text_changed_at: 2026-11-17T15:07:43+05:30
+    commits:
+    - b796d845a6eec433e6569990bf98479cb9956cef
+    - 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+    edits:
+    - c500b2984af2ebc1ed9160472a8e3df2fdd946fa
+sources:
+- label: Code intelligence is linked by a contract, and docs follow the code
+  url: doc:decisions/0014-code-intelligence-is-linked-by-a-contrac.md
+- label: FTR-004 change
+  url: commit:3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+by: Claude
+origin: conversation
+at: 2026-11-17T10:07:46.001527456Z
+rev: 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52

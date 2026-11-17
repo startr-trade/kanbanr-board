@@ -23,8 +23,8 @@ todo_lists:
     changed_at: 2026-11-17T10:28:42.034475603Z
   - key: T2
     text: "T2 Core: listed paths resolved through renames; no-file names said so — `api/crates/kanbanr-core/src/docsbuilt.rs`: `RepoDoc`, `resolve`, `renames_on`, `moved_to`, `resolved_repository_docs`; step 4 and the moved and no-file wording of step 5; `moved_on` and `docs_read_at` over the resolved paths (`docs_read_at` keeps its signature, so `dispatch.rs` is unchanged). Tests (red first): `docsbuilt::tests::a_doc_listed_under_its_old_path_is_judged_at_its_new_path` (R-4), `a_chain_of_renames_is_followed_to_the_path_today` (R-4), `a_signoff_pins_and_lapses_on_the_moved_path` (R-4), `a_name_that_is_no_file_says_so` (R-5), `the_repository_docs_cost_one_log_and_at_most_one_rename_log` (R-6). Rerun `docsbuilt::tests::*`, `readiness::tests::*`, `review::tests::*`, and the CLI's check tests (`cargo test -p kanbanr-cli check`). Depends on T1. [sonnet] 2 agent-hours."
-    state: InProgress
-    changed_at: 2026-11-17T10:29:39.40035693Z
+    state: Completed
+    changed_at: 2026-11-17T10:42:48.352882041Z
   - key: T3
     text: "T3 Changelog, walkthrough and board docs — `CHANGELOG.md` (HOT) under Unreleased, Fixed: \"`kanbanr check` and the docs-folded sign-off no longer report an item's repository docs as unchanged once its branch is merged into the sprint: a doc counts as written when any commit for the item (its `Refs:` trailer) or its branch touched it since the item entered In Progress, a doc listed under a path that was moved is judged at its path today, and a name that is no file says so (DEF-105).\" Then run `tools/docs/sync.sh` and commit `docs/guide/project/changelog.md` with it (L-38). Run the walkthrough (R-7): a release build from this branch, `kanbanr check FTR-033 FTR-048 FTR-049 FTR-058 FTR-076` from a shared clone at the sprint line over a copy of the board, with the output recorded through `kanbanr walkthrough run` / `kanbanr prepare test`. At docs-folded (by the coordinator), fold the rule into [design/data-flow.md](/p/kanbanr/docs/file/design/data-flow.md)'s docs-built paragraph. Tests: `kanbanr check DEF-105`, `docs::tests::*`. Depends on T2. [haiku] 1 agent-hour."
     state: NotStarted
@@ -218,4 +218,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T08:28:45.281157488Z
-updated_at: 2026-11-17T10:34:18.336358615Z
+updated_at: 2026-11-17T10:42:48.352882041Z

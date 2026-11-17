@@ -1,0 +1,26 @@
+id: 20261117T090221Z-text-check
+kind: text-check
+subject:
+  item: DEF-087
+  target: doc:design/components/walkthrough.md
+fields:
+  outcome: confirmed
+  why: "folded DEF-087: runbook.rs row (talk since, its lint errors, absent-offer claim, press warning) and the expectation step (asked_log, asked_in_span, offer-present, subject-unknown), compared with the merged walkthrough/runbook.rs and mod.rs"
+  covers:
+    text_changed_at: 2026-11-17T14:31:46+05:30
+    commits:
+    - 157760fb480dd7d6f39cbd351133653903685bdd
+    - ef651431e5f6e206da465901340d1b1b97a94920
+    - 4b772a85050e282a3633f81966c8710ba946fd4b
+    - 4a47d87b217de791a4ebd936fc1d4af7bf7fd719
+    edits:
+    - 5af878c3ae5dff6246caee97bc4a5da597b8a576
+sources:
+- label: Walkthroughs that run themselves
+  url: doc:design/components/walkthrough.md
+- label: DEF-087 change
+  url: commit:4a47d87b217de791a4ebd936fc1d4af7bf7fd719
+by: Claude
+origin: conversation
+at: 2026-11-17T09:02:21.716852828Z
+rev: 4a47d87b217de791a4ebd936fc1d4af7bf7fd719

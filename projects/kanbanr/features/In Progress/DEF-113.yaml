@@ -19,8 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1 The retired result — `api/crates/kanbanr-core/src/manual.rs`: `RETIRED`, `check` accepting `retired` with a reason, `retirable`, `retire`, `shipped`, `waiting_in` leaving retired checks out, and the `ManualResult.state` doc. Tests `manual::tests::a_retired_check_keeps_its_reason_and_leaves_its_state` (R-3), `a_retired_check_is_not_waiting` (R-3), `a_check_is_retired_only_on_a_shipped_release_with_a_reason` (R-4) and `a_retired_check_is_never_proven` (R-5), red first; the fixture gains a shipped release via `releases` helpers. Regenerate `docs/guide/reference/openapi.json` (doc change) and run `contract::server::contract_matches_openapi`. Depends on —. [sonnet] 3 agent-hours."
-    state: InProgress
-    changed_at: 2026-11-17T17:17:49.250713323Z
+    state: Completed
+    changed_at: 2026-11-17T17:27:32.069928205Z
     writes:
     - api/crates/kanbanr-core/src/manual.rs
     - docs/guide/reference/openapi.json
@@ -255,4 +255,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T16:00:14.37660951Z
-updated_at: 2026-11-17T17:25:13.858075712Z
+updated_at: 2026-11-17T17:27:32.069928205Z

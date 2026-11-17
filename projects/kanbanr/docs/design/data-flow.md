@@ -497,6 +497,14 @@ flowchart TD
   a scope no longer traps the coordinator in the agent's folder. A live scope, and an `agent-*`
   worktree with no pointer, are refused as before. A board inside the temporary directory that holds
   no scope is not governed (`is_governed_board`).
+- **Tidy and a scope left in force** ([DEF-096](/p/kanbanr/feature/DEF-096)). `kanbanr git tidy`
+  (`gitdrift::tidy_candidates`) skips a branch a live scope holds (`ScopeHold { scope, item }`,
+  built by `tidy_scan` from every scope not Revoked or Expired) only while the scope's item is
+  unfinished or not on the board. Once the item is finished the hold is ignored: its merged branch,
+  or its agent branch merged into main, is listed with `held_by`, and the CLI adds "(scope {id} is
+  still in force for {item}, which is finished: revoke it with kanbanr scope revoke {id} --reason
+  "{item} finished")". Tidy never revokes a scope, and neither does the Completed move or the cut;
+  a branch still checked out in a worktree is skipped first, whatever its item's status.
 - **The CLI's own gate** (`outside_core_refusal`, `git::agent_pusher`, the push check) refuses
   `hooks install`, `identity`, `claude sync` and a push only for a governed caller, so the person's
   terminal in an agent worktree works.

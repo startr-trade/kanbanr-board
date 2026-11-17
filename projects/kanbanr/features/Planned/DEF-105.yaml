@@ -160,7 +160,46 @@ definition:
     rev: 7f099fa3a11175ce
     status: Planned
     origin: monitor
+  signoffs:
+  - id: design-review
+    by: Venkatraman B
+    at: 2026-11-17T10:16:27.539261319Z
+    rev: 7f099fa3a11175ce
+    parts:
+      goals/G-4: ca6587b09b8ed8a7
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 55247d8a1dd0a96f
+      "requirements/R-1/tests/docsbuilt::tests::a_commit_under_an_earlier_code_counts_for_the_item": ae4a7546b63991ad
+      "requirements/R-1/tests/docsbuilt::tests::a_doc_touched_by_a_refs_commit_on_another_branch_reads_as_built": b80a87360e41d74e
+      "requirements/R-1/tests/docsbuilt::tests::a_doc_written_in_an_earlier_merged_wave_reads_as_built": 71bea1313a9132c9
+      requirements/R-2: 9cc4a2b6d0271f71
+      "requirements/R-2/tests/docsbuilt::tests::a_branch_merged_into_its_release_still_reads_its_changed_docs_as_built": 7a4638ec0159b12d
+      "requirements/R-2/tests/docsbuilt::tests::an_unmerged_commit_without_a_trailer_on_the_branch_still_counts": d12267d349a31762
+      requirements/R-3: e71f6197765652d2
+      "requirements/R-3/tests/docsbuilt::tests::a_merged_branch_that_changed_nothing_still_reads_as_not_built": 52dd0207e83ae9d6
+      "requirements/R-3/tests/docsbuilt::tests::a_refs_commit_before_the_build_stage_does_not_count": b68b9c39f045d7cd
+      "requirements/R-3/tests/docsbuilt::tests::another_items_commit_through_a_catch_up_merge_does_not_count": 8d1efca78e06ad76
+      requirements/R-4: a621714da9e07f54
+      "requirements/R-4/tests/docsbuilt::tests::a_chain_of_renames_is_followed_to_the_path_today": 4ad2458edbaf9f4e
+      "requirements/R-4/tests/docsbuilt::tests::a_doc_listed_under_its_old_path_is_judged_at_its_new_path": 226aded0deacf99e
+      "requirements/R-4/tests/docsbuilt::tests::a_signoff_pins_and_lapses_on_the_moved_path": fb4d360553fb53cb
+      requirements/R-5: 2ee915fa8e98abb0
+      "requirements/R-5/tests/docsbuilt::tests::a_name_that_is_no_file_says_so": b26370f4a38bd60c
+      requirements/R-6: d4a932ed763dd06c
+      "requirements/R-6/tests/docsbuilt::tests::the_repository_docs_cost_one_log_and_at_most_one_rename_log": 2ff8904ab2a3a136
+      requirements/R-7: 34639a47fc63f531
+      "requirements/R-7/tests/walkthrough: kanbanr check FTR-033, FTR-048, FTR-049, FTR-058 and FTR-076 on a copy of this board from this repository list no repository doc their Refs commits wrote, and name docs by their docs/guide paths": c5032c4dea90a241
+      statement: 2dd409a59455b160
+      zachman/how: bc0fcf1ba7313065
+      zachman/what: e6307d8546be1110
+      zachman/when: ad9c5bc7376f5b16
+      zachman/where: df441fb34d7468a1
+      zachman/who: 6dbaecf312cbb1e8
+      zachman/why: e612802511825ae8
+    spec_rev: 8999b09bc8017d89
+    status: Planned
+    origin: terminal
   affects_docs:
   - design/data-flow.md
 created_at: 2026-11-17T08:28:45.281157488Z
-updated_at: 2026-11-17T10:15:31.61165928Z
+updated_at: 2026-11-17T10:16:27.539261319Z

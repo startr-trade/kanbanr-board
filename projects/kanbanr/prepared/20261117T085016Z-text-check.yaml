@@ -1,0 +1,24 @@
+id: 20261117T085016Z-text-check
+kind: text-check
+subject:
+  item: DEF-091
+  target: item:FTR-004
+fields:
+  outcome: confirmed
+  why: FTR-004 says repository docs are judged by docsbuilt::repository_unbuilt; as merged that goes through changed_since_fork instead of changed_files, which FTR-004's text names in 'What exists' only as the state before its own build
+  covers:
+    text_changed_at: 2026-11-17T13:35:58+05:30
+    commits:
+    - a1e0276a0df972b93a8196a32b128613a6d7da75
+    - ebf51457a8f18ad30843db562dc6e02acc883b1b
+    - 511a1e46e6c656a5df696acbd212f553471ca10a
+    edits: []
+sources:
+- label: Read docs at the position you pick
+  url: item:FTR-004
+- label: DEF-091 change
+  url: commit:511a1e46e6c656a5df696acbd212f553471ca10a
+by: Claude
+origin: conversation
+at: 2026-11-17T08:50:16.633368697Z
+rev: 511a1e46e6c656a5df696acbd212f553471ca10a

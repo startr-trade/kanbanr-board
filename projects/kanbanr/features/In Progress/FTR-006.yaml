@@ -144,7 +144,7 @@ definition:
     - name: design::tests::every_kind_has_a_skeleton_whose_headings_are_its_required_sections
       kind: unit
       state: green
-      checked_rev: 92a2308
+      checked_rev: 981eec4faea4
     - name: readiness::tests::design_sections_gate_scales_by_kind
       kind: unit
       state: green
@@ -197,7 +197,8 @@ definition:
     tests:
     - name: design::tests::the_skill_names_the_setup_order_and_each_kinds_skeleton
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
   - id: R-12
     kind: functional
     text: "THE SYSTEM SHALL show the system baseline's acceptance on the Review page as its own group, keyed system-baseline, among the Review page's decision groups and never as a page-level panel (the person's choice, 16 Nov 2026: a project-level decision that holds every first build is not an item's, so it reads apart from the item groups and can be linked by its key)"
@@ -347,4 +348,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243367992Z
-updated_at: 2026-11-17T08:32:46.965072491Z
+updated_at: 2026-11-17T08:38:04.732670364Z

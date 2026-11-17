@@ -5201,3 +5201,18 @@
   revoked_at: 2026-11-17T03:45:41.930984228Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-299
+  role: build
+  item: FTR-061
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/FTR-061-plan-agentic-work-by-its-critical-path-a
+  base: 8e1758dd34ac3302c44778b999f362573bb7a164
+  issued_by: Venkatraman B
+  issued_at: 2026-11-17T03:48:12.013245739Z
+  expires_at: 2026-11-18T03:48:12.013245739Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/ftr-061
+  claimed_at: 2026-11-17T03:48:12.013245739Z

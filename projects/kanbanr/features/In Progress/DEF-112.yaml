@@ -54,7 +54,8 @@ definition:
     tests:
     - name: web::check_review_a_row_names_its_state_once
       kind: unit
-      state: red
+      state: green
+      checked_rev: 6e1a8c3
   - id: R-2
     kind: functional
     text: WHEN a Review row's `what` text equals none of its pills, THE SYSTEM SHALL draw the text and the pills as before, and the served row's `what` and `pills` shall stay as they are
@@ -123,4 +124,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T15:33:21.550693206Z
-updated_at: 2026-11-17T17:18:54.44043841Z
+updated_at: 2026-11-17T17:18:55.455663231Z

@@ -121,7 +121,8 @@ definition:
       checked_rev: 981eec4faea4
     - name: local_mode::catalog_init_writes_the_starter_and_refuses_twice
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 0ebad24
   - id: R-6
     kind: functional
     text: THE SYSTEM SHALL read a row as applying when every key of its when clause intersects the facts record and no override switches it off, SHALL read a row with no when clause as always applying, and SHALL refuse to switch a row off without a reason
@@ -345,4 +346,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243344775Z
-updated_at: 2026-11-17T03:55:55.483487435Z
+updated_at: 2026-11-17T03:55:56.46821163Z

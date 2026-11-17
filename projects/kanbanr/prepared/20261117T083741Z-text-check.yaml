@@ -1,0 +1,23 @@
+id: 20261117T083741Z-text-check
+kind: text-check
+subject:
+  item: DEF-072
+  target: item:DEF-091
+fields:
+  outcome: confirmed
+  why: DEF-091 describes repository_unbuilt over coderepo::changed_since_fork; DEF-072 added changed_between, lapses_signoff and named_repository_docs and left repository_unbuilt's fork diff unchanged (line docsbuilt.rs)
+  covers:
+    text_changed_at: 2026-11-17T02:04:33+05:30
+    commits:
+    - a180ad689f28176114282f482072accc43b93cbb
+    - 17ccd4887332a05a33d30f473428a79bcee2d2ce
+    edits: []
+sources:
+- label: Once an item's branch is merged into the release, its docs read as not built and its docs-folded sign-off can no longer be given
+  url: item:DEF-091
+- label: DEF-072 change
+  url: commit:17ccd4887332a05a33d30f473428a79bcee2d2ce
+by: Claude
+origin: conversation
+at: 2026-11-17T08:37:41.201191681Z
+rev: 17ccd4887332a05a33d30f473428a79bcee2d2ce

@@ -1,0 +1,26 @@
+id: 20261117T090036Z-text-check
+kind: text-check
+subject:
+  item: DEF-095
+  target: item:FTR-034
+fields:
+  outcome: confirmed
+  why: FTR-034 defines the prepared records; DEF-095 adds derived release/required_by and two stale reasons to the gate-result view without changing a stored field or anything FTR-034 states
+  covers:
+    text_changed_at: 2026-11-17T13:12:45+05:30
+    commits:
+    - 03a261e3ca853ff4b6e7022e552614dc0feabd8b
+    - 1cc231dd2eb1ee3b5a88fe5a72a69e282c95861a
+    - ee89e61ecd696d6b1374b438d5049e8be6d9eca9
+    - da8ee12f950f2c42e4786f88d58cb5ba801d025c
+    - a8e6acc76dd832f620b239e5ac7913c5848572e3
+    edits: []
+sources:
+- label: Claude prepares each decision's evidence; the person confirms it with one click
+  url: item:FTR-034
+- label: DEF-095 change
+  url: commit:a8e6acc76dd832f620b239e5ac7913c5848572e3
+by: Claude
+origin: conversation
+at: 2026-11-17T09:00:36.348812187Z
+rev: a8e6acc76dd832f620b239e5ac7913c5848572e3

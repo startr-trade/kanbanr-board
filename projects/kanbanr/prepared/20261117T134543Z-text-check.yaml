@@ -1,0 +1,27 @@
+id: 20261117T134543Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:FTR-035
+fields:
+  outcome: confirmed
+  why: FTR-035's build order says it starts after FTR-016 T6-T9 merge in wave 5 slot S3, and FTR-016's tasks T6-T9 are the releases.rs, ReleaseBody, local_mode and skill/docs tasks as named; it makes no claim about katalogr
+  covers:
+    text_changed_at: 2026-11-17T04:06:42+05:30
+    text_hash: 77995222ab6ad0eb
+    commits:
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    - a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+    - 6b24a0262e5ae5b540afffcb565021685c6ab67c
+    - 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+    edits: []
+sources:
+- label: Decisions taken in the conversation, through a one-time pass
+  url: item:FTR-035
+- label: FTR-016 change
+  url: commit:5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+by: Claude
+origin: conversation
+at: 2026-11-17T13:45:43.392140176Z
+rev: 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c

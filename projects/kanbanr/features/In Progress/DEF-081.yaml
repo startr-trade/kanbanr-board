@@ -94,15 +94,15 @@ definition:
     - name: monitorindex::tests::the_index_carries_card_fields_and_no_bodies
       kind: unit
       state: green
-      checked_rev: f811b58
+      checked_rev: 981eec4faea4
     - name: monitorindex::tests::an_empty_board_has_an_empty_index
       kind: unit
       state: green
-      checked_rev: "6570494"
+      checked_rev: 981eec4faea4
     - name: monitorindex::tests::one_item_reads_with_its_spec_and_a_status_slice_without_specs
       kind: unit
       state: green
-      checked_rev: "6570494"
+      checked_rev: 981eec4faea4
   - id: R-3
     kind: functional
     text: WHEN a client's request accepts gzip, THE SYSTEM SHALL send JSON and text responses gzip-compressed, and SHALL leave the event stream uncompressed
@@ -358,4 +358,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-17T05:23:52.395375757Z
+updated_at: 2026-11-17T08:50:29.019282206Z

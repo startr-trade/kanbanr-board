@@ -1,0 +1,26 @@
+id: 20261117T094926Z-text-check
+kind: text-check
+subject:
+  item: FTR-076
+  target: item:FTR-048
+fields:
+  outcome: confirmed
+  why: shares overview::goal_facts (now pub(crate), logic unchanged) so goal counts agree; the lessons section keeps id=lessons on the rebuilt Charter page, so the Overview link still lands
+  covers:
+    text_changed_at: 2026-11-17T12:32:59+05:30
+    commits:
+    - 1c9a096cfaf276c9f83df8c3302100afd05cc206
+    - 59c22ca3efb17cd3636d31215f01975e6733c5db
+    - f04ead1506e836b3ab41e0b65d3f8f70b3e4af0c
+    - 50c2190cb8ae8febf5166554a4c566b7e27eeb58
+    - d40f0f4708874d43ee33fc80521e1b835249f8bf
+    edits: []
+sources:
+- label: A Project Overview as the landing page, led by what needs the person and what is happening now
+  url: item:FTR-048
+- label: FTR-076 change
+  url: commit:d40f0f4708874d43ee33fc80521e1b835249f8bf
+by: Claude
+origin: conversation
+at: 2026-11-17T09:49:26.432572407Z
+rev: d40f0f4708874d43ee33fc80521e1b835249f8bf

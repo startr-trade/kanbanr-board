@@ -1,0 +1,24 @@
+id: 20261117T133103Z-text-check
+kind: text-check
+subject:
+  item: FTR-058
+  target: item:MNT-007
+fields:
+  outcome: corrected
+  correction: FTR-058
+  covers:
+    text_changed_at: 2026-11-17T03:22:28+05:30
+    text_hash: 4c9f559653d50e01
+    commits:
+    - b46c751f504da6ced06724316635d844dc1ce82c
+    - 089c3c4dcce0093a80a46f59d3e8032729db3b9c
+    edits: []
+sources:
+- label: Bring kanbanr's pipeline in line with the shared Rust CI practices
+  url: item:MNT-007
+- label: FTR-058 change
+  url: commit:089c3c4dcce0093a80a46f59d3e8032729db3b9c
+by: Claude
+origin: conversation
+at: 2026-11-17T13:31:03.597117362Z
+rev: 089c3c4dcce0093a80a46f59d3e8032729db3b9c

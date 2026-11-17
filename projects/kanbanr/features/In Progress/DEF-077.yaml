@@ -63,7 +63,8 @@ definition:
       checked_rev: 981eec4faea4
     - name: releases::tests::promote_to_main_is_not_ready_while_a_finished_fix_is_unmerged
       kind: unit
-      state: red
+      state: green
+      checked_rev: 09891d4
     - name: releases::tests::a_patch_with_its_fix_merged_is_ready_for_main
       kind: unit
       state: planned
@@ -189,4 +190,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:37:30.711200742Z
-updated_at: 2026-11-17T01:16:52.524922425Z
+updated_at: 2026-11-17T01:35:03.767166393Z

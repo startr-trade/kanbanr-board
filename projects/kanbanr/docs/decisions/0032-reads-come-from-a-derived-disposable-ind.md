@@ -1,7 +1,9 @@
 ---
 id: ADR-0032
-status: proposed
+status: accepted
 date: 2026-11-17
+deciders:
+- Venkatraman B
 affects:
 - FTR-077
 - MNT-014
@@ -16,6 +18,8 @@ zachman:
 - how
 - where
 layer: logical
+decided: 2026-11-17
+decided_origin: terminal
 ---
 
 # Reads come from a derived, disposable index; the board's files and git stay the only truth

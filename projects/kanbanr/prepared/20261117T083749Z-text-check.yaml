@@ -1,0 +1,23 @@
+id: 20261117T083749Z-text-check
+kind: text-check
+subject:
+  item: DEF-072
+  target: item:FTR-004
+fields:
+  outcome: confirmed
+  why: FTR-004's docs_read_at reads 'the same set evaluate uses'; as built it calls DEF-072's named_repository_docs, which is that set by construction; no behaviour FTR-004 states changed
+  covers:
+    text_changed_at: 2026-11-17T13:35:58+05:30
+    commits:
+    - a180ad689f28176114282f482072accc43b93cbb
+    - 17ccd4887332a05a33d30f473428a79bcee2d2ce
+    edits: []
+sources:
+- label: Read docs at the position you pick
+  url: item:FTR-004
+- label: DEF-072 change
+  url: commit:17ccd4887332a05a33d30f473428a79bcee2d2ce
+by: Claude
+origin: conversation
+at: 2026-11-17T08:37:49.585810599Z
+rev: 17ccd4887332a05a33d30f473428a79bcee2d2ce

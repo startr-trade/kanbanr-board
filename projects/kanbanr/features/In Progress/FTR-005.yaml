@@ -77,7 +77,8 @@ definition:
       checked_rev: 39d6c09
     - name: local_mode::facts_set_and_show_round_trip
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 0ebad24
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL give a facts record a content revision that is the same for the same answers whatever their order, case or file layout, so a view computed from it keeps its ID
@@ -344,4 +345,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243344775Z
-updated_at: 2026-11-17T03:42:50.637000079Z
+updated_at: 2026-11-17T03:55:55.483487435Z

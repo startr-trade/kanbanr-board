@@ -53,8 +53,8 @@ todo_lists:
     state: NotStarted
   - key: T10
     text: "T9: Skill, docs, changelog. skill/kanbanr/SKILL.md testing paragraph (text in \"Monitor / CLI / skill / docs\"); docs/guide/using/with-claude.md capture section; docs/guide/reference/cli.md for capture --junit/--rev and rep…"
-    state: InProgress
-    changed_at: 2026-11-17T07:37:30.544056733Z
+    state: Completed
+    changed_at: 2026-11-17T07:37:44.018210288Z
   created_at: 2026-11-16T18:31:01.892088398Z
 definition:
   statement: Each tracked test's duration, kept from every run whose runner prints one as a file per run beside the results, and read back as each test's last time and a list of the slowest tests and those that slowed most since the last release, for the person and Claude planning and guarding the release gate, so that a slow or slowing proof is seen on the board instead of discarded
@@ -340,4 +340,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:15:32.527469757Z
-updated_at: 2026-11-17T07:37:30.544056733Z
+updated_at: 2026-11-17T07:37:44.018210288Z

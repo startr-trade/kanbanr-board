@@ -85,7 +85,8 @@ definition:
     tests:
     - name: web::check_focus_visible
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 8b7861c
   - id: R-4
     kind: functional
     text: THE monitor SHALL give every page exactly one h1, and SHALL render headings inside a rendered spec, doc or charter text one level below the page's own
@@ -233,4 +234,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.396205337Z
-updated_at: 2026-11-17T00:17:34.048140937Z
+updated_at: 2026-11-17T00:22:25.243099426Z

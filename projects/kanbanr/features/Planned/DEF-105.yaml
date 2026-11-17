@@ -14,5 +14,97 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A docs-folded check that judges a repository doc written by an item when any commit carrying the item's Refs trailer, or sitting on one of its branches, touched it since the item first entered its build stage, merged or not, and that names each doc by its path today, following the repository's renames, for the person and Claude reading kanbanr check, so that the documents still needed are only the ones really not written
+  goals:
+  - G-4
+  - G-5
+  zachman:
+    what: "The repository docs an item's Design lists under Affects docs; the commits that wrote them (the item's Refs: kanbanr:<CODE> trailer, its aliases included, and its branches); the repository's renames (docs/src moved to docs/guide by MNT-002); the docs-folded sign-off's pinned doc blobs and its lapse rule"
+    how: "docsbuilt judges a listed doc changed when it is in the union of (a) the paths touched by every non-merge commit in the code repository whose Refs trailer names the item, committed since the item first entered its build stage, and (b) today's diff of each of its branches against its line (DEF-091's rule, kept). Each listed path is resolved first: as named when the line or a branch holds it, else through the renames on the line's history (one git log of renames, run only when a name is missing), else reported as no file in the code repository. The sign-off's pinned blobs and its lapse rule use the resolved paths"
+    where: kanbanr-core docsbuilt.rs only (judgement, rename resolution, wording); kanbanr check and the docs-folded sign-off refusal read it unchanged in shape; CHANGELOG.md and its synced copy
+    when: When kanbanr check, the Review page or the docs-folded sign-off gate judges an item's repository docs, mostly after its branch is merged into the sprint line
+    who: The person reading what an item still needs; Claude deciding whether docs-folded can be offered; the coordinator merging lanes into the sprint
+    why: "Seen across SP-004, 17 Nov 2026: once a lane's branch was merged into sprint/SP-004, kanbanr check listed every repository doc it had written as unchanged. On the line (with DEF-091) FTR-033 still lists 13 docs its Refs commits wrote (an earlier wave, merged before the last), FTR-058 lists 6, and FTR-048 and FTR-049 list 8 docs under the old docs/src paths; the only real gaps left among them are 3 names that are not files"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN an item's repository docs are judged, THE SYSTEM SHALL count a listed doc as changed when a non-merge commit whose Refs trailer names the item or one of its earlier codes touched it since the item first entered its build stage, whether or not that commit is merged into the item's line
+    tests:
+    - name: docsbuilt::tests::a_doc_written_in_an_earlier_merged_wave_reads_as_built
+      kind: unit
+      state: planned
+    - name: docsbuilt::tests::a_doc_touched_by_a_refs_commit_on_another_branch_reads_as_built
+      kind: unit
+      state: planned
+    - name: docsbuilt::tests::a_commit_under_an_earlier_code_counts_for_the_item
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN an item's repository docs are judged, THE SYSTEM SHALL also count as changed a doc its branches change against its line today, as before
+    tests:
+    - name: docsbuilt::tests::a_branch_merged_into_its_release_still_reads_its_changed_docs_as_built
+      kind: unit
+      state: planned
+    - name: docsbuilt::tests::an_unmerged_commit_without_a_trailer_on_the_branch_still_counts
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: THE SYSTEM SHALL NOT count as changed a doc that only commits before the item first entered its build stage, or commits for other items, touched
+    tests:
+    - name: docsbuilt::tests::a_merged_branch_that_changed_nothing_still_reads_as_not_built
+      kind: unit
+      state: planned
+    - name: docsbuilt::tests::a_refs_commit_before_the_build_stage_does_not_count
+      kind: unit
+      state: planned
+    - name: docsbuilt::tests::another_items_commit_through_a_catch_up_merge_does_not_count
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN a listed repository path is not in the item's line or on its branches and the line's history renamed it, THE SYSTEM SHALL judge and name the doc by its path today, saying the name it was listed under
+    tests:
+    - name: docsbuilt::tests::a_doc_listed_under_its_old_path_is_judged_at_its_new_path
+      kind: unit
+      state: planned
+    - name: docsbuilt::tests::a_signoff_pins_and_lapses_on_the_moved_path
+      kind: unit
+      state: planned
+    - name: docsbuilt::tests::a_chain_of_renames_is_followed_to_the_path_today
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN a listed repository path is not a file in the code repository under any name, THE SYSTEM SHALL say so in its own words, not that it has not changed
+    tests:
+    - name: docsbuilt::tests::a_name_that_is_no_file_says_so
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: nfr
+    text: THE SYSTEM SHALL judge an item's repository docs with one Refs log of the code repository and at most one log of its renames, made only when a listed name is missing
+    iso25010:
+    - Performance efficiency
+    scenario:
+      stimulus: kanbanr check <CODE> for an item at docs-folded listing 14 repository docs, 3 of them under old paths
+      environment: Release build; this repository (1,906 commits, 90 branches) and a copy of this board; warm file cache
+      response: The same docs_unbuilt as the rule above computed by hand
+      measure: "The repository-docs part adds at most 0.1 s to an item's judgement when every name resolves, and at most 0.4 s when one is missing (measured on this repository, 17 Nov 2026, load 8 to 10: Refs log 0.06 s for one item, 0.10 s for six; the log of renames on sprint/SP-004 0.21 to 0.31 s; a tree listing under 0.01 s), checked by docsbuilt::tests::the_repository_docs_cost_one_log_and_at_most_one_rename_log (git call counts, every build)"
+    tests:
+    - name: docsbuilt::tests::the_repository_docs_cost_one_log_and_at_most_one_rename_log
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN the person runs kanbanr check on an item of SP-004 whose branch is merged into the sprint, THE SYSTEM SHALL list under still needed only the documents really not written
+    tests:
+    - name: "walkthrough: kanbanr check FTR-033, FTR-048, FTR-049, FTR-058 and FTR-076 on a copy of this board from this repository list no repository doc their Refs commits wrote, and name docs by their docs/guide paths"
+      kind: walkthrough
+      state: planned
+  affects_docs:
+  - design/data-flow.md
 created_at: 2026-11-17T08:28:45.281157488Z
-updated_at: 2026-11-17T08:28:47.762005241Z
+updated_at: 2026-11-17T10:11:03.1979129Z

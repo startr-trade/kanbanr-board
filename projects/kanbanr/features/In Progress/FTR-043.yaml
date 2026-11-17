@@ -187,8 +187,8 @@ definition:
       checked_rev: d818e7f
   approval:
     by: Claude
-    at: 2026-11-16T18:34:02.661241705Z
-    rev: b133db309f868812
+    at: 2026-11-17T13:01:48.324550353Z
+    rev: a42978c45c9d9d3f
     parts:
       goals/G-1: ca544db09b8002e6
       goals/G-4: ca6587b09b8ed8a7
@@ -209,7 +209,6 @@ definition:
       requirements/R-5: e79a0c1ec94d5a10
       "requirements/R-5/tests/planview::tests::past_rows_are_newest_first_with_planned_delivered_and_carried": f0096afcf4ee2f2f
       requirements/R-6: 25b9e49b70f27163
-      "requirements/R-6/tests/walkthrough: the Plan page opens on Current with today in view and the running sprint's row, a row opens to its items, and /gantt opens the Plan page": 5bf925dde559b246
       "requirements/R-6/tests/web::check_plan_replaces_the_gantt_and_schedule_pages": f82930574e1480a1
       "requirements/R-6/tests/web::check_plan_url_names_the_tab_and_open_rows": b31155cce0a62323
       requirements/R-7: f6f6a93931e8006d
@@ -235,6 +234,13 @@ definition:
     verdict: approved
     rev: b133db309f868812
     status: Planned
+    origin: delegated
+    delegation: DLG-001
+  - at: 2026-11-17T13:01:48.324550353Z
+    by: Claude
+    verdict: approved
+    rev: a42978c45c9d9d3f
+    status: In Progress
     origin: delegated
     delegation: DLG-001
   signoffs:
@@ -293,4 +299,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:21:45.218479505Z
-updated_at: 2026-11-17T13:01:31.737225973Z
+updated_at: 2026-11-17T13:01:48.324550353Z

@@ -176,7 +176,8 @@ definition:
     tests:
     - name: local_mode::the_person_may_carry_out_their_own_planning_decision
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 8dc7baf
   approval:
     by: Claude
     at: 2026-11-16T18:34:14.484327859Z
@@ -292,4 +293,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.488993913Z
-updated_at: 2026-11-17T06:54:23.399728644Z
+updated_at: 2026-11-17T06:54:23.878494531Z

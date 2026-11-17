@@ -487,6 +487,40 @@ set only that task's state. While the work goes on, `scope drift` and `git docto
 task's commits with its declared files. Nothing on the read side writes; the graph is derived each
 time. The rules are in [the task graph](/p/kanbanr/docs/file/design/components/task-graph.md).
 
+## How the Review page reads and decides in groups ([FTR-038](/p/kanbanr/feature/FTR-038))
+
+The Review page opens on counts alone and reads more only as the person opens it:
+
+- `GET /projects/{p}/review/summary` (`reviewgroups::summary`): every non-empty group with its
+  count, how many can be decided now, how many have a prepared record, and its action verb. The
+  groups, in a fixed order: Approve, Ratify, one per sign-off name in the process's gate order,
+  Which release, Manual checks, Delegations, Delegated decisions, Proposed ADRs, then groups other
+  items register (system baseline, recode). An item waiting on two decisions sits in both groups.
+  A manual check that is not yet due is not counted.
+- `GET /projects/{p}/review/groups/{key}` (`slice`): the open group's rows, the release in flight
+  first, then planned releases by version, then none, then by code. Each row says what it waits
+  on, what deciding records, its pills, and `blocked`: one sentence naming who provides what is
+  missing (Claude settling texts, a prepared ratification, the person's own manual check, a
+  proposed ADR's sections, a project whose decisions are taken in the conversation). The slice
+  also carries each batch's waiting total, so the page knows when a selection is a whole batch.
+- `GET /projects/{p}/review/groups/{key}/rows/{row}` (`evidence`): one row's full evidence, read
+  when the row is opened.
+
+All three are core GETs in `reads_code_repo`, memoised per board revision; the summary is warmed by
+the background pass. A **group decision** is one `POST /projects/{p}/review/decide` through the
+write path: `reviewgroups::ops` turns each selected item into its own verdict route (a prepared
+record through `prepared::expand`, so it resolves), judging blocks with the code repository exactly
+as the page does, and refuses an empty selection, more than 200 items, an item no longer in the
+group at this revision, or ops of different verdicts. `write::apply_verdict_ops` applies them in
+one board commit, "decide <group>: <action> (<done> of <n>)". `Verdict::GroupDecision` is the
+person's: refused to Claude in every mode, and each expanded op is still judged on its own, so a
+delegation never covers a group as a whole
+([ADR-0016](/p/kanbanr/docs/file/decisions/0016-verdicts-are-taken-on-the-monitor-never.md)). A
+selection that is exactly one prepared batch, wholly in the open group, goes to the batch route
+instead, keeping its one batch commit. Every action asks first; the button reads "Approve 5",
+"Confirm all N (checks …)" for a batch. The diagram check stays in the browser: an approve or
+ratify row is selectable only once its diagrams have drawn clean.
+
 ## How the plan is read ([FTR-061](/p/kanbanr/feature/FTR-061))
 
 `kanbanr plan` and the Plan page's Flow panel read `GET /projects/{p}/plan/flow`, which

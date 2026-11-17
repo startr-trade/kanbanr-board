@@ -1,0 +1,26 @@
+id: 20261117T084552Z-text-check
+kind: text-check
+subject:
+  item: DEF-078
+  target: item:DEF-049
+fields:
+  outcome: confirmed
+  why: names a file DEF-078 changed (releases.rs, releaseprep.rs, gitmodel.rs or main.rs) but states nothing about a patch's notes, the parent line, draft_codes, redraft_notes or the stale-draft warning; compared with the merged code
+  covers:
+    text_changed_at: 2026-11-17T04:46:51+05:30
+    commits:
+    - ed78e2287a9917c9f6b6bd887681b73564764793
+    - 2fc57a13cc5e2e3eea8dc1a6e1c407c8ec22894b
+    - d1c74eb43b52b8bcd62abc8c0e92b05644ae07d2
+    - 22310829c0f8316637420427e3c67084fe58309a
+    - 0069aa4fa4a32c34a4470db24f542666d8ed471f
+    edits: []
+sources:
+- label: A release reads as shipped before its tag's workflow has passed
+  url: item:DEF-049
+- label: DEF-078 change
+  url: commit:0069aa4fa4a32c34a4470db24f542666d8ed471f
+by: Claude
+origin: conversation
+at: 2026-11-17T08:45:52.993100878Z
+rev: 0069aa4fa4a32c34a4470db24f542666d8ed471f

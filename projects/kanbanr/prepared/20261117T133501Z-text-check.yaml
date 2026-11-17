@@ -1,0 +1,31 @@
+id: 20261117T133501Z-text-check
+kind: text-check
+subject:
+  item: FTR-056
+  target: item:FTR-058
+fields:
+  outcome: confirmed
+  why: FTR-058 keys timing rows by item code; FTR-056 T10 added timings::tests::an_earlier_code_still_finds_the_run_rows_of_the_item, which is in timings.rs, so a run row under an earlier code still counts for the item and no FTR-058 sentence became false
+  covers:
+    text_changed_at: 2026-11-17T01:03:59+05:30
+    text_hash: 31dc6fcc2b0fd4ab
+    commits:
+    - 8b09b420d67161e89af8945b5e4c0382200110c2
+    - 5853e141e1b907d6e884205c546c51f115b577c7
+    - 7e65e41c4517073e3a4d0301259ac81c987c612d
+    - 1cbbe12f1caf21d9f06023b18736aa2ec29f3793
+    - d16e7e57fd80bf5f37cc9ca500891641d0e89667
+    - de90b4a5aa258f9a0bf961f996191aa95c734af4
+    - 6752136f5cb1289059c9c6f4803972d6c95e2daf
+    - 5cfd799c619ac8ac16633bfa4db2138afe1c3b6b
+    - 804b082b063dc22c5f1a528ecce536a7d97a5696
+    edits: []
+sources:
+- label: kanbanr capture keeps each test's duration, and the board shows slow and slowing tests
+  url: item:FTR-058
+- label: FTR-056 change
+  url: commit:804b082b063dc22c5f1a528ecce536a7d97a5696
+by: Claude
+origin: conversation
+at: 2026-11-17T13:35:01.635543538Z
+rev: 804b082b063dc22c5f1a528ecce536a7d97a5696

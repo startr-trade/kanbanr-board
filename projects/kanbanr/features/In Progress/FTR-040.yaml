@@ -134,7 +134,8 @@ definition:
       checked_rev: eb5abe0
     - name: web::check_feature_page_marks_a_dependency_on_another_board_external
       kind: unit
-      state: planned
+      state: green
+      checked_rev: aa7ef9f
   - id: R-6
     kind: functional
     text: WHEN a file changes under any served board's `projects/` folder, THE SYSTEM SHALL send the live-refresh event for the project it belongs to
@@ -330,4 +331,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:53:06.779654382Z
-updated_at: 2026-11-17T07:14:51.816888246Z
+updated_at: 2026-11-17T07:14:52.446427661Z

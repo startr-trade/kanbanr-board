@@ -113,7 +113,8 @@ definition:
       checked_rev: c9d0cd9
     - name: web::check_release_item_table_sorts_filters_and_narrows
       kind: unit
-      state: planned
+      state: green
+      checked_rev: ef8a810
   - id: R-5
     kind: functional
     text: THE SYSTEM SHALL keep the selected tab, the open releases and the table's filter and sort in the page's URL, so that /p/<project>/releases?tab=planned#v0.8.0 opens that tab with that release open
@@ -282,4 +283,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:07:38.862067635Z
-updated_at: 2026-11-17T06:25:35.238927591Z
+updated_at: 2026-11-17T06:25:36.197782035Z

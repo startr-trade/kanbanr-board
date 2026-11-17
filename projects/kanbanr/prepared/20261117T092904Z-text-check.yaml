@@ -1,0 +1,24 @@
+id: 20261117T092904Z-text-check
+kind: text-check
+subject:
+  item: FTR-045
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: names background.rs, warm_routes or drift and what it states (each item's summary route warmed by FTR-045's warm_routes, drift unavailable without a code repository) matches the merged kanbanr-server/src/background.rs
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    commits:
+    - 3eb21f8e62b6d9908b64fedb97fbea93d1be9608
+    - 60d8dbd38bcd48d85a75d29e93926eb19ac636af
+    - d066b9665cadab8dfc2adcd8c524f9f4567f3907
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: FTR-045 change
+  url: commit:d066b9665cadab8dfc2adcd8c524f9f4567f3907
+by: Claude
+origin: conversation
+at: 2026-11-17T09:29:04.660233082Z
+rev: d066b9665cadab8dfc2adcd8c524f9f4567f3907

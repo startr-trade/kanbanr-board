@@ -199,7 +199,8 @@ definition:
       checked_rev: c1cd1b4
     - name: web::check_review_prepared_rows_arrive_unselected
       kind: unit
-      state: planned
+      state: green
+      checked_rev: a31f841
     - name: web::check_review_batch_is_selected_by_its_own_button
       kind: unit
       state: planned
@@ -588,4 +589,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T15:14:07.757743325Z
-updated_at: 2026-11-17T19:55:09.993815564Z
+updated_at: 2026-11-17T19:55:15.414666399Z

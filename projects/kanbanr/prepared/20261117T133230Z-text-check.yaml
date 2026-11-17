@@ -1,0 +1,25 @@
+id: 20261117T133230Z-text-check
+kind: text-check
+subject:
+  item: DEF-105
+  target: item:DEF-091
+fields:
+  outcome: confirmed
+  why: DEF-091's changed_since_fork rule (a merged branch is read from its fork point) is kept by DEF-105 as source (b) and unchanged in coderepo.rs; its R-3 still holds because a doc touched by neither source still reads as not built.
+  covers:
+    text_changed_at: 2026-11-17T01:42:57+05:30
+    text_hash: 7f479a010f880818
+    commits:
+    - e299ee9fa5f28fa6c956209d2363db6fad17e18d
+    - e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b
+    - 23946dcba8bb5bca338852729a2159a02752cf1a
+    edits: []
+sources:
+- label: Once an item's branch is merged into the release, its docs read as not built and its docs-folded sign-off can no longer be given
+  url: item:DEF-091
+- label: DEF-105 change
+  url: commit:23946dcba8bb5bca338852729a2159a02752cf1a
+by: Claude
+origin: conversation
+at: 2026-11-17T13:32:30.870146939Z
+rev: 23946dcba8bb5bca338852729a2159a02752cf1a

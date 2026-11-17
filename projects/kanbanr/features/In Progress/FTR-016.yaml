@@ -235,8 +235,8 @@ definition:
       checked_rev: 6b24a02
   approval:
     by: Claude
-    at: 2026-11-16T18:33:43.774239591Z
-    rev: 4cce1905d145ad81
+    at: 2026-11-17T12:59:20.597757057Z
+    rev: babbc629e8209457
     parts:
       goals/G-4: ca6587b09b8ed8a7
       goals/G-5: ca61e5b09b8b8f8a
@@ -247,7 +247,6 @@ definition:
       requirements/R-10: 7536351fae45b4a4
       "requirements/R-10/tests/katalogr::client::tests::the_shared_views_file_parses_as_a_view_answer": 185fda93f29c8f38
       "requirements/R-10/tests/local_mode::kanbanr_works_with_no_katalogr_anywhere": 3802fd4e0ee2de5f
-      "requirements/R-10/tests/walkthrough: a doc with a query block shows its source and says katalogr is not running": a8a61a78079d53a1
       requirements/R-11: e7971d620622e0e0
       "requirements/R-11/tests/katalogr::client::tests::an_absent_katalogr_is_detected_within_the_connect_budget": 91894734745c5212
       "requirements/R-11/tests/katalogr::docviews::tests::a_stored_view_costs_the_daemon_at_most_fifty_milliseconds": 921e9f8614024808
@@ -301,6 +300,13 @@ definition:
     verdict: approved
     rev: 4cce1905d145ad81
     status: Planned
+    origin: delegated
+    delegation: DLG-001
+  - at: 2026-11-17T12:59:20.597757057Z
+    by: Claude
+    verdict: approved
+    rev: babbc629e8209457
+    status: In Progress
     origin: delegated
     delegation: DLG-001
   signoffs:
@@ -373,4 +379,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243604913Z
-updated_at: 2026-11-17T12:58:44.107744241Z
+updated_at: 2026-11-17T12:59:20.597757057Z

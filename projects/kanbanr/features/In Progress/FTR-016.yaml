@@ -148,7 +148,8 @@ definition:
     tests:
     - name: releases::tests::a_cut_without_katalogr_ships_and_records_why_there_is_no_snapshot
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 001a1ac
     - name: releases::tests::a_snapshot_that_fails_or_times_out_leaves_the_cut_whole
       kind: unit
       state: planned
@@ -359,4 +360,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243604913Z
-updated_at: 2026-11-17T08:26:39.580614103Z
+updated_at: 2026-11-17T08:26:40.26819352Z

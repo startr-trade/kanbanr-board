@@ -97,7 +97,8 @@ definition:
       checked_rev: 596a770793efa573a22ca6a23e3e0fb97a2ca4ef
     - name: local_mode::a_write_that_cannot_commit_exits_non_zero_and_changes_nothing
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 2edb542
   - id: R-3
     kind: functional
     text: WHEN kanbanr runs git on a board to read it, THE SYSTEM SHALL run it without git's optional locks, so that a read never takes or rewrites the board's git index
@@ -303,4 +304,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T23:19:40.449979573Z
-updated_at: 2026-11-17T12:43:39.599442372Z
+updated_at: 2026-11-17T12:43:40.260989667Z

@@ -159,14 +159,55 @@ definition:
       state: planned
   approval:
     by: Venkatraman B
-    at: 2026-11-06T02:58:17.690930715Z
-    rev: c51c851b09024f66
+    at: 2026-11-17T14:19:52.324072202Z
+    rev: 4bfe21a13247a594
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: a1406851f7db1e70
+      "requirements/R-1/tests/skill::tests::skill_sends_decisions_to_the_monitor": 7eceed0fdae25d45
+      requirements/R-10: c59c4d308d0dd2fd
+      "requirements/R-10/tests/manual: every *-with-claude.md guide and docs/src/using/with-claude.md describe decisions on the pages, and none says Claude may ask for a verdict in a question or a plan": c827b9b0cb8a0c71
+      requirements/R-11: 27d9c2fcc3199d74
+      "requirements/R-11/tests/manual: walk one item through the TOGAF guide with the monitor on writes; count verdicts taken in the conversation (expect 0) and plan-mode entries (expect 0)": 7612fb1db7f05786
+      requirements/R-2: dbcfcf395fe12d44
+      "requirements/R-2/tests/skill::tests::skill_sends_decisions_to_the_monitor": 7eceed0fdae25d45
+      requirements/R-3: 52e87779159f15b1
+      "requirements/R-3/tests/local_mode::open_check_reports_a_monitor_that_is_down": e109f1ad363739ea
+      "requirements/R-3/tests/tests::monitor_status_reads_writes_from_meta": c5277cc700472f2d
+      requirements/R-4: 4a8034830bc4bc18
+      "requirements/R-4/tests/local_mode::the_git_guard_refuses_claude_recording_a_verdict": 4b8a62f3a005567f
+      "requirements/R-4/tests/tests::the_guard_refuses_a_verdict_claude_would_record": 2ca5b85673d0c474
+      requirements/R-5: 72f8c058fc5cc632
+      "requirements/R-5/tests/tests::the_guard_refuses_a_verdict_claude_would_record": 2ca5b85673d0c474
+      requirements/R-6: 9b33d0ae9c186237
+      "requirements/R-6/tests/skill::tests::skill_keeps_plan_mode_for_setup_and_process": 3a2aa3c4048759cb
+      requirements/R-7: c93cefe4966a031c
+      "requirements/R-7/tests/skill::tests::skill_reports_changes_not_events": 6ba45b22f481904c
+      requirements/R-8: eebe535be0647ee4
+      "requirements/R-8/tests/skill::tests::skill_adds_rework_before_starting_it": ef051f18e1180027
+      requirements/R-9: 24d5e4ccf8235ea2
+      "requirements/R-9/tests/agentscope::tests::a_build_scope_needs_an_open_task": b8edb2b8e88ba1dd
+      statement: 566cdad3e9e7ae92
+      zachman/how: cb0e20c9b47330c0
+      zachman/what: b8633f22b0de5c58
+      zachman/when: 166238331fd3f292
+      zachman/where: ba4454ca763ff22e
+      zachman/who: 2bc3a3096a6e50ee
+      zachman/why: f9c97c87619ca6c6
+    origin: terminal
   approvals:
   - at: 2026-11-06T02:58:17.690930715Z
     by: Venkatraman B
     verdict: approved
     rev: c51c851b09024f66
     status: Planned
+  - at: 2026-11-17T14:19:52.324072202Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 4bfe21a13247a594
+    status: Completed
+    origin: terminal
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -186,4 +227,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-05T16:29:53.887247703Z
-updated_at: 2026-11-17T14:19:37.969055305Z
+updated_at: 2026-11-17T14:19:52.324072202Z

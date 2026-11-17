@@ -39,7 +39,8 @@ todo_lists:
     changed_at: 2026-11-17T07:49:01.088855899Z
   - key: T6
     text: "T6 Kit: GrowthChart — `web/src/ui/growth.ts` (new, pure): `growthPath(points: {label: string; value: number; total?: number}[], max: number, w: number, h: number): { line: string; track: string; ticks: {x: number; label: string}[] }`; `web/src/ui/GrowthChart.tsx` (new): props `{ points, max, caption, unit, tableCaption }`; a 320×120 SVG, `role=\"img\"` named by the caption, one y axis from 0 to `max` with 3 recessive grid lines, a 2 px `--accent` step line with ≥ 8 px point markers, a faint `total` track, a `<title>` per point (\"v0.7.0: 41 of 52 requirements proven\") as its hover, the last point direct-labelled, a visually hidden table of every point, and a \"Show as table\" button that swaps the SVG for a `DataTable`; `web/src/ui/index.ts` (export), `web/src/ui/ui.css` (`.ui-growth*`, tokens only), `web/src/pages/UiGalleryPage.tsx` (one example). Tests: `web::check_growth_chart_has_a_table_and_one_axis` (R-5) as a new case in `web/scripts/check-ui-charts.mjs`; rerun `web::check_gallery_shows_every_exported_component`, `web::check_contrast_pairs`, `web::check_ui_uses_tokens_only` (existing). Depends on — (Q1). [sonnet] 3 agent-hours."
-    state: NotStarted
+    state: Completed
+    changed_at: 2026-11-17T07:49:01.473245767Z
   - key: T7
     text: "T7 The page — `web/src/pages/CharterPage.tsx` (rewritten: reads `urls.charter` and `urls.charterProgress` only; drops `urls.index` and `urls.lessons`; exports `CharterView(props: { project: string; charter: Charter; progress: CharterProgress | null; seen: string | null })` so checks render it without a daemon; the 404 fallback), `web/src/pages/charter/GoalsTable.tsx`, `WayTravelled.tsx`, `GoalGrowth.tsx`, `LessonsSection.tsx`, `RecentWins.tsx`, `CharterLists.tsx` (new), each over `charterModel.ts`; the `localStorage` seen-time rule; `confidenceNow` deleted. Styles in `web/src/ui/ui.css` only where the kit lacks a class (`.charter-*` layout rules in `web/src/styles.css`, HOT, if any). Tests (red first against today's page): `web::check_charter_page_shows_every_charter_field` (R-1), `web::check_charter_goal_rows_link_to_their_items` (R-2), `web::check_charter_lists_are_tables_with_nothing_dropped` (R-3), `web::check_charter_since_last_visit_counts_what_changed` (R-7, render half), `web::check_charter_fresh_project_says_so_plainly` (R-8), `web::check_charter_charts_have_tables_and_links` (R-9), `web::check_charter_says_when_it_was_read` (R-9), all in `check-charter-page.mjs`; rerun `web::standalone_is_read_only`, `web::check_one_h1_per_page`, `web::check_cards_and_rows_have_headings`. Depends on T5, T6. [sonnet] 4 agent-hours."
     state: NotStarted
@@ -322,4 +323,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T06:16:46.6844283Z
-updated_at: 2026-11-17T07:49:01.088855899Z
+updated_at: 2026-11-17T07:49:01.473245767Z

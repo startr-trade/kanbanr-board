@@ -19,8 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1 Core: prepared records judged against one load; a load counter — Files: `api/crates/kanbanr-core/src/store.rs` (`Store.loads`, `Store::loads()`), `manual.rs` (`is_manual_test_in`), `prepared.rs` (`still_waiting`'s manual-test arm). Tests (red first): `prepared::tests::judging_every_record_loads_the_board_once` (R-7), `manual::tests::is_manual_test_in_agrees_with_dispatch_is_manual_test` (R-6). Rerun `prepared::tests::*`. Depends on —. [haiku] 1.5 agent-hours."
-    state: InProgress
-    changed_at: 2026-11-17T10:24:38.090051457Z
+    state: Completed
+    changed_at: 2026-11-17T10:33:12.652159184Z
   - key: T2
     text: "T2 Core: one rename-aware history walk per HEAD — Files: `api/crates/kanbanr-core/src/git.rs`: `PathHistory`, `CommitMeta`, `Touch`, `PathVersion`, `path_history`, `rel_path`, `dirty_paths`, `path_history_walks`, `PATH_HISTORY_SLOTS = 4`, and the parsing of Data formats. Tests (red first; fixture repositories under `std::env::temp_dir()`, L-41): `git::tests::path_history_last_change_matches_git_log_one` (R-6), `git::tests::path_history_versions_follow_renames_as_git_log_follow` (R-6), `git::tests::one_revision_walks_history_once_for_every_path_asked` (R-5), `git::tests::a_new_head_walks_again` (R-5). Depends on —. [sonnet] 3 agent-hours."
     state: Completed
@@ -365,4 +365,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T09:14:10.91457062Z
-updated_at: 2026-11-17T10:29:32.719927205Z
+updated_at: 2026-11-17T10:33:12.652159184Z

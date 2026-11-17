@@ -1,0 +1,27 @@
+id: 20261117T134541Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:FTR-026
+fields:
+  outcome: confirmed
+  why: FTR-026 defines the cut as the stage holding the tag action and says shipping writes the release notes; FTR-016 hooks its snapshot after tag_release in that promotion and appends its section at ship, neither changing a FTR-026 requirement
+  covers:
+    text_changed_at: 2026-11-08T10:31:20+05:30
+    text_hash: 209b92717728fd2d
+    commits:
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    - a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+    - 6b24a0262e5ae5b540afffcb565021685c6ab67c
+    - 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+    edits: []
+sources:
+- label: Release stages can follow the tag, with the tag's CI result on the Releases page
+  url: item:FTR-026
+- label: FTR-016 change
+  url: commit:5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+by: Claude
+origin: conversation
+at: 2026-11-17T13:45:41.493597061Z
+rev: 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c

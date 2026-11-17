@@ -196,7 +196,8 @@ definition:
     tests:
     - name: reviewgroups::tests::the_system_baseline_acceptance_is_its_own_group
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: web::system_baseline
       kind: unit
       state: planned
@@ -337,4 +338,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243367992Z
-updated_at: 2026-11-17T07:56:59.171432099Z
+updated_at: 2026-11-17T08:01:18.154989866Z

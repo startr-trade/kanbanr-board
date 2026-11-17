@@ -185,8 +185,8 @@ definition:
       checked_rev: ef8a810
   approval:
     by: Claude
-    at: 2026-11-16T18:34:00.369708574Z
-    rev: 902ce2f4bdf0574a
+    at: 2026-11-17T13:01:30.012094595Z
+    rev: 4e07a6b46dd86572
     parts:
       goals/G-1: ca544db09b8002e6
       goals/G-5: ca61e5b09b8b8f8a
@@ -206,7 +206,6 @@ definition:
       "requirements/R-4/tests/view_daemon::a_release_items_route_returns_only_that_release": 0bfa36df4f6b76d0
       "requirements/R-4/tests/web::check_release_item_table_sorts_filters_and_narrows": c3d0e750164a1be1
       requirements/R-5: b7b35b97d4966c94
-      "requirements/R-5/tests/walkthrough: the Releases page opens on Current with the release in flight open, Released lists newest first, and a link to one release opens it": ed0da981f6f68359
       "requirements/R-5/tests/web::check_releases_url_names_the_tab_and_open_releases": 9f22b80bf7253b0d
       requirements/R-6: d016e83fbe459993
       "requirements/R-6/tests/manual: a release's accordion reads at a glance: its next step, its stage and its items without wrapping": 736c686761481bde
@@ -232,6 +231,13 @@ definition:
     verdict: approved
     rev: 902ce2f4bdf0574a
     status: Planned
+    origin: delegated
+    delegation: DLG-001
+  - at: 2026-11-17T13:01:30.012094595Z
+    by: Claude
+    verdict: approved
+    rev: 4e07a6b46dd86572
+    status: In Progress
     origin: delegated
     delegation: DLG-001
   signoffs:
@@ -288,4 +294,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:07:38.862067635Z
-updated_at: 2026-11-17T13:01:06.505371011Z
+updated_at: 2026-11-17T13:01:30.012094595Z

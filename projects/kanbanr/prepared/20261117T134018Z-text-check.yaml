@@ -1,0 +1,24 @@
+id: 20261117T134018Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: item:MNT-011
+fields:
+  outcome: confirmed
+  why: MNT-011 lists FTR-035 among items whose rows are settled by their own v0.8.0 definitions and only checked; FTR-035's definition is signed off at v0.8.0 and MNT-011 claims nothing about conversation mode
+  covers:
+    text_changed_at: 2026-11-17T09:12:32+05:30
+    text_hash: 2186f4df70fc513a
+    commits:
+    - 34c47ce1f07454f1f03fa2268735353959e05517
+    - 601381902e53a1011556e9746b8c22d4b5069baa
+    edits: []
+sources:
+- label: The judgement pass over the board's open manual tests
+  url: item:MNT-011
+- label: FTR-035 change
+  url: commit:601381902e53a1011556e9746b8c22d4b5069baa
+by: Claude
+origin: conversation
+at: 2026-11-17T13:40:18.401565663Z
+rev: 601381902e53a1011556e9746b8c22d4b5069baa

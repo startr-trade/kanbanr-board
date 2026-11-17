@@ -1,0 +1,27 @@
+id: 20261117T133006Z-text-check
+kind: text-check
+subject:
+  item: DEF-102
+  target: item:DEF-050
+fields:
+  outcome: confirmed
+  why: "Compared DEF-050's edit-while-flagged rule and its settles/covers.edits design with prepared.rs settles as built: DEF-102 only swaps the same-text test to a hash, edits and commits are still required, and target_changed_at still exists on Flag."
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    text_hash: e6c750ef4d4f5499
+    commits:
+    - 49b8c2a53ec0b9e5bfd07bcf8e7f0a7eef5ff2a1
+    - 596a770793efa573a22ca6a23e3e0fb97a2ca4ef
+    - 8c2fd11f97b3a7294e2eebb4aaa9c4440fc27049
+    - a3b6573aec8e0ba534ba0403e53d6e015996282d
+    - 96241f02008158c3a635f607fbf5230929e5f923
+    edits: []
+sources:
+- label: A sign-off can rest on a text edited only to clear its flag
+  url: item:DEF-050
+- label: DEF-102 change
+  url: commit:96241f02008158c3a635f607fbf5230929e5f923
+by: Claude
+origin: conversation
+at: 2026-11-17T13:30:06.383642966Z
+rev: 96241f02008158c3a635f607fbf5230929e5f923

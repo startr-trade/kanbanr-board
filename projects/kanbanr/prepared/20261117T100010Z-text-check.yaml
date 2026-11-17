@@ -1,0 +1,22 @@
+id: 20261117T100010Z-text-check
+kind: text-check
+subject:
+  item: DEF-086
+  target: item:DEF-084
+fields:
+  outcome: confirmed
+  why: "Re-checked 17 Nov 15:3x: since the earlier check the target changed only by a recorded test run (f73c837), not in its definition or spec text"
+  covers:
+    text_changed_at: 2026-11-17T14:16:12+05:30
+    commits:
+    - bf3c9fc17437e0be9258660b9c690c18d39816c9
+    edits: []
+sources:
+- label: The skill leaves the styling approach undecided, skips the formatter, misreports what is waiting, and names tests capture can't read
+  url: item:DEF-084
+- label: DEF-086 change
+  url: commit:bf3c9fc17437e0be9258660b9c690c18d39816c9
+by: Claude
+origin: conversation
+at: 2026-11-17T10:00:10.367278419Z
+rev: bf3c9fc17437e0be9258660b9c690c18d39816c9

@@ -1,0 +1,29 @@
+id: 20261117T133705Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: item:FTR-048
+fields:
+  outcome: confirmed
+  why: Compared its claims that FTR-038 builds reviewgroups::summary with GroupCount gaining action, ready and prepared, and that attention maps each group generically by key and label, with GroupCount in reviewgroups.rs and attention.rs as merged
+  covers:
+    text_changed_at: 2026-11-17T02:03:32+05:30
+    text_hash: 7b0871f871468a9d
+    commits:
+    - 7ec343570ce9b7ec7b394ddc0cae639084eaa969
+    - 993a2a832ce1625947bd5f9f38584eaa3cf6e24f
+    - eee455ab73f504a17faf728d12c1daef33e36648
+    - ec00eb0a90bc0f66f49e7939ba69b657485868e2
+    - bb3a9241ea13dbc9b966b3a169eaca3dbd9fdd65
+    - db171d7102df0e16fb9b8064d138fa42fc8d886f
+    - 6c5a05ebf5f6ac4de963ca4ff722a40e087b74b9
+    edits: []
+sources:
+- label: A Project Overview as the landing page, led by what needs the person and what is happening now
+  url: item:FTR-048
+- label: FTR-038 change
+  url: commit:6c5a05ebf5f6ac4de963ca4ff722a40e087b74b9
+by: Claude
+origin: conversation
+at: 2026-11-17T13:37:05.885459911Z
+rev: 6c5a05ebf5f6ac4de963ca4ff722a40e087b74b9

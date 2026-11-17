@@ -1,0 +1,15 @@
+id: 20261117T180529Z-manual-test-2
+kind: manual-test
+subject:
+  item: DEF-026
+  requirement: R-10
+  test: "manual: SECURITY.md, the-monitor.md and cli.md describe the refusal, --allow-remote-writes, KANBANR_ALLOW_REMOTE_WRITES and KANBANR_ALLOWED_ORIGINS"
+fields:
+  state: retired
+  note: Not judged before its release shipped; retired by the person's decision at the v0.8.0 sitting (17 Nov 2026). It stays not proven.
+sources:
+- label: "the person in conversation, 17 Nov 2026: retire the manual checks left unjudged on shipped releases"
+by: Claude
+origin: conversation
+at: 2026-11-17T18:05:29.783032994Z
+batch: retire-shipped-2026-11-17

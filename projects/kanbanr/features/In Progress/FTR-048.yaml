@@ -145,7 +145,8 @@ definition:
       checked_rev: 868c1d7
     - name: web::check_overview_milestones_are_named
       kind: unit
-      state: planned
+      state: green
+      checked_rev: c1ff3c9
   - id: R-6
     kind: functional
     text: "THE SYSTEM SHALL count what the board holds: items by kind as recorded (no kind mapped onto another) with untyped apart, requirements by EARS kind and pattern with ISO 25010 tags, tests by state and kind, requirement coverage and stale evidence, cycle time and rework, defects and escapes, ADRs by status, design and component docs, retros, release notes, lessons and releases, by the same rules as the project report"
@@ -493,4 +494,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.127420259Z
-updated_at: 2026-11-17T19:47:36.213076916Z
+updated_at: 2026-11-17T19:47:37.763443869Z

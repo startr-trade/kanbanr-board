@@ -80,7 +80,8 @@ definition:
     tests:
     - name: web::check_board_start_lane_groups_follow_their_rules
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 3c8951a
     - name: web::check_board_waiting_on_you_agrees_with_the_card_hint
       kind: unit
       state: planned
@@ -437,4 +438,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T09:14:00.805732546Z
+updated_at: 2026-11-17T09:14:10.581750611Z

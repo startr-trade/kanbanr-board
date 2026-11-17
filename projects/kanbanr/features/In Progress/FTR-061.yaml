@@ -130,7 +130,8 @@ definition:
       checked_rev: f6621d31253e6e3338296e1b702f49575d61de8d
     - name: web::check_plan_flow_shows_running_ready_blocked_and_the_forecast
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 1ed6270
     - name: "manual: the Plan page's Flow panel reads as what can run now, what holds the rest, and how long the work takes with more agents"
       state: planned
   - id: R-7
@@ -313,4 +314,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.298515794Z
-updated_at: 2026-11-17T06:21:30.304864018Z
+updated_at: 2026-11-17T06:21:31.13851076Z

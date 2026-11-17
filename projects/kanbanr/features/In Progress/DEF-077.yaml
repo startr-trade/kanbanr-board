@@ -31,8 +31,8 @@ todo_lists:
     changed_at: 2026-11-16T22:27:25.740351196Z
   - key: T4
     text: "T4: api/crates/kanbanr-cli/src/main.rs print_release_stages: append (implied) checks to REQUIRES. Test local_mode::release_stages_show_the_implied_items_merged (R-4). Regenerate docs/guide/reference/openapi.json. Depends…"
-    state: InProgress
-    changed_at: 2026-11-17T01:35:05.923350713Z
+    state: Completed
+    changed_at: 2026-11-17T01:41:30.052155374Z
   - key: T5
     text: "T5: web/src/types.ts (implied?: string[] on the stage view, implied?: boolean on the plan condition); web/src/releaseAction.ts: the missing-condition text ${c.check}${c.implied ? \" (implied)\" : \"\"}: ${c.detail} (both miss…"
     state: NotStarted
@@ -196,4 +196,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:37:30.711200742Z
-updated_at: 2026-11-17T01:41:29.47011938Z
+updated_at: 2026-11-17T01:41:30.052155374Z

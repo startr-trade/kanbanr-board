@@ -1,0 +1,27 @@
+id: 20261117T134504Z-text-check
+kind: text-check
+subject:
+  item: DEF-104
+  target: doc:design/process-as-configuration.md
+fields:
+  outcome: confirmed
+  why: Re-read after a later edit to its docs_updated rule (DEF-105); the section 8 bullet on NextStage.delegated is unchanged and matches readiness.rs
+  covers:
+    text_changed_at: 2026-11-17T19:02:04+05:30
+    text_hash: a93dfd9e8b337695
+    commits:
+    - 1a65fe4402e898223c06b625abb9c687410dfcad
+    - 7cc0a91bff708ed1079f7f8b248af367e4a9bd8f
+    - 68cec39ec016c3f03f8573aff881332105437a37
+    edits:
+    - 007ac34d375ef58a1038dff3bb71046dfc12c40f
+    - bb3ffc3fd21d57cfba9f41a4a85d90a5b50e7c6c
+sources:
+- label: "Process is configuration: declarable guardrails on workflow transitions"
+  url: doc:design/process-as-configuration.md
+- label: DEF-104 change
+  url: commit:68cec39ec016c3f03f8573aff881332105437a37
+by: Claude
+origin: conversation
+at: 2026-11-17T13:45:04.377081576Z
+rev: 68cec39ec016c3f03f8573aff881332105437a37

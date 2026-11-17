@@ -31,7 +31,8 @@ todo_lists:
     changed_at: 2026-11-17T02:08:14.002074986Z
   - key: T4
     text: "T4: prepared.rs still_waiting: the two stale rules. Tests prepared::tests::a_gate_result_from_before_the_cut_reads_as_stale, prepared::tests::a_gate_result_for_a_commit_the_branch_moved_past_reads_as_stale (R-3). Depends…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T02:14:01.016715836Z
   - key: T5
     text: "T5: api/crates/kanbanr-cli/src/main.rs run_prepare: print warning on stderr. Test local_mode::prepare_gate_warns_when_no_stage_asks_for_it (R-1). Depends on T2 and FTR-055's T1 (same match arm). [haiku] Wave 2 (S3, merge…"
     state: NotStarted
@@ -204,4 +205,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T16:44:02.338686391Z
-updated_at: 2026-11-17T02:14:00.705039848Z
+updated_at: 2026-11-17T02:14:01.016715836Z

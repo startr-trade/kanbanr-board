@@ -1,0 +1,27 @@
+id: 20261117T134930Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:FTR-028
+fields:
+  outcome: confirmed
+  why: FTR-028 says the person-only routes (mode, grant, reviews) refuse conversation and no delegation can name them; FTR-006's AcceptSystemBaseline is added to decisions::is_person_only and refused to Claude in every mode, extending FTR-028's rule rather than contradicting it
+  covers:
+    text_changed_at: 2026-11-15T18:52:09+05:30
+    text_hash: 5759a1e8daac9ef7
+    commits:
+    - 92a23082cc902950712d885d3c92f4a8f0dbdc40
+    - af095d62cfc2c3657c10c119798d8c0b4762d357
+    - c250d7210b113e2025063805114a8c5c99eeee8f
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits: []
+sources:
+- label: Decisions in one place, by the project's choice, with delegation
+  url: item:FTR-028
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-17T13:49:30.23740373Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

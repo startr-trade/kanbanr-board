@@ -1,0 +1,26 @@
+id: 20261117T092556Z-text-check
+kind: text-check
+subject:
+  item: FTR-061
+  target: item:DEF-081
+fields:
+  outcome: confirmed
+  why: names a file FTR-061 changed (store.rs, sprints.rs, dispatch.rs, batch.rs, main.rs, PlanPage.tsx, the watcher) but states nothing about the plan, the task log or sprint lanes that the merged code contradicts
+  covers:
+    text_changed_at: 2026-11-17T14:20:29+05:30
+    commits:
+    - 507bf91f3113453b3841746d4cd01b0e0cce51a7
+    - dba04c3818b6c33ff210663bdbb259d7c270834f
+    - 045916919fe7b784e792e31223cec146564441ea
+    - 1ed6270d7c35ee1dc39af3d71c27d3942b8a0ce1
+    - 893f230548120d7336f828491804b1f7d0254d07
+    edits: []
+sources:
+- label: Every monitor page fetches the whole 4 MB board two or three times, uncompressed and uncached
+  url: item:DEF-081
+- label: FTR-061 change
+  url: commit:893f230548120d7336f828491804b1f7d0254d07
+by: Claude
+origin: conversation
+at: 2026-11-17T09:25:56.347926218Z
+rev: 893f230548120d7336f828491804b1f7d0254d07

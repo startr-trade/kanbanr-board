@@ -72,7 +72,7 @@ definition:
     - name: forecast::tests::unestimated_tasks_and_untasked_items_are_named_not_invented
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: bb86eb4
   - id: R-2
     kind: functional
     text: WHEN a forecast is asked for a number of lanes and build slots, THE SYSTEM SHALL give the hours from now until the last task finishes under a deterministic schedule that starts critical-path tasks first, never starts two tasks with overlapping written files together, and runs no more tasks at once than the build slots can serve
@@ -307,4 +307,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.298515794Z
-updated_at: 2026-11-17T03:44:39.076040527Z
+updated_at: 2026-11-17T03:44:39.862318371Z

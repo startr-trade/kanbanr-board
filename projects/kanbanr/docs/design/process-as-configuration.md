@@ -311,7 +311,10 @@ shorter route is data in the process (`paths:`, described in
   `design-review`, `docs`, `docs-folded`, `links`) not asked of the kind; `method::strip_gate`
   removes them from a copy of the gate that is judged, in the move check, in `next_gates` and in
   doctor's current-stage check alike; doctor takes that copy from `ProjectConfig::gate_for_kind`
-  ([DEF-069](/p/kanbanr/feature/DEF-069)). Approvals and sign-offs the entered stage names, and the
+  ([DEF-069](/p/kanbanr/feature/DEF-069)). doctor's docs-declared check
+  (`doctor::scan_declared_docs`) reads the same copy, by the item's kind, both for the stage it is
+  at and for the next one it counts under "Later stages will ask", so an item whose path leaves
+  `docs` out is never told it names no docs ([DEF-070](/p/kanbanr/feature/DEF-070)). Approvals and sign-offs the entered stage names, and the
   TOGAF release sign-off, stay.
 - **Surfacing.** `check`, the readiness endpoint and the review queue use the same rule, so a chore
   at Vision is told that Implementation is next and what it needs. The working agreement and the

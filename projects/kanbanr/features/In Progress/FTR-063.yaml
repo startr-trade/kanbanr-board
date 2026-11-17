@@ -67,7 +67,7 @@ definition:
     - name: walkthrough::runbook::tests::a_press_list_that_leaves_its_page_is_refused
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: 82ae161
   - id: R-3
     kind: functional
     text: WHEN a step's presses run, THE SYSTEM SHALL open the page once and click each named button in turn on that same page, waiting for the page to settle between presses, so that a confirmation armed by the first press is pressed by the second
@@ -201,4 +201,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:35:13.414617925Z
-updated_at: 2026-11-17T01:43:18.730780364Z
+updated_at: 2026-11-17T01:54:32.396744354Z

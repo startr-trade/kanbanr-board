@@ -169,7 +169,8 @@ definition:
       checked_rev: 09a5c61
     - name: web::check_board_card_draws_tasks_and_the_next_stage_checks
       kind: unit
-      state: planned
+      state: green
+      checked_rev: e9459834d0e6333667b0cee4aa97cb16d6fec8fd
     - name: web::check_stepper_takes_its_words
       kind: unit
       state: green
@@ -451,4 +452,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T09:27:49.892809355Z
+updated_at: 2026-11-17T09:27:50.645233924Z

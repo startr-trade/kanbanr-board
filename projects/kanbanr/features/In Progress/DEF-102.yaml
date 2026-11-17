@@ -93,8 +93,8 @@ definition:
     tests:
     - name: coderepo::tests::a_read_never_rewrites_the_index
       kind: unit
-      state: red
-      checked_rev: 981eec4faea4
+      state: green
+      checked_rev: 192ab1a
   - id: R-4
     kind: functional
     text: WHILE another kanbanr process holds the board's write lock, THE SYSTEM SHALL wait for it at most the lock wait (120 s unless KANBANR_LOCK_WAIT_SECS says otherwise), and IF the wait runs out THEN THE SYSTEM SHALL change nothing and name the holding process, its operation and since when it has held the lock
@@ -282,4 +282,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T23:19:40.449979573Z
-updated_at: 2026-11-17T11:00:12.687748067Z
+updated_at: 2026-11-17T11:07:16.431210855Z

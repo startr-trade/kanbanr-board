@@ -88,7 +88,7 @@ definition:
     - name: evidence::tests::a_green_at_a_revision_that_lacks_the_test_is_misattributed
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: 945fa33
   - id: R-4
     kind: functional
     text: WHEN a tracked test is `planned` or `red`, THE SYSTEM SHALL list it as never run or failing, saying whether it is defined at HEAD, and SHALL count the requirements of finished items that no green test proves
@@ -248,4 +248,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243177075Z
-updated_at: 2026-11-17T03:05:15.377307463Z
+updated_at: 2026-11-17T03:05:15.909977095Z

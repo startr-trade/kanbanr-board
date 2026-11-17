@@ -70,7 +70,7 @@ definition:
     tests:
     - name: reviewgroups::tests::waiting_decisions_are_grouped_by_the_decision_they_need
       kind: unit
-      state: green
+      state: red
       checked_rev: 981eec4faea4
     - name: review_groups::the_summary_counts_each_group_and_hides_the_empty_ones
       kind: integration
@@ -303,4 +303,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T15:14:07.757743325Z
-updated_at: 2026-11-17T00:32:31.213790905Z
+updated_at: 2026-11-17T00:38:21.122058699Z

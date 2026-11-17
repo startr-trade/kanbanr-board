@@ -116,6 +116,12 @@ definition:
       kind: unit
       state: green
       checked_rev: 421229e
+    - name: releases::tests::a_patch_links_its_parent_notes_from_the_template_its_own_notes_came_from
+      kind: unit
+      state: planned
+    - name: releases::tests::a_pre_move_patch_draft_is_redrafted_when_stale
+      kind: unit
+      state: planned
   - id: R-4
     kind: functional
     text: THE SYSTEM SHALL continue to find a shipped release's notes and changelog section at the path recorded for it, whatever the notes setting says now
@@ -132,6 +138,9 @@ definition:
       kind: integration
       state: green
       checked_rev: 8d9c312
+    - name: releases::tests::missing_notes_name_every_path_tried
+      kind: unit
+      state: planned
   - id: R-5
     kind: functional
     text: WHERE the repository holds docs/system, THE SYSTEM SHALL lint its markdown and diagrams as it does the guide's, and SHALL keep it out of the published book until a chapter lists it
@@ -239,4 +248,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243298163Z
-updated_at: 2026-11-17T07:44:17.593177584Z
+updated_at: 2026-11-17T13:04:36.308451174Z

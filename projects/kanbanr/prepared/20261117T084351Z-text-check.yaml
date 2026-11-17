@@ -1,0 +1,26 @@
+id: 20261117T084351Z-text-check
+kind: text-check
+subject:
+  item: DEF-077
+  target: doc:design/data-flow.md
+fields:
+  outcome: confirmed
+  why: "folded DEF-077 under the DEF-019 hold: compared with store.rs gated_move_on and gitmodel::integrates_into_release as merged"
+  covers:
+    text_changed_at: 2026-11-17T14:10:10+05:30
+    commits:
+    - b97bdccd6b74341fbd92b03bed2f3bd9654fa0fc
+    - 57ee30d8cbfdc18a076f17d71243f06e07c8af39
+    edits:
+    - 28feb974a17879c16bba05ce4335bc080ca1a8fd
+    - 81ce0e427a4668ae959d26b689298c4148cfe350
+    - 344fa138861768d137cecd9236feb5378a405dc6
+sources:
+- label: Data flow
+  url: doc:design/data-flow.md
+- label: DEF-077 change
+  url: commit:57ee30d8cbfdc18a076f17d71243f06e07c8af39
+by: Claude
+origin: conversation
+at: 2026-11-17T08:43:51.882166346Z
+rev: 57ee30d8cbfdc18a076f17d71243f06e07c8af39

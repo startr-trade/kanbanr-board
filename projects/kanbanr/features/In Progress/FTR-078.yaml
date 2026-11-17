@@ -84,7 +84,8 @@ definition:
       checked_rev: 3c8951a
     - name: web::check_board_waiting_on_you_agrees_with_the_card_hint
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 3c8951a
   - id: R-3
     kind: functional
     text: WHEN a lane is a displayed status that is neither the first non-terminal one nor terminal, THE SYSTEM SHALL show its groups in the order Waiting on you, Ready to move, An agent is on it now, Blocked or stalled, Building, and SHALL put each item in the first group in that order whose rule it meets
@@ -438,4 +439,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T09:14:10.581750611Z
+updated_at: 2026-11-17T09:14:20.694346195Z

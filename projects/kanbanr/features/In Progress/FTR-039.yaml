@@ -68,7 +68,8 @@ definition:
       checked_rev: c6933f0
     - name: local_mode::feature_define_refuses_a_second_manual_test
       kind: integration
-      state: planned
+      state: green
+      checked_rev: "27406e3"
   - id: R-2
     kind: functional
     text: "IF a definition write adds or renames a manual test whose name does not begin with 'manual:', names something a run can observe, or names nothing a person judges, THEN THE SYSTEM SHALL refuse the write, naming the word it found and the kind of test to use instead, with no flag that lets the write through (the person's choice, 16 Nov 2026: the vocabularies are constants in the code, and a misjudged wording is reworded)"
@@ -236,4 +237,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T17:43:08.799193711Z
-updated_at: 2026-11-17T00:30:20.404945186Z
+updated_at: 2026-11-17T00:55:22.775049778Z

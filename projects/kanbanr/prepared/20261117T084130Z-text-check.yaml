@@ -1,0 +1,23 @@
+id: 20261117T084130Z-text-check
+kind: text-check
+subject:
+  item: DEF-077
+  target: item:DEF-067
+fields:
+  outcome: confirmed
+  why: names a file DEF-077 changed (releases.rs, releasegates.rs, store.rs, gitmodel.rs, main.rs or releaseAction.ts) but states nothing about items_merged, merged_fix's text, the implied checks or the cut-wait reason; compared with the merged code
+  covers:
+    text_changed_at: 2026-11-17T02:54:40+05:30
+    commits:
+    - b97bdccd6b74341fbd92b03bed2f3bd9654fa0fc
+    - 57ee30d8cbfdc18a076f17d71243f06e07c8af39
+    edits: []
+sources:
+- label: Setup can't commit its marker in a repository that already has a commit
+  url: item:DEF-067
+- label: DEF-077 change
+  url: commit:57ee30d8cbfdc18a076f17d71243f06e07c8af39
+by: Claude
+origin: conversation
+at: 2026-11-17T08:41:30.366575843Z
+rev: 57ee30d8cbfdc18a076f17d71243f06e07c8af39

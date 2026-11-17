@@ -1,0 +1,23 @@
+id: 20261117T134315Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:FTR-063
+fields:
+  outcome: confirmed
+  why: FTR-063 writes docs/guide/project/walkthrough.md and says the guide lives under docs/guide by build time; that path exists on the line after MNT-002.
+  covers:
+    text_changed_at: 2026-11-17T07:04:13+05:30
+    text_hash: 989c61e02cf1661b
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    edits: []
+sources:
+- label: A walkthrough step can press twice on one page
+  url: item:FTR-063
+- label: MNT-002 change
+  url: commit:1f4623df3ca76892962e59da6137b48878065b8e
+by: Claude
+origin: conversation
+at: 2026-11-17T13:43:15.265994611Z
+rev: 1f4623df3ca76892962e59da6137b48878065b8e

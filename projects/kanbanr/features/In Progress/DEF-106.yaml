@@ -31,7 +31,8 @@ todo_lists:
     changed_at: 2026-11-17T10:41:13.275705013Z
   - key: T4
     text: "T4 Core: drift of every docs-folded item from one shared context — Files: `api/crates/kanbanr-core/src/docdrift.rs` (`DriftCtx`, `drift_ctx`, `items_changes`, `linked_in`, `changed_at_in`, `target_versions_in`, `flags_for_item_in`; `linked` and `flags_for_item` delegate; `#[cfg(test)] flags_for_item_unshared` keeps today's body as the reference), `review.rs` (`split_settled_in`; `pending` and `entry` in two passes), `prepared.rs` (`settlements_in`; `settlements` delegates). Tests (red first): `docdrift::tests::shared_context_gives_the_flags_of_flags_for_item` (R-6), `docdrift::tests::one_code_log_attributes_changes_as_per_item_logs` (R-6), `review::tests::the_queue_walks_board_history_once_for_every_docs_folded_item` (R-5). Rerun `docdrift::tests::*`, `review::tests::*` and `review::perf` (release, `--ignored`, before and after). Depends on T1 (`prepared.rs`) and T2. [sonnet] 4 agent-hours."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T10:58:29.289206518Z
   - key: T5
     text: "T5 Core: one queue per revision, shared; the outline — Files: `api/crates/kanbanr-core/src/decisions.rs` (`DecisionsParts`, `view_parts`, `view` = parts + `waiting`, `waiting` through `queue_shared`, `grant_provenance` over `path_history`), `reviewgroups.rs` (`ReviewRev`, `shared`, `SHARED_SLOTS = 4`, `queue_shared`, `Board::load` over `view_parts`, `summary`/`slice` over `shared`, `GroupOutline`, `outline`; a `#[cfg(test)]` switch that bypasses `shared` and `path_history` for the parity test). Tests (red first): `reviewgroups::tests::one_revision_computes_the_queue_once` (R-5), `reviewgroups::tests::a_board_or_code_change_computes_it_again` (R-5), `reviewgroups::tests::the_outline_names_every_group_the_config_can_have` (R-1), `reviewgroups::tests::summary_slices_and_queue_match_the_unshared_answers` (R-6), `decisions::tests::grant_provenance_from_shared_history_matches_file_history` (R-6). Rerun `decisions::tests::*`, `attention::tests::*`, `reviewgroups::tests::*`. Depends on T2, T3, T4. [sonnet] 3.5 agent-hours."
     state: NotStarted
@@ -371,4 +372,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T09:14:10.91457062Z
-updated_at: 2026-11-17T10:51:47.628910448Z
+updated_at: 2026-11-17T10:58:29.289206518Z

@@ -1,0 +1,24 @@
+id: 20261117T091847Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: "names a file DEF-081 changed (dispatch.rs, store.rs, server lib.rs/routes.rs/watcher.rs, api.ts, the pages) or the memo/useQuery, and what it says matches the merged code: core read routes memoised per board revision, useQuery with urls/TAGS, the compact /index"
+  covers:
+    text_changed_at: 2026-11-17T07:00:03+05:30
+    commits:
+    - 21fdc54a596eae211d7b45f5e5965580ac7b4eb9
+    - d5728e17849301803bcf7538fe7346fedae8e381
+    - f811b5805e71737d524e76adec8645b69cb6aa2a
+    edits: []
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: DEF-081 change
+  url: commit:f811b5805e71737d524e76adec8645b69cb6aa2a
+by: Claude
+origin: conversation
+at: 2026-11-17T09:18:47.957578505Z
+rev: f811b5805e71737d524e76adec8645b69cb6aa2a

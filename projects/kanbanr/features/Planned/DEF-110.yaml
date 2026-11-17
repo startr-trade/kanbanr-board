@@ -24,5 +24,38 @@ todo_lists:
     text: T2 Changelog — `CHANGELOG.md` (HOT) Fixed line (DEF-110). Depends on T1. [haiku] 0.25 agent-hour.
     state: NotStarted
   created_at: 2026-11-17T14:21:42.853759927Z
+definition:
+  statement: A conversation-mode hook that reports every declined tagged question of a payload as it reports a lone declined one, even when the same payload approves another, for the person who answers several decisions in one AskUserQuestion, so that Claude is told what was declined and nothing is left looking pending
+  goals:
+  - G-3
+  - G-5
+  zachman:
+    what: "The hook's answer for one payload: a pass line per approved tagged question and a \"did not choose ... nothing is recorded, nothing is pending\" line per declined one"
+    how: passes::listen returns the answered and the declined questions of one payload together (Listened::Answered carries both); run_decisions_heard prints a pass line for each answered and the declined line for each declined, through one shared passes::declined_line
+    where: api/crates/kanbanr-core/src/passes.rs (Listened, listen, declined_line), api/crates/kanbanr-cli/src/main.rs (run_decisions_heard), api/crates/kanbanr-cli/tests/local_mode.rs
+    when: On each PostToolUse of AskUserQuestion in a conversation-mode project
+    who: The person answering; Claude, who is told what was and was not decided
+    why: FTR-035 Q2 made each tagged question its own decision, a declined one reported too; the 17 Nov 2026 docs fold found a declined question dropped when another is approved
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN one AskUserQuestion payload holds tagged questions the person approved and others they did not, THE SYSTEM SHALL make a pass for each approved question and report each declined question with the line it prints when a declined question comes alone, so that no decision of the payload is dropped
+    tests:
+    - name: passes::tests::a_payload_that_approves_one_and_declines_one_gives_both
+      kind: unit
+      state: planned
+    - name: decisions_heard_reports_a_declined_question_beside_an_approved_one
+      kind: integration
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a payload holds only declined questions or only approved ones, THE SYSTEM SHALL answer exactly as before
+    tests:
+    - name: passes::tests::an_approving_answer_makes_a_matching_one_time_pass
+      kind: unit
+      state: planned
+    - name: decisions_heard_makes_a_pass_and_the_verdict_uses_it_once
+      kind: integration
+      state: planned
 created_at: 2026-11-17T13:23:56.444782256Z
-updated_at: 2026-11-17T14:21:42.853783411Z
+updated_at: 2026-11-17T14:21:54.134267017Z

@@ -1,0 +1,23 @@
+id: 20261117T091409Z-text-check
+kind: text-check
+subject:
+  item: DEF-075
+  target: item:DEF-021
+fields:
+  outcome: confirmed
+  why: DEF-021 describes doctor's current-status warning and next-stage count; DEF-075 keeps both in scan_declared_docs over the shared predicate and adds the warning to next_gates and the move, outside doctor
+  covers:
+    text_changed_at: 2026-11-16T13:53:48+05:30
+    commits:
+    - 0a2096dac41a1159b78602ebecbd1c9674e78128
+    - 1c4da452245f89b1c96b016ac09e0da39a62ef78
+    edits: []
+sources:
+- label: doctor warns about what a stage doesn't ask for yet
+  url: item:DEF-021
+- label: DEF-075 change
+  url: commit:1c4da452245f89b1c96b016ac09e0da39a62ef78
+by: Claude
+origin: conversation
+at: 2026-11-17T09:14:09.878237287Z
+rev: 1c4da452245f89b1c96b016ac09e0da39a62ef78

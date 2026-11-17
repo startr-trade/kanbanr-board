@@ -30,7 +30,7 @@ todo_lists:
     state: Completed
     changed_at: 2026-11-16T22:07:52.290617896Z
   - key: T4
-    text: "T3: scripts/test.sh; ci.yml Test step (taiki-e/install-action with tool: cargo-nextest, shell: bash, run: ../scripts/test.sh); Makefile test and help; api/crates/kanbanr-core/src/evidence.rs parse_results: nextest lines,…"
+    text: "T4: The Python steps print their names: every `python3 -m unittest -q <path>` step in ci.yml (`:466`, `:471`, and `:579`, which T6 moves to deps.yml) and the three in `scripts/ci_local.py` `main()` (`:755`, `:757`, `:759`) become `python3 -m unittest discover -s scripts/tests -p '<file name>' -v` (the person's decision of 16 Nov 2026), so the module is the bare file name and the tracked names, MNT-002's too, are recorded as they stand, none renamed; `WorkflowsAreClassified` stays green. No test of its own (R-1's existing test covers the classification). (nextest and scripts/test.sh moved to MNT-010 and FTR-058.)"
     state: Completed
     changed_at: 2026-11-16T22:08:54.004826367Z
   - key: T5
@@ -266,4 +266,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-17T00:27:11.535529386Z
+updated_at: 2026-11-17T14:00:55.263572933Z

@@ -1,0 +1,24 @@
+id: 20261117T135349Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: adr:ADR-0019
+fields:
+  outcome: confirmed
+  why: "Re-read ADR-0019 after the correction: decision 1 now says conversation is built in FTR-035 and points to ADR-0029, which matches decisions::set_mode accepting conversation and ADR-0029's text; no other FTR-035 sentence in it remains"
+  covers:
+    text_changed_at: 2026-11-17T19:05:36+05:30
+    text_hash: 5b430956753d4204
+    commits:
+    - 73628de691ce83c086ab94b3deb401e77049ccf9
+    edits:
+    - c2ce8c8a343024cdadc2945369a19be40b721c57
+sources:
+- label: Decisions are taken where the project chooses, and Claude decides only under a delegation a person granted
+  url: doc:decisions/0019-decisions-are-taken-where-the-project-ch.md
+- label: FTR-035 change
+  url: commit:73628de691ce83c086ab94b3deb401e77049ccf9
+by: Claude
+origin: conversation
+at: 2026-11-17T13:53:49.156666966Z
+rev: 73628de691ce83c086ab94b3deb401e77049ccf9

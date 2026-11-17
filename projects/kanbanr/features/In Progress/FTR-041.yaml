@@ -89,7 +89,8 @@ definition:
       checked_rev: c9d0cd9
     - name: web::check_releases_first_release_is_open_unless_the_url_names_others
       kind: unit
-      state: planned
+      state: green
+      checked_rev: ef8a810
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL show in each release's accordion header its version, name, state, stage, target, shipped date, finished count, carried-over and superseded chips, a stage stepper with the date and the person of each stage reached, and for an unshipped release its next-step button with its one-line effect, or beside the disabled button why it is disabled
@@ -280,4 +281,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:07:38.862067635Z
-updated_at: 2026-11-17T06:25:33.593042057Z
+updated_at: 2026-11-17T06:25:34.381193329Z

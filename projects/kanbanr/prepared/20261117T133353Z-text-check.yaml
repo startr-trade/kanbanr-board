@@ -1,0 +1,27 @@
+id: 20261117T133353Z-text-check
+kind: text-check
+subject:
+  item: DEF-106
+  target: doc:design/data-flow.md
+fields:
+  outcome: confirmed
+  why: Checked the Review-groups and monitor-read sections (fingerprint with 30 s recheck, ended-delegation count in the stamp, SHARED_SLOTS 4, ReviewRev, outline route, WorkingState wording) against memo.rs, reviewgroups.rs, dispatch.rs and ReviewPage.tsx as built.
+  covers:
+    text_changed_at: 2026-11-17T18:59:06+05:30
+    text_hash: 29f10da8b36b5efc
+    commits:
+    - 299a91bc4dca02f103b8495bceb5f09538d6591d
+    - 2ec2a55bb69c89886a4a52bf989ff05e2b3a9842
+    - c162a2ca8fe8d2836a4043959d4114d64ab7cff0
+    edits:
+    - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+    - 5fdae2825327dd6ee27c092fb944919b4c52060e
+sources:
+- label: Data flow
+  url: doc:design/data-flow.md
+- label: DEF-106 change
+  url: commit:c162a2ca8fe8d2836a4043959d4114d64ab7cff0
+by: Claude
+origin: conversation
+at: 2026-11-17T13:33:53.848648393Z
+rev: c162a2ca8fe8d2836a4043959d4114d64ab7cff0

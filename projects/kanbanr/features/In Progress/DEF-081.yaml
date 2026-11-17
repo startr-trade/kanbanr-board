@@ -150,7 +150,8 @@ definition:
       checked_rev: 981eec4faea4
     - name: monitor_reads::the_event_stream_still_sends_changed_and_adds_slices
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 3c45db3
   - id: R-8
     kind: functional
     text: WHEN a slices event arrives, THE monitor SHALL re-read only the cached reads whose slices it names, and two parts of a page asking for one URL SHALL share one request
@@ -345,4 +346,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-17T00:05:58.449139566Z
+updated_at: 2026-11-17T00:05:58.934579651Z

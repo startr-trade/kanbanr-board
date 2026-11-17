@@ -1,0 +1,27 @@
+id: 20261117T092303Z-text-check
+kind: text-check
+subject:
+  item: FTR-060
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: names a file FTR-060 changed (models.rs, store.rs, batch.rs, dispatch.rs, agentscope.rs, scm.rs, coderepo.rs, main.rs, types.ts) but states nothing about task fields, the task graph, task scopes or footprints that the merged code contradicts
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    commits:
+    - d1f08e8ab24bf0c681ee8e111e9d2070fed90073
+    - 517ea292bce53b94fc103ee8564a5805a238f1c8
+    - 4fb53029f3d913cfeeac5068fcea19740ad3a70c
+    - 2f5a22471f4989d70ddf787884fa4cb28ce68477
+    - 45d1467fe6e3ff30f7cbf787c054e687d9681a6d
+    - fbace781a6a8978dac3030239d64396c6922e4e7
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: FTR-060 change
+  url: commit:fbace781a6a8978dac3030239d64396c6922e4e7
+by: Claude
+origin: conversation
+at: 2026-11-17T09:23:03.094652551Z
+rev: fbace781a6a8978dac3030239d64396c6922e4e7

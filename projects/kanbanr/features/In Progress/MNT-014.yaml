@@ -83,7 +83,8 @@ definition:
     tests:
     - name: git::perf::board_read_on_ten_thousand_commits
       kind: integration
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
   approval:
     by: Venkatraman B
     at: 2026-11-17T07:11:30.120039088Z
@@ -167,4 +168,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T06:59:51.99977916Z
-updated_at: 2026-11-17T11:53:02.150147442Z
+updated_at: 2026-11-17T11:56:43.758574061Z

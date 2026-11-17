@@ -1,0 +1,22 @@
+id: 20261117T095305Z-text-check
+kind: text-check
+subject:
+  item: FTR-049
+  target: item:DEF-090
+fields:
+  outcome: confirmed
+  why: names FTR-049 T5 as a later user of guardInFlight in ReviewPage ordering; nothing it states changed
+  covers:
+    text_changed_at: 2026-11-17T04:09:32+05:30
+    commits:
+    - 685e457b1af3dda6efb1c00962123bd8fae1467c
+    edits: []
+sources:
+- label: Rejecting a prepared manual result on the Review page shows no outcome, so the form stays and invites a second click
+  url: item:DEF-090
+- label: FTR-049 change
+  url: commit:685e457b1af3dda6efb1c00962123bd8fae1467c
+by: Claude
+origin: conversation
+at: 2026-11-17T09:53:05.0000288Z
+rev: 685e457b1af3dda6efb1c00962123bd8fae1467c

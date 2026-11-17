@@ -117,7 +117,8 @@ definition:
       checked_rev: 981eec4faea4
     - name: web::check_growth_chart_has_a_table_and_one_axis
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 00e6afb
   - id: R-6
     kind: functional
     text: THE SYSTEM SHALL group the lessons by theme, give each lesson the item or retrospective it was learned from and the items whose specification cites its id as a whole token, count lessons in force by the rule `kanbanr lessons` uses and all lessons by the rule `kanbanr lessons --all` uses, and count the lessons recorded in each release cycle, cumulatively
@@ -323,4 +324,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T06:16:46.6844283Z
-updated_at: 2026-11-17T07:49:01.473245767Z
+updated_at: 2026-11-17T07:49:09.483606706Z

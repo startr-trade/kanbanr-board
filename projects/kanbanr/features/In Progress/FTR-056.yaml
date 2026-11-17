@@ -268,8 +268,8 @@ definition:
       checked_rev: 804b082
   approval:
     by: Claude
-    at: 2026-11-17T13:03:41.257310443Z
-    rev: f3c33b65e687de29
+    at: 2026-11-17T14:19:15.801531852Z
+    rev: 56be44c9c59719af
     parts:
       goals/G-0: ca57efb09b834c03
       goals/G-1: ca544db09b8002e6
@@ -285,6 +285,7 @@ definition:
       requirements/R-2: ca4fc2c48b728f58
       "requirements/R-2/tests/agentscope::tests::commit_verdict_accepts_an_earlier_code_of_the_scoped_item": f34e2311c8e30b5e
       "requirements/R-2/tests/aliases::tests::an_alias_resolves_to_the_item_that_carries_it": fb79b9367a9fb786
+      "requirements/R-2/tests/coderepo::tests::merge_commit_for_finds_a_merge_under_an_earlier_code": 6c56fba91ddc2fdf
       "requirements/R-2/tests/docdrift::tests::item_changes_finds_commits_that_name_an_earlier_code": c73bd8082ade3b87
       "requirements/R-2/tests/local_mode::feature_show_answers_an_old_code_with_the_renamed_item": 86b21f783e4e7306
       "requirements/R-2/tests/local_mode::why_traces_a_commit_trailer_naming_an_old_code": 35b3d85ab38a99b6
@@ -344,6 +345,13 @@ definition:
     by: Claude
     verdict: approved
     rev: f3c33b65e687de29
+    status: In Progress
+    origin: delegated
+    delegation: DLG-001
+  - at: 2026-11-17T14:19:15.801531852Z
+    by: Claude
+    verdict: approved
+    rev: 56be44c9c59719af
     status: In Progress
     origin: delegated
     delegation: DLG-001
@@ -551,4 +559,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T14:22:10.573701353Z
-updated_at: 2026-11-17T14:18:47.309348534Z
+updated_at: 2026-11-17T14:19:15.801531852Z

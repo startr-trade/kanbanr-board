@@ -1,0 +1,23 @@
+id: 20261117T091811Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: item:FTR-042
+fields:
+  outcome: confirmed
+  why: "names a file DEF-081 changed (dispatch.rs, store.rs, server lib.rs/routes.rs/watcher.rs, api.ts, the pages) or the memo/useQuery, and what it says matches the merged code: core read routes memoised per board revision, useQuery with urls/TAGS, the compact /index"
+  covers:
+    text_changed_at: 2026-11-16T13:38:27+05:30
+    commits:
+    - f811b5805e71737d524e76adec8645b69cb6aa2a
+    - c7a8e21e57c8226364b1f0fa9dbe8356565bb1bb
+    edits: []
+sources:
+- label: "The Workflow page shows how the project runs: generated diagrams of the item flow, the sprint cycle, the release pipeline, the git model and the guard rails"
+  url: item:FTR-042
+- label: DEF-081 change
+  url: commit:c7a8e21e57c8226364b1f0fa9dbe8356565bb1bb
+by: Claude
+origin: conversation
+at: 2026-11-17T09:18:11.976810311Z
+rev: c7a8e21e57c8226364b1f0fa9dbe8356565bb1bb

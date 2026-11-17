@@ -121,7 +121,8 @@ definition:
     tests:
     - name: web::check_releases_url_names_the_tab_and_open_releases
       kind: unit
-      state: planned
+      state: green
+      checked_rev: ef8a810
     - name: "walkthrough: the Releases page opens on Current with the release in flight open, Released lists newest first, and a link to one release opens it"
       kind: walkthrough
       state: planned
@@ -283,4 +284,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:07:38.862067635Z
-updated_at: 2026-11-17T06:25:36.197782035Z
+updated_at: 2026-11-17T06:25:37.133308625Z

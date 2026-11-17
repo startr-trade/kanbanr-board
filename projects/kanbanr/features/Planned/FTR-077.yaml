@@ -116,6 +116,23 @@ definition:
     - name: ci::the_release_binary_links_no_database_library
       kind: integration
       state: planned
+  - id: R-10
+    kind: functional
+    text: THE SYSTEM SHALL serve every read route from the index, each route declaring the board slices, code-repository state and clock it is computed from, so that a change to any of them refreshes exactly the answers that depend on it
+    tests:
+    - name: index::tests::every_read_route_declares_its_inputs
+      kind: unit
+      state: planned
+    - name: index::tests::a_change_to_a_slice_refreshes_every_answer_that_reads_it
+      kind: unit
+      state: planned
+  - id: R-11
+    kind: functional
+    text: IF a read route is added without declaring its inputs, THEN THE SYSTEM SHALL fail the build's tests, naming the route
+    tests:
+    - name: index::tests::an_undeclared_read_route_fails_naming_it
+      kind: unit
+      state: planned
   approval:
     by: Venkatraman B
     at: 2026-11-17T07:11:34.811533576Z
@@ -162,4 +179,4 @@ definition:
   - design/data-flow.md
   - design/data-model.md
 created_at: 2026-11-17T06:59:52.792563343Z
-updated_at: 2026-11-17T07:11:34.811533576Z
+updated_at: 2026-11-17T07:22:05.618818115Z

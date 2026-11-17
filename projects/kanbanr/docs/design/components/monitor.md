@@ -2,14 +2,24 @@
 title: The monitor
 items:
 - DEF-081
+- DEF-104
+- DEF-106
+- DEF-109
+- FTR-006
+- FTR-016
 - FTR-045
 - FTR-046
 - FTR-047
 - FTR-048
+- FTR-049
+- FTR-056
 - FTR-076
+- FTR-078
 adrs:
 - ADR-0005
 - ADR-0009
+- ADR-0026
+- ADR-0027
 covers:
 - how
 - where
@@ -39,6 +49,14 @@ document and the contract test.
 | `/projects/{p}/features/{code}` | `Store::load_feature` | one item with its spec; it reads only that item's two files and finds the status through `index.yaml`, or scans the status folders when the index is missing or stale |
 | `/projects/{p}/features?status=&milestone=` | `load_meta`, filtered | items without specs |
 
+Two more reads belong to the pages that follow. `GET /projects/{p}/review/outline`
+(`reviewgroups::outline`, [DEF-106](/p/kanbanr/feature/DEF-106)) answers every decision group the
+process's config can have, in page order, from the config alone (no item loaded; cold under 100 ms).
+`GET /projects/{p}/readiness` gained, per item, `updated_at`, `req_proven`/`req_total` and the task in
+progress (`doing`), and per next stage `checks` (the stage's missing checks counted in five families)
+and `delegated` (the gaps a delegation holds, [DEF-104](/p/kanbanr/feature/DEF-104)); the Board and
+the Needs you count read them.
+
 The compact index (`monitorindex.rs`) is built from `load_meta`, so it reads no specs. An item card
 (`IndexItem`) holds these fields:
 
@@ -46,9 +64,13 @@ The compact index (`monitorindex.rs`) is built from `load_meta`, so it reads no 
   depends_on;
 - the goal ids and requirement ids from its definition;
 - `done`/`total` across its todo-lists;
-- `created_at` to the whole second, which gives the board its newest-first order.
+- `created_at` to the whole second, which gives the board its newest-first order;
+- `entered_on`, the day the item entered its current status ([FTR-078](/p/kanbanr/feature/FTR-078));
+- `aliases`, the item's earlier codes ([FTR-056](/p/kanbanr/feature/FTR-056)).
 
-Empty options and lists are left out. T7 cut the index down to the fields the pages read. It has
+The index also holds `flow`, each displayed lane's moves in and out by day over the last 28 days
+(`monitorindex::lane_flow`, `FLOW_WINDOW_DAYS`; only days on which something moved), which the Board
+counts its own last seven days from. Empty options and lists are left out. T7 cut the index down to the fields the pages read. It has
 no `updated_at`, no ADR title or status, and no goal statement. Each milestone carries its
 `description`, because the milestone pages show it. On this board (414 items, 17 Nov 2026) the
 index is 130.8 KB raw and 23.3 KB gzipped.
@@ -64,8 +86,16 @@ An axum middleware on the `/api` router. It handles GET only and skips the event
   - the board's HEAD, read through `store_for` (the one seam [FTR-040](/p/kanbanr/feature/FTR-040)
     changes);
   - the UTC day;
-  - for `reads_code_repo` routes, the code repository's HEAD and `unix_secs / 30`
-    (`CODE_BUCKET_SECS`).
+  - how many granted delegations have ended (`decisions::ended_granted`), so one that lapses
+    mid-day changes the stamp at once ([DEF-106](/p/kanbanr/feature/DEF-106));
+  - for `reads_code_repo` routes, the code repository's fingerprint (`coderepo::fingerprint`: HEAD,
+    every ref, and the working tree's status with each changed file's size and modification time).
+    `Memo::code_state` keeps a fingerprint for `CODE_RECHECK_SECS` (30) and takes a fresh one after
+    that, with no lock held while it is computed.
+  - There is no time in the stamp. A body stays valid for as long as nothing it was computed from
+    has changed, so a read that takes longer than 30 s is still kept, and an uncommitted edit in the
+    code repository is seen within 30 s. (The old `unix_secs / 30` bucket is gone; a 58 s Review
+    summary was never kept under it.)
 - **ETag.** The ETag is `W/"<fnv1a64 of boot id and the stamp>"`. The random boot id means a
   restarted daemon never matches an old ETag.
 - **Answering a request.** In order:
@@ -127,14 +157,16 @@ A write the monitor makes (`run_write`) bumps the generation and then sends `*`.
 |---|---|
 | Shell (`App.tsx`, `nav.ts`) | the index (`config.cadence` decides the conditional entries) |
 | Link index (`useBoardIndex`) | the index (item codes and requirement ids, milestones, ADR paths, goal ids, docs, codes) |
-| Board | the index (cards, config, sprints), readiness, the chosen sprint's report, activity |
+| Board | the index (cards, config, sprints, flow), readiness, `scopes`, `critical-path`, the chosen sprint's report, activity |
 | Milestones, Milestone | the index, readiness |
 | Charter | the charter, the index (goal counts from `items[].goals`), lessons |
 | Status | `features?status=` |
-| Item | `features/{code}`, the index (known dependencies, `cadence.releases`), and its panels' own reads (scopes, drift, lessons, meta, releases, activity) |
+| Item | `features/{code}`, the index (known dependencies, earlier codes, `cadence.releases`), and its panels' own reads (scopes, drift, lessons, meta, releases, activity, the review queue for its changed views) |
 | Workflow | `config`, and its own reads (diagram, process, gates, sprints, releases, git model, guards) |
-| Docs, Doc | their own reads |
-| Review, Releases | their own group and tab slices, as [FTR-038](/p/kanbanr/feature/FTR-038) and [FTR-041](/p/kanbanr/feature/FTR-041) rebuilt them; the diagram checks, briefs and prepared records still re-read on the project's live tick |
+| Docs, Doc | their own reads; a Doc also asks the daemon for its `katalogr-query` blocks (`docs/views?path=`) |
+| Review | `review/outline`, `review/summary` and its group and row slices, `prepared`, `decisions`, `catalog/baseline` for its own group, each through `useQuery` ([DEF-106](/p/kanbanr/feature/DEF-106)); only `meta` goes through `useAsync` |
+| Releases | its group and tab slices, as [FTR-041](/p/kanbanr/feature/FTR-041) rebuilt them |
+| Plan | its tab summary and row slices, the `planning` decisions (pending, declined) and the index (open sprints and planned releases as targets) |
 | Home, Portfolio | root reads (all projects), on the root `/events` stream through `useLiveTick`: the cache holds only per-project streams and skips root URLs, so no page opens a second per-project `EventSource` |
 
 Every other read goes through `useQuery` with a `urls`/`TAGS` entry (T10, T11); a read of the code
@@ -162,10 +194,16 @@ is the measurement, not a revised budget.
 
 The daemon computes drift in the background, so no page waits for it. `kanbanr-server/src/background.rs`:
 
-- **The worker.** `Background::start(st, runner, repos)` spawns one worker on the daemon's runtime,
-  for the `(project, repo)` pairs it is given: today the project and code repository the daemon was
-  started in (`AppState.code_repo`, from the folder's `.kanbanr` marker). A list of boards
-  ([FTR-040](/p/kanbanr/feature/FTR-040)) gives none. `DriftRunner` is the seam: the daemon's
+- **The worker.** `Background::start(st, runner, repos)` spawns one worker on the daemon's runtime.
+  It warms every project the served boards hold (`served_projects`: each board's project ids, the
+  first board winning a repeated id, a board that cannot list its projects skipped silently), each
+  due at start with no repository ([DEF-109](/p/kanbanr/feature/DEF-109)). `repos` is the folder
+  marker's `(project, repo)` pair (`AppState.code_repo`) and feeds drift only: it sets the code
+  repository on that project's entry when a board holds it, and a marker project no board holds is
+  dropped, so no `warm …: project not found` warning is printed. A repository-less project is
+  re-warmed on its `slices` events too (`poke` ignores only projects not in the map), and the HEAD
+  poll reads only entries with a repository. ([FTR-040](/p/kanbanr/feature/FTR-040) gives the list
+  of boards.) `DriftRunner` is the seam: the daemon's
   `CoreRunner` calls `docdrift::report(store, p, None, None, Some(repo))`, tests pass a fake.
 - **Triggers.** `poke(p)` sets the project's run due 2 s later (`DEBOUNCE_MS`), extended by every
   poke; a `slices` event for the project pokes it (one tagged only `drift` does not, so a pass never
@@ -341,6 +379,176 @@ waiting") and opens `NeedsYouDrawer`, which adds drift from `drift/latest` as a 
 fresh or stale result has flags, and says "Nothing needs you right now." when empty. Every empty
 state offers an "Ask Claude to…" sentence.
 
+### Needs you in delegated mode ([DEF-104](/p/kanbanr/feature/DEF-104))
+
+In delegated mode a sign-off or approval a granted, unexpired delegation covers is Claude's, not the
+person's. One rule, `decisions::holder`, decides it for `decisions::waiting`, the card, the queue and
+the session-start summary (mode `Delegated`, a grant in force, no open override on a ratify). Core
+adds `NextStage.delegated` (`DelegatedGap`: the check, the sign-off's name, the delegation and its
+end), subtracts the held gaps from `for_you`, and gives `ReviewEntry.held`/`claudes`,
+`ReviewRow.held_by`/`held_until`, `GroupCount.held` and `Attention.delegated` (in force, `decided`
+with `decided_total`, `holds`, `ending`). `TAGS.readiness` gained `decisions`. A delegation granted
+outside kanbanr counts as Claude holding the decision, as `waiting` has always treated it.
+
+- **The card.** `cardText.ts` `nextStageHint(n, now)` says "waiting on you" only for the person's
+  gaps, and `delegatedHints` adds one line per delegation: "design review: Claude, under DLG-001",
+  linked to the delegation (`to.delegation`). A gap whose delegation ended since the read
+  (`liveDelegated`) is the person's again at once. `FeatureCard` became a stretched-link `<article>`
+  (`.card-link::after`) so the delegation can be its own link.
+- **Needs you** (`needsYouState.ts` `needsYouParts`, drawn by `DelegatedParts.tsx`, shared by the
+  drawer and the Overview). Without a delegation in force it is the four sections as before. With
+  one it reads in three parts, then Health and Records, uncounted: Yours (the badge counts only
+  these, with an ending line first), "Claude decided, since you last looked" (`decidedParts`; ten
+  shown, `DECIDED_SHOWN`, then the earlier ones), and "Claude holds" (`heldWords`: "DLG-001: 4 design
+  reviews, 2 approvals · until 4 Dec"). When Yours is empty it says "Nothing needs you — Claude is
+  working under DLG-001". `endingWords` lists a delegation that ends within 72 hours
+  (`ENDING_SOON_HOURS`), was revoked, or ended in the last 72 hours, and how many decisions return.
+  "Since you last looked" is the browser's `localStorage` key `seenKey(project)`
+  (`kanbanr-needs-you-seen:<project>`), written after `SEEN_AFTER_MS` (10 s) on the page.
+- **The Review page.** A group of only what Claude holds stays listed with count 0 and
+  " · N Claude's" on its tab (`groupTabs`); a held row is shown last, not counted, and still
+  selectable. `DecisionsHere` lists "Holds now: 4 design reviews, 2 approvals" per granted
+  delegation (parsed from `Waiting.what`; a typed verdict field is a later follow-up).
+- **The kit.** `Step.word` lets the stepper say "Claude holds" for a step whose open gaps are all
+  held ([FTR-078](/p/kanbanr/feature/FTR-078)'s Board card uses it).
+- **Checks.** `web::check_card_shows_delegated_gaps_as_claudes`,
+  `web::check_needs_you_leaves_out_delegated_gaps`,
+  `web::check_needs_you_in_delegated_mode_reads_yours_decided_held`,
+  `web::check_needs_you_warns_when_a_delegation_ends_soon`, and
+  `local_mode::session_start_counts_only_the_persons_decisions`.
+
+## The Board ([FTR-078](/p/kanbanr/feature/FTR-078))
+
+The Board, `/p/{p}/board`, groups each lane by what its items need next and has no pager. It reads
+the index (with `flow` and each item's `entered_on`), `readiness`, `scopes` and `critical-path`; no
+route was added. Scopes and the critical path only add a card fact, so a failure of either leaves the
+fact out.
+
+**The model** (`web/src/boardModel.ts`, pure, imported by the page, its components and
+`scripts/check-board.mjs`; every rule and constant of the Board lives here).
+
+- **Lanes.** `laneKinds(config)`: a terminal displayed status is `finished`, the first other
+  displayed status is `start`, the rest are `active`.
+- **Groups.** `groupOf` puts each item in the first group whose rule it meets. Start lane: Waiting on
+  you, Ready to start, Needs definition or design, Waiting on another item. Active lane: Waiting on
+  you, Ready to move, An agent is on it now, Blocked or stalled (blocked, or no change in
+  `IDLE_DAYS` = 7), Building. "Waiting on you" is `nextStageHint(...).kind === "waiting"`, so the
+  group and the card hint cannot disagree. While readiness loads there is no Ready group. The
+  finished lane has one group: the window `finishedWindow` picks (the chosen sprint, else the active
+  sprint, else the release in progress, else the last 14 days), with the rest in one line linked to
+  the Releases page, or to Items where there are no releases.
+- **Order.** `closeness`: fewest checks missing, fewest open tasks, longest in the stage, then code;
+  `newest` and `priority` replace it for every group.
+- **The lane header.** `flowCounts` counts the last seven days (today and six before, UTC) from
+  `flow`; `flowText` says "Last 7 days: 12 in · 8 out · oldest 23 days (FTR-012)". `laneInsight`
+  gives at most one line, the first rule that holds: idle (at least `IDLE_MIN` 3 and 10% of the lane
+  with no change in seven days), WIP (the lane holds 2× what the last closed sprint finished),
+  filling (in ≥ 5 and ≥ 2× out), ready (3 or more), and on the finished lane the pace line.
+- **The card.** `cardFact` gives at most one fact, in order: on the critical path, waiting on a named
+  open item, an agent on it (with its task), longer in its stage than the lane's usual (at least
+  7 days and 2× the median), changed since you last looked, requirements proven of total. The card
+  also says "Next: X · N checks left" in words by family, names the milestone (name only, 60
+  characters at most), and explains every badge.
+
+**The page** (`BoardPage.tsx`, `pages/board/` `LaneHeader`, `LaneBar`, `LaneGroups`, `BoardCard`,
+`BoardRow`, `board.css`). Each group is a heading holding a disclosure button; Waiting on you, Ready,
+An agent and Blocked are open and drawn as full cards, the others closed and drawn as one-line rows.
+A closed group shows its count and its oldest item, an open one scrolls inside a labelled region. A
+lane's stacked bar (`ProgressBar`) is an image named in words with a legend whose entries filter, and
+a "Show as table" view. Open groups (`open`, `shut`), the bar's filter (`only`) and the order (`sort`,
+`b` prefix) live in the URL (`useOpenRows`, `useUrlState`). When the person last looked is the
+`localStorage` key `kanbanr-board-seen:<project>`, written after 10 s and on `pagehide`, never on the
+board. Every card and row is a link to its item; the Board offers no move, approval or sign-off
+(`web::standalone_is_read_only`). `olderDaemonNotice` says once that a daemon without the fields does
+not report them; the items are still grouped.
+
+**Budgets as measured.** Warm `/readiness` 35.9 ms against 50; `boardLanes` 1 ms against 20; on a
+realistic 450-item fixture the Board renders 937 elements in 5 ms (limit 2,500 elements, 250 ms). A
+board with every item in an attention group draws several thousand elements: the person has the
+open question whether to cap it.
+
+## Review page reads ([DEF-106](/p/kanbanr/feature/DEF-106))
+
+The Review page draws at once and fills in. `ReviewPage.tsx` reads `review/outline` (config only),
+and `reviewTabs(outline, summary)` draws one tab per group the process can have with its count
+pending; when `review/summary` answers, `groupTabs` takes over and hides the groups with nothing
+waiting. Every read of the page goes through `useQuery`, so a URL already in flight is never started
+twice, and the page opens no event stream of its own (only `meta` still uses `useAsync`).
+`useQuery` and `queryState` also return `since`, the start of the read in flight, and
+`WorkingState` (`ui/States.tsx`; model `ui/working.ts`) says "Reading what is waiting…" and, after
+`WORKING_AFTER_MS` (1 s), the elapsed time ("12 s", then "M min N s"), redrawn each second, while the
+last answer stays on screen. A screen reader hears it at 10, 30 and 60 s and each minute after
+(`announcedSeconds`).
+
+In core, the queue is computed once per revision and shared (`reviewgroups::summary_with_holds_shared`,
+a four-slot snapshot keyed by `ReviewRev`: the board's HEAD, a hash of its uncommitted files, the code
+repository's fingerprint, the UTC day and how many delegations have ended); the summary, the groups'
+rows, `/review`, `/attention` and `/overview` use it, and the docs-folded drift flags, settled texts
+and grant provenance come from one shared, rename-aware walk of the board's history
+(`git::PathHistory`; [MNT-014](/p/kanbanr/feature/MNT-014) extends the walk by `H0..HEAD` instead of
+walking again). A board without a code repository keeps no snapshot cache. The cold summary on this
+board went from about 58 s to under the 3 s budget.
+
+## Review groups of the Review page
+
+- **System baseline** ([FTR-006](/p/kanbanr/feature/FTR-006)). The acceptance is its own group, key
+  `system-baseline` (`systemBaselineView.GROUP_KEY`), never a page panel. It is shown only while the
+  baseline awaits its first acceptance or an acceptance is prepared. Its row
+  (`SystemBaselineEvidence.tsx`) reads `GET …/catalog/baseline` (`SystemBaselineReview`: the state,
+  the prepared record) for that row alone, lists each system row with where it stands (pinned, not
+  pinned and kept by its own tool, or no source yet), lets the person edit the prepared note, and
+  accepts it as they saw it (`acceptSystemBaseline(project, by, note, prepared, rev)`; `rev` is the
+  pins' hash the card showed, so a source that changed since is refused). A read-only monitor shows
+  the command `kanbanr catalog baseline accept` in place of the button (`cardFor`). The Catalog page
+  draws a chip per row (`catalogChip`: pinned, changed since a date, not pinned, awaiting); a
+  design-review entry says "Changes the system baseline: …" (`entryRowsLine`), and the Item page's
+  "Views changed" chips link each changed row on the Catalog (`viewsChanged`, `catalogRowHref`). Tag
+  `systemBaseline` is `*`. The built-in processes now refuse a new project's first build until the
+  baseline is accepted. Check: `web::system_baseline` (`check-system-baseline.mjs`).
+- **Recode** ([FTR-056](/p/kanbanr/feature/FTR-056)). The group `recode` is the prepared bulk
+  recode. Its row (`RecodeEvidence.tsx`) parses the printed plan the prepared record holds
+  (`fields.plan`, the text `kanbanr feature recode` prints) into a from → to table with the rename
+  count in its heading, scrolling within the row; Confirm is the group's.
+
+## Renamed items ([FTR-056](/p/kanbanr/feature/FTR-056))
+
+A rename keeps the old code as an alias ([ADR-0027](/p/kanbanr/docs/file/decisions/0027-a-code-names-one-item-for-ever.md)),
+and the compact index carries each item's `aliases`. `web/src/aliases.ts` `currentCode(items, code)`
+(pure; a current code wins over an alias, as the server's `aliases::find` has it) lets
+`FeaturePage` redirect `/p/{p}/feature/<old code>` to the current code with `<Navigate replace>`,
+keeping the hash. Before the index has loaded nothing is redirected and the item page reads as
+before.
+
+## Docs and Releases: system views ([FTR-016](/p/kanbanr/feature/FTR-016))
+
+A doc's fenced `katalogr-query` blocks are drawn from what the daemon asked of katalogr. `DocPage`
+calls `api.getDocViews` once per doc (`docs/views?path=`, a code-repository read of the checkout's
+live position); `Markdown.tsx` pairs each block with the daemon's answer (`docViews.ts`
+`pairBlocks`, `webViewFor`) and draws a figure (`figureElement`: the diagram after `safeSvg`, the
+position line "katalogr view structure · at 0123456 (clean) · exact · view v1-0123…cdef", the source),
+or one plain sentence saying why not (`saidFor`; absent, too old, no view). The page never blanks a
+block and nothing needs katalogr running. `GET /projects/{p}/katalogr` gives the link's own state.
+The Releases page's release body adds a "System views" line (`snapshotLine`): for a saved snapshot
+how many blocks and views, at which commit, in which folder (linked), and every repository it names,
+to check before pushing a public board; for a skipped one the reason. A block has no `stale` flag
+yet, so a lagging one says "not exact" only.
+
+## Planning on the pages ([FTR-049](/p/kanbanr/feature/FTR-049))
+
+The person's planning decisions are recorded from the Plan page and a release's item table; Claude
+carries them out or declines. `POST /projects/{p}/planning` records one (`api.recordPlanning`; the
+origin is stamped by the daemon, never taken from the body; the route is in the write-route table the read-only guard uses), `GET …/planning?state=` lists them, `GET …/planning/{id}/check` assesses one against
+frozen scope, dependencies, capacity and dates, and `POST …/planning/{id}/decline` records Claude's
+decline ([ADR-0026](/p/kanbanr/docs/file/decisions/0026-a-planning-decision-is-the-persons.md)).
+`planning.ts` holds the pure part (the question, the button's words, the request a target or a drop
+makes, pending decisions keyed by lane and by item, `dropRequest`, `nearestRequest`, `nearestLabel`). `PlanningAction` asks
+first (`AskFirst`), drops a press while the call is in flight, and shows "pending: Claude carries it
+out at its next turn". The drag source is an item's table row in an opened Plan row and the drop
+targets are the Plan page's sprint and release rows (not the Timeline bars, which are the kit's);
+targets come from the compact index (open sprints, planned releases with no stage); out-of-sprint
+decisions are listed only per item. A pending decision is a tag `planning`; the watcher maps
+`planning/*` to it. A read-only monitor offers none of it.
+
 ## The Charter page ([FTR-076](/p/kanbanr/feature/FTR-076))
 
 The Charter page reads `/charter` and one derived read, `GET /projects/{p}/charter/progress`
@@ -362,3 +570,4 @@ shared scale; Lessons, a growth chart of cycles and one accordion per theme; Rec
 non-goals, stakeholders and constraints. `GrowthChart` (`ui/growth.ts`, `ui/GrowthChart.tsx`) joined
 the kit, with a "Show as table" view; data marks are `--accent` only. Read budget: the progress read
 4.3 KB gzipped against 24 KB, warm median 5.9 ms against 50 ms.
+

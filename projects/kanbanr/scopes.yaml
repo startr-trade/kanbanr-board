@@ -5582,3 +5582,18 @@
   revoked_at: 2026-11-17T05:22:38.252494083Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-320
+  role: build
+  item: MNT-002
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/MNT-002-lay-out-docs-guide-and-docs-system
+  base: 646209357eeb13bc956d28eb17180b56588129cc
+  issued_by: Venkatraman B
+  issued_at: 2026-11-17T05:23:54.663420621Z
+  expires_at: 2026-11-18T05:23:54.663420621Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/mnt-002
+  claimed_at: 2026-11-17T05:23:54.663420621Z

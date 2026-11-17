@@ -98,7 +98,8 @@ definition:
     tests:
     - name: local_mode::release_stages_show_the_implied_items_merged
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 57ee30d
   - id: R-5
     kind: functional
     text: "WHERE a release check is implied by kanbanr rather than named by the project's stages, THE SYSTEM SHALL label it '(implied)' wherever it is shown: release stages, the promotion plan and the Releases page (the person's choice, 16 Nov 2026: the word the CLI uses, so one word means one thing on every surface)"
@@ -194,4 +195,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:37:30.711200742Z
-updated_at: 2026-11-17T01:35:05.923350713Z
+updated_at: 2026-11-17T01:41:28.732037095Z

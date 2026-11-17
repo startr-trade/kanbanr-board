@@ -33,6 +33,9 @@ todo_lists:
     text: "T4: Skill, docs, changelog: skill/kanbanr/SKILL.md (the release-notes paragraph near the release notes --changelog command, one sentence as above); docs/guide/reference/cli.md (the release notes row: \"a body's own heading…"
     state: Completed
     changed_at: 2026-11-17T00:57:09.673744893Z
+  - key: T5
+    text: "T5: strip_own_heading drops the blank lines after a body's own heading (one blank line between heading and body), exact-text test (coordinator, 17 Nov)"
+    state: NotStarted
   created_at: 2026-11-16T18:29:51.440984474Z
 definition:
   statement: A changelog write that leaves exactly one section per version, for Claude writing a release's changelog section, so that a body that carries its own heading never duplicates the version and an already duplicated changelog is repaired by the same command, never by hand
@@ -142,4 +145,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T12:06:49.117716136Z
-updated_at: 2026-11-17T00:57:09.673744893Z
+updated_at: 2026-11-17T01:15:25.384519642Z

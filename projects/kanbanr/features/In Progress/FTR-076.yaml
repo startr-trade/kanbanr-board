@@ -93,7 +93,8 @@ definition:
     tests:
     - name: web::check_charter_lists_are_tables_with_nothing_dropped
       kind: unit
-      state: planned
+      state: green
+      checked_rev: d40f0f4
   - id: R-4
     kind: functional
     text: WHERE the project works in releases, THE SYSTEM SHALL list every shipped release in the order it shipped, leaving out a release superseded before it shipped, followed by the next planned release marked as not yet shipped and carrying only a date the person set, and SHALL count for each goal and release the items the Items list shows for that goal and release
@@ -329,4 +330,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T06:16:46.6844283Z
-updated_at: 2026-11-17T08:01:09.057941134Z
+updated_at: 2026-11-17T08:01:09.70566356Z

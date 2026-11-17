@@ -1,0 +1,24 @@
+id: 20261117T134127Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:FTR-003
+fields:
+  outcome: corrected
+  correction: MNT-002
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    text_hash: 21bdfe45c70e12a5
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    edits: []
+sources:
+- label: A shared position, and a view ID
+  url: item:FTR-003
+- label: MNT-002 change
+  url: commit:89fc67cbb9feec4d43e159171f51a8913c22be02
+by: Claude
+origin: conversation
+at: 2026-11-17T13:41:27.596105345Z
+rev: 89fc67cbb9feec4d43e159171f51a8913c22be02

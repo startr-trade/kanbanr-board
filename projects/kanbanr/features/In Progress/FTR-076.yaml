@@ -191,7 +191,8 @@ definition:
     tests:
     - name: monitor_reads::the_charter_page_reads_stay_within_their_byte_budget
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 00e6afb
     - name: view_daemon::the_charter_progress_read_meets_its_budget
       kind: integration
       state: planned
@@ -324,4 +325,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T06:16:46.6844283Z
-updated_at: 2026-11-17T07:49:09.483606706Z
+updated_at: 2026-11-17T07:49:10.109240483Z

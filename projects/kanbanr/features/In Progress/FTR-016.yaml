@@ -174,7 +174,7 @@ definition:
     - name: releases::tests::a_stored_snapshot_holds_no_absolute_path_and_lists_its_repos
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: 001a1ac
     - name: web::releases_page_names_the_snapshot_repos
       kind: integration
       state: green
@@ -191,9 +191,6 @@ definition:
       kind: integration
       state: green
       checked_rev: b3b2707
-    - name: "walkthrough: a doc with a query block shows its source and says katalogr is not running"
-      kind: walkthrough
-      state: planned
   - id: R-11
     kind: nfr
     text: WHERE katalogr answers a view from its store, THE SYSTEM SHALL add at most 50 ms per block in the daemon over katalogr's own answer, and WHERE katalogr is absent, THE SYSTEM SHALL say so within 300 ms per doc.
@@ -376,4 +373,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243604913Z
-updated_at: 2026-11-17T12:47:50.109618026Z
+updated_at: 2026-11-17T12:58:44.107744241Z

@@ -76,7 +76,8 @@ definition:
     tests:
     - name: git::tests::commit_write_gives_up_after_its_wait_and_names_the_lock
       kind: unit
-      state: planned
+      state: green
+      checked_rev: d9310522cbcb58913bac2f70c517e0540c931f23
     - name: git::tests::restore_to_head_puts_back_changed_and_removes_new_files
       kind: unit
       state: planned
@@ -284,4 +285,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T23:19:40.449979573Z
-updated_at: 2026-11-17T11:23:04.395344834Z
+updated_at: 2026-11-17T11:23:05.347768605Z

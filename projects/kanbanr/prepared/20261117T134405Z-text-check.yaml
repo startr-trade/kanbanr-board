@@ -1,0 +1,27 @@
+id: 20261117T134405Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:DEF-049
+fields:
+  outcome: confirmed
+  why: DEF-049 says a cut leaves the release tagged until the tag workflow's result is recorded; FTR-016's snapshot runs in the tagging promotion after tag_release without shipping it, and a later ship appends the notes section, so the tagged-not-shipped rule stands
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    text_hash: a2d101f6d009055a
+    commits:
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    - a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+    - 6b24a0262e5ae5b540afffcb565021685c6ab67c
+    - 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+    edits: []
+sources:
+- label: A release reads as shipped before its tag's workflow has passed
+  url: item:DEF-049
+- label: FTR-016 change
+  url: commit:5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+by: Claude
+origin: conversation
+at: 2026-11-17T13:44:05.523860692Z
+rev: 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c

@@ -1,0 +1,23 @@
+id: 20261117T083820Z-text-check
+kind: text-check
+subject:
+  item: DEF-072
+  target: doc:design/process-as-configuration.md
+fields:
+  outcome: confirmed
+  why: "folded DEF-072 into the docs-folded lapse paragraph of section 7: matches the merged moved_on (shipped code or a named doc lapses; tests-only and unnamed docs do not; rewritten branch lapses)"
+  covers:
+    text_changed_at: 2026-11-17T14:06:49+05:30
+    commits:
+    - 17ccd4887332a05a33d30f473428a79bcee2d2ce
+    edits:
+    - be5310368855d364602c8f798408fce1bf3ebd99
+sources:
+- label: "Process is configuration: declarable guardrails on workflow transitions"
+  url: doc:design/process-as-configuration.md
+- label: DEF-072 change
+  url: commit:17ccd4887332a05a33d30f473428a79bcee2d2ce
+by: Claude
+origin: conversation
+at: 2026-11-17T08:38:20.62327858Z
+rev: 17ccd4887332a05a33d30f473428a79bcee2d2ce

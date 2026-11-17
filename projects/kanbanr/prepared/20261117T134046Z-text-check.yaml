@@ -1,0 +1,28 @@
+id: 20261117T134046Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:DEF-088
+fields:
+  outcome: confirmed
+  why: DEF-088 says MNT-002 M5 later routes set_release_notes through PreparePaths and rebases on it; set_release_notes in releases.rs does take its paths from PreparePaths and MNT-002's T5 is completed after DEF-088's chain position.
+  covers:
+    text_changed_at: 2026-11-17T06:00:10+05:30
+    text_hash: 44efa471b889af03
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    - 7b6354e1fd41abea0d5e7194611e307ded768ec7
+    - 421229ebdcce61b6a9326ac70204f9d0daaed563
+    - 85c805b02ad704b21a056480b0850c0d07519ad3
+    - 43ebf640a84ce813b1a98cb08908fea2a9568777
+    edits: []
+sources:
+- label: release notes --changelog keeps a section's own heading, so the changelog gets the version twice and no command can remove the copy
+  url: item:DEF-088
+- label: MNT-002 change
+  url: commit:43ebf640a84ce813b1a98cb08908fea2a9568777
+by: Claude
+origin: conversation
+at: 2026-11-17T13:40:46.927166872Z
+rev: 43ebf640a84ce813b1a98cb08908fea2a9568777

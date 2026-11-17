@@ -521,6 +521,16 @@ instead, keeping its one batch commit. Every action asks first; the button reads
 "Confirm all N (checks …)" for a batch. The diagram check stays in the browser: an approve or
 ratify row is selectable only once its diagrams have drawn clean.
 
+## How the Overview is read ([FTR-048](/p/kanbanr/feature/FTR-048))
+
+The Overview (`/p/{p}`) reads `GET /projects/{p}/overview`, which embeds the attention lines, and the
+shell's Needs-you badge reads `GET /projects/{p}/attention`; the Items page reads `GET
+/projects/{p}/items` with its filters. Each is computed from `load_meta` (no specs), with coverage and
+flow taken from `report::run` rather than recomputed, memoised per board revision, and warmed by the
+background pass so the first open after a change is served from memory. Drift comes separately from
+`drift/latest`. Nothing on this path writes. See
+[the monitor](/p/kanbanr/docs/file/design/components/monitor.md).
+
 ## How the plan is read ([FTR-061](/p/kanbanr/feature/FTR-061))
 
 `kanbanr plan` and the Plan page's Flow panel read `GET /projects/{p}/plan/flow`, which

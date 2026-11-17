@@ -19,8 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1 Core: the derived read — `api/crates/kanbanr-core/src/charterview.rs` (new), `overview.rs` (`goal_facts` → `pub(crate)`), `lib.rs` (HOT: `pub mod charterview;`). Every type and `charter_progress`, `charter_progress_on`, `cites` as in Public signatures; the Goals, Route, Marks, Series, Wins and Finished rules of Data formats. Tests (red first): `charterview::tests::goal_progress_matches_the_overview_goal_counts` (R-2), `charterview::tests::a_goal_no_item_serves_reads_as_unserved` (R-2), `charterview::tests::the_way_travelled_lists_shipped_releases_in_ship_order_and_the_next_one` (R-4), `charterview::tests::an_undated_next_release_carries_no_date` (R-4), `charterview::tests::goal_marks_per_release_count_what_the_items_list_shows` (R-4), `charterview::tests::goal_series_rises_with_each_release_from_todays_evidence` (R-5), `charterview::tests::recent_wins_are_the_latest_finished_items_that_serve_a_goal` (R-7), `charterview::tests::a_fresh_project_has_empty_sections_not_errors` (R-8). Boards under `std::env::temp_dir()` (L-41). Depends on —. [sonnet] 3 agent-hours."
-    state: InProgress
-    changed_at: 2026-11-17T07:07:37.724974591Z
+    state: Completed
+    changed_at: 2026-11-17T07:10:18.530332678Z
   - key: T2
     text: "T2 Core: lessons, themes, cycles, citations — `charterview.rs`: `LessonGrowth`, `Theme`, `Cycle`, `LessonRow`; `cites` with the stated boundary; the Lessons, Themes and Cycles rules; `retro_kind` from `sprints::load` and the milestones. Tests (red first): `charterview::tests::lesson_counts_match_the_lessons_list` (R-6), `charterview::tests::a_citation_is_a_whole_token_never_a_substring` (R-6), `charterview::tests::lessons_fall_into_the_release_cycle_they_were_learned_in` (R-6). Depends on T1. [sonnet] 2 agent-hours."
     state: NotStarted
@@ -314,4 +314,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T06:16:46.6844283Z
-updated_at: 2026-11-17T07:07:38.711898468Z
+updated_at: 2026-11-17T07:10:18.530332678Z

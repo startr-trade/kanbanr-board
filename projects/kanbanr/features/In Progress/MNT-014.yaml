@@ -31,8 +31,8 @@ todo_lists:
     changed_at: 2026-11-17T11:35:16.963374281Z
   - key: T4
     text: "T4 Core: kanbanr check asks drift once per run; whole-read walk counts — `api/crates/kanbanr-core/src/readiness.rs` (`check_board` in two passes over one `docdrift::drift_ctx`, plus a `#[cfg(test)]` switch to the per-item path for the parity test), `api/crates/kanbanr-core/tests/history_walks.rs` (new). Tests (red first): `history_walks::check_walks_board_history_once_for_every_item` (R-1), `history_walks::prepare_text_walks_history_once` (R-1), `history_walks::doctor_walks_board_history_once` (R-1), `history_walks::check_answers_as_before` (R-2). Rerun `readiness::tests::*` and the CLI's check tests (`cargo test -p kanbanr-cli check`). Depends on T2 and DEF-106 T4 (`drift_ctx`, `flags_for_item_in`, `split_settled_in`). [sonnet] 2.5 agent-hours."
-    state: InProgress
-    changed_at: 2026-11-17T11:52:51.890607191Z
+    state: Completed
+    changed_at: 2026-11-17T11:52:57.009079386Z
   - key: T5
     text: "T5 Budget — `api/crates/kanbanr-core/src/git.rs` (a `perf` test module only, after T3): `git::perf::board_read_on_ten_thousand_commits` (R-3) as in the Test plan, reusing DEF-106 T10's `generated_board_with_history` if it has landed. Measure on the line with the release build before T1 (record it) and after T4, and put both in the task's note, with `kanbanr board`, `kanbanr doctor`, `kanbanr check FTR-076` and `kanbanr check` timed on a copy of this board (the design's `measure/run.sh`). Depends on T3 and T4. [sonnet] 2 agent-hours."
     state: NotStarted
@@ -166,4 +166,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T06:59:51.99977916Z
-updated_at: 2026-11-17T11:52:51.890607191Z
+updated_at: 2026-11-17T11:52:57.009079386Z

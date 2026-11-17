@@ -1,0 +1,24 @@
+id: 20261117T100435Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: item:DEF-072
+fields:
+  outcome: confirmed
+  why: nothing it states names a Review page part FTR-038 changed
+  covers:
+    text_changed_at: 2026-11-17T03:50:21+05:30
+    commits:
+    - 7ec343570ce9b7ec7b394ddc0cae639084eaa969
+    - 993a2a832ce1625947bd5f9f38584eaa3cf6e24f
+    - ec00eb0a90bc0f66f49e7939ba69b657485868e2
+    edits: []
+sources:
+- label: A docs-folded sign-off lapses on a commit that changes only tests
+  url: item:DEF-072
+- label: FTR-038 change
+  url: commit:ec00eb0a90bc0f66f49e7939ba69b657485868e2
+by: Claude
+origin: conversation
+at: 2026-11-17T10:04:35.012340534Z
+rev: ec00eb0a90bc0f66f49e7939ba69b657485868e2

@@ -54,9 +54,12 @@ maintainability — every new field needs the attribute, the three-place rule (s
 caught by the compiler. The legacy-load check in the gates is what catches it instead, and it has
 run on every item in this milestone.
 
+Since [DEF-102](/p/kanbanr/feature/DEF-102) (17 Nov 2026) the rule reaches git's index as well as the files: every git command kanbanr runs to read a board or a code repository sets `GIT_OPTIONAL_LOCKS=0` (`coderepo::run_with`), so a read never takes or rewrites the board's index lock and cannot make a concurrent write's commit fail. A read that holds no lock is the other half of [ADR-0033](/p/kanbanr/docs/file/decisions/0033-a-board-write-is-committed-or-undone.md), which makes a write committed or undone. The test is `coderepo::tests::a_read_never_rewrites_the_index` (DEF-102/R-3).
+
 ## Compliance
 
 The legacy invariant is a manual gate on every schema change: `kanbanr board && kanbanr feature
 show FEAT-001` against the real data folder must leave `git status` empty in the board repo. It is
 recorded as a test on FEAT-053/R-7 and was run for FEAT-053, FEAT-054, FEAT-055, FEAT-056 and
 FEAT-057.
+

@@ -166,7 +166,8 @@ definition:
       checked_rev: 981eec4faea4
     - name: local_mode::feature_recode_prints_the_plan_and_writes_nothing
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 804b082
   - id: R-7
     kind: functional
     text: WHEN the person confirms a prepared recode plan on the monitor, or applies it in their own terminal with its revision, THE SYSTEM SHALL apply every rename of the plan in one board commit; IF the plan no longer matches the board, or Claude applies it in any decision mode, a delegation included, THEN THE SYSTEM SHALL refuse and change nothing
@@ -365,4 +366,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T14:22:10.573701353Z
-updated_at: 2026-11-17T08:54:10.929661776Z
+updated_at: 2026-11-17T08:54:27.979721578Z

@@ -92,7 +92,7 @@ definition:
     - name: releases::tests::preparing_again_replaces_a_stale_untouched_draft
       kind: unit
       state: green
-      checked_rev: 2fc57a1
+      checked_rev: 981eec4faea4
   - id: R-4
     kind: functional
     text: WHILE a release's notes are an untouched draft that names other items than would ship, THE SYSTEM SHALL warn in the promotion plan, naming the items missing from the draft and those it names that would not ship
@@ -100,7 +100,7 @@ definition:
     - name: releases::tests::the_plan_warns_when_the_draft_notes_are_stale
       kind: unit
       state: green
-      checked_rev: "2231082"
+      checked_rev: 981eec4faea4
   - id: R-5
     kind: functional
     text: "THE SYSTEM SHALL word a patch's parent line as 'Patch of <P>. Everything in [<P>](<link to P's notes>) is included; this patch adds:', and without the link where P's notes are not known (the person's choice, 16 Nov 2026: shorter, with the link on the version)"
@@ -184,4 +184,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:54:56.381247291Z
-updated_at: 2026-11-17T04:16:55.261236001Z
+updated_at: 2026-11-17T05:44:01.59786434Z

@@ -122,6 +122,7 @@ definition:
     - name: releases::tests::a_release_with_no_recorded_path_is_found_at_an_earlier_configured_path
       kind: unit
       state: green
+      checked_rev: 981eec4faea4
     - name: local_mode::release_notes_of_a_release_shipped_before_the_move_still_print
       kind: integration
       state: planned
@@ -232,4 +233,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243298163Z
-updated_at: 2026-11-17T05:34:18.947026026Z
+updated_at: 2026-11-17T05:44:01.597911621Z

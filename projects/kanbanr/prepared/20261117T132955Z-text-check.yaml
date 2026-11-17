@@ -1,0 +1,27 @@
+id: 20261117T132955Z-text-check
+kind: text-check
+subject:
+  item: FTR-078
+  target: item:DEF-104
+fields:
+  outcome: corrected
+  correction: FTR-078
+  covers:
+    text_changed_at: 2026-11-17T15:11:36+05:30
+    text_hash: 09ef4d392d25187d
+    commits:
+    - 09a5c6167db22a71c58d2b3bedd91a126df25835
+    - 7bc770ebe6cb9c99d62cefd32adbe992f702f7c6
+    - 3c8951ae4a7fcea71c9deac0efab50167f280fde
+    - e9459834d0e6333667b0cee4aa97cb16d6fec8fd
+    edits:
+    - a2d4b9f08bce941db0311dafcccb61b4e34270ea
+sources:
+- label: A card says 'waiting on you' for a decision Claude holds under a delegation
+  url: item:DEF-104
+- label: FTR-078 change
+  url: commit:e9459834d0e6333667b0cee4aa97cb16d6fec8fd
+by: Claude
+origin: conversation
+at: 2026-11-17T13:29:55.155955226Z
+rev: e9459834d0e6333667b0cee4aa97cb16d6fec8fd

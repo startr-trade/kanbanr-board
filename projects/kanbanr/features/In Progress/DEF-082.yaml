@@ -115,7 +115,8 @@ definition:
     tests:
     - name: web::check_text_alternatives_for_dot_icons_and_inputs
       kind: unit
-      state: planned
+      state: green
+      checked_rev: d0c1e47
   - id: R-7
     kind: functional
     text: WHEN a page of the monitor is opened in either theme, THE monitor SHALL have one h1, no text under 13 px, no text pair under 4.5:1 and a visible focus ring on the first control, as measured in the browser
@@ -239,4 +240,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.396205337Z
-updated_at: 2026-11-17T02:02:53.343468834Z
+updated_at: 2026-11-17T02:08:31.370014997Z

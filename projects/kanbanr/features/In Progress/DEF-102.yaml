@@ -165,15 +165,15 @@ definition:
     - name: prepared::tests::a_text_check_still_settles_after_a_task_or_test_write_on_its_target
       kind: unit
       state: green
-      checked_rev: 8c2fd11f97b3a7294e2eebb4aaa9c4440fc27049
+      checked_rev: 981eec4faea4
     - name: prepared::tests::a_text_check_lapses_when_its_target_text_changes
       kind: unit
       state: green
-      checked_rev: 8c2fd11f97b3a7294e2eebb4aaa9c4440fc27049
+      checked_rev: 981eec4faea4
     - name: prepared::tests::a_text_check_still_settles_after_its_target_item_moves
       kind: unit
       state: green
-      checked_rev: 8c2fd11f97b3a7294e2eebb4aaa9c4440fc27049
+      checked_rev: 981eec4faea4
   - id: R-9
     kind: functional
     text: WHERE a text check was prepared before text hashes were recorded, THE SYSTEM SHALL count it as settling its text while the text has not changed since the time the check recorded
@@ -181,10 +181,11 @@ definition:
     - name: prepared::tests::a_record_made_before_text_hashes_settles_while_the_text_is_unchanged
       kind: unit
       state: green
-      checked_rev: 8c2fd11f97b3a7294e2eebb4aaa9c4440fc27049
+      checked_rev: 981eec4faea4
     - name: prepared::tests::a_settlement_made_before_this_version_covers_a_flag_with_no_edits
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
   approval:
     by: Venkatraman B
     at: 2026-11-17T10:41:32.459816766Z
@@ -299,4 +300,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T23:19:40.449979573Z
-updated_at: 2026-11-17T12:00:06.675899308Z
+updated_at: 2026-11-17T12:43:20.120664805Z

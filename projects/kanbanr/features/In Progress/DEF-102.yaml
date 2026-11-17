@@ -153,7 +153,8 @@ definition:
     tests:
     - name: write::tests::changes_made_outside_kanbanr_are_named_in_the_commit_that_takes_them
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 596a770793efa573a22ca6a23e3e0fb97a2ca4ef
   - id: R-8
     kind: functional
     text: WHEN a text check has been prepared for a flagged text, THE SYSTEM SHALL count it as settling that text for as long as the text is the one it checked and no later commit or edit names it again, whatever is written to the target item's tasks, tests, history or status
@@ -291,4 +292,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T23:19:40.449979573Z
-updated_at: 2026-11-17T11:41:41.078058103Z
+updated_at: 2026-11-17T11:41:41.82905772Z

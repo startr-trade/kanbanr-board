@@ -14,5 +14,133 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Board writes that are committed exactly once or undone, and text checks that cover the text they checked, for the person and the agents writing one board through several kanbanr processes at once, so that a write reported as done is in the history under its own message, a write that could not be kept changes nothing and says so, no later write is refused for another's leftovers, and a prepared check is not lost to an unrelated write
+  goals:
+  - G-0
+  - G-5
+  zachman:
+    what: "Each board write: its files, its one commit, and while it runs a journal in the git directory (pid, op, HEAD before, paths dirty before); the write lock's holder (pid, op, since); a prepared text check's hash of the text it checked"
+    how: "Under the FEAT-029 lock, now bounded: a write recovers a dead write's journal (rolls its files back to HEAD, or clears it when its commit landed), journals itself, dispatches, commits through commit_write (waits out git's index lock for 5 s, retries a moved HEAD), and on any failure restores its own changed paths to HEAD and reports nothing was changed. Every git command kanbanr runs for a read sets GIT_OPTIONAL_LOCKS=0. A text check stores the text's stable hash and settles while the hash matches"
+    where: kanbanr-core coderepo.rs, git.rs, writejournal.rs (new), write.rs, migrate.rs, architecture.rs, docdrift.rs, prepared.rs; kanbanr-cli backend.rs; tests in those modules and kanbanr-cli tests/local_mode.rs; docs/guide/reference/openapi.json (regenerated), docs/guide/architecture/overview.md, the environment reference, CHANGELOG.md
+    when: On every board write from the CLI, a hook or the writes-enabled daemon; on every read that runs git on the board; when a text check is prepared and whenever the sign-off's texts are listed
+    who: Claude's build, fold and settling agents writing at once; the person reading the board and taking the docs-folded sign-off; the coordinator who today commits leftovers by hand
+    why: "16 Nov 2026: a task-state write of DEF-081 landed without its commit (hand commit 8edaaf59b) and every later scoped write was refused; reproduced as git's index lock taken by any concurrent git status and the commit failure swallowed (12 commits for 18 successful writes). 17 Nov 2026: two text checks (3bcb52076, a42e00300) stopped settling within 42 s because a test or task write on their target item counted as a change to its text"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a board write reports success, THE SYSTEM SHALL have recorded it in exactly one new commit whose message names that write, waiting up to its commit wait for another program to release git's index or HEAD lock
+    tests:
+    - name: git::tests::commit_write_waits_out_a_held_index_lock
+      kind: unit
+      state: planned
+    - name: git::tests::commit_write_retries_when_head_moved_under_it
+      kind: unit
+      state: planned
+    - name: write::tests::a_write_whose_commit_meets_a_locked_index_waits_and_commits
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: IF a board write's commit cannot be made, THEN THE SYSTEM SHALL put every file the write changed back as the last commit has it, report that nothing was changed and why, and exit non-zero
+    tests:
+    - name: git::tests::commit_write_gives_up_after_its_wait_and_names_the_lock
+      kind: unit
+      state: planned
+    - name: git::tests::restore_to_head_puts_back_changed_and_removes_new_files
+      kind: unit
+      state: planned
+    - name: write::tests::a_write_whose_commit_cannot_be_made_leaves_the_board_as_it_was
+      kind: unit
+      state: planned
+    - name: write::tests::a_dispatch_that_fails_halfway_leaves_the_board_as_it_was
+      kind: unit
+      state: planned
+    - name: local_mode::a_write_that_cannot_commit_exits_non_zero_and_changes_nothing
+      kind: integration
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN kanbanr runs git on a board to read it, THE SYSTEM SHALL run it without git's optional locks, so that a read never takes or rewrites the board's git index
+    tests:
+    - name: coderepo::tests::a_read_never_rewrites_the_index
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHILE another kanbanr process holds the board's write lock, THE SYSTEM SHALL wait for it at most the lock wait (120 s unless KANBANR_LOCK_WAIT_SECS says otherwise), and IF the wait runs out THEN THE SYSTEM SHALL change nothing and name the holding process, its operation and since when it has held the lock
+    tests:
+    - name: write::tests::a_write_waits_for_the_lock_at_most_its_bound_and_names_the_holder
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: IF a board write stops at any step before its commit (killed, crashed or power lost), THEN THE SYSTEM SHALL, at the next write, put that write's changes back as the last commit has them and say which write and files it put back; and IF it stopped after its commit, THEN THE SYSTEM SHALL keep that commit as the write's only record
+    tests:
+    - name: local_mode::a_write_killed_at_each_step_is_committed_once_or_not_at_all
+      kind: integration
+      state: planned
+    - name: writejournal::tests::recover_after_a_commit_only_clears_the_journal
+      kind: unit
+      state: planned
+    - name: writejournal::tests::recover_restores_only_what_the_dead_write_changed
+      kind: unit
+      state: planned
+    - name: writejournal::tests::the_journal_lives_in_the_git_dir_and_is_never_tracked
+      kind: unit
+      state: planned
+    - name: write::tests::a_write_after_a_dead_one_reports_what_was_put_back
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: nfr
+    text: WHILE several kanbanr processes write one board and other programs run git on it, THE SYSTEM SHALL commit every write that reports success exactly once, holding only that write's files, and leave the board with no uncommitted change
+    iso25010:
+    - Reliability
+    scenario:
+      stimulus: 6 threads run 30 CLI writes (kanbanr test and kanbanr task state) against one board while one thread holds .git/index.lock for 20 ms in every 60 ms and another loops git status
+      environment: A scratch board under std::env::temp_dir() with 6 items; the debug binary; all three CI platforms
+      response: Each write either exits 0 and is in its own commit, or exits non-zero saying nothing was changed and has no commit
+      measure: Commits equal the exit-0 writes, each commit's files are its item plus activity, index.yaml and writer.yaml, git status --porcelain is empty at the end, LOCK_WAIT >= 10 x p99 write time, and the journal adds <= 50 ms per write (median), checked by local_mode::concurrent_writers_and_readers_commit_every_write_exactly_once
+    tests:
+    - name: local_mode::concurrent_writers_and_readers_commit_every_write_exactly_once
+      kind: integration
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN an unscoped write commits on a board with changes not made through kanbanr, THE SYSTEM SHALL name those files in the commit's message and in the write's warnings
+    tests:
+    - name: write::tests::changes_made_outside_kanbanr_are_named_in_the_commit_that_takes_them
+      kind: unit
+      state: planned
+  - id: R-8
+    kind: functional
+    text: WHEN a text check has been prepared for a flagged text, THE SYSTEM SHALL count it as settling that text for as long as the text is the one it checked and no later commit or edit names it again, whatever is written to the target item's tasks, tests, history or status
+    tests:
+    - name: prepared::tests::a_text_check_still_settles_after_a_task_or_test_write_on_its_target
+      kind: unit
+      state: planned
+    - name: prepared::tests::a_text_check_lapses_when_its_target_text_changes
+      kind: unit
+      state: planned
+    - name: prepared::tests::a_text_check_still_settles_after_its_target_item_moves
+      kind: unit
+      state: planned
+  - id: R-9
+    kind: functional
+    text: WHERE a text check was prepared before text hashes were recorded, THE SYSTEM SHALL count it as settling its text while the text has not changed since the time the check recorded
+    tests:
+    - name: prepared::tests::a_record_made_before_text_hashes_settles_while_the_text_is_unchanged
+      kind: unit
+      state: planned
+    - name: prepared::tests::a_settlement_made_before_this_version_covers_a_flag_with_no_edits
+      kind: unit
+      state: planned
+  affects_docs:
+  - design/data-flow.md
+  - architecture/overview.md
+  - reference/openapi.json.md
+  - decisions/0005-reading-a-board-never-rewrites-it.md
+  - decisions/0018-claude-prepares-a-decision-s-evidence-th.md
 created_at: 2026-11-16T23:19:40.449979573Z
-updated_at: 2026-11-16T23:19:54.835244344Z
+updated_at: 2026-11-17T10:20:13.410753841Z

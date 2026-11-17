@@ -1,0 +1,23 @@
+id: 20261117T133523Z-text-check
+kind: text-check
+subject:
+  item: DEF-106
+  target: item:FTR-077
+fields:
+  outcome: confirmed
+  why: FTR-077 says DEF-081's memo answers each GET once per board revision and that MNT-014 removes repeated walks; DEF-106 keeps the memo and the one shared walk, so its motivation and design still read true as built.
+  covers:
+    text_changed_at: 2026-11-17T12:52:21+05:30
+    text_hash: 2218e96e86af2fe2
+    commits:
+    - e257f552c19634a69a6fe7090e67cf504608905e
+    edits: []
+sources:
+- label: A derived read index answers every read, so screens render at once at any history length
+  url: item:FTR-077
+- label: DEF-106 change
+  url: commit:e257f552c19634a69a6fe7090e67cf504608905e
+by: Claude
+origin: conversation
+at: 2026-11-17T13:35:23.739162983Z
+rev: e257f552c19634a69a6fe7090e67cf504608905e

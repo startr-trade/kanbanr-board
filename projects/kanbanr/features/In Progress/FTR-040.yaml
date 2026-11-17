@@ -32,7 +32,8 @@ todo_lists:
     changed_at: 2026-11-17T02:31:07.17606601Z
   - key: T4
     text: "T4: api/crates/kanbanr-cli/src/main.rs: Serve.board and the run_serve branch with its two refusals. [haiku] Depends on T3."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T02:54:37.322049767Z
   - key: T5
     text: "T5: Regenerate docs/guide/reference/openapi.json, and add /boards to the contract test's request list (api/crates/kanbanr-server/tests/contract.rs requests). server::contract_matches_openapi must pass (R-8). [haiku] Depen…"
     state: Completed
@@ -323,4 +324,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:53:06.779654382Z
-updated_at: 2026-11-17T02:54:36.993574622Z
+updated_at: 2026-11-17T02:54:37.322049767Z

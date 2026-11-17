@@ -130,8 +130,8 @@ definition:
       state: planned
   approval:
     by: Claude
-    at: 2026-11-16T18:33:51.097133146Z
-    rev: 9bc9ba3a94e35dcd
+    at: 2026-11-17T13:00:38.214092271Z
+    rev: ab78d83f7874e851
     parts:
       goals/G-3: ca5b55b09b862f2c
       goals/G-5: ca61e5b09b8b8f8a
@@ -144,6 +144,7 @@ definition:
       "requirements/R-2/tests/decisions::tests::a_conversation_verdict_needs_a_matching_pass_and_keeps_the_question_and_answer": 045fd15da760bf45
       "requirements/R-2/tests/decisions::tests::leaving_conversation_mode_drops_every_pass": ac0249f746ae5302
       "requirements/R-2/tests/hooks::tests::status_warns_of_a_pre_tool_use_hook_on_ask_user_question_but_not_the_walkthroughs": d27a6d638fb6a686
+      "requirements/R-2/tests/local_mode::decisions_heard_makes_a_pass_and_the_verdict_uses_it_once": 104b9dcb9bc43413
       "requirements/R-2/tests/local_mode::decisions_question_prints_the_tagged_question_only_in_conversation_mode": d22490331b10717a
       "requirements/R-2/tests/manual: in a walkthrough in conversation mode, an approval given in chat is recorded with no monitor click": 8edd3f074cd3ea99
       "requirements/R-2/tests/models::tests::the_question_and_answer_survive_an_older_reader": 7eb7318dfced092f
@@ -176,6 +177,13 @@ definition:
     verdict: approved
     rev: 9bc9ba3a94e35dcd
     status: Planned
+    origin: delegated
+    delegation: DLG-001
+  - at: 2026-11-17T13:00:38.214092271Z
+    by: Claude
+    verdict: approved
+    rev: ab78d83f7874e851
+    status: In Progress
     origin: delegated
     delegation: DLG-001
   signoffs:
@@ -223,4 +231,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-12T12:40:34.664447235Z
-updated_at: 2026-11-17T13:00:13.71094172Z
+updated_at: 2026-11-17T13:00:38.214092271Z

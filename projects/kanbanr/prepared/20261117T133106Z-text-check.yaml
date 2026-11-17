@@ -1,0 +1,27 @@
+id: 20261117T133106Z-text-check
+kind: text-check
+subject:
+  item: DEF-102
+  target: item:FEAT-214
+fields:
+  outcome: corrected
+  correction: DEF-102
+  covers:
+    text_changed_at: 2026-11-15T12:50:55+05:30
+    text_hash: 87ceba0cc79423b1
+    commits:
+    - 49b8c2a53ec0b9e5bfd07bcf8e7f0a7eef5ff2a1
+    - 25c88a3ea7e12bd155f639748325ff7edeff709c
+    - 192ab1af900b137c5b24ed155f0b4579c89ea165
+    - d9310522cbcb58913bac2f70c517e0540c931f23
+    - 596a770793efa573a22ca6a23e3e0fb97a2ca4ef
+    edits: []
+sources:
+- label: "Agent scopes: what a sub-agent may do, enforced by kanbanr"
+  url: item:FEAT-214
+- label: DEF-102 change
+  url: commit:596a770793efa573a22ca6a23e3e0fb97a2ca4ef
+by: Claude
+origin: conversation
+at: 2026-11-17T13:31:06.06902224Z
+rev: 596a770793efa573a22ca6a23e3e0fb97a2ca4ef

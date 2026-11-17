@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1 Core: the next stage's checks by family, and the card's facts — `api/crates/kanbanr-core/src/readiness.rs`: `CheckFamily` (+ `ALL`), `CheckTally`, `family_of`, `families_asked`, `tally`, `Doing`, `DOING_CHARS = 80`; `NextGate.checks` computed in `next_gates` after the held sign-offs are added; `NextStage.checks` copied in `ProjectReadiness::load_in`; `CardReadiness.updated_at` (`f.updated_at`), `req_proven`/`req_total` (`report::item_evidence(f, None)`), `doing` (first `InProgress` task, key `\"<list code>/<task key>\"`, text cut on a char boundary). Tests (red first, in `readiness::tests`): `readiness::tests::check_counts_add_up_to_what_the_stage_lacks` (R-10), `readiness::tests::a_family_the_gate_does_not_ask_reads_as_not_asked` (R-10), `readiness::tests::a_card_carries_its_last_change_its_proof_and_its_current_task` (R-12). Boards under `std::env::temp_dir()` (L-41). Depends on —. [sonnet] 3 agent-hours."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T08:36:00.768078518Z
   - key: T2
     text: "T2 Core: the day each item entered its status, and the lanes' flow — `api/crates/kanbanr-core/src/monitorindex.rs`: `IndexItem.entered_on`, `entered_on(f)`, `LaneFlow`, `FlowDay`, `FLOW_WINDOW_DAYS = 28`, `lane_flow(features, displayed, today)`, `CompactIndex.flow` set in `compact` from `crate::now_rfc3339()`; the doc comment on `IndexItem.created_at` updated (it no longer says nothing reads times). Tests (red first): `monitorindex::tests::lane_flow_counts_moves_in_and_out_by_day` (R-8), `monitorindex::tests::an_item_enters_its_status_on_its_last_move_into_it` (R-8); rerun `monitorindex::tests::the_index_carries_card_fields_and_no_bodies`. Depends on —. [sonnet] 2 agent-hours."
     state: NotStarted
@@ -426,4 +427,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T08:34:51.036727634Z
+updated_at: 2026-11-17T08:36:00.768078518Z

@@ -1,0 +1,23 @@
+id: 20261117T135045Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:MNT-011
+fields:
+  outcome: confirmed
+  why: MNT-011 lists FTR-006 among items whose rows are settled by their own v0.8.0 definitions and only checked; FTR-006's definition is signed off at v0.8.0 and the line claims nothing about what FTR-006 built
+  covers:
+    text_changed_at: 2026-11-17T09:12:32+05:30
+    text_hash: 2186f4df70fc513a
+    commits:
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits: []
+sources:
+- label: The judgement pass over the board's open manual tests
+  url: item:MNT-011
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-17T13:50:45.815128463Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

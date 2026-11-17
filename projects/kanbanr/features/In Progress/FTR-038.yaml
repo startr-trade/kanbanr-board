@@ -66,8 +66,8 @@ todo_lists:
     estimate_h: 1.0
   - key: T11
     text: "T11 The row's disclosure arrow sits on the title's first line (found in the 17 Nov sitting: ▸ drew on a line of its own above each Review row, because the title button holds two lines, code + name and the records line, and the arrow is the button's ::before before both). `web/src/ui/ui.css`: `.ui-row-title > button` becomes a two-column grid (`grid-template-columns: auto minmax(0, 1fr)`, small column gap), its `::before` in column 1 row 1, every child in column 2 (so a second line such as `.review-row-records` sits under the title text, not under the arrow); single-line rows elsewhere (Releases, Board, Manual) keep their look — check them. Keep ellipsis on each line. Test (red first): `web::check_row_arrow_sits_beside_the_title` (FTR-038 R-10 single-line rows) in `web/scripts/check-review-groups.mjs`: the stylesheet gives `.ui-row-title > button` a grid with the arrow in its own column and children in column 2. Rerun check:review-groups, check:ui, check:releases-page, check:board, check:a11y-structure, tsc -b. [sonnet] 1h."
-    state: InProgress
-    changed_at: 2026-11-17T15:42:03.620744579Z
+    state: Completed
+    changed_at: 2026-11-17T15:42:54.172925735Z
     writes:
     - web/src/ui/ui.css
     - web/src/styles.css
@@ -462,4 +462,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T15:14:07.757743325Z
-updated_at: 2026-11-17T15:42:03.620744579Z
+updated_at: 2026-11-17T15:42:54.172925735Z

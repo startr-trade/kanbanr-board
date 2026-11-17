@@ -1,0 +1,44 @@
+id: 20261117T135306Z-text-check
+kind: text-check
+subject:
+  item: FTR-056
+  target: doc:design/data-flow.md
+fields:
+  outcome: confirmed
+  why: Compared the earlier-codes section (aliases in the item file and index rows, Project::feature and feature_mut falling back to aliases, aliases::find/current/taken, CodeTaken as HTTP 409, the Refs grep over every code in docdrift items_changes, IndexItem.aliases, GET and POST /projects/{p}/recode as Verdict::Recode refused to Claude) with store.rs, aliases.rs, refs.rs, origin.rs and dispatch.rs; each is as built
+  covers:
+    text_changed_at: 2026-11-17T19:22:48+05:30
+    text_hash: c86419373a4c4de4
+    commits:
+    - 7e65e41c4517073e3a4d0301259ac81c987c612d
+    - 1cbbe12f1caf21d9f06023b18736aa2ec29f3793
+    edits:
+    - 28feb974a17879c16bba05ce4335bc080ca1a8fd
+    - 81ce0e427a4668ae959d26b689298c4148cfe350
+    - 344fa138861768d137cecd9236feb5378a405dc6
+    - cbe762dce8cb3f3f6f50aeb3b0ffe5c3e729edf5
+    - fd5e22ddb5bc83243af59eeb17e2a25f782339ca
+    - f10a9ae9bc26cc9950a9469a07e4d663f410bf4c
+    - d4c84fcb3cc42c0111df6eb6d13587444fce10b3
+    - 152fdfaf542228a053ae56f9dd010d439443a13c
+    - 54f6dcf578af0810c389a9db207dc18da27c1201
+    - 3fde543b6acc3a4c9d0c5707d978b1457300428c
+    - e167c637a947846ee2cb420dc7d7fc3fe44d9080
+    - b496945fb45efa25a6c9d4bf87a2de5b07a17152
+    - 297f6df496ecd6ab75e50c42b11979bd18939a80
+    - feb2834372e70efc83122ec32544abb23c5fec9e
+    - a0163d072269950982870aadc737c1af3aa53879
+    - b37c06543f51d278217b4470655e2f3c0e8faceb
+    - 8668bacc73567ec0be01b936632a5ad0066429e4
+    - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+    - 5fdae2825327dd6ee27c092fb944919b4c52060e
+    - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+sources:
+- label: Data flow
+  url: doc:design/data-flow.md
+- label: FTR-056 change
+  url: commit:1cbbe12f1caf21d9f06023b18736aa2ec29f3793
+by: Claude
+origin: conversation
+at: 2026-11-17T13:53:06.256977211Z
+rev: 1cbbe12f1caf21d9f06023b18736aa2ec29f3793

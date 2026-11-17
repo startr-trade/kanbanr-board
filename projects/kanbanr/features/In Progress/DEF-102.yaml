@@ -163,20 +163,24 @@ definition:
     tests:
     - name: prepared::tests::a_text_check_still_settles_after_a_task_or_test_write_on_its_target
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
     - name: prepared::tests::a_text_check_lapses_when_its_target_text_changes
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: prepared::tests::a_text_check_still_settles_after_its_target_item_moves
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
   - id: R-9
     kind: functional
     text: WHERE a text check was prepared before text hashes were recorded, THE SYSTEM SHALL count it as settling its text while the text has not changed since the time the check recorded
     tests:
     - name: prepared::tests::a_record_made_before_text_hashes_settles_while_the_text_is_unchanged
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
     - name: prepared::tests::a_settlement_made_before_this_version_covers_a_flag_with_no_edits
       kind: unit
       state: planned
@@ -294,4 +298,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T23:19:40.449979573Z
-updated_at: 2026-11-17T11:41:43.789369314Z
+updated_at: 2026-11-17T11:45:51.619852747Z

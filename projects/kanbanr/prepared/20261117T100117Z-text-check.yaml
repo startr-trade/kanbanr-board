@@ -1,0 +1,22 @@
+id: 20261117T100117Z-text-check
+kind: text-check
+subject:
+  item: DEF-089
+  target: item:FTR-039
+fields:
+  outcome: confirmed
+  why: "Re-checked 17 Nov 15:3x: since the earlier check the target changed only by recorded test runs (f5317a4, 71a4ca9), not in its definition or spec text"
+  covers:
+    text_changed_at: 2026-11-17T15:24:43+05:30
+    commits:
+    - d330685f5a7a107e705f2e1d464e14309e6e21d1
+    edits: []
+sources:
+- label: "A manual check is only for a person's judgement: a rule kanbanr enforces, and one pass that clears the backlog"
+  url: item:FTR-039
+- label: DEF-089 change
+  url: commit:d330685f5a7a107e705f2e1d464e14309e6e21d1
+by: Claude
+origin: conversation
+at: 2026-11-17T10:01:17.698887982Z
+rev: d330685f5a7a107e705f2e1d464e14309e6e21d1

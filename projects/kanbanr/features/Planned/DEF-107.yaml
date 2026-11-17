@@ -14,5 +14,31 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A sign-off or approval whose confirmation line names the person or delegation that recorded that very record, for the person who runs kanbanr signoff or approve in a terminal, so that a person's own sign-off is never printed as Claude's delegated one
+  goals:
+  - G-1
+  - G-5
+  zachman:
+    what: "The answer of the write: the item with its sign-offs and approval, or the record itself"
+    how: recorded_by takes which record was asked for (approval, or the sign-off by its id) and reads the recorder and delegation from that record only; with none found it returns the name asked
+    where: api/crates/kanbanr-cli/src/main.rs (recorded_by and its two callers), api/crates/kanbanr-cli/tests/local_mode.rs
+    when: When approve or signoff prints its confirmation
+    who: The person, reading the line; Claude, reading the same line
+    why: "17 Nov 2026: a person's sign-off was printed as recorded by Claude under DLG-001, which reads as a delegation overreach"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN signoff or approve prints its confirmation, THE SYSTEM SHALL name the recorder and delegation from the record just written (the sign-off with the requested id, or the approval), never from another sign-off on the item
+    tests:
+    - name: cli::signoff_by_the_person_prints_the_person_when_an_earlier_signoff_was_delegated
+      kind: unit
+      state: planned
+    - name: cli::recorded_by_reads_the_named_signoff
+      kind: unit
+      state: planned
+    - name: cli::signoff_under_a_delegation_still_prints_claude_under_it
+      kind: unit
+      state: planned
 created_at: 2026-11-17T10:02:31.719764009Z
-updated_at: 2026-11-17T10:03:22.667181951Z
+updated_at: 2026-11-17T12:07:15.470058662Z

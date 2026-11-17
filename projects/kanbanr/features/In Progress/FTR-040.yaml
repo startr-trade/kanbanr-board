@@ -116,7 +116,8 @@ definition:
       checked_rev: 981eec4faea4
     - name: several_boards::each_projects_activity_comes_from_its_own_board
       kind: integration
-      state: planned
+      state: green
+      checked_rev: eb5abe0
   - id: R-5
     kind: functional
     text: WHEN an item depends on a project that another served board holds, THE SYSTEM SHALL show the dependency as external, as its chip followed by the text '(board <name>, not resolved here)', and SHALL NOT resolve it against that board
@@ -315,4 +316,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:53:06.779654382Z
-updated_at: 2026-11-17T02:30:58.874061784Z
+updated_at: 2026-11-17T02:30:59.360889941Z

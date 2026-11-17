@@ -163,7 +163,8 @@ definition:
     tests:
     - name: "deploy e2e: the ingress host is answered and any other host is refused"
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 3c5fcbf635c4cd8549503c88e024e1f00e9f5c1b
   - id: R-7
     kind: functional
     text: WHERE a board has an entry in the sensitive `board_credentials` map, THE SYSTEM SHALL create one Secret holding it and mount it only into that board's clone and sync containers (a token through a credential helper, a deploy key with strict host-key checking against that board's known hosts); WHERE a board has none, THE SYSTEM SHALL create no Secret and mount none for it.
@@ -424,4 +425,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-17T03:46:48.827560717Z
+updated_at: 2026-11-17T03:46:49.529504231Z

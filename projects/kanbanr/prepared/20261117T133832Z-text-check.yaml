@@ -1,0 +1,23 @@
+id: 20261117T133832Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:DEF-066
+fields:
+  outcome: confirmed
+  why: DEF-066 lists its repository docs at docs/src and itself says they are docs/guide after MNT-002; it was a v0.7.0 item, so those paths record what shipped then and the gloss matches the move.
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    text_hash: 89f34859a37fc82b
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    edits: []
+sources:
+- label: A position on a checkout with line-ending conversion reads dirty, where katalogr's contract now says clean
+  url: item:DEF-066
+- label: MNT-002 change
+  url: commit:1f4623df3ca76892962e59da6137b48878065b8e
+by: Claude
+origin: conversation
+at: 2026-11-17T13:38:32.20982504Z
+rev: 1f4623df3ca76892962e59da6137b48878065b8e

@@ -1,0 +1,24 @@
+id: 20261117T133838Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:DEF-068
+fields:
+  outcome: confirmed
+  why: DEF-068 (shipped in v0.7.0) records its docs at docs/src as they were then and says capture reads unittest's id form, which is the form MNT-002's test_docs_layout tests rely on and use; nothing it states changed.
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    text_hash: 78a5a72d91cbe732
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    edits: []
+sources:
+- label: A Python standard-library project's unittest results are never captured, so no test reaches green
+  url: item:DEF-068
+- label: MNT-002 change
+  url: commit:89fc67cbb9feec4d43e159171f51a8913c22be02
+by: Claude
+origin: conversation
+at: 2026-11-17T13:38:38.798055048Z
+rev: 89fc67cbb9feec4d43e159171f51a8913c22be02

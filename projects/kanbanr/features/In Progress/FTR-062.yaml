@@ -77,7 +77,8 @@ definition:
       checked_rev: 2be2d5f
     - name: local_mode::config_build_shows_and_sets_the_build_settings
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 2be2d5f
   - id: R-2
     kind: functional
     text: WHEN several commands wait for a slot, THE SYSTEM SHALL give the next free slot to a task on the critical path first, then to any other task, then to a command for no task, each in order of arrival
@@ -357,4 +358,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.775171094Z
-updated_at: 2026-11-17T01:01:46.720580475Z
+updated_at: 2026-11-17T01:01:47.289151748Z

@@ -142,7 +142,8 @@ definition:
       checked_rev: 981eec4faea4
     - name: local_mode::capture_reads_a_junit_report_into_results_and_durations
       kind: integration
-      state: planned
+      state: green
+      checked_rev: b8bb85e
   - id: R-8
     kind: functional
     text: THE SYSTEM SHALL show each tracked test's last kept duration in kanbanr feature show, the slowest of an item's timed tests in kanbanr check, and each test's last duration on the monitor's item page as muted text after the test name in the form '· 4 ms' (the person's choice, 16 Nov 2026), derived from the timings files alone
@@ -335,4 +336,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:15:32.527469757Z
-updated_at: 2026-11-17T02:39:25.849495813Z
+updated_at: 2026-11-17T02:39:26.27130239Z

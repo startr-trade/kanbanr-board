@@ -33,7 +33,8 @@ todo_lists:
     state: NotStarted
   - key: T5
     text: "T5: web/src/types.ts, api.ts (recordPlanning, getPlanning, checkPlanning), data/urls.ts, web/src/planning.ts (new), web/src/components/PlanningAction.tsx (new). web/scripts/check-planning.mjs (new; prints each name below)…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T05:24:37.058541572Z
   - key: T6
     text: "T6: planview.rs (PlacedItem.pending, filled from planning::list(pending)), web/src/planTabs.ts (toTimeline marks pending), web/src/pages/plan/RowItems.tsx and PlanRow.tsx (the selection, PlanningAction, the pending and de…"
     state: NotStarted
@@ -280,4 +281,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.488993913Z
-updated_at: 2026-11-17T05:15:30.771792905Z
+updated_at: 2026-11-17T05:24:37.058541572Z

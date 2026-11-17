@@ -47,7 +47,8 @@ todo_lists:
     changed_at: 2026-11-17T11:45:09.28048806Z
   - key: T8
     text: "T8 Kit: a still-working line, and a tab whose count is pending — Files: `web/src/ui/States.tsx` (`WorkingState`, `WORKING_AFTER_MS`, `elapsedText`), `ui/tabs.ts` and `ui/Tabs.tsx` (`TabDef.pending`), `ui/index.ts` (exports), `ui/ui.css` (`.ui-working`; tokens only), `web/src/pages/UiGalleryPage.tsx` (one `WorkingState` and one pending tab in the gallery), `web/scripts/check-ui-render.mjs` and `check-ui-tabs.mjs` (new cases). Tests (red first): `web::check_still_working_shows_elapsed_seconds` (R-2, in check-ui-render), `web::check_tabs_draw_a_pending_count` (R-1, in check-ui-tabs). Rerun `web::check_gallery_shows_every_exported_component`, `web::check_ui_uses_tokens_only` and `web::check_contrast_pairs`. Serialise with any other lane editing `web/src/ui/`. Depends on —. [haiku] 1.5 agent-hours."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T11:48:22.824596003Z
   - key: T9
     text: "T9 The Review page reads through the cache and draws at once — Files: `web/src/reviewGroups.ts` (`reviewTabs`), `web/src/pages/ReviewPage.tsx` (the reads of Public signatures, `ReviewGroupsHead`, the body states; `useLiveTick` and the `tick` dependencies removed), `pages/review/GroupView.tsx`, `EntryEvidence.tsx`, `ReviewRow.tsx` (`useDiagramCheck` through `useQuery`), `ManualGroup.tsx` (`ManualGroupLive` through `useQuery`), and `web/scripts/check-review-groups.mjs` (new cases: render with the repository's existing render helper, source scan). Tests (red first): `web::check_review_tabs_merge_outline_and_counts` (R-1), `web::check_review_draws_groups_before_counts` (R-1, R-10), `web::check_review_page_reads_only_through_the_cache` (R-3). Rerun `check:review-groups`, `check:review-batch`, `check:review-outcome`, `check:review-blocked`, `check:review-check-id`, `check:diagram-review` and `npm run build`. Depends on T7 and T8. [sonnet] 3.5 agent-hours."
     state: NotStarted
@@ -389,4 +390,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T09:14:10.91457062Z
-updated_at: 2026-11-17T11:45:21.327541571Z
+updated_at: 2026-11-17T11:48:22.824596003Z

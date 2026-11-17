@@ -1,0 +1,23 @@
+id: 20261117T134613Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: FTR-046's shared tokens and UI kit are what FTR-016's R-13 draws a katalogr figure with (a Section, no new tokens); FTR-046 states nothing about katalogr, and its token and Section names are the ones the figure uses
+  covers:
+    text_changed_at: 2026-11-17T04:51:17+05:30
+    text_hash: 7fc6a3bca8f4ec8f
+    commits:
+    - 6b24a0262e5ae5b540afffcb565021685c6ab67c
+    edits: []
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: FTR-016 change
+  url: commit:6b24a0262e5ae5b540afffcb565021685c6ab67c
+by: Claude
+origin: conversation
+at: 2026-11-17T13:46:13.073526248Z
+rev: 6b24a0262e5ae5b540afffcb565021685c6ab67c

@@ -217,8 +217,8 @@ definition:
       checked_rev: 4b324f6
   approval:
     by: Claude
-    at: 2026-11-16T18:33:39.487114675Z
-    rev: b183b72d0b40c865
+    at: 2026-11-17T12:58:11.107694042Z
+    rev: 3389b3fc711a3129
     parts:
       goals/G-1: ca544db09b8002e6
       goals/G-4: ca6587b09b8ed8a7
@@ -228,8 +228,7 @@ definition:
       "requirements/R-1/tests/facts::tests::a_facts_record_round_trips_and_refuses_unknown_values": 4d33d21aba662ea4
       "requirements/R-1/tests/local_mode::facts_set_and_show_round_trip": ff5ea5525929c8f7
       requirements/R-10: 7e0e24dc13d096d4
-      "requirements/R-10/tests/manual: the Catalog page reads as the list of what this project must document, not as a form to fill": efe758719afbc09a
-      "requirements/R-10/tests/walkthrough: setup asks the facts once, the plan drafts a source for each applying row, and the Catalog page lists the gaps first": 153537eef4d30946
+      "requirements/R-10/tests/manual: the Catalog page reads as the list of what this project must document, not as a form to fill, and the person judges that setup asks the project facts once and that the plan drafts a source for each applying row, with the gaps first on the Catalog page": 2abf7e6ee351f889
       "requirements/R-10/tests/web::catalog": d7422af60a3c5d84
       requirements/R-11: 984c03baf150b6e8
       "requirements/R-11/tests/catalog::tests::the_skill_and_the_guide_name_the_facts_questions_and_the_catalog_commands": f03c921dbb1e041a
@@ -281,6 +280,13 @@ definition:
     verdict: approved
     rev: b183b72d0b40c865
     status: Planned
+    origin: delegated
+    delegation: DLG-001
+  - at: 2026-11-17T12:58:11.107694042Z
+    by: Claude
+    verdict: approved
+    rev: 3389b3fc711a3129
+    status: In Progress
     origin: delegated
     delegation: DLG-001
   signoffs:
@@ -349,4 +355,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243344775Z
-updated_at: 2026-11-17T12:57:39.0656797Z
+updated_at: 2026-11-17T12:58:11.107694042Z

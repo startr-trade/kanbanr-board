@@ -68,7 +68,8 @@ definition:
       checked_rev: 7eef7ff
     - name: web::check_manual_checks_put_the_release_being_shipped_first
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 80d2cda
   - id: R-3
     kind: functional
     text: WHILE a manual check is checked at its release's next stage and is not green, THE SYSTEM SHALL mark it as holding that release's button, naming the button, by the same rule the release plan uses
@@ -161,4 +162,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T14:27:30.68463813Z
-updated_at: 2026-11-17T05:48:19.244426381Z
+updated_at: 2026-11-17T05:48:19.995366921Z

@@ -115,7 +115,8 @@ definition:
     tests:
     - name: scm::tests::every_commit_rule_the_guard_applies_a_git_hook_applies_too
       kind: unit
-      state: planned
+      state: green
+      checked_rev: fea0125
   - id: R-6
     kind: functional
     text: WHEN Claude Code reports that a stop is already continuing because of a Stop hook (`stop_hook_active`), whichever tool's hook blocked, THE SYSTEM SHALL not block that stop, and SHALL block a session's stops at most once per window for the same reason
@@ -284,4 +285,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:27:47.964505745Z
-updated_at: 2026-11-17T01:28:52.682139573Z
+updated_at: 2026-11-17T01:28:53.420724264Z

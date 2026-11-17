@@ -1,0 +1,25 @@
+id: 20261117T092309Z-text-check
+kind: text-check
+subject:
+  item: FTR-060
+  target: item:FTR-041
+fields:
+  outcome: confirmed
+  why: names a file FTR-060 changed (models.rs, store.rs, batch.rs, dispatch.rs, agentscope.rs, scm.rs, coderepo.rs, main.rs, types.ts) but states nothing about task fields, the task graph, task scopes or footprints that the merged code contradicts
+  covers:
+    text_changed_at: 2026-11-17T12:10:22+05:30
+    commits:
+    - d1f08e8ab24bf0c681ee8e111e9d2070fed90073
+    - 517ea292bce53b94fc103ee8564a5805a238f1c8
+    - 4fb53029f3d913cfeeac5068fcea19740ad3a70c
+    - 2f5a22471f4989d70ddf787884fa4cb28ce68477
+    edits: []
+sources:
+- label: The Releases page groups releases into Current, Planned and Released tabs, each release an accordion with a table of its items
+  url: item:FTR-041
+- label: FTR-060 change
+  url: commit:2f5a22471f4989d70ddf787884fa4cb28ce68477
+by: Claude
+origin: conversation
+at: 2026-11-17T09:23:09.568002473Z
+rev: 2f5a22471f4989d70ddf787884fa4cb28ce68477

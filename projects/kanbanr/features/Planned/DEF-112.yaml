@@ -13,5 +13,37 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A Review row that names its waiting state once, when the row's state text and one of its pills carry the same words, for the person working through the Review page's groups, so that a lapsed approval, an approval added to since, or a spec changed since sign-off reads as one fact and not two
+  goals:
+  - G-5
+  zachman:
+    what: "One Review row's line: its `what` text and its pills, where the core serves the same words in both (approval lapsed, added since approval, spec changed since sign-off)"
+    how: ReviewRow draws every pill as served and leaves out the `what` text when a pill carries exactly those words; the served ReviewRow (what, pills) is unchanged
+    where: web/src/pages/review/ReviewRow.tsx (ReviewRow, rowWhat), web/scripts/check-review-groups.mjs
+    when: Whenever a Review group draws a row whose approval lapsed, was added to since approval, or whose spec changed since its sign-off
+    who: The person deciding on the Review page
+    why: "Found in the v0.8.0 sitting (17 Nov 2026): FEAT-007's Approve row on the scratch board read \"approval lapsed\" as text and again as a pill beside it"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a Review row's `what` text equals one of its pills, THE SYSTEM SHALL name that state once on the row, as the pill, and draw every pill as served
+    tests:
+    - name: web::check_review_a_row_names_its_state_once
+      kind: unit
+      state: red
+  - id: R-2
+    kind: functional
+    text: WHEN a Review row's `what` text equals none of its pills, THE SYSTEM SHALL draw the text and the pills as before, and the served row's `what` and `pills` shall stay as they are
+    tests:
+    - name: web::check_review_a_row_names_its_state_once
+      kind: unit
+      state: planned
+    - name: web::check_review_tests_only_rows_show_the_pill
+      kind: unit
+      state: planned
+    - name: reviewgroups::tests::waiting_decisions_are_grouped_by_the_decision_they_need
+      kind: unit
+      state: planned
 created_at: 2026-11-17T15:33:21.550693206Z
-updated_at: 2026-11-17T15:33:22.569635753Z
+updated_at: 2026-11-17T16:00:15.104631192Z

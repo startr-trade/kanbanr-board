@@ -132,8 +132,8 @@ definition:
     tests:
     - name: planning::tests::assess_names_frozen_scope_dependencies_and_dates
       kind: unit
-      state: green
-      checked_rev: 1cc395f
+      state: red
+      checked_rev: 981eec4faea4
   - id: R-7
     kind: functional
     text: WHEN the person drags an item onto a sprint or release row on the Plan timeline, THE SYSTEM SHALL open the same ask-first request for that item and target and SHALL move nothing by itself
@@ -276,4 +276,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.488993913Z
-updated_at: 2026-11-17T04:28:37.515027369Z
+updated_at: 2026-11-17T04:35:47.240937189Z

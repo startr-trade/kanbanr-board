@@ -548,6 +548,14 @@ plan change and the `carried` outcome in one commit, or declines it with `kanban
 new request. A decision whose items, action or target differ from the command is refused. See
 [ADR-0026](/p/kanbanr/docs/file/decisions/0026-a-planning-decision-is-the-persons.md).
 
+## How the Charter page's progress is read ([FTR-076](/p/kanbanr/feature/FTR-076))
+
+`GET /projects/{p}/charter/progress` is derived on each read from `charter.yaml`, `releases.yaml`,
+`lessons.yaml` and the items with their specs, through one `store.load`; it is memoised per board
+revision, warmed by the background pass, and re-read by the page on the tags `charter`, `items`,
+`releases` and `lessons`. A missing releases or lessons file reads as empty; an unreadable one is
+an error. Nothing is stored. See [the monitor](/p/kanbanr/docs/file/design/components/monitor.md).
+
 ## How the plan is read ([FTR-061](/p/kanbanr/feature/FTR-061))
 
 `kanbanr plan` and the Plan page's Flow panel read `GET /projects/{p}/plan/flow`, which

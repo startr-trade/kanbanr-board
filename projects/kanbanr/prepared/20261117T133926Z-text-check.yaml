@@ -1,0 +1,24 @@
+id: 20261117T133926Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:DEF-079
+fields:
+  outcome: confirmed
+  why: DEF-079 concerns the Dockerfile HEALTHCHECK and names MNT-002 only as predecessor with docs read as docs/guide; MNT-002's Dockerfile edit is the docs path lines, which DEF-079 does not touch.
+  covers:
+    text_changed_at: 2026-11-17T01:04:01+05:30
+    text_hash: f8cb3bce9e5e8cdc
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    edits: []
+sources:
+- label: The image's HEALTHCHECK is refused by the monitor's host check, so Docker reports it unhealthy
+  url: item:DEF-079
+- label: MNT-002 change
+  url: commit:3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+by: Claude
+origin: conversation
+at: 2026-11-17T13:39:26.437145591Z
+rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef

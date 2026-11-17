@@ -136,9 +136,6 @@ definition:
       kind: integration
       state: green
       checked_rev: 6b24a02
-    - name: "manual: a doc with a structure block reads as one figure: diagram, position, exact or not, source"
-      kind: manual
-      state: planned
   - id: R-7
     kind: functional
     text: WHEN a release is tagged (the promotion into the stage holding the tag action, FTR-026) with the code repository at hand and `katalogr` on PATH, THE SYSTEM SHALL run `katalogr view snapshot --docs <board docs> --at <tag commit> --out <tmp>` and store the folder under `docs/releases/<V>/views/` with the release's record, in the same board commit as the tag.
@@ -437,4 +434,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243604913Z
-updated_at: 2026-11-17T12:59:21.767461939Z
+updated_at: 2026-11-17T15:45:48.747229191Z

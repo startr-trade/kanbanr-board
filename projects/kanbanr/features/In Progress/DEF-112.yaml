@@ -29,6 +29,12 @@ todo_lists:
     text: T2 Changelog — `CHANGELOG.md` (HOT) Fixed line (DEF-112). Depends on T1. [haiku] 0.25 agent-hour.
     state: InProgress
     changed_at: 2026-11-17T17:18:41.937938317Z
+    depends_on:
+    - T1
+    writes:
+    - CHANGELOG.md
+    - docs/guide/project/changelog.md
+    estimate_h: 0.25
   created_at: 2026-11-17T16:00:16.22994347Z
 definition:
   statement: A Review row that names its waiting state once, when the row's state text and one of its pills carry the same words, for the person working through the Review page's groups, so that a lapsed approval, an approval added to since, or a spec changed since sign-off reads as one fact and not two
@@ -117,4 +123,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T15:33:21.550693206Z
-updated_at: 2026-11-17T17:18:50.931912353Z
+updated_at: 2026-11-17T17:18:51.328473949Z

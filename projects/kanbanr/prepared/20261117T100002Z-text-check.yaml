@@ -1,0 +1,28 @@
+id: 20261117T100002Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: doc:design/components/walkthrough.md
+fields:
+  outcome: confirmed
+  why: its BatchBar-folded-into-Review-groups sentence and the person.rs/press rows match the build; FTR-038 added only a review/decide write-route row
+  covers:
+    text_changed_at: 2026-11-17T14:33:54+05:30
+    commits:
+    - 7ec343570ce9b7ec7b394ddc0cae639084eaa969
+    - 993a2a832ce1625947bd5f9f38584eaa3cf6e24f
+    - eee455ab73f504a17faf728d12c1daef33e36648
+    - ec00eb0a90bc0f66f49e7939ba69b657485868e2
+    - 0ca501c956fec6408ea0b5d843c80fbfedd59ef0
+    edits:
+    - 5af878c3ae5dff6246caee97bc4a5da597b8a576
+    - 8c3c2586e0eac3775e5c0f4a872c58e6bd6000a2
+sources:
+- label: Walkthroughs that run themselves
+  url: doc:design/components/walkthrough.md
+- label: FTR-038 change
+  url: commit:0ca501c956fec6408ea0b5d843c80fbfedd59ef0
+by: Claude
+origin: conversation
+at: 2026-11-17T10:00:02.71044207Z
+rev: 0ca501c956fec6408ea0b5d843c80fbfedd59ef0

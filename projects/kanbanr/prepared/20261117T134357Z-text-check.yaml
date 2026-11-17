@@ -1,0 +1,23 @@
+id: 20261117T134357Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:DEF-005
+fields:
+  outcome: confirmed
+  why: DEF-005 says the board's release document is written from the notes file at the tagged commit at the cut; FTR-016 appends a System views section only at ship (once) and the snapshot at the cut is stored beside it under docs/releases/<V>/views, leaving DEF-005's cut-time write intact
+  covers:
+    text_changed_at: 2026-11-04T20:44:16+05:30
+    text_hash: 61d4edf861a7356f
+    commits:
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    edits: []
+sources:
+- label: The board's copy of a release's notes is not what shipped
+  url: item:DEF-005
+- label: FTR-016 change
+  url: commit:001a1ac79d50c11029892a86a9b2485c153e7a07
+by: Claude
+origin: conversation
+at: 2026-11-17T13:43:57.871231182Z
+rev: 001a1ac79d50c11029892a86a9b2485c153e7a07

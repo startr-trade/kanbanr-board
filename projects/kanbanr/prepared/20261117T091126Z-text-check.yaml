@@ -1,0 +1,23 @@
+id: 20261117T091126Z-text-check
+kind: text-check
+subject:
+  item: DEF-090
+  target: item:DEF-080
+fields:
+  outcome: confirmed
+  why: names a file DEF-090 changed (ReviewPage.tsx, PreparedPanel.tsx, manualTests.ts, package.json, ci.yml or ci_local.py) but states nothing about a rejection's outcome or a second press that the merged web contradicts
+  covers:
+    text_changed_at: 2026-11-17T06:23:30+05:30
+    commits:
+    - 1a6c9376abc78717d88aaa4f5f105bc22f81d9c4
+    - 37f5171ac032bf4cb9e1d71d175844696c471e91
+    edits: []
+sources:
+- label: git history reads return nothing when libgit2 cannot open a repository, so delegation checks read as not granted
+  url: item:DEF-080
+- label: DEF-090 change
+  url: commit:37f5171ac032bf4cb9e1d71d175844696c471e91
+by: Claude
+origin: conversation
+at: 2026-11-17T09:11:26.370618011Z
+rev: 37f5171ac032bf4cb9e1d71d175844696c471e91

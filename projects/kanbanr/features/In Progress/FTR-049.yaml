@@ -182,8 +182,8 @@ definition:
       checked_rev: 8dc7baf
   approval:
     by: Claude
-    at: 2026-11-16T18:34:14.484327859Z
-    rev: a7b8fdad16e87e2a
+    at: 2026-11-17T13:03:10.887650572Z
+    rev: f096c09df70ddd15
     parts:
       goals/G-0: ca57efb09b834c03
       goals/G-1: ca544db09b8002e6
@@ -213,9 +213,8 @@ definition:
       requirements/R-7: 5480305f308d1cca
       "requirements/R-7/tests/web::check_plan_drag_drafts_a_request_and_moves_nothing": bfd2b271d1764f74
       requirements/R-8: 3fb9c9e56713cf46
-      "requirements/R-8/tests/manual: planning from the pages is convincing enough to recommend kanbanr to others": 1d378ea658f4a2d5
+      "requirements/R-8/tests/manual: planning from the pages is convincing enough to recommend kanbanr to others, and the person judges that a planning decision made on the Plan page reads as pending, then as landed once Claude carries it out, and that a declined one gives its reason": 044a5d0f86e7ec97
       "requirements/R-8/tests/skill::tests::skill_says_claude_carries_out_planning_decisions_and_never_records_one": 896f8c4e942b635c
-      "requirements/R-8/tests/walkthrough: a planning decision made on the Plan page shows pending, then lands when Claude carries it out, and a declined one shows its reason": 7ed17fc1d07ccb06
       requirements/R-9: b6f49c92ae0daa98
       "requirements/R-9/tests/local_mode::the_person_may_carry_out_their_own_planning_decision": 8093e5a04dd5aa55
       statement: aedce7c205428fe0
@@ -233,6 +232,13 @@ definition:
     verdict: approved
     rev: a7b8fdad16e87e2a
     status: Planned
+    origin: delegated
+    delegation: DLG-001
+  - at: 2026-11-17T13:03:10.887650572Z
+    by: Claude
+    verdict: approved
+    rev: f096c09df70ddd15
+    status: In Progress
     origin: delegated
     delegation: DLG-001
   signoffs:
@@ -295,4 +301,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.488993913Z
-updated_at: 2026-11-17T13:02:52.609613444Z
+updated_at: 2026-11-17T13:03:10.887650572Z

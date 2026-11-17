@@ -63,6 +63,30 @@ definition:
       kind: unit
       state: green
       checked_rev: 981eec4faea4
+    - name: git::tests::touches_list_exact_path_changes_newest_first
+      kind: unit
+      state: planned
+    - name: git::tests::blob_at_gives_the_tree_state_at_a_commit
+      kind: unit
+      state: planned
+    - name: git::tests::path_history_versions_ignore_merge_records
+      kind: unit
+      state: planned
+    - name: git::tests::shared_walk_gives_the_answers_of_file_versions
+      kind: unit
+      state: planned
+    - name: git::tests::doc_history_from_the_shared_walk_matches_the_single_walk
+      kind: unit
+      state: planned
+    - name: git::tests::a_history_with_merges_falls_back_to_the_full_walk
+      kind: unit
+      state: planned
+    - name: git::tests::a_new_commit_extends_the_walk
+      kind: unit
+      state: planned
+    - name: git::tests::a_rewritten_head_walks_in_full
+      kind: unit
+      state: planned
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL give every history answer the full walk gives, on the same board
@@ -85,7 +109,7 @@ definition:
     - name: git::perf::board_read_on_ten_thousand_commits
       kind: integration
       state: green
-      checked_rev: 50d50d7
+      checked_rev: 981eec4faea4
   approval:
     by: Venkatraman B
     at: 2026-11-17T07:11:30.120039088Z
@@ -169,4 +193,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T06:59:51.99977916Z
-updated_at: 2026-11-17T12:39:28.24524029Z
+updated_at: 2026-11-17T13:05:15.443670262Z

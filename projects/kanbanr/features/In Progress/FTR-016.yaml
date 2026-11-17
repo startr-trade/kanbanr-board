@@ -26,8 +26,8 @@ todo_lists:
     state: NotStarted
   - key: T3
     text: "T3: katalogr/client.rs, katalogr/fake.rs, kanbanr-core/Cargo.toml (ureq): Client::{new, state, view}, KatalogrView, the re-export of position::{PositionRef, ViewQuery}, ViewError::sentence (ID shape through position::is_v…"
-    state: InProgress
-    changed_at: 2026-11-17T07:22:48.421594116Z
+    state: Completed
+    changed_at: 2026-11-17T07:39:50.709210142Z
   - key: T4
     text: "T4: katalogr/docviews.rs, dispatch.rs (routes GET /projects/{p}/docs/views?path= and GET /projects/{p}/katalogr; read_media_type stays JSON), kanbanr-server/src/routes.rs (reads_code_repo + the two paths), kanbanr-server/…"
     state: NotStarted
@@ -351,4 +351,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243604913Z
-updated_at: 2026-11-17T07:25:46.469078398Z
+updated_at: 2026-11-17T07:39:50.709210142Z

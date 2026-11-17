@@ -1,0 +1,26 @@
+id: 20261117T133350Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: item:DEF-089
+fields:
+  outcome: corrected
+  correction: FTR-038
+  covers:
+    text_changed_at: 2026-11-17T01:47:35+05:30
+    text_hash: ee2bbf8e1f06fb98
+    commits:
+    - bb3a9241ea13dbc9b966b3a169eaca3dbd9fdd65
+    - db171d7102df0e16fb9b8064d138fa42fc8d886f
+    - 44f8ee2e48cc152521578c8cce99cfd1596c1c63
+    - c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159
+    edits: []
+sources:
+- label: A walkthrough's prepared results name the commit checked out where it ran, not the build it tested
+  url: item:DEF-089
+- label: FTR-038 change
+  url: commit:c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159
+by: Claude
+origin: conversation
+at: 2026-11-17T13:33:50.042185051Z
+rev: c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159

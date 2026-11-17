@@ -1,0 +1,27 @@
+id: 20261117T133449Z-text-check
+kind: text-check
+subject:
+  item: FTR-056
+  target: item:FTR-038
+fields:
+  outcome: confirmed
+  why: FTR-038 says other items register their own group keys (system-baseline, recode) after the fixed groups and orders ReviewPage edits before FTR-006 and FTR-056; reviewgroups.rs has the SYSTEM_BASELINE and RECODE keys as registered
+  covers:
+    text_changed_at: 2026-11-17T02:01:08+05:30
+    text_hash: c44da1bbde65ce37
+    commits:
+    - 7e65e41c4517073e3a4d0301259ac81c987c612d
+    - 1cbbe12f1caf21d9f06023b18736aa2ec29f3793
+    - 6752136f5cb1289059c9c6f4803972d6c95e2daf
+    - 5cfd799c619ac8ac16633bfa4db2138afe1c3b6b
+    - 804b082b063dc22c5f1a528ecce536a7d97a5696
+    edits: []
+sources:
+- label: The Review page groups waiting decisions by the decision, and the person selects within one group
+  url: item:FTR-038
+- label: FTR-056 change
+  url: commit:804b082b063dc22c5f1a528ecce536a7d97a5696
+by: Claude
+origin: conversation
+at: 2026-11-17T13:34:49.988171157Z
+rev: 804b082b063dc22c5f1a528ecce536a7d97a5696

@@ -160,7 +160,8 @@ definition:
     tests:
     - name: web::check_gallery_shows_every_exported_component
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 588b099
     - name: "manual: the gallery reads as one system in light and dark, and each component is clear at a glance"
       kind: manual
       state: planned
@@ -340,4 +341,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.035079768Z
-updated_at: 2026-11-17T01:16:35.129923199Z
+updated_at: 2026-11-17T01:29:02.727209546Z

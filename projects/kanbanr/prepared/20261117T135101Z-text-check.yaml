@@ -1,0 +1,29 @@
+id: 20261117T135101Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:FTR-058
+fields:
+  outcome: confirmed
+  why: FTR-058's text never names the system baseline; its FeaturePage task T8 comes before FTR-006 T7 in the plan's page chain as built, and its capture and timings rules are unaffected by FTR-006's gate
+  covers:
+    text_changed_at: 2026-11-17T01:03:59+05:30
+    text_hash: 31dc6fcc2b0fd4ab
+    commits:
+    - 92a23082cc902950712d885d3c92f4a8f0dbdc40
+    - af095d62cfc2c3657c10c119798d8c0b4762d357
+    - c11e19ea42bfa40c4c328fc976244efbf48ac352
+    - c250d7210b113e2025063805114a8c5c99eeee8f
+    - 657a7d9f36747222dde5dd14487b2fcf2ae5b982
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits: []
+sources:
+- label: kanbanr capture keeps each test's duration, and the board shows slow and slowing tests
+  url: item:FTR-058
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-17T13:51:01.807893004Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

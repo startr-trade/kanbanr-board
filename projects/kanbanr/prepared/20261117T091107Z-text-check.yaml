@@ -1,0 +1,23 @@
+id: 20261117T091107Z-text-check
+kind: text-check
+subject:
+  item: DEF-090
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: names a file DEF-090 changed (ReviewPage.tsx, PreparedPanel.tsx, manualTests.ts, package.json, ci.yml or ci_local.py) but states nothing about a rejection's outcome or a second press that the merged web contradicts
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    commits:
+    - 1a6c9376abc78717d88aaa4f5f105bc22f81d9c4
+    - 37f5171ac032bf4cb9e1d71d175844696c471e91
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: DEF-090 change
+  url: commit:37f5171ac032bf4cb9e1d71d175844696c471e91
+by: Claude
+origin: conversation
+at: 2026-11-17T09:11:07.165009673Z
+rev: 37f5171ac032bf4cb9e1d71d175844696c471e91

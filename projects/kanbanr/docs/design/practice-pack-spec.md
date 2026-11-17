@@ -681,7 +681,7 @@ project's process.
 | `gate_result` | Recorded gate results (FTR-002) | `gate:` a gate name; `at:` `release_commit` (default) | A passed result is recorded for the commit. This is what `release_gate` does; use `release_gate` for a stage requirement and this kind only inside a check list |
 | `test_result` | The board's recorded test results | `kind:` a test kind, usually `walkthrough`; `test:` the test text, or `template:` a requirement template id (4.5.1) | The test is green at the release's commit, or at the item's current commit |
 | `repo_file` | The code repository at the release's commit, read-only | `path:` an exact path, a folder ending `/`, or `*.ext`; `contains:` MAY, a substring of at most 256 bytes | The path exists (and the file holds the text). Same path rules as `detect`: never absolute, never `..` |
-| `katalogr_view` | katalogr's code views at the release's position, through the optional link of [FTR-016](/p/kanbanr/feature/FTR-016) | `query:` one line in the `katalogr-query` grammar (ops `structure`, `contracts`, `callers`, `impact`, `lineage`, `path`, `cycles`); `expect:` `empty`, `non_empty` or `{max_nodes: N}` | The view answers exactly and meets `expect` |
+| `katalogr_view` | katalogr's code views at the release's position, through the optional link of [FTR-016](/p/kanbanr/feature/FTR-016) | `query:` one line in the `katalogr-query` grammar (ops `structure`, `contracts`, `callers`, `flow`, `impact`, `lineage`, `path`, `process`, `cycles`: the nine of `query-block-v1.md`); `expect:` `empty`, `non_empty` or `{max_nodes: N}` | The view answers exactly and meets `expect` |
 
 No kind runs a program, opens a network connection of its own, or reads outside the board, the
 project's repository and katalogr's local API. The `katalogr_view` kind uses the same read the
@@ -1656,3 +1656,4 @@ Each question names where FTR-033 is silent or says two things, and this spec's 
   [ADR-0016](/p/kanbanr/docs/file/decisions/0016-verdicts-are-taken-on-the-monitor-never.md),
   [ADR-0018](/p/kanbanr/docs/file/decisions/0018-claude-prepares-a-decision-s-evidence-th.md),
   [ADR-0020](/p/kanbanr/docs/file/decisions/0020-a-walkthrough-s-scripted-person-acts-onl.md).
+

@@ -1,0 +1,27 @@
+id: 20261117T092909Z-text-check
+kind: text-check
+subject:
+  item: FTR-045
+  target: item:DEF-081
+fields:
+  outcome: confirmed
+  why: names background.rs, warm_routes or drift and what it states (each item's summary route warmed by FTR-045's warm_routes, drift unavailable without a code repository) matches the merged kanbanr-server/src/background.rs
+  covers:
+    text_changed_at: 2026-11-17T14:20:29+05:30
+    commits:
+    - 3eb21f8e62b6d9908b64fedb97fbea93d1be9608
+    - 4d0598238de8a2fb7cde94bb6a21845112bba18c
+    - 60d8dbd38bcd48d85a75d29e93926eb19ac636af
+    - d066b9665cadab8dfc2adcd8c524f9f4567f3907
+    - 14814890ee743d974e3d93ebb0cd719196d4dfe7
+    - 8aba39d60e246ed810e4f5c5acb3f7869cd57676
+    edits: []
+sources:
+- label: Every monitor page fetches the whole 4 MB board two or three times, uncompressed and uncached
+  url: item:DEF-081
+- label: FTR-045 change
+  url: commit:8aba39d60e246ed810e4f5c5acb3f7869cd57676
+by: Claude
+origin: conversation
+at: 2026-11-17T09:29:09.779981763Z
+rev: 8aba39d60e246ed810e4f5c5acb3f7869cd57676

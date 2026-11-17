@@ -1,0 +1,24 @@
+id: 20261117T134020Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:DEF-082
+fields:
+  outcome: confirmed
+  why: DEF-082 names the-monitor.md under docs/src in its Where and Affects lists but says in Wave and order to read docs/src as docs/guide once MNT-002 M1-M4 lands, which it did.
+  covers:
+    text_changed_at: 2026-11-17T05:07:54+05:30
+    text_hash: bf320ad90125d54b
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    edits: []
+sources:
+- label: The monitor fails contrast, uses 11-12 px text, hides keyboard focus and lacks headings
+  url: item:DEF-082
+- label: MNT-002 change
+  url: commit:3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+by: Claude
+origin: conversation
+at: 2026-11-17T13:40:20.544565581Z
+rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef

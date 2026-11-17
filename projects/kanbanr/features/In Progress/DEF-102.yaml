@@ -151,7 +151,8 @@ definition:
     tests:
     - name: local_mode::concurrent_writers_and_readers_commit_every_write_exactly_once
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 2edb542
   - id: R-7
     kind: functional
     text: WHEN an unscoped write commits on a board with changes not made through kanbanr, THE SYSTEM SHALL name those files in the commit's message and in the write's warnings
@@ -302,4 +303,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T23:19:40.449979573Z
-updated_at: 2026-11-17T12:43:38.894124572Z
+updated_at: 2026-11-17T12:43:39.599442372Z

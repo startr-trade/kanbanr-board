@@ -186,6 +186,42 @@ definition:
     at: 2026-11-13T04:46:17.777726703Z
     rev: 9b08984b03c18206
     status: In Progress
+  - id: design-review
+    by: Venkatraman B
+    at: 2026-11-17T14:15:36.401625161Z
+    rev: 9b08984b03c18206
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: fb7d6062d2aba1f9
+      "requirements/R-1/tests/decisions::tests::a_decision_outside_the_projects_mode_is_refused": 2c95838161d629b2
+      "requirements/R-1/tests/local_mode::a_verdict_from_a_claude_session_is_refused_by_core": 0c541f77ca14c25c
+      requirements/R-2: b7c9fb358388be53
+      "requirements/R-2/tests/decisions::tests::a_delegated_verdict_is_accepted_within_the_delegation_and_refused_outside_it": a97f9b57fc72aab9
+      "requirements/R-2/tests/decisions::tests::claude_cannot_record_or_widen_a_delegation": a9ada4329abcc552
+      "requirements/R-2/tests/decisions::tests::under_from_a_terminal_is_refused": a5ce218db6e08cdf
+      "requirements/R-2/tests/tests::the_guard_refuses_claude_managing_decisions": ade502e2e1de1115
+      requirements/R-3: a293beeda5b1e893
+      "requirements/R-3/tests/decisions::tests::a_delegated_verdict_records_its_delegation": 0a754a8f354b97c3
+      "requirements/R-3/tests/decisions_routes::delegated_decisions_are_listed_on_the_review_page_to_keep_or_undo": f9444ee9ffd24b13
+      requirements/R-4: a509be559f47250a
+      "requirements/R-4/tests/decisions::tests::switching_mode_lists_the_waiting_decisions_in_the_new_place": 4fc4c8fbb2fab29c
+      requirements/R-5: 217111a83f56df29
+      "requirements/R-5/tests/decisions::tests::setup_proposes_defaults_for_each_process": 8e886722d3029633
+      "requirements/R-5/tests/manual: a walkthrough's setup proposes delegations for its process and the person accepts them": 826e1cbd386c15ef
+      "requirements/R-5/tests/skill::tests::skill_proposes_delegations_at_setup": adae828415e4aff0
+      statement: 1fbfe38a68c6634b
+      zachman/how: 43d5fe689b6ebab6
+      zachman/what: 5cb4c2f6717f10d3
+      zachman/when: 718cdf46f1a550a8
+      zachman/where: 12dc59a9ba71a6d0
+      zachman/who: dc057e0dcf3e012c
+      zachman/why: f3d3c005fcf51786
+    spec_rev: 960fe2280a0ae6ae
+    note: spec wording corrected to as built, 17 Nov; no requirement changed
+    status: Completed
+    origin: terminal
 history:
 - at: 2026-11-12T12:42:54.189191314Z
   from: Planned
@@ -194,4 +230,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-07T12:52:59.05620061Z
-updated_at: 2026-11-17T14:00:22.623056759Z
+updated_at: 2026-11-17T14:15:36.401625161Z

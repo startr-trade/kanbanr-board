@@ -401,6 +401,19 @@ authentication.
 
 Why: [ADR-0019](/p/kanbanr/docs/file/decisions/0019-decisions-are-taken-where-the-project-ch.md), which amends [ADR-0016](/p/kanbanr/docs/file/decisions/0016-verdicts-are-taken-on-the-monitor-never.md). The write guard below stays the boundary for the monitor.
 
+## Drift's background path ([FTR-045](/p/kanbanr/feature/FTR-045))
+
+The board-wide drift report takes tens of seconds on this board, so the monitor never computes it
+on a request. The daemon's background worker runs it after a debounce of 2 s from the last
+`slices` event for the project, or when the code repository's HEAD moves (read every 30 s), and at
+start. Each pass first warms the project's summary reads into the memo, then runs drift and keeps
+the result in memory with the board and code revisions it was computed at. `GET
+/projects/{p}/drift/latest` answers that result, and whether it is fresh, stale, still computing,
+unavailable (no code repository) or failed, without waiting; the memo never keeps it. A finished
+run sends a `slices` event tagged `drift`, so open pages re-read. Nothing is written: a restarted
+daemon answers "computing" until its first run. Per-item drift and `kanbanr drift` stay on demand.
+See [the monitor](/p/kanbanr/docs/file/design/components/monitor.md).
+
 ## How a board file is written
 
 Every write to a board file goes through one function, `atomic::write` ([DEF-025](/p/kanbanr/feature/DEF-025)). It works in four steps:

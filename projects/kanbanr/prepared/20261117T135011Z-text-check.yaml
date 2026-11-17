@@ -1,0 +1,27 @@
+id: 20261117T135011Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:FTR-038
+fields:
+  outcome: corrected
+  correction: FTR-006
+  covers:
+    text_changed_at: 2026-11-17T02:01:08+05:30
+    text_hash: c44da1bbde65ce37
+    commits:
+    - af095d62cfc2c3657c10c119798d8c0b4762d357
+    - c250d7210b113e2025063805114a8c5c99eeee8f
+    - 657a7d9f36747222dde5dd14487b2fcf2ae5b982
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits: []
+sources:
+- label: The Review page groups waiting decisions by the decision, and the person selects within one group
+  url: item:FTR-038
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-17T13:50:11.324018467Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

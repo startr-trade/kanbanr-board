@@ -1,0 +1,26 @@
+id: 20261117T101448Z-text-check
+kind: text-check
+subject:
+  item: FTR-004
+  target: item:SPK-001
+fields:
+  outcome: confirmed
+  why: its note that FTR-004 resolves every pick but the working tree to a clean position holds; a dirty text resolves only when it is the live position
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    commits:
+    - be9ebc10ed5bf3387cab1ce89be5ef6a9d1205a8
+    - bb1da79885c48fdcabd9ed71f9fa501eeb3c050b
+    - 6842ab9006d766bdbc229b2b9ef00d2099b5c31e
+    - b796d845a6eec433e6569990bf98479cb9956cef
+    - 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+    edits: []
+sources:
+- label: "Prove a view at a position: main, a branch and uncommitted"
+  url: item:SPK-001
+- label: FTR-004 change
+  url: commit:3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+by: Claude
+origin: conversation
+at: 2026-11-17T10:14:48.34097748Z
+rev: 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52

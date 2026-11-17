@@ -96,7 +96,8 @@ definition:
       checked_rev: f65f565
     - name: planview::tests::a_rows_items_mark_the_critical_path
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 47309a3
   - id: R-4
     kind: functional
     text: WHEN the Planned tab is shown, THE SYSTEM SHALL draw the upcoming sprints, unshipped releases at no stage and open milestones on a quarter timeline, soonest first, a milestone placed by the latest target of the releases its items are planned into, else listed undated, and a milestone row SHALL open to its items by status as the Schedule showed them
@@ -282,4 +283,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:21:45.218479505Z
-updated_at: 2026-11-17T05:26:10.338931983Z
+updated_at: 2026-11-17T05:26:10.874007455Z

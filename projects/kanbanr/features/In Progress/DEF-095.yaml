@@ -83,7 +83,7 @@ definition:
     - name: prepared::tests::a_gate_result_is_listed_with_its_release_and_the_stages_that_ask_for_it
       kind: unit
       state: green
-      checked_rev: 03a261e
+      checked_rev: 981eec4faea4
     - name: web::check_releases_page_lists_prepared_records_no_form_shows
       kind: unit
       state: planned
@@ -99,7 +99,8 @@ definition:
       state: red
     - name: prepared::tests::a_gate_result_for_a_commit_the_branch_moved_past_reads_as_stale
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
   - id: R-4
     kind: functional
     text: "WHEN a gate result is prepared for a gate no release stage asks for, THE SYSTEM SHALL record it and warn, and SHALL never refuse it (the person's choice, 16 Nov 2026: the project's own practice records local and ci results no stage requires, and the panel keeps the record in view)"
@@ -205,4 +206,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T16:44:02.338686391Z
-updated_at: 2026-11-17T02:14:01.016715836Z
+updated_at: 2026-11-17T02:14:57.475021488Z

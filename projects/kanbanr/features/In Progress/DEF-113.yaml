@@ -138,7 +138,8 @@ definition:
     tests:
     - name: manual::tests::a_retired_check_is_never_proven
       kind: unit
-      state: red
+      state: green
+      checked_rev: 981eec4faea4
   - id: R-6
     kind: functional
     text: IF Claude records a retirement, in any decision mode or under any delegation, THEN THE SYSTEM SHALL refuse it and name `kanbanr prepare test --retired --note`, and a retirement Claude prepared SHALL be recorded only when the person confirms it
@@ -251,4 +252,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T16:00:14.37660951Z
-updated_at: 2026-11-17T17:18:53.736390111Z
+updated_at: 2026-11-17T17:24:01.283807567Z

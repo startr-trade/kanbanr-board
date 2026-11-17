@@ -121,6 +121,9 @@ definition:
       kind: unit
       state: green
       checked_rev: b0e5fa0
+    - name: buildrun::tests::the_cache_server_holds_no_lock_of_the_build_that_started_it
+      kind: unit
+      state: planned
   - id: R-5
     kind: functional
     text: WHERE the project configures the mold linker and mold is on the PATH of a Linux machine, THE SYSTEM SHALL link through it, and otherwise SHALL leave the toolchain's linker
@@ -141,6 +144,9 @@ definition:
       kind: integration
       state: green
       checked_rev: 8dbc2bb
+    - name: buildrun::tests::a_kept_bundle_for_the_current_sources_goes_to_the_build
+      kind: unit
+      state: planned
   - id: R-7
     kind: functional
     text: WHEN `kanbanr build affected` or `kanbanr build check` runs for a tier, THE SYSTEM SHALL choose, from the files changed since the base and cargo's dependency graph, the changed modules' tests and the dependents' compile checks for a task, the changed crates' and their dependents' tests for a merge into an item, and the full suite for a merge into the line or for a change to the lockfile, the toolchain, cargo's configuration or a build script
@@ -161,6 +167,12 @@ definition:
       kind: unit
       state: green
       checked_rev: e44bdac
+    - name: buildplan::tests::a_crate_with_a_library_runs_its_modules_through_the_library
+      kind: unit
+      state: planned
+    - name: buildplan::tests::a_line_check_without_a_rust_workspace_runs_no_cargo_checks
+      kind: unit
+      state: planned
   - id: R-8
     kind: functional
     text: WHEN `kanbanr build queue run` processes queued branches, THE SYSTEM SHALL merge them onto their target's current tip one batch at a time, critical path first, run the tier's check on the merged result in a detached worktree, move the target only when the check passes and the tip has not moved, and IF the check fails or a branch conflicts THEN SHALL leave the target unchanged, refuse that branch with its reason and go on with the next
@@ -181,6 +193,12 @@ definition:
       kind: integration
       state: green
       checked_rev: 84175c0
+    - name: mergequeue::tests::the_failed_checks_are_read_from_a_check_runs_summary
+      kind: unit
+      state: planned
+    - name: local_mode::a_build_scoped_agent_may_not_run_the_merge_queue
+      kind: integration
+      state: planned
   - id: R-9
     kind: functional
     text: WHEN `kanbanr build bench` runs, THE SYSTEM SHALL time a cold and a warm worktree build and a typical task's check, each without and with the co-ordination settings, and SHALL keep every timing as a raw row
@@ -376,4 +394,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.775171094Z
-updated_at: 2026-11-17T05:25:05.14382587Z
+updated_at: 2026-11-17T13:04:21.445942883Z

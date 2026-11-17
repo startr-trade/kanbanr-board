@@ -77,7 +77,7 @@ definition:
     - name: store::tests::renaming_back_to_an_earlier_code_keeps_every_code
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: "5853e14"
   - id: R-2
     kind: functional
     text: "WHEN a code that is one of an item's aliases is used, in `kanbanr feature show`, any item route, `kanbanr why`, a commit's `Refs: kanbanr:<code>` trailer, or a link in a spec or doc, THE SYSTEM SHALL resolve it to the item that carries the alias"
@@ -339,4 +339,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T14:22:10.573701353Z
-updated_at: 2026-11-17T07:14:53.972600133Z
+updated_at: 2026-11-17T07:14:54.717109012Z

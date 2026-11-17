@@ -204,7 +204,8 @@ definition:
     tests:
     - name: doctor::tests::an_alias_that_breaks_one_code_one_item_is_reported
       kind: unit
-      state: planned
+      state: green
+      checked_rev: de90b4a
   - id: R-10
     kind: functional
     text: THE SYSTEM SHALL keep an item's aliases in the item's own file as an additive key within board schema 5, with no schema version bump and no separate alias file, so that a board without aliases and a 0.7.0 reader stay readable
@@ -357,4 +358,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T14:22:10.573701353Z
-updated_at: 2026-11-17T07:57:53.848470838Z
+updated_at: 2026-11-17T07:57:54.405607733Z

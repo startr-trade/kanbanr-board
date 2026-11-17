@@ -91,7 +91,8 @@ definition:
     tests:
     - name: project::tests::manifests_suggest_the_facts
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 6e998ca
     - name: local_mode::where_suggests_the_facts_and_asks_for_them
       kind: integration
       state: planned
@@ -341,4 +342,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243344775Z
-updated_at: 2026-11-17T03:36:21.939972891Z
+updated_at: 2026-11-17T03:42:42.975020576Z

@@ -278,8 +278,12 @@ it moved from, so a doc folded just before the move is not reported as unchanged
 warning names that stage ([DEF-074](/p/kanbanr/feature/DEF-074)).
 
 When the sign-off is given it records the item's branch tips (`branch_heads`). A commit on the
-branch after that lapses it: the Review page, `kanbanr check` and the gated move all say so, and a
-fresh sign-off can then be given (DEF-046).
+branch after that which changes shipped code or a doc the item names lapses it: the Review page,
+`kanbanr check` and the gated move all say so, naming the file, and a fresh sign-off can then be
+given (DEF-046). A commit that changes only tests, or docs the item does not name, leaves it
+standing; a rewritten branch, or a history that cannot be read, lapses it
+([DEF-072](/p/kanbanr/feature/DEF-072); the rule is in
+[Data flow](/p/kanbanr/docs/file/design/data-flow.md)).
 
 An item with no documents at all is offered the sign-off once it has at least one task and all are
 complete, and its Review entry says "changes no documents". An unreadable repository holds the

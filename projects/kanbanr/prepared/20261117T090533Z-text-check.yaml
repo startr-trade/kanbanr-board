@@ -1,0 +1,22 @@
+id: 20261117T090533Z-text-check
+kind: text-check
+subject:
+  item: DEF-089
+  target: item:DEF-090
+fields:
+  outcome: confirmed
+  why: DEF-090 leaves BatchBar to FTR-038's removal; FTR-038 removed it and DEF-089's check ids moved to GroupView, so DEF-090's sentence stays true
+  covers:
+    text_changed_at: 2026-11-17T04:09:32+05:30
+    commits:
+    - 95a9a0c4f4da9f188c08d1ede4fc9f8f8f6a0eae
+    edits: []
+sources:
+- label: Rejecting a prepared manual result on the Review page shows no outcome, so the form stays and invites a second click
+  url: item:DEF-090
+- label: DEF-089 change
+  url: commit:95a9a0c4f4da9f188c08d1ede4fc9f8f8f6a0eae
+by: Claude
+origin: conversation
+at: 2026-11-17T09:05:33.051780936Z
+rev: 95a9a0c4f4da9f188c08d1ede4fc9f8f8f6a0eae

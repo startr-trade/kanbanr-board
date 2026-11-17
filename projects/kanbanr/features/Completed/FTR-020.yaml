@@ -63,7 +63,7 @@ definition:
     - name: config::tests::turning_releases_on_sets_the_recommended_stages
       kind: unit
       state: green
-      checked_rev: 82374041703dfa60fabba290b25daa44e49b9ab8
+      checked_rev: 981eec4faea4
     - name: local_mode::releases_on_gives_candidate_main_and_tag
       kind: integration
       state: green
@@ -95,7 +95,7 @@ definition:
     - name: config::tests::naming_stages_while_turning_releases_on_keeps_them
       kind: unit
       state: green
-      checked_rev: 82374041703dfa60fabba290b25daa44e49b9ab8
+      checked_rev: 981eec4faea4
     - name: config::tests::cadence_write_on_a_board_with_releases_already_on_adds_nothing
       kind: unit
       state: green
@@ -173,4 +173,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-05T16:29:53.887157002Z
-updated_at: 2026-11-16T23:24:21.473683426Z
+updated_at: 2026-11-17T00:53:29.82050057Z

@@ -141,7 +141,7 @@ definition:
     - name: readiness::tests::the_guides_check_table_matches_process_checks
       kind: unit
       state: green
-      checked_rev: af095d6
+      checked_rev: 981eec4faea4
   - id: R-8
     kind: functional
     text: WHEN an item's definition names catalog rows in affects_views or its design names docs in affects_docs or under Affects docs, THE SYSTEM SHALL derive the catalog views the item changes and show them on feature show, the item page and the Review page, and SHALL report in doctor a row id the catalog does not have
@@ -330,4 +330,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243367992Z
-updated_at: 2026-11-16T23:20:08.019285712Z
+updated_at: 2026-11-17T00:53:29.820283449Z

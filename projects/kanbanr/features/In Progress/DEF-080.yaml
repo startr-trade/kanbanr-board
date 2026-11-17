@@ -87,7 +87,7 @@ definition:
     - name: decisions::tests::a_verdict_under_a_grant_whose_history_cannot_be_read_is_refused_naming_the_reason
       kind: unit
       state: green
-      checked_rev: 4f907a9
+      checked_rev: 981eec4faea4
     - name: web::check_review_page_says_a_grant_cannot_be_checked_and_why
       kind: unit
       state: green
@@ -100,7 +100,7 @@ definition:
     - name: releases::tests::notes_templates_fall_back_to_todays_when_the_history_cannot_be_read
       kind: unit
       state: green
-      checked_rev: 618299f
+      checked_rev: 981eec4faea4
   - id: R-4
     kind: functional
     text: IF a delegation's provenance cannot be checked, THEN THE SYSTEM SHALL fail closed, never honouring the grant for a verdict by Claude, rather than step aside as a guardrail does under ADR-0004
@@ -108,7 +108,7 @@ definition:
     - name: decisions::tests::a_verdict_under_a_grant_whose_history_cannot_be_read_is_refused_naming_the_reason
       kind: unit
       state: green
-      checked_rev: 4f907a9
+      checked_rev: 981eec4faea4
   approval:
     by: Claude
     at: 2026-11-16T18:33:09.18591945Z
@@ -188,4 +188,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:04:10.215882358Z
-updated_at: 2026-11-16T23:53:34.862687411Z
+updated_at: 2026-11-17T00:53:29.820266564Z

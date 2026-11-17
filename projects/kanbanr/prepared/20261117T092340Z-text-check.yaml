@@ -1,0 +1,28 @@
+id: 20261117T092340Z-text-check
+kind: text-check
+subject:
+  item: FTR-060
+  target: item:FTR-061
+fields:
+  outcome: confirmed
+  why: FTR-061 reads taskgraph::TaskGraph (build, readiness, critical_path, chain_h, overlaps), Task.estimate_h and Task.writes, all as merged
+  covers:
+    text_changed_at: 2026-11-17T12:41:16+05:30
+    commits:
+    - d1f08e8ab24bf0c681ee8e111e9d2070fed90073
+    - 6e5062b2934852e8d74b0c02ab6b68cf5d4ce9e5
+    - 517ea292bce53b94fc103ee8564a5805a238f1c8
+    - 4fb53029f3d913cfeeac5068fcea19740ad3a70c
+    - 2f5a22471f4989d70ddf787884fa4cb28ce68477
+    - 45d1467fe6e3ff30f7cbf787c054e687d9681a6d
+    - fbace781a6a8978dac3030239d64396c6922e4e7
+    edits: []
+sources:
+- label: Plan agentic work by its critical path and agent capacity, not calendar days
+  url: item:FTR-061
+- label: FTR-060 change
+  url: commit:fbace781a6a8978dac3030239d64396c6922e4e7
+by: Claude
+origin: conversation
+at: 2026-11-17T09:23:40.100494962Z
+rev: fbace781a6a8978dac3030239d64396c6922e4e7

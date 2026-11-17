@@ -68,7 +68,7 @@ definition:
     - name: docsbuilt::tests::an_unmerged_commit_without_a_trailer_on_the_branch_still_counts
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: e299ee9fa5f28fa6c956209d2363db6fad17e18d
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL NOT count as changed a doc that only commits before the item first entered its build stage, or commits for other items, touched
@@ -215,4 +215,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T08:28:45.281157488Z
-updated_at: 2026-11-17T10:28:54.132868224Z
+updated_at: 2026-11-17T10:28:54.896216123Z

@@ -181,7 +181,8 @@ definition:
     tests:
     - name: web::check_plan_timeline_draws_tall_bands_with_progress_a_release_lane_and_a_today_line
       kind: unit
-      state: planned
+      state: green
+      checked_rev: d818e7f
   approval:
     by: Claude
     at: 2026-11-16T18:34:02.661241705Z
@@ -290,4 +291,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:21:45.218479505Z
-updated_at: 2026-11-17T06:08:41.324022099Z
+updated_at: 2026-11-17T06:08:41.770481834Z

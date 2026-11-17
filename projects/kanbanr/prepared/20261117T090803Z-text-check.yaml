@@ -1,0 +1,23 @@
+id: 20261117T090803Z-text-check
+kind: text-check
+subject:
+  item: DEF-071
+  target: item:FTR-057
+fields:
+  outcome: confirmed
+  why: names a file DEF-071 changed (releases.rs, releaseAction.ts, ReleasesPage.tsx, main.rs or local_mode.rs) but states nothing about adopting an existing release branch or the disabled button's reason that the merged code contradicts
+  covers:
+    text_changed_at: 2026-11-17T11:18:21+05:30
+    commits:
+    - fb9e2de654b06e8dc0c1572e04d5c1e69be70bb9
+    - 04d499e94dac27ad7af06d43f044feb7a68a2b7e
+    edits: []
+sources:
+- label: The Review page groups manual checks by item and puts the release being shipped first
+  url: item:FTR-057
+- label: DEF-071 change
+  url: commit:04d499e94dac27ad7af06d43f044feb7a68a2b7e
+by: Claude
+origin: conversation
+at: 2026-11-17T09:08:03.892883331Z
+rev: 04d499e94dac27ad7af06d43f044feb7a68a2b7e

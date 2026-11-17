@@ -70,7 +70,8 @@ definition:
       checked_rev: eb5abe0
     - name: several_boards::a_project_route_answers_from_its_own_board
       kind: integration
-      state: planned
+      state: green
+      checked_rev: eb5abe0
   - id: R-2
     kind: functional
     text: "THE SYSTEM SHALL serve boards given with `--board` read-only: it SHALL refuse `--board` together with `--allow-writes` or `--allow-remote-writes`, mount no write route, report `writes: false` in `/api/meta`, and write nothing into any board folder"
@@ -312,4 +313,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:53:06.779654382Z
-updated_at: 2026-11-17T02:30:57.3594716Z
+updated_at: 2026-11-17T02:30:57.936097824Z

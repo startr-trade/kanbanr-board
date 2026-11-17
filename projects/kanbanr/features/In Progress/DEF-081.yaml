@@ -118,7 +118,8 @@ definition:
     tests:
     - name: monitor_reads::a_board_write_changes_the_etag_of_its_project_only
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 3c45db3
     - name: memo::tests::a_body_computed_before_a_change_is_never_served_after_it
       kind: unit
       state: green
@@ -344,4 +345,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-17T00:05:57.9109302Z
+updated_at: 2026-11-17T00:05:58.449139566Z

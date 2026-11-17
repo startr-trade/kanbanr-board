@@ -107,7 +107,7 @@ definition:
     - name: releases::tests::an_open_judgement_test_is_asked_at_the_cut
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: b2e8ee8
   - id: R-5
     kind: functional
     text: WHEN an item's definition has changed since its approval only in its tests, THE SYSTEM SHALL mark its review entry as tests-only, and WHEN the person then approves it, THE SYSTEM SHALL record the approval with the scope tests; an approval that predates parts is no baseline, so its item is never marked tests-only (the person's choice, 16 Nov 2026)
@@ -244,4 +244,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T17:43:08.799193711Z
-updated_at: 2026-11-17T03:10:44.696359558Z
+updated_at: 2026-11-17T03:10:45.184951479Z

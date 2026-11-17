@@ -101,7 +101,7 @@ definition:
     - name: timings::tests::a_run_file_is_written_once_and_read_back
       kind: unit
       state: green
-      checked_rev: a2dcf17
+      checked_rev: 981eec4faea4
     - name: store::tests::a_timed_result_is_kept_in_a_run_file_and_an_unchanged_state_leaves_the_item_alone
       kind: unit
       state: planned
@@ -144,7 +144,7 @@ definition:
     - name: timings::tests::the_last_duration_is_the_newest_kept_one
       kind: unit
       state: green
-      checked_rev: a2dcf17
+      checked_rev: 981eec4faea4
     - name: local_mode::feature_show_and_check_name_the_last_durations
       kind: integration
       state: planned
@@ -158,11 +158,11 @@ definition:
     - name: timings::tests::the_report_ranks_slowest_and_slowing_from_kept_runs_only
       kind: unit
       state: green
-      checked_rev: a2dcf17
+      checked_rev: 981eec4faea4
     - name: timings::tests::with_no_shipped_release_the_report_says_there_is_no_baseline
       kind: unit
       state: green
-      checked_rev: a2dcf17
+      checked_rev: 981eec4faea4
     - name: view_daemon::the_timings_routes_answer_last_durations_and_the_report
       kind: integration
       state: green
@@ -191,7 +191,7 @@ definition:
     - name: timings::tests::reads_stay_within_budget_on_500_runs
       kind: unit
       state: green
-      checked_rev: 3baf817
+      checked_rev: 981eec4faea4
   - id: R-12
     kind: nfr
     text: "WHERE kanbanr capture --junit reads a report, THE SYSTEM SHALL read it with a bounded reader of nextest's form and no new dependency, and SHALL refuse a report holding a DOCTYPE or entity declaration (the person's choice, 16 Nov 2026: no XML crate for one machine-written format)"
@@ -329,4 +329,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:15:32.527469757Z
-updated_at: 2026-11-17T01:05:01.50609247Z
+updated_at: 2026-11-17T01:11:34.495990033Z

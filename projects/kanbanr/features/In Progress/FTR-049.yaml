@@ -43,7 +43,8 @@ todo_lists:
     changed_at: 2026-11-17T06:33:14.063894254Z
   - key: T7
     text: "T7: web/src/pages/releases/ReleaseBody.tsx: the item table's selection plus \"Move to…\" (PlanningAction, targets = other planned releases). Its case is in web::check_planning_action_asks_first_and_posts_one_decision (R-1).…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T06:58:42.115130436Z
   - key: T8
     text: "T8: web/src/pages/plan/RowItems.tsx and PlanPage.tsx: drag an item bar onto a lane, dropRequest → the PlanningAction question. Test web::check_plan_drag_drafts_a_request_and_moves_nothing (R-7). Depends on T6."
     state: NotStarted
@@ -293,4 +294,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.488993913Z
-updated_at: 2026-11-17T06:54:24.252379794Z
+updated_at: 2026-11-17T06:58:42.115130436Z

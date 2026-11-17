@@ -115,7 +115,8 @@ definition:
     tests:
     - name: planning::tests::carrying_out_records_the_outcome_with_the_change
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
     - name: local_mode::sprint_plan_with_a_decision_carries_it_out
       kind: integration
       state: planned
@@ -284,4 +285,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.488993913Z
-updated_at: 2026-11-17T05:56:38.611006155Z
+updated_at: 2026-11-17T06:01:21.372319169Z

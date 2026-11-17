@@ -169,7 +169,8 @@ definition:
     tests:
     - name: reviewgroups::tests::retire_over_a_selection_keeps_one_reason_for_each
       kind: unit
-      state: red
+      state: green
+      checked_rev: 981eec4faea4
     - name: web::check_manual_shipped_checks_retire_together
       kind: unit
       state: red
@@ -262,4 +263,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T16:00:14.37660951Z
-updated_at: 2026-11-17T17:40:04.710206928Z
+updated_at: 2026-11-17T17:41:01.059190724Z

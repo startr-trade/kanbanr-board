@@ -1,0 +1,25 @@
+id: 20261117T090844Z-text-check
+kind: text-check
+subject:
+  item: DEF-071
+  target: item:FTR-041
+fields:
+  outcome: confirmed
+  why: FTR-041's header ReleaseButton shows disabledWhy beside a disabled button; the merged releaseAction.ts and ReleaseActions.tsx carry it
+  covers:
+    text_changed_at: 2026-11-17T12:10:22+05:30
+    commits:
+    - 2831ee09b6dedebe13bf13af3264029c155ade9c
+    - fb9e2de654b06e8dc0c1572e04d5c1e69be70bb9
+    - 04d499e94dac27ad7af06d43f044feb7a68a2b7e
+    - 92a0510a8d011352a0ddd786a5d45485dc5e67c0
+    edits: []
+sources:
+- label: The Releases page groups releases into Current, Planned and Released tabs, each release an accordion with a table of its items
+  url: item:FTR-041
+- label: DEF-071 change
+  url: commit:92a0510a8d011352a0ddd786a5d45485dc5e67c0
+by: Claude
+origin: conversation
+at: 2026-11-17T09:08:44.738966287Z
+rev: 92a0510a8d011352a0ddd786a5d45485dc5e67c0

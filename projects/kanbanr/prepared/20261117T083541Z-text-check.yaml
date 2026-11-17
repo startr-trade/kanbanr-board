@@ -1,0 +1,22 @@
+id: 20261117T083541Z-text-check
+kind: text-check
+subject:
+  item: DEF-097
+  target: item:DEF-060
+fields:
+  outcome: corrected
+  correction: DEF-097
+  covers:
+    text_changed_at: 2026-11-17T02:17:25+05:30
+    commits:
+    - 30ef4527ad84378efb05ea841032b41ea4a11bf1
+    edits: []
+sources:
+- label: A granted delegation can't be used when Claude Code runs in auto mode
+  url: item:DEF-060
+- label: DEF-097 change
+  url: commit:30ef4527ad84378efb05ea841032b41ea4a11bf1
+by: Claude
+origin: conversation
+at: 2026-11-17T08:35:41.949028023Z
+rev: 30ef4527ad84378efb05ea841032b41ea4a11bf1

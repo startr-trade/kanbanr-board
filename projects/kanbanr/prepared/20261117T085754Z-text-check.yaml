@@ -1,0 +1,23 @@
+id: 20261117T085754Z-text-check
+kind: text-check
+subject:
+  item: FTR-055
+  target: item:DEF-064
+fields:
+  outcome: confirmed
+  why: DEF-064's batched ratification is now possible through prepare ratify --batch; DEF-064's text plans it and states nothing FTR-055 contradicts
+  covers:
+    text_changed_at: 2026-11-17T13:12:45+05:30
+    commits:
+    - 999fa70320d7048b19a7d0cee13ee5a620dbcfbd
+    - 9c3d2bdaee146a8cc14da39bb9de88ed84cb1296
+    edits: []
+sources:
+- label: Ratifying an override at an already-ratified definition rev records nothing, and the Review page keeps asking
+  url: item:DEF-064
+- label: FTR-055 change
+  url: commit:9c3d2bdaee146a8cc14da39bb9de88ed84cb1296
+by: Claude
+origin: conversation
+at: 2026-11-17T08:57:54.022307871Z
+rev: 9c3d2bdaee146a8cc14da39bb9de88ed84cb1296

@@ -1,0 +1,25 @@
+id: 20261117T133520Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: item:FTR-039
+fields:
+  outcome: corrected
+  correction: FTR-038
+  covers:
+    text_changed_at: 2026-11-17T04:05:35+05:30
+    text_hash: 68238d4dc7472382
+    commits:
+    - 7ec343570ce9b7ec7b394ddc0cae639084eaa969
+    - ec00eb0a90bc0f66f49e7939ba69b657485868e2
+    - bb3a9241ea13dbc9b966b3a169eaca3dbd9fdd65
+    edits: []
+sources:
+- label: "A manual check is only for a person's judgement: a rule kanbanr enforces, and one pass that clears the backlog"
+  url: item:FTR-039
+- label: FTR-038 change
+  url: commit:bb3a9241ea13dbc9b966b3a169eaca3dbd9fdd65
+by: Claude
+origin: conversation
+at: 2026-11-17T13:35:20.301707217Z
+rev: bb3a9241ea13dbc9b966b3a169eaca3dbd9fdd65

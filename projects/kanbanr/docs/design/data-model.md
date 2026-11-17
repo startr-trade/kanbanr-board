@@ -71,12 +71,27 @@ settlement stops covering a flag when a newer commit names the same text. A pers
 `docs-folded` sign-off given with the code repository carries `branch_heads`: a map from each of the
 item's branch names to its full tip sha at signing. It is written only when it has entries and is
 absent from a record an older kanbanr wrote or one given without the repository. A later commit on any
-of those branches lapses the sign-off; a record without the field is never judged by branches
+of those branches that changes shipped code or a doc the item names lapses the sign-off
+([DEF-072](/p/kanbanr/feature/DEF-072)); a record without the field is never judged by branches
 ([ADR-0005](/p/kanbanr/docs/file/decisions/0005-reading-a-board-never-rewrites-it.md)). It is known
 to the struct, so an older kanbanr keeps it in `extra` and writes it back. The Review entry gains
 `signoff_lapsed`, the sentence naming the branch, derived and never stored. The pin extends the idea in
 [ADR-0015](/p/kanbanr/docs/file/decisions/0015-a-verdict-pins-what-it-covered-growth-wa.md) to the
 branch. The rule is in [Data flow](/p/kanbanr/docs/file/design/data-flow.md).
+
+**A sign-off records where the item stood** ([FTR-004](/p/kanbanr/feature/FTR-004)). Any sign-off
+given with the code repository carries `position` (the position text the item resolved to,
+`<commit>` or `<commit>+<dirty>`) and `docs_read` (each repository doc the item lists under
+Affects docs that exists there, mapped to its blob id at that position). Both are empty without a
+repository, and a sign-off is never blocked for want of them
+([ADR-0004](/p/kanbanr/docs/file/decisions/0004-a-guardrail-that-cannot-run-steps-aside.md)).
+
+**Where an item, a sprint and a release stood** ([FTR-004](/p/kanbanr/feature/FTR-004)). The
+transition of the move that merged an item's branch records `merge_commit` (empty on every other
+transition, and on moves made before 0.8.0). A sprint closed with its `sprint/<SP>` branch records
+`closed_commit`, its tip, and `Sprint` now keeps unknown keys in `extra`. Each field is omitted
+when empty. A reader never depends on them alone: an item falls back to its branch tip, then to the
+merge found on main by its `Refs:` trailer; a closed sprint to its tag, then its branch.
 
 ## What a verdict covers
 

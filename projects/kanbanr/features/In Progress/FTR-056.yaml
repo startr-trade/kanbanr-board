@@ -67,13 +67,16 @@ definition:
     tests:
     - name: store::tests::a_renamed_item_keeps_its_old_code_as_an_alias
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
     - name: store::tests::a_rename_rewrites_dependencies_on_the_old_code_across_the_board
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
     - name: store::tests::renaming_back_to_an_earlier_code_keeps_every_code
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
   - id: R-2
     kind: functional
     text: "WHEN a code that is one of an item's aliases is used, in `kanbanr feature show`, any item route, `kanbanr why`, a commit's `Refs: kanbanr:<code>` trailer, or a link in a spec or doc, THE SYSTEM SHALL resolve it to the item that carries the alias"
@@ -107,10 +110,12 @@ definition:
     tests:
     - name: store::tests::a_rename_keeps_the_items_approval_and_sign_offs_current
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: store::tests::a_sign_off_pin_kept_under_an_earlier_code_is_found
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
     - name: aliases::tests::records_naming_an_earlier_code_count_for_the_item
       kind: unit
       state: planned
@@ -120,13 +125,16 @@ definition:
     tests:
     - name: store::tests::an_earlier_code_is_never_given_to_a_new_item
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
     - name: store::tests::the_counter_skips_numbers_held_as_aliases
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
     - name: store::tests::renaming_to_another_items_earlier_code_is_refused
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
   - id: R-6
     kind: functional
     text: WHEN `kanbanr feature recode` runs without `--apply`, THE SYSTEM SHALL list every item whose code's prefix is not its kind's configured prefix, with the code it would get (the next number of that prefix's counter not held as a code or alias, in creation order; the old number is not kept), and SHALL write nothing
@@ -330,4 +338,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T14:22:10.573701353Z
-updated_at: 2026-11-17T07:05:18.553145768Z
+updated_at: 2026-11-17T07:09:28.598177581Z

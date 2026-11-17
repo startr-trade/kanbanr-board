@@ -1,0 +1,15 @@
+id: 20261117T180541Z-manual-test-2
+kind: manual-test
+subject:
+  item: FTR-024
+  requirement: R-10
+  test: "manual: every *-with-claude.md guide and docs/src/using/with-claude.md describe decisions on the pages, and none says Claude may ask for a verdict in a question or a plan"
+fields:
+  state: retired
+  note: Not judged before its release shipped; retired by the person's decision at the v0.8.0 sitting (17 Nov 2026). It stays not proven.
+sources:
+- label: "the person in conversation, 17 Nov 2026: retire the manual checks left unjudged on shipped releases"
+by: Claude
+origin: conversation
+at: 2026-11-17T18:05:41.787573422Z
+batch: retire-shipped-2026-11-17

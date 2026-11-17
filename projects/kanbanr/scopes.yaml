@@ -6512,3 +6512,18 @@
   revoked_at: 2026-11-17T09:05:52.227741622Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-371
+  role: build
+  item: FTR-016
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/FTR-016-an-optional-link-to-katalogr
+  base: f2c6354745ff88b67cac42f7a25cd56d7a8f78cf
+  issued_by: Venkatraman B
+  issued_at: 2026-11-17T09:07:21.887946417Z
+  expires_at: 2026-11-18T09:07:21.887946417Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/ftr-016
+  claimed_at: 2026-11-17T09:07:21.887946417Z

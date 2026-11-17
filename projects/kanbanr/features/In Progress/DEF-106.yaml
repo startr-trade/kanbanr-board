@@ -253,7 +253,8 @@ definition:
     tests:
     - name: reviewgroups::perf::the_outline_answers_cold_within_budget
       kind: integration
-      state: planned
+      state: green
+      checked_rev: a973cc6
     - name: web::check_review_draws_groups_before_counts
       kind: unit
       state: green
@@ -400,4 +401,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T09:14:10.91457062Z
-updated_at: 2026-11-17T12:49:32.407144507Z
+updated_at: 2026-11-17T12:49:33.049228907Z

@@ -1,0 +1,29 @@
+id: 20261117T133034Z-text-check
+kind: text-check
+subject:
+  item: FTR-058
+  target: item:FTR-033
+fields:
+  outcome: confirmed
+  why: FTR-033 names no capture, test-duration or timings file; its only overlaps with FTR-058 are the shared store.rs and watcher tag table, and its baseline tag is separate from FTR-058's timings tag
+  covers:
+    text_changed_at: 2026-11-17T03:03:33+05:30
+    text_hash: f41118034c9db7ae
+    commits:
+    - a2dcf176b5a714bac49bdc64a5e5aec0b128d5f8
+    - 3baf817b50dca282f7549db6fe2f5d644c7b6164
+    - 0cc082c536f2bbfb9e05ae7a0e45a0c52a4cb318
+    - 7280c525e33331e4b5830a46a8f4c2f60bdf90f3
+    - b8bb85ed382717279bfa3b39aa8daa718df00db9
+    - b46c751f504da6ced06724316635d844dc1ce82c
+    - 089c3c4dcce0093a80a46f59d3e8032729db3b9c
+    edits: []
+sources:
+- label: A project's engineering baseline, built from a practice profile asked at setup or when first needed
+  url: item:FTR-033
+- label: FTR-058 change
+  url: commit:089c3c4dcce0093a80a46f59d3e8032729db3b9c
+by: Claude
+origin: conversation
+at: 2026-11-17T13:30:34.787952793Z
+rev: 089c3c4dcce0093a80a46f59d3e8032729db3b9c

@@ -110,7 +110,8 @@ definition:
     tests:
     - name: web::check_board_groups_are_disclosure_buttons
       kind: unit
-      state: planned
+      state: green
+      checked_rev: e9459834d0e6333667b0cee4aa97cb16d6fec8fd
     - name: web::check_board_closed_group_shows_its_count_and_oldest
       kind: unit
       state: planned
@@ -448,4 +449,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T09:26:52.304991107Z
+updated_at: 2026-11-17T09:27:48.444657093Z

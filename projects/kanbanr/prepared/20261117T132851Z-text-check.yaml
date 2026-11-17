@@ -1,0 +1,28 @@
+id: 20261117T132851Z-text-check
+kind: text-check
+subject:
+  item: FTR-078
+  target: doc:design/process-as-configuration.md
+fields:
+  outcome: confirmed
+  why: Compared its section 8 bullet on NextStage.checks by CheckFamily (five families, family_of with no catch-all over Check) with readiness.rs as merged
+  covers:
+    text_changed_at: 2026-11-17T18:53:23+05:30
+    text_hash: 634887c6b5433901
+    commits:
+    - 09a5c6167db22a71c58d2b3bedd91a126df25835
+    - 7bc770ebe6cb9c99d62cefd32adbe992f702f7c6
+    - 3c8951ae4a7fcea71c9deac0efab50167f280fde
+    edits:
+    - 8339d3fc6f11ac4dde29eeb7a899557845f56539
+    - 7781701ba1bc47550550b072988948e4c789a059
+    - 007ac34d375ef58a1038dff3bb71046dfc12c40f
+sources:
+- label: "Process is configuration: declarable guardrails on workflow transitions"
+  url: doc:design/process-as-configuration.md
+- label: FTR-078 change
+  url: commit:3c8951ae4a7fcea71c9deac0efab50167f280fde
+by: Claude
+origin: conversation
+at: 2026-11-17T13:28:51.091947226Z
+rev: 3c8951ae4a7fcea71c9deac0efab50167f280fde

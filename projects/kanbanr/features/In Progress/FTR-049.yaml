@@ -169,10 +169,7 @@ definition:
       kind: unit
       state: green
       checked_rev: 981eec4faea4
-    - name: "walkthrough: a planning decision made on the Plan page shows pending, then lands when Claude carries it out, and a declined one shows its reason"
-      kind: walkthrough
-      state: planned
-    - name: "manual: planning from the pages is convincing enough to recommend kanbanr to others"
+    - name: "manual: planning from the pages is convincing enough to recommend kanbanr to others, and the person judges that a planning decision made on the Plan page reads as pending, then as landed once Claude carries it out, and that a declined one gives its reason"
       kind: manual
       state: planned
   - id: R-9
@@ -298,4 +295,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.488993913Z
-updated_at: 2026-11-17T08:46:11.888918936Z
+updated_at: 2026-11-17T13:02:52.609613444Z

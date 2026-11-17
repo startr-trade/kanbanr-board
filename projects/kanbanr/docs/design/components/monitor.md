@@ -3,6 +3,8 @@ title: The monitor
 items:
 - DEF-081
 - FTR-045
+- FTR-046
+- FTR-047
 adrs:
 - ADR-0005
 - ADR-0009
@@ -189,3 +191,120 @@ The daemon computes drift in the background, so no page waits for it. `kanbanr-s
   "… · recomputing…", "computing…", "Drift unavailable: this monitor has no code repository",
   "failed 2 min ago: <reason>"), `driftTitle` ("board <rev7>", for the title attribute) and `ago`.
   Read through `urls.driftLatest` with the tag `drift`. FTR-048's Overview reads the count.
+
+## UI kit
+
+Built in [FTR-046](/p/kanbanr/feature/FTR-046). The monitor's shared components and design tokens,
+in `web/src/ui/`. Pages import everything from `web/src/ui/index.ts`. The kit migrates no page:
+each page item adopts it as it rebuilds its page ([FTR-038](/p/kanbanr/feature/FTR-038),
+[FTR-041](/p/kanbanr/feature/FTR-041), [FTR-043](/p/kanbanr/feature/FTR-043),
+[FTR-047](/p/kanbanr/feature/FTR-047), [FTR-048](/p/kanbanr/feature/FTR-048)). It ships in the
+same bundle, so [ADR-0009](/p/kanbanr/docs/file/decisions/0009-the-monitor-ships-inside-the-binary-gzip.md)
+still holds. It added about 11.6 KB gzip of JS and 1.7 KB gzip of CSS, against a 20 KB budget.
+
+**Shape.** Each component is a thin `.tsx` over a pure `.ts` model. The node checks import the
+models directly and render the components through `web/scripts/lib/render.mjs`: Vite's
+`ssrLoadModule`, `react-dom/server` inside a `MemoryRouter`, and `jsdom`. No dependency was added.
+
+**Tokens** (`tokens.css`, imported first by `styles.css`). A theme is selected on `:root` and on
+any `[data-theme]` element, so a nested wrapper can show the other theme.
+- Type: `--fs-1` to `--fs-5` are 13 / 14 / 16 / 18 / 22 px (R-9).
+- Space: `--sp-1` to `--sp-6` are 0.25 to 2 rem. Radius: `--r-1` is 4 px and `--r-2` is 8 px.
+- Layout: `--page-max: none`, `--page-pad: 24px`, `--prose-max: 80ch` (on `.markdown`) and
+  `--row-h: 36px` (R-11).
+- Colour: `--bg --surface --surface-2 --border --border-strong --text --text-muted --text-subtle
+  --accent --accent-strong --on-accent --on-accent-strong`.
+- Severity: `--ok --warn --error`, with `--info` = `--accent`. Each `--<tone>-fg` comes with a
+  `--<tone>-bg` that is the fg at 12% over `--surface` (R-10).
+- The old names (`--panel`, `--muted`, `--todo`, `--good`, …) are aliases of the new ones.
+- `ui/contrast.ts` ([DEF-082](/p/kanbanr/feature/DEF-082)) parses the file. The contrast check
+  and the gallery both measure with it.
+
+**Components and their props** (A1 shared API §7):
+
+| Component | Props | Model |
+|---|---|---|
+| `Tabs` | `tabs: TabDef[]`, `param` (default `tab`), `defaultKey`, `label`, `children(key)` | `tabs.ts` `pickTab`, `visibleTabs` |
+| `AccordionRow` | `id`, `level`, `title`, `meta`, `actions`, `open`/`onToggle`, `select`, `children()` | `urlState.ts` `useOpenRows`, `parseOpen`, `writeOpen` |
+| `DataTable` | `rows`, `columns: Column[]`, `rowKey`, `stateKey`, `csvName`, `caption`, `empty`, `filterPlaceholder`, `selectable` | `table.ts` `sortRows`, `filterRows`, `toCsv` |
+| `StatTile` | `label`, `value`, `to`, `sub`, `tone`, `spark` | `sparkPoints` |
+| `ProgressBar` | `segments: Segment[]`, `total`, `label`, `to` | `progress.ts` `percentages` |
+| `SeverityPill` | `tone`, `children`, `title` | `tone.ts` `TONE_WORD` |
+| `Matrix` | `rows`, `cols`, `cell(r, c)`, `caption` | — |
+| `Timeline` | `from`, `to`, `today`, `lanes: Lane[]` (bands with `progress`, `pending`, `to_url`; marks `diamond` or `dot`), `caption` | `timeline.ts` `scale`, `clampWindow` |
+| `StageStepper` | `stages: Step[]`, `label` | `stepper.ts` `stepsFromStages` |
+| `LoadingState`, `ErrorState`, `Empty` | `label`; `error`, `retry`; `title`, `ask`, `children` | — |
+| `Section` | `title`, `level`, `id`, `actions`, `children` | — |
+| `CopyText` | `text`, `label` | — |
+
+`useUrlState` keeps a page's state in the query string. Writes use `replace`, and the hash is kept.
+`pickTab` never selects a disabled tab (a requested, preferred or largest tab that is disabled falls
+through like a hidden one); when every tab is disabled the first keeps `tabIndex=0`, so the tab list
+stays reachable by keyboard. `parseOpen` splits a plain hash on commas too (`#DEF-066,FTR-041` is two
+rows), and `#open=a,b` still works.
+
+**Rules every page keeps.**
+- Tokens only. No hex colour, `rgb()` or px font size in the kit's CSS, and every `var()` must be
+  defined in `tokens.css` (`check:ui-tokens`, R-7).
+- One `<h1>` per page, and every card or row header is a heading. An accordion row's toggle is a
+  button inside an `h2` to `h4`.
+- Tone is shown in text as well as colour. A pill whose text does not name its tone gets a hidden
+  `TONE_WORD`. A warn or error tile shows the word. A matrix cell shows ⚠ and the word. The
+  stepper says "done", "now" and "next", and the progress bar is named segment by segment with a
+  legend.
+- Rows are one line of `--row-h`, with properties as pills on that line.
+- In-page tabs are underlined: a 2 px `--accent` bar and `--text` text, never a filled pill (R-12).
+- Controls are `.btn` (with `.ui-btn`), so a control still looks like one (FEAT-076).
+- `outline: none` is allowed only under `:focus:not(:focus-visible)`, and no text is under 13 px
+  (DEF-082's checks).
+
+**The three states.** `LoadingState` (`role=status`), `ErrorState` (`role=alert`) and `Empty` never
+render together. A page picks one from `useQuery`'s `loading` and `error`. `Empty` can offer an
+"Ask Claude to …" sentence with a Copy button.
+
+**The gallery.** `/ui` (`web/src/pages/UiGalleryPage.tsx`) is routed in every build and linked
+from nowhere. It draws every component exported from `index.ts` with `ui/fixtures.ts`: the
+current theme beside the other one, in a nested `data-theme` wrapper. It also lists the type
+scale, the spacing scale and every colour token with its hex value and its contrast on
+`--surface`. Fixture dates are fixed, so a walkthrough can compare screenshots.
+`check:ui-gallery` checks four things: every exported component appears in the gallery, `/ui` has
+no build-mode condition, the gallery renders with one h1 and two theme columns without repeated
+ids, and the layout tokens hold (R-8, R-11).
+
+**Checks.** `check:ui-tokens`, `check:ui-render`, `check:ui-tabs`, `check:ui-accordion`,
+`check:ui-table`, `check:ui-figures`, `check:ui-charts` and `check:ui-gallery`. Each is a CI step
+in `ci.yml` and an entry in `scripts/ci_local.py`.
+
+## Shell and navigation
+
+The shell is built from data. `web/src/nav.ts` holds `NAV`, the project's pages grouped into six areas: Overview, Work, Plan, Evidence, Architecture and Records ([FTR-047](/p/kanbanr/feature/FTR-047)). `App.tsx` renders whatever the table says, so a page item adds its `NavEntry` to `nav.ts` and never edits `App.tsx`.
+
+**The table as built in v0.8.0** (later page items added their entries to it):
+- Overview: Overview (`/p/{p}`, [FTR-048](/p/kanbanr/feature/FTR-048)).
+- Work: Board (`/p/{p}/board`, also active on `/feature/` and `/state/`), Review (second, R-7), Items, Milestones (also `/milestone/`).
+- Plan: Plan (also `/schedule` and `/gantt`, which redirect to it, [FTR-043](/p/kanbanr/feature/FTR-043)), Releases (shown only when the index says `config.cadence.releases`).
+- Architecture: Workflow, Baseline ([FTR-033](/p/kanbanr/feature/FTR-033)).
+- Records: Charter, Docs (also `/docs/` and `/repo`), Catalog ([FTR-005](/p/kanbanr/feature/FTR-005)).
+- Evidence has no entries yet, so it is hidden.
+
+**Functions** (pure, imported directly by node checks):
+- `visibleAreas(nav, ix)` drops an entry whose `when` is false. While the index is `null`, it also drops any entry that has a `when`. It then drops areas left with no entries.
+- `activeEntry(nav, project, pathname)` strips `/p/{p}`, and the longest matching prefix wins. Prefixes come from each entry's own path and its `match` list, compared on whole path segments (L-23). An entry at exactly `/p/{p}` matches only that page. Outside a project it returns `null`.
+- `hereLabel` returns the active page's label, shown beside the mobile button.
+
+**Menu state.** `web/src/navState.ts` `navReducer`:
+- `toggle` opens one area and closes the others.
+- `escape` closes and returns focus to the area's button, or to the mobile toggle.
+- `navigate` and `outside` close with no focus return.
+- `toggle-mobile` flips the phone panel.
+
+The component adds a document `pointerdown` listener (outside click) and a `keydown` listener (Escape) while a menu is open.
+
+**Rendering.** One `<nav class="nav">`, with the same DOM at every width:
+- **Above 720 px:** the bar is one line. An area with several pages is a `button.nav-area[aria-expanded][aria-controls]` with a `ul.nav-menu` under it. An area with one page is a plain link named for the area (R-8). The current area gets `.current`, and the current link gets `aria-current="page"`.
+- **At 720 px and below:** `.nav-areas` is hidden behind one `button.nav-toggle` (≡, `aria-controls="nav-areas"`), with the here label beside it. When open, the panel lists every area as an `h2.nav-heading` with all its links, plus "All projects" (Projects, Portfolio). CSS only reorders the global nav.
+- `NeedsYouBadge` (`components/NeedsYou.tsx`, the count of what needs the person, [FTR-048](/p/kanbanr/feature/FTR-048)) and `ThemeToggle` sit outside `.nav-areas`.
+
+**Checks.**
+- `check:nav` (`web/scripts/check-nav.mjs`) covers R-1 to R-8.
+- `check:ui` (`check-affordance.mjs`) reads each `NAV` entry as a shell destination, together with the remaining literal links in `App.tsx`, so the FEAT-083 rule (each destination offered once) still covers the shell.

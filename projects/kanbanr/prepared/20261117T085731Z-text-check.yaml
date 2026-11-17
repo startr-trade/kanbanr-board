@@ -1,0 +1,22 @@
+id: 20261117T085731Z-text-check
+kind: text-check
+subject:
+  item: FTR-055
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: "names main.rs, local_mode.rs, prepared.rs, SKILL.md or cli.md but says nothing contradicting FTR-055: --batch on prepare signoff/promotion/gate/ratify (and test), none on prepare text; compared with main.rs batch_of as merged"
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    commits:
+    - 999fa70320d7048b19a7d0cee13ee5a620dbcfbd
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: FTR-055 change
+  url: commit:999fa70320d7048b19a7d0cee13ee5a620dbcfbd
+by: Claude
+origin: conversation
+at: 2026-11-17T08:57:31.225962663Z
+rev: 999fa70320d7048b19a7d0cee13ee5a620dbcfbd

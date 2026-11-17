@@ -69,10 +69,12 @@ definition:
     tests:
     - name: charterview::tests::goal_progress_matches_the_overview_goal_counts
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: charterview::tests::a_goal_no_item_serves_reads_as_unserved
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: web::check_charter_goal_rows_link_to_their_items
       kind: unit
       state: planned
@@ -89,20 +91,24 @@ definition:
     tests:
     - name: charterview::tests::the_way_travelled_lists_shipped_releases_in_ship_order_and_the_next_one
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: charterview::tests::an_undated_next_release_carries_no_date
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: charterview::tests::goal_marks_per_release_count_what_the_items_list_shows
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
   - id: R-5
     kind: functional
     text: "WHERE the project works in releases, THE SYSTEM SHALL give each goal one point per shipped release: the requirements proven, of total, of the items serving the goal that shipped in that release or an earlier one, read from the evidence recorded today, and THE monitor SHALL draw it as one single-series chart per goal on one axis, captioned as read from today's evidence"
     tests:
     - name: charterview::tests::goal_series_rises_with_each_release_from_todays_evidence
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: web::check_growth_chart_has_a_table_and_one_axis
       kind: unit
       state: planned
@@ -135,7 +141,8 @@ definition:
     tests:
     - name: charterview::tests::recent_wins_are_the_latest_finished_items_that_serve_a_goal
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
     - name: web::check_charter_since_last_visit_counts_what_changed
       kind: unit
       state: planned
@@ -145,7 +152,8 @@ definition:
     tests:
     - name: charterview::tests::a_fresh_project_has_empty_sections_not_errors
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: web::check_charter_fresh_project_says_so_plainly
       kind: unit
       state: planned
@@ -305,4 +313,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T06:16:46.6844283Z
-updated_at: 2026-11-17T06:58:51.179690599Z
+updated_at: 2026-11-17T07:06:28.245161237Z

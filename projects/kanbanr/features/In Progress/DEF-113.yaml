@@ -49,8 +49,8 @@ todo_lists:
     estimate_h: 2.5
   - key: T4
     text: "T4 The slice and the group action — `api/crates/kanbanr-core/src/reviewgroups.rs`: `GroupSlice.shipped`, `RETIRE`, `ops` for `retire`, the `GroupDecision.reason` doc. Tests `reviewgroups::tests::the_manual_slice_names_the_shipped_releases` (R-2) and `retire_over_a_selection_keeps_one_reason_for_each` (R-7), red first. Regenerate `docs/guide/reference/openapi.json` (`cargo run -p kanbanr-core --features schema --example openapi`), then run `contract::server::contract_matches_openapi`, `typed_responses_put_the_same_bytes_on_the_wire` and `reviewgroups::tests`. Depends on T1, T2. May run beside T3 (disjoint files; both touch no shared file but `openapi.json`, which only T1 and T4 regenerate: T4 regenerates after T1 lands). [sonnet] 2.5 agent-hours."
-    state: InProgress
-    changed_at: 2026-11-17T17:36:10.921182928Z
+    state: Completed
+    changed_at: 2026-11-17T17:50:30.393546921Z
     depends_on:
     - T1
     - T2
@@ -263,4 +263,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T16:00:14.37660951Z
-updated_at: 2026-11-17T17:41:01.059190724Z
+updated_at: 2026-11-17T17:50:30.393546921Z

@@ -1,0 +1,23 @@
+id: 20261117T133056Z-text-check
+kind: text-check
+subject:
+  item: FTR-078
+  target: item:FTR-077
+fields:
+  outcome: confirmed
+  why: Compared its line listing the Board's grouped lanes among the v0.8.0 reads to cover with the built Board, which adds fields to /index and /readiness and reads /scopes and /critical-path but adds no route, so the scope sentence holds
+  covers:
+    text_changed_at: 2026-11-17T12:52:21+05:30
+    text_hash: 2218e96e86af2fe2
+    commits:
+    - 09a5c6167db22a71c58d2b3bedd91a126df25835
+    edits: []
+sources:
+- label: A derived read index answers every read, so screens render at once at any history length
+  url: item:FTR-077
+- label: FTR-078 change
+  url: commit:09a5c6167db22a71c58d2b3bedd91a126df25835
+by: Claude
+origin: conversation
+at: 2026-11-17T13:30:56.992260068Z
+rev: 09a5c6167db22a71c58d2b3bedd91a126df25835

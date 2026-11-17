@@ -1,0 +1,26 @@
+id: 20261117T133914Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: item:DEF-028
+fields:
+  outcome: confirmed
+  why: DEF-028 introduced the origin stamp (monitor, conversation, terminal, delegated) and says a CLI write inside a session records as origin conversation; FTR-035 keeps that origin and adds heard beside it, so every DEF-028 sentence still holds
+  covers:
+    text_changed_at: 2026-11-16T02:02:52+05:30
+    text_hash: afb78e016f508f4d
+    commits:
+    - 26d9f33f3f5e5a9362599073a7921ed7280001ac
+    - 83f918db98ee99439f0bc5f627d6e4902c91b49e
+    - 34c47ce1f07454f1f03fa2268735353959e05517
+    - 601381902e53a1011556e9746b8c22d4b5069baa
+    edits: []
+sources:
+- label: A decision does not record where it was taken
+  url: item:DEF-028
+- label: FTR-035 change
+  url: commit:601381902e53a1011556e9746b8c22d4b5069baa
+by: Claude
+origin: conversation
+at: 2026-11-17T13:39:14.337075542Z
+rev: 601381902e53a1011556e9746b8c22d4b5069baa

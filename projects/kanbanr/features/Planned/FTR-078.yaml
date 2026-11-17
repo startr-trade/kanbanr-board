@@ -14,5 +14,229 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A Board whose lanes are grouped by what each item needs next instead of paged, with a lane header that draws its groups, its flow this week and one insight, and cards that draw their tasks and the next stage's checks in words with at most one curious fact, for the person who opens the board to see where the work stands, so that what needs them, what is ready and what is stuck is seen at a glance and nothing hides behind a page number
+  goals:
+  - G-1
+  - G-5
+  - G-7
+  zachman:
+    what: "Per lane: its items in groups by what each needs next (waiting on you, ready, an agent on it, blocked or stalled, building, needs definition, waiting on another item; the finished lane's current window), each group's count and oldest item; the lane's moves in and out per day for 28 days and each item's day of entry into its status; per live item its next stage's checks counted in five families (definition, approval, sign-offs, tests green, docs), its last change, its requirements proven of total and its task in progress; the critical path; live agent scopes"
+    how: "Core adds fields to two reads the Board already makes: the compact index gains each item's entered_on and a per-lane flow by day (monitorindex.rs), the readiness answer gains per-stage check tallies by family, the item's updated_at, req_proven/req_total and the task in progress (readiness.rs). The monitor also reads the existing /scopes and /critical-path. A pure model (boardModel.ts) groups, orders and picks the one insight per lane and the one fact per card by stated rules; the page draws them with the FTR-046 kit (AccordionRow, ProgressBar, StageStepper, SeverityPill) and keeps open groups, order and bar filters in the URL. No new route, nothing written"
+    where: kanbanr-core readiness.rs, monitorindex.rs; docs/guide/reference/openapi.json (regenerated); kanbanr-server tests monitor_reads.rs, kanbanr-cli tests view_daemon.rs; web/src/types.ts, data/urls.ts, cardText.ts, boardModel.ts (new), pages/BoardPage.tsx, pages/board/*.tsx and board.css (new), ui/StageStepper.tsx; web/scripts/check-board.mjs (new), check-ui-figures.mjs, check-ui-tokens.mjs; docs/guide/using/the-monitor.md, CHANGELOG.md
+    when: When the person opens the Board; live as items, gates, prepared records or scopes change
+    who: The person, reading where the work stands and what needs them; Claude, pointing the person at a group by its link
+    why: "The person, 17 Nov 2026: lanes page at 10 cards so most of each lane hides behind page buttons, the order says nothing, and a card's facts are text chips of equal weight with codes for names; lanes should explain themselves and cards invite a look (FTR-074 principles 1, 2, 3, 4, 5, 7, 8, 9, 10, 11)"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the Board draws a lane, THE SYSTEM SHALL place every item of that lane that the Sprint and text filters match in exactly one of the lane's groups, and SHALL offer no page control and no per-page choice
+    tests:
+    - name: web::check_board_every_item_is_in_exactly_one_group
+      kind: unit
+      state: planned
+    - name: web::check_board_has_no_pager
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a lane is the first displayed status that is not terminal, THE SYSTEM SHALL show its groups in the order Waiting on you, Ready to start, Needs definition or design, Waiting on another item, and SHALL put each item in the first group whose rule it meets in the precedence waiting on you, waiting on another item, ready to start, needs definition or design
+    tests:
+    - name: web::check_board_start_lane_groups_follow_their_rules
+      kind: unit
+      state: planned
+    - name: web::check_board_waiting_on_you_agrees_with_the_card_hint
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a lane is a displayed status that is neither the first non-terminal one nor terminal, THE SYSTEM SHALL show its groups in the order Waiting on you, Ready to move, An agent is on it now, Blocked or stalled, Building, and SHALL put each item in the first group in that order whose rule it meets
+    tests:
+    - name: web::check_board_active_lane_groups_follow_their_rules
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN a lane is a terminal status, THE SYSTEM SHALL show only the items finished in the current window (the chosen sprint, else the active sprint, else the release in progress, else the last 14 days), and SHALL count the lane's other items in one line that links to the Releases page, or to the Items list where the project does not ship releases
+    tests:
+    - name: web::check_board_finished_lane_shows_the_current_window_only
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: THE SYSTEM SHALL draw each group as a heading holding a disclosure button with aria-expanded, open by default for Waiting on you, Ready, An agent is on it now and Blocked or stalled and closed for the others; WHILE a group is closed THE SYSTEM SHALL show its count and its oldest item; and WHILE an open group holds more than fits, THE SYSTEM SHALL scroll it within itself in a focusable, labelled region
+    tests:
+    - name: web::check_board_groups_are_disclosure_buttons
+      kind: unit
+      state: planned
+    - name: web::check_board_closed_group_shows_its_count_and_oldest
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN the person opens or closes a group, chooses an order or picks a group from a lane's bar, THE SYSTEM SHALL keep that choice in the page's URL, and WHEN the Board is opened from such a URL THE SYSTEM SHALL draw it as it was left
+    tests:
+    - name: web::check_board_state_lives_in_the_url
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: THE SYSTEM SHALL draw under each live lane's name a stacked bar of its groups, named in words as an image, with a visible legend giving each group's label and count where each entry is a toggle button that shows that group alone, and a Show as table button that gives the same counts as a table
+    tests:
+    - name: web::check_board_lane_bar_has_a_table_and_filters
+      kind: unit
+      state: planned
+  - id: R-8
+    kind: functional
+    text: THE SYSTEM SHALL give, from the board's recorded moves, each displayed status's moves in and out on each of the last 28 days and the day each item entered its current status, and SHALL say under each lane's name how many items came in and went out in the last 7 days and how many days the oldest item has been in the lane
+    tests:
+    - name: monitorindex::tests::lane_flow_counts_moves_in_and_out_by_day
+      kind: unit
+      state: planned
+    - name: monitorindex::tests::an_item_enters_its_status_on_its_last_move_into_it
+      kind: unit
+      state: planned
+    - name: web::check_board_flow_line_counts_the_last_seven_days
+      kind: unit
+      state: planned
+  - id: R-9
+    kind: functional
+    text: WHEN one of the stated insight rules holds for a lane, THE SYSTEM SHALL show the sentence of the first rule that holds, in the stated order, and no other; and IF no rule holds, THEN THE SYSTEM SHALL show no insight line for that lane
+    tests:
+    - name: web::check_board_insight_is_one_line_chosen_by_rule
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: functional
+    text: THE SYSTEM SHALL draw on each full card a bar of its tasks done of all, and for its immediate next stage a five-step stepper (definition, approval, sign-offs, tests green, docs) where each step says in text whether it is met, still to do with its count, or not asked, the counts adding up to everything the stage still lacks
+    tests:
+    - name: readiness::tests::check_counts_add_up_to_what_the_stage_lacks
+      kind: unit
+      state: planned
+    - name: readiness::tests::a_family_the_gate_does_not_ask_reads_as_not_asked
+      kind: unit
+      state: planned
+    - name: web::check_board_card_draws_tasks_and_the_next_stage_checks
+      kind: unit
+      state: planned
+    - name: web::check_stepper_takes_its_words
+      kind: unit
+      state: planned
+  - id: R-11
+    kind: functional
+    text: THE SYSTEM SHALL say on each card in words what its next stage still lacks by family, the milestone's name rather than its code, and what every badge means (kind, priority, owner, team, label)
+    tests:
+    - name: web::check_board_cards_say_it_in_words
+      kind: unit
+      state: planned
+  - id: R-12
+    kind: functional
+    text: "THE SYSTEM SHALL show on each card at most one curious fact with an icon and words, the first that holds in the order: on the critical path, waiting on a named open item, an agent at work on it with its current task, longer in its stage than the lane's usual, changed since the person last looked, requirements proven of total"
+    tests:
+    - name: readiness::tests::a_card_carries_its_last_change_its_proof_and_its_current_task
+      kind: unit
+      state: planned
+    - name: web::check_board_card_fact_follows_the_priority_order
+      kind: unit
+      state: planned
+  - id: R-13
+    kind: functional
+    text: WHEN the person has opened the Board before on this browser, THE SYSTEM SHALL count as changed since you last looked the items changed after that visit, keeping the visit's time only in this browser and never on the board
+    tests:
+    - name: web::check_board_last_look_is_kept_in_this_browser
+      kind: unit
+      state: planned
+  - id: R-14
+    kind: functional
+    text: THE SYSTEM SHALL draw full cards in the Waiting on you, Ready, An agent is on it now and Blocked or stalled groups, and one-line rows in every other group and in the terminal lane
+    tests:
+    - name: web::check_board_quiet_groups_draw_one_line_rows
+      kind: unit
+      state: planned
+  - id: R-15
+    kind: functional
+    text: THE SYSTEM SHALL order each group by how close each item is to its next stage (fewest checks left, then fewest open tasks, then longest in the stage, then code), and WHEN the person chooses newest or priority, THE SYSTEM SHALL order every group by that instead
+    tests:
+    - name: web::check_board_groups_order_by_closeness_newest_or_priority
+      kind: unit
+      state: planned
+  - id: R-16
+    kind: functional
+    text: THE SYSTEM SHALL offer no move, approval or sign-off on the Board, every card and row being a link to its item
+    tests:
+    - name: web::check_board_offers_no_move
+      kind: unit
+      state: planned
+    - name: web::standalone_is_read_only
+      kind: unit
+      state: planned
+  - id: R-17
+    kind: functional
+    text: IF the daemon does not send the stage checks, the entry day, the flow or the card facts, THEN THE SYSTEM SHALL still group and draw every item, leave out only what is missing, and say once on the page that this kanbanr does not report it
+    tests:
+    - name: web::check_board_reads_an_older_daemon
+      kind: unit
+      state: planned
+  - id: R-18
+    kind: nfr
+    text: WHERE the board holds 400 items, THE SYSTEM SHALL answer the Board's reads (/index, /readiness, /scopes, /critical-path) in at most 64 KB gzipped together and /readiness in at most 32 KB gzipped, keep the index within its 25 KB budget, and answer a warm read of /readiness within 50 ms
+    iso25010:
+    - Performance Efficiency
+    scenario:
+      stimulus: The person opens the Board
+      environment: The daemon on the generated board of 400 items with 4 requirements each and 3 tasks each, after the first read
+      response: The four reads answer; nothing else is read
+      measure: Gzipped bytes of the four reads <= 64 KB, of /readiness <= 32 KB and of /index <= 25 KB, and the median of 20 warm reads of /readiness < 50 ms, checked by monitor_reads::the_board_page_reads_stay_within_their_byte_budget and view_daemon::the_board_reads_meet_their_budget
+    tests:
+    - name: monitor_reads::the_board_page_reads_stay_within_their_byte_budget
+      kind: integration
+      state: planned
+    - name: view_daemon::the_board_reads_meet_their_budget
+      kind: integration
+      state: planned
+  - id: R-19
+    kind: nfr
+    text: WHERE the board holds 450 items, THE SYSTEM SHALL group them within 20 ms and render the Board's first view within 250 ms, drawing at most 2,500 elements
+    iso25010:
+    - Performance Efficiency
+    scenario:
+      stimulus: The Board is drawn from a 450-item index and its readiness
+      environment: "node, the check's generated fixture: 320 finished, 62 in progress, 43 planned, 25 in other statuses; server render through scripts/lib/render.mjs"
+      response: Every lane grouped and drawn with its default open groups
+      measure: Median of 20 boardLanes() runs < 20 ms, median of 5 renders of BoardView < 250 ms, and the rendered markup holds <= 2,500 elements, checked by web::check_board_renders_450_items_within_budget
+    tests:
+    - name: web::check_board_renders_450_items_within_budget
+      kind: unit
+      state: planned
+  - id: R-20
+    kind: nfr
+    text: "THE SYSTEM SHALL make the Board usable by keyboard and screen reader: every group a heading with a disclosure button, every lane bar an image named in words with a table view, every state told by an icon and a word as well as colour, colours from the monitor's tokens only and within its contrast pairs"
+    iso25010:
+    - Interaction Capability
+    scenario:
+      stimulus: The person moves through the Board by keyboard with a screen reader on
+      environment: The rendered BoardView on the check's fixture, in both themes
+      response: Every group, filter and table toggle is reached by Tab and announced with its state
+      measure: No failure from web::check_board_is_keyboard_and_screen_reader_friendly, web::check_ui_uses_tokens_only (extended to the board's stylesheet) and web::check_contrast_pairs
+    tests:
+    - name: web::check_board_is_keyboard_and_screen_reader_friendly
+      kind: unit
+      state: planned
+    - name: web::check_ui_uses_tokens_only
+      kind: unit
+      state: planned
+    - name: web::check_contrast_pairs
+      kind: unit
+      state: planned
+  - id: R-21
+    kind: functional
+    text: WHEN the person opens the Board, THE SYSTEM SHALL let them say at a glance where the work stands, what needs them and what to look at next
+    tests:
+    - name: "manual: the person opens the Board cold and can say, without paging or opening an item, where the work stands, what needs them and what to look at next"
+      kind: manual
+      state: planned
+  affects_docs:
+  - design/components/monitor.md
+  - design/data-flow.md
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T07:19:17.816501256Z
+updated_at: 2026-11-17T07:36:23.095705213Z

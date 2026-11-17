@@ -1,0 +1,29 @@
+id: 20261117T134900Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:FEAT-197
+fields:
+  outcome: confirmed
+  why: FEAT-197's coverage rules and its skill line (add the project's view docs to affects_docs at the design stage) stay true; FTR-006's affects_views is an additional way to name catalog rows and the compliance review it describes is unchanged
+  covers:
+    text_changed_at: 2026-10-21T18:29:27+05:30
+    text_hash: ac60ea8db54c0512
+    commits:
+    - 92a23082cc902950712d885d3c92f4a8f0dbdc40
+    - b3c1010223bfd0f00a99a1998e6a7415fe3acba9
+    - af095d62cfc2c3657c10c119798d8c0b4762d357
+    - c250d7210b113e2025063805114a8c5c99eeee8f
+    - 657a7d9f36747222dde5dd14487b2fcf2ae5b982
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits: []
+sources:
+- label: Architecture coverage rules checked at lifecycle events (item added, moved or edited; ADR accepted; sprint close), with default affects_docs per stage and skill guidance
+  url: item:FEAT-197
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-17T13:49:00.591229129Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

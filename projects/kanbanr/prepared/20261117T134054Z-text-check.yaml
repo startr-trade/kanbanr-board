@@ -1,0 +1,24 @@
+id: 20261117T134054Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:DEF-092
+fields:
+  outcome: confirmed
+  why: DEF-092 states its user docs live under docs/guide per MNT-002 and concerns the generated-block convention in CLAUDE.md and data-flow.md, which MNT-002's path move does not touch.
+  covers:
+    text_changed_at: 2026-11-17T02:10:52+05:30
+    text_hash: d959f866dae62e2e
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    edits: []
+sources:
+- label: A refresh of katalogr's CLAUDE.md block on the default branch is refused, so its checkout stays dirty
+  url: item:DEF-092
+- label: MNT-002 change
+  url: commit:89fc67cbb9feec4d43e159171f51a8913c22be02
+by: Claude
+origin: conversation
+at: 2026-11-17T13:40:54.622350022Z
+rev: 89fc67cbb9feec4d43e159171f51a8913c22be02

@@ -76,7 +76,8 @@ definition:
       checked_rev: 1cc231d
     - name: local_mode::prepare_gate_warns_when_no_stage_asks_for_it
       kind: integration
-      state: planned
+      state: green
+      checked_rev: da8ee12
   - id: R-2
     kind: functional
     text: WHILE a prepared record for a release is open, THE SYSTEM SHALL show it on that release's entry on the Releases page, with Confirm and Reject, in a Prepared, not required panel when no stage's form already shows it, a promotion record for another stage included
@@ -208,4 +209,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T16:44:02.338686391Z
-updated_at: 2026-11-17T02:25:29.320268138Z
+updated_at: 2026-11-17T02:33:13.376885136Z

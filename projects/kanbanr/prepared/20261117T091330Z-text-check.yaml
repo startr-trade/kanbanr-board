@@ -1,0 +1,23 @@
+id: 20261117T091330Z-text-check
+kind: text-check
+subject:
+  item: DEF-075
+  target: item:FTR-016
+fields:
+  outcome: confirmed
+  why: names a file DEF-075 changed (doctor.rs, readiness.rs, store.rs, models.rs, export.rs, FeaturePage.tsx or the skill) but states nothing about the 'declares no docs' warning or affects_no_docs that the merged code contradicts
+  covers:
+    text_changed_at: 2026-11-17T14:39:41+05:30
+    commits:
+    - 1c4da452245f89b1c96b016ac09e0da39a62ef78
+    - ed735840547f81ff8575de6b9f0ee6444a80b1f1
+    edits: []
+sources:
+- label: An optional link to katalogr
+  url: item:FTR-016
+- label: DEF-075 change
+  url: commit:ed735840547f81ff8575de6b9f0ee6444a80b1f1
+by: Claude
+origin: conversation
+at: 2026-11-17T09:13:30.315737492Z
+rev: ed735840547f81ff8575de6b9f0ee6444a80b1f1

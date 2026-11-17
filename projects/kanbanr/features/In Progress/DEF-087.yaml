@@ -71,7 +71,7 @@ definition:
     - name: walkthrough::runbook::tests::talk_since_is_read_from_the_runbook
       kind: unit
       state: green
-      checked_rev: "8408462"
+      checked_rev: 981eec4faea4
     - name: walkthrough::a_talk_expectation_over_a_span_passes_on_an_earlier_question
       kind: integration
       state: green
@@ -84,7 +84,7 @@ definition:
     - name: walkthrough::runbook::tests::a_talk_since_names_an_earlier_step
       kind: unit
       state: green
-      checked_rev: "8408462"
+      checked_rev: 981eec4faea4
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL keep the agile runbook's MT-6 style-question claim over the span from step 2.1 to step 3.3, the step before the design-review sign-off, so that the question counts wherever Claude first scopes the screen, before any design or code is signed off; its MT-7 no-question claim over the span from step 6.1 to step 6.15, so that a question anywhere on the way to the cut counts against it; and in each guide runbook a check MT-10 for FTR-054 R-1 on the step right after its cut
@@ -92,15 +92,15 @@ definition:
     - name: walkthrough::runbook::tests::the_agile_runbook_measures_the_style_question_over_its_span
       kind: unit
       state: green
-      checked_rev: "8408462"
+      checked_rev: 981eec4faea4
     - name: walkthrough::runbook::tests::the_agile_runbook_measures_mt7_over_its_release_span
       kind: unit
       state: green
-      checked_rev: "8408462"
+      checked_rev: 981eec4faea4
     - name: walkthrough::runbook::tests::both_guide_runbooks_check_that_they_reach_their_cut
       kind: unit
       state: green
-      checked_rev: "8408462"
+      checked_rev: 981eec4faea4
   - id: R-4
     kind: functional
     text: WHERE a `press` step on the Review page names no subject, THE SYSTEM SHALL warn at lint that the press clicks the first button whose label starts with its text, and SHALL name the step
@@ -108,7 +108,7 @@ definition:
     - name: walkthrough::runbook::tests::a_press_with_no_subject_on_the_review_page_is_warned
       kind: unit
       state: green
-      checked_rev: "8408462"
+      checked_rev: 981eec4faea4
   - id: R-5
     kind: functional
     text: "THE SYSTEM SHALL describe in its doc comments what the walkthrough code does: a title selector that several items fit equally is ambiguous (never the newest), a pick's policy includes `runbook-context`, and `parse_text_question` also returns a request sentence"
@@ -203,4 +203,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T11:57:09.603177893Z
-updated_at: 2026-11-17T01:20:22.287676763Z
+updated_at: 2026-11-17T01:41:37.844648756Z

@@ -67,7 +67,7 @@ still right, with why, or a correction naming an item on the board. The sign-off
 settlements, so the person signs with nothing to fill in. A `checked` entry now also records `by`,
 `origin`, `at`, `rev` (the newest commit of the change it was checked against), `text_changed_at`,
 `why` and `prepared` (the record's id); each is optional, so older entries read as before. A
-settlement stops covering a flag when a newer commit names the same text. A person can still send
+settlement stops covering a flag when a newer commit names the same text. It covers the text by its hash (`covers.text_hash`, [DEF-102](/p/kanbanr/feature/DEF-102)), so a task, test, history or status write to the item that holds the text does not end it; a record made before hashes falls back to `text_changed_at`. A person can still send
 `checked` with the request from their own terminal.
 
 **The sign-off remembers the code it was given for** ([DEF-046](/p/kanbanr/feature/DEF-046)). A
@@ -412,4 +412,5 @@ A rename keeps the old code in the item's own file as `aliases`, a top-level lis
 ## What the index and the readiness read carry ([FTR-078](/p/kanbanr/feature/FTR-078), [DEF-104](/p/kanbanr/feature/DEF-104))
 
 Derived, never stored. `IndexItem.entered_on` is the day (`YYYY-MM-DD`) the item entered its current status, absent when no time is known. The index's `flow` is one `LaneFlow {status, days: [{day, entered, left}]}` per displayed lane for the last days (counted when the index is built; only days on which something moved). `NextStage` gained `checks`, a `CheckTally {family, asked, missing}` for each of the five families (`definition`, `approval`, `signoffs`, `tests`, `docs`), and `delegated`, the sign-off and approval gaps a delegation in force holds for Claude (`DelegatedGap {check, name, delegation, until}`); those gaps count in `missing` and stay out of `for_you`. Both are omitted when empty and additive.
+
 

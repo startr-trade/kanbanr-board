@@ -24,8 +24,8 @@ todo_lists:
     changed_at: 2026-11-17T01:05:35.070267929Z
   - key: T2
     text: "T2: api/crates/kanbanr-core/src/dispatch.rs: list_summaries_for(store, board) and ProjectSummary.board. api/crates/kanbanr-core/src/server.rs: Meta::for_boards. No test of its own (covered in T3). [haiku] Depends on T1."
-    state: InProgress
-    changed_at: 2026-11-17T01:21:53.209396197Z
+    state: Completed
+    changed_at: 2026-11-17T01:31:14.160495397Z
   - key: T3
     text: "T3: api/crates/kanbanr-server/src/lib.rs and routes.rs: AppState.boards; store_for is DEF-081's existing helper store_for(st, p), whose body changes from st.store to boards.for_project(p) (X11: no second helper, and DEF-0…"
     state: NotStarted
@@ -310,4 +310,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:53:06.779654382Z
-updated_at: 2026-11-17T01:21:53.209396197Z
+updated_at: 2026-11-17T01:31:14.160495397Z

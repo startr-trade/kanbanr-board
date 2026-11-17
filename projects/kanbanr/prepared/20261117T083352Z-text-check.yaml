@@ -1,0 +1,22 @@
+id: 20261117T083352Z-text-check
+kind: text-check
+subject:
+  item: DEF-085
+  target: item:DEF-083
+fields:
+  outcome: confirmed
+  why: "compared its scm.rs mentions with the merged scm.rs: it quotes no setup_hint wording ('the one exception'); DEF-085 changed only that sentence and its test"
+  covers:
+    text_changed_at: 2026-11-17T02:36:26+05:30
+    commits:
+    - f4c292a663e5f6e6f41d4eefdfd1d2ecac4e4a33
+    edits: []
+sources:
+- label: Agreeing the charter after setup leaves CLAUDE.md modified on main, so Promote to main refuses the dirty checkout
+  url: item:DEF-083
+- label: DEF-085 change
+  url: commit:f4c292a663e5f6e6f41d4eefdfd1d2ecac4e4a33
+by: Claude
+origin: conversation
+at: 2026-11-17T08:33:52.615744023Z
+rev: f4c292a663e5f6e6f41d4eefdfd1d2ecac4e4a33

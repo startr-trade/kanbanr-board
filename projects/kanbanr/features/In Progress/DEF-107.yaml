@@ -43,14 +43,14 @@ definition:
     kind: functional
     text: WHEN signoff or approve prints its confirmation, THE SYSTEM SHALL name the recorder and delegation from the record just written (the sign-off with the requested id, or the approval), never from another sign-off on the item
     tests:
-    - name: cli::signoff_by_the_person_prints_the_person_when_an_earlier_signoff_was_delegated
+    - name: local_mode::signoff_by_the_person_prints_the_person_when_an_earlier_signoff_was_delegated
+      kind: integration
+      state: planned
+    - name: tests::recorded_by_reads_the_named_signoff
       kind: unit
       state: planned
-    - name: cli::recorded_by_reads_the_named_signoff
-      kind: unit
-      state: planned
-    - name: cli::signoff_under_a_delegation_still_prints_claude_under_it
-      kind: unit
+    - name: local_mode::signoff_under_a_delegation_still_prints_claude_under_it
+      kind: integration
       state: planned
   approval:
     by: Venkatraman B
@@ -106,4 +106,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T10:02:31.719764009Z
-updated_at: 2026-11-17T12:50:35.127671263Z
+updated_at: 2026-11-17T12:57:07.014783811Z

@@ -1,0 +1,23 @@
+id: 20261117T133940Z-text-check
+kind: text-check
+subject:
+  item: FTR-049
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: Its dashed pending band labelled pending (FTR-049's chips) is drawn by ui/Timeline.tsx as described, and its kit text names nothing FTR-049 changed
+  covers:
+    text_changed_at: 2026-11-17T04:51:17+05:30
+    text_hash: 7fc6a3bca8f4ec8f
+    commits:
+    - 685e457b1af3dda6efb1c00962123bd8fae1467c
+    edits: []
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: FTR-049 change
+  url: commit:685e457b1af3dda6efb1c00962123bd8fae1467c
+by: Claude
+origin: conversation
+at: 2026-11-17T13:39:40.542236799Z
+rev: 685e457b1af3dda6efb1c00962123bd8fae1467c

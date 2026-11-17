@@ -39,7 +39,8 @@ todo_lists:
     changed_at: 2026-11-17T01:48:31.006872409Z
   - key: T6
     text: "T6: Skill, docs, changelog: skill/kanbanr/SKILL.md (release section, the sentence above; and the DEF-019 paragraph: integrating into the item's own open release needs no override); docs/guide/using/processes.md (the items…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T01:48:31.464213989Z
   created_at: 2026-11-16T18:29:29.418246803Z
 definition:
   statement: A release that is never ready to move main or be cut while a planned item's branch is not merged into it, for the person promoting a release, so that pressing Promote to main can never fast-forward main to a release that lacks the fix it was made for
@@ -198,4 +199,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:37:30.711200742Z
-updated_at: 2026-11-17T01:48:31.006872409Z
+updated_at: 2026-11-17T01:48:31.464213989Z

@@ -1,0 +1,23 @@
+id: 20261117T133418Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: item:FEAT-159
+fields:
+  outcome: confirmed
+  why: Its Problem paragraph says a person approves with kanbanr approve or the Review page's button and that Claude records no verdict; the grouped Review page still has those buttons as group actions and FTR-038 R-4 still refuses Claude any group decision
+  covers:
+    text_changed_at: 2026-10-04T23:08:40+05:30
+    text_hash: 94612018b1a67782
+    commits:
+    - 7ec343570ce9b7ec7b394ddc0cae639084eaa969
+    edits: []
+sources:
+- label: "Decisions in Claude Code: a plan to scope an item, a question to decide it"
+  url: item:FEAT-159
+- label: FTR-038 change
+  url: commit:7ec343570ce9b7ec7b394ddc0cae639084eaa969
+by: Claude
+origin: conversation
+at: 2026-11-17T13:34:18.205291073Z
+rev: 7ec343570ce9b7ec7b394ddc0cae639084eaa969

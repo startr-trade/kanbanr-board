@@ -553,7 +553,7 @@ new request. A decision whose items, action or target differ from the command is
 `GET /projects/{p}/charter/progress` is derived on each read from `charter.yaml`, `releases.yaml`,
 `lessons.yaml` and the items with their specs, through one `store.load`; it is memoised per board
 revision, warmed by the background pass, and re-read by the page on the tags `charter`, `items`,
-`releases` and `lessons`. A missing releases or lessons file reads as empty; an unreadable one is
+`releases`, `lessons`, `sprints` and `milestones`. A missing releases or lessons file reads as empty; an unreadable one is
 an error. Nothing is stored. See [the monitor](/p/kanbanr/docs/file/design/components/monitor.md).
 
 ## How the plan is read ([FTR-061](/p/kanbanr/feature/FTR-061))

@@ -1,0 +1,28 @@
+id: 20261117T091753Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: item:FTR-041
+fields:
+  outcome: confirmed
+  why: "names a file DEF-081 changed (dispatch.rs, store.rs, server lib.rs/routes.rs/watcher.rs, api.ts, the pages) or the memo/useQuery, and what it says matches the merged code: core read routes memoised per board revision, useQuery with urls/TAGS, the compact /index"
+  covers:
+    text_changed_at: 2026-11-17T12:10:22+05:30
+    commits:
+    - 6ab98441553d1b4d0ab5e81dcf0da51b0725b64c
+    - 21fdc54a596eae211d7b45f5e5965580ac7b4eb9
+    - 657049443a03ac1d87053f89bd001bc387143421
+    - d5728e17849301803bcf7538fe7346fedae8e381
+    - f811b5805e71737d524e76adec8645b69cb6aa2a
+    - c7a8e21e57c8226364b1f0fa9dbe8356565bb1bb
+    - 066e4ed46977a5d7ba7af1060720ecd1b8702245
+    edits: []
+sources:
+- label: The Releases page groups releases into Current, Planned and Released tabs, each release an accordion with a table of its items
+  url: item:FTR-041
+- label: DEF-081 change
+  url: commit:066e4ed46977a5d7ba7af1060720ecd1b8702245
+by: Claude
+origin: conversation
+at: 2026-11-17T09:17:53.49608493Z
+rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245

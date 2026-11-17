@@ -106,7 +106,8 @@ definition:
       checked_rev: 8f6ce66
     - name: local_mode::setup_proposes_packs_from_the_facts
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 7dc998e
   - id: R-2
     kind: functional
     text: WHEN a design first touches an area that is not answered, THE SYSTEM SHALL ask that area's question before the design is offered for review, and SHALL never ask an answered area again
@@ -354,4 +355,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-11T12:41:49.064067778Z
-updated_at: 2026-11-17T02:56:06.585684024Z
+updated_at: 2026-11-17T02:56:07.173459175Z

@@ -148,7 +148,8 @@ definition:
       checked_rev: 45d1467fe6e3ff30f7cbf787c054e687d9681a6d
     - name: local_mode::scope_drift_names_a_tasks_footprint_drift
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 45d1467fe6e3ff30f7cbf787c054e687d9681a6d
   - id: R-7
     kind: functional
     text: WHEN `kanbanr todo from-design <CODE>` runs, THE SYSTEM SHALL read the item's Design implementation-task list and print, for each task, whether it is new, changed or unchanged on the board with its dependencies, files and estimate, and with `--apply` SHALL add and edit those tasks in one batch without changing any task's state
@@ -325,4 +326,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:21.761566411Z
-updated_at: 2026-11-17T04:29:50.952102603Z
+updated_at: 2026-11-17T04:29:51.515616782Z

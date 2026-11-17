@@ -106,11 +106,11 @@ definition:
     - name: decisions::tests::a_delegated_verdict_is_accepted_within_the_delegation_and_refused_outside_it
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 981eec4faea4
     - name: decisions::tests::claude_cannot_record_or_widen_a_delegation
       kind: unit
       state: green
-      checked_rev: e7c7126ceb23a7c2293c21f75ee7705f4fa07acf
+      checked_rev: 981eec4faea4
     - name: decisions::tests::under_from_a_terminal_is_refused
       kind: unit
       state: green
@@ -126,7 +126,7 @@ definition:
     - name: decisions::tests::a_delegated_verdict_records_its_delegation
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: 981eec4faea4
     - name: decisions_routes::delegated_decisions_are_listed_on_the_review_page_to_keep_or_undo
       kind: integration
       state: green
@@ -194,4 +194,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-07T12:52:59.05620061Z
-updated_at: 2026-11-17T08:46:11.889263799Z
+updated_at: 2026-11-17T11:08:54.731886903Z

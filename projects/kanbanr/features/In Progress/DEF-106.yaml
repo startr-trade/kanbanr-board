@@ -75,7 +75,8 @@ definition:
     tests:
     - name: reviewgroups::tests::the_outline_names_every_group_the_config_can_have
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: review_groups::the_outline_answers_from_config_alone
       kind: integration
       state: planned
@@ -135,10 +136,12 @@ definition:
     tests:
     - name: reviewgroups::tests::one_revision_computes_the_queue_once
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: reviewgroups::tests::a_board_or_code_change_computes_it_again
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: git::tests::one_revision_walks_history_once_for_every_path_asked
       kind: unit
       state: green
@@ -173,10 +176,12 @@ definition:
       checked_rev: 299a91b
     - name: decisions::tests::grant_provenance_from_shared_history_matches_file_history
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: reviewgroups::tests::summary_slices_and_queue_match_the_unshared_answers
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: manual::tests::is_manual_test_in_agrees_with_dispatch_is_manual_test
       kind: unit
       state: green
@@ -376,4 +381,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T09:14:10.91457062Z
-updated_at: 2026-11-17T10:58:46.7055428Z
+updated_at: 2026-11-17T11:08:54.731484468Z

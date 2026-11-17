@@ -1,0 +1,23 @@
+id: 20261117T134039Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:DEF-087
+fields:
+  outcome: confirmed
+  why: DEF-087 says its user docs live under docs/guide (walkthrough.md) per MNT-002, whose M2 moved the walkthrough fixtures' guide paths; its runbook 'since' rule is unaffected.
+  covers:
+    text_changed_at: 2026-11-17T05:57:32+05:30
+    text_hash: ab50c4bc6eecdf3c
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    edits: []
+sources:
+- label: A walkthrough can expect a question only in one step, but Claude asks the style question when it first scopes the screen
+  url: item:DEF-087
+- label: MNT-002 change
+  url: commit:1f4623df3ca76892962e59da6137b48878065b8e
+by: Claude
+origin: conversation
+at: 2026-11-17T13:40:39.057727973Z
+rev: 1f4623df3ca76892962e59da6137b48878065b8e

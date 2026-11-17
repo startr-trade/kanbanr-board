@@ -1,0 +1,23 @@
+id: 20261117T093534Z-text-check
+kind: text-check
+subject:
+  item: FTR-047
+  target: item:DEF-081
+fields:
+  outcome: confirmed
+  why: names nav.ts, NAV entries, App.tsx or a page area FTR-047 changed; what it states (Catalog under Records after Docs, Baseline under Architecture, Plan replacing Schedule and Gantt, the shell reading /index) matches the merged web/src/nav.ts
+  covers:
+    text_changed_at: 2026-11-17T14:20:29+05:30
+    commits:
+    - ae594c6c691309e712aadcb71828916381cf17b3
+    - 4719737bf1e151b087e5cc3d46d2649aea8b1b44
+    edits: []
+sources:
+- label: Every monitor page fetches the whole 4 MB board two or three times, uncompressed and uncached
+  url: item:DEF-081
+- label: FTR-047 change
+  url: commit:4719737bf1e151b087e5cc3d46d2649aea8b1b44
+by: Claude
+origin: conversation
+at: 2026-11-17T09:35:34.568500566Z
+rev: 4719737bf1e151b087e5cc3d46d2649aea8b1b44

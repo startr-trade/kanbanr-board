@@ -77,7 +77,8 @@ definition:
       checked_rev: c9d0cd9
     - name: web::check_releases_tabs_carry_counts_and_open_current_first
       kind: unit
-      state: planned
+      state: green
+      checked_rev: ef8a810
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL list each tab's releases newest first by version, a pre-release before its release, by the one order DEF-034 R-1 sets, with the first release open and the rest closed unless the URL names the open ones
@@ -279,4 +280,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:07:38.862067635Z
-updated_at: 2026-11-17T06:18:47.300773052Z
+updated_at: 2026-11-17T06:25:33.593042057Z

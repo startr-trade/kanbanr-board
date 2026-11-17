@@ -1,0 +1,24 @@
+id: 20261117T085011Z-text-check
+kind: text-check
+subject:
+  item: DEF-091
+  target: item:DEF-072
+fields:
+  outcome: confirmed
+  why: DEF-072 names docsbuilt.rs and coderepo.rs for moved_on/changed_between; DEF-091's changed_since_fork in repository_unbuilt is separate and both are as merged
+  covers:
+    text_changed_at: 2026-11-17T03:50:21+05:30
+    commits:
+    - a1e0276a0df972b93a8196a32b128613a6d7da75
+    - ebf51457a8f18ad30843db562dc6e02acc883b1b
+    - 511a1e46e6c656a5df696acbd212f553471ca10a
+    edits: []
+sources:
+- label: A docs-folded sign-off lapses on a commit that changes only tests
+  url: item:DEF-072
+- label: DEF-091 change
+  url: commit:511a1e46e6c656a5df696acbd212f553471ca10a
+by: Claude
+origin: conversation
+at: 2026-11-17T08:50:11.017742684Z
+rev: 511a1e46e6c656a5df696acbd212f553471ca10a

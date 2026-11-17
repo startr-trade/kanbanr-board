@@ -72,7 +72,42 @@ definition:
     - name: web::check_needs_you_warns_when_a_delegation_ends_soon
       kind: unit
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-17T08:22:47.020318379Z
+    rev: b51aa47400dc2b19
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 2b9fda4be55f405f
+      "requirements/R-1/tests/readiness::tests::a_delegated_signoff_is_not_counted_as_the_persons": fc04780a9783f34a
+      requirements/R-2: a5ae397b929aadf7
+      "requirements/R-2/tests/readiness::tests::an_expired_delegation_returns_the_gap_to_the_person": 27149a0050fddfab
+      requirements/R-3: 9d069728c67c27ea
+      "requirements/R-3/tests/web::check_card_shows_delegated_gaps_as_claudes": 64e2f581affcb350
+      requirements/R-4: b8a2927ee05634b4
+      "requirements/R-4/tests/local_mode::session_start_counts_only_the_persons_decisions": b815c2d7b2ee5518
+      "requirements/R-4/tests/web::check_needs_you_leaves_out_delegated_gaps": 9354ff526a0ce3e1
+      requirements/R-5: 69da6ca10eb8175b
+      "requirements/R-5/tests/web::check_needs_you_in_delegated_mode_reads_yours_decided_held": 5ecdef72ac090735
+      requirements/R-6: 54a2f4630dd95b9e
+      "requirements/R-6/tests/web::check_needs_you_warns_when_a_delegation_ends_soon": e3196ae8538cbd28
+      statement: 20dce288583849f1
+      zachman/how: de2daabb65107cfa
+      zachman/what: 9f71722be58c7245
+      zachman/when: 3949bec9197bac24
+      zachman/where: 91967c606bdeb92d
+      zachman/who: dd3fefb9beccfd3b
+      zachman/why: 9081b9d57adba596
+    origin: monitor
+  approvals:
+  - at: 2026-11-17T08:22:47.020318379Z
+    by: Venkatraman B
+    verdict: approved
+    rev: b51aa47400dc2b19
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/components/monitor.md
 created_at: 2026-11-17T07:24:43.564058326Z
-updated_at: 2026-11-17T07:31:41.405244959Z
+updated_at: 2026-11-17T08:22:47.020318379Z

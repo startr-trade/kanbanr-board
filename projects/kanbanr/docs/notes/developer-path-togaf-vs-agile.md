@@ -1,10 +1,10 @@
 # A developer's path to a release: TOGAF and agile (SPK-002)
 
-Draft for the maintainer. Numbers come from the derived tables. Nothing here is filed yet.
+Published by [SPK-002](/p/kanbanr/feature/SPK-002) (T14, 13 Nov 2026). Numbers come from the derived tables. The maintainer took reading A the same day (section 8); [DOC-009](/p/kanbanr/feature/DOC-009) carries the change to the guides and the setup interview.
 
 ## 1. Answer
 
-The rule does not settle this alone. The TOGAF run fails the gate (step 1): the board said the first release was shipped while that release's workflow had failed. That leaves one eligible run, and the rule compares eligible runs, so steps 2 and 3 have no pair. Two readings are possible (section 8). Read one: agile becomes the default because TOGAF failed step 1. Read two: the rule gives no recommendation, and agile's lead is information only. Side by side, agile is lower by more than 20% on all three measures: decisions per item, confusion events and active time. Choosing the reading is the person's call at T14. Most of the sharp edges are in both processes, so they belong to kanbanr, not to either process.
+The rule does not settle this alone. The TOGAF run fails the gate (step 1): the board said the first release was shipped while that release's workflow had failed. That leaves one eligible run, and the rule compares eligible runs, so steps 2 and 3 have no pair. Two readings are possible (section 8). Read one: agile becomes the default because TOGAF failed step 1. Read two: the rule gives no recommendation, and agile's lead is information only. Side by side, agile is lower by more than 20% on all three measures: decisions per item, confusion events and active time. The maintainer chose reading A on 13 Nov 2026: agile is the default, and TOGAF stays available (section 8). Most of the sharp edges are in both processes, so they belong to kanbanr, not to either process.
 
 ## 2. Setup
 

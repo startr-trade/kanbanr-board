@@ -27,8 +27,8 @@ todo_lists:
     changed_at: 2026-11-17T10:42:48.352882041Z
   - key: T3
     text: "T3 Changelog, walkthrough and board docs — `CHANGELOG.md` (HOT) under Unreleased, Fixed: \"`kanbanr check` and the docs-folded sign-off no longer report an item's repository docs as unchanged once its branch is merged into the sprint: a doc counts as written when any commit for the item (its `Refs:` trailer) or its branch touched it since the item entered In Progress, a doc listed under a path that was moved is judged at its path today, and a name that is no file says so (DEF-105).\" Then run `tools/docs/sync.sh` and commit `docs/guide/project/changelog.md` with it (L-38). Run the walkthrough (R-7): a release build from this branch, `kanbanr check FTR-033 FTR-048 FTR-049 FTR-058 FTR-076` from a shared clone at the sprint line over a copy of the board, with the output recorded through `kanbanr walkthrough run` / `kanbanr prepare test`. At docs-folded (by the coordinator), fold the rule into [design/data-flow.md](/p/kanbanr/docs/file/design/data-flow.md)'s docs-built paragraph. Tests: `kanbanr check DEF-105`, `docs::tests::*`. Depends on T2. [haiku] 1 agent-hour."
-    state: InProgress
-    changed_at: 2026-11-17T10:42:55.260057624Z
+    state: Completed
+    changed_at: 2026-11-17T11:03:37.840384351Z
   created_at: 2026-11-17T10:12:14.59488284Z
 definition:
   statement: A docs-folded check that judges a repository doc written by an item when any commit carrying the item's Refs trailer, or sitting on one of its branches, touched it since the item first entered its build stage, merged or not, and that names each doc by its path today, following the repository's renames, for the person and Claude reading kanbanr check, so that the documents still needed are only the ones really not written
@@ -222,4 +222,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T08:28:45.281157488Z
-updated_at: 2026-11-17T10:51:50.722384347Z
+updated_at: 2026-11-17T11:03:37.840384351Z

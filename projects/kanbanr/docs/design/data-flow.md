@@ -708,3 +708,25 @@ flowchart LR
 - **The daemon.** Both routes are in `reads_code_repo`, so they get the repository the daemon was started in; started without one they answer 409 "position … is not here: no checkout on this machine". `only_params` refuses a query key outside `root`, `max-nodes`, `at` as 400, so a misspelt argument cannot become a default. `core_err` maps every `CoreError` through `status()` as before; `PositionUnavailable` is the one new arm (409).
 - **No board write, no lock, no clock.** The body holds repo-relative paths only; the tests check it against the scratch root, the temporary directory, the host name and the year.
 
+## How a repository doc is read at a picked position ([FTR-004](/p/kanbanr/feature/FTR-004))
+
+A **pick** names a position the way a person thinks of it: `main`, `worktree`, an item code, a
+sprint code, a release version, or a commit (`picks::parse_pick`, whole-string matches in that
+order). `picks::resolve` turns it into a `Picked`: the position, whether it is read from git or
+from disk, the banner's `label` (`FTR-004 · feat/FTR-004-read-docs @ 1a2b3c4`, `v0.6.0 · tag v0.6.0
+@ 9fe1d20`) and `resolved_from`, the rule it used. An item resolves to its recorded merge commit,
+else its one branch's tip, else the merge on main whose `Refs:` trailer names it; a sprint to its
+recorded closing commit, its tag or its branch; a release to its tag commit, its tag or its branch;
+a commit the repository lacks is `PositionUnavailable` (409, exit 6). `repodocs::read`, `tree` and
+`read_bytes` then read through FTR-003's `read_at` and `tree_at`: a missing file says whether main
+has it, a moved position is an error naming the path, and nothing is written or checked out.
+
+Surfaces: `GET /projects/{p}/positions` (the picker's list), `…/positions/resolve?at=`,
+`…/repo-docs?at=` (the `docs/` tree), `…/repo-docs/content?path=&at=` (the banner and the text in
+one answer) and `…/repo-docs/raw?path=&at=`, all in `reads_code_repo`, `at` absent meaning main;
+`kanbanr doc show <docs/path> --at <pick>`; and the monitor's `/p/{p}/repo/<path>?at=` page with
+the position picker, reached from Docs. A relative `docs/` link in a spec is a `Ref::RepoDoc`, not a
+board doc: the monitor links it at the item's position, and doctor's `scan_repository_links`
+reports one that is not in the code repository at the item's position (at main for an item with no
+branch yet).
+

@@ -72,7 +72,8 @@ definition:
     tests:
     - name: web::check_pages_never_fetch_the_whole_board
       kind: unit
-      state: planned
+      state: green
+      checked_rev: f811b58
     - name: monitor_reads::the_shell_and_link_index_read_only_the_compact_index
       kind: integration
       state: green
@@ -348,4 +349,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-17T00:32:57.791798736Z
+updated_at: 2026-11-17T00:59:10.905168604Z

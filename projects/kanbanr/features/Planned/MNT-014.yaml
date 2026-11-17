@@ -12,5 +12,48 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: History reads answered from one shared walk per board revision, for the person and Claude reading the board, so that a read stops slowing down with every commit
+  goals:
+  - G-5
+  - G-0
+  zachman:
+    what: "history questions: when a file last changed, its versions, whether a doc changed since a sign-off"
+    how: one revwalk per board revision, shared by every question a read asks; DocHistory's pattern extended to file_history and the doctor
+    where: kanbanr-core git.rs and its callers (readiness, doctor, decisions, docs at a position)
+    when: every CLI read and every monitor GET that asks a history question
+    who: the person reading the monitor; Claude reading the board between steps
+    why: "file_history walks every commit from HEAD per file per call: on this board (10,639 commits) `kanbanr board` opens 21,384 git objects and takes 1.5 s, `doctor` 3.3 s; the katalogr board (7,787 commits, constant activity) is slower still"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a read asks more than one history question at one board revision, THE SYSTEM SHALL walk the board's history at most once for that read
+    tests:
+    - name: git::tests::one_read_walks_history_once
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL give every history answer the full walk gives, on the same board
+    tests:
+    - name: git::tests::shared_walk_gives_the_answers_of_file_history
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: nfr
+    text: WHERE a board has 10,000 or more commits, THE SYSTEM SHALL answer `kanbanr board` and `kanbanr doctor` in a time that does not grow with the number of history questions
+    iso25010:
+    - Performance efficiency
+    scenario:
+      stimulus: kanbanr board, kanbanr doctor
+      environment: a generated board of 10,000 commits and 200 items, warm file cache
+      response: each reads history once
+      measure: budget set by benchmark at the design stage, checked by git::perf::board_read_on_ten_thousand_commits
+    tests:
+    - name: git::perf::board_read_on_ten_thousand_commits
+      kind: integration
+      state: planned
+  affects_docs:
+  - design/data-flow.md
 created_at: 2026-11-17T06:59:51.99977916Z
-updated_at: 2026-11-17T06:59:52.230231043Z
+updated_at: 2026-11-17T07:00:00.050290646Z

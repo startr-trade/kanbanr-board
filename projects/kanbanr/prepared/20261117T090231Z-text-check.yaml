@@ -1,0 +1,25 @@
+id: 20261117T090231Z-text-check
+kind: text-check
+subject:
+  item: DEF-087
+  target: item:FTR-054
+fields:
+  outcome: confirmed
+  why: FTR-054 says MT-10 is built inside DEF-087 T5 on a step right after each cut (6.20a TOGAF, 6.16a agile); the merged fixtures and the board runbooks have exactly that
+  covers:
+    text_changed_at: 2026-11-17T09:28:12+05:30
+    commits:
+    - d6024f99bb39d9d35566ad420251f81c894c52a8
+    - ef651431e5f6e206da465901340d1b1b97a94920
+    - 760198ad3fcf8661407cddb9a85a1267dc51d12b
+    - 4a47d87b217de791a4ebd936fc1d4af7bf7fd719
+    edits: []
+sources:
+- label: Both guides run headlessly to a cut release (FTR-037 R-7, carried into v0.8.0)
+  url: item:FTR-054
+- label: DEF-087 change
+  url: commit:4a47d87b217de791a4ebd936fc1d4af7bf7fd719
+by: Claude
+origin: conversation
+at: 2026-11-17T09:02:31.917904572Z
+rev: 4a47d87b217de791a4ebd936fc1d4af7bf7fd719

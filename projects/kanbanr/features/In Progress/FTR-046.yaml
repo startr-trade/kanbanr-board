@@ -124,7 +124,8 @@ definition:
     tests:
     - name: web::check_matrix_cells_link_to_their_lists
       kind: unit
-      state: planned
+      state: green
+      checked_rev: a711348
     - name: web::check_timeline_scales_and_clamps_to_its_window
       kind: unit
       state: planned
@@ -332,4 +333,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.035079768Z
-updated_at: 2026-11-17T00:32:10.731988038Z
+updated_at: 2026-11-17T00:35:40.767890456Z

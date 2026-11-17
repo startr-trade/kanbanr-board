@@ -1,0 +1,30 @@
+id: 20261117T091704Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: item:FTR-030
+fields:
+  outcome: confirmed
+  why: "names a file DEF-081 changed (dispatch.rs, store.rs, server lib.rs/routes.rs/watcher.rs, api.ts, the pages) or the memo/useQuery, and what it says matches the merged code: core read routes memoised per board revision, useQuery with urls/TAGS, the compact /index"
+  covers:
+    text_changed_at: 2026-11-17T12:41:16+05:30
+    commits:
+    - f9c0dee51141b7249eb1638ab929ecf5bab608d0
+    - 6ab98441553d1b4d0ab5e81dcf0da51b0725b64c
+    - 21fdc54a596eae211d7b45f5e5965580ac7b4eb9
+    - 657049443a03ac1d87053f89bd001bc387143421
+    - b6ed713bc03c65b5a608cb7d547a5b0b98d68634
+    - d5728e17849301803bcf7538fe7346fedae8e381
+    - 3c45db3935905c794319c56c0bb433fc8d4cded7
+    - f811b5805e71737d524e76adec8645b69cb6aa2a
+    - 1f16506acc06e36f19a6817c7a36571cfacb72a1
+    edits: []
+sources:
+- label: Host a read-only monitor on Kubernetes, kept current from the board's git remote
+  url: item:FTR-030
+- label: DEF-081 change
+  url: commit:1f16506acc06e36f19a6817c7a36571cfacb72a1
+by: Claude
+origin: conversation
+at: 2026-11-17T09:17:04.352425274Z
+rev: 1f16506acc06e36f19a6817c7a36571cfacb72a1

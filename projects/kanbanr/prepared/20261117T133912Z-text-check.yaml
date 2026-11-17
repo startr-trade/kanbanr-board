@@ -1,0 +1,27 @@
+id: 20261117T133912Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: item:DEF-027
+fields:
+  outcome: confirmed
+  why: DEF-027's only conversation-related line is that its T9 coordinator stamp is not built and closed without code; FTR-035 does not add a stamp, and nothing in DEF-027 says conversation verdicts are unreachable
+  covers:
+    text_changed_at: 2026-11-15T00:53:53+05:30
+    text_hash: 662bfc0e1be808ce
+    commits:
+    - 6d1e3bc9e75b37773af12dc4fc5675e92a8a5aa8
+    - 26d9f33f3f5e5a9362599073a7921ed7280001ac
+    - 83f918db98ee99439f0bc5f627d6e4902c91b49e
+    - 34c47ce1f07454f1f03fa2268735353959e05517
+    - 73628de691ce83c086ab94b3deb401e77049ccf9
+    edits: []
+sources:
+- label: The coordinator's shell is trapped once it enters an agent's worktree
+  url: item:DEF-027
+- label: FTR-035 change
+  url: commit:73628de691ce83c086ab94b3deb401e77049ccf9
+by: Claude
+origin: conversation
+at: 2026-11-17T13:39:12.586717548Z
+rev: 73628de691ce83c086ab94b3deb401e77049ccf9

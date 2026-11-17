@@ -103,7 +103,8 @@ definition:
       checked_rev: af095d6
     - name: tests::the_first_build_waits_for_the_system_baseline
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
   - id: R-5
     kind: functional
     text: THE SYSTEM SHALL add system_baseline_accepted to the build role's gate of every built-in process through the method's system-baseline part, so a new project carries it, and SHALL leave an existing project's gates unchanged until kanbanr catalog baseline init or kanbanr config method --on system-baseline
@@ -331,4 +332,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243367992Z
-updated_at: 2026-11-17T07:16:40.573357403Z
+updated_at: 2026-11-17T07:30:08.327260136Z

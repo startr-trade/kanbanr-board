@@ -107,7 +107,8 @@ definition:
       checked_rev: bb1da79885c48fdcabd9ed71f9fa501eeb3c050b
     - name: view_daemon::repo_doc_routes_answer_at_a_position_and_say_what_they_read
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 6842ab9
   - id: R-3
     kind: functional
     text: WHILE a doc page is shown, THE SYSTEM SHALL say which path it read, at which position, and whether from git, from disk or from the board
@@ -346,4 +347,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243319086Z
-updated_at: 2026-11-17T05:55:48.038693011Z
+updated_at: 2026-11-17T06:08:43.010950601Z

@@ -1,0 +1,26 @@
+id: 20261117T135037Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:FTR-048
+fields:
+  outcome: confirmed
+  why: FTR-048 (the Overview landing page, Needs you) sits before FTR-006 T7 in the Overview/FeaturePage/ReviewPage chain per the plan, and its text does not claim what a waiting system-baseline decision looks like on the Overview
+  covers:
+    text_changed_at: 2026-11-17T02:03:32+05:30
+    text_hash: 7b0871f871468a9d
+    commits:
+    - 92a23082cc902950712d885d3c92f4a8f0dbdc40
+    - c250d7210b113e2025063805114a8c5c99eeee8f
+    - 657a7d9f36747222dde5dd14487b2fcf2ae5b982
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    edits: []
+sources:
+- label: A Project Overview as the landing page, led by what needs the person and what is happening now
+  url: item:FTR-048
+- label: FTR-006 change
+  url: commit:c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+by: Claude
+origin: conversation
+at: 2026-11-17T13:50:37.909458597Z
+rev: c69f7eaef1a76243ec88c3d56840ef98cbdcf495

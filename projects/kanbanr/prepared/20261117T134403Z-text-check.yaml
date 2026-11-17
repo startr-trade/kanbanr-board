@@ -1,0 +1,27 @@
+id: 20261117T134403Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:DEF-043
+fields:
+  outcome: confirmed
+  why: "DEF-043 concerns checks needing a push and overrides past them in release stages and readiness; FTR-016 adds no stage requirement (spec: no stage may require a snapshot), so none of DEF-043's rules about requirements changed"
+  covers:
+    text_changed_at: 2026-11-15T00:53:54+05:30
+    text_hash: 069cb589c1113efe
+    commits:
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    - a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+    - 6b24a0262e5ae5b540afffcb565021685c6ab67c
+    - 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+    edits: []
+sources:
+- label: Checks that need a push block Promote to main, and the overrides past them are never ratified
+  url: item:DEF-043
+- label: FTR-016 change
+  url: commit:5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+by: Claude
+origin: conversation
+at: 2026-11-17T13:44:03.592901803Z
+rev: 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c

@@ -98,7 +98,8 @@ definition:
       checked_rev: b2e8ee8
     - name: local_mode::finish_completes_an_item_whose_only_open_test_is_a_judgement_test
       kind: integration
-      state: planned
+      state: green
+      checked_rev: b2e8ee8
   - id: R-4
     kind: functional
     text: WHEN a release is cut, THE SYSTEM SHALL list each requirement of its items whose judgement test is not green, and that has no other green test, among the requirements the person accepts untested at the cut
@@ -243,4 +244,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T17:43:08.799193711Z
-updated_at: 2026-11-17T03:10:44.212075326Z
+updated_at: 2026-11-17T03:10:44.696359558Z

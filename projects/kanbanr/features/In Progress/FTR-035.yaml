@@ -73,11 +73,11 @@ definition:
     - name: passes::tests::an_approving_answer_makes_a_matching_one_time_pass
       kind: unit
       state: green
-      checked_rev: d549855
+      checked_rev: 981eec4faea4
     - name: passes::tests::a_tag_is_read_by_its_tokens_and_nothing_else
       kind: unit
       state: green
-      checked_rev: d549855
+      checked_rev: 981eec4faea4
     - name: hooks::tests::install_registers_the_ask_user_question_hook
       kind: unit
       state: green
@@ -85,7 +85,7 @@ definition:
     - name: local_mode::decisions_heard_makes_a_pass_and_the_verdict_uses_it_once
       kind: integration
       state: green
-      checked_rev: 73628de
+      checked_rev: 981eec4faea4
   - id: R-2
     kind: functional
     text: WHILE a project is in conversation mode, THE SYSTEM SHALL accept a verdict from Claude only with a matching unused pass, SHALL keep the question and answer with the record, and SHALL refuse Claude making a pass
@@ -113,7 +113,7 @@ definition:
     - name: local_mode::decisions_question_prints_the_tagged_question_only_in_conversation_mode
       kind: integration
       state: green
-      checked_rev: 73628de
+      checked_rev: 981eec4faea4
     - name: skill::tests::skill_asks_for_a_verdict_only_in_conversation_mode_with_the_boards_question
       kind: unit
       state: green
@@ -127,7 +127,8 @@ definition:
       state: planned
     - name: local_mode::decisions_heard_makes_a_pass_and_the_verdict_uses_it_once
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
   approval:
     by: Claude
     at: 2026-11-17T13:00:38.214092271Z
@@ -301,4 +302,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-12T12:40:34.664447235Z
-updated_at: 2026-11-17T14:02:48.57533227Z
+updated_at: 2026-11-17T14:32:16.96906984Z

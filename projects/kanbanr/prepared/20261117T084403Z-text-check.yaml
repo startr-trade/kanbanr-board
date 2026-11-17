@@ -1,0 +1,28 @@
+id: 20261117T084403Z-text-check
+kind: text-check
+subject:
+  item: DEF-077
+  target: doc:design/process-as-configuration.md
+fields:
+  outcome: confirmed
+  why: folded DEF-077 (merged_fix text quoted from releases.rs; implied_requires, PlanCondition.implied, release stages REQUIRES '(implied)' with baseline gates on their own line, releaseAction.ts label) as merged; ReleaseStageView.implied is not read by the web
+  covers:
+    text_changed_at: 2026-11-17T14:10:09+05:30
+    commits:
+    - b97bdccd6b74341fbd92b03bed2f3bd9654fa0fc
+    - f950b67c75db7c2fdac4668115686eda60360df8
+    - 09891d4ed3fc1374831a2e4100031e186fa74fac
+    - 57ee30d8cbfdc18a076f17d71243f06e07c8af39
+    - 1bef95424ee7346b7df1515a3e283c89026660a8
+    edits:
+    - be5310368855d364602c8f798408fce1bf3ebd99
+    - b9523beb9085f4ae8814cf3c03a4776619f85ae6
+sources:
+- label: "Process is configuration: declarable guardrails on workflow transitions"
+  url: doc:design/process-as-configuration.md
+- label: DEF-077 change
+  url: commit:1bef95424ee7346b7df1515a3e283c89026660a8
+by: Claude
+origin: conversation
+at: 2026-11-17T08:44:03.844737863Z
+rev: 1bef95424ee7346b7df1515a3e283c89026660a8

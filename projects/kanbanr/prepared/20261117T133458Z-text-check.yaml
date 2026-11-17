@@ -1,0 +1,23 @@
+id: 20261117T133458Z-text-check
+kind: text-check
+subject:
+  item: FTR-056
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: FTR-046's 'aliases' are CSS token aliases (old custom property names kept as aliases of the new ones), unrelated to item-code aliases
+  covers:
+    text_changed_at: 2026-11-17T04:51:17+05:30
+    text_hash: 7fc6a3bca8f4ec8f
+    commits:
+    - 5cfd799c619ac8ac16633bfa4db2138afe1c3b6b
+    edits: []
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: FTR-056 change
+  url: commit:5cfd799c619ac8ac16633bfa4db2138afe1c3b6b
+by: Claude
+origin: conversation
+at: 2026-11-17T13:34:58.170193529Z
+rev: 5cfd799c619ac8ac16633bfa4db2138afe1c3b6b

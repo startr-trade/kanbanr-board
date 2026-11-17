@@ -6584,3 +6584,18 @@
   revoked_at: 2026-11-17T09:35:34.707901896Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-375
+  role: build
+  item: DEF-104
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: fix/DEF-104-a-card-says-waiting-on-you-for-a-decisio
+  base: 3f955c803a2e644e05a89538f2c004f2bea61db0
+  issued_by: Venkatraman B
+  issued_at: 2026-11-17T09:41:57.409883089Z
+  expires_at: 2026-11-18T09:41:57.409883089Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/def-104
+  claimed_at: 2026-11-17T09:41:57.409883089Z

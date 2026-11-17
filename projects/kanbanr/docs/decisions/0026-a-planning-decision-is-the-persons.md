@@ -26,9 +26,6 @@ Rests on [ADR-0016](/p/kanbanr/docs/file/decisions/0016-verdicts-are-taken-on-th
 [ADR-0005](/p/kanbanr/docs/file/decisions/0005-reading-a-board-never-rewrites-it.md).
 Built in [FTR-049](/p/kanbanr/feature/FTR-049).
 
-The number is the planned one (the v0.8.0 wave records ADR-0021 to ADR-0025 first);
-`kanbanr adr new` assigns the number when this ADR is recorded.
-
 ## Context
 
 On 16 Nov 2026 the person asked to plan items from the monitor's pages: plan these items into a
@@ -67,8 +64,8 @@ person chose the recorded decision (option B) the same day.
    derived when they are listed
    ([ADR-0005](/p/kanbanr/docs/file/decisions/0005-reading-a-board-never-rewrites-it.md)). The person
    changes their mind by making a new decision; Claude declines the superseded one.
-6. A drag on the Plan timeline only drafts the same request. Nothing on a page moves an item by
-   itself.
+6. A drag (an item's row in an opened Plan row, dropped on a sprint or release row) only drafts the
+   same request. Nothing on a page moves an item by itself.
 
 ## Consequences
 

@@ -1,0 +1,25 @@
+id: 20261117T133240Z-text-check
+kind: text-check
+subject:
+  item: DEF-105
+  target: item:DEF-072
+fields:
+  outcome: confirmed
+  why: DEF-072's lapse rule (test-only and unnamed-doc commits keep docs-folded) uses named_repository_docs, which DEF-105 now resolves to paths today in the same set, without changing which commits lapse.
+  covers:
+    text_changed_at: 2026-11-17T03:24:01+05:30
+    text_hash: 5759759bedff3b54
+    commits:
+    - e299ee9fa5f28fa6c956209d2363db6fad17e18d
+    - e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b
+    - 23946dcba8bb5bca338852729a2159a02752cf1a
+    edits: []
+sources:
+- label: A docs-folded sign-off lapses on a commit that changes only tests
+  url: item:DEF-072
+- label: DEF-105 change
+  url: commit:23946dcba8bb5bca338852729a2159a02752cf1a
+by: Claude
+origin: conversation
+at: 2026-11-17T13:32:40.418980087Z
+rev: 23946dcba8bb5bca338852729a2159a02752cf1a

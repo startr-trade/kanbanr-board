@@ -226,7 +226,8 @@ definition:
     tests:
     - name: katalogr::tests::the_link_is_outside_the_stability_promise
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 6d827d2
   - id: R-13
     kind: functional
     text: "THE SYSTEM SHALL draw a katalogr view on a doc page with the monitor's shared design tokens only, laid out as the UI kit's Section, with the position line and the query's source line under the diagram (the person's choice, 16 Nov 2026: it reads like the rest of the monitor, needs no new tokens, and keeps what a view reflects next to the view)."
@@ -375,4 +376,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243604913Z
-updated_at: 2026-11-17T09:18:48.538738168Z
+updated_at: 2026-11-17T09:19:05.92381763Z

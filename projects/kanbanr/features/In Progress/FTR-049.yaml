@@ -128,7 +128,8 @@ definition:
       checked_rev: 8dc7baf
     - name: local_mode::a_plan_command_that_does_not_match_its_decision_is_refused
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 8dc7baf
   - id: R-5
     kind: functional
     text: WHEN Claude runs kanbanr planning decline PD-n with a reason and optionally the nearest valid move, THE SYSTEM SHALL record the decline, and the page SHALL show the reason and offer the nearest move as a new request in one press
@@ -291,4 +292,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.488993913Z
-updated_at: 2026-11-17T06:54:22.936799444Z
+updated_at: 2026-11-17T06:54:23.399728644Z

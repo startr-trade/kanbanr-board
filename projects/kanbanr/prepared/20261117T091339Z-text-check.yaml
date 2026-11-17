@@ -1,0 +1,25 @@
+id: 20261117T091339Z-text-check
+kind: text-check
+subject:
+  item: DEF-075
+  target: item:FTR-058
+fields:
+  outcome: confirmed
+  why: names a file DEF-075 changed (doctor.rs, readiness.rs, store.rs, models.rs, export.rs, FeaturePage.tsx or the skill) but states nothing about the 'declares no docs' warning or affects_no_docs that the merged code contradicts
+  covers:
+    text_changed_at: 2026-11-17T13:44:43+05:30
+    commits:
+    - 35c8827c3e56e5806da52f260753cba54e1e69ba
+    - cc9382eee81937083239b30a81e9f205c86d55ae
+    - 1c4da452245f89b1c96b016ac09e0da39a62ef78
+    - ed735840547f81ff8575de6b9f0ee6444a80b1f1
+    edits: []
+sources:
+- label: kanbanr capture keeps each test's duration, and the board shows slow and slowing tests
+  url: item:FTR-058
+- label: DEF-075 change
+  url: commit:ed735840547f81ff8575de6b9f0ee6444a80b1f1
+by: Claude
+origin: conversation
+at: 2026-11-17T09:13:39.89857588Z
+rev: ed735840547f81ff8575de6b9f0ee6444a80b1f1

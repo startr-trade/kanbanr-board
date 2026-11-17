@@ -1,0 +1,26 @@
+id: 20261117T135041Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:FTR-055
+fields:
+  outcome: confirmed
+  why: FTR-055 adds --batch to the prepare commands; FTR-006's prepare system-baseline is covered by the batch accessor (data-model lists system-baseline beside ratify), and FTR-055 names no prepare kind list that omits it
+  covers:
+    text_changed_at: 2026-11-17T04:06:48+05:30
+    text_hash: 561546e07543d496
+    commits:
+    - af095d62cfc2c3657c10c119798d8c0b4762d357
+    - c250d7210b113e2025063805114a8c5c99eeee8f
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits: []
+sources:
+- label: kanbanr prepare ratify and the other prepare commands take --batch
+  url: item:FTR-055
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-17T13:50:41.866038958Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

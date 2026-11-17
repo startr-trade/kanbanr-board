@@ -1,0 +1,23 @@
+id: 20261117T090921Z-text-check
+kind: text-check
+subject:
+  item: DEF-079
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: "names a file DEF-079 changed (Dockerfile, tests/origin.rs, ci_local.py, release.yml or CHANGELOG.md) but states nothing about the HEALTHCHECK request that the merged Dockerfile (Host: localhost) contradicts"
+  covers:
+    text_changed_at: 2026-11-17T13:14:17+05:30
+    commits:
+    - 483743bc9a9b42f4fd685ba935d176fde6d01b4e
+    - 0493fe72ea9d9cb3f1bbfdd2096abccc25fcc1ac
+    edits: []
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: DEF-079 change
+  url: commit:0493fe72ea9d9cb3f1bbfdd2096abccc25fcc1ac
+by: Claude
+origin: conversation
+at: 2026-11-17T09:09:21.274352209Z
+rev: 0493fe72ea9d9cb3f1bbfdd2096abccc25fcc1ac

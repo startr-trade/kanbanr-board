@@ -15,7 +15,10 @@ The workspace (`api/Cargo.toml`) has five crates:
 - **kanbanr-core** — the engine: YAML/markdown store, the `dispatch` router, vendored-libgit2
   commits, the per-project activity changelog, validation, and export.
 - **kanbanr-cli** — the `kanbanr` command.
-- **kanbanr-server** — the monitor's daemon: HTTP routes, the SSE stream and the write guard.
+- **kanbanr-server** — the monitor's daemon: HTTP routes, the SSE stream (`changed` and, since
+  [DEF-081](/p/kanbanr/feature/DEF-081), `slices`), the write guard, gzip on the wire, and a read
+  memo that answers each GET once per board revision with an ETag (see
+  [the monitor](/p/kanbanr/docs/file/design/components/monitor.md)).
 - **mermaid-lint** — a standalone Mermaid checker, published on its own.
 - **ears-classifier** — a standalone EARS requirement classifier and ISO 25010 vocabulary,
   published on its own.
@@ -29,6 +32,10 @@ served by the view daemon — markdown image embedding works for any local diagr
 
 - **Where decisions are taken** ([FTR-028](/p/kanbanr/feature/FTR-028), [ADR-0019](/p/kanbanr/docs/file/decisions/0019-decisions-are-taken-where-the-project-ch.md)): on the monitor by default, or delegated by the person for chosen sign-offs, each delegated decision reviewed afterwards.
 - **Walkthroughs** (`kanbanr walkthrough run <runbook>`, [FTR-037](/p/kanbanr/feature/FTR-037), [ADR-0020](/p/kanbanr/docs/file/decisions/0020-a-walkthrough-s-scripted-person-acts-onl.md)): a guide's runbook, a board doc under `walkthroughs/`, is driven headlessly through a Claude Code session on a scratch project inside a fence; a scripted person takes each step's decision on the scratch board through the monitor's own write routes; everything is captured under a manifest, and the run's checks are prepared on this board as one batch the person confirms with one click. `kanbanr-cli`'s `walkthrough/` modules; see [the component](/p/kanbanr/docs/file/design/components/walkthrough.md).
+- **The monitor's data layer** ([DEF-081](/p/kanbanr/feature/DEF-081)): pages read a compact index
+  and their own slices (`/index`, `/config`, `/features/{code}`, `/features?status=`) through one
+  shared client cache. The cache re-reads only what a `slices` event names. See
+  [the component](/p/kanbanr/docs/file/design/components/monitor.md).
 
 ## Positions and views
 

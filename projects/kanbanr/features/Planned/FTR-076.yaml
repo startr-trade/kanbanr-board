@@ -123,7 +123,7 @@ definition:
       state: planned
   - id: R-10
     kind: functional
-    text: THE monitor SHALL give every chart on the Charter page a table view with the same numbers, link every count to the list or record behind it, draw data marks only in the accent hue from the monitor's tokens, and show when the page's data was read and from which board revision
+    text: THE SYSTEM SHALL give every chart on the Charter page a table view with the same numbers, link every count to the list or record behind it, draw data marks only in the accent hue from the monitor's tokens, and show when the page's data was read and from which board revision
     tests:
     - name: web::check_charter_charts_have_tables_and_links
       kind: unit
@@ -150,7 +150,7 @@ definition:
       state: planned
   - id: R-12
     kind: functional
-    text: WHEN the person opens the Charter page to see the project moving forward, THE page SHALL read as encouragement, not as a form
+    text: WHEN the person opens the Charter page to see the project moving forward, THE SYSTEM SHALL read as encouragement, not as a form
     tests:
     - name: "manual: the person opens the Charter page when they want to see the project moving forward, and it reads as encouragement, not as a form"
       kind: manual
@@ -159,4 +159,4 @@ definition:
   - design/components/monitor.md
   - design/data-flow.md
 created_at: 2026-11-17T06:16:46.6844283Z
-updated_at: 2026-11-17T06:38:13.711078156Z
+updated_at: 2026-11-17T06:38:22.462446773Z

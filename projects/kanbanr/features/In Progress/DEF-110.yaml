@@ -44,7 +44,8 @@ definition:
     tests:
     - name: passes::tests::a_payload_that_approves_one_and_declines_one_gives_both
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: decisions_heard_reports_a_declined_question_beside_an_approved_one
       kind: integration
       state: planned
@@ -116,4 +117,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T13:23:56.444782256Z
-updated_at: 2026-11-17T14:32:16.968740812Z
+updated_at: 2026-11-17T14:33:20.271296417Z

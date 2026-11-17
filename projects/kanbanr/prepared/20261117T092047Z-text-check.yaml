@@ -1,0 +1,32 @@
+id: 20261117T092047Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: item:FTR-045
+fields:
+  outcome: confirmed
+  why: FTR-045's background pass warms the memo then runs drift; the merged memo.rs never memoises drift/latest (FTR-045 x DEF-081 decision), which FTR-045's text does not contradict
+  covers:
+    text_changed_at: 2026-11-17T08:51:15+05:30
+    commits:
+    - f9c0dee51141b7249eb1638ab929ecf5bab608d0
+    - 6ab98441553d1b4d0ab5e81dcf0da51b0725b64c
+    - 21fdc54a596eae211d7b45f5e5965580ac7b4eb9
+    - 657049443a03ac1d87053f89bd001bc387143421
+    - b6ed713bc03c65b5a608cb7d547a5b0b98d68634
+    - d5728e17849301803bcf7538fe7346fedae8e381
+    - 3c45db3935905c794319c56c0bb433fc8d4cded7
+    - f811b5805e71737d524e76adec8645b69cb6aa2a
+    - c7a8e21e57c8226364b1f0fa9dbe8356565bb1bb
+    - 1f16506acc06e36f19a6817c7a36571cfacb72a1
+    - 066e4ed46977a5d7ba7af1060720ecd1b8702245
+    edits: []
+sources:
+- label: Docs drift is computed in the background, not on request
+  url: item:FTR-045
+- label: DEF-081 change
+  url: commit:066e4ed46977a5d7ba7af1060720ecd1b8702245
+by: Claude
+origin: conversation
+at: 2026-11-17T09:20:47.820248485Z
+rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245

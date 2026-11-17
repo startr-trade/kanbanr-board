@@ -1,0 +1,22 @@
+id: 20261117T085859Z-text-check
+kind: text-check
+subject:
+  item: DEF-070
+  target: item:DEF-069
+fields:
+  outcome: confirmed
+  why: DEF-069's gate_for_kind is the copy DEF-070 now reads in scan_declared_docs for the current and next status; DEF-069's text about current_stage_gaps and next_gates is unchanged
+  covers:
+    text_changed_at: 2026-11-17T03:13:39+05:30
+    commits:
+    - b34f0fd1f63672d1f744678cad63b3db49befc16
+    edits: []
+sources:
+- label: doctor warns that a chore has no Design section, though a chore's path has no design stage
+  url: item:DEF-069
+- label: DEF-070 change
+  url: commit:b34f0fd1f63672d1f744678cad63b3db49befc16
+by: Claude
+origin: conversation
+at: 2026-11-17T08:58:59.749413173Z
+rev: b34f0fd1f63672d1f744678cad63b3db49befc16

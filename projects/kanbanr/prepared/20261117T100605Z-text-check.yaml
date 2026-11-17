@@ -1,0 +1,26 @@
+id: 20261117T100605Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: item:DEF-090
+fields:
+  outcome: confirmed
+  why: "its fix (one outcome map, PreparedPanel busy guard) is kept: guardInFlight and Outcome stay in ReviewPage as it expects"
+  covers:
+    text_changed_at: 2026-11-17T04:09:32+05:30
+    commits:
+    - 7ec343570ce9b7ec7b394ddc0cae639084eaa969
+    - bb3a9241ea13dbc9b966b3a169eaca3dbd9fdd65
+    - db171d7102df0e16fb9b8064d138fa42fc8d886f
+    - 44f8ee2e48cc152521578c8cce99cfd1596c1c63
+    - c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159
+    edits: []
+sources:
+- label: Rejecting a prepared manual result on the Review page shows no outcome, so the form stays and invites a second click
+  url: item:DEF-090
+- label: FTR-038 change
+  url: commit:c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159
+by: Claude
+origin: conversation
+at: 2026-11-17T10:06:05.270328833Z
+rev: c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159

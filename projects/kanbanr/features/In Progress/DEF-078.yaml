@@ -27,7 +27,8 @@ todo_lists:
     changed_at: 2026-11-17T02:04:42.497836572Z
   - key: T3
     text: "T3: releases.rs: draft_codes; in work_prepare, the stale-draft branch. Test releases::tests::preparing_again_replaces_a_stale_untouched_draft (R-3). Depends on T2. [sonnet] Wave 2 (S3, merge 7); predecessor items: after D…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T02:04:48.337653139Z
   - key: T4
     text: "T4: releases.rs: pub fn redraft_notes; api/crates/kanbanr-core/src/gitmodel.rs: Moved.notes_redrafted and the call after send_back in move_item, with the failure note. Tests releases::tests::a_merge_into_the_release_draft…"
     state: NotStarted
@@ -174,4 +175,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:54:56.381247291Z
-updated_at: 2026-11-17T02:04:47.938111349Z
+updated_at: 2026-11-17T02:04:48.337653139Z

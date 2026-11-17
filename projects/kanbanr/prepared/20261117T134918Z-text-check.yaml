@@ -1,0 +1,28 @@
+id: 20261117T134918Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:FTR-004
+fields:
+  outcome: confirmed
+  why: FTR-004's sign-off and docs-reading text does not name the system baseline or design_sections; its only shared surface with FTR-006 is the sign-off record fields (position, docs_read), which FTR-006 leaves alone
+  covers:
+    text_changed_at: 2026-11-17T01:47:39+05:30
+    text_hash: 514acae4cc6c3dcb
+    commits:
+    - 92a23082cc902950712d885d3c92f4a8f0dbdc40
+    - af095d62cfc2c3657c10c119798d8c0b4762d357
+    - c250d7210b113e2025063805114a8c5c99eeee8f
+    - 657a7d9f36747222dde5dd14487b2fcf2ae5b982
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits: []
+sources:
+- label: Read docs at the position you pick
+  url: item:FTR-004
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-17T13:49:18.419599495Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

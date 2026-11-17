@@ -1,0 +1,23 @@
+id: 20261117T092747Z-text-check
+kind: text-check
+subject:
+  item: FTR-062
+  target: adr:ADR-0031
+fields:
+  outcome: corrected
+  correction: FTR-062
+  covers:
+    text_changed_at: 2026-11-17T00:51:43+05:30
+    commits:
+    - 2be2d5f7079ef1115473da832478e67650292013
+    - fa2abeb829c44ec58bf11cd78c6c83da3bee4877
+    edits: []
+sources:
+- label: kanbanr co-ordinates builds on one machine; build state stays off the board
+  url: doc:decisions/0031-kanbanr-co-ordinates-builds-on-one.md
+- label: FTR-062 change
+  url: commit:fa2abeb829c44ec58bf11cd78c6c83da3bee4877
+by: Claude
+origin: conversation
+at: 2026-11-17T09:27:47.453096897Z
+rev: fa2abeb829c44ec58bf11cd78c6c83da3bee4877

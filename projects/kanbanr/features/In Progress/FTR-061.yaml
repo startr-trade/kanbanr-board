@@ -50,6 +50,9 @@ todo_lists:
     text: "T8: Skill, docs, changelog: skill/kanbanr/SKILL.md (planning in agent-hours, kanbanr plan, reporting tokens), docs/guide/using/the-monitor.md (Flow panel), docs/guide/reference/cli.md, docs/guide/reference/data-layout.md,…"
     state: Completed
     changed_at: 2026-11-17T06:27:22.34058412Z
+  - key: T9
+    text: T9 The Flow panel renders task-text markdown and folds long ID lists — UX rework from the 18 Nov sitting and critique (notes/ux-critique-2026-11-18.md). The full build design (files, behaviour, tests by requirement, red first, and the required rendered-screenshot check at 1440 and 390 px, light and dark) is the coordinator's task plan, section 'T9 The Flow panel renders task-text markdown and folds long ID lists'. [sonnet] 1.25h.
+    state: NotStarted
   created_at: 2026-11-16T18:40:42.951523258Z
 definition:
   statement: A plan of agent-built work by its task graph — total work and critical path in agent-hours, the widest conflict-free parallelism, a forecast for a number of lanes and build slots, and actuals recorded per task — on the Plan page and in `kanbanr plan`, for the person and Claude planning and following the work, so that plans are stated in what bounds agentic work rather than in calendar days
@@ -380,4 +383,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.298515794Z
-updated_at: 2026-11-17T19:34:00.777659516Z
+updated_at: 2026-11-17T19:34:40.515516624Z

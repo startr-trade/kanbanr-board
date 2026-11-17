@@ -27,7 +27,8 @@ todo_lists:
     changed_at: 2026-11-17T07:21:06.921387838Z
   - key: T3
     text: "T3 Route, contract, warm-up, budgets — `dispatch.rs` (HOT): `(\"GET\", [\"projects\", p, \"charter\", \"progress\"]) => { only_params(query, &[])?; ser(&crate::charterview::charter_progress(store, p)?) }`, placed before the `charter` PUT arm; `openapi.rs` (HOT): a `RouteDoc` \"/api/projects/{project}/charter/progress\", summary \"The charter's progress: each goal's items and proven requirements, the releases travelled, the lessons by theme and cycle, and recent wins\", `schema_of::<crate::charterview::CharterProgress>`; regenerate `docs/guide/reference/openapi.json` with `cargo run -p kanbanr-core --features schema --example openapi`; `kanbanr-server/src/background.rs` (`warm_routes` gains `/projects/{project}/charter/progress`; it does not read the code repository, so `routes.rs` is untouched); `kanbanr-server/tests/contract.rs` (the default request is enough; add a lesson citing `L-1` in a spec in `fixture` so `cited_by` is non-empty); `kanbanr-server/tests/monitor_reads.rs`: new `the_charter_page_reads_stay_within_their_byte_budget` (R-10) on the existing `generate` shape plus 60 lessons and 12 shipped releases written to the scratch board; `kanbanr-cli/tests/view_daemon.rs`: new `the_charter_progress_read_meets_its_budget` (R-10) after `the_releases_summary_and_a_tab_slice_meet_their_budgets`, same median-of-20 shape, < 50 ms. Rerun `contract::server::contract_matches_openapi`. Depends on T2. [sonnet] 2 agent-hours."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T07:22:15.742651931Z
   - key: T4
     text: "T4 Monitor types and URL — `web/src/types.ts` (HOT): `CharterProgress`, `RouteStop`, `GoalMark`, `GoalSeries`, `SeriesPoint`, `LessonGrowth`, `Theme`, `Cycle`, `LessonRow`, `Win`, `Finished` mirroring the Rust fields (optional where Rust skips empty); `web/src/data/urls.ts` (HOT): `charterProgress: (p) => apiUrl(\\`${project(p)}/charter/progress\\`)` and `TAGS.charterProgress: [\"charter\", \"items\", \"releases\", \"lessons\", \"sprints\", \"milestones\"]`; `web/src/api.ts` (HOT): `charterProgress(p) => getJson<CharterProgress>(urls.charterProgress(p))`. Test: `npm run check:api-types` (existing check, rerun) passes against the regenerated openapi. Depends on T3. [haiku] 1 agent-hour."
     state: NotStarted
@@ -319,4 +320,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T06:16:46.6844283Z
-updated_at: 2026-11-17T07:21:09.531137757Z
+updated_at: 2026-11-17T07:22:15.742651931Z

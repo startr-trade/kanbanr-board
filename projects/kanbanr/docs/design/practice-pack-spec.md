@@ -1425,7 +1425,7 @@ checks:
   - id: data-access-through-the-repository-layer
     at: {release_stage: candidate}
     kind: katalogr_view
-    query: 'callers "db::raw_query" --level module'
+    query: 'callers "db::raw_query" --depth 1'
     expect: {max_nodes: 1}
     unknown: allow
     message: "Code outside the data layer calls the database directly."
@@ -1656,4 +1656,5 @@ Each question names where FTR-033 is silent or says two things, and this spec's 
   [ADR-0016](/p/kanbanr/docs/file/decisions/0016-verdicts-are-taken-on-the-monitor-never.md),
   [ADR-0018](/p/kanbanr/docs/file/decisions/0018-claude-prepares-a-decision-s-evidence-th.md),
   [ADR-0020](/p/kanbanr/docs/file/decisions/0020-a-walkthrough-s-scripted-person-acts-onl.md).
+
 

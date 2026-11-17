@@ -140,6 +140,17 @@ refuses such a board (`SchemaTooNew`) instead of silently ignoring its guardrail
 - **doctor** becomes phase-aware: it warns about the gaps of the gate the item passed to reach its
   **current** stage, and counts what its **next** gate still asks apart from the warnings
   ([DEF-021](/p/kanbanr/feature/DEF-021)). The `warns:` lists feed it too.
+- **"Declares no docs" is warned before the move** ([DEF-075](/p/kanbanr/feature/DEF-075)). A
+  `docs_updated` check passes silently when an item names no docs, so one rule,
+  `readiness::undeclared_docs_warning`, warns when a gate (already stripped by the kind's path)
+  lists `docs_updated` in `requires` or `warns` and the item has a definition with no
+  `affects_docs`, no `exempt`, no `affects_no_docs` and no doc linked under its Design's Affects
+  docs: "{code} declares no docs it affects, and {stage} asks for docs_updated — name them in
+  affects_docs, or, if the person confirms it changes none, record why as affects_no_docs in its
+  definition (kanbanr feature define {code})". `next_gates` puts it on the next stage's warnings, so
+  `kanbanr check` and the Review page show it before the move; `Store::check_gate` returns it with
+  the move; doctor's `scan_declared_docs` turns it into its issue and counts the next stage with
+  the same predicate. It is a warning only, never a refusal, under `enforce: block` too.
 - **Review queue:** it lists items blocked at their next gate for want of `approved` or a
   sign-off, with a button for each: Approve, Ratify or Sign off.
 - **`query --gap`** uses the engine.
@@ -265,7 +276,8 @@ the checks can't see. For `docs-folded` that work is the item's documents, so th
 1. every board doc in the definition's `affects_docs` has changed since the item entered its
    current stage (the `docs_updated` gate's own result, reused);
 2. every repository path the Design lists under `### Affects docs` has changed on the item's
-   branch against the line it merges into (read with `coderepo::changed_files`);
+   branch since it left the line it merges into (read with `coderepo::changed_since_fork`, so a
+   merged branch keeps its answer, [DEF-091](/p/kanbanr/feature/DEF-091));
 3. every task on the item is complete, code tasks as well as docs tasks
    ([DEF-046](/p/kanbanr/feature/DEF-046));
 4. every board doc linked under the Design's `### Affects docs` has changed since the item entered

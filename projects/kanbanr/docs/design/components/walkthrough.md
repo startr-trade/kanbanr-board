@@ -3,6 +3,7 @@ title: Walkthroughs that run themselves
 items:
 - FTR-037
 - DEF-073
+- DEF-087
 adrs:
 - ADR-0016
 - ADR-0018
@@ -32,7 +33,7 @@ as automated evidence, the one exception to ADR-0018 it names).
 
 | Module | Does |
 |---|---|
-| `runbook.rs` | Reads a runbook (a board doc whose first fenced `yaml` block holds the steps) into `Runbook`, `Step`, `Decision`, `Offer`, `Expect`, `Push`; a step's `names:` and the `named:` selector (`bind_name`, `Step::with_names`); `lint` names what a run would stumble on, and `lint_warnings` a title selector a later item would also fit |
+| `runbook.rs` | Reads a runbook (a board doc whose first fenced `yaml` block holds the steps) into `Runbook`, `Step`, `Decision`, `Offer`, `Expect`, `Push`; a step's `names:` and the `named:` selector (`bind_name`, `Step::with_names`); `lint` names what a run would stumble on (including a talk claim's `since` that names no step or a later one, or widens a claim with no question; an `expect.offer` without `absent: true`, or with no subject), and `lint_warnings` a title selector a later item would also fit and a review-page `press` with no subject; a talk claim's `since: <step id>` widens `asked` and `not_asked` to every step from that one to its own ([DEF-087](/p/kanbanr/feature/DEF-087)), and `expect: {offer: {page, button, subject}, absent: true}` claims an item's button is not offered |
 | `guard.rs` | `preflight`: the fence, the run's own remotes, the target board not inside the run, the session's `kanbanr` being the run's binary; `run_bin` (the run's `bin/`, first on the session's `PATH`); `setup.log`; `push_refusal`, read by `kanbanr git guard` through `KANBANR_WALKTHROUGH_REMOTES_ALLOWED` |
 | `remotes.rs` | Two private repositories with `gh repo create --private` under `--remotes <prefix>`, else two bare repositories under the run folder; `remotes.env`; `remotes list` and `remotes clean` |
 | `driver.rs` | `Session`: one `claude -p --input-format stream-json --output-format stream-json` process per run, one stdin line per user turn, a turn ends at the `result` line; the budget stop; the background agents the session runs, and `wait_idle` until none runs and the stream is quiet; `parse_text_question`, the question a final message asks, or the request it ends on or puts in bold |
@@ -94,7 +95,13 @@ behaviour are proved by tests in its own runner, or by the item's one manual tes
    and a name never bound is the finding `unbound-name`, its decision and claims not taken; `push` (the run's own remotes only, `{board_branch}` and
    `{code_branch}` filled with each repository's branch); `expect` (board claim from the board's
    files, truth claim from the remote and CI, page claim from the rendered text, talk claim over
-   what was asked and said); a step that claims `project: exists` and finds no project first answers again
+   what was asked and said: `asked` and `not_asked` over the step's own questions, or with `since`
+   over every step of the span, read from the run's per-step question record (`asked_log`, one
+   entry per step reached, a skipped one empty; `asked_in_span`), a failed one naming the span and
+   the step each question was asked at; `said` over the step's own last message; an absent-offer
+   claim read through the same offer check a decision uses, the finding `offer-present` when the
+   button is offered, and `subject-unknown` when its subject matches no item, since that absence
+   would prove nothing); a step that claims `project: exists` and finds no project first answers again
    whatever Claude's last message still asks, within the step's twenty answers, then ends the run
    with the finding `setup-incomplete`, naming Claude's last question; `check` (passed when the
    step checked something, a decision, press, push or expectation, and produced no finding; a check

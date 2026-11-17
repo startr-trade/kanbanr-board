@@ -131,7 +131,8 @@ definition:
       checked_rev: 1cc395f
     - name: web::check_a_declined_planning_decision_offers_the_nearest_move
       kind: unit
-      state: planned
+      state: green
+      checked_rev: "685e457"
   - id: R-6
     kind: functional
     text: WHEN kanbanr planning check PD-n runs, THE SYSTEM SHALL report, changing nothing, whether the target's scope is frozen (a release at a stage or shipped, a closed sprint), which dependencies of the items would be planned later than them, whether an item is finished, whether the dates hold, and the nearest valid move
@@ -282,4 +283,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.488993913Z
-updated_at: 2026-11-17T05:30:21.675963071Z
+updated_at: 2026-11-17T05:30:22.604388213Z

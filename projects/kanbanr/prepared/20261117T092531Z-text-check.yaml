@@ -1,0 +1,28 @@
+id: 20261117T092531Z-text-check
+kind: text-check
+subject:
+  item: FTR-061
+  target: doc:design/data-model.md
+fields:
+  outcome: confirmed
+  why: "re-read after folding FTR-060, FTR-061 and FTR-062 into it: the new sections and rows match taskgraph.rs, forecast.rs, tasklog.rs, sprints.rs (lanes, build_slots) and buildplan.rs/buildrun.rs/mergequeue.rs as merged"
+  covers:
+    text_changed_at: 2026-11-17T14:54:09+05:30
+    commits:
+    - f6621d31253e6e3338296e1b702f49575d61de8d
+    edits:
+    - a6cdd365b560d9af71631d692f7bf34a6dc52854
+    - e3738bb02bdad92d3f472d02074ed29baf045222
+    - 40d0c3f9e935a09d24a9fe7d764f235c90bc8b0e
+    - 0a9bbbed3662c4aaed7cd2d08fced303a8a28e13
+    - d4b4c1269d96c72c1671725693f1243e37bfb2c0
+    - cc35d156f9d248f8a0ecb7315ad8499188942d3c
+sources:
+- label: Data model
+  url: doc:design/data-model.md
+- label: FTR-061 change
+  url: commit:f6621d31253e6e3338296e1b702f49575d61de8d
+by: Claude
+origin: conversation
+at: 2026-11-17T09:25:31.500893442Z
+rev: f6621d31253e6e3338296e1b702f49575d61de8d

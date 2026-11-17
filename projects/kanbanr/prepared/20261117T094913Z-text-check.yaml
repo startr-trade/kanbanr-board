@@ -1,0 +1,26 @@
+id: 20261117T094913Z-text-check
+kind: text-check
+subject:
+  item: FTR-076
+  target: item:FTR-041
+fields:
+  outcome: confirmed
+  why: reads 'charter' only in its no-query-engine sentence; FTR-076 adds one memoised GET and changes no FTR-041 behaviour
+  covers:
+    text_changed_at: 2026-11-17T12:10:22+05:30
+    commits:
+    - 59c22ca3efb17cd3636d31215f01975e6733c5db
+    - f04ead1506e836b3ab41e0b65d3f8f70b3e4af0c
+    - 00e6afb4912574dd5bf708402e5c3d376fd893ab
+    - 50c2190cb8ae8febf5166554a4c566b7e27eeb58
+    - d40f0f4708874d43ee33fc80521e1b835249f8bf
+    edits: []
+sources:
+- label: The Releases page groups releases into Current, Planned and Released tabs, each release an accordion with a table of its items
+  url: item:FTR-041
+- label: FTR-076 change
+  url: commit:d40f0f4708874d43ee33fc80521e1b835249f8bf
+by: Claude
+origin: conversation
+at: 2026-11-17T09:49:13.174000519Z
+rev: d40f0f4708874d43ee33fc80521e1b835249f8bf

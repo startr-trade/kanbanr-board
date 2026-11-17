@@ -173,7 +173,15 @@ while any of these is true. Each is named in the same sentence by the route, the
   docs (`/p/<project>/docs/file/<path>`, any `#fragment` or `?query` cut), has not changed since the
   item entered its stage. A link to another project, an item or a milestone is not a doc. A linked
   doc that is not on the board is named as such.
-- A repository doc the Design lists under `Affects docs` has not changed on the item's branch.
+- A repository doc the Design lists under `Affects docs` has not changed on the item's branch since
+  it left its line (`coderepo::changed_since_fork`, [DEF-091](/p/kanbanr/feature/DEF-091)). For a
+  branch the line does not contain, that is the three-dot diff against the line. For a merged
+  branch it is the diff from the merge base of the branch and the line as it stood just before the
+  merge commit that brought it in (the oldest commit on the line's first-parent history that
+  descends from the branch), so a merged item keeps the answer it had and docs-folded can still be
+  given after the merge; this holds through a chain of lines (release, main, the next sprint line).
+  A branch whose tip is on the line's first-parent history (a fast-forward, or no commits of its
+  own) changed nothing. Any git error holds the sign-off with "cannot be compared with …".
 
 The `docs_updated` gate still reads `affects_docs` only, so no move that passed before is refused by
 the links. Only the offer reads them. The rules are in

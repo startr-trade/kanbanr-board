@@ -2,6 +2,7 @@
 title: The monitor
 items:
 - DEF-081
+- FTR-045
 adrs:
 - ADR-0005
 - ADR-0009
@@ -152,3 +153,39 @@ link index, a component or a page calls `api.getProject(` or builds a
 The real board's figures are recorded as evidence; R-10's budgets are tested on the generated
 board. Where the real board is over a budget (the index raw, a page's read set), the figure above
 is the measurement, not a revised budget.
+
+## Background work ([FTR-045](/p/kanbanr/feature/FTR-045))
+
+The daemon computes drift in the background, so no page waits for it. `kanbanr-server/src/background.rs`:
+
+- **The worker.** `Background::start(st, runner, repos)` spawns one worker on the daemon's runtime,
+  for the `(project, repo)` pairs it is given: today the project and code repository the daemon was
+  started in (`AppState.code_repo`, from the folder's `.kanbanr` marker). A list of boards
+  ([FTR-040](/p/kanbanr/feature/FTR-040)) gives none. `DriftRunner` is the seam: the daemon's
+  `CoreRunner` calls `docdrift::report(store, p, None, None, Some(repo))`, tests pass a fake.
+- **Triggers.** `poke(p)` sets the project's run due 2 s later (`DEBOUNCE_MS`), extended by every
+  poke; a `slices` event for the project pokes it (one tagged only `drift` does not, so a pass never
+  triggers itself; a lagged stream pokes every project); the code repository's HEAD is read every
+  30 s (`HEAD_POLL_SECS`) and a new commit pokes; at start every listed project is due at once.
+  `poke` ignores an unknown project.
+- **A pass**, on a blocking thread, one at a time per project: first it warms the summary reads in
+  `warm_routes(p)` into the memo (the index, and the Review, Overview, attention, Plan, Releases and
+  Charter progress summaries), skipping any already warm and logging a failure once; then, with a
+  code repository, it reads the board and code HEADs, runs drift and keeps the result with its
+  `AsOf { board_rev, code_rev, finished_at, took_ms }`. A failure keeps the last result and records
+  the error and its time. A change during a pass queues one more pass, which starts at once. A
+  finished run sends `Slices { project, tags: ["drift"] }`; a failed one sends nothing.
+- **The route.** `GET /projects/{p}/drift/latest[?flags=false]` answers `Latest` without blocking:
+  `state` (`fresh`, `stale` while a run is due, queued or going, `computing` before the first
+  result, `unavailable` without a code repository, `failed` with no result), `as_of`,
+  `recomputing`, `count`, the `report` unless `flags=false`, `reason` and `failed_at`. It answers 503
+  before the worker is set and 404 for an unknown project. The memo never keeps it
+  (`memo::tests::drift_latest_is_never_memoised`): a pass changes neither the generation nor the
+  board HEAD.
+- **Kept in memory only.** No cache file is written, inside or outside the board
+  ([ADR-0005](/p/kanbanr/docs/file/decisions/0005-reading-a-board-never-rewrites-it.md)); a
+  restarted daemon answers `computing` until its first run finishes.
+- **On the page.** `web/src/driftAge.ts`: `driftLabel` ("as of 3f2a1c9, 4 min ago",
+  "… · recomputing…", "computing…", "Drift unavailable: this monitor has no code repository",
+  "failed 2 min ago: <reason>"), `driftTitle` ("board <rev7>", for the title attribute) and `ago`.
+  Read through `urls.driftLatest` with the tag `drift`. FTR-048's Overview reads the count.

@@ -69,7 +69,7 @@ definition:
   requirements:
   - id: R-1
     kind: functional
-    text: THE monitor SHALL provide tabs that show a count per tab, keep the selected tab in the URL, hide empty tabs that ask to be hidden, and open on the requested tab, else the preferred one, else the largest non-empty one, else the first
+    text: THE SYSTEM SHALL provide, in the monitor, tabs that show a count per tab, keep the selected tab in the URL, hide empty tabs that ask to be hidden, and open on the requested tab, else the preferred one, else the largest non-empty one, else the first
     tests:
     - name: web::check_tabs_pick_requested_then_preferred_then_largest
       kind: unit
@@ -81,7 +81,7 @@ definition:
       checked_rev: "3641473"
   - id: R-2
     kind: functional
-    text: THE monitor SHALL provide an accordion row whose header is a heading with a disclosure button, whose open rows are kept in the URL, and whose body is rendered only while it is open
+    text: THE SYSTEM SHALL provide, in the monitor, an accordion row whose header is a heading with a disclosure button, whose open rows are kept in the URL, and whose body is rendered only while it is open
     tests:
     - name: web::check_accordion_body_renders_only_when_open
       kind: unit
@@ -93,7 +93,7 @@ definition:
       checked_rev: "3641473"
   - id: R-3
     kind: functional
-    text: THE monitor SHALL provide a table that sorts by any sortable column, filters by text across its columns, keeps sort and filter in the URL, and exports the rows shown as CSV
+    text: THE SYSTEM SHALL provide, in the monitor, a table that sorts by any sortable column, filters by text across its columns, keeps sort and filter in the URL, and exports the rows shown as CSV
     tests:
     - name: web::check_table_sorts_stably_with_nulls_last
       kind: unit
@@ -113,7 +113,7 @@ definition:
       checked_rev: 90f6e72
   - id: R-4
     kind: functional
-    text: THE monitor SHALL provide stat tiles, stacked progress bars and severity pills that each state their meaning in text, never by colour alone, and whose progress segments add up to the whole
+    text: THE SYSTEM SHALL provide, in the monitor, stat tiles, stacked progress bars and severity pills that each state their meaning in text, never by colour alone, and whose progress segments add up to the whole
     tests:
     - name: web::check_progress_percentages_sum_to_100
       kind: unit
@@ -125,7 +125,7 @@ definition:
       checked_rev: 0a93f75
   - id: R-5
     kind: functional
-    text: THE monitor SHALL provide a matrix whose cells link to the lists behind them, a timeline drawn within a window around today with bands, marks and pending bands, and a stage stepper that marks the stages done, current and next with who and when
+    text: THE SYSTEM SHALL provide, in the monitor, a matrix whose cells link to the lists behind them, a timeline drawn within a window around today with bands, marks and pending bands, and a stage stepper that marks the stages done, current and next with who and when
     tests:
     - name: web::check_matrix_cells_link_to_their_lists
       kind: unit
@@ -141,7 +141,7 @@ definition:
       checked_rev: a711348
   - id: R-6
     kind: functional
-    text: THE monitor SHALL provide distinct loading, empty and error states, where the empty state can offer an 'Ask Claude to…' sentence the person can copy
+    text: THE SYSTEM SHALL provide, in the monitor, distinct loading, empty and error states, where the empty state can offer an 'Ask Claude to…' sentence the person can copy
     tests:
     - name: web::check_states_are_distinct_and_empty_offers_a_sentence
       kind: unit
@@ -149,7 +149,7 @@ definition:
       checked_rev: 0a93f75
   - id: R-7
     kind: functional
-    text: THE monitor SHALL define colour, type, spacing and radius once as tokens, and the shared components SHALL use only those tokens
+    text: THE SYSTEM SHALL define the monitor's colour, type, spacing and radius once as tokens, and the shared components SHALL use only those tokens
     tests:
     - name: web::check_ui_uses_tokens_only
       kind: unit
@@ -157,7 +157,7 @@ definition:
       checked_rev: 588b099
   - id: R-8
     kind: functional
-    text: THE monitor SHALL show every shared component, in both themes, on one gallery page built from fixture data, at /ui, unlinked, in every build
+    text: THE SYSTEM SHALL show every shared component of the monitor, in both themes, on one gallery page built from fixture data, at /ui, unlinked, in every build
     tests:
     - name: web::check_gallery_shows_every_exported_component
       kind: unit
@@ -168,7 +168,7 @@ definition:
       state: planned
   - id: R-9
     kind: nfr
-    text: THE monitor SHALL use a five-step type scale of 13, 14, 16, 18 and 22 px, with 13 px the smallest, because the person chose the scale closest to today's look and to Linear's and GitHub's density, with 13 px as the floor (decided 16 Nov 2026)
+    text: THE SYSTEM SHALL use, in the monitor, a five-step type scale of 13, 14, 16, 18 and 22 px, with 13 px the smallest, because the person chose the scale closest to today's look and to Linear's and GitHub's density, with 13 px as the floor (decided 16 Nov 2026)
     iso25010:
     - Interaction capability
     scenario:
@@ -183,7 +183,7 @@ definition:
       checked_rev: 8e9d523
   - id: R-10
     kind: nfr
-    text: "THE monitor SHALL draw severity in red for errors (#b3262f light, #ff7b72 dark), amber for warnings (#875f00, #d29922), green for success (#177233, #3fb950) and the accent for information, with pill backgrounds at 12% of their colour, because the person chose the computed set that meets 4.5:1 on every surface without an outside palette (decided 16 Nov 2026)"
+    text: "THE SYSTEM SHALL draw severity in the monitor in red for errors (#b3262f light, #ff7b72 dark), amber for warnings (#875f00, #d29922), green for success (#177233, #3fb950) and the accent for information, with pill backgrounds at 12% of their colour, because the person chose the computed set that meets 4.5:1 on every surface without an outside palette (decided 16 Nov 2026)"
     iso25010:
     - Interaction capability
     scenario:
@@ -198,7 +198,7 @@ definition:
       checked_rev: 8e9d523
   - id: R-11
     kind: nfr
-    text: THE monitor SHALL use the full window width with no page-width cap, hold prose to 80 characters, and draw list rows as single lines 36 px high with properties as pills, because the person chose width and density over the 1,200 px cap and two-line cards that the audit measured at 17,200 px on Review (decided 16 Nov 2026)
+    text: THE SYSTEM SHALL use the monitor's full window width with no page-width cap, hold prose to 80 characters, and draw list rows as single lines 36 px high with properties as pills, because the person chose width and density over the 1,200 px cap and two-line cards that the audit measured at 17,200 px on Review (decided 16 Nov 2026)
     iso25010:
     - Interaction capability
     scenario:
@@ -213,7 +213,7 @@ definition:
       checked_rev: 588b099
   - id: R-12
     kind: nfr
-    text: THE monitor SHALL mark the selected in-page tab with a 2 px accent bar under its text and never with a filled accent background, because the person chose the underline so that tabs never depend on text over the accent colour (decided 16 Nov 2026)
+    text: THE SYSTEM SHALL mark the monitor's selected in-page tab with a 2 px accent bar under its text and never with a filled accent background, because the person chose the underline so that tabs never depend on text over the accent colour (decided 16 Nov 2026)
     iso25010:
     - Interaction capability
     scenario:
@@ -343,4 +343,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.035079768Z
-updated_at: 2026-11-17T01:30:03.525059281Z
+updated_at: 2026-11-17T13:02:01.95812609Z

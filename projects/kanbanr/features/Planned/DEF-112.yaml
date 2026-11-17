@@ -83,5 +83,28 @@ definition:
     rev: 650da9dcc256daf4
     status: Planned
     origin: terminal
+  signoffs:
+  - id: design-review
+    by: Venkatraman B
+    at: 2026-11-17T17:16:23.112164395Z
+    rev: 650da9dcc256daf4
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 9cd56cda52743510
+      "requirements/R-1/tests/web::check_review_a_row_names_its_state_once": c0ed934934de58d9
+      requirements/R-2: 5e9f282cf5bb4147
+      "requirements/R-2/tests/reviewgroups::tests::waiting_decisions_are_grouped_by_the_decision_they_need": c21341c1c0d9b41a
+      "requirements/R-2/tests/web::check_review_a_row_names_its_state_once": c0ed934934de58d9
+      "requirements/R-2/tests/web::check_review_tests_only_rows_show_the_pill": 4c06a8cdf4bdb535
+      statement: ddc02206d2a0c7ab
+      zachman/how: 157bc7bb5746525a
+      zachman/what: b38d9ba716b509d6
+      zachman/when: 7b3e891887198b61
+      zachman/where: 19765e353a5cb543
+      zachman/who: 077b72e4f009a4b9
+      zachman/why: 43775a725d35efd3
+    spec_rev: 360e08259e587550
+    status: Planned
+    origin: terminal
 created_at: 2026-11-17T15:33:21.550693206Z
-updated_at: 2026-11-17T17:16:22.407227031Z
+updated_at: 2026-11-17T17:16:23.112164395Z

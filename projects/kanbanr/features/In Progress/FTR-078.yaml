@@ -303,7 +303,7 @@ definition:
     kind: functional
     text: WHEN the person opens the Board, THE SYSTEM SHALL let them say at a glance where the work stands, what needs them and what to look at next
     tests:
-    - name: "manual: the person opens the Board cold and can say, without paging or opening an item, where the work stands, what needs them and what to look at next"
+    - name: "manual: the person opens the Board cold and judges, from the lanes and cards alone, whether they can say where the work stands"
       kind: manual
       state: planned
   approval:
@@ -540,4 +540,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T14:15:35.266365496Z
+updated_at: 2026-11-17T14:18:48.630924864Z

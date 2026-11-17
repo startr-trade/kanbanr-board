@@ -6740,3 +6740,18 @@
   note: v0.8.0 lane
   worktree: .claude/worktrees/def-102
   claimed_at: 2026-11-17T11:17:19.84851695Z
+- id: SC-384
+  role: build
+  item: MNT-014
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/MNT-014-each-history-read-walks-every-commit-so
+  base: 7241bb4449d18968b009bf77d408f5764373c75c
+  issued_by: Venkatraman B
+  issued_at: 2026-11-17T11:17:21.046521611Z
+  expires_at: 2026-11-18T11:17:21.046521611Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/mnt-014
+  claimed_at: 2026-11-17T11:17:21.046521611Z

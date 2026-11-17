@@ -137,7 +137,8 @@ definition:
       checked_rev: bb3a924
     - name: web::check_review_batch_selection_confirms_the_batch_after_asking
       kind: unit
-      state: planned
+      state: green
+      checked_rev: c1cd1b4
   - id: R-6
     kind: functional
     text: THE SYSTEM SHALL keep the open group, the open rows, the filter and the sort in the page's URL, so that /p/<project>/review?group=docs-folded#DEF-066 opens that group with that row open
@@ -319,4 +320,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T15:14:07.757743325Z
-updated_at: 2026-11-17T02:13:02.79565345Z
+updated_at: 2026-11-17T02:23:50.658066823Z

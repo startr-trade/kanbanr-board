@@ -1,0 +1,26 @@
+id: 20261117T135032Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:FTR-040
+fields:
+  outcome: confirmed
+  why: FTR-040's FeaturePage and HomePage changes (board links on depends_on chips, several boards) name no system-baseline or affects_views behaviour; the only shared surface is the page chain FTR-006 T7 follows, which FTR-040 T6 precedes as the plan says
+  covers:
+    text_changed_at: 2026-11-17T06:10:00+05:30
+    text_hash: 662177a0a4edadd7
+    commits:
+    - af095d62cfc2c3657c10c119798d8c0b4762d357
+    - c250d7210b113e2025063805114a8c5c99eeee8f
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits: []
+sources:
+- label: One read-only server shows several boards' projects
+  url: item:FTR-040
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-17T13:50:32.0062959Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

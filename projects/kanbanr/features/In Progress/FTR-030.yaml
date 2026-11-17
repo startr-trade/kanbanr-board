@@ -123,7 +123,8 @@ definition:
       checked_rev: 3c5fcbf635c4cd8549503c88e024e1f00e9f5c1b
     - name: "deploy e2e: the page's live refresh fires for a pulled change"
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 3c5fcbf635c4cd8549503c88e024e1f00e9f5c1b
   - id: R-4
     kind: functional
     text: IF a fetch fails, or the remote's branch is not a fast-forward of the checkout, THEN THE SYSTEM SHALL leave that board's checkout exactly as it was, keep serving it and the other boards, log the reason, and retry with a delay that doubles from the pull interval up to 600 seconds, returning to the pull interval after the next successful fetch.
@@ -422,4 +423,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-17T03:46:47.553407873Z
+updated_at: 2026-11-17T03:46:48.169471919Z

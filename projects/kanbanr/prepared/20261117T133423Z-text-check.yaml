@@ -1,0 +1,27 @@
+id: 20261117T133423Z-text-check
+kind: text-check
+subject:
+  item: DEF-106
+  target: doc:design/overview.md
+fields:
+  outcome: confirmed
+  why: Read the overview's Review-as-groups, one-walk and 'first read is warm' bullets against reviewgroups.rs, memo.rs and git.rs as built; the warm bullet states the same once-per-revision, memo-kept, groups-at-once behaviour DEF-106 built.
+  covers:
+    text_changed_at: 2026-11-17T18:53:04+05:30
+    text_hash: d7253ecd5cd52e6b
+    commits:
+    - 86c3055eaa50e4dec9f55b6efb83e40cba86e02b
+    - 2ec2a55bb69c89886a4a52bf989ff05e2b3a9842
+    - e257f552c19634a69a6fe7090e67cf504608905e
+    - c162a2ca8fe8d2836a4043959d4114d64ab7cff0
+    edits:
+    - 4028a1dc09ab8a4df6243706e4cb5304516f54db
+sources:
+- label: Architecture overview
+  url: doc:design/overview.md
+- label: DEF-106 change
+  url: commit:c162a2ca8fe8d2836a4043959d4114d64ab7cff0
+by: Claude
+origin: conversation
+at: 2026-11-17T13:34:23.57537544Z
+rev: c162a2ca8fe8d2836a4043959d4114d64ab7cff0

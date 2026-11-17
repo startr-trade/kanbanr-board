@@ -1,0 +1,30 @@
+id: 20261117T100811Z-text-check
+kind: text-check
+subject:
+  item: FTR-004
+  target: item:FTR-006
+fields:
+  outcome: confirmed
+  why: its FTR-004 dependency (reading docs at a position) is as built; nothing it states changed
+  covers:
+    text_changed_at: 2026-11-17T14:16:55+05:30
+    commits:
+    - cd0a7218a73c84faae1872ea34deec7417b549ff
+    - be9ebc10ed5bf3387cab1ce89be5ef6a9d1205a8
+    - bb1da79885c48fdcabd9ed71f9fa501eeb3c050b
+    - 6842ab9006d766bdbc229b2b9ef00d2099b5c31e
+    - 6b52d63a4c94e4a2d566eed4897a69aa7c1e0a35
+    - b796d845a6eec433e6569990bf98479cb9956cef
+    - 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+    - b3f17ffa197516ae630df382bdda1cb0cb89f536
+    - 35aa3f12da1f580850577bc2f9bfc72cc7da2cc4
+    edits: []
+sources:
+- label: A system design baseline, and design at several levels
+  url: item:FTR-006
+- label: FTR-004 change
+  url: commit:35aa3f12da1f580850577bc2f9bfc72cc7da2cc4
+by: Claude
+origin: conversation
+at: 2026-11-17T10:08:11.511220534Z
+rev: 35aa3f12da1f580850577bc2f9bfc72cc7da2cc4

@@ -1,0 +1,29 @@
+id: 20261117T133021Z-text-check
+kind: text-check
+subject:
+  item: FTR-058
+  target: item:FTR-006
+fields:
+  outcome: confirmed
+  why: FTR-006 T-list names FTR-058 T7-T9 as predecessors on FeaturePage.tsx (the monitor duration task), and FTR-058's T8 is the FeaturePage duration task, so the dependency it names exists as written
+  covers:
+    text_changed_at: 2026-11-17T02:12:50+05:30
+    text_hash: cf63aeed1bab337f
+    commits:
+    - a2dcf176b5a714bac49bdc64a5e5aec0b128d5f8
+    - 3baf817b50dca282f7549db6fe2f5d644c7b6164
+    - 0cc082c536f2bbfb9e05ae7a0e45a0c52a4cb318
+    - 7280c525e33331e4b5830a46a8f4c2f60bdf90f3
+    - b8bb85ed382717279bfa3b39aa8daa718df00db9
+    - b46c751f504da6ced06724316635d844dc1ce82c
+    - 089c3c4dcce0093a80a46f59d3e8032729db3b9c
+    edits: []
+sources:
+- label: A system design baseline, and design at several levels
+  url: item:FTR-006
+- label: FTR-058 change
+  url: commit:089c3c4dcce0093a80a46f59d3e8032729db3b9c
+by: Claude
+origin: conversation
+at: 2026-11-17T13:30:21.728995086Z
+rev: 089c3c4dcce0093a80a46f59d3e8032729db3b9c

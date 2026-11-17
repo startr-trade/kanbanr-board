@@ -1,0 +1,26 @@
+id: 20261117T133243Z-text-check
+kind: text-check
+subject:
+  item: DEF-104
+  target: item:FTR-048
+fields:
+  outcome: confirmed
+  why: R-2 (the badge counts only the person's own decisions, each group with the Review page's count) holds under DEF-104, which counts held rows as 0 in both; its four-section drawer is what DEF-104 keeps whenever no delegation is in force
+  covers:
+    text_changed_at: 2026-11-17T02:03:32+05:30
+    text_hash: 7b0871f871468a9d
+    commits:
+    - 7cc0a91bff708ed1079f7f8b248af367e4a9bd8f
+    - 68cec39ec016c3f03f8573aff881332105437a37
+    - 7bff2be850c443d3c91abda4cbfc6610095e466c
+    - 421cf4e5ad11086047b33e85524fa976f7c8eb1b
+    edits: []
+sources:
+- label: A Project Overview as the landing page, led by what needs the person and what is happening now
+  url: item:FTR-048
+- label: DEF-104 change
+  url: commit:421cf4e5ad11086047b33e85524fa976f7c8eb1b
+by: Claude
+origin: conversation
+at: 2026-11-17T13:32:43.487358389Z
+rev: 421cf4e5ad11086047b33e85524fa976f7c8eb1b

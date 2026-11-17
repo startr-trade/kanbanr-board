@@ -1,0 +1,24 @@
+id: 20261117T090435Z-text-check
+kind: text-check
+subject:
+  item: DEF-089
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: "FTR-054 T5 runs then 'walkthrough prepare --batch': the merged CLI has WalkthroughCmd::Prepare with --batch"
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    commits:
+    - d330685f5a7a107e705f2e1d464e14309e6e21d1
+    - 96c85099c6f473897ad9c56cbe4f48347e2d2f43
+    - 95a9a0c4f4da9f188c08d1ede4fc9f8f8f6a0eae
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: DEF-089 change
+  url: commit:95a9a0c4f4da9f188c08d1ede4fc9f8f8f6a0eae
+by: Claude
+origin: conversation
+at: 2026-11-17T09:04:35.655098997Z
+rev: 95a9a0c4f4da9f188c08d1ede4fc9f8f8f6a0eae

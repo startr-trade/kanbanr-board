@@ -1,0 +1,24 @@
+id: 20261117T134242Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: FTR-046 says the repository's docs/src the-monitor page is not changed by the kit and elsewhere reads docs/src as docs/guide after MNT-002 M1-M4; the kit facts are untouched by the move.
+  covers:
+    text_changed_at: 2026-11-17T04:51:17+05:30
+    text_hash: 7fc6a3bca8f4ec8f
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    edits: []
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: MNT-002 change
+  url: commit:3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+by: Claude
+origin: conversation
+at: 2026-11-17T13:42:42.807595024Z
+rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef

@@ -1,0 +1,27 @@
+id: 20261117T092548Z-text-check
+kind: text-check
+subject:
+  item: FTR-061
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: names a file FTR-061 changed (store.rs, sprints.rs, dispatch.rs, batch.rs, main.rs, PlanPage.tsx, the watcher) but states nothing about the plan, the task log or sprint lanes that the merged code contradicts
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    commits:
+    - 507bf91f3113453b3841746d4cd01b0e0cce51a7
+    - 22bcc6c737cc26bfb550b6aa91dcd4a0829f60c2
+    - dba04c3818b6c33ff210663bdbb259d7c270834f
+    - 045916919fe7b784e792e31223cec146564441ea
+    - f6621d31253e6e3338296e1b702f49575d61de8d
+    - 1ed6270d7c35ee1dc39af3d71c27d3942b8a0ce1
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: FTR-061 change
+  url: commit:1ed6270d7c35ee1dc39af3d71c27d3942b8a0ce1
+by: Claude
+origin: conversation
+at: 2026-11-17T09:25:48.052905226Z
+rev: 1ed6270d7c35ee1dc39af3d71c27d3942b8a0ce1

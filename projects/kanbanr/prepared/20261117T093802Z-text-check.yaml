@@ -1,0 +1,23 @@
+id: 20261117T093802Z-text-check
+kind: text-check
+subject:
+  item: FTR-004
+  target: doc:notes/SPK-001-view-at-a-position.md
+fields:
+  outcome: confirmed
+  why: names a file, type or route FTR-004 changed (store.rs signoff_feature_pinned_as, doctor run_project, refs, position read_at/tree_at, --at, sprints, models) and what it states matches the merged picks.rs, repodocs.rs and the sign-off route; FTR-004's new fields are additive
+  covers:
+    text_changed_at: 2026-11-15T15:53:16+05:30
+    commits:
+    - b796d845a6eec433e6569990bf98479cb9956cef
+    - 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+    edits: []
+sources:
+- label: "SPK-001 result: a view at a position (main, a branch, uncommitted)"
+  url: doc:notes/SPK-001-view-at-a-position.md
+- label: FTR-004 change
+  url: commit:3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+by: Claude
+origin: conversation
+at: 2026-11-17T09:38:02.997436637Z
+rev: 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52

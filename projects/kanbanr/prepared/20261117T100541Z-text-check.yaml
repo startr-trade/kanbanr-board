@@ -1,0 +1,26 @@
+id: 20261117T100541Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: item:DEF-082
+fields:
+  outcome: confirmed
+  why: Review row headings come through FTR-038's AccordionRow rows, as it says; DEF-082 edits no ReviewPage
+  covers:
+    text_changed_at: 2026-11-17T07:38:32+05:30
+    commits:
+    - 7ec343570ce9b7ec7b394ddc0cae639084eaa969
+    - bb3a9241ea13dbc9b966b3a169eaca3dbd9fdd65
+    - db171d7102df0e16fb9b8064d138fa42fc8d886f
+    - 44f8ee2e48cc152521578c8cce99cfd1596c1c63
+    - c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159
+    edits: []
+sources:
+- label: The monitor fails contrast, uses 11-12 px text, hides keyboard focus and lacks headings
+  url: item:DEF-082
+- label: FTR-038 change
+  url: commit:c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159
+by: Claude
+origin: conversation
+at: 2026-11-17T10:05:41.570247288Z
+rev: c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159

@@ -1,0 +1,24 @@
+id: 20261117T133943Z-text-check
+kind: text-check
+subject:
+  item: FTR-049
+  target: item:FTR-063
+fields:
+  outcome: confirmed
+  why: Its two-press step on one page for FTR-049's walkthrough matches the runbook press list FTR-049's step uses, and nothing in it names a different planning flow
+  covers:
+    text_changed_at: 2026-11-17T07:04:13+05:30
+    text_hash: 989c61e02cf1661b
+    commits:
+    - 8dc7bafb48bce3b0b521f5e6f7068ecbd28aca1e
+    - b41c3141f99473085e864b28ebefc10d888a32b5
+    edits: []
+sources:
+- label: A walkthrough step can press twice on one page
+  url: item:FTR-063
+- label: FTR-049 change
+  url: commit:b41c3141f99473085e864b28ebefc10d888a32b5
+by: Claude
+origin: conversation
+at: 2026-11-17T13:39:43.929780221Z
+rev: b41c3141f99473085e864b28ebefc10d888a32b5

@@ -1,0 +1,22 @@
+id: 20261117T083403Z-text-check
+kind: text-check
+subject:
+  item: DEF-085
+  target: item:FTR-059
+fields:
+  outcome: confirmed
+  why: "compared its scm.rs mentions with the merged scm.rs: it quotes no setup_hint wording ('the one exception'); DEF-085 changed only that sentence and its test"
+  covers:
+    text_changed_at: 2026-11-17T08:32:30+05:30
+    commits:
+    - f4c292a663e5f6e6f41d4eefdfd1d2ecac4e4a33
+    edits: []
+sources:
+- label: kanbanr keeps its guarantees when other tools register the same hooks
+  url: item:FTR-059
+- label: DEF-085 change
+  url: commit:f4c292a663e5f6e6f41d4eefdfd1d2ecac4e4a33
+by: Claude
+origin: conversation
+at: 2026-11-17T08:34:03.593700501Z
+rev: f4c292a663e5f6e6f41d4eefdfd1d2ecac4e4a33

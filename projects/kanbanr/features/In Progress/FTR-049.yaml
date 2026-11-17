@@ -67,7 +67,8 @@ definition:
     tests:
     - name: planning::tests::a_planning_decision_is_kept_as_a_file_and_changes_no_plan
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: planning::a_planning_decision_from_the_monitor_is_recorded_as_the_person_in_one_commit
       kind: integration
       state: planned
@@ -90,7 +91,8 @@ definition:
     tests:
     - name: planning::tests::pending_lists_decisions_with_no_outcome
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: local_mode::board_lists_pending_planning_decisions
       kind: integration
       state: planned
@@ -119,7 +121,8 @@ definition:
     tests:
     - name: planning::tests::a_decline_keeps_its_reason_and_nearest_move
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: web::check_a_declined_planning_decision_offers_the_nearest_move
       kind: unit
       state: planned
@@ -129,7 +132,8 @@ definition:
     tests:
     - name: planning::tests::assess_names_frozen_scope_dependencies_and_dates
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
   - id: R-7
     kind: functional
     text: WHEN the person drags an item onto a sprint or release row on the Plan timeline, THE SYSTEM SHALL open the same ask-first request for that item and target and SHALL move nothing by itself
@@ -272,4 +276,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.488993913Z
-updated_at: 2026-11-17T04:05:51.737758179Z
+updated_at: 2026-11-17T04:20:49.688589817Z

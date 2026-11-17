@@ -297,6 +297,16 @@ sequenceDiagram
 
 ---
 
+### As built (17 Nov 2026)
+
+Option B was built in [FTR-049](/p/kanbanr/feature/FTR-049) and recorded as
+[ADR-0026](/p/kanbanr/docs/file/decisions/0026-a-planning-decision-is-the-persons.md): a page records
+`PD-n` as the person's, Claude checks it and carries it out with `--decision PD-n` or declines it
+with the nearest valid move. Two differences from the sketch above: the drag source is the item's
+row in an opened Plan row and the drop targets are the Plan page's sprint and release rows, not the
+timeline's bars; and the date warning fires when an item is due before the sprint ends or the
+release's target. The which-release button on the Review page still plans directly.
+
 ## 6. Look and feel
 
 **Fixes from the audit**

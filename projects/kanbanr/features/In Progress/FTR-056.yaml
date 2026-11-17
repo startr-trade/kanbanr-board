@@ -230,7 +230,8 @@ definition:
     tests:
     - name: web::check_review_page_shows_a_recode_plan_to_confirm
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 804b082
   approval:
     by: Claude
     at: 2026-11-16T18:34:20.831661097Z
@@ -368,4 +369,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T14:22:10.573701353Z
-updated_at: 2026-11-17T08:55:03.883415765Z
+updated_at: 2026-11-17T08:55:21.85985212Z

@@ -1,0 +1,26 @@
+id: 20261117T134423Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:DEF-066
+fields:
+  outcome: confirmed
+  why: DEF-066 says a position compares each working file in its repository form because katalogr FEAT-141's contract case reads clean; ADR-0014's built note and position-v1.json (line_endings case) agree, and FTR-016 consumes positions without changing that rule
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    text_hash: 89f34859a37fc82b
+    commits:
+    - f087a243436d3224246ddd5d5700889b35b33cd8
+    - cc8ac841df5a919f5d52b006b528f1e49f264975
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    edits: []
+sources:
+- label: A position on a checkout with line-ending conversion reads dirty, where katalogr's contract now says clean
+  url: item:DEF-066
+- label: FTR-016 change
+  url: commit:001a1ac79d50c11029892a86a9b2485c153e7a07
+by: Claude
+origin: conversation
+at: 2026-11-17T13:44:23.909855511Z
+rev: 001a1ac79d50c11029892a86a9b2485c153e7a07

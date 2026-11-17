@@ -214,6 +214,56 @@ definition:
     rev: 47df9bf4cbb1d726
     status: Planned
     origin: terminal
+  signoffs:
+  - id: design-review
+    by: Venkatraman B
+    at: 2026-11-17T10:41:40.894849915Z
+    rev: 47df9bf4cbb1d726
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 132d6e55c44a33a3
+      "requirements/R-1/tests/git::tests::commit_write_retries_when_head_moved_under_it": f74bb6ccb614742f
+      "requirements/R-1/tests/git::tests::commit_write_waits_out_a_held_index_lock": 2b33ccff03ed8e42
+      "requirements/R-1/tests/write::tests::a_write_whose_commit_meets_a_locked_index_waits_and_commits": b3ac45f3d8e9a2fc
+      requirements/R-2: 17b1e05a714de392
+      "requirements/R-2/tests/git::tests::commit_write_gives_up_after_its_wait_and_names_the_lock": fe4bd39c35b057d9
+      "requirements/R-2/tests/git::tests::restore_to_head_puts_back_changed_and_removes_new_files": 7f69a80ab1a750a4
+      "requirements/R-2/tests/local_mode::a_write_that_cannot_commit_exits_non_zero_and_changes_nothing": 26a3837cd2b7c8ec
+      "requirements/R-2/tests/write::tests::a_dispatch_that_fails_halfway_leaves_the_board_as_it_was": 7613edaf12b920cb
+      "requirements/R-2/tests/write::tests::a_write_whose_commit_cannot_be_made_leaves_the_board_as_it_was": 1c15ec3358b63328
+      requirements/R-3: 09466bda35794756
+      "requirements/R-3/tests/coderepo::tests::a_read_never_rewrites_the_index": 072a790ec6585dc7
+      requirements/R-4: 0ea15d22a6d071f0
+      "requirements/R-4/tests/write::tests::a_write_waits_for_the_lock_at_most_its_bound_and_names_the_holder": e4ce34fd5dd4e533
+      requirements/R-5: ba3ef93cc6cc9399
+      "requirements/R-5/tests/local_mode::a_write_killed_at_each_step_is_committed_once_or_not_at_all": efac1369ad6b14a4
+      "requirements/R-5/tests/write::tests::a_write_after_a_dead_one_reports_what_was_put_back": 358be3d58e18daf0
+      "requirements/R-5/tests/writejournal::tests::recover_after_a_commit_only_clears_the_journal": 0649a0c14a89f871
+      "requirements/R-5/tests/writejournal::tests::recover_restores_only_what_the_dead_write_changed": 86f95763be0f9938
+      "requirements/R-5/tests/writejournal::tests::the_journal_lives_in_the_git_dir_and_is_never_tracked": a21614d96fc48d13
+      requirements/R-6: 3358aa555a4a72fc
+      "requirements/R-6/tests/local_mode::concurrent_writers_and_readers_commit_every_write_exactly_once": 4d5c9807d59413ac
+      requirements/R-7: 80e2838a7c63910a
+      "requirements/R-7/tests/write::tests::changes_made_outside_kanbanr_are_named_in_the_commit_that_takes_them": d522c6b6cf3a0c05
+      requirements/R-8: 93b7f1880a306a1b
+      "requirements/R-8/tests/prepared::tests::a_text_check_lapses_when_its_target_text_changes": 257ba92e19305da8
+      "requirements/R-8/tests/prepared::tests::a_text_check_still_settles_after_a_task_or_test_write_on_its_target": 3054a549e9d45cbc
+      "requirements/R-8/tests/prepared::tests::a_text_check_still_settles_after_its_target_item_moves": f011e5ea6e9d0074
+      requirements/R-9: c71154bbab8f4c28
+      "requirements/R-9/tests/prepared::tests::a_record_made_before_text_hashes_settles_while_the_text_is_unchanged": 0f8887b6439a1d81
+      "requirements/R-9/tests/prepared::tests::a_settlement_made_before_this_version_covers_a_flag_with_no_edits": 8e2a7765bd6d4b95
+      statement: 30033623a85739a4
+      zachman/how: d259863efae610bb
+      zachman/what: 187e32807b771d80
+      zachman/when: 649057385d36a1ab
+      zachman/where: 313d8b7cafa191b3
+      zachman/who: e6a9e3bfd8271bc7
+      zachman/why: b370a6760c81e0f4
+    spec_rev: 63b66e44a0921f8f
+    note: design and the five choices as recorded
+    status: Planned
+    origin: terminal
   affects_docs:
   - design/data-flow.md
   - architecture/overview.md
@@ -221,4 +271,4 @@ definition:
   - decisions/0005-reading-a-board-never-rewrites-it.md
   - decisions/0018-claude-prepares-a-decision-s-evidence-th.md
 created_at: 2026-11-16T23:19:40.449979573Z
-updated_at: 2026-11-17T10:41:32.459816766Z
+updated_at: 2026-11-17T10:41:40.894849915Z

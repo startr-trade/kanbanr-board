@@ -140,7 +140,8 @@ definition:
       checked_rev: e3c37eb
     - name: web::check_board_flow_line_counts_the_last_seven_days
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 3c8951a
   - id: R-9
     kind: functional
     text: WHEN one of the stated insight rules holds for a lane, THE SYSTEM SHALL show the sentence of the first rule that holds, in the stated order, and no other; and IF no rule holds, THEN THE SYSTEM SHALL show no insight line for that lane
@@ -441,4 +442,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T09:14:31.873056129Z
+updated_at: 2026-11-17T09:14:33.270356426Z

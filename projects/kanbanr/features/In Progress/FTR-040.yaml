@@ -181,7 +181,8 @@ definition:
     tests:
     - name: several_boards::a_list_of_one_board_serves_as_the_data_folder_did
       kind: integration
-      state: planned
+      state: green
+      checked_rev: eb5abe0
     - name: view_daemon::view_daemon_serves_local_data_without_auth
       kind: integration
       state: planned
@@ -320,4 +321,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:53:06.779654382Z
-updated_at: 2026-11-17T02:31:01.147593043Z
+updated_at: 2026-11-17T02:31:01.583501481Z

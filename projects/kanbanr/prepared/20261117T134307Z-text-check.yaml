@@ -1,0 +1,24 @@
+id: 20261117T134307Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:FTR-059
+fields:
+  outcome: confirmed
+  why: FTR-059 says its user docs live under docs/guide per MNT-002 and its hook-rules design is unrelated to the move.
+  covers:
+    text_changed_at: 2026-11-17T03:20:47+05:30
+    text_hash: 75abe033807d3d5a
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    edits: []
+sources:
+- label: kanbanr keeps its guarantees when other tools register the same hooks
+  url: item:FTR-059
+- label: MNT-002 change
+  url: commit:89fc67cbb9feec4d43e159171f51a8913c22be02
+by: Claude
+origin: conversation
+at: 2026-11-17T13:43:07.868897112Z
+rev: 89fc67cbb9feec4d43e159171f51a8913c22be02

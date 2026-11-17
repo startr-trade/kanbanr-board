@@ -1,0 +1,24 @@
+id: 20261117T094919Z-text-check
+kind: text-check
+subject:
+  item: FTR-076
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: its kit (DataTable, AccordionRow, ProgressBar, StageStepper, Matrix) is reused unchanged; GrowthChart is a new component beside it, no FTR-046 sentence changes
+  covers:
+    text_changed_at: 2026-11-17T07:00:03+05:30
+    commits:
+    - 00e6afb4912574dd5bf708402e5c3d376fd893ab
+    - 50c2190cb8ae8febf5166554a4c566b7e27eeb58
+    - d40f0f4708874d43ee33fc80521e1b835249f8bf
+    edits: []
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: FTR-076 change
+  url: commit:d40f0f4708874d43ee33fc80521e1b835249f8bf
+by: Claude
+origin: conversation
+at: 2026-11-17T09:49:19.956524069Z
+rev: d40f0f4708874d43ee33fc80521e1b835249f8bf

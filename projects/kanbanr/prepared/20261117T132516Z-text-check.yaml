@@ -1,0 +1,24 @@
+id: 20261117T132516Z-text-check
+kind: text-check
+subject:
+  item: DEF-101
+  target: item:DEF-093
+fields:
+  outcome: confirmed
+  why: "Read DEF-093's spec against DEF-101's change (bash 3.2-safe array expansions in session-start.sh): its description of the budgeted session-start summary and the hook scripts is unchanged as built"
+  covers:
+    text_changed_at: 2026-11-17T01:35:49+05:30
+    text_hash: e36eacb930cb0fad
+    commits:
+    - 2027f1d606bfdfe0ed3c55391e796f3f6ad6f084
+    - 38f96c1e5d107dac9fce57b307125dae2c6e4819
+    edits: []
+sources:
+- label: The SessionStart summary is 40 KB, so Claude Code shows Claude only a 2 KB preview of the board
+  url: item:DEF-093
+- label: DEF-101 change
+  url: commit:38f96c1e5d107dac9fce57b307125dae2c6e4819
+by: Claude
+origin: conversation
+at: 2026-11-17T13:25:16.622111189Z
+rev: 38f96c1e5d107dac9fce57b307125dae2c6e4819

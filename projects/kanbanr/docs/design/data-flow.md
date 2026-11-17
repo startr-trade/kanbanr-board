@@ -47,7 +47,13 @@ flowchart TD
 - **A person's own move** to an end status of a held item (`move`, `finish`, a batch move) is
   refused unless a reason is given. The reason is recorded on the move (`override_reason`) like a
   gate override. The cut is exempt: `ship_release` moves items through
-  `Store::move_feature_for_cut`, which passes the same gate but not the hold.
+  `Store::move_feature_for_cut`, which passes the same gate but not the hold. So is the move that
+  integrates the item into its own release ([DEF-077](/p/kanbanr/feature/DEF-077)): when
+  `gitmodel::integrates_into_release` holds (the move merges the item's branch into the branch of
+  the untagged release it is planned into), `Store::gated_move_on` asks no reason, and no bypass is
+  recorded. That merge is what makes the release ready for the stage that moves main, which asks
+  `items_merged` implicitly under the git model
+  ([Process as configuration](/p/kanbanr/docs/file/design/process-as-configuration.md)).
 - **The cut is not always the end** ([FTR-026](/p/kanbanr/feature/FTR-026)). Entering the stage
   that holds the `tag` action tags the release (`releases::tag_release` sets `tagged_at` and
   `tag_commit`) and ships nothing. The release stays `Planned`, so its items stay held. Each stage

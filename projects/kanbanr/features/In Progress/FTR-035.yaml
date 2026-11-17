@@ -102,10 +102,12 @@ definition:
       checked_rev: 26d9f33
     - name: tests::the_guard_refuses_claude_making_a_pass
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
     - name: tests::the_docs_guard_refuses_writing_a_pass
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
     - name: local_mode::decisions_question_prints_the_tagged_question_only_in_conversation_mode
       kind: integration
       state: planned
@@ -114,7 +116,8 @@ definition:
       state: planned
     - name: hooks::tests::status_warns_of_a_pre_tool_use_hook_on_ask_user_question_but_not_the_walkthroughs
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: "manual: in a walkthrough in conversation mode, an approval given in chat is recorded with no monitor click"
       kind: manual
       state: planned
@@ -213,4 +216,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-12T12:40:34.664447235Z
-updated_at: 2026-11-17T08:43:38.412569703Z
+updated_at: 2026-11-17T08:45:03.791417334Z

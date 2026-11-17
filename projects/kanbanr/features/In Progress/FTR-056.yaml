@@ -112,6 +112,33 @@ definition:
       kind: unit
       state: green
       checked_rev: 7e65e41
+    - name: tests::an_earlier_code_in_the_scope_still_records_the_items_tests
+      kind: unit
+      state: planned
+    - name: agentscope::tests::commit_verdict_accepts_an_earlier_code_of_the_scoped_item
+      kind: unit
+      state: planned
+    - name: retro::tests::a_sprint_retro_finds_a_carried_item_under_its_earlier_code
+      kind: unit
+      state: planned
+    - name: reviewgroups::tests::a_manual_row_keyed_by_an_earlier_code_still_finds_its_evidence
+      kind: unit
+      state: planned
+    - name: scm::tests::a_branch_under_an_earlier_code_names_the_item
+      kind: unit
+      state: planned
+    - name: sprints::tests::an_earlier_code_still_finds_an_item_outside_the_running_sprint
+      kind: unit
+      state: planned
+    - name: sprints::tests::an_earlier_code_still_finds_the_item_a_sprint_carried_out
+      kind: unit
+      state: planned
+    - name: timings::tests::an_earlier_code_still_finds_the_run_rows_of_the_item
+      kind: unit
+      state: planned
+    - name: trace::tests::a_doc_naming_an_earlier_code_traces_to_the_item
+      kind: unit
+      state: planned
   - id: R-3
     kind: functional
     text: WHEN the monitor opens `/p/<project>/feature/<code>` for a code that is an alias, THE SYSTEM SHALL replace the address with the item's current code, keeping any `#` fragment
@@ -187,7 +214,7 @@ definition:
     - name: prepared::tests::confirming_a_recode_plan_applies_it_as_the_person
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: 804b082
     - name: local_mode::feature_recode_apply_makes_one_board_commit
       kind: integration
       state: green
@@ -358,15 +385,9 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
-  affects_docs:
-  - reference/data-layout.md
-  - reference/cli.md
-  - using/everyday.md
-  - using/traceability.md
-  - using/the-monitor.md
 history:
 - at: 2026-11-17T06:42:51.578153648Z
   from: Planned
   to: In Progress
 created_at: 2026-11-16T14:22:10.573701353Z
-updated_at: 2026-11-17T12:43:20.120759143Z
+updated_at: 2026-11-17T13:03:21.942060685Z

@@ -19,8 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1 Core: PathHistory answers exact-path questions and knows whether it is linear — `api/crates/kanbanr-core/src/git.rs` (after DEF-106 T2 has landed; its walk format and `CommitMeta` are extended, nothing else of DEF-106's is changed): the format `%x1e%H%x1f%cI%x1f%ct%x1f%P%x1f%s` without `--no-merges`, `CommitMeta.unix`, `CommitMeta.merge`, `PathHistory.merges`, `is_linear`, `PathTouch`, `touches`, `baseline`, `blob_at`, `path_history_walks_of`. Tests (red first; fixtures under `std::env::temp_dir()`): `git::tests::touches_list_exact_path_changes_newest_first` (R-2), `git::tests::blob_at_gives_the_tree_state_at_a_commit` (R-2), `git::tests::path_history_versions_ignore_merge_records` (R-2). Rerun DEF-106's `git::tests::path_history_*` and `git::tests::one_revision_walks_history_once_for_every_path_asked`. Depends on DEF-106 T2. [sonnet] 2.5 agent-hours."
-    state: InProgress
-    changed_at: 2026-11-17T10:43:20.617210932Z
+    state: Completed
+    changed_at: 2026-11-17T10:52:02.979979174Z
   - key: T2
     text: "T2 Core: DocHistory, file_history and file_versions answer from the shared walk — `api/crates/kanbanr-core/src/git.rs`: `Opened::Shared`, `DocHistory::judge` over `baseline`/`blob_at`, its stats and doc comment; `file_history` and `file_versions` over `touches`, with today's bodies kept as `file_history_walk` and `file_versions_walk` for histories with merges and as the test reference. Tests (red first): `git::tests::one_read_walks_history_once` (R-1), `git::tests::shared_walk_gives_the_answers_of_file_history` (R-2), `git::tests::shared_walk_gives_the_answers_of_file_versions` (R-2), `git::tests::doc_history_from_the_shared_walk_matches_the_single_walk` (R-2), `git::tests::a_history_with_merges_falls_back_to_the_full_walk` (R-2). Rerun `git::tests::*`, `readiness::tests::*`, `decisions::tests::*`, `baseline::tests::*`, `releases::tests::*` and `doctor::tests::*`. Depends on T1. [sonnet] 3 agent-hours."
     state: NotStarted
@@ -161,4 +161,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T06:59:51.99977916Z
-updated_at: 2026-11-17T10:43:20.617210932Z
+updated_at: 2026-11-17T10:52:02.979979174Z

@@ -1,0 +1,22 @@
+id: 20261117T090700Z-text-check
+kind: text-check
+subject:
+  item: DEF-071
+  target: item:DEF-076
+fields:
+  outcome: confirmed
+  why: names a file DEF-071 changed (releases.rs, releaseAction.ts, ReleasesPage.tsx, main.rs or local_mode.rs) but states nothing about adopting an existing release branch or the disabled button's reason that the merged code contradicts
+  covers:
+    text_changed_at: 2026-11-17T06:17:08+05:30
+    commits:
+    - cfc8942e372f3d66d172a78f548478b3bc90281a
+    edits: []
+sources:
+- label: The Review page offers Passed on a manual check for an item whose code isn't built
+  url: item:DEF-076
+- label: DEF-071 change
+  url: commit:cfc8942e372f3d66d172a78f548478b3bc90281a
+by: Claude
+origin: conversation
+at: 2026-11-17T09:07:00.266200891Z
+rev: cfc8942e372f3d66d172a78f548478b3bc90281a

@@ -158,7 +158,8 @@ definition:
     tests:
     - name: web::check_plan_drag_drafts_a_request_and_moves_nothing
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 04a2913
   - id: R-8
     kind: functional
     text: THE SYSTEM SHALL tell Claude, in its skill, to read pending planning decisions at session start and each turn, check each, carry it out with --decision or decline it with a reason and the nearest move, and never record one itself
@@ -295,4 +296,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.488993913Z
-updated_at: 2026-11-17T07:04:40.481224937Z
+updated_at: 2026-11-17T07:04:40.924294716Z

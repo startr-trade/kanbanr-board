@@ -1,0 +1,23 @@
+id: 20261117T133309Z-text-check
+kind: text-check
+subject:
+  item: DEF-105
+  target: item:FTR-076
+fields:
+  outcome: confirmed
+  why: FTR-076 names its repository docs under docs/guide and its board docs under Affects docs, and says nothing about how docs-folded judges repository docs; DEF-105's rename resolution does not contradict it.
+  covers:
+    text_changed_at: 2026-11-17T12:28:51+05:30
+    text_hash: 72d37b5d89af04bf
+    commits:
+    - e299ee9fa5f28fa6c956209d2363db6fad17e18d
+    edits: []
+sources:
+- label: "The Charter page is compact and visual: goals, non-goals and constraints as tables, the way travelled toward each goal, and lessons drawn as growth"
+  url: item:FTR-076
+- label: DEF-105 change
+  url: commit:e299ee9fa5f28fa6c956209d2363db6fad17e18d
+by: Claude
+origin: conversation
+at: 2026-11-17T13:33:09.410421655Z
+rev: e299ee9fa5f28fa6c956209d2363db6fad17e18d

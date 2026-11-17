@@ -249,6 +249,19 @@ no gate, no readiness and no verdict record. Why it is built this way:
   `superseded` (a newer open record has the same kind and subject), `stale` (the decision no longer
   waits, or moved on since it was prepared) or `unknown_kind`. Reading writes nothing
   ([ADR-0005](/p/kanbanr/docs/file/decisions/0005-reading-a-board-never-rewrites-it.md)). A stale record offers no button.
+- **A gate result knows its release** ([DEF-095](/p/kanbanr/feature/DEF-095)). Its view derives
+  `release` (`gate_release`: the release whose `tag_commit` is the commit; else, with a repository,
+  the first unshipped release whose branch tip is it, then the first whose branch contains it) and
+  `required_by` (`Cadence::stages_asking_gate`: the stages whose `requires` hold `gate_passed` for a
+  commit gate or `tag_passed` for the tag gate, the cut when the tag waits, and any stage whose
+  baseline `gates` name it). A promotion view's `release` is its subject's. `prepared list --release
+  V` matches either. Neither is stored. It is `stale` once its release was cut after it was
+  prepared ("{V} was cut on {date} after this was prepared") or, for an unshipped release, once the
+  branch moved past its commit ("{branch} has moved past {sha7} since this was prepared"); an
+  unreadable repository never makes it stale. An answered record asks git nothing, so only the tag
+  names its release. Preparing a gate result no stage asks for is recorded with a `warning` naming
+  each stage and what it requires; the Releases page shows such records, and any open record for a
+  release that no form shows, under "Prepared, not required" in that release's body.
 - **A batch** ([FTR-037](/p/kanbanr/feature/FTR-037)). `batch: Option<String>` names the batch a record was
   prepared in: a walkthrough run prepares its checks as `manual-test` records in one batch named for the
   run, and Claude passes `--batch <name>` to `kanbanr prepare test`, `signoff`, `promotion`, `gate` and

@@ -1,0 +1,24 @@
+id: 20261117T091153Z-text-check
+kind: text-check
+subject:
+  item: DEF-090
+  target: item:FTR-034
+fields:
+  outcome: confirmed
+  why: FTR-034's PreparedPanel({project, view, writable, busy, label, onConfirm, onReject}) keeps those props as merged; DEF-090 only widens the callbacks' return type and guards them with guardInFlight inside the panel
+  covers:
+    text_changed_at: 2026-11-17T13:12:45+05:30
+    commits:
+    - 1a6c9376abc78717d88aaa4f5f105bc22f81d9c4
+    - 286323744b09e569b646326e8e1caa465336e30a
+    - 37f5171ac032bf4cb9e1d71d175844696c471e91
+    edits: []
+sources:
+- label: Claude prepares each decision's evidence; the person confirms it with one click
+  url: item:FTR-034
+- label: DEF-090 change
+  url: commit:37f5171ac032bf4cb9e1d71d175844696c471e91
+by: Claude
+origin: conversation
+at: 2026-11-17T09:11:53.468968331Z
+rev: 37f5171ac032bf4cb9e1d71d175844696c471e91

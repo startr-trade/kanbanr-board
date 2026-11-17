@@ -76,8 +76,8 @@ definition:
     tests:
     - name: docsbuilt::tests::a_merged_branch_that_changed_nothing_still_reads_as_not_built
       kind: unit
-      state: green
-      checked_rev: e299ee9fa5f28fa6c956209d2363db6fad17e18d
+      state: red
+      checked_rev: 981eec4faea4
     - name: docsbuilt::tests::a_refs_commit_before_the_build_stage_does_not_count
       kind: unit
       state: green
@@ -218,4 +218,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T08:28:45.281157488Z
-updated_at: 2026-11-17T10:31:56.509192912Z
+updated_at: 2026-11-17T10:34:18.336358615Z

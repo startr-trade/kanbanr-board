@@ -129,7 +129,8 @@ definition:
       checked_rev: 981eec4faea4
     - name: tests::the_system_baseline_route_answers_with_the_same_state_as_the_command
       kind: unit
-      state: planned
+      state: green
+      checked_rev: c250d72
   - id: R-7
     kind: functional
     text: THE SYSTEM SHALL carry a Design skeleton per item kind, printed by kanbanr feature design --template --kind <kind>, and a check design_sections that passes when the spec's Design holds the subsections that kind asks for, listed in the check vocabulary and the guide's table
@@ -334,4 +335,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243367992Z
-updated_at: 2026-11-17T07:49:13.444267748Z
+updated_at: 2026-11-17T07:49:14.491576491Z

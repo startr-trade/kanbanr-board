@@ -1,0 +1,25 @@
+id: 20261117T133222Z-text-check
+kind: text-check
+subject:
+  item: DEF-105
+  target: item:DEF-033
+fields:
+  outcome: corrected
+  correction: DEF-105
+  covers:
+    text_changed_at: 2026-11-15T00:53:50+05:30
+    text_hash: 8b3f2ecb67f31bc8
+    commits:
+    - e299ee9fa5f28fa6c956209d2363db6fad17e18d
+    - e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b
+    - 23946dcba8bb5bca338852729a2159a02752cf1a
+    edits: []
+sources:
+- label: A sign-off is offered before the work it confirms is done
+  url: item:DEF-033
+- label: DEF-105 change
+  url: commit:23946dcba8bb5bca338852729a2159a02752cf1a
+by: Claude
+origin: conversation
+at: 2026-11-17T13:32:22.675021023Z
+rev: 23946dcba8bb5bca338852729a2159a02752cf1a

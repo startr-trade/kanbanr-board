@@ -1,0 +1,27 @@
+id: 20261117T134210Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: Compared the plan's FTR-016 lines (T1/T2 lib.rs and doctor.rs, T4 main.rs, T5 web types.ts/package.json/ci_local.py, T6 local_mode.rs and main.rs, T7 types.ts, T9 SKILL.md) with FTR-016's task list T1-T9, of which T1-T7 and T9 are completed and T8 in progress; the file chains name the tasks as designed
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    text_hash: d44c43513720e0cc
+    commits:
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    - a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+    - 6b24a0262e5ae5b540afffcb565021685c6ab67c
+    - 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: FTR-016 change
+  url: commit:5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+by: Claude
+origin: conversation
+at: 2026-11-17T13:42:10.490411801Z
+rev: 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c

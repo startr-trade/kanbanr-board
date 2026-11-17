@@ -31,7 +31,8 @@ todo_lists:
     changed_at: 2026-11-17T07:49:00.231002455Z
   - key: T4
     text: "T4 Monitor types and URL — `web/src/types.ts` (HOT): `CharterProgress`, `RouteStop`, `GoalMark`, `GoalSeries`, `SeriesPoint`, `LessonGrowth`, `Theme`, `Cycle`, `LessonRow`, `Win`, `Finished` mirroring the Rust fields (optional where Rust skips empty); `web/src/data/urls.ts` (HOT): `charterProgress: (p) => apiUrl(\\`${project(p)}/charter/progress\\`)` and `TAGS.charterProgress: [\"charter\", \"items\", \"releases\", \"lessons\", \"sprints\", \"milestones\"]`; `web/src/api.ts` (HOT): `charterProgress(p) => getJson<CharterProgress>(urls.charterProgress(p))`. Test: `npm run check:api-types` (existing check, rerun) passes against the regenerated openapi. Depends on T3. [haiku] 1 agent-hour."
-    state: NotStarted
+    state: Completed
+    changed_at: 2026-11-17T07:49:00.655881661Z
   - key: T5
     text: "T5 The page model — `web/src/charterModel.ts` (new, pure): `goalRows(progress, charter)`, `routeSteps(progress): Step[]` (done/next as in Monitor), `matrixCell(progress, goal, version): MatrixCell` (link `to.items(p, {goal, release})`), `seriesFor(progress, goal)`, `sharedMax(progress)`, `themeRows(progress)`, `sinceLastVisit(progress, seenIso: string | null): { text: string; links: {label: string; to: string}[] } | null`, `seenKey(p)`, `fold(text, limit)`; the constants of Configuration; `web/src/overviewLinks.ts`: no change (uses `to.items`, `to.item`, `to.sprint`, `to.milestone`). Tests: the pure cases of `web::check_charter_since_last_visit_counts_what_changed` (R-7) in `web/scripts/check-charter-page.mjs` (new), `web/package.json` (HOT: `\"check:charter-page\": \"node scripts/check-charter-page.mjs\"`), `.github/workflows/ci.yml` (HOT: a step `npm run check:charter-page` after `check:plan-page`). Depends on T4. [sonnet] 2 agent-hours."
     state: NotStarted
@@ -320,4 +321,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T06:16:46.6844283Z
-updated_at: 2026-11-17T07:49:00.231002455Z
+updated_at: 2026-11-17T07:49:00.655881661Z

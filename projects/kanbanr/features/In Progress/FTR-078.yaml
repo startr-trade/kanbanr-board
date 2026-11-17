@@ -92,7 +92,8 @@ definition:
     tests:
     - name: web::check_board_active_lane_groups_follow_their_rules
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 3c8951a
   - id: R-4
     kind: functional
     text: WHEN a lane is a terminal status, THE SYSTEM SHALL show only the items finished in the current window (the chosen sprint, else the active sprint, else the release in progress, else the last 14 days), and SHALL count the lane's other items in one line that links to the Releases page, or to the Items list where the project does not ship releases
@@ -439,4 +440,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T09:14:20.694346195Z
+updated_at: 2026-11-17T09:14:30.67002747Z

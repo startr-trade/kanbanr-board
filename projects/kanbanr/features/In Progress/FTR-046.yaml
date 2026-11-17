@@ -115,7 +115,8 @@ definition:
     tests:
     - name: web::check_progress_percentages_sum_to_100
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 0a93f75
     - name: web::check_pills_and_tiles_carry_text_not_colour_alone
       kind: unit
       state: planned
@@ -336,4 +337,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.035079768Z
-updated_at: 2026-11-17T00:35:42.274765132Z
+updated_at: 2026-11-17T00:37:58.178816659Z

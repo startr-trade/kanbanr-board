@@ -7034,3 +7034,18 @@
   revoked_at: 2026-11-17T15:44:07.473175185Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-400
+  role: build
+  item: DEF-112
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: fix/DEF-112-a-review-row-whose-approval-lapsed-says
+  base: b2acae1d055c431d4c754112b18e0f1e62ed4680
+  issued_by: Venkatraman B
+  issued_at: 2026-11-17T17:16:55.484542914Z
+  expires_at: 2026-11-18T17:16:55.484542914Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/def-112
+  claimed_at: 2026-11-17T17:16:55.484542914Z

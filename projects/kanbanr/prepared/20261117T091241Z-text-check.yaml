@@ -1,0 +1,25 @@
+id: 20261117T091241Z-text-check
+kind: text-check
+subject:
+  item: DEF-075
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: names a file DEF-075 changed (doctor.rs, readiness.rs, store.rs, models.rs, export.rs, FeaturePage.tsx or the skill) but states nothing about the 'declares no docs' warning or affects_no_docs that the merged code contradicts
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    commits:
+    - 0a2096dac41a1159b78602ebecbd1c9674e78128
+    - cc9382eee81937083239b30a81e9f205c86d55ae
+    - 1c4da452245f89b1c96b016ac09e0da39a62ef78
+    - ed735840547f81ff8575de6b9f0ee6444a80b1f1
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: DEF-075 change
+  url: commit:ed735840547f81ff8575de6b9f0ee6444a80b1f1
+by: Claude
+origin: conversation
+at: 2026-11-17T09:12:41.196333167Z
+rev: ed735840547f81ff8575de6b9f0ee6444a80b1f1

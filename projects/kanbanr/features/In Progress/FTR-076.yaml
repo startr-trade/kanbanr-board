@@ -43,8 +43,8 @@ todo_lists:
     changed_at: 2026-11-17T07:49:01.473245767Z
   - key: T7
     text: "T7 The page — `web/src/pages/CharterPage.tsx` (rewritten: reads `urls.charter` and `urls.charterProgress` only; drops `urls.index` and `urls.lessons`; exports `CharterView(props: { project: string; charter: Charter; progress: CharterProgress | null; seen: string | null })` so checks render it without a daemon; the 404 fallback), `web/src/pages/charter/GoalsTable.tsx`, `WayTravelled.tsx`, `GoalGrowth.tsx`, `LessonsSection.tsx`, `RecentWins.tsx`, `CharterLists.tsx` (new), each over `charterModel.ts`; the `localStorage` seen-time rule; `confidenceNow` deleted. Styles in `web/src/ui/ui.css` only where the kit lacks a class (`.charter-*` layout rules in `web/src/styles.css`, HOT, if any). Tests (red first against today's page): `web::check_charter_page_shows_every_charter_field` (R-1), `web::check_charter_goal_rows_link_to_their_items` (R-2), `web::check_charter_lists_are_tables_with_nothing_dropped` (R-3), `web::check_charter_since_last_visit_counts_what_changed` (R-7, render half), `web::check_charter_fresh_project_says_so_plainly` (R-8), `web::check_charter_charts_have_tables_and_links` (R-9), `web::check_charter_says_when_it_was_read` (R-9), all in `check-charter-page.mjs`; rerun `web::standalone_is_read_only`, `web::check_one_h1_per_page`, `web::check_cards_and_rows_have_headings`. Depends on T5, T6. [sonnet] 4 agent-hours."
-    state: InProgress
-    changed_at: 2026-11-17T07:52:15.792434399Z
+    state: Completed
+    changed_at: 2026-11-17T08:01:13.081781565Z
   - key: T8
     text: "T8 Docs, changelog, screenshot — `docs/guide/using/the-monitor.md`: the \"The Charter page\" subsection (Monitor above, in words for the person: what each section shows, that the goal charts read today's evidence, that \"since you last looked\" is kept in the browser) and the gallery caption \"Charter — goals, the way travelled, lessons\"; redo `docs/guide/images/charter.png` with `tools/screenshots` (light theme, this board); `CHANGELOG.md` (HOT) under Unreleased, Added: \"The Charter page is compact and visual: goals, non-goals, stakeholders and constraints as tables, each goal's items and proven requirements, the releases travelled with the goals each moved, lessons by theme with where each was learned and cited, and recent wins; every number links to its list (FTR-076).\"; run `tools/docs/sync.sh` and commit `docs/guide/project/changelog.md` with it (L-38). Board docs at docs-folded (by the coordinator, not the build agent): `design/data-flow.md` (the new read and its tags) and the monitor component doc (Q5). Depends on T7. [haiku] 1.5 agent-hours."
     state: NotStarted
@@ -335,4 +335,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T06:16:46.6844283Z
-updated_at: 2026-11-17T08:01:12.648644903Z
+updated_at: 2026-11-17T08:01:13.081781565Z

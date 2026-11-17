@@ -94,7 +94,8 @@ definition:
     tests:
     - name: web::check_markdown_demotes_headings_below_the_page_title
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 216a5ab
     - name: web::check_one_h1_per_page
       kind: unit
       state: planned
@@ -235,4 +236,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.396205337Z
-updated_at: 2026-11-17T01:57:46.133001838Z
+updated_at: 2026-11-17T02:02:51.816436816Z

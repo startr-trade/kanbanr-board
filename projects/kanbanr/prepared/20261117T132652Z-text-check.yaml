@@ -1,0 +1,23 @@
+id: 20261117T132652Z-text-check
+kind: text-check
+subject:
+  item: DEF-109
+  target: item:FTR-040
+fields:
+  outcome: confirmed
+  why: Read FTR-040's spec where it names or depends on DEF-109 (the background warm list built from the projects the served boards hold), against the merged item; the reference (scope, order, dependency) holds as built
+  covers:
+    text_changed_at: 2026-11-17T06:10:00+05:30
+    text_hash: 662177a0a4edadd7
+    commits:
+    - 63b67f3d54ecfd3f8301742c104d883866bcc13f
+    edits: []
+sources:
+- label: One read-only server shows several boards' projects
+  url: item:FTR-040
+- label: DEF-109 change
+  url: commit:63b67f3d54ecfd3f8301742c104d883866bcc13f
+by: Claude
+origin: conversation
+at: 2026-11-17T13:26:52.092561113Z
+rev: 63b67f3d54ecfd3f8301742c104d883866bcc13f

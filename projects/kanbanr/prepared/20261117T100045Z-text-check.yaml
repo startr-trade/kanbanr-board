@@ -1,0 +1,22 @@
+id: 20261117T100045Z-text-check
+kind: text-check
+subject:
+  item: DEF-097
+  target: item:DEF-060
+fields:
+  outcome: confirmed
+  why: "Re-checked 17 Nov 15:3x: since the earlier check the target changed only by a recorded test run (f73c837), not in its definition or spec text"
+  covers:
+    text_changed_at: 2026-11-17T14:16:12+05:30
+    commits:
+    - 30ef4527ad84378efb05ea841032b41ea4a11bf1
+    edits: []
+sources:
+- label: A granted delegation can't be used when Claude Code runs in auto mode
+  url: item:DEF-060
+- label: DEF-097 change
+  url: commit:30ef4527ad84378efb05ea841032b41ea4a11bf1
+by: Claude
+origin: conversation
+at: 2026-11-17T10:00:45.893814979Z
+rev: 30ef4527ad84378efb05ea841032b41ea4a11bf1

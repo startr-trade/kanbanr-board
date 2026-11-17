@@ -1,0 +1,23 @@
+id: 20261117T133408Z-text-check
+kind: text-check
+subject:
+  item: FTR-056
+  target: item:DEF-001
+fields:
+  outcome: confirmed
+  why: DEF-001 (a release's date) says nothing about item codes or renames; no sentence of it depends on a code being unique-for-ever or on aliases
+  covers:
+    text_changed_at: 2026-11-04T20:44:18+05:30
+    text_hash: bab557b95d1fe7e6
+    commits:
+    - 7e65e41c4517073e3a4d0301259ac81c987c612d
+    edits: []
+sources:
+- label: A release cut later ships the date of its candidate
+  url: item:DEF-001
+- label: FTR-056 change
+  url: commit:7e65e41c4517073e3a4d0301259ac81c987c612d
+by: Claude
+origin: conversation
+at: 2026-11-17T13:34:08.470739269Z
+rev: 7e65e41c4517073e3a4d0301259ac81c987c612d

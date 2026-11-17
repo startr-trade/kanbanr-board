@@ -1,0 +1,23 @@
+id: 20261117T134119Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:DOC-011
+fields:
+  outcome: confirmed
+  why: DOC-011 quotes the guides at docs/src as they stood on main at 981eec4 and says MNT-002 moves them to docs/guide, which edits the guides there; test_guides.py as built has GUIDES = docs/guide/guides, the path it expects.
+  covers:
+    text_changed_at: 2026-11-17T01:48:56+05:30
+    text_hash: 4cbbc63e49c8f906
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    edits: []
+sources:
+- label: Four more process guides lack the sentence that a granted delegation does nothing until the mode changes
+  url: item:DOC-011
+- label: MNT-002 change
+  url: commit:1f4623df3ca76892962e59da6137b48878065b8e
+by: Claude
+origin: conversation
+at: 2026-11-17T13:41:19.164447988Z
+rev: 1f4623df3ca76892962e59da6137b48878065b8e

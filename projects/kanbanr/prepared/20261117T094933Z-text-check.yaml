@@ -1,0 +1,22 @@
+id: 20261117T094933Z-text-check
+kind: text-check
+subject:
+  item: FTR-076
+  target: item:FTR-077
+fields:
+  outcome: confirmed
+  why: its list of v0.8.0 reads already names the Charter view (FTR-076); the new charter/progress route is memoised and warmed like every GET
+  covers:
+    text_changed_at: 2026-11-17T12:52:21+05:30
+    commits:
+    - 59c22ca3efb17cd3636d31215f01975e6733c5db
+    edits: []
+sources:
+- label: A derived read index answers every read, so screens render at once at any history length
+  url: item:FTR-077
+- label: FTR-076 change
+  url: commit:59c22ca3efb17cd3636d31215f01975e6733c5db
+by: Claude
+origin: conversation
+at: 2026-11-17T09:49:33.308104868Z
+rev: 59c22ca3efb17cd3636d31215f01975e6733c5db

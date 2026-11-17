@@ -58,7 +58,7 @@ definition:
     - name: git::tests::one_read_walks_history_once
       kind: unit
       state: green
-      checked_rev: 262a32c
+      checked_rev: 981eec4faea4
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL give every history answer the full walk gives, on the same board
@@ -66,7 +66,7 @@ definition:
     - name: git::tests::shared_walk_gives_the_answers_of_file_history
       kind: unit
       state: green
-      checked_rev: 262a32c
+      checked_rev: 981eec4faea4
   - id: R-3
     kind: nfr
     text: WHERE a board has 10,000 or more commits, THE SYSTEM SHALL answer `kanbanr board` and `kanbanr doctor` in a time that does not grow with the number of history questions
@@ -164,4 +164,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T06:59:51.99977916Z
-updated_at: 2026-11-17T11:07:03.121930615Z
+updated_at: 2026-11-17T11:24:03.658852436Z

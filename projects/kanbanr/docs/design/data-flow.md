@@ -416,6 +416,41 @@ A reader therefore sees either the old file or the new one, never half of either
 
 The flush costs about 18 ms a file on ext4. A test guards the rule: it fails if any write to board data takes another path, apart from a named list of exceptions that don't write board data, such as the lock file.
 
+## How the monitor reads the board ([DEF-081](/p/kanbanr/feature/DEF-081))
+
+```mermaid
+flowchart LR
+  CLI["kanbanr CLI"] -->|atomic write| B[("board files")]
+  B -->|notify| W["watcher<br/>tags_for, 150 ms"]
+  W -->|bump gen| G["Generations"]
+  W -->|changed + slices| SSE["/events streams"]
+  P["page (useQuery)"] -->|GET, If-None-Match| M["memo layer<br/>stamp → ETag"]
+  M -->|miss| D["dispatch<br/>index / config / feature / features"]
+  D -->|load_meta / load_feature| B
+  M -->|200 gzip or 304| P
+  G --> M
+  SSE -->|tags| C["client cache<br/>invalidate(tags)"]
+  C -->|stale| P
+```
+
+A page asks the shared client cache for each URL it shows. The cache sends at most one request
+per URL. The daemon's memo answers from memory while the stamp is unchanged. The stamp is the
+project's generation, the board HEAD, the day and, for code-repository reads, the code HEAD with a
+30 s bucket. The browser sends the ETag back, so an unchanged read is a 304 with no body.
+
+When the CLI writes a file, the watcher does two things:
+
+- it bumps the project's generation at once, so the next request misses the memo;
+- 150 ms after the first change of the burst, it sends one `slices` event naming the tags of every
+  changed path.
+
+The client cache marks stale only the entries whose tags match. Mounted pages re-read those
+entries; everything else stays as it is. A `changed` event with no `slices` within 1 s marks
+everything stale.
+
+Nothing on this path writes. The memo, the generations and the index are derived and in memory
+([ADR-0005](/p/kanbanr/docs/file/decisions/0005-reading-a-board-never-rewrites-it.md)).
+
 ## Who may write, and through which path
 
 A write reaches the board by one of two paths, and each has its own question about who is asking.

@@ -1,0 +1,22 @@
+id: 20261117T085206Z-text-check
+kind: text-check
+subject:
+  item: DEF-096
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: names a file DEF-096 changed (gitdrift.rs, main.rs, local_mode.rs, SKILL.md or cli.md) but states nothing about git tidy's live-scope skip or the held_by note; compared with the merged gitdrift::tidy_candidates and the tidy printer
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    commits:
+    - a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: DEF-096 change
+  url: commit:a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+by: Claude
+origin: conversation
+at: 2026-11-17T08:52:06.639899411Z
+rev: a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8

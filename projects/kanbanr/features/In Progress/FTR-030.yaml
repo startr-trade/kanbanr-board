@@ -231,7 +231,8 @@ definition:
       checked_rev: f782f5a
     - name: "compose: mode (b) serves a local board read-only and reports healthy"
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 3c5fcbf635c4cd8549503c88e024e1f00e9f5c1b
     - name: deploy/tests/test_serve_sh.py::test_one_board_passes_one_board_flag
       kind: unit
       state: green
@@ -425,4 +426,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-17T03:46:49.529504231Z
+updated_at: 2026-11-17T03:46:50.389170112Z

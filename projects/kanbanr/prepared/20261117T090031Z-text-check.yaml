@@ -1,0 +1,25 @@
+id: 20261117T090031Z-text-check
+kind: text-check
+subject:
+  item: DEF-095
+  target: item:FTR-033
+fields:
+  outcome: confirmed
+  why: FTR-033 says DEF-095's stages_asking_gate reads ReleaseGate.gates as well as gate_passed; the merged releasegates.rs does (test a_stage_gate_from_the_baseline_counts_as_asking_for_the_gate)
+  covers:
+    text_changed_at: 2026-11-17T14:15:57+05:30
+    commits:
+    - 8788b2d86f1131b137f5d491771fda8d8cf6631c
+    - 1cc231dd2eb1ee3b5a88fe5a72a69e282c95861a
+    - da8ee12f950f2c42e4786f88d58cb5ba801d025c
+    - a8e6acc76dd832f620b239e5ac7913c5848572e3
+    edits: []
+sources:
+- label: A project's engineering baseline, built from a practice profile asked at setup or when first needed
+  url: item:FTR-033
+- label: DEF-095 change
+  url: commit:a8e6acc76dd832f620b239e5ac7913c5848572e3
+by: Claude
+origin: conversation
+at: 2026-11-17T09:00:31.993646872Z
+rev: a8e6acc76dd832f620b239e5ac7913c5848572e3

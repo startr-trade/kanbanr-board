@@ -1,0 +1,23 @@
+id: 20261117T134431Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:DEF-087
+fields:
+  outcome: confirmed
+  why: DEF-087 concerns walkthrough runbook questions in runbook.rs and answer.rs; FTR-016's R-10 walkthrough test moved to v0.10.0, and DEF-087 claims nothing about the katalogr link
+  covers:
+    text_changed_at: 2026-11-17T05:57:32+05:30
+    text_hash: ab50c4bc6eecdf3c
+    commits:
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    edits: []
+sources:
+- label: A walkthrough can expect a question only in one step, but Claude asks the style question when it first scopes the screen
+  url: item:DEF-087
+- label: FTR-016 change
+  url: commit:3945bc36b4f4fa221f64512cf7f70431835e6ea8
+by: Claude
+origin: conversation
+at: 2026-11-17T13:44:31.570056412Z
+rev: 3945bc36b4f4fa221f64512cf7f70431835e6ea8

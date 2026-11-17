@@ -1,0 +1,23 @@
+id: 20261117T133633Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: item:FTR-063
+fields:
+  outcome: confirmed
+  why: Its need for a two-press step on one page for FTR-038 T8 (press a group's ask-first button, then its confirmation) and its T7 checkbox press for Select all both match the merged person.rs and FTR-038's runbook step
+  covers:
+    text_changed_at: 2026-11-17T07:04:13+05:30
+    text_hash: 989c61e02cf1661b
+    commits:
+    - 0ca501c956fec6408ea0b5d843c80fbfedd59ef0
+    edits: []
+sources:
+- label: A walkthrough step can press twice on one page
+  url: item:FTR-063
+- label: FTR-038 change
+  url: commit:0ca501c956fec6408ea0b5d843c80fbfedd59ef0
+by: Claude
+origin: conversation
+at: 2026-11-17T13:36:33.190422567Z
+rev: 0ca501c956fec6408ea0b5d843c80fbfedd59ef0

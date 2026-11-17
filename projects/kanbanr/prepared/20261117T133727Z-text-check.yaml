@@ -1,0 +1,27 @@
+id: 20261117T133727Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: doc:notes/v080-design-decisions-2026-11-16.md
+fields:
+  outcome: confirmed
+  why: Compared the log's FTR-035 rows (kept in v0.8.0 under A-S1, 'a decision taken in the conversation is the person's answer carried by a one-time pass', the added hooks::tests::status_warns_of_a_pre_tool_use_hook_on_ask_user_question_but_not_the_walkthroughs under R-2, B-52 fixture from a recorded toolUseResult confirmed in T9, docs/guide paths) with FTR-035's spec; R-2 holds that test and T9 is still open as the log says
+  covers:
+    text_changed_at: 2026-11-16T23:39:06+05:30
+    text_hash: 8e1c7347572c8555
+    commits:
+    - d54985574d2a98ba6b1d3ffce80163173269bd99
+    - 26d9f33f3f5e5a9362599073a7921ed7280001ac
+    - 83f918db98ee99439f0bc5f627d6e4902c91b49e
+    - 34c47ce1f07454f1f03fa2268735353959e05517
+    - 73628de691ce83c086ab94b3deb401e77049ccf9
+    edits: []
+sources:
+- label: "v0.8.0 design wave: the decisions (16 Nov 2026)"
+  url: doc:notes/v080-design-decisions-2026-11-16.md
+- label: FTR-035 change
+  url: commit:73628de691ce83c086ab94b3deb401e77049ccf9
+by: Claude
+origin: conversation
+at: 2026-11-17T13:37:27.352362023Z
+rev: 73628de691ce83c086ab94b3deb401e77049ccf9

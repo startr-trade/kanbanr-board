@@ -23,7 +23,8 @@ todo_lists:
     changed_at: 2026-11-17T00:37:56.481139856Z
   - key: T2
     text: "T2: api/crates/kanbanr-core/src/releases.rs: NotesSaved.changelog_copies_removed (serde skip when 0); set_release_notes uses fill_section_counted and sets it (both the early \"nothing changed\" return and the committed retu…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T00:37:56.907368142Z
   - key: T3
     text: "T3: api/crates/kanbanr-cli/src/main.rs (the set_notes printing at about l.11778): the \"removed N later copies\" line. Test local_mode::release_notes_changelog_says_it_removed_duplicate_sections (R-2). Depends on T2. [haiku…"
     state: NotStarted
@@ -137,4 +138,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T12:06:49.117716136Z
-updated_at: 2026-11-17T00:37:56.481139856Z
+updated_at: 2026-11-17T00:37:56.907368142Z

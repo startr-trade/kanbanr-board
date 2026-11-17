@@ -75,7 +75,7 @@ definition:
     - name: buildrun::tests::a_job_waits_for_a_free_slot_and_no_more_than_the_slots_run_at_once
       kind: unit
       state: green
-      checked_rev: 2be2d5f
+      checked_rev: 981eec4faea4
     - name: local_mode::config_build_shows_and_sets_the_build_settings
       kind: integration
       state: green
@@ -91,7 +91,7 @@ definition:
     - name: buildrun::tests::a_critical_path_task_takes_the_next_free_slot_first
       kind: unit
       state: green
-      checked_rev: 2be2d5f
+      checked_rev: 981eec4faea4
   - id: R-3
     kind: functional
     text: WHEN a command run through `kanbanr build run` ends, THE SYSTEM SHALL append a row with its task, kind, tier, command, slot, time waiting, time running, exit status and compiler-cache hits and misses to the repository's build log, never trimmed
@@ -103,7 +103,7 @@ definition:
     - name: buildrun::tests::each_run_is_recorded_with_its_task_wait_and_run_time
       kind: unit
       state: green
-      checked_rev: 2be2d5f
+      checked_rev: 981eec4faea4
   - id: R-4
     kind: functional
     text: WHERE sccache is installed and not turned off, THE SYSTEM SHALL compile every worktree's cargo commands through the project's own sccache server and cache, started with the main checkout and every worktree as base directories, restarting it for a new worktree only when no build of the project is running
@@ -193,7 +193,7 @@ definition:
     - name: buildrun::tests::a_free_slot_adds_under_200_ms
       kind: unit
       state: green
-      checked_rev: 2be2d5f
+      checked_rev: 981eec4faea4
   approval:
     by: Venkatraman B
     at: 2026-11-16T19:21:23.717890977Z
@@ -363,4 +363,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.775171094Z
-updated_at: 2026-11-17T01:46:07.654507609Z
+updated_at: 2026-11-17T01:54:03.626799539Z

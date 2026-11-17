@@ -1,0 +1,22 @@
+id: 20261117T092620Z-text-check
+kind: text-check
+subject:
+  item: FTR-061
+  target: item:FEAT-119
+fields:
+  outcome: confirmed
+  why: FEAT-119's sprints keep day capacity, burndown and carry-over; FTR-061 adds lanes and build_slots beside capacity (sprint show prints both), as merged
+  covers:
+    text_changed_at: 2026-10-21T17:50:39+05:30
+    commits:
+    - f6621d31253e6e3338296e1b702f49575d61de8d
+    edits: []
+sources:
+- label: "Sprints: timeboxes with a goal, capacity, burndown and carry-over"
+  url: item:FEAT-119
+- label: FTR-061 change
+  url: commit:f6621d31253e6e3338296e1b702f49575d61de8d
+by: Claude
+origin: conversation
+at: 2026-11-17T09:26:20.855019781Z
+rev: f6621d31253e6e3338296e1b702f49575d61de8d

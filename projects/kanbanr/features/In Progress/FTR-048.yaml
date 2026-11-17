@@ -108,7 +108,8 @@ definition:
     tests:
     - name: web::check_project_root_is_the_overview_and_the_board_moved
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 2c17f56
   - id: R-5
     kind: functional
     text: THE SYSTEM SHALL show as Now the running sprint with its days left and done against committed, each release at a stage as a stage stepper with who and when, and each milestone in progress with its done and total
@@ -342,4 +343,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.127420259Z
-updated_at: 2026-11-17T06:46:28.416885757Z
+updated_at: 2026-11-17T06:56:23.477209071Z

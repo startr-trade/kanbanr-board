@@ -1,0 +1,30 @@
+id: 20261117T095044Z-text-check
+kind: text-check
+subject:
+  item: FTR-049
+  target: doc:design/data-model.md
+fields:
+  outcome: confirmed
+  why: the planning/PD-n.yaml and .outcome.yaml row matches planning.rs as built (actions, 50-item cap, write-once, state derived, ADR-0026 link)
+  covers:
+    text_changed_at: 2026-11-17T15:17:53+05:30
+    commits:
+    - 8dc7bafb48bce3b0b521f5e6f7068ecbd28aca1e
+    edits:
+    - a6cdd365b560d9af71631d692f7bf34a6dc52854
+    - e3738bb02bdad92d3f472d02074ed29baf045222
+    - 40d0c3f9e935a09d24a9fe7d764f235c90bc8b0e
+    - 0a9bbbed3662c4aaed7cd2d08fced303a8a28e13
+    - d4b4c1269d96c72c1671725693f1243e37bfb2c0
+    - cc35d156f9d248f8a0ecb7315ad8499188942d3c
+    - 5ab9f6226d75be4dda4798ac561520de5963dc13
+    - c7e23de2d5dfaf824e550f514adaebf0c22ae010
+sources:
+- label: Data model
+  url: doc:design/data-model.md
+- label: FTR-049 change
+  url: commit:8dc7bafb48bce3b0b521f5e6f7068ecbd28aca1e
+by: Claude
+origin: conversation
+at: 2026-11-17T09:50:44.863133171Z
+rev: 8dc7bafb48bce3b0b521f5e6f7068ecbd28aca1e

@@ -211,7 +211,8 @@ definition:
     tests:
     - name: aliases::tests::an_aliased_board_needs_no_new_schema_version
       kind: unit
-      state: planned
+      state: green
+      checked_rev: de90b4a
   - id: R-11
     kind: functional
     text: WHEN a prepared recode plan waits for the person, THE SYSTEM SHALL show it as the Review page's `recode` group, its evidence a two-column table of each code and the code it becomes, with the number of renames in the heading
@@ -356,4 +357,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T14:22:10.573701353Z
-updated_at: 2026-11-17T07:57:53.319579753Z
+updated_at: 2026-11-17T07:57:53.848470838Z

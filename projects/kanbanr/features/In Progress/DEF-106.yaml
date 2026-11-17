@@ -59,7 +59,8 @@ todo_lists:
     changed_at: 2026-11-17T12:38:14.70593591Z
   - key: T11
     text: "T11 Docs and changelog — Files: `docs/guide/using/the-monitor.md` (the Review section's two sentences, in words for the person, with no CLI steps), `CHANGELOG.md` (HOT) under Unreleased, Fixed: \"The Review page draws its decision groups at once and fills their counts as they arrive, says how long a slow read has been working, and no longer starts a read that is already running. Its reads compute the review queue once per board revision and walk the board's history once, so the summary that took about a minute answers in a few seconds and is kept until the board or the code repository changes (DEF-106).\" Then run `tools/docs/sync.sh` and commit `docs/guide/project/changelog.md` with it (L-38). In board docs (at docs-folded): fold the Design into `design/data-flow.md` (the outline route, the shared snapshot, the path history, the memo's code state) and `design/components/monitor.md` (the Review page's draw order and working line). Tests: `kanbanr check DEF-106` and `docs::tests::*` (existing). Depends on T9 and T10. [haiku] 1 agent-hour."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T12:38:15.5026002Z
   created_at: 2026-11-17T09:46:10.570804795Z
 definition:
   statement: A Review page that draws its decision groups at once and fills their counts as they arrive, says that a slow read is still working and for how long, and never starts a read that is already in flight, over review reads that compute the queue once and walk the board's history once per revision and are kept by the memo until the board or the code repository changes, for the person deciding what waits for them, so that the page is useful within a second and opening it no longer loads the machine for a minute
@@ -398,4 +399,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T09:14:10.91457062Z
-updated_at: 2026-11-17T12:38:14.70593591Z
+updated_at: 2026-11-17T12:38:15.5026002Z

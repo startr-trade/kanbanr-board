@@ -1,0 +1,15 @@
+id: 20261117T180530Z-manual-test-2
+kind: manual-test
+subject:
+  item: DEF-028
+  requirement: R-5
+  test: "manual: open an item with an approval, a sign-off and a ratification, a release with a confirmed stage and a decision on the monitor and see via monitor, via conversation or via terminal on each; open an item from a v0.5.0 board and see origin unknown"
+fields:
+  state: retired
+  note: Not judged before its release shipped; retired by the person's decision at the v0.8.0 sitting (17 Nov 2026). It stays not proven.
+sources:
+- label: "the person in conversation, 17 Nov 2026: retire the manual checks left unjudged on shipped releases"
+by: Claude
+origin: conversation
+at: 2026-11-17T18:05:30.837729216Z
+batch: retire-shipped-2026-11-17

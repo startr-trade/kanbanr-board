@@ -122,7 +122,7 @@ definition:
     - name: memo::tests::a_stamp_changes_with_a_board_event_a_commit_or_the_day
       kind: unit
       state: green
-      checked_rev: f9c0dee
+      checked_rev: 981eec4faea4
   - id: R-5
     kind: functional
     text: IF a board file of a project changes or the board gains a commit, THEN THE SYSTEM SHALL give that project's reads a new ETag and a body computed after the change, and SHALL keep other projects' ETags
@@ -134,7 +134,7 @@ definition:
     - name: memo::tests::a_body_computed_before_a_change_is_never_served_after_it
       kind: unit
       state: green
-      checked_rev: f9c0dee
+      checked_rev: 981eec4faea4
   - id: R-6
     kind: functional
     text: THE SYSTEM SHALL compute a read at most once per board revision, however many requests ask for it at once, and SHALL hold the kept bodies within a byte cap, dropping the least recently used first
@@ -142,11 +142,11 @@ definition:
     - name: memo::tests::two_requests_at_one_stamp_compute_once
       kind: unit
       state: green
-      checked_rev: f9c0dee
+      checked_rev: 981eec4faea4
     - name: memo::tests::the_memo_evicts_the_least_recently_used_beyond_its_byte_cap
       kind: unit
       state: green
-      checked_rev: f9c0dee
+      checked_rev: 981eec4faea4
   - id: R-7
     kind: functional
     text: WHEN board files of a project change, THE SYSTEM SHALL send one slices event per burst naming the slices that changed, and SHALL keep sending the changed event as before
@@ -358,4 +358,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-17T08:50:29.019282206Z
+updated_at: 2026-11-17T11:31:38.688674637Z

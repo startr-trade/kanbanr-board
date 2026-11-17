@@ -115,13 +115,16 @@ definition:
     tests:
     - name: memo::tests::a_code_read_is_kept_while_the_code_repository_is_unchanged
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: memo::tests::an_uncommitted_code_edit_changes_the_stamp_at_the_next_recheck
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: memo::tests::a_read_slower_than_the_recheck_is_served_from_the_memo_next_time
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: coderepo::tests::fingerprint_moves_with_a_commit_a_ref_or_an_uncommitted_edit
       kind: unit
       state: green
@@ -381,4 +384,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T09:14:10.91457062Z
-updated_at: 2026-11-17T11:24:16.754563169Z
+updated_at: 2026-11-17T11:31:38.688754729Z

@@ -1,0 +1,26 @@
+id: 20261117T084236Z-text-check
+kind: text-check
+subject:
+  item: DEF-077
+  target: item:FTR-033
+fields:
+  outcome: confirmed
+  why: names a file DEF-077 changed (releases.rs, releasegates.rs, store.rs, gitmodel.rs, main.rs or releaseAction.ts) but states nothing about items_merged, merged_fix's text, the implied checks or the cut-wait reason; compared with the merged code
+  covers:
+    text_changed_at: 2026-11-17T12:18:23+05:30
+    commits:
+    - b97bdccd6b74341fbd92b03bed2f3bd9654fa0fc
+    - f950b67c75db7c2fdac4668115686eda60360df8
+    - 09891d4ed3fc1374831a2e4100031e186fa74fac
+    - 57ee30d8cbfdc18a076f17d71243f06e07c8af39
+    - 1bef95424ee7346b7df1515a3e283c89026660a8
+    edits: []
+sources:
+- label: A project's engineering baseline, built from a practice profile asked at setup or when first needed
+  url: item:FTR-033
+- label: DEF-077 change
+  url: commit:1bef95424ee7346b7df1515a3e283c89026660a8
+by: Claude
+origin: conversation
+at: 2026-11-17T08:42:36.605947716Z
+rev: 1bef95424ee7346b7df1515a3e283c89026660a8

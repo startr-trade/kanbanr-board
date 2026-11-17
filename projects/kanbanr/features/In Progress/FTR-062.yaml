@@ -88,7 +88,8 @@ definition:
       checked_rev: 981eec4faea4
     - name: buildrun::tests::a_critical_path_task_takes_the_next_free_slot_first
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 2be2d5f
   - id: R-3
     kind: functional
     text: WHEN a command run through `kanbanr build run` ends, THE SYSTEM SHALL append a row with its task, kind, tier, command, slot, time waiting, time running, exit status and compiler-cache hits and misses to the repository's build log, never trimmed
@@ -354,4 +355,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.775171094Z
-updated_at: 2026-11-17T01:01:45.231413437Z
+updated_at: 2026-11-17T01:01:45.722991306Z

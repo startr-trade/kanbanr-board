@@ -56,7 +56,8 @@ definition:
     tests:
     - name: web::check_manual_checks_group_under_their_item
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 80d2cda
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL list first, under one Holding v<V> section per release, the items of each release at a stage and not yet shipped, newest first by version, or when none is, of the next planned release (the planned release with items and the lowest version), and the rest after them under Other items, collapsed
@@ -160,4 +161,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T14:27:30.68463813Z
-updated_at: 2026-11-17T05:48:18.727971957Z
+updated_at: 2026-11-17T05:48:19.244426381Z

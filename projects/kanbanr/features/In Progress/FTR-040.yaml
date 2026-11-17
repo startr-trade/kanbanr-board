@@ -81,7 +81,8 @@ definition:
       state: planned
     - name: several_boards::write_routes_are_absent_with_boards
       kind: integration
-      state: planned
+      state: green
+      checked_rev: eb5abe0
     - name: several_boards::no_board_folder_changes_while_served
       kind: integration
       state: planned
@@ -313,4 +314,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:53:06.779654382Z
-updated_at: 2026-11-17T02:30:57.936097824Z
+updated_at: 2026-11-17T02:30:58.390847895Z

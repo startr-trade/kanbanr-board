@@ -1,0 +1,22 @@
+id: 20261117T091138Z-text-check
+kind: text-check
+subject:
+  item: DEF-090
+  target: item:FTR-049
+fields:
+  outcome: confirmed
+  why: names a file DEF-090 changed (ReviewPage.tsx, PreparedPanel.tsx, manualTests.ts, package.json, ci.yml or ci_local.py) but states nothing about a rejection's outcome or a second press that the merged web contradicts
+  covers:
+    text_changed_at: 2026-11-17T14:16:12+05:30
+    commits:
+    - 1a6c9376abc78717d88aaa4f5f105bc22f81d9c4
+    edits: []
+sources:
+- label: The person's planning decisions from the monitor pages, carried out by Claude
+  url: item:FTR-049
+- label: DEF-090 change
+  url: commit:1a6c9376abc78717d88aaa4f5f105bc22f81d9c4
+by: Claude
+origin: conversation
+at: 2026-11-17T09:11:38.215226616Z
+rev: 1a6c9376abc78717d88aaa4f5f105bc22f81d9c4

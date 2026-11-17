@@ -86,8 +86,8 @@ definition:
     tests:
     - name: store::tests::a_task_state_change_is_logged_with_its_reported_cost
       kind: unit
-      state: red
-      checked_rev: 981eec4faea4
+      state: green
+      checked_rev: dba04c3818b6c33ff210663bdbb259d7c270834f
     - name: local_mode::task_state_records_tokens_and_build_time_on_completion
       kind: integration
       state: planned
@@ -300,4 +300,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.298515794Z
-updated_at: 2026-11-17T02:57:42.242208833Z
+updated_at: 2026-11-17T03:01:03.660327936Z

@@ -1,0 +1,22 @@
+id: 20261117T091120Z-text-check
+kind: text-check
+subject:
+  item: DEF-090
+  target: item:DEF-076
+fields:
+  outcome: confirmed
+  why: names a file DEF-090 changed (ReviewPage.tsx, PreparedPanel.tsx, manualTests.ts, package.json, ci.yml or ci_local.py) but states nothing about a rejection's outcome or a second press that the merged web contradicts
+  covers:
+    text_changed_at: 2026-11-17T06:17:08+05:30
+    commits:
+    - 37f5171ac032bf4cb9e1d71d175844696c471e91
+    edits: []
+sources:
+- label: The Review page offers Passed on a manual check for an item whose code isn't built
+  url: item:DEF-076
+- label: DEF-090 change
+  url: commit:37f5171ac032bf4cb9e1d71d175844696c471e91
+by: Claude
+origin: conversation
+at: 2026-11-17T09:11:20.232896791Z
+rev: 37f5171ac032bf4cb9e1d71d175844696c471e91

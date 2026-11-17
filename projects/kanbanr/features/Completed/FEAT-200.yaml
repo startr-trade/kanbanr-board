@@ -80,7 +80,7 @@ definition:
     - name: dispatch::tests::write_reports_diagram_warnings
       kind: unit
       state: green
-      checked_rev: 4f6048988d74cc96b4617230590b502f8b3b2cd6
+      checked_rev: 981eec4faea4
   - id: R-2
     kind: functional
     text: WHILE `diagrams.strict` is off (the default), THE SYSTEM SHALL complete the write and return findings as `diagram_warnings`, which the CLI prints on stderr.
@@ -88,7 +88,7 @@ definition:
     - name: dispatch::tests::write_reports_diagram_warnings
       kind: unit
       state: green
-      checked_rev: 4f6048988d74cc96b4617230590b502f8b3b2cd6
+      checked_rev: 981eec4faea4
     - name: local_mode::cli_feature_add_prints_diagram_warning
       kind: integration
       state: green
@@ -359,4 +359,4 @@ history:
   from: Completed
   to: Completed
 created_at: 2026-10-20T08:37:04.774863548Z
-updated_at: 2026-11-17T07:11:15.777326745Z
+updated_at: 2026-11-17T07:44:47.983871831Z

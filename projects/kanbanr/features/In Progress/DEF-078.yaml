@@ -97,8 +97,8 @@ definition:
     tests:
     - name: releases::tests::the_plan_warns_when_the_draft_notes_are_stale
       kind: unit
-      state: red
-      checked_rev: 981eec4faea4
+      state: green
+      checked_rev: "2231082"
   - id: R-5
     kind: functional
     text: "THE SYSTEM SHALL word a patch's parent line as 'Patch of <P>. Everything in [<P>](<link to P's notes>) is included; this patch adds:', and without the link where P's notes are not known (the person's choice, 16 Nov 2026: shorter, with the link on the version)"
@@ -181,4 +181,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:54:56.381247291Z
-updated_at: 2026-11-17T02:28:45.029287127Z
+updated_at: 2026-11-17T02:28:45.493998442Z

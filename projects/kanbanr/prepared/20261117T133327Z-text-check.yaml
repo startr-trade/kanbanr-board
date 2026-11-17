@@ -1,0 +1,24 @@
+id: 20261117T133327Z-text-check
+kind: text-check
+subject:
+  item: DEF-105
+  target: item:MNT-014
+fields:
+  outcome: confirmed
+  why: MNT-014 moves board-history questions onto DEF-106's PathHistory and names no repository-docs judgement; DEF-105's one Refs log and one rename log run on the code repository in docsbuilt.rs and touch none of what MNT-014 describes.
+  covers:
+    text_changed_at: 2026-11-17T16:12:23+05:30
+    text_hash: d6f670325e43572e
+    commits:
+    - e299ee9fa5f28fa6c956209d2363db6fad17e18d
+    - e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b
+    edits: []
+sources:
+- label: Each history read walks every commit, so reads slow down as the board grows
+  url: item:MNT-014
+- label: DEF-105 change
+  url: commit:e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b
+by: Claude
+origin: conversation
+at: 2026-11-17T13:33:27.282653627Z
+rev: e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b

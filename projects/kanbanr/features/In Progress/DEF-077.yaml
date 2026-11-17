@@ -67,7 +67,8 @@ definition:
       checked_rev: 09891d4
     - name: releases::tests::a_patch_with_its_fix_merged_is_ready_for_main
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 09891d4
     violates: FTR-021/R-1
   - id: R-2
     kind: functional
@@ -190,4 +191,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:37:30.711200742Z
-updated_at: 2026-11-17T01:35:03.767166393Z
+updated_at: 2026-11-17T01:35:04.234855492Z

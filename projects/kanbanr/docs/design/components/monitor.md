@@ -6,6 +6,7 @@ items:
 - FTR-046
 - FTR-047
 - FTR-048
+- FTR-076
 adrs:
 - ADR-0005
 - ADR-0009
@@ -339,3 +340,25 @@ shell's `NeedsYouBadge` reads `/attention` ("Needs you: no decisions waiting", "
 waiting") and opens `NeedsYouDrawer`, which adds drift from `drift/latest` as a Health line when a
 fresh or stale result has flags, and says "Nothing needs you right now." when empty. Every empty
 state offers an "Ask Claude to…" sentence.
+
+## The Charter page ([FTR-076](/p/kanbanr/feature/FTR-076))
+
+The Charter page reads `/charter` and one derived read, `GET /projects/{p}/charter/progress`
+(`charterview.rs`, `charter_progress`, warmed by the background pass; it writes nothing). The answer:
+`goals` (the Overview's own `goal_facts`, so the two pages cannot disagree), `route` (shipped
+releases by ship date, then the next stop: in flight first, then by target, then by version),
+`marks` (items per goal and release, the set `/items?goal=&release=` lists), `series` (per goal, the
+items shipped by each release and their requirements proven, as tested today), `lessons` (in force,
+retired, the eight largest tag themes plus "other tags" and "untagged", cycles between releases or
+by month without releases, and every lesson row with the items and retros that cite it as a whole
+token), the five latest `wins` and every `finished` item that serves a goal. An older daemon answers
+404 and the page draws the charter tables alone, saying progress needs a newer kanbanr.
+
+The page, in order: Purpose and vision with the day the charter was adopted; "Since you last
+looked" (the last-visit time is kept in the browser's `localStorage`, never on the board); Goals as
+a table with a proven bar and a trend; "The way travelled" as a `StageStepper` of releases with the
+next one drawn as "next" and its target only if a person set one; one `GrowthChart` per goal on a
+shared scale; Lessons, a growth chart of cycles and one accordion per theme; Recent wins; and the
+non-goals, stakeholders and constraints. `GrowthChart` (`ui/growth.ts`, `ui/GrowthChart.tsx`) joined
+the kit, with a "Show as table" view; data marks are `--accent` only. Read budget: the progress read
+4.3 KB gzipped against 24 KB, warm median 5.9 ms against 50 ms.

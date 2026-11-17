@@ -13,7 +13,17 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks:
+  - key: T1
+    text: "T1 Warm the served projects — `api/crates/kanbanr-server/src/background.rs`: `served_projects`, `start_with` as in Behaviour, doc comments of `start`/`start_with` updated; tests `background::tests::a_daemon_warms_the_projects_its_boards_hold` and `background::tests::a_marker_project_no_board_holds_is_neither_warmed_nor_warned_of` (R-1), red first; rerun `background::tests::a_pass_warms_the_summary_routes_before_drift` and the other background tests. Depends on —. [sonnet] 2 agent-hours."
+    state: NotStarted
+  - key: T2
+    text: T2 Comment and changelog — `api/crates/kanbanr-server/src/lib.rs` comment at ~216 (the pair feeds drift only; warming follows the boards); `CHANGELOG.md` (HOT) Fixed line (DEF-109). Depends on T1. [haiku] 0.25 agent-hour.
+    state: NotStarted
+  created_at: 2026-11-17T12:07:20.014268542Z
 definition:
   statement: A background warm-up that warms the projects the served boards hold, for the person who opens the monitor on any board, so that the first page opens warm and no warm-up warning names a project the board lacks
   goals:
@@ -38,4 +48,4 @@ definition:
       kind: unit
       state: planned
 created_at: 2026-11-17T10:05:20.334606906Z
-updated_at: 2026-11-17T12:07:18.803002116Z
+updated_at: 2026-11-17T12:07:20.014290122Z

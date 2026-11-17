@@ -1,0 +1,24 @@
+id: 20261117T132653Z-text-check
+kind: text-check
+subject:
+  item: DEF-109
+  target: item:FTR-045
+fields:
+  outcome: confirmed
+  why: Read FTR-045's spec where it names or depends on DEF-109 (the background warm list built from the projects the served boards hold), against the merged item; the reference (scope, order, dependency) holds as built
+  covers:
+    text_changed_at: 2026-11-17T01:03:57+05:30
+    text_hash: d1e20d92d63fa273
+    commits:
+    - 211a5db9647a7327976ec93c4c935178e10bdf8c
+    - 63b67f3d54ecfd3f8301742c104d883866bcc13f
+    edits: []
+sources:
+- label: Docs drift is computed in the background, not on request
+  url: item:FTR-045
+- label: DEF-109 change
+  url: commit:63b67f3d54ecfd3f8301742c104d883866bcc13f
+by: Claude
+origin: conversation
+at: 2026-11-17T13:26:53.39608871Z
+rev: 63b67f3d54ecfd3f8301742c104d883866bcc13f

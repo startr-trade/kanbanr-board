@@ -1,0 +1,28 @@
+id: 20261117T134226Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:FTR-039
+fields:
+  outcome: confirmed
+  why: FTR-039 lists MNT-002 M1-M4 (docs/guide) among its predecessors and its releases.rs chain placement before MNT-002 M5 is the one the plan states; no other docs layout claim in it.
+  covers:
+    text_changed_at: 2026-11-17T04:05:35+05:30
+    text_hash: 68238d4dc7472382
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    - 7b6354e1fd41abea0d5e7194611e307ded768ec7
+    - 421229ebdcce61b6a9326ac70204f9d0daaed563
+    - 85c805b02ad704b21a056480b0850c0d07519ad3
+    - 43ebf640a84ce813b1a98cb08908fea2a9568777
+    edits: []
+sources:
+- label: "A manual check is only for a person's judgement: a rule kanbanr enforces, and one pass that clears the backlog"
+  url: item:FTR-039
+- label: MNT-002 change
+  url: commit:43ebf640a84ce813b1a98cb08908fea2a9568777
+by: Claude
+origin: conversation
+at: 2026-11-17T13:42:26.151608314Z
+rev: 43ebf640a84ce813b1a98cb08908fea2a9568777

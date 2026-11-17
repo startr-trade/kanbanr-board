@@ -51,7 +51,8 @@ todo_lists:
     changed_at: 2026-11-17T11:07:23.101284172Z
   - key: T9
     text: "T9 Docs and changelog — `docs/guide/using/the-monitor.md`: in \"The Overview and Needs you\", a paragraph \"In delegated mode\" (the three parts, what the badge counts, the ending line, \"since you last looked\" kept in this browser), a sentence on the Board card (\"design review: Claude, under DLG-001\" links to the delegation; \"waiting on you\" only for yours), and in the Review groups part, held rows (shown last, not counted, still yours to decide if you want) and \"Holds now\" under Decisions here — written for the person, not as CLI steps; `skill/kanbanr/SKILL.md`, after \"it waits on the Review page for them to keep or undo.\": \"The session-start summary and the board count only the person's decisions; what a delegation in force holds is listed as yours to take under it, never as waiting on the person.\"; `CHANGELOG.md` (HOT) under Unreleased, Fixed: \"In delegated mode the board no longer says 'waiting on you' for a sign-off or approval a delegation holds: cards say 'Claude, under DLG-n' with a link, the Needs you badge, the Review page's counts and the session-start summary count only your own decisions, and Needs you reads in three parts — yours (with a delegation that ends within three days or was revoked), what Claude decided since you last looked, and what each delegation still holds (DEF-104).\"; run `tools/docs/sync.sh` and commit `docs/guide/project/changelog.md` with it (L-38). Board docs at docs-folded (by the coordinator): `design/components/monitor.md`, `design/data-flow.md`. Depends on T4, T6, T7, T8. [haiku] 1.5 agent-hours."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T11:07:24.864822648Z
   created_at: 2026-11-17T08:38:42.236354378Z
 definition:
   statement: The board says which decisions are the person's and which Claude holds under a delegation, for the person in delegated mode, so that 'waiting on you' only ever means them
@@ -191,4 +192,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:24:43.564058326Z
-updated_at: 2026-11-17T11:07:23.101284172Z
+updated_at: 2026-11-17T11:07:24.864822648Z

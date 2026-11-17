@@ -182,7 +182,8 @@ definition:
     tests:
     - name: web::check_review_rows_are_single_line_and_the_action_bar_is_sticky
       kind: unit
-      state: planned
+      state: green
+      checked_rev: db171d7
   - id: R-10
     kind: functional
     text: THE Review page SHALL give every row's header a heading, so the page can be navigated by heading
@@ -313,4 +314,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T15:14:07.757743325Z
-updated_at: 2026-11-17T01:53:53.014932735Z
+updated_at: 2026-11-17T01:53:53.440522227Z

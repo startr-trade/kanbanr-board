@@ -150,7 +150,8 @@ definition:
     tests:
     - name: git::tests::the_board_gitignore_gains_lines_and_never_loses_or_reorders_one
       kind: unit
-      state: planned
+      state: green
+      checked_rev: fea0125
   - id: R-10
     kind: functional
     text: WHEN the capture hook reads a test run that went through a wrapper known to condense output (`rtk` without `proxy`), THE SYSTEM SHALL record whatever results it read, tell Claude how many it read (none included), name the wrapper, and say to run the tests bare or as `rtk proxy <command>`; and WHEN the wrapper passes output through, THE SYSTEM SHALL record the run as if it were bare
@@ -285,4 +286,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:27:47.964505745Z
-updated_at: 2026-11-17T01:28:53.420724264Z
+updated_at: 2026-11-17T01:28:54.165280225Z

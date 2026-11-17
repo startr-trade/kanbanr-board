@@ -1,0 +1,28 @@
+id: 20261117T133120Z-text-check
+kind: text-check
+subject:
+  item: FTR-058
+  target: item:FTR-060
+fields:
+  outcome: confirmed
+  why: FTR-060's only FTR-058 mention is an illustrative example line of ready --tasks output (a waits-on reason naming FTR-058/TL-001/T4 writing store.rs), which is sample text, not a claim about FTR-058
+  covers:
+    text_changed_at: 2026-11-17T04:33:53+05:30
+    text_hash: 9c57bc1d293f15d6
+    commits:
+    - a2dcf176b5a714bac49bdc64a5e5aec0b128d5f8
+    - 3baf817b50dca282f7549db6fe2f5d644c7b6164
+    - 0cc082c536f2bbfb9e05ae7a0e45a0c52a4cb318
+    - 7280c525e33331e4b5830a46a8f4c2f60bdf90f3
+    - b8bb85ed382717279bfa3b39aa8daa718df00db9
+    - b46c751f504da6ced06724316635d844dc1ce82c
+    edits: []
+sources:
+- label: Tasks carry their dependencies and file footprint, so agents can take every task that is free to run
+  url: item:FTR-060
+- label: FTR-058 change
+  url: commit:b46c751f504da6ced06724316635d844dc1ce82c
+by: Claude
+origin: conversation
+at: 2026-11-17T13:31:20.105892556Z
+rev: b46c751f504da6ced06724316635d844dc1ce82c

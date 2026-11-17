@@ -1,0 +1,23 @@
+id: 20261117T134029Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:DEF-085
+fields:
+  outcome: confirmed
+  why: DEF-085 names the changelog mirror as docs/guide/project/changelog.md and says user docs live under docs/guide, which is where MNT-002 put sync.sh's mirror; nothing it states about scm hints is touched.
+  covers:
+    text_changed_at: 2026-11-17T02:51:19+05:30
+    text_hash: 3ef55e4382444804
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    edits: []
+sources:
+- label: The default-branch refusal says setup's commit is the one exception, then names a second
+  url: item:DEF-085
+- label: MNT-002 change
+  url: commit:1f4623df3ca76892962e59da6137b48878065b8e
+by: Claude
+origin: conversation
+at: 2026-11-17T13:40:29.853416505Z
+rev: 1f4623df3ca76892962e59da6137b48878065b8e

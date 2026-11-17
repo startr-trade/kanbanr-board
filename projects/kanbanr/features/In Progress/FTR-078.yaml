@@ -108,6 +108,9 @@ definition:
       kind: unit
       state: green
       checked_rev: 3c8951a
+    - name: web::check_board_completed_is_finished_on_a_legacy_config
+      kind: unit
+      state: planned
   - id: R-5
     kind: functional
     text: THE SYSTEM SHALL draw each group as a heading holding a disclosure button with aria-expanded, open by default for Waiting on you, Ready, An agent is on it now and Blocked or stalled and closed for the others; WHILE a group is closed THE SYSTEM SHALL show its count and its oldest item; and WHILE an open group holds more than fits, THE SYSTEM SHALL scroll it within itself in a focusable, labelled region
@@ -619,4 +622,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T14:23:35.602323385Z
+updated_at: 2026-11-17T17:21:49.236291914Z

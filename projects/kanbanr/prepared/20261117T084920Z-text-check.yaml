@@ -1,0 +1,25 @@
+id: 20261117T084920Z-text-check
+kind: text-check
+subject:
+  item: DEF-088
+  target: item:DEF-044
+fields:
+  outcome: confirmed
+  why: DEF-044 describes fill_section(text, number, body) -> Result<String, String> and the --changelog notes write; DEF-088 keeps that signature (now over fill_section_counted) and the write's behaviour, adding heading stripping and copy removal DEF-044 does not contradict
+  covers:
+    text_changed_at: 2026-11-17T10:41:12+05:30
+    commits:
+    - 4c39b716833f862446b801389cf441d01a474973
+    - 686cf50db5321946ff902fe5e90323785bef676b
+    - 3c51764e1b36bcc02fc03839d7fa6d2ca51dc15c
+    - cd33eb2dfe9f672c0b263569e4430c3d067e9d9f
+    edits: []
+sources:
+- label: Candidate writes an empty version section in the changelog
+  url: item:DEF-044
+- label: DEF-088 change
+  url: commit:cd33eb2dfe9f672c0b263569e4430c3d067e9d9f
+by: Claude
+origin: conversation
+at: 2026-11-17T08:49:20.101172Z
+rev: cd33eb2dfe9f672c0b263569e4430c3d067e9d9f

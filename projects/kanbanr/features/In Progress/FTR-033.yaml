@@ -199,7 +199,8 @@ definition:
       checked_rev: 8bfb240
     - name: doctor::tests::a_stage_edited_away_from_the_baseline_is_reported
       kind: unit
-      state: planned
+      state: green
+      checked_rev: cef1465
   - id: R-6
     kind: functional
     text: "THE SYSTEM SHALL list the monitor's Baseline page in the Architecture area of the navigation (the person's choice, 16 Nov 2026: the baseline holds the project's technical decisions and their ADRs, which are read beside the ADRs and the system views)"
@@ -348,4 +349,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-11T12:41:49.064067778Z
-updated_at: 2026-11-17T01:57:51.893353346Z
+updated_at: 2026-11-17T01:57:52.668875784Z

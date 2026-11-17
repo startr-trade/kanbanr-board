@@ -78,6 +78,13 @@ change can be judged against it.
   `zachman/<column>`, `design_doc`, `exempt`, `requirements/<id>`, `requirements/<id>/tests/<name>`
   and `extra/<key>`. A test's state is not part of its hash. The `approvals` log carries no
   `parts`.
+- **Outside the content.** `affects_docs`, and `affects_no_docs` beside it
+  ([DEF-075](/p/kanbanr/feature/DEF-075)), are design, not the agreed content: neither is in
+  `content_rev` or `part_revs`, so recording them never lapses an approval. `affects_no_docs` is the
+  person's reason, recorded by Claude, that the item changes no doc (omitted when empty); it
+  silences the "declares no docs" warning, `feature show` prints it as "**Changes no docs:** …" and
+  the item page as a plain line under Affects docs. Named docs win over it, and doctor warns an item
+  that records both: "{code} names docs and also records affects_no_docs; remove one".
 - **Four approval states.** If the definition's hash differs from the approval's, but every part the
   approval covered is unchanged and at least one part was added, the approval is `extended`, not
   `lapsed`. A part that changed or was removed, a change no part shows (such as reordering), or an

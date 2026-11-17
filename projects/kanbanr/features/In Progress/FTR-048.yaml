@@ -71,17 +71,20 @@ definition:
     tests:
     - name: attention::tests::lines_cover_every_waiting_kind_with_counts_and_links
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
     - name: attention::tests::an_empty_board_needs_nothing
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL count in the Needs-you badge only the decisions that are the person's (review groups and releases at a stage), and SHALL give each review group the same count the Review page shows for it
     tests:
     - name: attention::tests::the_badge_counts_only_the_persons_decisions
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
     - name: monitor_reads::attention_counts_match_the_review_groups
       kind: integration
       state: planned
@@ -324,4 +327,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.127420259Z
-updated_at: 2026-11-17T01:06:46.368930023Z
+updated_at: 2026-11-17T01:13:50.778512955Z

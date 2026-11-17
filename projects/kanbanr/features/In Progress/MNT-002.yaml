@@ -155,8 +155,8 @@ definition:
       checked_rev: ac9df93fc73f2f415821ac1ba302e168fc7cb721
   approval:
     by: Claude
-    at: 2026-11-16T18:34:32.209768889Z
-    rev: f3a02e2051ce85b1
+    at: 2026-11-17T13:05:13.740860215Z
+    rev: d27452a3fad78a9d
     parts:
       goals/G-0: ca57efb09b834c03
       goals/G-5: ca61e5b09b8b8f8a
@@ -170,11 +170,14 @@ definition:
       requirements/R-3: 58f75da9c5c53822
       "requirements/R-3/tests/releaseprep::tests::resolve_on_branch_prefers_todays_path_then_the_newest_earlier_one": deef0cca7cb4a239
       "requirements/R-3/tests/releases::tests::a_listing_missing_on_the_branch_falls_back_to_an_earlier_configured_path": ccdf58211a423583
+      "requirements/R-3/tests/releases::tests::a_patch_links_its_parent_notes_from_the_template_its_own_notes_came_from": c9a94e1a570da0c0
       "requirements/R-3/tests/releases::tests::a_patch_of_an_older_release_prepares_at_the_paths_its_branch_has": 354143a899a89d08
+      "requirements/R-3/tests/releases::tests::a_pre_move_patch_draft_is_redrafted_when_stale": 2687d82c253d90e0
       "requirements/R-3/tests/releases::tests::prepare_paths_fall_back_only_when_todays_path_is_absent_on_the_branch": 522ee5055a0ed697
       requirements/R-4: ee9e2067634bfd9f
       "requirements/R-4/tests/local_mode::release_notes_of_a_release_shipped_before_the_move_still_print": 28212f07dbd816da
       "requirements/R-4/tests/releases::tests::a_release_with_no_recorded_path_is_found_at_an_earlier_configured_path": f8d54701c50fe26d
+      "requirements/R-4/tests/releases::tests::missing_notes_name_every_path_tried": 68abef8e8fdc21c1
       "requirements/R-4/tests/releases::tests::notes_are_read_at_the_path_they_were_written_to_after_the_path_changes": f1cf90389cf9f279
       requirements/R-5: 570e5cb9703cf5d1
       "requirements/R-5/tests/diagrams::tests::the_books_diagrams_pass_the_lint": 2d5d9939ffeb82c9
@@ -200,6 +203,13 @@ definition:
     verdict: approved
     rev: f3a02e2051ce85b1
     status: Planned
+    origin: delegated
+    delegation: DLG-001
+  - at: 2026-11-17T13:05:13.740860215Z
+    by: Claude
+    verdict: approved
+    rev: d27452a3fad78a9d
+    status: In Progress
     origin: delegated
     delegation: DLG-001
   signoffs:
@@ -248,4 +258,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243298163Z
-updated_at: 2026-11-17T13:04:36.308451174Z
+updated_at: 2026-11-17T13:05:13.740860215Z

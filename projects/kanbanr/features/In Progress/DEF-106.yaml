@@ -22,8 +22,8 @@ todo_lists:
     state: NotStarted
   - key: T2
     text: "T2 Core: one rename-aware history walk per HEAD — Files: `api/crates/kanbanr-core/src/git.rs`: `PathHistory`, `CommitMeta`, `Touch`, `PathVersion`, `path_history`, `rel_path`, `dirty_paths`, `path_history_walks`, `PATH_HISTORY_SLOTS = 4`, and the parsing of Data formats. Tests (red first; fixture repositories under `std::env::temp_dir()`, L-41): `git::tests::path_history_last_change_matches_git_log_one` (R-6), `git::tests::path_history_versions_follow_renames_as_git_log_follow` (R-6), `git::tests::one_revision_walks_history_once_for_every_path_asked` (R-5), `git::tests::a_new_head_walks_again` (R-5). Depends on —. [sonnet] 3 agent-hours."
-    state: InProgress
-    changed_at: 2026-11-17T10:12:15.398123369Z
+    state: Completed
+    changed_at: 2026-11-17T10:23:44.694799931Z
   - key: T3
     text: "T3 Core: the code repository's fingerprint — Files: `api/crates/kanbanr-core/src/coderepo.rs`: `fingerprint(repo)`. Tests (red first): `coderepo::tests::fingerprint_moves_with_a_commit_a_ref_or_an_uncommitted_edit` (R-4), `coderepo::tests::fingerprint_is_stable_while_nothing_changes` (R-4). Depends on —. [haiku] 1 agent-hour."
     state: NotStarted
@@ -362,4 +362,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T09:14:10.91457062Z
-updated_at: 2026-11-17T10:19:20.124351865Z
+updated_at: 2026-11-17T10:23:44.694799931Z

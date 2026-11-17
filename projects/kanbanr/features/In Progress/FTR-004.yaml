@@ -153,13 +153,16 @@ definition:
     tests:
     - name: refs::tests::a_relative_link_under_docs_is_a_repository_doc
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: doctor::tests::a_repository_link_is_checked_at_the_items_position
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: doctor::tests::repository_links_are_not_checked_without_a_repository_and_doctor_says_so_once
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: local_mode::doctor_checks_repository_links_at_the_items_position
       kind: integration
       state: planned
@@ -348,4 +351,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243319086Z
-updated_at: 2026-11-17T06:08:43.769586748Z
+updated_at: 2026-11-17T06:11:29.238092751Z

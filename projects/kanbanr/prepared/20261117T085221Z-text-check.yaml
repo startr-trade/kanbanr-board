@@ -1,0 +1,22 @@
+id: 20261117T085221Z-text-check
+kind: text-check
+subject:
+  item: DEF-096
+  target: item:DEF-049
+fields:
+  outcome: confirmed
+  why: names a file DEF-096 changed (gitdrift.rs, main.rs, local_mode.rs, SKILL.md or cli.md) but states nothing about git tidy's live-scope skip or the held_by note; compared with the merged gitdrift::tidy_candidates and the tidy printer
+  covers:
+    text_changed_at: 2026-11-17T04:46:51+05:30
+    commits:
+    - a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+    edits: []
+sources:
+- label: A release reads as shipped before its tag's workflow has passed
+  url: item:DEF-049
+- label: DEF-096 change
+  url: commit:a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+by: Claude
+origin: conversation
+at: 2026-11-17T08:52:21.301686149Z
+rev: a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8

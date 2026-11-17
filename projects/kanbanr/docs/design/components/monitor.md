@@ -5,6 +5,7 @@ items:
 - FTR-045
 - FTR-046
 - FTR-047
+- FTR-048
 adrs:
 - ADR-0005
 - ADR-0009
@@ -308,3 +309,33 @@ The component adds a document `pointerdown` listener (outside click) and a `keyd
 **Checks.**
 - `check:nav` (`web/scripts/check-nav.mjs`) covers R-1 to R-8.
 - `check:ui` (`check-affordance.mjs`) reads each `NAV` entry as a shell destination, together with the remaining literal links in `App.tsx`, so the FEAT-083 rule (each destination offered once) still covers the shell.
+
+## Overview and Needs you ([FTR-048](/p/kanbanr/feature/FTR-048))
+
+The project's landing page, `/p/{p}`, is the Overview; the Board moved to `/p/{p}/board`. Three core
+reads, each one GET over `load_meta`, memoised per board revision and warmed by the background pass:
+
+- **`GET /projects/{p}/attention`** (`attention.rs`): the lines that need the person, in order.
+  Decisions: every non-empty Review group from `reviewgroups::summary`, linked to
+  `/p/{p}/review?group=<key>`. Releases: each release at a stage, or tagged and waiting for its
+  workflow. Health: red tests (linked to `/p/{p}/items?evidence=red`), doctor errors and, with a
+  repository and the git model, git doctor findings, each with an "Ask Claude to…" sentence where
+  nothing links. Records: each milestone whose retro is due. `total` counts only the person's own
+  lines (the decisions and releases); a read error gives a line of its own with count 0.
+- **`GET /projects/{p}/overview`** (`overview.rs`): the attention above, then Now (the running
+  sprint with its days left and committed and done items, the releases in flight as stage steps,
+  the milestones in progress), Holds (items by kind, requirements by EARS kind and pattern, tests
+  by state and kind, coverage and flow copied from `report::run`, architecture and records counts),
+  goals in charter order with their done and open items, and recent activity in words
+  (`activity::humanise`).
+- **`GET /projects/{p}/items?kind=&status=&milestone=&goal=&sprint=&release=&evidence=`**
+  (`items.rs`): the Items page's rows. `evidence=stale` compares each item's green tests with the
+  code repository's HEAD (the route is in `reads_code_repo`; without a repository nothing is stale),
+  and the Overview's stale count counts distinct items. An unknown key or value is 400.
+
+On the page: `OverviewPage.tsx` draws tiles, steppers and progress from FTR-046's kit, with every
+link spelled once in `overviewLinks.ts`; the Work area reads Board, Review, Items, Milestones. The
+shell's `NeedsYouBadge` reads `/attention` ("Needs you: no decisions waiting", "1 decision
+waiting") and opens `NeedsYouDrawer`, which adds drift from `drift/latest` as a Health line when a
+fresh or stale result has flags, and says "Nothing needs you right now." when empty. Every empty
+state offers an "Ask Claude to…" sentence.

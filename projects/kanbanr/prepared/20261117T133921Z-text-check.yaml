@@ -1,0 +1,27 @@
+id: 20261117T133921Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: item:DEF-093
+fields:
+  outcome: confirmed
+  why: DEF-093's build-order line says hooks.rs goes DEF-093 then FTR-059 then FTR-035; the plan's hooks.rs chain and FTR-035's T1 (the AskUserQuestion CLI_HOOKS entry) agree
+  covers:
+    text_changed_at: 2026-11-17T01:35:49+05:30
+    text_hash: e36eacb930cb0fad
+    commits:
+    - 6d1e3bc9e75b37773af12dc4fc5675e92a8a5aa8
+    - 26d9f33f3f5e5a9362599073a7921ed7280001ac
+    - 34c47ce1f07454f1f03fa2268735353959e05517
+    - 73628de691ce83c086ab94b3deb401e77049ccf9
+    - 601381902e53a1011556e9746b8c22d4b5069baa
+    edits: []
+sources:
+- label: The SessionStart summary is 40 KB, so Claude Code shows Claude only a 2 KB preview of the board
+  url: item:DEF-093
+- label: FTR-035 change
+  url: commit:601381902e53a1011556e9746b8c22d4b5069baa
+by: Claude
+origin: conversation
+at: 2026-11-17T13:39:21.296305519Z
+rev: 601381902e53a1011556e9746b8c22d4b5069baa

@@ -86,7 +86,8 @@ definition:
     tests:
     - name: web::check_card_shows_delegated_gaps_as_claudes
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 7bff2be
   - id: R-4
     kind: functional
     text: "THE SYSTEM SHALL apply the same split wherever the person's decisions are counted: the Overview's Needs you, the Review page and the session-start summary"
@@ -185,4 +186,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:24:43.564058326Z
-updated_at: 2026-11-17T10:48:41.066186728Z
+updated_at: 2026-11-17T10:48:42.042856173Z

@@ -1,0 +1,25 @@
+id: 20261117T094115Z-text-check
+kind: text-check
+subject:
+  item: FTR-004
+  target: item:DEF-075
+fields:
+  outcome: confirmed
+  why: names a file, type or route FTR-004 changed (store.rs signoff_feature_pinned_as, doctor run_project, refs, position read_at/tree_at, --at, sprints, models) and what it states matches the merged picks.rs, repodocs.rs and the sign-off route; FTR-004's new fields are additive
+  covers:
+    text_changed_at: 2026-11-17T14:15:57+05:30
+    commits:
+    - cd0a7218a73c84faae1872ea34deec7417b549ff
+    - 6b52d63a4c94e4a2d566eed4897a69aa7c1e0a35
+    - b796d845a6eec433e6569990bf98479cb9956cef
+    - b3f17ffa197516ae630df382bdda1cb0cb89f536
+    edits: []
+sources:
+- label: The 'declares no docs it affects' warning names no way to confirm a doc-free item, and fires only after the move
+  url: item:DEF-075
+- label: FTR-004 change
+  url: commit:b3f17ffa197516ae630df382bdda1cb0cb89f536
+by: Claude
+origin: conversation
+at: 2026-11-17T09:41:15.075548479Z
+rev: b3f17ffa197516ae630df382bdda1cb0cb89f536

@@ -35,5 +35,89 @@ todo_lists:
     text: T6 Docs and changelog — `docs/guide/using/the-monitor.md` "Manual checks" (the line, the sections, retiring and what it does not do); `docs/guide/reference/cli.md` prepare test row (`--retired --note`); `skill/kanbanr/SKILL.md` (HOT) ~1388 and ~1794, one line each; `CHANGELOG.md` (HOT) Fixed line. Depends on T3, T5. [haiku] 0.75 agent-hour.
     state: NotStarted
   created_at: 2026-11-17T16:00:17.283401558Z
+definition:
+  statement: A Manual checks group on the Review page that says in one line what a manual check is, shows the release being cut first and alone open with the rest collapsed by where each check stands, and lets the person retire, with one reason, the checks left unjudged on releases already shipped, for the person working through manual checks, so that the group's purpose is plain, what to judge first is in front of them, and old checks no one will judge are closed honestly instead of recorded passed
+  goals:
+  - G-5
+  - G-6
+  zachman:
+    what: "A manual check's place in the group (being cut, shipped without a judgement, later releases, not planned, not due yet); a retired result: a kept manual result with state \"retired\", its reason, who, when and origin, beside a test state left as it was"
+    how: manual::retire keeps a retired result for a not-green manual check of an item in a shipped release, refusing anything else; manual::waiting leaves a retired check out; the slice names the shipped releases; ManualGroup draws the line on top and the sections, and a Retire N action over a selection in the shipped section that asks first and takes one reason, posted as one group decision; Claude only prepares a retirement (kanbanr prepare test --retired --note), the person confirms it
+    where: api/crates/kanbanr-core/src/manual.rs (RETIRED, retirable, retire, shipped, waiting_in), dispatch.rs (POST .../tests/{r}/{t}/retire), origin.rs (guarded_verdict, stamps_origin), prepared.rs (manual-test state retired), reviewgroups.rs (GroupSlice.shipped, ops action retire), api/crates/kanbanr-cli/src/main.rs (prepare test --retired); web/src/manualTests.ts, web/src/pages/review/ManualGroup.tsx, GroupView.tsx, ManualEvidence.tsx, web/src/reviewGroups.ts, web/src/types.ts; docs/guide/reference/openapi.json
+    when: Whenever the Review page's Manual checks group is shown; when the person retires checks of shipped releases
+    who: The person, who alone judges and retires manual checks; Claude, who prepares a retirement the person stated and never records one
+    why: "Found in the person's v0.8.0 sitting (17 Nov 2026): \"I don't understand its purpose\". The group held 89 checks: 24 for v0.8.0 being cut, 41 on shipped releases v0.4.0-v0.6.0 never judged, 15 for later releases, 10 unplanned, all after the cut release in one \"Other items\" list; kanbanr has no honest way to close a check on a shipped release, since recording it passed would be false evidence"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: THE SYSTEM SHALL head the Manual checks group with one line saying what a manual check is, a check only the person can judge, and that an item ships when its check is recorded passed
+    tests:
+    - name: web::check_manual_checks_say_what_they_are_for
+      kind: unit
+      state: red
+  - id: R-2
+    kind: functional
+    text: WHILE the Manual checks group holds checks of a release being cut, THE SYSTEM SHALL show that release's checks first and alone open, and the rest collapsed in the sections Shipped without a judgement, Later releases and Not planned, each naming its items and checks, a check not due yet staying in Not due yet
+    tests:
+    - name: web::check_manual_checks_split_the_rest_by_release
+      kind: unit
+      state: red
+    - name: reviewgroups::tests::the_manual_slice_names_the_shipped_releases
+      kind: unit
+      state: red
+    - name: "manual: the person opens Manual checks on the kanbanr board, reads the line on top and the sections, retires the checks left on shipped releases with one reason, and judges that the group's purpose and what to judge first are plain, and that nothing retired reads as passed"
+      kind: manual
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN the person retires a manual check of an item in a shipped release, giving a reason, THE SYSTEM SHALL keep a retired result with that reason, who retired it, when and from where, leave the test's state as it was, and no longer list the check in Manual checks
+    tests:
+    - name: manual::tests::a_retired_check_keeps_its_reason_and_leaves_its_state
+      kind: unit
+      state: red
+    - name: manual::tests::a_retired_check_is_not_waiting
+      kind: unit
+      state: red
+  - id: R-4
+    kind: functional
+    text: IF a retirement names a check that is not a manual test, is green, is already retired, belongs to an item outside a shipped release, or gives no reason, THEN THE SYSTEM SHALL refuse it, saying why, and keep nothing
+    tests:
+    - name: manual::tests::a_check_is_retired_only_on_a_shipped_release_with_a_reason
+      kind: unit
+      state: red
+  - id: R-5
+    kind: nfr
+    text: THE SYSTEM SHALL count a retired check as not proven, never green, in readiness and in the evidence of manual checks owed
+    tests:
+    - name: manual::tests::a_retired_check_is_never_proven
+      kind: unit
+      state: red
+  - id: R-6
+    kind: functional
+    text: IF Claude records a retirement, in any decision mode or under any delegation, THEN THE SYSTEM SHALL refuse it and name `kanbanr prepare test --retired --note`, and a retirement Claude prepared SHALL be recorded only when the person confirms it
+    tests:
+    - name: origin::tests::retiring_a_manual_check_is_the_persons_own
+      kind: unit
+      state: red
+    - name: prepared::tests::a_retirement_is_prepared_with_its_reason_and_confirmed_by_the_person
+      kind: unit
+      state: red
+    - name: prepare_test_retired_needs_a_note_and_a_shipped_release
+      kind: integration
+      state: red
+  - id: R-7
+    kind: functional
+    text: WHEN the person selects checks in the Shipped without a judgement section and presses Retire N, THE SYSTEM SHALL ask first, naming the checks, take one reason for all of them, and retire each selected check in one group decision
+    tests:
+    - name: reviewgroups::tests::retire_over_a_selection_keeps_one_reason_for_each
+      kind: unit
+      state: red
+    - name: web::check_manual_shipped_checks_retire_together
+      kind: unit
+      state: red
+  affects_docs:
+  - design/data-model.md
+  - design/data-flow.md
+  - design/components/monitor.md
 created_at: 2026-11-17T16:00:14.37660951Z
-updated_at: 2026-11-17T16:00:18.021659809Z
+updated_at: 2026-11-17T16:00:33.468373388Z

@@ -61,8 +61,8 @@ todo_lists:
     estimate_h: 2.5
   - key: T5
     text: "T5 The page — `web/src/types.ts`, `web/src/manualTests.ts`, `web/src/reviewGroups.ts`, `web/src/pages/review/GroupView.tsx`, `web/src/pages/review/ManualGroup.tsx`, `web/src/pages/review/ManualEvidence.tsx`, and `web/src/styles.css` if needed, as in Files and signatures. `web/scripts/check-manual-groups.mjs`: `web::check_manual_checks_say_what_they_are_for` (R-1), `web::check_manual_checks_split_the_rest_by_release` (R-2) and `web::check_manual_shipped_checks_retire_together` (R-7), red first, with their header lines; the rendered FTR-057 R-2 assertion updated to the new titles. Rerun `npm run check:manual-groups`, `check:manual-tests`, `check:review-groups`, `check:review-batch`, `check:api-types` (after T4's openapi), `check:ui` and `tsc`. Depends on T4 for `shipped` on the wire only: the checks use fixed slices, so T5 may start at once and finish with `check:api-types` after T4. [sonnet] 4 agent-hours."
-    state: InProgress
-    changed_at: 2026-11-17T17:55:29.555881797Z
+    state: Completed
+    changed_at: 2026-11-17T17:55:35.775677167Z
     writes:
     - web/src/types.ts
     - web/src/manualTests.ts
@@ -265,4 +265,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T16:00:14.37660951Z
-updated_at: 2026-11-17T17:55:29.555881797Z
+updated_at: 2026-11-17T17:55:35.775677167Z

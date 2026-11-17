@@ -266,8 +266,86 @@ definition:
     - name: "manual: the person opens the Board cold and can say, without paging or opening an item, where the work stands, what needs them and what to look at next"
       kind: manual
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-17T08:23:00.183261619Z
+    rev: aaa3087e42d1dd54
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: f8be7626e2b9e805
+      "requirements/R-1/tests/web::check_board_every_item_is_in_exactly_one_group": 318714425b7c81bb
+      "requirements/R-1/tests/web::check_board_has_no_pager": 507675b5b57fa0c7
+      requirements/R-10: c5c622422342724c
+      "requirements/R-10/tests/readiness::tests::a_family_the_gate_does_not_ask_reads_as_not_asked": 05bf676ff7cdee58
+      "requirements/R-10/tests/readiness::tests::check_counts_add_up_to_what_the_stage_lacks": d199a1a6b66be0fc
+      "requirements/R-10/tests/web::check_board_card_draws_tasks_and_the_next_stage_checks": 4381486166bc355f
+      "requirements/R-10/tests/web::check_stepper_takes_its_words": 637103f499a35a35
+      requirements/R-11: ac715e116e20ee78
+      "requirements/R-11/tests/web::check_board_cards_say_it_in_words": 95407d4ebca75b84
+      requirements/R-12: 59f08e467e362ca5
+      "requirements/R-12/tests/readiness::tests::a_card_carries_its_last_change_its_proof_and_its_current_task": 75a453ec3b2171d0
+      "requirements/R-12/tests/web::check_board_card_fact_follows_the_priority_order": 122f000f407585c3
+      requirements/R-13: 3d22418654d7fe3c
+      "requirements/R-13/tests/web::check_board_last_look_is_kept_in_this_browser": 0cb8b1f80a11931f
+      requirements/R-14: 3ef3a72ef1d3925c
+      "requirements/R-14/tests/web::check_board_quiet_groups_draw_one_line_rows": b64e340235b1e001
+      requirements/R-15: 0fc6b8f92c5c05fd
+      "requirements/R-15/tests/web::check_board_groups_order_by_closeness_newest_or_priority": bdb616335a7d3ff8
+      requirements/R-16: c555a8f762864e0b
+      "requirements/R-16/tests/web::check_board_offers_no_move": 4c7e0ad0db57fbdc
+      "requirements/R-16/tests/web::standalone_is_read_only": 4f3b7ecf7bc6d62b
+      requirements/R-17: 969f43dea0979b6b
+      "requirements/R-17/tests/web::check_board_reads_an_older_daemon": f68e9c4ff70a1942
+      requirements/R-18: 56965bb3e04cd3c7
+      "requirements/R-18/tests/monitor_reads::the_board_page_reads_stay_within_their_byte_budget": 3556dbc36b83412f
+      "requirements/R-18/tests/view_daemon::the_board_reads_meet_their_budget": d548a543c16f9c62
+      requirements/R-19: b7064dfd57759e09
+      "requirements/R-19/tests/web::check_board_renders_450_items_within_budget": 598d013088f7a059
+      requirements/R-2: c6f3c2ad47eb1dbf
+      "requirements/R-2/tests/web::check_board_start_lane_groups_follow_their_rules": 480b43f9c7c23d16
+      "requirements/R-2/tests/web::check_board_waiting_on_you_agrees_with_the_card_hint": b9a23daf4dc7c2a8
+      requirements/R-20: afded63951e66dc4
+      "requirements/R-20/tests/web::check_board_is_keyboard_and_screen_reader_friendly": 5169af7a4e62a68e
+      "requirements/R-20/tests/web::check_contrast_pairs": 0ca18defb07a2370
+      "requirements/R-20/tests/web::check_ui_uses_tokens_only": 197aab187ad55d8d
+      requirements/R-21: 08c1b5643753de7e
+      "requirements/R-21/tests/manual: the person opens the Board cold and can say, without paging or opening an item, where the work stands, what needs them and what to look at next": 45fbaf250c7be162
+      requirements/R-3: a16e384037edf146
+      "requirements/R-3/tests/web::check_board_active_lane_groups_follow_their_rules": 006d42546784ff06
+      requirements/R-4: a42efc1df0f53166
+      "requirements/R-4/tests/web::check_board_finished_lane_shows_the_current_window_only": 0161583f68788df1
+      requirements/R-5: 6a3932c2ff74c79c
+      "requirements/R-5/tests/web::check_board_closed_group_shows_its_count_and_oldest": 6e02bf8e7bf2b927
+      "requirements/R-5/tests/web::check_board_groups_are_disclosure_buttons": 7406476e5d0edb36
+      requirements/R-6: c0db9b7753703cf3
+      "requirements/R-6/tests/web::check_board_state_lives_in_the_url": f584fc9a29bf955a
+      requirements/R-7: 45e49cd1397529fc
+      "requirements/R-7/tests/web::check_board_lane_bar_has_a_table_and_filters": 8f52f66914c94493
+      requirements/R-8: 65352781d5c291a5
+      "requirements/R-8/tests/monitorindex::tests::an_item_enters_its_status_on_its_last_move_into_it": 36427db4431cce10
+      "requirements/R-8/tests/monitorindex::tests::lane_flow_counts_moves_in_and_out_by_day": 8b67240b9cd313a5
+      "requirements/R-8/tests/web::check_board_flow_line_counts_the_last_seven_days": 1fc0a82040fe25c6
+      requirements/R-9: 70cc58ac8d38a980
+      "requirements/R-9/tests/web::check_board_insight_is_one_line_chosen_by_rule": 7e23b5f4ccf85972
+      statement: 17825208da3bc890
+      zachman/how: a7210f906efcfa24
+      zachman/what: 8c993594e8d9cc06
+      zachman/when: 4f1284f2fba0094f
+      zachman/where: 7dcd4b7a9909530c
+      zachman/who: 537e80258e5a05e2
+      zachman/why: eb1bbb9d53310c01
+    origin: monitor
+  approvals:
+  - at: 2026-11-17T08:23:00.183261619Z
+    by: Venkatraman B
+    verdict: approved
+    rev: aaa3087e42d1dd54
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/components/monitor.md
   - design/data-flow.md
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T07:46:17.596223226Z
+updated_at: 2026-11-17T08:23:00.183261619Z

@@ -1,0 +1,25 @@
+id: 20261117T134618Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:FTR-057
+fields:
+  outcome: confirmed
+  why: FTR-057's cross-item rule orders releases.rs as ... FTR-041 T1, FTR-057 T1, MNT-002 M5, FTR-016 T6, with FTR-057 keeping DEF-034's button texts; FTR-016's T6 is the step after tag_release in that order and FTR-057 names no katalogr behaviour
+  covers:
+    text_changed_at: 2026-11-17T09:35:12+05:30
+    text_hash: ea8f1cc61085f7a6
+    commits:
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    - 6b24a0262e5ae5b540afffcb565021685c6ab67c
+    - 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+    edits: []
+sources:
+- label: The Review page groups manual checks by item and puts the release being shipped first
+  url: item:FTR-057
+- label: FTR-016 change
+  url: commit:5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+by: Claude
+origin: conversation
+at: 2026-11-17T13:46:18.866556336Z
+rev: 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c

@@ -43,7 +43,8 @@ todo_lists:
     changed_at: 2026-11-17T11:45:06.974840606Z
   - key: T7
     text: "T7 Monitor data: start times, URLs, types — Files: `web/src/data/cache.ts` (`Entry.startedAt`, `QueryState.since`), `useQuery.ts` (`since`), `web/src/data/urls.ts` (HOT: `reviewOutline`, `prepared`, `decisions`, `manualTests`, `itemDiagrams` and their `TAGS`), `web/src/types.ts` (HOT: `GroupOutline`), `web/scripts/check-data-cache.mjs` (new cases). Tests (red first): `web::check_data_cache_records_when_a_read_started` (R-2), `web::check_data_cache_never_starts_a_second_read_of_a_url_in_flight` (R-3). Rerun `npm run check:data-cache` and `npm run check:api-types` (against T6's `openapi.json`). Depends on T6. [haiku] 1.5 agent-hours."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T11:45:07.627100599Z
   - key: T8
     text: "T8 Kit: a still-working line, and a tab whose count is pending — Files: `web/src/ui/States.tsx` (`WorkingState`, `WORKING_AFTER_MS`, `elapsedText`), `ui/tabs.ts` and `ui/Tabs.tsx` (`TabDef.pending`), `ui/index.ts` (exports), `ui/ui.css` (`.ui-working`; tokens only), `web/src/pages/UiGalleryPage.tsx` (one `WorkingState` and one pending tab in the gallery), `web/scripts/check-ui-render.mjs` and `check-ui-tabs.mjs` (new cases). Tests (red first): `web::check_still_working_shows_elapsed_seconds` (R-2, in check-ui-render), `web::check_tabs_draw_a_pending_count` (R-1, in check-ui-tabs). Rerun `web::check_gallery_shows_every_exported_component`, `web::check_ui_uses_tokens_only` and `web::check_contrast_pairs`. Serialise with any other lane editing `web/src/ui/`. Depends on —. [haiku] 1.5 agent-hours."
     state: NotStarted
@@ -385,4 +386,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T09:14:10.91457062Z
-updated_at: 2026-11-17T11:45:06.974840606Z
+updated_at: 2026-11-17T11:45:07.627100599Z

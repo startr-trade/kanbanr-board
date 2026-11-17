@@ -1,0 +1,28 @@
+id: 20261117T092256Z-text-check
+kind: text-check
+subject:
+  item: FTR-060
+  target: doc:design/data-model.md
+fields:
+  outcome: confirmed
+  why: folded FTR-060 (task fields, tasks.append_only, Scope.task); compared with models.rs Task, config.rs TaskConfig (default CHANGELOG.md) and agentscope.rs Scope.task
+  covers:
+    text_changed_at: 2026-11-17T14:51:59+05:30
+    commits:
+    - d1f08e8ab24bf0c681ee8e111e9d2070fed90073
+    - 2f5a22471f4989d70ddf787884fa4cb28ce68477
+    edits:
+    - a6cdd365b560d9af71631d692f7bf34a6dc52854
+    - e3738bb02bdad92d3f472d02074ed29baf045222
+    - 40d0c3f9e935a09d24a9fe7d764f235c90bc8b0e
+    - 0a9bbbed3662c4aaed7cd2d08fced303a8a28e13
+    - d4b4c1269d96c72c1671725693f1243e37bfb2c0
+sources:
+- label: Data model
+  url: doc:design/data-model.md
+- label: FTR-060 change
+  url: commit:2f5a22471f4989d70ddf787884fa4cb28ce68477
+by: Claude
+origin: conversation
+at: 2026-11-17T09:22:56.278866804Z
+rev: 2f5a22471f4989d70ddf787884fa4cb28ce68477

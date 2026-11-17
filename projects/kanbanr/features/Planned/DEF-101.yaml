@@ -14,5 +14,28 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A SessionStart hook that runs on macOS's stock bash 3.2 when no project argument is passed, for the person on a Mac, so that the recovered plan prints at session start instead of nothing
+  goals:
+  - G-5
+  - G-0
+  zachman:
+    what: The hook scripts and their array expansions
+    how: Each expansion of a possibly-empty array is written ${NAME[@]+"${NAME[@]}"}, and a source lint test fails on a bare "${NAME[@]}" under set -u in any hook script
+    where: skill/kanbanr/hooks/session-start.sh (9 expansions of PROJECT_ARGS), api/crates/kanbanr-cli/src/hooks.rs (tests)
+    when: At every Claude Code session start
+    who: The person on stock macOS; Claude, reading the recovered plan
+    why: "Found building DEF-093: bash 3.2 treats an empty array under set -u as unbound and the script stops; its test runs on Linux only"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN session-start.sh runs with PROJECT_ARGS empty under bash 3.2, THE SYSTEM SHALL expand it to no words and print the recovered plan
+    tests:
+    - name: hooks::tests::the_hook_scripts_expand_arrays_the_bash_3_2_way
+      kind: unit
+      state: planned
+    - name: hooks::tests::the_session_start_scripts_print_the_budgeted_summary
+      kind: unit
+      state: planned
 created_at: 2026-11-16T21:43:34.629331519Z
-updated_at: 2026-11-16T21:43:44.543593486Z
+updated_at: 2026-11-17T12:07:20.8132186Z

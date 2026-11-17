@@ -128,7 +128,8 @@ definition:
     tests:
     - name: web::check_review_prepared_rows_arrive_selected
       kind: unit
-      state: planned
+      state: green
+      checked_rev: bb3a924
     - name: web::check_review_batch_selection_confirms_the_batch_after_asking
       kind: unit
       state: planned
@@ -309,4 +310,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T15:14:07.757743325Z
-updated_at: 2026-11-17T01:01:57.814858635Z
+updated_at: 2026-11-17T01:01:58.428036132Z

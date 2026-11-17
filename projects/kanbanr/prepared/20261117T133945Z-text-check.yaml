@@ -1,0 +1,29 @@
+id: 20261117T133945Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:DEF-080
+fields:
+  outcome: corrected
+  correction: FTR-038
+  covers:
+    text_changed_at: 2026-11-17T04:47:32+05:30
+    text_hash: ea011ae7763fccc2
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    - 7b6354e1fd41abea0d5e7194611e307ded768ec7
+    - 421229ebdcce61b6a9326ac70204f9d0daaed563
+    - 85c805b02ad704b21a056480b0850c0d07519ad3
+    - 43ebf640a84ce813b1a98cb08908fea2a9568777
+    edits: []
+sources:
+- label: git history reads return nothing when libgit2 cannot open a repository, so delegation checks read as not granted
+  url: item:DEF-080
+- label: MNT-002 change
+  url: commit:43ebf640a84ce813b1a98cb08908fea2a9568777
+by: Claude
+origin: conversation
+at: 2026-11-17T13:39:45.730614151Z
+rev: 43ebf640a84ce813b1a98cb08908fea2a9568777

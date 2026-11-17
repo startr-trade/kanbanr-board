@@ -1,0 +1,25 @@
+id: 20261117T133956Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: item:FTR-038
+fields:
+  outcome: confirmed
+  why: FTR-038 says every item group is blocked with 'Decisions are taken in the conversation in this project' in a conversation-mode project and that ReviewPage edits go before FTR-035; reviewgroups.rs has that IN_CONVERSATION text and FTR-035 T7 came after FTR-057 in the ReviewPage order
+  covers:
+    text_changed_at: 2026-11-17T02:01:08+05:30
+    text_hash: c44da1bbde65ce37
+    commits:
+    - 26d9f33f3f5e5a9362599073a7921ed7280001ac
+    - 83f918db98ee99439f0bc5f627d6e4902c91b49e
+    - ee6f9e7adfa76c2b1df825e3b908f20591993a2b
+    edits: []
+sources:
+- label: The Review page groups waiting decisions by the decision, and the person selects within one group
+  url: item:FTR-038
+- label: FTR-035 change
+  url: commit:ee6f9e7adfa76c2b1df825e3b908f20591993a2b
+by: Claude
+origin: conversation
+at: 2026-11-17T13:39:56.602104584Z
+rev: ee6f9e7adfa76c2b1df825e3b908f20591993a2b

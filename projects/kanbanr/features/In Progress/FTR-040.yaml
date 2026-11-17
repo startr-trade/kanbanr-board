@@ -108,7 +108,8 @@ definition:
       checked_rev: 981eec4faea4
     - name: view_daemon::serve_with_board_and_data_dir_is_refused
       kind: integration
-      state: planned
+      state: green
+      checked_rev: e188867
   - id: R-4
     kind: functional
     text: WHILE several boards are served, THE SYSTEM SHALL answer each project's git-backed reads (activity, approval and sign-off revisions, drift, retros, view IDs) from that project's own board repository
@@ -325,4 +326,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:53:06.779654382Z
-updated_at: 2026-11-17T03:02:00.012409957Z
+updated_at: 2026-11-17T03:02:00.569516225Z

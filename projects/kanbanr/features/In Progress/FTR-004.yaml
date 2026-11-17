@@ -123,7 +123,7 @@ definition:
     tests:
     - name: repodocs::tests::a_doc_missing_at_a_position_says_so_and_whether_main_has_it
       kind: unit
-      state: red
+      state: green
       checked_rev: 981eec4faea4
     - name: web::position
       kind: unit
@@ -345,4 +345,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243319086Z
-updated_at: 2026-11-17T02:56:54.609610364Z
+updated_at: 2026-11-17T02:58:05.435054328Z

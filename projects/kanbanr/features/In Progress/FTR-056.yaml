@@ -89,7 +89,7 @@ definition:
     - name: aliases::tests::an_alias_resolves_to_the_item_that_carries_it
       kind: unit
       state: green
-      checked_rev: 7e65e41
+      checked_rev: 981eec4faea4
     - name: local_mode::feature_show_answers_an_old_code_with_the_renamed_item
       kind: integration
       state: planned
@@ -126,7 +126,7 @@ definition:
     - name: aliases::tests::records_naming_an_earlier_code_count_for_the_item
       kind: unit
       state: green
-      checked_rev: 7e65e41
+      checked_rev: 981eec4faea4
   - id: R-5
     kind: functional
     text: IF a code given to a new item, or a rename's new code, is the code or an alias of any item in the project, THEN THE SYSTEM SHALL refuse it, naming that item, and the code counter SHALL skip numbers held as aliases
@@ -149,10 +149,12 @@ definition:
     tests:
     - name: aliases::tests::the_recode_plan_gives_each_mismatched_item_its_kinds_next_code
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: aliases::tests::the_recode_plan_is_empty_when_every_code_fits
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: local_mode::feature_recode_prints_the_plan_and_writes_nothing
       kind: integration
       state: planned
@@ -162,13 +164,16 @@ definition:
     tests:
     - name: store::tests::applying_a_recode_plan_renames_every_item_in_one_write
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: store::tests::a_stale_recode_plan_is_refused_and_changes_nothing
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: write::tests::claude_cannot_apply_a_recode_plan
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: prepared::tests::confirming_a_recode_plan_applies_it_as_the_person
       kind: unit
       state: planned
@@ -346,4 +351,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T14:22:10.573701353Z
-updated_at: 2026-11-17T07:32:48.74798332Z
+updated_at: 2026-11-17T07:42:44.632424631Z

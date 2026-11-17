@@ -89,7 +89,8 @@ definition:
     tests:
     - name: origin::tests::claude_is_refused_every_verdict_and_a_person_none
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: prepared::tests::a_prepared_system_baseline_confirms_into_the_acceptance_route_and_goes_stale_when_a_source_changes
       kind: unit
       state: planned
@@ -332,4 +333,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243367992Z
-updated_at: 2026-11-17T07:30:08.327260136Z
+updated_at: 2026-11-17T07:42:44.632136434Z

@@ -53,6 +53,9 @@ todo_lists:
     text: "T9: Docs and changelog. [sonnet] Depends on T2, T6, T7."
     state: InProgress
     changed_at: 2026-11-17T04:03:17.913726899Z
+  - key: T10
+    text: "T10 An existing image pull secret for a private registry (found when the person set out to host the site on their own cluster, 18 Nov 2026: the module cannot name one, and a private registry needs it). `deploy/modules/kanbanr-site/variables.tf`: `variable \"image_pull_secret\"` (string, default null, description: the name of a Secret of type kubernetes.io/dockerconfigjson that already exists in the namespace; the module never creates it). `deploy/modules/kanbanr-site/main.tf`: in the Deployment's pod spec, a `dynamic \"image_pull_secrets\"` block with one entry when the variable is set, none when null. `deploy/modules/kanbanr-site/tests/module.tftest.hcl`: `run \"a_named_pull_secret_is_given_to_the_pod\"` and `run \"no_pull_secret_is_named_by_default\"` (R-13), red first. `docs/guide/using/hosting.md`: the Variables table gets the row; one sentence under 'What the module creates' that a private registry's pull secret is named, not created. Rerun the module's tofu tests (deploy/tests/tf.sh or validate.sh — see how R-1's runs are run) and `python3 -m unittest` over deploy/tests. No CHANGELOG edit (FTR-047 T6 and FTR-030 T9 own it; add a one-line note to your hand-back instead). [sonnet] 1h."
+    state: NotStarted
   created_at: 2026-11-16T06:04:06.337943907Z
 definition:
   statement: An OpenTofu/Terraform module, and a docker-compose file, that run one read-only kanbanr site over a list of boards and keep each board current from its git remote, for collaborators and reviewers who read boards without running kanbanr, so that they read every board at one address that is never more than one pull interval behind its remote.
@@ -439,4 +442,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-17T19:35:33.258024609Z
+updated_at: 2026-11-17T19:35:46.704764051Z

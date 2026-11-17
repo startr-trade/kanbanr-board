@@ -191,7 +191,7 @@ definition:
     - name: timings::tests::reads_stay_within_budget_on_500_runs
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: 0cc082c
   - id: R-12
     kind: nfr
     text: "WHERE kanbanr capture --junit reads a report, THE SYSTEM SHALL read it with a bounded reader of nextest's form and no new dependency, and SHALL refuse a report holding a DOCTYPE or entity declaration (the person's choice, 16 Nov 2026: no XML crate for one machine-written format)"
@@ -329,4 +329,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:15:32.527469757Z
-updated_at: 2026-11-17T01:30:11.470354826Z
+updated_at: 2026-11-17T01:30:11.960001487Z

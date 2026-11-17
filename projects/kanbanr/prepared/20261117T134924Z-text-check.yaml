@@ -1,0 +1,28 @@
+id: 20261117T134924Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:FTR-018
+fields:
+  outcome: confirmed
+  why: FTR-018 says adding to a definition does not lapse an approval and the addition is reviewed at the next stage decision such as design-review; FTR-006's affects_views is zeroed in content_rev like affects_docs, so naming rows lapses nothing, as FTR-018's rule needs
+  covers:
+    text_changed_at: 2026-11-08T09:29:59+05:30
+    text_hash: 35abe7461560cd09
+    commits:
+    - 92a23082cc902950712d885d3c92f4a8f0dbdc40
+    - af095d62cfc2c3657c10c119798d8c0b4762d357
+    - c250d7210b113e2025063805114a8c5c99eeee8f
+    - 657a7d9f36747222dde5dd14487b2fcf2ae5b982
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits: []
+sources:
+- label: An approval lapses only when the text you approved changes
+  url: item:FTR-018
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-17T13:49:24.253379618Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

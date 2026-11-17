@@ -452,7 +452,7 @@ Integration tests go in `api/crates/kanbanr-cli/tests/local_mode.rs` and follow 
    - Depends on: 2.
 4. **The write path.**
    - Files: `write.rs` (`apply` → `apply_as`); `git::is_clean`; the hold parameter in `store.rs` and the dispatch task and batch routes; `activity::append_by`; `eventing::record_by`; `by_agent` fields; `sync_all` and `set_identity` refusals.
-   - New architecture rule `board-commit`: in front-end crates, `commit_local(`, `push_pending(` and `set_identity(` may appear only in `backend.rs` functions that call `outside_core_refusal`, each marked `// architecture: allowed because gated by outside_core_refusal`.
+   - New architecture rule `board-commit`: in front-end crates, `commit_local(`, `commit_write(`, `push_pending(` and `set_identity(` may appear only in `backend.rs` functions that call `outside_core_refusal`, each marked `// architecture: allowed because gated by outside_core_refusal`.
    - Tests: `store::tests::hold_skips_auto_advance` (R-14), `write::tests::scoped_write_is_refused_before_dispatch` (R-3, through `apply_as`).
    - Depends on: 2.
 5. **The CLI scope commands and the gate.**

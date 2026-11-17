@@ -27,8 +27,8 @@ todo_lists:
     changed_at: 2026-11-16T23:42:50.997117989Z
   - key: T3
     text: "T3: store.rs (TaskFields, add_task parameter, add_task_on, edit_task, edit_task_on, validate_paths), batch.rs (TaskAdd fields, TaskEdit and its apply arm), dispatch.rs (POST fields, PATCH route, GET /projects/{p}/ready/ta…"
-    state: InProgress
-    changed_at: 2026-11-17T03:10:29.212555431Z
+    state: Completed
+    changed_at: 2026-11-17T03:39:44.176558865Z
   - key: T4
     text: "T4: api/crates/kanbanr-cli/src/main.rs: TaskCmd::Add flags, TaskCmd::Edit, fn parse_estimate(s: &str) -> anyhow::Result<f64>, task list columns, Ready { all_projects, tasks, lanes } and fn run_task_readiness; web/src/type…"
     state: NotStarted
@@ -320,4 +320,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:21.761566411Z
-updated_at: 2026-11-17T03:39:43.781865724Z
+updated_at: 2026-11-17T03:39:44.176558865Z

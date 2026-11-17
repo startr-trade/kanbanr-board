@@ -1,0 +1,23 @@
+id: 20261117T085537Z-text-check
+kind: text-check
+subject:
+  item: DEF-096
+  target: item:FEAT-214
+fields:
+  outcome: confirmed
+  why: FEAT-214 keeps scopes' own states and revocation; DEF-096 never revokes a scope (tidy only names it), and FEAT-214's gitdrift line (scan appends drift_issues) and DEF-051 tidy line are unchanged
+  covers:
+    text_changed_at: 2026-11-17T13:14:48+05:30
+    commits:
+    - 6edd921359be4181de246e4b41e6e0c9d0a8804c
+    - a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+    edits: []
+sources:
+- label: "Agent scopes: what a sub-agent may do, enforced by kanbanr"
+  url: item:FEAT-214
+- label: DEF-096 change
+  url: commit:a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+by: Claude
+origin: conversation
+at: 2026-11-17T08:55:37.750018806Z
+rev: a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8

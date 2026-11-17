@@ -115,7 +115,7 @@ definition:
     - name: evidence::tests::finished_items_without_a_definition_are_split_at_the_charter_date
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: 945fa33
   - id: R-7
     kind: functional
     text: WHEN `kanbanr tests --write` runs, THE SYSTEM SHALL return each vanished result to `planned` as it does today and SHALL name every such test with the revision it was last green at in the batch message, so the board's history keeps it, and SHALL change nothing else
@@ -248,4 +248,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243177075Z
-updated_at: 2026-11-17T03:05:17.016548199Z
+updated_at: 2026-11-17T03:05:17.584908915Z

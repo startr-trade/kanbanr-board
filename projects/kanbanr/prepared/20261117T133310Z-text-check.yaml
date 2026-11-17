@@ -1,0 +1,25 @@
+id: 20261117T133310Z-text-check
+kind: text-check
+subject:
+  item: DEF-105
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: MNT-002 records the docs/src to docs/guide move and its URL, config and fixture effects; DEF-105 only resolves old names after that move and MNT-002 states nothing about how check judges an item's listed paths.
+  covers:
+    text_changed_at: 2026-11-17T00:45:38+05:30
+    text_hash: cd6bb3bc758bfa15
+    commits:
+    - e299ee9fa5f28fa6c956209d2363db6fad17e18d
+    - e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b
+    - 23946dcba8bb5bca338852729a2159a02752cf1a
+    edits: []
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: DEF-105 change
+  url: commit:23946dcba8bb5bca338852729a2159a02752cf1a
+by: Claude
+origin: conversation
+at: 2026-11-17T13:33:10.940661566Z
+rev: 23946dcba8bb5bca338852729a2159a02752cf1a

@@ -1,0 +1,30 @@
+id: 20261117T133746Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: doc:design/overview.md
+fields:
+  outcome: confirmed
+  why: "Read the overview's repository-layout paragraph (docs/guide as the mdBook source, docs/src until v0.8.0, docs/system not a chapter) against the worktree: docs/guide and docs/system/README.md exist and book.toml names guide."
+  covers:
+    text_changed_at: 2026-11-17T18:53:04+05:30
+    text_hash: d7253ecd5cd52e6b
+    commits:
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    - 15e5561579db1049939cc964df82f54cd2445b74
+    edits:
+    - d01d62d57b5414472f6057616900b1f76dad8797
+    - 2f6abf323a102693e55000795eab76ec88174afa
+    - 9c1b7449b967ee3dbbd5607492efa202c1f30678
+    - 5d262f80bc3f6e167f0c2cf3d51bb2e27eb4f703
+    - 48bc48ea07abce74cff38f560ab2ec2390700414
+    - 4028a1dc09ab8a4df6243706e4cb5304516f54db
+sources:
+- label: Architecture overview
+  url: doc:design/overview.md
+- label: MNT-002 change
+  url: commit:15e5561579db1049939cc964df82f54cd2445b74
+by: Claude
+origin: conversation
+at: 2026-11-17T13:37:46.298869104Z
+rev: 15e5561579db1049939cc964df82f54cd2445b74

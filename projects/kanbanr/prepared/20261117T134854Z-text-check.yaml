@@ -1,0 +1,23 @@
+id: 20261117T134854Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:DOC-011
+fields:
+  outcome: confirmed
+  why: DOC-011 is one sentence about a granted delegation doing nothing until the mode changes in four process guides; FTR-006's changes to processes.md and living-docs.md describe the system baseline and do not alter that delegation sentence
+  covers:
+    text_changed_at: 2026-11-17T01:48:56+05:30
+    text_hash: 4cbbc63e49c8f906
+    commits:
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    edits: []
+sources:
+- label: Four more process guides lack the sentence that a granted delegation does nothing until the mode changes
+  url: item:DOC-011
+- label: FTR-006 change
+  url: commit:c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+by: Claude
+origin: conversation
+at: 2026-11-17T13:48:54.746918205Z
+rev: c69f7eaef1a76243ec88c3d56840ef98cbdcf495

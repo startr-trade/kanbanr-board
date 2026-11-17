@@ -1,0 +1,28 @@
+id: 20261117T090428Z-text-check
+kind: text-check
+subject:
+  item: DEF-089
+  target: doc:design/components/walkthrough.md
+fields:
+  outcome: confirmed
+  why: folded DEF-089 (mod.rs row, check field and batch summary in GroupView after FTR-038, the tail at the evidence revision, two new sections); names compared with walkthrough/mod.rs (evidence_rev, checks_across, prepare_batch, 'already recorded at')
+  covers:
+    text_changed_at: 2026-11-17T14:33:54+05:30
+    commits:
+    - 365ca997ec0bb63b15ca6fe944f066e6cbf72b0e
+    - 94f3cab4707184f01a096796b1cebff5cb857a9e
+    - 2752f65439952128fac29dd1b1143f636a4f41f7
+    - 48ae973048d5d76b6be25377ffef1173f415fc2e
+    - 96c85099c6f473897ad9c56cbe4f48347e2d2f43
+    edits:
+    - 5af878c3ae5dff6246caee97bc4a5da597b8a576
+    - 8c3c2586e0eac3775e5c0f4a872c58e6bd6000a2
+sources:
+- label: Walkthroughs that run themselves
+  url: doc:design/components/walkthrough.md
+- label: DEF-089 change
+  url: commit:96c85099c6f473897ad9c56cbe4f48347e2d2f43
+by: Claude
+origin: conversation
+at: 2026-11-17T09:04:28.864283329Z
+rev: 96c85099c6f473897ad9c56cbe4f48347e2d2f43

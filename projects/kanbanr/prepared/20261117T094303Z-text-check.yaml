@@ -1,0 +1,22 @@
+id: 20261117T094303Z-text-check
+kind: text-check
+subject:
+  item: FTR-004
+  target: item:FEAT-168
+fields:
+  outcome: confirmed
+  why: names a file, type or route FTR-004 changed (store.rs signoff_feature_pinned_as, doctor run_project, refs, position read_at/tree_at, --at, sprints, models) and what it states matches the merged picks.rs, repodocs.rs and the sign-off route; FTR-004's new fields are additive
+  covers:
+    text_changed_at: 2026-11-08T21:12:52+05:30
+    commits:
+    - 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+    edits: []
+sources:
+- label: Process files checked before they are applied
+  url: item:FEAT-168
+- label: FTR-004 change
+  url: commit:3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+by: Claude
+origin: conversation
+at: 2026-11-17T09:43:03.083237933Z
+rev: 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52

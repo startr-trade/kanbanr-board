@@ -1,0 +1,26 @@
+id: 20261117T084800Z-text-check
+kind: text-check
+subject:
+  item: DEF-078
+  target: item:FEAT-184
+fields:
+  outcome: corrected
+  correction: DEF-078
+  covers:
+    text_changed_at: 2026-11-13T19:45:10+05:30
+    commits:
+    - ed78e2287a9917c9f6b6bd887681b73564764793
+    - 2fc57a13cc5e2e3eea8dc1a6e1c407c8ec22894b
+    - d1c74eb43b52b8bcd62abc8c0e92b05644ae07d2
+    - 22310829c0f8316637420427e3c67084fe58309a
+    - 0069aa4fa4a32c34a4470db24f542666d8ed471f
+    edits: []
+sources:
+- label: "Patch releases: a patch release branches from a cut release, records its parent release, and carries that release's scope"
+  url: item:FEAT-184
+- label: DEF-078 change
+  url: commit:0069aa4fa4a32c34a4470db24f542666d8ed471f
+by: Claude
+origin: conversation
+at: 2026-11-17T08:48:00.105820946Z
+rev: 0069aa4fa4a32c34a4470db24f542666d8ed471f

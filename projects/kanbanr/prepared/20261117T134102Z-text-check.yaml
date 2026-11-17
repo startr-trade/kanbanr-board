@@ -1,0 +1,28 @@
+id: 20261117T134102Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:DEF-093
+fields:
+  outcome: confirmed
+  why: DEF-093 names its docs under docs/guide (cli.md, with-claude.md) and says so per MNT-002; its recover-summary design touches nothing MNT-002 moved.
+  covers:
+    text_changed_at: 2026-11-17T01:35:49+05:30
+    text_hash: e36eacb930cb0fad
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    - 7b6354e1fd41abea0d5e7194611e307ded768ec7
+    - 421229ebdcce61b6a9326ac70204f9d0daaed563
+    - 85c805b02ad704b21a056480b0850c0d07519ad3
+    - 43ebf640a84ce813b1a98cb08908fea2a9568777
+    edits: []
+sources:
+- label: The SessionStart summary is 40 KB, so Claude Code shows Claude only a 2 KB preview of the board
+  url: item:DEF-093
+- label: MNT-002 change
+  url: commit:43ebf640a84ce813b1a98cb08908fea2a9568777
+by: Claude
+origin: conversation
+at: 2026-11-17T13:41:02.50750847Z
+rev: 43ebf640a84ce813b1a98cb08908fea2a9568777

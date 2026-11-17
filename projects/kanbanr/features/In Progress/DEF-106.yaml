@@ -148,7 +148,8 @@ definition:
       checked_rev: 981eec4faea4
     - name: review::tests::the_queue_walks_board_history_once_for_every_docs_folded_item
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 299a91b
   - id: R-6
     kind: functional
     text: THE SYSTEM SHALL give from the shared walk the same groups, rows, queue entries, docs-folded flags, settled texts and grant provenance that the per-item and per-file walks give
@@ -374,4 +375,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T09:14:10.91457062Z
-updated_at: 2026-11-17T10:58:39.71566967Z
+updated_at: 2026-11-17T10:58:40.708431358Z

@@ -275,9 +275,13 @@ the checks can't see. For `docs-folded` that work is the item's documents, so th
 
 1. every board doc in the definition's `affects_docs` has changed since the item entered its
    current stage (the `docs_updated` gate's own result, reused);
-2. every repository path the Design lists under `### Affects docs` has changed on the item's
-   branch since it left the line it merges into (read with `coderepo::changed_since_fork`, so a
-   merged branch keeps its answer, [DEF-091](/p/kanbanr/feature/DEF-091));
+2. every repository path the Design lists under `### Affects docs` has been written for the item:
+   it changed on the item's branch since it left the line it merges into (read with
+   `coderepo::changed_since_fork`, so a merged branch keeps its answer,
+   [DEF-091](/p/kanbanr/feature/DEF-091)), or a non-merge commit whose `Refs` trailer names the
+   item or an earlier code touched it since the item first entered its build stage
+   ([DEF-105](/p/kanbanr/feature/DEF-105)). A path the line's history renamed is judged at its path
+   today, and a name that is no file is held in its own words;
 3. every task on the item is complete, code tasks as well as docs tasks
    ([DEF-046](/p/kanbanr/feature/DEF-046));
 4. every board doc linked under the Design's `### Affects docs` has changed since the item entered
@@ -971,6 +975,7 @@ approved by the user, and built on its own branch.
 - Multi-approver quorum or roles (enterprise RBAC is a charter non-goal).
 - Workflow editing in the monitor (the monitor stays a viewer, except for the verdict buttons).
 - Any claim of ISO compliance.
+
 
 
 

@@ -1,0 +1,23 @@
+id: 20261117T133503Z-text-check
+kind: text-check
+subject:
+  item: FTR-056
+  target: item:FTR-077
+fields:
+  outcome: confirmed
+  why: FTR-077's scope list of reads v0.8.0 adds (including test durations FTR-058) names no item-code behaviour that aliases change; its reads are by position and not by item code lookup
+  covers:
+    text_changed_at: 2026-11-17T12:52:21+05:30
+    text_hash: 2218e96e86af2fe2
+    commits:
+    - 1cbbe12f1caf21d9f06023b18736aa2ec29f3793
+    edits: []
+sources:
+- label: A derived read index answers every read, so screens render at once at any history length
+  url: item:FTR-077
+- label: FTR-056 change
+  url: commit:1cbbe12f1caf21d9f06023b18736aa2ec29f3793
+by: Claude
+origin: conversation
+at: 2026-11-17T13:35:03.393318228Z
+rev: 1cbbe12f1caf21d9f06023b18736aa2ec29f3793

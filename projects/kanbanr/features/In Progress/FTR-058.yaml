@@ -75,7 +75,7 @@ definition:
     - name: evidence::tests::nextest_output_is_read_as_the_boards_test_names
       kind: unit
       state: green
-      checked_rev: 10bc865
+      checked_rev: 981eec4faea4
     - name: evidence::tests::nextest_lines_keep_their_durations
       kind: unit
       state: green
@@ -87,7 +87,7 @@ definition:
     - name: evidence::tests::vitest_and_playwright_lines_keep_their_durations
       kind: unit
       state: green
-      checked_rev: 10bc865
+      checked_rev: 981eec4faea4
   - id: R-3
     kind: functional
     text: WHEN cargo test prints a Running tests/<file>.rs header, THE SYSTEM SHALL read the bare test names that follow as <file>::name until the next Running header, so an integration test has one board name under either runner
@@ -214,7 +214,7 @@ definition:
     - name: evidence::tests::a_junit_report_with_a_doctype_or_entity_is_refused
       kind: unit
       state: green
-      checked_rev: 72bbcf9
+      checked_rev: 981eec4faea4
   approval:
     by: Claude
     at: 2026-11-16T18:34:25.480841207Z
@@ -337,4 +337,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:15:32.527469757Z
-updated_at: 2026-11-17T02:39:26.982587771Z
+updated_at: 2026-11-17T03:02:30.098670378Z

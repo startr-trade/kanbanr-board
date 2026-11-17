@@ -148,7 +148,8 @@ definition:
     tests:
     - name: web::check_live_dot_says_live_or_reconnecting
       kind: unit
-      state: planned
+      state: green
+      checked_rev: d0c1e47
   approval:
     by: Claude
     at: 2026-11-16T18:33:13.089818Z
@@ -240,4 +241,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.396205337Z
-updated_at: 2026-11-17T02:08:31.370014997Z
+updated_at: 2026-11-17T02:08:31.79409666Z

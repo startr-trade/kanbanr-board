@@ -170,7 +170,8 @@ A test file is told by a built-in rule with no configuration: a folder component
 of `tests`, `test`, `__tests__`, `spec`, `specs`, `testdata`, `fixtures` or `e2e`, or a file name
 matching `*_test.*`, `*.test.*`, `*.spec.*`, `*_spec.*`, `test_*.py` or `conftest.py`. Components are
 matched whole, never as substrings, so `latest.rs` and `contest/` are shipped; so are the monitor's
-`web/scripts/check-*.mjs`. Every failure to read the history lapses the sign-off, the safe direction.
+`web/scripts/check-*.mjs`. Once a tip has moved, a failure to read what changed lapses the sign-off,
+the safe direction; branches that cannot be read at all leave it standing (below).
 Then, once lapsed:
 
 - `next_gates` asks for `docs-folded` again with the gap "sign-off 'docs-folded' lapsed", and the

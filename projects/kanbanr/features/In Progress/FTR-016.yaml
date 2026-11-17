@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: api/crates/kanbanr-core/src/katalogr/mod.rs, katalogr/query.rs, fixtures/contract/query-block-v1.md, fixtures/contract/views-v1.json (copied from katalogr's int/contract line, byte for byte), lib.rs (pub mod katalogr)…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T07:09:31.911475055Z
   - key: T2
     text: "T2: dispatch.rs (PUT …/docs/content and the doc.write op of batch.rs: a with_query_block_warnings(body, &problems) beside with_diagram_warnings, adding query_block_warnings), doctor.rs (\"Query blocks\" section), kanbanr-cl…"
     state: NotStarted
@@ -343,4 +344,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243604913Z
-updated_at: 2026-11-17T07:07:31.755343414Z
+updated_at: 2026-11-17T07:09:31.911475055Z

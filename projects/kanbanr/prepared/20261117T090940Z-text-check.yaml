@@ -1,0 +1,23 @@
+id: 20261117T090940Z-text-check
+kind: text-check
+subject:
+  item: DEF-079
+  target: item:FTR-030
+fields:
+  outcome: confirmed
+  why: "FTR-030 says probes call /healthz with Host: localhost and records the image's HEALTHCHECK defect that DEF-079 fixes; the merged Dockerfile sends Host: localhost, so its requirement and Design hold"
+  covers:
+    text_changed_at: 2026-11-17T12:41:16+05:30
+    commits:
+    - 483743bc9a9b42f4fd685ba935d176fde6d01b4e
+    - 0493fe72ea9d9cb3f1bbfdd2096abccc25fcc1ac
+    edits: []
+sources:
+- label: Host a read-only monitor on Kubernetes, kept current from the board's git remote
+  url: item:FTR-030
+- label: DEF-079 change
+  url: commit:0493fe72ea9d9cb3f1bbfdd2096abccc25fcc1ac
+by: Claude
+origin: conversation
+at: 2026-11-17T09:09:40.426565993Z
+rev: 0493fe72ea9d9cb3f1bbfdd2096abccc25fcc1ac

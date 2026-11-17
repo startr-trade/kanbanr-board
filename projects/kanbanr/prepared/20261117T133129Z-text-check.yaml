@@ -1,0 +1,26 @@
+id: 20261117T133129Z-text-check
+kind: text-check
+subject:
+  item: DEF-104
+  target: doc:design/components/monitor.md
+fields:
+  outcome: confirmed
+  why: Compared its Needs-you-in-delegated-mode section (holder rule, NextStage.delegated, ReviewRow.held_by, Attention.delegated, the 72-hour ENDING_SOON_HOURS and the kanbanr-needs-you-seen key) with decisions.rs, readiness.rs, reviewgroups.rs, attention.rs and needsYouState.ts as merged
+  covers:
+    text_changed_at: 2026-11-17T18:53:16+05:30
+    text_hash: 4fdb193b0ddd6933
+    commits:
+    - 7cc0a91bff708ed1079f7f8b248af367e4a9bd8f
+    - 7bff2be850c443d3c91abda4cbfc6610095e466c
+    - 421cf4e5ad11086047b33e85524fa976f7c8eb1b
+    edits:
+    - 59c431aae37cc2b73701b42cf839c78923268d26
+sources:
+- label: The monitor
+  url: doc:design/components/monitor.md
+- label: DEF-104 change
+  url: commit:421cf4e5ad11086047b33e85524fa976f7c8eb1b
+by: Claude
+origin: conversation
+at: 2026-11-17T13:31:29.446145595Z
+rev: 421cf4e5ad11086047b33e85524fa976f7c8eb1b

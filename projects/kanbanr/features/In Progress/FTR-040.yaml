@@ -192,7 +192,8 @@ definition:
     tests:
     - name: several_boards::a_global_read_answers_the_first_board_unless_one_is_named
       kind: integration
-      state: planned
+      state: green
+      checked_rev: eb5abe0
   approval:
     by: Claude
     at: 2026-11-16T18:33:58.212575662Z
@@ -321,4 +322,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:53:06.779654382Z
-updated_at: 2026-11-17T02:31:01.583501481Z
+updated_at: 2026-11-17T02:31:02.001732891Z

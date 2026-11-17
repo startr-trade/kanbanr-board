@@ -84,7 +84,7 @@ definition:
     - name: docsbuilt::tests::another_items_commit_through_a_catch_up_merge_does_not_count
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: e299ee9fa5f28fa6c956209d2363db6fad17e18d
   - id: R-4
     kind: functional
     text: WHEN a listed repository path is not in the item's line or on its branches and the line's history renamed it, THE SYSTEM SHALL judge and name the doc by its path today, saying the name it was listed under
@@ -215,4 +215,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T08:28:45.281157488Z
-updated_at: 2026-11-17T10:28:56.836178817Z
+updated_at: 2026-11-17T10:28:57.461399648Z

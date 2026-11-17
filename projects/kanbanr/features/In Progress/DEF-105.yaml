@@ -100,7 +100,8 @@ definition:
       checked_rev: 981eec4faea4
     - name: docsbuilt::tests::a_chain_of_renames_is_followed_to_the_path_today
       kind: unit
-      state: planned
+      state: green
+      checked_rev: e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b
   - id: R-5
     kind: functional
     text: WHEN a listed repository path is not a file in the code repository under any name, THE SYSTEM SHALL say so in its own words, not that it has not changed
@@ -219,4 +220,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T08:28:45.281157488Z
-updated_at: 2026-11-17T10:42:48.94948863Z
+updated_at: 2026-11-17T10:42:49.528421525Z

@@ -461,6 +461,66 @@ definition:
     note: spec wording corrected to as built, 17 Nov; no requirement changed
     status: In Progress
     origin: terminal
+  - id: design-review
+    by: Venkatraman B
+    at: 2026-11-17T14:23:34.494229769Z
+    rev: 9dfed9c834063af0
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 0a1f3efde2b37f06
+      "requirements/R-1/tests/review_groups::the_outline_answers_from_config_alone": 4e3a4ab282587aac
+      "requirements/R-1/tests/reviewgroups::tests::the_outline_names_every_group_the_config_can_have": c1b95cfabd8671ba
+      "requirements/R-1/tests/web::check_review_draws_groups_before_counts": d4f6f6430369bcda
+      "requirements/R-1/tests/web::check_review_tabs_merge_outline_and_counts": 9e2f42f91feddf9a
+      "requirements/R-1/tests/web::check_tabs_draw_a_pending_count": 0c64a92085956fa7
+      requirements/R-10: b5574b70a5552457
+      "requirements/R-10/tests/reviewgroups::perf::the_outline_answers_cold_within_budget": 749d9cbbd01d49d9
+      "requirements/R-10/tests/web::check_review_draws_groups_before_counts": d4f6f6430369bcda
+      requirements/R-11: edad6e8a1bcc3e97
+      "requirements/R-11/tests/manual: the person opens the Review page cold and judges that the decision groups appear at once and the counts fill in afterwards, without the page going blank": f81ce46610267383
+      requirements/R-2: ddb9a4626cfc2795
+      "requirements/R-2/tests/web::check_data_cache_records_when_a_read_started": e281270bf38dfcf0
+      "requirements/R-2/tests/web::check_still_working_shows_elapsed_seconds": 7b9c6afe003a2d12
+      requirements/R-3: 9519988da1795e45
+      "requirements/R-3/tests/web::check_data_cache_never_starts_a_second_read_of_a_url_in_flight": fbd17993f4c10ca1
+      "requirements/R-3/tests/web::check_review_page_reads_only_through_the_cache": e0931165126d6664
+      requirements/R-4: 5920a7a714a965d6
+      "requirements/R-4/tests/coderepo::tests::fingerprint_is_stable_while_nothing_changes": 86ce846295afaafc
+      "requirements/R-4/tests/coderepo::tests::fingerprint_moves_with_a_commit_a_ref_or_an_uncommitted_edit": 3762273c3e79c9aa
+      "requirements/R-4/tests/memo::tests::a_code_read_is_kept_while_the_code_repository_is_unchanged": 1119a2d80edcf6d2
+      "requirements/R-4/tests/memo::tests::a_read_slower_than_the_recheck_is_served_from_the_memo_next_time": 4cdcfed76fdc0f04
+      "requirements/R-4/tests/memo::tests::an_uncommitted_code_edit_changes_the_stamp_at_the_next_recheck": 53997af457c4e748
+      requirements/R-5: 96490f2f380e091e
+      "requirements/R-5/tests/git::tests::a_new_head_walks_again": 055fa1d7d2ec69af
+      "requirements/R-5/tests/git::tests::one_revision_walks_history_once_for_every_path_asked": 6d81ee08724a1e23
+      "requirements/R-5/tests/review::tests::the_queue_walks_board_history_once_for_every_docs_folded_item": e2ded510ba96c0e5
+      "requirements/R-5/tests/reviewgroups::tests::a_board_or_code_change_computes_it_again": 5740e8b3abfcea45
+      "requirements/R-5/tests/reviewgroups::tests::one_revision_computes_the_queue_once": b34a62ddc88cb433
+      requirements/R-6: 39af36e8a6ed722b
+      "requirements/R-6/tests/decisions::tests::grant_provenance_from_shared_history_matches_file_history": 1013465d4c2dc8ad
+      "requirements/R-6/tests/docdrift::tests::one_code_log_attributes_changes_as_per_item_logs": 95f196096a32162b
+      "requirements/R-6/tests/docdrift::tests::shared_context_gives_the_flags_of_flags_for_item": b1b0faa7b53e908b
+      "requirements/R-6/tests/git::tests::path_history_last_change_matches_git_log_one": 7c570d73fd6ec081
+      "requirements/R-6/tests/git::tests::path_history_versions_follow_renames_as_git_log_follow": 2e488fb8f76a1385
+      "requirements/R-6/tests/manual::tests::is_manual_test_in_agrees_with_dispatch_is_manual_test": 8b5efa4d77bef0c7
+      "requirements/R-6/tests/reviewgroups::tests::summary_slices_and_queue_match_the_unshared_answers": e7ca09e5990848b3
+      requirements/R-7: eb723491ee90f064
+      "requirements/R-7/tests/prepared::tests::judging_every_record_loads_the_board_once": b2477aa091e01110
+      requirements/R-8: 9cad5bbd96067901
+      "requirements/R-8/tests/reviewgroups::perf::the_summary_answers_cold_within_budget": d8697f62964875c7
+      requirements/R-9: 53bf55044d97be44
+      "requirements/R-9/tests/review_groups::the_summary_and_a_group_slice_meet_their_budgets": 91cbd7df21ba52af
+      statement: bfade178922265c3
+      zachman/how: dd62da095b81825d
+      zachman/what: 0fdcb1b3801a8eb0
+      zachman/when: f5bf7dac2603ceb1
+      zachman/where: 457098cd38990671
+      zachman/who: 37ce48dad93ce168
+      zachman/why: 1e698e71fb47f931
+    spec_rev: 9baf2a9310655e47
+    status: In Progress
+    origin: terminal
   affects_docs:
   - design/data-flow.md
   - design/components/monitor.md
@@ -469,4 +529,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T09:14:10.91457062Z
-updated_at: 2026-11-17T14:19:53.206461247Z
+updated_at: 2026-11-17T14:23:34.496249381Z

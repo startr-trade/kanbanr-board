@@ -80,7 +80,7 @@ definition:
     - name: evidence::tests::a_vanished_result_lists_its_revision_and_a_likely_rename
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: 945fa33
   - id: R-3
     kind: functional
     text: WHEN a green result names no revision, a revision the repository does not have, or a revision at which its test was not defined, THE SYSTEM SHALL list it as misattributed with the reason, and SHALL count how many commits behind HEAD a known revision is
@@ -248,4 +248,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243177075Z
-updated_at: 2026-11-17T03:02:30.098847801Z
+updated_at: 2026-11-17T03:05:15.377307463Z

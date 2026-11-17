@@ -1,0 +1,23 @@
+id: 20261117T094219Z-text-check
+kind: text-check
+subject:
+  item: FTR-004
+  target: item:DEF-091
+fields:
+  outcome: confirmed
+  why: names a file, type or route FTR-004 changed (store.rs signoff_feature_pinned_as, doctor run_project, refs, position read_at/tree_at, --at, sprints, models) and what it states matches the merged picks.rs, repodocs.rs and the sign-off route; FTR-004's new fields are additive
+  covers:
+    text_changed_at: 2026-11-17T02:04:33+05:30
+    commits:
+    - be9ebc10ed5bf3387cab1ce89be5ef6a9d1205a8
+    - b796d845a6eec433e6569990bf98479cb9956cef
+    edits: []
+sources:
+- label: Once an item's branch is merged into the release, its docs read as not built and its docs-folded sign-off can no longer be given
+  url: item:DEF-091
+- label: FTR-004 change
+  url: commit:b796d845a6eec433e6569990bf98479cb9956cef
+by: Claude
+origin: conversation
+at: 2026-11-17T09:42:19.571439538Z
+rev: b796d845a6eec433e6569990bf98479cb9956cef

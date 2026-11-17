@@ -1,0 +1,22 @@
+id: 20261117T101419Z-text-check
+kind: text-check
+subject:
+  item: FTR-004
+  target: item:MNT-011
+fields:
+  outcome: confirmed
+  why: FTR-004 is named only as out of scope for its rows; unchanged
+  covers:
+    text_changed_at: 2026-11-17T12:41:16+05:30
+    commits:
+    - 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+    edits: []
+sources:
+- label: The judgement pass over the board's open manual tests
+  url: item:MNT-011
+- label: FTR-004 change
+  url: commit:3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+by: Claude
+origin: conversation
+at: 2026-11-17T10:14:19.317745448Z
+rev: 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52

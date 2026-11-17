@@ -117,7 +117,8 @@ definition:
     tests:
     - name: local_mode::plan_shows_running_ready_blocked_the_critical_path_and_the_forecast
       kind: integration
-      state: planned
+      state: green
+      checked_rev: f6621d31253e6e3338296e1b702f49575d61de8d
   - id: R-6
     kind: functional
     text: WHEN the Plan page's Current tab is shown, THE SYSTEM SHALL show a Flow panel with the running, ready and blocked tasks, the critical path, the widest parallelism and the forecast table, read through one route
@@ -310,4 +311,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.298515794Z
-updated_at: 2026-11-17T04:33:00.306983391Z
+updated_at: 2026-11-17T04:33:01.20428656Z

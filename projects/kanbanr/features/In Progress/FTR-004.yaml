@@ -21,7 +21,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: Picks. api/crates/kanbanr-core/src/picks.rs (new, pub mod picks in lib.rs): Pick, parse_pick, Source, Resolved, resolve, PickView, picks as specified; coderepo.rs: tag_commit, merge_commit_for. Uses FTR-003's posi…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T02:41:38.680920776Z
   - key: T2
     text: "T2: Repository doc reads. repodocs.rs (new): RepoDoc, read, read_bytes, RepoTree, tree, blob_id; coderepo.rs: read_blob_bytes (with read_blob as its wrapper), ls_tree_paths. Tests, written first: repodocs::tests::a_do…"
     state: NotStarted
@@ -332,4 +333,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243319086Z
-updated_at: 2026-11-16T20:33:35.365300927Z
+updated_at: 2026-11-17T02:41:38.680920776Z

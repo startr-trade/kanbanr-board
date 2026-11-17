@@ -1,0 +1,26 @@
+id: 20261117T133040Z-text-check
+kind: text-check
+subject:
+  item: FTR-058
+  target: item:FTR-043
+fields:
+  outcome: confirmed
+  why: FTR-043 (the Plan page) never mentions capture, durations or the timings folder; its only link to FTR-058 is build order after the same wave, which the plan note and FTR-058's T2-T6 fallback line agree with
+  covers:
+    text_changed_at: 2026-11-17T09:35:01+05:30
+    text_hash: 0984d05788f8ae7a
+    commits:
+    - 3baf817b50dca282f7549db6fe2f5d644c7b6164
+    - 0cc082c536f2bbfb9e05ae7a0e45a0c52a4cb318
+    - b46c751f504da6ced06724316635d844dc1ce82c
+    - 089c3c4dcce0093a80a46f59d3e8032729db3b9c
+    edits: []
+sources:
+- label: One Plan page joins the Gantt and the Schedule, with Current, Planned and Past tabs and today in focus
+  url: item:FTR-043
+- label: FTR-058 change
+  url: commit:089c3c4dcce0093a80a46f59d3e8032729db3b9c
+by: Claude
+origin: conversation
+at: 2026-11-17T13:30:40.903723503Z
+rev: 089c3c4dcce0093a80a46f59d3e8032729db3b9c

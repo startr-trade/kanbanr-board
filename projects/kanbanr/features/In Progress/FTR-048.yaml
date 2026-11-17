@@ -180,7 +180,8 @@ definition:
     tests:
     - name: web::check_overview_empty_states_ask_claude
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 2c17f56
   - id: R-11
     kind: nfr
     text: WHERE the monitor serves this board, THE SYSTEM SHALL answer the overview and attention reads in under 50 ms once warmed, and the Overview SHALL show Needs you and Now within 300 ms of opening
@@ -344,4 +345,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.127420259Z
-updated_at: 2026-11-17T06:56:24.241531864Z
+updated_at: 2026-11-17T06:56:25.280116063Z

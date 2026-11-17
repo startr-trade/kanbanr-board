@@ -1,0 +1,27 @@
+id: 20261117T135039Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:FTR-049
+fields:
+  outcome: confirmed
+  why: FTR-049's X14 line orders origin.rs as FTR-049 T2 then FTR-006, FTR-035 and asserts counts through Verdict::ALL.len(); FTR-006 T4 grew ALL by one the same way, and FTR-049 states no verdict count that AcceptSystemBaseline would break
+  covers:
+    text_changed_at: 2026-11-17T09:35:04+05:30
+    text_hash: 362aa7b15d0c0fde
+    commits:
+    - af095d62cfc2c3657c10c119798d8c0b4762d357
+    - c11e19ea42bfa40c4c328fc976244efbf48ac352
+    - c250d7210b113e2025063805114a8c5c99eeee8f
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits: []
+sources:
+- label: The person's planning decisions from the monitor pages, carried out by Claude
+  url: item:FTR-049
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-17T13:50:39.917004144Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

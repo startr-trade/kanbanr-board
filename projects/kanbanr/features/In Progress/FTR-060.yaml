@@ -122,7 +122,8 @@ definition:
       checked_rev: 517ea292bce53b94fc103ee8564a5805a238f1c8
     - name: agentscope::tests::a_task_scope_allows_only_its_own_task_state
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 517ea292bce53b94fc103ee8564a5805a238f1c8
     - name: agentscope::tests::a_task_scope_is_refused_while_its_task_waits_or_conflicts
       kind: unit
       state: green
@@ -316,4 +317,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:21.761566411Z
-updated_at: 2026-11-17T00:14:41.85478577Z
+updated_at: 2026-11-17T00:14:42.4016395Z

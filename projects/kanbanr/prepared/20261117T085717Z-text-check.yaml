@@ -1,0 +1,22 @@
+id: 20261117T085717Z-text-check
+kind: text-check
+subject:
+  item: DOC-011
+  target: item:FTR-039
+fields:
+  outcome: confirmed
+  why: names test_guides.py or a with-claude guide only for its own sentences; DOC-011 added the delegation sentence to the default, design-control, PDCA and scheduled guides and one guide test, which none of this text describes otherwise
+  covers:
+    text_changed_at: 2026-11-17T13:35:58+05:30
+    commits:
+    - 000750fb71768f5eda998731b804365fe06e7c25
+    edits: []
+sources:
+- label: "A manual check is only for a person's judgement: a rule kanbanr enforces, and one pass that clears the backlog"
+  url: item:FTR-039
+- label: DOC-011 change
+  url: commit:000750fb71768f5eda998731b804365fe06e7c25
+by: Claude
+origin: conversation
+at: 2026-11-17T08:57:17.194167468Z
+rev: 000750fb71768f5eda998731b804365fe06e7c25

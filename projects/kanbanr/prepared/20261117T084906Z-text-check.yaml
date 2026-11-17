@@ -1,0 +1,22 @@
+id: 20261117T084906Z-text-check
+kind: text-check
+subject:
+  item: DEF-088
+  target: item:FTR-041
+fields:
+  outcome: confirmed
+  why: names a file DEF-088 changed (releaseprep.rs, releases.rs, main.rs or local_mode.rs) but states nothing about the changelog section write's heading handling or copy removal; compared with the merged fill_section_counted/drop_later_copies
+  covers:
+    text_changed_at: 2026-11-17T12:10:22+05:30
+    commits:
+    - 686cf50db5321946ff902fe5e90323785bef676b
+    edits: []
+sources:
+- label: The Releases page groups releases into Current, Planned and Released tabs, each release an accordion with a table of its items
+  url: item:FTR-041
+- label: DEF-088 change
+  url: commit:686cf50db5321946ff902fe5e90323785bef676b
+by: Claude
+origin: conversation
+at: 2026-11-17T08:49:06.34543658Z
+rev: 686cf50db5321946ff902fe5e90323785bef676b

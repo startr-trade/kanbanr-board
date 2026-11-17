@@ -144,8 +144,8 @@ definition:
     tests:
     - name: agentscope::tests::a_tasks_undeclared_and_untouched_files_are_named
       kind: unit
-      state: red
-      checked_rev: 981eec4faea4
+      state: green
+      checked_rev: 45d1467fe6e3ff30f7cbf787c054e687d9681a6d
     - name: local_mode::scope_drift_names_a_tasks_footprint_drift
       kind: integration
       state: planned
@@ -325,4 +325,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:21.761566411Z
-updated_at: 2026-11-17T04:29:50.416771582Z
+updated_at: 2026-11-17T04:29:50.952102603Z

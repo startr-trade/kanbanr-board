@@ -1,0 +1,23 @@
+id: 20261117T133526Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: adr:ADR-0019
+fields:
+  outcome: corrected
+  correction: FTR-035
+  covers:
+    text_changed_at: 2026-11-15T18:52:09+05:30
+    text_hash: 1d508448182467cd
+    commits:
+    - 73628de691ce83c086ab94b3deb401e77049ccf9
+    edits: []
+sources:
+- label: Decisions are taken where the project chooses, and Claude decides only under a delegation a person granted
+  url: doc:decisions/0019-decisions-are-taken-where-the-project-ch.md
+- label: FTR-035 change
+  url: commit:73628de691ce83c086ab94b3deb401e77049ccf9
+by: Claude
+origin: conversation
+at: 2026-11-17T13:35:26.468807212Z
+rev: 73628de691ce83c086ab94b3deb401e77049ccf9

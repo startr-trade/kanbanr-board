@@ -114,6 +114,31 @@ also fills the version's changelog section:
 - **On the monitor.** The Releases page shows the section read-only beside the notes, or says there is
   none. Claude rewrites it when asked.
 
+**A patch's draft notes** ([DEF-078](/p/kanbanr/feature/DEF-078)). A patch's notes list only its own
+items, under "## What this patch adds", after one line that names and links its parent: "Patch of
+v0.6.0. Everything in [v0.6.0](v0.6.0.md) is included; this patch adds:" (no link when the parent's
+notes path is unknown). The link is `releaseprep::relative_link` from the notes file to the parent's
+recorded `notes_path` (or the template expanded for the parent; for the board doc, the parent's
+`notes_doc`). The parent's items are never listed.
+
+- **An untouched draft is drafted again.** `releases::draft_codes` reads the codes of a draft and
+  rebuilds it with `notes` at its own `_Released …._` date; only an exact match is an untouched
+  draft, so any hand edit, or a later edit of an item's statement or requirements, reads as notes
+  written by hand, which are never rewritten. A draft is stale when its codes differ from what
+  `cut_preview` says would ship.
+- **On merge.** `gitmodel::move_item`, after `send_back`, calls `releases::redraft_notes` for a real
+  merge into the release: one commit onto the release branch without a checkout ("Release {V}: draft
+  notes again", "Drafted from {codes} after {code} merged."), refused when the branch is checked out
+  in a worktree. `Moved.notes_redrafted` carries the path and the move prints "draft notes on
+  {branch} drafted again ({path})"; a failure leaves the move and the merge in place and says to
+  prepare the release again.
+- **On prepare.** `work_prepare` replaces a stale untouched draft ("draft notes again"); a current
+  draft or hand-written notes are kept.
+- **In the plan.** A forward promotion into the stage that moves main, or the cut, warns when the
+  draft is stale: "the draft notes on {branch} name …, but … would ship (missing: …; no longer
+  shipping: …): they are drafted again when an item merges, or when the release is prepared again".
+  The plan only reads ([ADR-0005](/p/kanbanr/docs/file/decisions/0005-reading-a-board-never-rewrites-it.md)).
+
 **Preparing again ([DEF-057](/p/kanbanr/feature/DEF-057)).** The plan a candidate release gets back also carries `again` when `release-prepare`'s configuration changed after the release entered candidate and a prepare step would write a file again (the same rule core already used for `Direction::Again`): the Releases page then offers **Promote to candidate again** under the primary button, and `kanbanr release promote <V> --plan` prints `again: <steps>`. A step that is a no-op is not offered, so the second button appears only when there is something to rewrite.
 
 ## When the docs-folded sign-off is offered

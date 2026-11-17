@@ -106,7 +106,8 @@ definition:
     tests:
     - name: web::check_manual_checks_say_what_they_are_for
       kind: unit
-      state: red
+      state: green
+      checked_rev: d4b8454
   - id: R-2
     kind: functional
     text: WHILE the Manual checks group holds checks of a release being cut, THE SYSTEM SHALL show that release's checks first and alone open, and the rest collapsed in the sections Shipped without a judgement, Later releases and Not planned, each naming its items and checks, a check not due yet staying in Not due yet
@@ -265,4 +266,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T16:00:14.37660951Z
-updated_at: 2026-11-17T17:55:35.775677167Z
+updated_at: 2026-11-17T17:55:40.549257471Z

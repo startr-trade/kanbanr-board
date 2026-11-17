@@ -48,7 +48,7 @@ definition:
   requirements:
   - id: R-1
     kind: functional
-    text: THE monitor SHALL group a project's pages into the areas Overview, Work, Plan, Evidence, Architecture and Records, list every project page in exactly one area, and show an area only when it has a page this project uses
+    text: THE SYSTEM SHALL group a project's monitor pages into the areas Overview, Work, Plan, Evidence, Architecture and Records, list every project page in exactly one area, and show an area only when it has a page this project uses
     tests:
     - name: web::check_nav_lists_every_page_route_once
       kind: unit
@@ -60,7 +60,7 @@ definition:
       checked_rev: ae594c6
   - id: R-2
     kind: functional
-    text: WHEN a project page is shown, THE monitor SHALL mark its area and its entry as current, including on an item, milestone, status or document page reached from that entry
+    text: WHEN a project page is shown, THE SYSTEM SHALL mark, in the monitor, its area and its entry as current, including on an item, milestone, status or document page reached from that entry
     tests:
     - name: web::check_nav_marks_the_active_area
       kind: unit
@@ -68,7 +68,7 @@ definition:
       checked_rev: ae594c6
   - id: R-3
     kind: functional
-    text: WHEN an area's menu is opened by pointer or keyboard, THE monitor SHALL show its pages, close any other open menu, and close it again on Escape, on choosing a page or on a click outside, returning focus to the menu's button on Escape
+    text: WHEN an area's menu is opened by pointer or keyboard, THE SYSTEM SHALL show its pages, close any other open menu, and close it again on Escape, on choosing a page or on a click outside, returning focus to the menu's button on Escape
     tests:
     - name: web::check_nav_menus_open_one_at_a_time_and_close_on_escape
       kind: unit
@@ -80,29 +80,26 @@ definition:
       checked_rev: "4719737"
   - id: R-4
     kind: functional
-    text: WHILE the screen is 720 px wide or narrower, THE monitor SHALL collapse the areas behind one menu button, show where the person is beside it, keep the Needs-you slot and the theme toggle visible, and clip nothing in the top bar
+    text: WHILE the screen is 720 px wide or narrower, THE SYSTEM SHALL collapse the monitor's areas behind one menu button, show where the person is beside it, keep the Needs-you slot and the theme toggle visible, and clip nothing in the top bar
     tests:
     - name: web::check_nav_collapses_behind_one_button_at_the_narrow_breakpoint
       kind: unit
       state: green
       checked_rev: "4719737"
-    - name: "walkthrough: at 390 px every project page is reachable from the menu and nothing in the top bar is clipped"
-      kind: walkthrough
-      state: planned
   - id: R-5
     kind: functional
-    text: THE monitor SHALL keep each destination once in the shell, as the existing affordance rule requires
+    text: THE SYSTEM SHALL keep each destination once in the monitor's shell, as the existing affordance rule requires
     tests:
     - name: web::check_shell_links_are_not_duplicated
       kind: unit
       state: green
       checked_rev: ae594c6
-    - name: "manual: the six areas and their pages are where the person expects to find them"
+    - name: "manual: the six areas and their pages are where the person expects to find them, and at 390 px wide in a browser's device toolbar the person judges that the nav areas fold behind one ≡ menu control, the Needs-you badge and the theme toggle stay outside it, and nothing scrolls sideways"
       kind: manual
       state: planned
   - id: R-6
     kind: nfr
-    text: WHILE the screen is wider than 720 px, THE monitor SHALL show each area that has several pages as one menu button opening a list of its pages, on a single-line top bar, because the person chose menus over two rows or a left sidebar to keep the bar one line at 1,280 px (decided 16 Nov 2026; a sidebar is revisited with the v0.9.0 views)
+    text: WHILE the screen is wider than 720 px, THE SYSTEM SHALL show each monitor area that has several pages as one menu button opening a list of its pages, on a single-line top bar, because the person chose menus over two rows or a left sidebar to keep the bar one line at 1,280 px (decided 16 Nov 2026; a sidebar is revisited with the v0.9.0 views)
     iso25010:
     - Interaction capability
     scenario:
@@ -117,7 +114,7 @@ definition:
       checked_rev: "4719737"
   - id: R-7
     kind: functional
-    text: THE monitor SHALL list Review in the Work area as its second entry, after Board
+    text: THE SYSTEM SHALL list Review in the monitor's Work area as its second entry, after Board
     tests:
     - name: web::check_nav_puts_review_second_under_work
       kind: unit
@@ -125,7 +122,7 @@ definition:
       checked_rev: ae594c6
   - id: R-8
     kind: functional
-    text: WHERE an area has only one page, THE monitor SHALL render it as a plain link to that page labelled with the area's name, not as a menu
+    text: WHERE an area has only one page, THE SYSTEM SHALL render it in the monitor as a plain link to that page labelled with the area's name, not as a menu
     tests:
     - name: web::check_nav_renders_a_one_page_area_as_a_link_named_for_the_area
       kind: unit
@@ -220,4 +217,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.758615243Z
-updated_at: 2026-11-17T01:51:59.111889132Z
+updated_at: 2026-11-17T13:02:22.731692926Z

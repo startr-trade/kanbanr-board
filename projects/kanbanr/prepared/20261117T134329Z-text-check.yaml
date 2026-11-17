@@ -1,0 +1,24 @@
+id: 20261117T134329Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:MNT-001
+fields:
+  outcome: confirmed
+  why: MNT-001 states its docs paths as docs/guide and that MNT-002 renames docs/src on the first day, which landed; its board-tooling design does not touch the layout.
+  covers:
+    text_changed_at: 2026-11-17T08:09:09+05:30
+    text_hash: 5d1b1c0bc35e98b4
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    edits: []
+sources:
+- label: Reconcile kanbanr's evidence against its code
+  url: item:MNT-001
+- label: MNT-002 change
+  url: commit:89fc67cbb9feec4d43e159171f51a8913c22be02
+by: Claude
+origin: conversation
+at: 2026-11-17T13:43:29.031856833Z
+rev: 89fc67cbb9feec4d43e159171f51a8913c22be02

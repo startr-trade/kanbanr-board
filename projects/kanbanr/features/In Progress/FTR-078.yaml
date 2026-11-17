@@ -43,8 +43,8 @@ todo_lists:
     changed_at: 2026-11-17T08:51:26.146983465Z
   - key: T7
     text: "T7 The board's components — `web/src/pages/board/LaneHeader.tsx`, `LaneBar.tsx`, `LaneGroups.tsx`, `BoardCard.tsx`, `BoardRow.tsx`, `board.css` (new; tokens only; `.board-card`, `.board-row`, `.board-legend`, `.board-group-list { max-height: 70vh; overflow-y: auto }`, `.board-fact`, `.board-insight`), as in Data formats and Monitor, each over `boardModel.ts` and the kit (`AccordionRow`, `ProgressBar`, `StageStepper` with `words={CHECK_WORDS}`, `SeverityPill`, `Empty`, `LoadingState`); `web/scripts/check-ui-tokens.mjs`: also read `src/pages/board/board.css`. Tests (render, red first) in `check-board.mjs`: `web::check_board_groups_are_disclosure_buttons` (R-5), `web::check_board_closed_group_shows_its_count_and_oldest` (R-5), `web::check_board_lane_bar_has_a_table_and_filters` (R-7), `web::check_board_card_draws_tasks_and_the_next_stage_checks` (R-10), `web::check_board_cards_say_it_in_words` (R-11), `web::check_board_card_fact_follows_the_priority_order` (R-12, render half), `web::check_board_quiet_groups_draw_one_line_rows` (R-14), `web::check_board_is_keyboard_and_screen_reader_friendly` (R-20); rerun `web::check_ui_uses_tokens_only`, `web::check_contrast_pairs`. Depends on T5, T6. [sonnet] 4 agent-hours."
-    state: InProgress
-    changed_at: 2026-11-17T09:26:52.304991107Z
+    state: Completed
+    changed_at: 2026-11-17T09:27:53.787362122Z
   - key: T8
     text: "T8 The Board page — `web/src/pages/BoardPage.tsx` (rewritten): the four reads plus the sprint report, `BoardView` (Public signatures) composing T7's components, the Order select, `useUrlState({ sort: \"close\" }, \"b\")`, `useOpenRows(\"open\" | \"shut\" | \"only\")`, the seen-time rule, the older-daemon notice and the readiness-failure line; `PAGE_SIZES`, `initialPageSize`, the pager and the `kanbanr-board-page-size` key removed; the `h2.col-title` markup, the Sprint `<select>` inside the `usesSprints` block, \"Other states\" and `ActivityPanel` kept as they are. `board.css` imported here. Tests (render, red first) in `check-board.mjs`: `web::check_board_every_item_is_in_exactly_one_group` (R-1, render half), `web::check_board_has_no_pager` (R-1), `web::check_board_state_lives_in_the_url` (R-6), `web::check_board_last_look_is_kept_in_this_browser` (R-13, source half), `web::check_board_offers_no_move` (R-16), `web::check_board_reads_an_older_daemon` (R-17), the render half of `web::check_board_renders_450_items_within_budget` (R-19); rerun `web::standalone_is_read_only`, `web::sprint_filter`, `check:agent-scopes`, `web::card_says_what_is_next`, `web::check_one_h1_per_page`, `web::check_cards_and_rows_have_headings`, `web::check_pages_never_fetch_the_whole_board`, then `npm run build`. Depends on T7 (and T3 for `check:api-types` green). [sonnet] 3 agent-hours."
     state: NotStarted
@@ -456,4 +456,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T09:27:53.313801629Z
+updated_at: 2026-11-17T09:27:53.787362122Z

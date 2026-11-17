@@ -1,0 +1,26 @@
+id: 20261117T133515Z-text-check
+kind: text-check
+subject:
+  item: DEF-106
+  target: item:FTR-076
+fields:
+  outcome: confirmed
+  why: FTR-076's Charter progress read is a plain core GET kept by the memo and listed in warm_routes; nothing in it depends on the old time-bucket stamp or the review queue that DEF-106 changed.
+  covers:
+    text_changed_at: 2026-11-17T12:28:51+05:30
+    text_hash: 72d37b5d89af04bf
+    commits:
+    - 299a91bc4dca02f103b8495bceb5f09538d6591d
+    - e257f552c19634a69a6fe7090e67cf504608905e
+    - 53026ea068f44c231ae5e3f89ca61ddd6585f539
+    - b531caf046121d48eed79c15b07b649cd6bb4249
+    edits: []
+sources:
+- label: "The Charter page is compact and visual: goals, non-goals and constraints as tables, the way travelled toward each goal, and lessons drawn as growth"
+  url: item:FTR-076
+- label: DEF-106 change
+  url: commit:b531caf046121d48eed79c15b07b649cd6bb4249
+by: Claude
+origin: conversation
+at: 2026-11-17T13:35:15.462255958Z
+rev: b531caf046121d48eed79c15b07b649cd6bb4249

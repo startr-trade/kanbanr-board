@@ -137,7 +137,8 @@ definition:
       checked_rev: ec8dc39
     - name: web::check_group_action_takes_only_the_rows_shown
       kind: unit
-      state: planned
+      state: green
+      checked_rev: db7c9ad
   - id: R-3
     kind: functional
     text: WHEN the person presses any group's button on a write-enabled monitor, a prepared batch included, THE SYSTEM SHALL ask first, naming the selected items, and on the second press SHALL record each selected item's own verdict at the revision the page showed, stamped with origin monitor, in one commit, answering for each item what was recorded or why it was not
@@ -484,4 +485,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T15:14:07.757743325Z
-updated_at: 2026-11-17T18:44:28.482379348Z
+updated_at: 2026-11-17T18:44:29.375950183Z

@@ -57,15 +57,15 @@ definition:
       checked_rev: 53f8b13
   approval:
     by: Venkatraman B
-    at: 2026-11-17T12:08:24.452771604Z
-    rev: fd698556caa353ec
+    at: 2026-11-17T13:18:27.835388639Z
+    rev: 1a7cf520ebc4b67d
     parts:
       goals/G-1: ca544db09b8002e6
       goals/G-5: ca61e5b09b8b8f8a
       requirements/R-1: f97f925124da1e76
-      "requirements/R-1/tests/cli::recorded_by_reads_the_named_signoff": 8f1f23f1cbf32bca
-      "requirements/R-1/tests/cli::signoff_by_the_person_prints_the_person_when_an_earlier_signoff_was_delegated": 9e39a260042a4f45
-      "requirements/R-1/tests/cli::signoff_under_a_delegation_still_prints_claude_under_it": b335d2e4f2601ded
+      "requirements/R-1/tests/local_mode::signoff_by_the_person_prints_the_person_when_an_earlier_signoff_was_delegated": 2c6828a1c22ba418
+      "requirements/R-1/tests/local_mode::signoff_under_a_delegation_still_prints_claude_under_it": 62460370c7215004
+      "requirements/R-1/tests/tests::recorded_by_reads_the_named_signoff": d6d8a2c7e189819b
       statement: 3d36b14a20c0762b
       zachman/how: 0464becc00a3eb63
       zachman/what: 0dfe86cb3ae8f98d
@@ -80,6 +80,12 @@ definition:
     verdict: approved
     rev: fd698556caa353ec
     status: Planned
+    origin: terminal
+  - at: 2026-11-17T13:18:27.835388639Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 1a7cf520ebc4b67d
+    status: In Progress
     origin: terminal
   signoffs:
   - id: design-review
@@ -109,4 +115,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T10:02:31.719764009Z
-updated_at: 2026-11-17T13:05:56.757440634Z
+updated_at: 2026-11-17T13:18:27.835388639Z

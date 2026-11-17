@@ -34,7 +34,8 @@ todo_lists:
     changed_at: 2026-11-17T09:09:14.745779792Z
   - key: T5
     text: "T5 The board model — `web/src/boardModel.ts` (new, pure): every function, type and constant of Public signatures and the Groups, Finished window, Ordering, Oldest, Flow line, Insight rules, Card fact, Checks stepper and Words rules of Data formats; imports `nextStageHint` (`cardText.ts`), `inSprintFilter`, `ALL`, `UNSCHEDULED` (`sprintFilter.ts`), `to` (`overviewLinks.ts`), `percentages`, `Step`, `Tone` (`ui`). Tests in `web/scripts/check-board.mjs` (new; pure cases, fixture builder `makeBoard(n)` for 450 items): `web::check_board_every_item_is_in_exactly_one_group` (R-1, model half), `web::check_board_start_lane_groups_follow_their_rules` (R-2), `web::check_board_waiting_on_you_agrees_with_the_card_hint` (R-2), `web::check_board_active_lane_groups_follow_their_rules` (R-3), `web::check_board_finished_lane_shows_the_current_window_only` (R-4), `web::check_board_flow_line_counts_the_last_seven_days` (R-8), `web::check_board_insight_is_one_line_chosen_by_rule` (R-9), `web::check_board_card_fact_follows_the_priority_order` (R-12, model half), `web::check_board_last_look_is_kept_in_this_browser` (R-13, model half), `web::check_board_groups_order_by_closeness_newest_or_priority` (R-15), the 20 ms half of `web::check_board_renders_450_items_within_budget` (R-19); `web/package.json` (HOT): `\"check:board\": \"node scripts/check-board.mjs\"`; `.github/workflows/ci.yml` (HOT): a step `npm run check:board` after `check:card-text`. Depends on T4. [sonnet] 3 agent-hours."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T09:13:50.625958249Z
   - key: T6
     text: "T6 Kit: the stepper takes its words — `web/src/ui/StageStepper.tsx`: the optional `words` prop (Public signatures). Test: `web::check_stepper_takes_its_words` (R-10) as a new case in `web/scripts/check-ui-charts.mjs`; rerun `web::check_stepper_marks_done_current_and_next`, `web::check_gallery_shows_every_exported_component`. Serialise with any other lane editing `web/src/ui/`. Depends on —. [haiku] 0.5 agent-hour."
     state: Completed
@@ -436,4 +437,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T09:09:14.745779792Z
+updated_at: 2026-11-17T09:13:50.625958249Z

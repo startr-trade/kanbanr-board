@@ -71,7 +71,7 @@ definition:
     - name: katalogr::query::tests::query_blocks_are_found_with_their_lines_and_not_inside_other_fences
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: f087a24
   - id: R-2
     kind: functional
     text: WHEN a markdown doc is written (doc add, batch doc.write) or `kanbanr doctor` runs, THE SYSTEM SHALL report each query block that does not parse with its doc, line and reason, and complete the write.
@@ -346,4 +346,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243604913Z
-updated_at: 2026-11-17T07:20:38.447186362Z
+updated_at: 2026-11-17T07:20:39.258674606Z

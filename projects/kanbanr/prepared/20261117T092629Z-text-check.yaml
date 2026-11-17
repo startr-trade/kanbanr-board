@@ -1,0 +1,25 @@
+id: 20261117T092629Z-text-check
+kind: text-check
+subject:
+  item: FTR-061
+  target: item:FTR-043
+fields:
+  outcome: confirmed
+  why: FTR-043's Plan page keeps its tabs and timeline; FTR-061 adds FlowPanel at the top of the Current tab, as merged in PlanPage.tsx
+  covers:
+    text_changed_at: 2026-11-17T12:31:02+05:30
+    commits:
+    - 507bf91f3113453b3841746d4cd01b0e0cce51a7
+    - dba04c3818b6c33ff210663bdbb259d7c270834f
+    - 045916919fe7b784e792e31223cec146564441ea
+    - 1ed6270d7c35ee1dc39af3d71c27d3942b8a0ce1
+    edits: []
+sources:
+- label: One Plan page joins the Gantt and the Schedule, with Current, Planned and Past tabs and today in focus
+  url: item:FTR-043
+- label: FTR-061 change
+  url: commit:1ed6270d7c35ee1dc39af3d71c27d3942b8a0ce1
+by: Claude
+origin: conversation
+at: 2026-11-17T09:26:29.093946939Z
+rev: 1ed6270d7c35ee1dc39af3d71c27d3942b8a0ce1

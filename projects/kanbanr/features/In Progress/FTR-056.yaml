@@ -261,8 +261,8 @@ definition:
       checked_rev: 804b082
   approval:
     by: Claude
-    at: 2026-11-16T18:34:20.831661097Z
-    rev: 7c705f37870c095b
+    at: 2026-11-17T13:03:41.257310443Z
+    rev: f3c33b65e687de29
     parts:
       goals/G-0: ca57efb09b834c03
       goals/G-1: ca544db09b8002e6
@@ -276,11 +276,20 @@ definition:
       requirements/R-11: 7e80a8145e2e0f40
       "requirements/R-11/tests/web::check_review_page_shows_a_recode_plan_to_confirm": 36532d8a6596bc5d
       requirements/R-2: ca4fc2c48b728f58
+      "requirements/R-2/tests/agentscope::tests::commit_verdict_accepts_an_earlier_code_of_the_scoped_item": f34e2311c8e30b5e
       "requirements/R-2/tests/aliases::tests::an_alias_resolves_to_the_item_that_carries_it": fb79b9367a9fb786
       "requirements/R-2/tests/docdrift::tests::item_changes_finds_commits_that_name_an_earlier_code": c73bd8082ade3b87
       "requirements/R-2/tests/local_mode::feature_show_answers_an_old_code_with_the_renamed_item": 86b21f783e4e7306
       "requirements/R-2/tests/local_mode::why_traces_a_commit_trailer_naming_an_old_code": 35b3d85ab38a99b6
       "requirements/R-2/tests/refs::tests::a_link_to_an_old_code_resolves_and_points_at_the_new_code": 4a20e8a3edef0caf
+      "requirements/R-2/tests/retro::tests::a_sprint_retro_finds_a_carried_item_under_its_earlier_code": b09987702c5882d6
+      "requirements/R-2/tests/reviewgroups::tests::a_manual_row_keyed_by_an_earlier_code_still_finds_its_evidence": b9c435ec7dfd1316
+      "requirements/R-2/tests/scm::tests::a_branch_under_an_earlier_code_names_the_item": e0de1bf79db92564
+      "requirements/R-2/tests/sprints::tests::an_earlier_code_still_finds_an_item_outside_the_running_sprint": bb0b13bca7bd71ec
+      "requirements/R-2/tests/sprints::tests::an_earlier_code_still_finds_the_item_a_sprint_carried_out": db40110e8e033f32
+      "requirements/R-2/tests/tests::an_earlier_code_in_the_scope_still_records_the_items_tests": 170c2222cc7abbf6
+      "requirements/R-2/tests/timings::tests::an_earlier_code_still_finds_the_run_rows_of_the_item": d314d80885655dbb
+      "requirements/R-2/tests/trace::tests::a_doc_naming_an_earlier_code_traces_to_the_item": 8d110de7bc7e233c
       requirements/R-3: 2450a4243026f85c
       "requirements/R-3/tests/web::check_feature_page_redirects_an_earlier_code": 53c5c6d3bcbb859d
       requirements/R-4: 66a6f9bffa127c2f
@@ -322,6 +331,13 @@ definition:
     verdict: approved
     rev: 7c705f37870c095b
     status: Planned
+    origin: delegated
+    delegation: DLG-001
+  - at: 2026-11-17T13:03:41.257310443Z
+    by: Claude
+    verdict: approved
+    rev: f3c33b65e687de29
+    status: In Progress
     origin: delegated
     delegation: DLG-001
   signoffs:
@@ -390,4 +406,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T14:22:10.573701353Z
-updated_at: 2026-11-17T13:03:21.942060685Z
+updated_at: 2026-11-17T13:03:41.257310443Z

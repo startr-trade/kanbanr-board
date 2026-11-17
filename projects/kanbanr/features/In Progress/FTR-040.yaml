@@ -147,7 +147,8 @@ definition:
       checked_rev: 981eec4faea4
     - name: several_boards::the_board_list_reports_a_later_conflict
       kind: integration
-      state: planned
+      state: green
+      checked_rev: eb5abe0
   - id: R-8
     kind: functional
     text: WHEN `GET /api/boards` is requested, THE SYSTEM SHALL answer every served board in list order with its name, its projects, its last commit and that commit's time, the kanbanr that last wrote it, and why its history cannot be read when it cannot, and no server path
@@ -318,4 +319,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:53:06.779654382Z
-updated_at: 2026-11-17T02:31:00.303066682Z
+updated_at: 2026-11-17T02:31:00.719035034Z

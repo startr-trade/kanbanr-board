@@ -80,7 +80,7 @@ definition:
     - name: releases::tests::an_existing_branch_that_differs_from_the_base_is_refused_with_how_it_differs
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: b13d834
   - id: R-4
     kind: functional
     text: WHEN kanbanr release undo steps back the stage that made a release's branch and that branch was adopted rather than made by kanbanr, THE SYSTEM SHALL keep the branch where it is and say that it was kept because it was adopted
@@ -160,4 +160,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T19:03:59.206619428Z
-updated_at: 2026-11-17T00:11:06.758202991Z
+updated_at: 2026-11-17T00:11:07.250287557Z

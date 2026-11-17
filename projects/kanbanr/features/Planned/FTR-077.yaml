@@ -14,5 +14,110 @@ labels: []
 depends_on:
 - MNT-014
 todo_lists: []
+definition:
+  statement: A derived, disposable read index that every read is answered from, for the person on the monitor and Claude on the CLI, so that screens render at once however long the board's history grows
+  goals:
+  - G-5
+  - G-1
+  - G-0
+  zachman:
+    what: a local index of the board's facts and history answers, keyed by commit; per-page answers kept for the current board revision
+    how: embedded key-value store (redb, as katalogr uses) outside the board's git; incremental from the last indexed commit; one writer, readers beside it; rebuilt whenever in doubt
+    where: kanbanr-core (index module), the CLI after each write, the monitor server on a new HEAD
+    when: built on first use, caught up on every new commit, rebuilt on schema change, rewritten history or corruption
+    who: the person reading the monitor; Claude reading the board
+    why: DEF-081's memo answers each GET once per revision, but a busy board commits every ~25 s (286 in two hours), so most reads start cold and walk the history again
+  requirements:
+  - id: R-1
+    kind: functional
+    text: THE SYSTEM SHALL keep the board's YAML, markdown and git history as the only source of truth, and never commit, share or read the index as truth
+    tests:
+    - name: index::tests::deleting_the_index_changes_no_answer
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN the board's HEAD moves past the commit the index records, THE SYSTEM SHALL index only the commits since that one
+    tests:
+    - name: index::tests::a_new_commit_is_indexed_incrementally
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: IF the index's schema differs, its recorded commit is not an ancestor of HEAD, the board has uncommitted changes, or the index cannot be read, THEN THE SYSTEM SHALL answer from the files and rebuild the index
+    tests:
+    - name: index::tests::a_reset_or_rebase_rebuilds
+      kind: unit
+      state: planned
+    - name: index::tests::a_corrupt_index_is_rebuilt_and_the_read_still_answers
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: IF the process stops during an index update, THEN THE SYSTEM SHALL open the index at its last complete update or rebuild it, and never serve a partial update
+    tests:
+    - name: index::tests::killed_mid_update_recovers
+      kind: integration
+      state: planned
+  - id: R-5
+    kind: functional
+    text: THE SYSTEM SHALL give from the index the same answer the files and git give, for every read it serves
+    tests:
+    - name: index::tests::index_answers_equal_file_answers_over_random_histories
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHILE the monitor server runs, THE SYSTEM SHALL answer reads beside the index's single writer, without waiting on it
+    tests:
+    - name: index::tests::readers_never_wait_on_the_writer
+      kind: integration
+      state: planned
+  - id: R-7
+    kind: nfr
+    text: WHERE the index is current, THE SYSTEM SHALL answer every monitor page's reads within a budget that does not grow with the number of commits
+    iso25010:
+    - Performance efficiency
+    scenario:
+      stimulus: each monitor page's API reads
+      environment: this board and a generated board of 50,000 commits; index current; just after a new commit
+      response: answered from the index
+      measure: "budgets set by benchmark at the design stage (proposed: 50 ms current, 200 ms just after a commit, CLI reads 150 ms), checked by index::perf::page_reads_flat_across_history_length"
+    tests:
+    - name: index::perf::page_reads_flat_across_history_length
+      kind: integration
+      state: planned
+  - id: R-8
+    kind: nfr
+    text: WHERE no index exists, THE SYSTEM SHALL build it in the background while reads are answered from the files
+    iso25010:
+    - Performance efficiency
+    - Reliability
+    scenario:
+      stimulus: first read on a board with no index
+      environment: this board (10,639 commits)
+      response: reads answered from the files; index ready afterwards
+      measure: full-build budget set by benchmark at the design stage, checked by index::perf::full_build_on_this_board
+    tests:
+    - name: index::perf::full_build_on_this_board
+      kind: integration
+      state: planned
+  - id: R-9
+    kind: nfr
+    text: "THE SYSTEM SHALL stay one binary installable with cargo alone: the index store is pure Rust, with no server and no system library"
+    iso25010:
+    - Portability
+    scenario:
+      stimulus: cargo install kanbanr
+      environment: Linux, macOS and Windows with only a Rust toolchain
+      response: one binary, the index built in
+      measure: no database library linked, checked by ci::the_release_binary_links_no_database_library
+    tests:
+    - name: ci::the_release_binary_links_no_database_library
+      kind: integration
+      state: planned
+  affects_docs:
+  - design/data-flow.md
+  - design/data-model.md
 created_at: 2026-11-17T06:59:52.792563343Z
-updated_at: 2026-11-17T07:00:01.198266641Z
+updated_at: 2026-11-17T07:00:29.343470845Z

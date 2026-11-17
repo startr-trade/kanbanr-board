@@ -149,8 +149,8 @@ definition:
     tests:
     - name: git::tests::path_history_last_change_matches_git_log_one
       kind: unit
-      state: red
-      checked_rev: 981eec4faea4
+      state: green
+      checked_rev: 86c3055
     - name: git::tests::path_history_versions_follow_renames_as_git_log_follow
       kind: unit
       state: planned
@@ -365,4 +365,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T09:14:10.91457062Z
-updated_at: 2026-11-17T10:33:13.774980762Z
+updated_at: 2026-11-17T10:33:23.669697378Z

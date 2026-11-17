@@ -213,8 +213,8 @@ definition:
       checked_rev: c69f7ea
   approval:
     by: Claude
-    at: 2026-11-16T18:33:41.640785819Z
-    rev: 148b8056bf843d4a
+    at: 2026-11-17T12:58:42.127652984Z
+    rev: 73fc8423a94b4254
     parts:
       goals/G-2: ca5e7fb09b88ac61
       goals/G-3: ca5b55b09b862f2c
@@ -224,8 +224,8 @@ definition:
       "requirements/R-1/tests/local_mode::baseline_init_turns_the_build_gate_on": c449bca0c4965ab2
       "requirements/R-1/tests/systembaseline::tests::init_lists_the_applying_system_rows_and_needs_a_catalog": 0e6c909fa174fef5
       requirements/R-10: 452eae45ab7e8ade
-      "requirements/R-10/tests/manual: the Review page's acceptance card tells the person what accepting the system baseline commits them to": dd331f26548d6362
-      "requirements/R-10/tests/walkthrough: a new project's first build waits until the system baseline is accepted on the Review page, then proceeds": 65736b83e3326110
+      "requirements/R-10/tests/manual: the Review page's acceptance card tells the person what accepting the system baseline commits them to, and the person judges that a new project's first build waits until that acceptance and then proceeds": f51686ec09591829
+      "requirements/R-10/tests/walkthrough::person::tests::every_monitor_write_path_has_a_row": 1afa6a1b9879745d
       "requirements/R-10/tests/web::system_baseline": 23d3414690f33a4e
       requirements/R-11: 3974a1a545940c8c
       "requirements/R-11/tests/design::tests::the_skill_names_the_setup_order_and_each_kinds_skeleton": a1535aa55fc4d8a7
@@ -278,6 +278,13 @@ definition:
     verdict: approved
     rev: 148b8056bf843d4a
     status: Planned
+    origin: delegated
+    delegation: DLG-001
+  - at: 2026-11-17T12:58:42.127652984Z
+    by: Claude
+    verdict: approved
+    rev: 73fc8423a94b4254
+    status: In Progress
     origin: delegated
     delegation: DLG-001
   signoffs:
@@ -348,4 +355,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243367992Z
-updated_at: 2026-11-17T12:58:13.236184969Z
+updated_at: 2026-11-17T12:58:42.127652984Z

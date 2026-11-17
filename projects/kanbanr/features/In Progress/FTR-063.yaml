@@ -43,7 +43,8 @@ todo_lists:
     changed_at: 2026-11-17T02:07:05.994829556Z
   - key: T7
     text: "T7: api/crates/kanbanr-cli/src/walkthrough/person.rs: Page::press also clicks a checkbox, or the label of one, whose accessible name matches the press's button text (so a step can press 'Select all'); a press that matches both a button and a checkbox takes the button. Test walkthrough::person::tests::a_press_ticks_a_checkbox_by_its_name (R-3): on the fixture's review page a press on 'Select all' ticks it and the group button reads 'Approve N'. Coordinator decision for FTR-038 T8. Depends on T3."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T05:05:57.453245306Z
   created_at: 2026-11-16T18:47:51.685258058Z
 definition:
   statement: A press step that names several presses made in turn on one rendered page, for the walkthroughs that drive the monitor's ask-first buttons, so that a run can press a button that asks first and then its confirmation or Cancel, and the checks of DEF-034, FTR-038 and FTR-049 can be recorded by a run
@@ -212,4 +213,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:35:13.414617925Z
-updated_at: 2026-11-17T03:08:55.374938177Z
+updated_at: 2026-11-17T05:05:57.453245306Z

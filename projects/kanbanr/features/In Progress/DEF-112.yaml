@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1 Say the state once — `web/src/pages/review/ReviewRow.tsx`: exported pure `rowWhat(row: ReviewRow): string` (\"\" when `row.pills` holds a string equal to `row.what`, else `row.what`); the `review-row-what` span is drawn only when `rowWhat(row)` is not empty; the pills are drawn exactly as now. `web/scripts/check-review-groups.mjs`: `web::check_review_a_row_names_its_state_once` (R-1, R-2), red first, and its line in the header comment; rerun `web::check_review_tests_only_rows_show_the_pill` unchanged (R-2), then `npm run check:review-groups`, `check:review-batch`, `check:review-blocked`, `check:ui` and `tsc`. No core change: `reviewgroups::tests::waiting_decisions_are_grouped_by_the_decision_they_need` (R-2) must pass untouched. Depends on —. [haiku] 1 agent-hour."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T17:17:39.670659559Z
   - key: T2
     text: T2 Changelog — `CHANGELOG.md` (HOT) Fixed line (DEF-112). Depends on T1. [haiku] 0.25 agent-hour.
     state: NotStarted
@@ -111,4 +112,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T15:33:21.550693206Z
-updated_at: 2026-11-17T17:16:54.888145173Z
+updated_at: 2026-11-17T17:17:39.670659559Z

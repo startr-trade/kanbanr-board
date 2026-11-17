@@ -23,8 +23,7 @@ decided_origin: monitor
 
 Rests on the charter's non-goals ([charter](/p/kanbanr/charter): no horizontal scaling) and
 [ADR-0005](/p/kanbanr/docs/file/decisions/0005-reading-a-board-never-rewrites-it.md). Built in
-[FTR-062](/p/kanbanr/feature/FTR-062). Proposed; `kanbanr adr new` assigns the number when it is
-recorded.
+[FTR-062](/p/kanbanr/feature/FTR-062).
 
 ## Context
 

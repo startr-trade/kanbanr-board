@@ -49,9 +49,7 @@ pub struct Promoted { /* FEAT-183 fields */, pub forward_merge: Vec<CommitLine> 
 - **Scope.** The parent's `shipped` items count as **included**. The patch's own planned items,
   usually defects, are **added**. `report_all` exposes `included` (the parent's shipped list) for a
   patch.
-- **Notes.** A patch's notes start with "Patch of <PARENT>", then "## What this patch adds" (its
-  shipped items), then "## Included from <PARENT>" (the parent's list), then carried-over as
-  usual.
+- **Notes.** A patch's notes start with one line, "Patch of <PARENT>. Everything in [<PARENT>](link) is included; this patch adds:", then "## What this patch adds" (its shipped items), then carried-over as usual. The parent's items are never listed (DEF-078).
 - **Production for a patch.** After FEAT-183's tag and merge into main, the result lists
   `forward_merge = log_between(integration_branch, branch)`: the patch's commits not on the
   integration branch. The CLI prints it, as "Merge these forward into <integration>: …", and the

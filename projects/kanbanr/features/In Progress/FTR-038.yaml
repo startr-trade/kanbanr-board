@@ -142,7 +142,8 @@ definition:
     tests:
     - name: web::check_review_url_names_the_group_and_open_rows
       kind: unit
-      state: planned
+      state: green
+      checked_rev: db171d7
   - id: R-7
     kind: functional
     text: WHEN a row is opened, THE SYSTEM SHALL read that row's evidence alone (the definition's changes since the last decision, the spec's diff since sign-off, the texts settled, the prepared fields and sources, the diagram check) and show it inside the row, never on another page
@@ -315,4 +316,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T15:14:07.757743325Z
-updated_at: 2026-11-17T01:53:53.911880751Z
+updated_at: 2026-11-17T01:53:54.366932883Z

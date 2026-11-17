@@ -1,0 +1,25 @@
+id: 20261117T090014Z-text-check
+kind: text-check
+subject:
+  item: DEF-095
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: names a file DEF-095 changed (prepared.rs, releasegates.rs, dispatch.rs, main.rs, ReleasesPage.tsx or types.ts) but states nothing about a gate result's release, required_by, its staleness or the unrequired-gate warning; compared with the merged code
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    commits:
+    - 8788b2d86f1131b137f5d491771fda8d8cf6631c
+    - 1cc231dd2eb1ee3b5a88fe5a72a69e282c95861a
+    - da8ee12f950f2c42e4786f88d58cb5ba801d025c
+    - a8e6acc76dd832f620b239e5ac7913c5848572e3
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: DEF-095 change
+  url: commit:a8e6acc76dd832f620b239e5ac7913c5848572e3
+by: Claude
+origin: conversation
+at: 2026-11-17T09:00:14.755659671Z
+rev: a8e6acc76dd832f620b239e5ac7913c5848572e3

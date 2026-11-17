@@ -81,10 +81,12 @@ definition:
     tests:
     - name: dispatch::tests::a_doc_write_reports_bad_query_blocks_and_still_writes
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
     - name: doctor::tests::doctor_lists_bad_query_blocks
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
   - id: R-3
     kind: functional
     text: WHEN the monitor opens a doc holding query blocks, THE SYSTEM SHALL ask the katalogr API for each block at the current position, through the daemon, and return per block the Mermaid, the positions it reflects, whether it is exact and its view ID when exact.
@@ -363,4 +365,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243604913Z
-updated_at: 2026-11-17T08:26:42.092775564Z
+updated_at: 2026-11-17T08:34:56.751143464Z

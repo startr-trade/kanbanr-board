@@ -1,0 +1,25 @@
+id: 20261117T134141Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:FTR-006
+fields:
+  outcome: confirmed
+  why: FTR-006 writes its docs paths in the layout after MNT-002's rename, which landed first as it says; no other statement in it concerns the docs layout.
+  covers:
+    text_changed_at: 2026-11-17T02:12:50+05:30
+    text_hash: cf63aeed1bab337f
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    edits: []
+sources:
+- label: A system design baseline, and design at several levels
+  url: item:FTR-006
+- label: MNT-002 change
+  url: commit:3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+by: Claude
+origin: conversation
+at: 2026-11-17T13:41:41.426346346Z
+rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef

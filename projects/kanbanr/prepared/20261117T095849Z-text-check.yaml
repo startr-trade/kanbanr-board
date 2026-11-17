@@ -1,0 +1,25 @@
+id: 20261117T095849Z-text-check
+kind: text-check
+subject:
+  item: FTR-048
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: the kit it names (tiles, stepper, tabs, accordion, table, progress) is used by the Overview unchanged
+  covers:
+    text_changed_at: 2026-11-17T07:00:03+05:30
+    commits:
+    - 152898faf5941cedc9cc930719f5453579a4e360
+    - 36b3326431e5dc4c35caa36d89817d06281aca48
+    - 972be08d39df7ca2199c3fd2de02a79869b143d4
+    - 2c17f56227dadc9514f7ae4082d64b615b51f6d5
+    edits: []
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: FTR-048 change
+  url: commit:2c17f56227dadc9514f7ae4082d64b615b51f6d5
+by: Claude
+origin: conversation
+at: 2026-11-17T09:58:49.241791064Z
+rev: 2c17f56227dadc9514f7ae4082d64b615b51f6d5

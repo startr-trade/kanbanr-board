@@ -114,7 +114,8 @@ definition:
       state: red
     - name: reviewgroups::tests::the_manual_slice_names_the_shipped_releases
       kind: unit
-      state: red
+      state: green
+      checked_rev: 981eec4faea4
     - name: "manual: the person opens Manual checks on the kanbanr board, reads the line on top and the sections, retires the checks left on shipped releases with one reason, and judges that the group's purpose and what to judge first are plain, and that nothing retired reads as passed"
       kind: manual
       state: planned
@@ -261,4 +262,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T16:00:14.37660951Z
-updated_at: 2026-11-17T17:36:10.921182928Z
+updated_at: 2026-11-17T17:40:04.710206928Z

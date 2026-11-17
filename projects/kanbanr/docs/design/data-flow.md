@@ -148,10 +148,30 @@ The `docs_updated` gate still reads `affects_docs` only, so no move that passed 
 the links. Only the offer reads them. The rules are in
 [Process as configuration](/p/kanbanr/docs/file/design/process-as-configuration.md).
 
-**It lapses when the branch moves on.** A `docs-folded` sign-off given with the code repository
-records `branch_heads`, the full tip of each of the item's branches (`docsbuilt::branch_heads`). A
-later reading compares tips, never commit times (`docsbuilt::moved_on`): a branch whose tip differs,
-or that is new, lapses it. Then:
+**It lapses when the branch moves on with shipped work.** A `docs-folded` sign-off given with the
+code repository records `branch_heads`, the full tip of each of the item's branches
+(`docsbuilt::branch_heads`). A later reading compares tips, never commit times
+(`docsbuilt::moved_on`). A branch whose tip differs is judged by what changed since the recorded tip
+([DEF-072](/p/kanbanr/feature/DEF-072)):
+
+- a branch that is new since the sign-off, or a reading without the code repository, lapses it;
+- a branch whose recorded tip is not an ancestor of its tip lapses it as "{b} was rewritten after
+  sign-off 'docs-folded' was given" (`coderepo::changed_between` answers None);
+- otherwise the files changed from the recorded tip to the tip (`git diff --name-only`, every commit
+  since the sign-off judged together) lapse it when any one `docsbuilt::lapses_signoff`: a repository
+  doc the item names (`docsbuilt::named_repository_docs`, the same set `evaluate` lists), or any path
+  that is neither a test file (`docdrift::is_test_path`) nor documentation (`is_documentation`;
+  lockfiles count as shipped). The reason names the first such file: "{b} changed {path} after
+  sign-off 'docs-folded' was given";
+- a commit that changes only tests, or docs the item does not name, leaves it standing. The recorded
+  tips are not rewritten, so the next reading judges every commit since the sign-off again.
+
+A test file is told by a built-in rule with no configuration: a folder component (case-insensitive)
+of `tests`, `test`, `__tests__`, `spec`, `specs`, `testdata`, `fixtures` or `e2e`, or a file name
+matching `*_test.*`, `*.test.*`, `*.spec.*`, `*_spec.*`, `test_*.py` or `conftest.py`. Components are
+matched whole, never as substrings, so `latest.rs` and `contest/` are shipped; so are the monitor's
+`web/scripts/check-*.mjs`. Every failure to read the history lapses the sign-off, the safe direction.
+Then, once lapsed:
 
 - `next_gates` asks for `docs-folded` again with the gap "sign-off 'docs-folded' lapsed", and the
   Review entry carries `signoff_lapsed`, which the Review page shows above the sign-off. The offer

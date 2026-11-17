@@ -190,7 +190,8 @@ definition:
     tests:
     - name: web::check_review_rows_are_headed
       kind: unit
-      state: planned
+      state: green
+      checked_rev: db171d7
   - id: R-11
     kind: functional
     text: THE Review page SHALL keep inside the opened row every action that needs a reason or the person's own observation (rejecting an ADR, Passed or Failed on a manual check with nothing prepared, undoing a delegated decision with a reason), and SHALL offer as group actions only those that need nothing typed, the delegated group offering Keep N and Undo N
@@ -314,4 +315,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T15:14:07.757743325Z
-updated_at: 2026-11-17T01:53:53.440522227Z
+updated_at: 2026-11-17T01:53:53.911880751Z

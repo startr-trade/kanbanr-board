@@ -78,7 +78,8 @@ definition:
       checked_rev: 47309a3
     - name: web::check_plan_tabs_carry_counts_and_open_current_when_work_runs
       kind: unit
-      state: planned
+      state: green
+      checked_rev: f87b9ed
   - id: R-2
     kind: functional
     text: WHEN the Current tab is shown, THE SYSTEM SHALL draw a fixed four-week window centred on today with a today line, widened to cover the running sprint, with a row for each running sprint carrying its burndown and a row for each release in flight or due in the window
@@ -286,4 +287,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:21:45.218479505Z
-updated_at: 2026-11-17T05:48:24.708877442Z
+updated_at: 2026-11-17T05:48:25.227967441Z

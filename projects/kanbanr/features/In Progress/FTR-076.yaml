@@ -161,7 +161,8 @@ definition:
       checked_rev: 981eec4faea4
     - name: web::check_charter_since_last_visit_counts_what_changed
       kind: unit
-      state: planned
+      state: green
+      checked_rev: d40f0f4
   - id: R-9
     kind: functional
     text: IF the project has no releases, no lessons, no finished items or no goals, THEN THE SYSTEM SHALL answer with empty sections rather than an error, and THE monitor SHALL say in each such section, in a plain sentence, what is missing instead of drawing an empty chart
@@ -331,4 +332,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T06:16:46.6844283Z
-updated_at: 2026-11-17T08:01:10.220003278Z
+updated_at: 2026-11-17T08:01:10.716913441Z

@@ -55,7 +55,7 @@ We will:
 - SPK-001 proves the position view before the rest is built.
 - CI runs the same scenarios with katalogr absent.
 - A view repeated at the same position gives the same ID.
-- `doctor` checks links at the item's position.
+- `doctor` checks links at the item's position (met by [FTR-004](/p/kanbanr/feature/FTR-004): `scan_repository_links` judges each relative `docs/` link at the item's position, or at main for an item with no branch yet).
 
 ## Proven (15 Nov 2026, [SPK-001](/p/kanbanr/feature/SPK-001))
 

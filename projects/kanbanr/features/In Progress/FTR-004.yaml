@@ -173,10 +173,12 @@ definition:
     tests:
     - name: dispatch::tests::a_signoff_given_with_the_repository_records_its_position_and_each_docs_blob
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
     - name: models::tests::a_signoff_without_a_position_reads_back_unchanged
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: web::position
       kind: unit
       state: planned
@@ -352,4 +354,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243319086Z
-updated_at: 2026-11-17T06:24:29.524209001Z
+updated_at: 2026-11-17T06:29:25.049871587Z

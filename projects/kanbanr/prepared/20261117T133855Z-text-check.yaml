@@ -1,0 +1,28 @@
+id: 20261117T133855Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:DEF-077
+fields:
+  outcome: confirmed
+  why: DEF-077 already names its docs as docs/guide and places itself fifth in the releases.rs chain before MNT-002 M5, which is where the plan and MNT-002's build order put it.
+  covers:
+    text_changed_at: 2026-11-17T03:31:25+05:30
+    text_hash: 43ef21a3f991496e
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    - 7b6354e1fd41abea0d5e7194611e307ded768ec7
+    - 421229ebdcce61b6a9326ac70204f9d0daaed563
+    - 85c805b02ad704b21a056480b0850c0d07519ad3
+    - 43ebf640a84ce813b1a98cb08908fea2a9568777
+    edits: []
+sources:
+- label: A patch release plans ready for Promote to main while its fix is not yet merged into the release branch
+  url: item:DEF-077
+- label: MNT-002 change
+  url: commit:43ebf640a84ce813b1a98cb08908fea2a9568777
+by: Claude
+origin: conversation
+at: 2026-11-17T13:38:55.075501783Z
+rev: 43ebf640a84ce813b1a98cb08908fea2a9568777

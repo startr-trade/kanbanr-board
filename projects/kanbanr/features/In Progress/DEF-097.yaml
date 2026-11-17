@@ -141,6 +141,67 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-002
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-17T10:03:30.280182198Z
+    rev: 51a9ed3ad38d675b
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 305252d6d9e1536b
+      "requirements/R-1/tests/claude::tests::gitignore_covers_asks_git_for_every_pattern_form": 8d3571953184b8d7
+      requirements/R-2: 7ecbf8fd295f2c1b
+      "requirements/R-2/tests/claude::tests::a_rule_is_added_to_settings_local_without_touching_the_rest": 464cfb6974d1a596
+      requirements/R-3: afb2fc0a5ecb278f
+      "requirements/R-3/tests/claude::tests::gitignore_covers_asks_git_for_every_pattern_form": 8d3571953184b8d7
+      statement: 0c53f6379cb063e4
+      zachman/how: 4d188c0214bb716d
+      zachman/what: 8546773f6119895a
+      zachman/when: 77931ca240fee444
+      zachman/where: 4f6183f7a2dbfebe
+      zachman/who: 6cef3d6e2bce8cda
+      zachman/why: b66cf8bebf5c98fb
+    status: In Progress
+    origin: terminal
+    checked:
+    - target: doc:notes/v080-design-decisions-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:35:37.577599523Z
+      rev: 30ef4527ad84378efb05ea841032b41ea4a11bf1
+      text_changed_at: 2026-11-16T23:39:06+05:30
+      why: "B-30 and B-38 against the merged coderepo::check_ignored: default mode, no --no-index, so a tracked settings.local.json keeps the warning, as B-38 records"
+      prepared: 20261117T083537Z-text-check
+    - target: item:DEF-060
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T10:00:45.893814979Z
+      rev: 30ef4527ad84378efb05ea841032b41ea4a11bf1
+      text_changed_at: 2026-11-17T14:16:12+05:30
+      why: "Re-checked 17 Nov 15:3x: since the earlier check the target changed only by a recorded test run (f73c837), not in its definition or spec text"
+      prepared: 20261117T100045Z-text-check
+    - target: item:DEF-092
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:35:46.458032548Z
+      rev: 30ef4527ad84378efb05ea841032b41ea4a11bf1
+      text_changed_at: 2026-11-17T04:31:00+05:30
+      why: DEF-092 names claude.rs and coderepo.rs for the block refresh (outside_blocks, claude_block_refresh); DEF-097 added check_ignored and changed gitignore_covers only, none of which DEF-092 describes
+      prepared: 20261117T083546Z-text-check
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:35:50.823644555Z
+      rev: 30ef4527ad84378efb05ea841032b41ea4a11bf1
+      text_changed_at: 2026-11-17T13:14:17+05:30
+      why: MNT-002 names coderepo.rs for read_blob/ls-tree in release prepare paths; DEF-097's check_ignored leaves those unchanged
+      prepared: 20261117T083550Z-text-check
+    branch_heads:
+      fix/DEF-097-kanbanr-claude-permissions-warns-that-cl: 059210b2c6700955d58f13d7f6e0d49197d3f91b
 defect:
   found_in: v0.7.0
   escaped: false
@@ -149,4 +210,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T17:22:22.255882059Z
-updated_at: 2026-11-16T23:07:38.830896089Z
+updated_at: 2026-11-17T10:03:30.281099279Z

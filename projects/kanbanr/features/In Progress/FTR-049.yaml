@@ -109,7 +109,8 @@ definition:
       state: planned
     - name: attention::tests::pending_planning_decisions_are_listed_but_not_counted
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 4419a51
   - id: R-4
     kind: functional
     text: WHEN kanbanr sprint plan, sprint unplan or release plan runs with --decision PD-n, THE SYSTEM SHALL make the plan change and record the decision as carried out, naming the change, in the same commit, and SHALL refuse and change nothing when the command's items or target differ from the decision's or the decision is not pending
@@ -286,4 +287,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.488993913Z
-updated_at: 2026-11-17T06:16:21.319857213Z
+updated_at: 2026-11-17T06:33:13.161622571Z

@@ -165,7 +165,8 @@ definition:
     tests:
     - name: web::check_release_header_is_two_lines_with_a_dot_stepper
       kind: unit
-      state: planned
+      state: green
+      checked_rev: ef8a810
   - id: R-9
     kind: functional
     text: THE Releases page SHALL read a release's plan only for each release in Current and each release whose accordion is open, and SHALL show a closed Planned release's next step as text without reading its plan
@@ -285,4 +286,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:07:38.862067635Z
-updated_at: 2026-11-17T06:25:37.963056647Z
+updated_at: 2026-11-17T06:25:38.750846674Z

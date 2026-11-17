@@ -95,7 +95,8 @@ definition:
     tests:
     - name: web::check_needs_you_leaves_out_delegated_gaps
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 421cf4e
     - name: local_mode::session_start_counts_only_the_persons_decisions
       kind: integration
       state: green
@@ -187,4 +188,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:24:43.564058326Z
-updated_at: 2026-11-17T10:53:52.238946466Z
+updated_at: 2026-11-17T10:53:53.144403866Z

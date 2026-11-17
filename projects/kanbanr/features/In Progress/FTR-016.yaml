@@ -164,7 +164,8 @@ definition:
     tests:
     - name: releases::tests::a_stored_snapshot_holds_no_absolute_path_and_lists_its_repos
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 001a1ac
     - name: web::releases_page_names_the_snapshot_repos
       kind: integration
       state: planned
@@ -362,4 +363,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243604913Z
-updated_at: 2026-11-17T08:26:41.469395147Z
+updated_at: 2026-11-17T08:26:42.092775564Z

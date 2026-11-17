@@ -1,0 +1,28 @@
+id: 20261117T133919Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: item:DEF-060
+fields:
+  outcome: confirmed
+  why: DEF-060 says FTR-035's guard question (does it refuse Claude's settings edits) is the person's and its own write is allowed either way; FTR-035 answered yes in ADR-0029 decision 4 with kanbanr claude permissions --write named as the way, so DEF-060's 'allowed either way' and the sanctioned write both hold
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    text_hash: f993d4d6e975a54d
+    commits:
+    - 6d1e3bc9e75b37773af12dc4fc5675e92a8a5aa8
+    - 26d9f33f3f5e5a9362599073a7921ed7280001ac
+    - 83f918db98ee99439f0bc5f627d6e4902c91b49e
+    - 34c47ce1f07454f1f03fa2268735353959e05517
+    - 73628de691ce83c086ab94b3deb401e77049ccf9
+    - 601381902e53a1011556e9746b8c22d4b5069baa
+    edits: []
+sources:
+- label: A granted delegation can't be used when Claude Code runs in auto mode
+  url: item:DEF-060
+- label: FTR-035 change
+  url: commit:601381902e53a1011556e9746b8c22d4b5069baa
+by: Claude
+origin: conversation
+at: 2026-11-17T13:39:19.553208692Z
+rev: 601381902e53a1011556e9746b8c22d4b5069baa

@@ -26,7 +26,8 @@ todo_lists:
     changed_at: 2026-11-17T11:00:06.076770928Z
   - key: T3
     text: "T3 The write journal — `api/crates/kanbanr-core/src/writejournal.rs` (new) with `Journal`, `path`, `begin`, `end`, `pending`, `Recovery` and `recover` as in Public signatures; `lib.rs`: `pub mod writejournal;`. Tests: `writejournal::tests::recover_after_a_commit_only_clears_the_journal` (R-5), `writejournal::tests::recover_restores_only_what_the_dead_write_changed` (R-5), `writejournal::tests::the_journal_lives_in_the_git_dir_and_is_never_tracked` (R-5). Depends on T2. [sonnet] 2 agent-hours."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T11:00:06.931930735Z
   - key: T4
     text: "T4 The write recipe commits or undoes — (HOT `write.rs`). `api/crates/kanbanr-core/src/write.rs`: `LOCK_WAIT` (+ `KANBANR_LOCK_WAIT_SECS`), `Holder`, `with_lock_for`, `with_lock` over it, `WriteError::{NotCommitted, Busy}` and their `status()` 503, `FAULT_STEPS`, `fault`, `commit_or_restore`; the ten steps of The write recipe in `apply_as`, and the same around `apply_verdict_ops`' commit (used by `confirm_batch` and `decide_group`). `api/crates/kanbanr-core/src/migrate.rs`: `commit_write`, with `report.problem` and restore on failure. `api/crates/kanbanr-cli/src/backend.rs`: `write_doc_asset_locked` through recover, begin, `commit_or_restore` and end; `with_write_lock` prints `Busy`'s text. Check that `kanbanr-server/src/write.rs` maps `WriteError::status()` to 503 with no change of its own; if it matches on the variants, add the two arms. Tests (red first, in `write::tests`): `write::tests::a_write_whose_commit_meets_a_locked_index_waits_and_commits` (R-1), `write::tests::a_write_whose_commit_cannot_be_made_leaves_the_board_as_it_was` (R-2), `write::tests::a_dispatch_that_fails_halfway_leaves_the_board_as_it_was` (R-2), `write::tests::a_write_waits_for_the_lock_at_most_its_bound_and_names_the_holder` (R-4), `write::tests::changes_made_outside_kanbanr_are_named_in_the_commit_that_takes_them` (R-7), `write::tests::a_write_after_a_dead_one_reports_what_was_put_back` (R-5; the journal and leftovers are set up by hand). Rerun all `write::tests`, `migrate::tests` and the server's write tests. Depends on T2, T3. [opus] 5 agent-hours."
     state: NotStarted
@@ -280,4 +281,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T23:19:40.449979573Z
-updated_at: 2026-11-17T11:00:06.076770928Z
+updated_at: 2026-11-17T11:00:06.931930735Z

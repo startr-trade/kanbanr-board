@@ -1,0 +1,29 @@
+id: 20261117T134244Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:FTR-049
+fields:
+  outcome: confirmed
+  why: FTR-049 places MNT-002 M5 (releases.rs) before its T3 and reads docs/src as docs/guide (X7) in its Wave and order; M5 is built as a PreparePaths change that does not touch plan_for_decision or the planning decision files.
+  covers:
+    text_changed_at: 2026-11-17T09:35:04+05:30
+    text_hash: 362aa7b15d0c0fde
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    - 7b6354e1fd41abea0d5e7194611e307ded768ec7
+    - 421229ebdcce61b6a9326ac70204f9d0daaed563
+    - 85c805b02ad704b21a056480b0850c0d07519ad3
+    - 43ebf640a84ce813b1a98cb08908fea2a9568777
+    edits: []
+sources:
+- label: The person's planning decisions from the monitor pages, carried out by Claude
+  url: item:FTR-049
+- label: MNT-002 change
+  url: commit:43ebf640a84ce813b1a98cb08908fea2a9568777
+by: Claude
+origin: conversation
+at: 2026-11-17T13:42:44.572689194Z
+rev: 43ebf640a84ce813b1a98cb08908fea2a9568777

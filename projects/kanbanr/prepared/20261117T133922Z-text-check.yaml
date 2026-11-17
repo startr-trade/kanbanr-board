@@ -1,0 +1,26 @@
+id: 20261117T133922Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: item:FTR-004
+fields:
+  outcome: confirmed
+  why: "FTR-004 says FTR-035 appends heard after position and docs_read on the sign-off functions; store.rs signoff_feature_located_as ends position, docs_read, heard: Option<&Heard>, exactly that order"
+  covers:
+    text_changed_at: 2026-11-17T01:47:39+05:30
+    text_hash: 514acae4cc6c3dcb
+    commits:
+    - 26d9f33f3f5e5a9362599073a7921ed7280001ac
+    - 83f918db98ee99439f0bc5f627d6e4902c91b49e
+    - 34c47ce1f07454f1f03fa2268735353959e05517
+    - 601381902e53a1011556e9746b8c22d4b5069baa
+    edits: []
+sources:
+- label: Read docs at the position you pick
+  url: item:FTR-004
+- label: FTR-035 change
+  url: commit:601381902e53a1011556e9746b8c22d4b5069baa
+by: Claude
+origin: conversation
+at: 2026-11-17T13:39:22.991129725Z
+rev: 601381902e53a1011556e9746b8c22d4b5069baa

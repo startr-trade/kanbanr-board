@@ -19,8 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1 Core: one rule for \"Claude holds this\" — `api/crates/kanbanr-core/src/decisions.rs`: `Delegation::in_scope(&self, v: &Verdict, item: &FeatureItem) -> bool` (selector half of `why_not`, which is refactored to state check + `in_scope`'s reasons, messages unchanged); `pub fn holder<'a>(d: &'a Decisions, v: &Verdict, item: &FeatureItem, now: &str) -> Option<&'a Delegation>` (mode `Delegated`; no ratify while `readiness::open_overrides(item)` is non-empty; first `covers`); `waiting` uses `holder`. Tests (red first): `decisions::tests::holder_needs_delegated_mode_a_grant_in_force_and_no_open_override` (supports R-1, R-2: monitor mode → None; proposed → None; ended → None; revoked → None; item not in `items` → None; ratify with an open override → None; granted, in force, matching → Some(DLG-001)), `decisions::tests::waiting_leaves_a_ratify_with_open_overrides_on_the_monitor`; rerun `decisions::tests`. Boards under `std::env::temp_dir()` (L-41). Depends on —. [sonnet] 1.5 agent-hours."
-    state: InProgress
-    changed_at: 2026-11-17T09:43:25.556021456Z
+    state: Completed
+    changed_at: 2026-11-17T09:52:36.813949801Z
   - key: T2
     text: "T2 Core: the card's next stage splits off what a delegation holds — `api/crates/kanbanr-core/src/readiness.rs`: `DelegatedGap`, `signoff_name`, `verdict_of_gap`, `delegated_gaps`; `NextStage.delegated`; `for_you` = sign-off and approval gaps minus held ones; `ProjectReadiness::load_in` reads `decisions::load` once (error → default) and `now_rfc3339()` once; `for_you` doc comment. Tests (red first, `readiness::tests`, a helper `delegated_board(until, revoked, mode)` writing `decisions.yaml` with `crate::yaml::to_string(&Decisions{..})` under the temp board): `readiness::tests::a_delegated_signoff_is_not_counted_as_the_persons` (R-1), `readiness::tests::an_expired_delegation_returns_the_gap_to_the_person` (R-2), `readiness::tests::a_signoff_gap_names_its_signoff` (supporting: the four label forms and a label without quotes); rerun the DEF-020 `for_you` tests. Depends on T1. [sonnet] 2 agent-hours."
     state: NotStarted
@@ -177,4 +177,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:24:43.564058326Z
-updated_at: 2026-11-17T09:43:25.556021456Z
+updated_at: 2026-11-17T09:52:36.813949801Z

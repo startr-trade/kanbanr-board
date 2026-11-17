@@ -79,7 +79,8 @@ definition:
     tests:
     - name: aliases::tests::an_alias_resolves_to_the_item_that_carries_it
       kind: unit
-      state: planned
+      state: red
+      checked_rev: 981eec4faea4
     - name: local_mode::feature_show_answers_an_old_code_with_the_renamed_item
       kind: integration
       state: planned
@@ -328,4 +329,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T14:22:10.573701353Z
-updated_at: 2026-11-17T06:43:36.252093995Z
+updated_at: 2026-11-17T06:50:28.3069683Z

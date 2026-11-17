@@ -1,0 +1,26 @@
+id: 20261117T134952Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:FTR-037
+fields:
+  outcome: confirmed
+  why: FTR-037's W4 says every write path in api.ts must have a route-table row; person.rs has the row for POST /projects/{p}/catalog/baseline/accept that FTR-006's acceptance needs, so FTR-037's rule and FTR-006's R-10 test line agree
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    text_hash: bd7479e19af53b4d
+    commits:
+    - af095d62cfc2c3657c10c119798d8c0b4762d357
+    - c250d7210b113e2025063805114a8c5c99eeee8f
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits: []
+sources:
+- label: "Walkthroughs that run themselves: the guide's runs driven headlessly, decisions taken on the scratch board by a scripted person, every question and board claim captured"
+  url: item:FTR-037
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-17T13:49:52.783208431Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

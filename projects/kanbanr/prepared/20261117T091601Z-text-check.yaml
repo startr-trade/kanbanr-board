@@ -1,0 +1,22 @@
+id: 20261117T091601Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: item:DEF-025
+fields:
+  outcome: confirmed
+  why: "names a file DEF-081 changed (dispatch.rs, store.rs, server lib.rs/routes.rs/watcher.rs, api.ts, the pages) or the memo/useQuery, and what it says matches the merged code: core read routes memoised per board revision, useQuery with urls/TAGS, the compact /index"
+  covers:
+    text_changed_at: 2026-11-17T12:41:16+05:30
+    commits:
+    - 657049443a03ac1d87053f89bd001bc387143421
+    edits: []
+sources:
+- label: A crash while kanbanr writes can leave a board file half-written
+  url: item:DEF-025
+- label: DEF-081 change
+  url: commit:657049443a03ac1d87053f89bd001bc387143421
+by: Claude
+origin: conversation
+at: 2026-11-17T09:16:01.466167746Z
+rev: 657049443a03ac1d87053f89bd001bc387143421

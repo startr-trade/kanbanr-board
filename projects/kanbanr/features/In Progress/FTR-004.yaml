@@ -86,7 +86,7 @@ definition:
     - name: picks::tests::an_unresolvable_pick_says_why
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: be9ebc10ed5bf3387cab1ce89be5ef6a9d1205a8
   - id: R-2
     kind: functional
     text: WHEN a repository doc is read at a position, THE SYSTEM SHALL read it from git objects at that commit, or from disk only for the working tree, and SHALL leave every branch and the working tree unchanged
@@ -339,4 +339,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243319086Z
-updated_at: 2026-11-17T02:55:21.11940964Z
+updated_at: 2026-11-17T02:55:22.082307142Z

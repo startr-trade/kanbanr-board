@@ -1,0 +1,23 @@
+id: 20261117T134359Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:DEF-024
+fields:
+  outcome: confirmed
+  why: DEF-024 restricts which browser origins may call the monitor; FTR-016's katalogr calls are made by the daemon to one loopback URL and the browser never asks katalogr, so DEF-024's origin rules and its api.ts/serve doc scope are unaffected
+  covers:
+    text_changed_at: 2026-11-07T00:57:24+05:30
+    text_hash: 207a67fb52947392
+    commits:
+    - 6b24a0262e5ae5b540afffcb565021685c6ab67c
+    edits: []
+sources:
+- label: The monitor accepts requests from other origins
+  url: item:DEF-024
+- label: FTR-016 change
+  url: commit:6b24a0262e5ae5b540afffcb565021685c6ab67c
+by: Claude
+origin: conversation
+at: 2026-11-17T13:43:59.779471518Z
+rev: 6b24a0262e5ae5b540afffcb565021685c6ab67c

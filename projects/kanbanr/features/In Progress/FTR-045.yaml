@@ -117,7 +117,8 @@ definition:
     tests:
     - name: background::tests::a_pass_warms_the_summary_routes_before_drift
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 8aba39d60e246ed810e4f5c5acb3f7869cd57676
   - id: R-8
     kind: functional
     text: WHEN the monitor shows a drift result, THE monitor SHALL label it with the revision and age it was computed at, say recomputing while a newer run is going, and say that drift is unavailable when the monitor has no code repository
@@ -248,4 +249,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.663147461Z
-updated_at: 2026-11-16T23:25:29.849925947Z
+updated_at: 2026-11-17T00:27:02.87057593Z

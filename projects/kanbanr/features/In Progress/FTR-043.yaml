@@ -144,7 +144,8 @@ definition:
       checked_rev: 8d6e6e1
     - name: web::check_portfolio_timeline_has_one_row_per_project
       kind: unit
-      state: planned
+      state: green
+      checked_rev: c5b88b5
   - id: R-8
     kind: functional
     text: WHEN the board changes while the Plan page is open, THE SYSTEM SHALL re-read the summary and only the tab and rows on screen
@@ -294,4 +295,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:21:45.218479505Z
-updated_at: 2026-11-17T06:33:10.948295232Z
+updated_at: 2026-11-17T06:35:15.729318635Z

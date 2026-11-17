@@ -71,7 +71,7 @@ definition:
     tests:
     - name: attention::tests::lines_cover_every_waiting_kind_with_counts_and_links
       kind: unit
-      state: red
+      state: green
       checked_rev: 981eec4faea4
     - name: attention::tests::an_empty_board_needs_nothing
       kind: unit
@@ -83,7 +83,7 @@ definition:
     tests:
     - name: attention::tests::the_badge_counts_only_the_persons_decisions
       kind: unit
-      state: red
+      state: green
       checked_rev: 981eec4faea4
     - name: monitor_reads::attention_counts_match_the_review_groups
       kind: integration
@@ -327,4 +327,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.127420259Z
-updated_at: 2026-11-17T01:13:50.778512955Z
+updated_at: 2026-11-17T01:15:54.41597835Z

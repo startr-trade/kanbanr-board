@@ -97,7 +97,7 @@ definition:
       checked_rev: ac5110d
   - id: R-3
     kind: functional
-    text: WHEN any project page is shown, THE monitor SHALL show the Needs-you badge with its count, and WHEN the badge is pressed it SHALL open a drawer that lists the waiting lines by section, each leading to its page or offering its sentence
+    text: WHEN any project page is shown, THE SYSTEM SHALL show the monitor's Needs-you badge with its count, and, when the badge is pressed, SHALL open a drawer that lists the waiting lines by section, each leading to its page or offering its sentence
     tests:
     - name: web::check_needs_you_badge_and_drawer
       kind: unit
@@ -105,7 +105,7 @@ definition:
       checked_rev: 36b3326
   - id: R-4
     kind: functional
-    text: "WHEN a project is opened, THE monitor SHALL land on its Overview, showing in order: Needs you, Now, what the board holds, Goals, Recent decisions and ADRs, and Activity; and the Board SHALL move to its own path"
+    text: "WHEN a project is opened, THE SYSTEM SHALL land the monitor on its Overview, showing in order: Needs you, Now, what the board holds, Goals, Recent decisions and ADRs, and Activity; and SHALL move the Board to its own path"
     tests:
     - name: web::check_project_root_is_the_overview_and_the_board_moved
       kind: unit
@@ -177,7 +177,7 @@ definition:
       checked_rev: 972be08
   - id: R-10
     kind: functional
-    text: WHILE a section of the Overview has nothing to show, THE monitor SHALL say so and offer an 'Ask Claude to…' sentence the person can copy, and WHILE it is loading it SHALL say loading, never empty
+    text: WHILE a section of the Overview has nothing to show, THE SYSTEM SHALL say so and offer an 'Ask Claude to…' sentence the person can copy, and, while it is loading, SHALL say loading, never empty
     tests:
     - name: web::check_overview_empty_states_ask_claude
       kind: unit
@@ -198,15 +198,12 @@ definition:
       kind: integration
       state: green
       checked_rev: ac5110d
-    - name: "walkthrough: the Overview lists every waiting kind with Review's counts, shows the running sprint and release, and every tile opens its list, within budget"
-      kind: walkthrough
-      state: planned
-    - name: "manual: read cold, the Overview tells the person what needs them and where the work stands"
+    - name: "manual: read cold, the Overview tells the person what needs them and where the work stands, and the person judges that every tile opens the list it counts"
       kind: manual
       state: planned
   - id: R-12
     kind: functional
-    text: WHEN the monitor's home page is opened and it serves exactly one project on one board, THE monitor SHALL open that project's Overview instead of the project list
+    text: WHEN the monitor's home page is opened and it serves exactly one project on one board, THE SYSTEM SHALL open that project's Overview instead of the project list
     tests:
     - name: web::check_home_redirects_to_the_only_project
       kind: unit
@@ -214,7 +211,7 @@ definition:
       checked_rev: 2c17f56
   - id: R-13
     kind: functional
-    text: WHERE a number on the Overview has no list page (cycle time, rework), THE monitor SHALL show it without a link and offer the sentence 'Ask Claude for the flow report.' to copy
+    text: WHERE a number on the Overview has no list page (cycle time, rework), THE SYSTEM SHALL show it without a link and offer the sentence 'Ask Claude for the flow report.' to copy
     tests:
     - name: web::check_flow_tiles_offer_the_flow_report_sentence
       kind: unit
@@ -348,4 +345,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.127420259Z
-updated_at: 2026-11-17T07:02:59.317996984Z
+updated_at: 2026-11-17T13:02:35.227579996Z

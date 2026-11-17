@@ -27,7 +27,8 @@ todo_lists:
     changed_at: 2026-11-17T08:50:38.897978593Z
   - key: T3
     text: "T3 Contract and budgets — regenerate `docs/guide/reference/openapi.json` (HOT) with `cargo run -p kanbanr-core --features schema --example openapi`; `api/crates/kanbanr-server/tests/monitor_reads.rs`: new `the_board_page_reads_stay_within_their_byte_budget` (R-18) on `generate(.., Shape { items: 400, requirements: 4, spec_bytes: 6_500 })` reading `/index`, `/readiness`, `/scopes`, `/critical-path` gzipped (≤ 64 KB together, `/readiness` ≤ 32 KB, `/index` ≤ 25 KB), printing each size; `api/crates/kanbanr-cli/tests/view_daemon.rs`: new `the_board_reads_meet_their_budget` (R-18) after `the_releases_summary_and_a_tab_slice_meet_their_budgets`, the same median-of-20 shape, `/readiness` < 50 ms warm, cold printed. Rerun `contract::server::contract_matches_openapi` and `monitor_reads::reads_on_a_board_this_size_stay_within_the_byte_budget`. Measure before T1/T2 land (on the line) and after; record both in the task's note. Depends on T1, T2. [sonnet] 1.5 agent-hours."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T09:14:39.472201269Z
   - key: T4
     text: "T4 Monitor types and URL — `web/src/types.ts` (HOT): `IndexItem.entered_on?`, `CompactIndex.flow?`, `LaneFlow`, `FlowDay`, `CheckFamily`, `CheckTally`, `Doing`, `NextStageWire`, `CardReadiness`, `Readiness` re-expressed over them, `CriticalPath`; `web/src/data/urls.ts` (HOT): `criticalPath` and `TAGS.criticalPath = [\"items\"]`; `web/src/cardText.ts`: `NextStage.checks?: CheckTally[]` (type only). Test: `npm run check:api-types` (existing) passes against T3's `openapi.json` (rerun at T3's end if T3 lands after). Depends on T1, T2 (field names). [haiku] 1 agent-hour."
     state: Completed
@@ -444,4 +445,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T09:14:35.292000862Z
+updated_at: 2026-11-17T09:14:39.472201269Z

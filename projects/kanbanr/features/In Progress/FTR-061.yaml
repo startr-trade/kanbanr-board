@@ -125,7 +125,8 @@ definition:
     tests:
     - name: view_daemon::the_plan_flow_route_answers_the_forecast
       kind: integration
-      state: planned
+      state: green
+      checked_rev: f6621d31253e6e3338296e1b702f49575d61de8d
     - name: web::check_plan_flow_shows_running_ready_blocked_and_the_forecast
       kind: unit
       state: planned
@@ -311,4 +312,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.298515794Z
-updated_at: 2026-11-17T04:33:01.20428656Z
+updated_at: 2026-11-17T04:33:02.221636094Z

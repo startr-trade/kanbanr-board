@@ -1,0 +1,25 @@
+id: 20261117T134313Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:FTR-062
+fields:
+  outcome: confirmed
+  why: FTR-062 lists docs/guide paths and the same day-1 rename note, which holds; the build-slot coordination it describes does not depend on the layout.
+  covers:
+    text_changed_at: 2026-11-17T04:51:21+05:30
+    text_hash: b7eb6115c876d41a
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    edits: []
+sources:
+- label: "Co-ordinate builds across agents: shared caches, build slots and only the tests a change needs"
+  url: item:FTR-062
+- label: MNT-002 change
+  url: commit:3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+by: Claude
+origin: conversation
+at: 2026-11-17T13:43:13.335858491Z
+rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef

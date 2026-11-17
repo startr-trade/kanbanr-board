@@ -1,0 +1,27 @@
+id: 20261117T095334Z-text-check
+kind: text-check
+subject:
+  item: FTR-049
+  target: item:FTR-006
+fields:
+  outcome: confirmed
+  why: origin.rs order DEF-034 -> FTR-038 -> FTR-033 -> FTR-049 -> FTR-006 holds; FTR-049 added its verdict in T2 before this item
+  covers:
+    text_changed_at: 2026-11-17T14:16:55+05:30
+    commits:
+    - 1cc395fb4c2871d21e44a3df9d56ee57b055f96e
+    - 6c8c1e4da83c1f9f5cc2dc85953227f382bff07c
+    - 685e457b1af3dda6efb1c00962123bd8fae1467c
+    - 5ea28bbcb10c522b283a6123312c396a5b2066dd
+    - 8dc7bafb48bce3b0b521f5e6f7068ecbd28aca1e
+    - b41c3141f99473085e864b28ebefc10d888a32b5
+    edits: []
+sources:
+- label: A system design baseline, and design at several levels
+  url: item:FTR-006
+- label: FTR-049 change
+  url: commit:b41c3141f99473085e864b28ebefc10d888a32b5
+by: Claude
+origin: conversation
+at: 2026-11-17T09:53:34.418388527Z
+rev: b41c3141f99473085e864b28ebefc10d888a32b5

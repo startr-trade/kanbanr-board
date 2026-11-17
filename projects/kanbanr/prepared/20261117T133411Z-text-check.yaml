@@ -1,0 +1,27 @@
+id: 20261117T133411Z-text-check
+kind: text-check
+subject:
+  item: DEF-106
+  target: doc:design/components/monitor.md
+fields:
+  outcome: confirmed
+  why: Compared the memo stamp, outline read, Review page reads and 'Review page reads' sections with memo.rs (CODE_RECHECK_SECS 30, ended count), ReviewPage.tsx (useQuery for all but meta, WorkingState) and working.ts (1 s, announcedSeconds).
+  covers:
+    text_changed_at: 2026-11-17T18:53:16+05:30
+    text_hash: 4fdb193b0ddd6933
+    commits:
+    - 2ec2a55bb69c89886a4a52bf989ff05e2b3a9842
+    - e257f552c19634a69a6fe7090e67cf504608905e
+    - 53026ea068f44c231ae5e3f89ca61ddd6585f539
+    - b531caf046121d48eed79c15b07b649cd6bb4249
+    edits:
+    - 59c431aae37cc2b73701b42cf839c78923268d26
+sources:
+- label: The monitor
+  url: doc:design/components/monitor.md
+- label: DEF-106 change
+  url: commit:b531caf046121d48eed79c15b07b649cd6bb4249
+by: Claude
+origin: conversation
+at: 2026-11-17T13:34:11.565226452Z
+rev: b531caf046121d48eed79c15b07b649cd6bb4249

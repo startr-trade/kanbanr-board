@@ -1,0 +1,24 @@
+id: 20261117T133935Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:DEF-089
+fields:
+  outcome: corrected
+  correction: FTR-038
+  covers:
+    text_changed_at: 2026-11-17T01:47:35+05:30
+    text_hash: ee2bbf8e1f06fb98
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    edits: []
+sources:
+- label: A walkthrough's prepared results name the commit checked out where it ran, not the build it tested
+  url: item:DEF-089
+- label: MNT-002 change
+  url: commit:3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+by: Claude
+origin: conversation
+at: 2026-11-17T13:39:35.700331774Z
+rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef

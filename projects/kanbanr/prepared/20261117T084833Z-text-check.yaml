@@ -1,0 +1,23 @@
+id: 20261117T084833Z-text-check
+kind: text-check
+subject:
+  item: DEF-088
+  target: item:DEF-071
+fields:
+  outcome: confirmed
+  why: names a file DEF-088 changed (releaseprep.rs, releases.rs, main.rs or local_mode.rs) but states nothing about the changelog section write's heading handling or copy removal; compared with the merged fill_section_counted/drop_later_copies
+  covers:
+    text_changed_at: 2026-11-17T09:33:52+05:30
+    commits:
+    - 686cf50db5321946ff902fe5e90323785bef676b
+    - 3c51764e1b36bcc02fc03839d7fa6d2ca51dc15c
+    edits: []
+sources:
+- label: The Releases page disables a promotion blocked by an existing release branch and does not say why
+  url: item:DEF-071
+- label: DEF-088 change
+  url: commit:3c51764e1b36bcc02fc03839d7fa6d2ca51dc15c
+by: Claude
+origin: conversation
+at: 2026-11-17T08:48:33.403809577Z
+rev: 3c51764e1b36bcc02fc03839d7fa6d2ca51dc15c

@@ -1,0 +1,23 @@
+id: 20261117T133301Z-text-check
+kind: text-check
+subject:
+  item: FTR-056
+  target: adr:ADR-0027
+fields:
+  outcome: confirmed
+  why: Compared ADR-0027's six decisions (aliases in the item file after code, a code never reused and the counter skips aliases, every lookup resolves aliases, depends_on and split_from rewritten, additive key in schema 5, Claude never applies the bulk recode) with the built aliases.rs, FeatureItem.aliases, the web currentCode redirect and the CLI's prepare recode; each is as built
+  covers:
+    text_changed_at: 2026-11-17T00:02:29+05:30
+    text_hash: 5d6afd7d581fbfae
+    commits:
+    - 8b09b420d67161e89af8945b5e4c0382200110c2
+    edits: []
+sources:
+- label: A code names one item for ever
+  url: doc:decisions/0027-a-code-names-one-item-for-ever.md
+- label: FTR-056 change
+  url: commit:8b09b420d67161e89af8945b5e4c0382200110c2
+by: Claude
+origin: conversation
+at: 2026-11-17T13:33:01.852233359Z
+rev: 8b09b420d67161e89af8945b5e4c0382200110c2

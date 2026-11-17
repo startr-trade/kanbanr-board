@@ -1,0 +1,28 @@
+id: 20261117T134520Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:FTR-003
+fields:
+  outcome: confirmed
+  why: FTR-003 says the position and view ID are shared with katalogr through fixtures/contract/position-v1.json and that FTR-004, FTR-016 and MNT-003 build on it; the fixture exists with its 8 cases, FTR-016 reuses PositionRef and BlockView.warnings carries FTR-003's snapshot warning as the review planned
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    text_hash: 21bdfe45c70e12a5
+    commits:
+    - f087a243436d3224246ddd5d5700889b35b33cd8
+    - cc8ac841df5a919f5d52b006b528f1e49f264975
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    - a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+    - 6b24a0262e5ae5b540afffcb565021685c6ab67c
+    edits: []
+sources:
+- label: A shared position, and a view ID
+  url: item:FTR-003
+- label: FTR-016 change
+  url: commit:6b24a0262e5ae5b540afffcb565021685c6ab67c
+by: Claude
+origin: conversation
+at: 2026-11-17T13:45:20.972093623Z
+rev: 6b24a0262e5ae5b540afffcb565021685c6ab67c

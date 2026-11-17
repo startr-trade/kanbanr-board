@@ -56,6 +56,10 @@ todo_lists:
   - key: T10
     text: "T11 Completed is the finished lane on a board whose config names no terminal states (found in the 17 Nov sitting: on kanbanr's own board, terminal_states is empty — a legacy config — so the Board drew Completed as an active lane with 'Blocked or stalled 8' and 'Building 63' groups, a Filling note and no finished window). The core already falls back for an empty list (`graph::is_terminal_status`: Completed, and no-op states, are terminal); the web did not. `web/src/boardModel.ts`: one helper `terminalStates(config)` returning `config.terminal_states` when non-empty, else the core's fallback (the status named \"Completed\" when the workflow has it, plus the no-op states); use it at every read of `terminal_states` in boardModel.ts (lane kinds ~157, lastClosedSprint ~318, and any other) and in any other web file that reads `terminal_states` for the same purpose (grep web/src). Test (red first): `web::check_board_completed_is_finished_on_a_legacy_config` (FTR-078 R-4) in `web/scripts/check-board.mjs`: a config with terminal_states [] and statuses Planned/In Progress/Completed makes Completed a finished lane whose items are all in its one group, and the last closed sprint counts its Completed items. Rerun check:board, check:overview, check:plan-page, tsc -b. [sonnet] 1h."
     state: NotStarted
+    writes:
+    - web/src/boardModel.ts
+    - web/scripts/check-board.mjs
+    estimate_h: 1.0
   created_at: 2026-11-17T07:36:24.75575462Z
 definition:
   statement: A Board whose lanes are grouped by what each item needs next instead of paged, with a lane header that draws its groups, its flow this week and one insight, and cards that draw their tasks and the next stage's checks in words with at most one curious fact, for the person who opens the board to see where the work stands, so that what needs them, what is ready and what is stuck is seen at a glance and nothing hides behind a page number
@@ -625,4 +629,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T17:21:50.244993752Z
+updated_at: 2026-11-17T17:21:58.810376725Z

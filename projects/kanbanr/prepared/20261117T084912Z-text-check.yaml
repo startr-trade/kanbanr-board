@@ -1,0 +1,25 @@
+id: 20261117T084912Z-text-check
+kind: text-check
+subject:
+  item: DEF-088
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: names a file DEF-088 changed (releaseprep.rs, releases.rs, main.rs or local_mode.rs) but states nothing about the changelog section write's heading handling or copy removal; compared with the merged fill_section_counted/drop_later_copies
+  covers:
+    text_changed_at: 2026-11-17T13:14:17+05:30
+    commits:
+    - 4c39b716833f862446b801389cf441d01a474973
+    - 686cf50db5321946ff902fe5e90323785bef676b
+    - 3c51764e1b36bcc02fc03839d7fa6d2ca51dc15c
+    - cd33eb2dfe9f672c0b263569e4430c3d067e9d9f
+    edits: []
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: DEF-088 change
+  url: commit:cd33eb2dfe9f672c0b263569e4430c3d067e9d9f
+by: Claude
+origin: conversation
+at: 2026-11-17T08:49:12.838158951Z
+rev: cd33eb2dfe9f672c0b263569e4430c3d067e9d9f

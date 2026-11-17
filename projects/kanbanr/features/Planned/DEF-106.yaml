@@ -14,5 +14,182 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A Review page that draws its decision groups at once and fills their counts as they arrive, says that a slow read is still working and for how long, and never starts a read that is already in flight, over review reads that compute the queue once and walk the board's history once per revision and are kept by the memo until the board or the code repository changes, for the person deciding what waits for them, so that the page is useful within a second and opening it no longer loads the machine for a minute
+  goals:
+  - G-5
+  - G-0
+  zachman:
+    what: The Review page's decision groups (outline from the config, counts from the summary), the review queue and its docs-folded drift flags, prepared records' standing, delegations' grant provenance, the board's path history (every path's changes, blobs and renames in one walk), the code repository's fingerprint (HEAD, refs, working-tree status), the memo's stamp, and each in-flight read's start time
+    how: "Core: prepared records judged against the project loaded once; the queue computed once per revision and shared by the summary, slices, /review, /attention and /overview (a process-wide snapshot keyed by board HEAD, board status, code fingerprint and day); drift flags for every docs-folded item from one shared context (one code log, one link index, one rename-aware board walk via git::PathHistory, blobs read in-process); grant provenance from the same walk. Server: code-repository reads stamped by a fingerprint re-checked every 30 s instead of a 30 s time bucket, so a read slower than 30 s is kept; a new config-only outline route. Monitor: every Review read through the shared cache (no useAsync on a tick, no second EventSource); tabs drawn from the outline with pending counts; a still-working line with elapsed seconds"
+    where: kanbanr-core prepared.rs, manual.rs, store.rs, git.rs, coderepo.rs, docdrift.rs, review.rs, decisions.rs, reviewgroups.rs, dispatch.rs, openapi.rs; docs/guide/reference/openapi.json; kanbanr-server memo.rs, tests review_groups.rs; web/src/data/cache.ts, useQuery.ts, urls.ts, types.ts, reviewGroups.ts, ui/States.tsx, ui/tabs.ts, ui/Tabs.tsx, pages/ReviewPage.tsx, pages/review/*.tsx; web/scripts check-data-cache.mjs, check-ui-tabs.mjs, check-ui-render.mjs, check-review-groups.mjs; tools/bench/review-reads.sh; docs and changelog
+    when: When the person opens the Review page or it re-reads on a live change; when the daemon warms its reads after a change; when the CLI or Claude reads the review queue
+    who: The person, opening the Review page to decide; Claude, reading the queue and the attention badge; the daemon's background worker
+    why: "The person, 17 Nov 2026, with a DevTools capture: the Review page shows nothing for about a minute and its reads pile up while it waits. Measured: the line's /review/summary takes 58 s and 58 s again (never memoised: the 30 s code bucket is shorter than the read); with a code repository the queue's docs-folded drift runs 54 board history walks over 30 texts, twice per summary (~57 s release)"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the person opens the Review page, THE SYSTEM SHALL draw a tab for every decision group the project's process can have, from a read of the configuration alone, before any count is known, and SHALL replace each tab's pending count with its count when the summary answers, hiding the groups with nothing waiting
+    tests:
+    - name: reviewgroups::tests::the_outline_names_every_group_the_config_can_have
+      kind: unit
+      state: planned
+    - name: review_groups::the_outline_answers_from_config_alone
+      kind: integration
+      state: planned
+    - name: web::check_review_tabs_merge_outline_and_counts
+      kind: unit
+      state: planned
+    - name: web::check_review_draws_groups_before_counts
+      kind: unit
+      state: planned
+    - name: web::check_tabs_draw_a_pending_count
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHILE a read the Review page draws from has been in flight for more than one second, THE SYSTEM SHALL show that it is still working and how many whole seconds it has taken, updated every second, and SHALL keep the last answer on screen while it re-reads
+    tests:
+    - name: web::check_data_cache_records_when_a_read_started
+      kind: unit
+      state: planned
+    - name: web::check_still_working_shows_elapsed_seconds
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a live change or a refresh asks for a read whose URL is already in flight, THE SYSTEM SHALL start no second request for it; and THE SYSTEM SHALL make every read of the Review page through the shared cache, opening no event stream of its own
+    tests:
+    - name: web::check_data_cache_never_starts_a_second_read_of_a_url_in_flight
+      kind: unit
+      state: planned
+    - name: web::check_review_page_reads_only_through_the_cache
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: THE SYSTEM SHALL answer every GET that reads the code repository from the memo while the board, the code repository's commits, refs and working tree, and the UTC day are unchanged, however long the answer took to compute, and SHALL notice a change to the code repository within 30 seconds
+    tests:
+    - name: memo::tests::a_code_read_is_kept_while_the_code_repository_is_unchanged
+      kind: unit
+      state: planned
+    - name: memo::tests::an_uncommitted_code_edit_changes_the_stamp_at_the_next_recheck
+      kind: unit
+      state: planned
+    - name: memo::tests::a_read_slower_than_the_recheck_is_served_from_the_memo_next_time
+      kind: unit
+      state: planned
+    - name: coderepo::tests::fingerprint_moves_with_a_commit_a_ref_or_an_uncommitted_edit
+      kind: unit
+      state: planned
+    - name: coderepo::tests::fingerprint_is_stable_while_nothing_changes
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN the review reads of one board revision are answered, THE SYSTEM SHALL compute the review queue at most once and walk the board's history at most once, shared by the summary, every group's rows, the queue, the attention badge and the Overview
+    tests:
+    - name: reviewgroups::tests::one_revision_computes_the_queue_once
+      kind: unit
+      state: planned
+    - name: reviewgroups::tests::a_board_or_code_change_computes_it_again
+      kind: unit
+      state: planned
+    - name: git::tests::one_revision_walks_history_once_for_every_path_asked
+      kind: unit
+      state: planned
+    - name: git::tests::a_new_head_walks_again
+      kind: unit
+      state: planned
+    - name: review::tests::the_queue_walks_board_history_once_for_every_docs_folded_item
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: THE SYSTEM SHALL give from the shared walk the same groups, rows, queue entries, docs-folded flags, settled texts and grant provenance that the per-item and per-file walks give
+    tests:
+    - name: git::tests::path_history_last_change_matches_git_log_one
+      kind: unit
+      state: planned
+    - name: git::tests::path_history_versions_follow_renames_as_git_log_follow
+      kind: unit
+      state: planned
+    - name: docdrift::tests::shared_context_gives_the_flags_of_flags_for_item
+      kind: unit
+      state: planned
+    - name: docdrift::tests::one_code_log_attributes_changes_as_per_item_logs
+      kind: unit
+      state: planned
+    - name: decisions::tests::grant_provenance_from_shared_history_matches_file_history
+      kind: unit
+      state: planned
+    - name: reviewgroups::tests::summary_slices_and_queue_match_the_unshared_answers
+      kind: unit
+      state: planned
+    - name: manual::tests::is_manual_test_in_agrees_with_dispatch_is_manual_test
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN the prepared records are judged, THE SYSTEM SHALL judge every record against the project loaded once for that judgement
+    tests:
+    - name: prepared::tests::judging_every_record_loads_the_board_once
+      kind: unit
+      state: planned
+  - id: R-8
+    kind: nfr
+    text: THE SYSTEM SHALL answer a cold review summary on a board shaped like this one within 3 seconds, with at most one walk of the board's history and at most three loads of the board
+    iso25010:
+    - Performance efficiency
+    scenario:
+      stimulus: GET /projects/<p>/review/summary with nothing kept for this revision
+      environment: Release build; a generated board of 430 items, 450 prepared records (60 manual-test), 2 granted delegations, 5 items waiting on docs-folded linking 10 texts each, 11,000 board commits, and a 2,000-commit code repository; warm file cache
+      response: The summary, equal to the unshared answer
+      measure: "Cold summary <= 3.0 s (this board's copy measured before the change: ~57 s release estimate with a code repository, 4-5 s without), board history walks <= 1 and board loads <= 3, checked by reviewgroups::perf::the_summary_answers_cold_within_budget; on this board's copy, cold <= 3.0 s with the release binary, recorded by tools/bench/review-reads.sh"
+    tests:
+    - name: reviewgroups::perf::the_summary_answers_cold_within_budget
+      kind: integration
+      state: planned
+  - id: R-9
+    kind: nfr
+    text: THE SYSTEM SHALL answer a repeat of a review read at an unchanged revision from the memo, with a code repository present and across a 30-second recheck
+    iso25010:
+    - Performance efficiency
+    scenario:
+      stimulus: 20 repeat GETs of /review/summary and the largest group's slice, half of them after a code-state recheck that found nothing changed
+      environment: Release build; the daemon over a generated 400-item board started in a code repository
+      response: 200 with the kept body or 304
+      measure: Median of 20 warm reads < 50 ms for the summary and < 150 ms for the slice, checked by review_groups::the_summary_and_a_group_slice_meet_their_budgets (extended with a code repository and a recheck)
+    tests:
+    - name: review_groups::the_summary_and_a_group_slice_meet_their_budgets
+      kind: integration
+      state: planned
+  - id: R-10
+    kind: nfr
+    text: THE SYSTEM SHALL answer the Review page's outline within 100 milliseconds cold, so the page draws its groups within a second of opening
+    iso25010:
+    - Performance efficiency
+    scenario:
+      stimulus: GET /projects/<p>/review/outline with nothing kept, then the page's first render
+      environment: Release build; the same generated board
+      response: Every group the config can have, then the tabs drawn with pending counts
+      measure: Cold outline <= 100 ms, checked by reviewgroups::perf::the_outline_answers_cold_within_budget; the first render holds every outline tab before the summary answers, checked by web::check_review_draws_groups_before_counts
+    tests:
+    - name: reviewgroups::perf::the_outline_answers_cold_within_budget
+      kind: integration
+      state: planned
+    - name: web::check_review_draws_groups_before_counts
+      kind: unit
+      state: planned
+  - id: R-11
+    kind: functional
+    text: WHEN the person opens the Review page cold on this board, THE SYSTEM SHALL let them see the decision groups at once, their counts within a few seconds, and while waiting that it is still working
+    tests:
+    - name: "manual: the person opens the Review page cold on this board and sees the groups at once, the counts within a few seconds, and the still-working line with its seconds while waiting"
+      kind: manual
+      state: planned
+  affects_docs:
+  - design/data-flow.md
+  - design/components/monitor.md
 created_at: 2026-11-17T09:14:10.91457062Z
-updated_at: 2026-11-17T09:14:31.082373168Z
+updated_at: 2026-11-17T09:46:08.791825723Z

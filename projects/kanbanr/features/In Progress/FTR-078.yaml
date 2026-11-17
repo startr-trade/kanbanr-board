@@ -205,7 +205,8 @@ definition:
     tests:
     - name: web::check_board_last_look_is_kept_in_this_browser
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 9e9886dd820fa610c31a6ca10e5400f5f280e58b
   - id: R-14
     kind: functional
     text: THE SYSTEM SHALL draw full cards in the Waiting on you, Ready, An agent is on it now and Blocked or stalled groups, and one-line rows in every other group and in the terminal lane
@@ -460,4 +461,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T09:32:48.57421201Z
+updated_at: 2026-11-17T09:33:01.676383333Z

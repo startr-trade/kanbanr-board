@@ -111,7 +111,7 @@ definition:
     - name: readiness::tests::design_review_is_held_while_the_design_touches_an_area_the_baseline_has_not_answered
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: 0c84e1fd9f43060240e2687255c8e8f3d7be663a
     - name: baseline::tests::an_answered_area_is_never_asked_again_and_a_deferred_one_is_asked_at_the_next_design_that_touches_it
       kind: unit
       state: green
@@ -346,4 +346,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-11T12:41:49.064067778Z
-updated_at: 2026-11-17T01:13:20.862416633Z
+updated_at: 2026-11-17T01:13:21.461952005Z

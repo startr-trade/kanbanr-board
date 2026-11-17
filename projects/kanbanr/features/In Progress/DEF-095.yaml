@@ -79,7 +79,8 @@ definition:
     tests:
     - name: prepared::tests::a_gate_result_is_listed_with_its_release_and_the_stages_that_ask_for_it
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 03a261e
     - name: web::check_releases_page_lists_prepared_records_no_form_shows
       kind: unit
       state: planned
@@ -201,4 +202,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T16:44:02.338686391Z
-updated_at: 2026-11-17T01:58:09.836801838Z
+updated_at: 2026-11-17T02:08:13.634789005Z

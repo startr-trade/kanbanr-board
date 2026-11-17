@@ -24,8 +24,8 @@ todo_lists:
     changed_at: 2026-11-16T23:41:28.33459157Z
   - key: T2
     text: "T2: api/crates/kanbanr-cli/src/buildrun.rs (new: RunRequest, run without the cache server, status, log, stats), main.rs (Command::Build(BuildCmd) with Run, Status, Log, Stats; ConfigCmd::Build). Tests buildrun::tests::a_j…"
-    state: InProgress
-    changed_at: 2026-11-17T00:33:37.538174927Z
+    state: Completed
+    changed_at: 2026-11-17T01:01:47.745943494Z
   - key: T3
     text: "T3: buildplan.rs (BuildEnv, build_env, base_dirs, Restart, needs_restart, parse_base_dirs), buildrun.rs (ensure_cache_server, the env applied in run, the status cache lines). Tests buildplan::tests::the_build_env_points_c…"
     state: NotStarted
@@ -358,4 +358,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.775171094Z
-updated_at: 2026-11-17T01:01:47.289151748Z
+updated_at: 2026-11-17T01:01:47.745943494Z

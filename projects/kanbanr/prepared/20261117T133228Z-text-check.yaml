@@ -1,0 +1,25 @@
+id: 20261117T133228Z-text-check
+kind: text-check
+subject:
+  item: DEF-104
+  target: item:FTR-041
+fields:
+  outcome: confirmed
+  why: Its release header (chips, stage stepper, next-step button, sign-off pills) shows recorded sign-offs and the person's release step; DEF-104's holder rule changes only who a pending verdict waits on, which the Releases text does not state
+  covers:
+    text_changed_at: 2026-11-17T08:22:42+05:30
+    text_hash: 28022d56759e7bb5
+    commits:
+    - 68cec39ec016c3f03f8573aff881332105437a37
+    - 7bff2be850c443d3c91abda4cbfc6610095e466c
+    - 421cf4e5ad11086047b33e85524fa976f7c8eb1b
+    edits: []
+sources:
+- label: The Releases page groups releases into Current, Planned and Released tabs, each release an accordion with a table of its items
+  url: item:FTR-041
+- label: DEF-104 change
+  url: commit:421cf4e5ad11086047b33e85524fa976f7c8eb1b
+by: Claude
+origin: conversation
+at: 2026-11-17T13:32:28.300389951Z
+rev: 421cf4e5ad11086047b33e85524fa976f7c8eb1b

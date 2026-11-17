@@ -185,7 +185,7 @@ definition:
     - name: profile::tests::touches_matches_file_tokens_by_path_boundary_and_words_whole
       kind: unit
       state: green
-      checked_rev: e92d11ef54182a13bc67fba54a55a4394de381eb
+      checked_rev: 5b71dd7e817dcd5f3f68e6e6f774c9e56f129835
   - id: R-5
     kind: functional
     text: WHEN a saved profile a project follows changes, THE SYSTEM SHALL report it in doctor and the session-start summary and SHALL change the project's areas only on request, never overwriting an answer already given
@@ -367,4 +367,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-11T12:41:49.064067778Z
-updated_at: 2026-11-17T06:48:06.935034503Z
+updated_at: 2026-11-17T06:48:07.899669764Z

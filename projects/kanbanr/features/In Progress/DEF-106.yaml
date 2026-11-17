@@ -176,8 +176,8 @@ definition:
     tests:
     - name: prepared::tests::judging_every_record_loads_the_board_once
       kind: unit
-      state: red
-      checked_rev: 981eec4faea4
+      state: green
+      checked_rev: 1ad6a39
   - id: R-8
     kind: nfr
     text: THE SYSTEM SHALL answer a cold review summary on a board shaped like this one within 3 seconds, with at most one walk of the board's history and at most three loads of the board
@@ -365,4 +365,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T09:14:10.91457062Z
-updated_at: 2026-11-17T10:33:12.652159184Z
+updated_at: 2026-11-17T10:33:13.198057095Z

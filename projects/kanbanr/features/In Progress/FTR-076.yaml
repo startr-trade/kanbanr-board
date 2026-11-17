@@ -328,6 +328,61 @@ definition:
     spec_rev: b54af66a256472cf
     status: Planned
     origin: monitor
+  - id: design-review
+    by: Venkatraman B
+    at: 2026-11-17T14:15:39.017069774Z
+    rev: e76e0ae1bc44c2ff
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 384b7924db6ecabc
+      "requirements/R-1/tests/web::check_charter_page_shows_every_charter_field": 8ec0ec4f2ee6c485
+      requirements/R-10: 0745c323ac522489
+      "requirements/R-10/tests/web::check_charter_charts_have_tables_and_links": 89aabff7c8aafb08
+      "requirements/R-10/tests/web::check_charter_says_when_it_was_read": 9d82a6728f54da26
+      requirements/R-11: 9fba2f53b2873cde
+      "requirements/R-11/tests/monitor_reads::the_charter_page_reads_stay_within_their_byte_budget": 8e6beb6abce9f5b2
+      "requirements/R-11/tests/view_daemon::the_charter_progress_read_meets_its_budget": 6ab7a956744c8d3b
+      requirements/R-12: 6cc948bc3fb9353c
+      "requirements/R-12/tests/manual: the person opens the Charter page when they want to see the project moving forward, and it reads as encouragement, not as a form": 2c2ea18601b23cb0
+      requirements/R-2: a6598a00170625e6
+      "requirements/R-2/tests/charterview::tests::a_goal_no_item_serves_reads_as_unserved": 7100db7a019f4a5c
+      "requirements/R-2/tests/charterview::tests::goal_progress_matches_the_overview_goal_counts": 3778de7a57d87c9c
+      "requirements/R-2/tests/web::check_charter_goal_rows_link_to_their_items": ecef9fcc83b97c96
+      requirements/R-3: df8d64b25f9e95b0
+      "requirements/R-3/tests/web::check_charter_lists_are_tables_with_nothing_dropped": 24975784dd38460a
+      requirements/R-4: 962591fbd0c454c4
+      "requirements/R-4/tests/charterview::tests::an_undated_next_release_carries_no_date": aa1de8e57dbd1300
+      "requirements/R-4/tests/charterview::tests::goal_marks_per_release_count_what_the_items_list_shows": f993483882c3f122
+      "requirements/R-4/tests/charterview::tests::the_way_travelled_lists_shipped_releases_in_ship_order_and_the_next_one": 6c1b1d9549bd9def
+      requirements/R-5: 92c072dde22f4aa0
+      "requirements/R-5/tests/charterview::tests::goal_series_rises_with_each_release_from_todays_evidence": 802ae22414a4dcb1
+      "requirements/R-5/tests/web::check_growth_chart_has_a_table_and_one_axis": 47f5d07a7a89b233
+      requirements/R-6: 02d0a1925e0f98a7
+      "requirements/R-6/tests/charterview::tests::a_citation_is_a_whole_token_never_a_substring": 95a4eac2fbf7e42f
+      "requirements/R-6/tests/charterview::tests::lesson_counts_match_the_lessons_list": da98a2d346f20754
+      "requirements/R-6/tests/charterview::tests::lessons_fall_into_the_release_cycle_they_were_learned_in": 568f63a1138c1388
+      requirements/R-7: 474ec41808876d40
+      "requirements/R-7/tests/charterview::tests::each_goal_carries_the_lessons_that_name_it": 0d4db7b5a8e1a5c1
+      "requirements/R-7/tests/web::check_charter_goal_rows_show_their_lessons": 7c90f6c9f0bfb5ea
+      requirements/R-8: b3202bf5364003ed
+      "requirements/R-8/tests/charterview::tests::recent_wins_are_the_latest_finished_items_that_serve_a_goal": 5e1e84e92e5fbca4
+      "requirements/R-8/tests/web::check_charter_since_last_visit_counts_what_changed": 2e12cf34fe953650
+      requirements/R-9: ca3ab04c10f4f1a4
+      "requirements/R-9/tests/charterview::tests::a_fresh_project_has_empty_sections_not_errors": b14c4bb7c2983d5e
+      "requirements/R-9/tests/web::check_charter_fresh_project_says_so_plainly": 2012aa77b56ea336
+      statement: b3b4661af0b3eb46
+      zachman/how: 6db87f16dd8be88f
+      zachman/what: 5a403c96e04a62c3
+      zachman/when: d9a38175491c9b9a
+      zachman/where: 50ded2b1cdee28f4
+      zachman/who: 6dd9700b5f2438d4
+      zachman/why: 2a8e18f9fe2a9998
+    spec_rev: e71dd05a60642dae
+    note: spec wording corrected to as built, 17 Nov; no requirement changed
+    status: In Progress
+    origin: terminal
   affects_docs:
   - design/components/monitor.md
   - design/data-flow.md
@@ -336,4 +391,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T06:16:46.6844283Z
-updated_at: 2026-11-17T14:01:24.594697033Z
+updated_at: 2026-11-17T14:15:39.017887149Z

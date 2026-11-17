@@ -274,8 +274,8 @@ The trade-offs to accept:
 - **Declines must be clear.** A declined request says why and offers the nearest valid move ("v0.8.0 instead?") as a new request.
 
 The shape:
-- Actions: "Plan into…" on the item page and on selected rows (Board, Plan, Releases), with one target per press, as Review does with one decision per group. A drag on the Plan timeline drafts the same request; it never moves anything by itself.
-- Under a delegation ([ADR-0019](/p/kanbanr/docs/file/decisions/0019-decisions-are-taken-where-the-project-ch.md)), the person can let Claude plan within a release without asking, and the page lists what Claude planned for review.
+- Actions: a planning action on selected rows of the Plan page and of a release's item table on the Releases page (not on the Board, which offers no move, and not on the item page), with one target per press, as Review does with one decision per group. A drag on the Plan timeline drafts the same request; it never moves anything by itself.
+- Delegating planning is not built: there is no `planning` verdict in a delegation, so each planning decision is the person's ([FTR-049](/p/kanbanr/feature/FTR-049)).
 
 ```mermaid
 sequenceDiagram
@@ -511,3 +511,4 @@ A manual judgement test stays only where a person's eye is the test ([FTR-039](/
 - [decisions/0009-the-monitor-ships-inside-the-binary-gzip.md](/p/kanbanr/docs/file/decisions/0009-the-monitor-ships-inside-the-binary-gzip.md): compression extends to API responses
 
 Items: [FTR-038](/p/kanbanr/feature/FTR-038) · [FTR-041](/p/kanbanr/feature/FTR-041) · [FTR-042](/p/kanbanr/feature/FTR-042) · [FTR-043](/p/kanbanr/feature/FTR-043) · [FTR-039](/p/kanbanr/feature/FTR-039) · [FTR-030](/p/kanbanr/feature/FTR-030) · [FTR-040](/p/kanbanr/feature/FTR-040) · [FTR-004](/p/kanbanr/feature/FTR-004) · [FTR-014](/p/kanbanr/feature/FTR-014) · [DEF-034](/p/kanbanr/feature/DEF-034) · [DEF-071](/p/kanbanr/feature/DEF-071) · [DEF-076](/p/kanbanr/feature/DEF-076)
+

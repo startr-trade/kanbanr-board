@@ -45,7 +45,8 @@ definition:
     tests:
     - name: local_mode::signoff_by_the_person_prints_the_person_when_an_earlier_signoff_was_delegated
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 53f8b13
     - name: tests::recorded_by_reads_the_named_signoff
       kind: unit
       state: green
@@ -107,4 +108,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T10:02:31.719764009Z
-updated_at: 2026-11-17T13:05:55.43579121Z
+updated_at: 2026-11-17T13:05:56.095436868Z

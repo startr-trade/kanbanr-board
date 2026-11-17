@@ -4409,3 +4409,18 @@
   note: v0.8.0 lane
   worktree: .claude/worktrees/ftr-059
   claimed_at: 2026-11-17T01:09:03.065447696Z
+- id: SC-255
+  role: build
+  item: DEF-077
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: fix/DEF-077-a-patch-release-plans-ready-for-promote
+  base: cd9e1a8f640d3676fa7ff4e57e5bd6f9af911ee5
+  issued_by: Venkatraman B
+  issued_at: 2026-11-17T01:15:55.496073165Z
+  expires_at: 2026-11-18T01:15:55.496073165Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/def-077
+  claimed_at: 2026-11-17T01:15:55.496073165Z

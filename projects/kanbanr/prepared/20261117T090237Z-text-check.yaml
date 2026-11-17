@@ -1,0 +1,27 @@
+id: 20261117T090237Z-text-check
+kind: text-check
+subject:
+  item: DEF-087
+  target: item:FTR-063
+fields:
+  outcome: confirmed
+  why: FTR-063 names walkthrough files for its press/step forms; DEF-087's since field, asked_log and the press-with-no-subject warning do not change what FTR-063 states
+  covers:
+    text_changed_at: 2026-11-17T14:00:04+05:30
+    commits:
+    - 157760fb480dd7d6f39cbd351133653903685bdd
+    - d6024f99bb39d9d35566ad420251f81c894c52a8
+    - ef651431e5f6e206da465901340d1b1b97a94920
+    - 760198ad3fcf8661407cddb9a85a1267dc51d12b
+    - 4b772a85050e282a3633f81966c8710ba946fd4b
+    - 4a47d87b217de791a4ebd936fc1d4af7bf7fd719
+    edits: []
+sources:
+- label: A walkthrough step can press twice on one page
+  url: item:FTR-063
+- label: DEF-087 change
+  url: commit:4a47d87b217de791a4ebd936fc1d4af7bf7fd719
+by: Claude
+origin: conversation
+at: 2026-11-17T09:02:37.033821291Z
+rev: 4a47d87b217de791a4ebd936fc1d4af7bf7fd719

@@ -91,9 +91,6 @@ definition:
       kind: unit
       state: green
       checked_rev: 9faea20
-    - name: "walkthrough: a release button asks before it acts, Cancel changes nothing, and the second press promotes the release it names"
-      kind: walkthrough
-      state: planned
   - id: R-4
     kind: functional
     text: "WHEN `kanbanr release undo <V> --reason <why>` runs for a release that is not shipped or superseded, whose newest stage change is a promotion by a person, with no tag named `<V>` in the repository, no `move_main` or `tag` action on the stages that change entered, and the release branch on no remote, THE SYSTEM SHALL record a stage change back to the stage before it (or to no stage) that names the stage undone, delete the release branch only when every commit on it beyond its base is one kanbanr wrote (`Release <V>: …`) and it is checked out nowhere, and otherwise SHALL refuse and change nothing, naming why"
@@ -196,4 +193,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T14:48:59.876747942Z
-updated_at: 2026-11-17T07:42:44.632096388Z
+updated_at: 2026-11-17T12:55:28.160095733Z

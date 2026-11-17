@@ -192,6 +192,38 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  - id: design-review
+    by: Claude
+    at: 2026-11-17T12:55:54.021539193Z
+    rev: 83619baf14284c60
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: f468353517564d79
+      "requirements/R-1/tests/local_mode::release_list_prints_newest_first": f20abdbbb54fa729
+      "requirements/R-1/tests/releases::tests::releases_are_listed_newest_first_by_version": 729eaf7e21be5b80
+      requirements/R-2: 6da7460bd2cb0bcf
+      "requirements/R-2/tests/releases::tests::the_plan_button_names_the_release_and_the_stage": e3714e7f1d8c13ea
+      requirements/R-3: 13b20b9146d346f1
+      "requirements/R-3/tests/web::release_button_names_the_release_and_asks_first": c530139bf967cd66
+      requirements/R-4: 3f86c64e3ddeb95f
+      "requirements/R-4/tests/local_mode::release_undo_steps_a_mistaken_candidate_back_from_the_cli": f0bbf49b89ec2839
+      "requirements/R-4/tests/releases::tests::undo_refuses_a_tagged_pushed_or_main_moving_stage_and_a_foreign_commit": b8b31c63b90c9cf6
+      "requirements/R-4/tests/releases::tests::undo_steps_the_newest_stage_back_and_deletes_a_branch_only_kanbanr_wrote": af4ceb4f9df28f25
+      requirements/R-5: 4aa166159a9b928d
+      "requirements/R-5/tests/origin::tests::release_undo_is_a_verdict_refused_to_claude": 405e3cf7fc9889df
+      statement: 6c3b7e4b8f33a958
+      zachman/how: b20bbd5e647909ad
+      zachman/what: bdd6c485f76f55c8
+      zachman/when: dc344ff62d4b15c5
+      zachman/where: 5010b88a03816fa1
+      zachman/who: 66fa547b8fcddc3e
+      zachman/why: 36c882ccd51dc038
+    spec_rev: 65c6addbf73c2621
+    note: re-signed after the 17 Nov definition batch (test names, EARS wording, walkthrough tests moved to v0.10.0, paths)
+    status: In Progress
+    origin: delegated
+    delegation: DLG-001
   affects_docs:
   - design/data-flow.md
   - design/data-model.md
@@ -200,4 +232,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T14:48:59.876747942Z
-updated_at: 2026-11-17T12:55:52.791773645Z
+updated_at: 2026-11-17T12:55:54.021539193Z

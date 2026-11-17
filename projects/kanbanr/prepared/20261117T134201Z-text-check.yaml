@@ -1,0 +1,27 @@
+id: 20261117T134201Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: doc:notes/SPK-001-view-at-a-position.md
+fields:
+  outcome: confirmed
+  why: The spike note is FTR-003's dated proof; its FTR-016 mentions (public names FTR-004 and FTR-016 assume are present, position-v1.json copied byte for byte from katalogr) match fixtures/contract/position-v1.json with its 8 cases and position.rs's PositionRef as FTR-016 uses them
+  covers:
+    text_changed_at: 2026-11-15T15:53:16+05:30
+    text_hash: f5e7767802131c5c
+    commits:
+    - f087a243436d3224246ddd5d5700889b35b33cd8
+    - cc8ac841df5a919f5d52b006b528f1e49f264975
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    - a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+    edits: []
+sources:
+- label: "SPK-001 result: a view at a position (main, a branch, uncommitted)"
+  url: doc:notes/SPK-001-view-at-a-position.md
+- label: FTR-016 change
+  url: commit:a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+by: Claude
+origin: conversation
+at: 2026-11-17T13:42:01.643860606Z
+rev: a1398ec28c8879fc1b62eff876a02d6c4fa522b4

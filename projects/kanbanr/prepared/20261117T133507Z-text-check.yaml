@@ -1,0 +1,29 @@
+id: 20261117T133507Z-text-check
+kind: text-check
+subject:
+  item: DEF-106
+  target: item:FTR-045
+fields:
+  outcome: confirmed
+  why: FTR-045's background worker warms the summary routes into the memo by stamp and keeps drift in memory; DEF-106 changes the stamp's content but the warm-before-drift order, skip-if-hit rule and per-item drift staying on demand all still hold in background.rs and docdrift.rs.
+  covers:
+    text_changed_at: 2026-11-17T01:03:57+05:30
+    text_hash: d1e20d92d63fa273
+    commits:
+    - 86c3055eaa50e4dec9f55b6efb83e40cba86e02b
+    - b860b26c554cb72409685f39ea7f4031d55a84bf
+    - 299a91bc4dca02f103b8495bceb5f09538d6591d
+    - 2ec2a55bb69c89886a4a52bf989ff05e2b3a9842
+    - e257f552c19634a69a6fe7090e67cf504608905e
+    - 53026ea068f44c231ae5e3f89ca61ddd6585f539
+    - c162a2ca8fe8d2836a4043959d4114d64ab7cff0
+    edits: []
+sources:
+- label: Docs drift is computed in the background, not on request
+  url: item:FTR-045
+- label: DEF-106 change
+  url: commit:c162a2ca8fe8d2836a4043959d4114d64ab7cff0
+by: Claude
+origin: conversation
+at: 2026-11-17T13:35:07.981411762Z
+rev: c162a2ca8fe8d2836a4043959d4114d64ab7cff0

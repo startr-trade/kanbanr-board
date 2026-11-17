@@ -1121,7 +1121,7 @@ flowchart LR
   new project's config; an existing project opts in with `catalog baseline init` or
   `config method --on system-baseline`. `Check::DesignSections` is judged wherever a gate asks for the
   Design, per item kind (`design::required_sections`: a feature needs Design, Implementation tasks and
-  Affects docs; a defect Cause, Fix and Affects docs; and so on).
+  Affects docs; a defect Design, Cause, Fix and Affects docs; and so on).
 - **Accepting.** `accept` recomputes the pins, refuses if `!can_accept`, appends an `Acceptance`
   (time, by, origin, note, the prepared record, the pins and their `rev`), and never rewrites an
   earlier one. `Verdict::AcceptSystemBaseline` is the person's in every mode; no delegation covers
@@ -1183,6 +1183,7 @@ the position picker, reached from Docs. A relative `docs/` link in a spec is a `
 board doc: the monitor links it at the item's position, and doctor's `scan_repository_links`
 reports one that is not in the code repository at the item's position (at main for an item with no
 branch yet).
+
 
 
 

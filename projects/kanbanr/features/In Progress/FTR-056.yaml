@@ -158,11 +158,11 @@ definition:
     - name: aliases::tests::the_recode_plan_gives_each_mismatched_item_its_kinds_next_code
       kind: unit
       state: green
-      checked_rev: 1cbbe12
+      checked_rev: 981eec4faea4
     - name: aliases::tests::the_recode_plan_is_empty_when_every_code_fits
       kind: unit
       state: green
-      checked_rev: 1cbbe12
+      checked_rev: 981eec4faea4
     - name: local_mode::feature_recode_prints_the_plan_and_writes_nothing
       kind: integration
       state: planned
@@ -173,15 +173,15 @@ definition:
     - name: store::tests::applying_a_recode_plan_renames_every_item_in_one_write
       kind: unit
       state: green
-      checked_rev: 1cbbe12
+      checked_rev: 981eec4faea4
     - name: store::tests::a_stale_recode_plan_is_refused_and_changes_nothing
       kind: unit
       state: green
-      checked_rev: 1cbbe12
+      checked_rev: 981eec4faea4
     - name: write::tests::claude_cannot_apply_a_recode_plan
       kind: unit
       state: green
-      checked_rev: 1cbbe12
+      checked_rev: 981eec4faea4
     - name: prepared::tests::confirming_a_recode_plan_applies_it_as_the_person
       kind: unit
       state: green
@@ -194,7 +194,7 @@ definition:
       state: planned
     - name: reviewgroups::tests::a_prepared_recode_plan_is_its_own_group
       kind: unit
-      state: red
+      state: green
       checked_rev: 981eec4faea4
   - id: R-8
     kind: functional
@@ -364,4 +364,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T14:22:10.573701353Z
-updated_at: 2026-11-17T08:41:39.684332936Z
+updated_at: 2026-11-17T08:45:17.917590994Z

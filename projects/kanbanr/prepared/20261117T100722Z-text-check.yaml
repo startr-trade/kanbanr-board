@@ -1,0 +1,27 @@
+id: 20261117T100722Z-text-check
+kind: text-check
+subject:
+  item: FTR-004
+  target: doc:design/overview.md
+fields:
+  outcome: confirmed
+  why: its Docs at a position paragraph names picks.rs, repodocs.rs, the five routes, doc show --at and the picker as built
+  covers:
+    text_changed_at: 2026-11-17T15:15:30+05:30
+    commits:
+    - b796d845a6eec433e6569990bf98479cb9956cef
+    - 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+    edits:
+    - 2f6abf323a102693e55000795eab76ec88174afa
+    - 9c1b7449b967ee3dbbd5607492efa202c1f30678
+    - 5d262f80bc3f6e167f0c2cf3d51bb2e27eb4f703
+    - 48bc48ea07abce74cff38f560ab2ec2390700414
+sources:
+- label: Architecture overview
+  url: doc:design/overview.md
+- label: FTR-004 change
+  url: commit:3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+by: Claude
+origin: conversation
+at: 2026-11-17T10:07:22.194797031Z
+rev: 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52

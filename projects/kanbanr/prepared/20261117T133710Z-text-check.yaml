@@ -1,0 +1,27 @@
+id: 20261117T133710Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: Compared the plan's FTR-035 lines (X4 ReviewPage order after FTR-057, X14 origin.rs T3/T4 after FTR-006 T4, hooks.rs chain DEF-093 then FTR-059 then FTR-035, main.rs T1, store.rs/models.rs T3, local_mode T5, FeaturePage-free) with FTR-035's tasks T1-T9 as built; the order matches
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    text_hash: d44c43513720e0cc
+    commits:
+    - 6d1e3bc9e75b37773af12dc4fc5675e92a8a5aa8
+    - 26d9f33f3f5e5a9362599073a7921ed7280001ac
+    - 83f918db98ee99439f0bc5f627d6e4902c91b49e
+    - 34c47ce1f07454f1f03fa2268735353959e05517
+    - 73628de691ce83c086ab94b3deb401e77049ccf9
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: FTR-035 change
+  url: commit:73628de691ce83c086ab94b3deb401e77049ccf9
+by: Claude
+origin: conversation
+at: 2026-11-17T13:37:10.497085681Z
+rev: 73628de691ce83c086ab94b3deb401e77049ccf9

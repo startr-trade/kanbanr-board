@@ -1,0 +1,24 @@
+id: 20261117T133611Z-text-check
+kind: text-check
+subject:
+  item: MNT-014
+  target: item:DEF-105
+fields:
+  outcome: confirmed
+  why: DEF-105 reads the code repository with one Refs log and one rename log in docsbuilt.rs and uses none of the board-history questions MNT-014 moved onto the shared walk.
+  covers:
+    text_changed_at: 2026-11-17T15:46:51+05:30
+    text_hash: d1a49bb4da884599
+    commits:
+    - b200febac77ee94e354c2720fc24ac4ca2e6ac1f
+    - c0dab82d007953eb256db937d7806ab3ddd6c809
+    edits: []
+sources:
+- label: check reports an item's repository docs as unchanged once its branch is merged into the sprint
+  url: item:DEF-105
+- label: MNT-014 change
+  url: commit:c0dab82d007953eb256db937d7806ab3ddd6c809
+by: Claude
+origin: conversation
+at: 2026-11-17T13:36:11.220724774Z
+rev: c0dab82d007953eb256db937d7806ab3ddd6c809

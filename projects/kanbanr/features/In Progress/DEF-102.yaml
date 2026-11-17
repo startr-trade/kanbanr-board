@@ -35,7 +35,8 @@ todo_lists:
     changed_at: 2026-11-17T11:41:43.183859897Z
   - key: T5
     text: "T5 End to end: the crash at each step and the stress test — (HOT `local_mode.rs`). `api/crates/kanbanr-cli/tests/local_mode.rs`: `local_mode::a_write_killed_at_each_step_is_committed_once_or_not_at_all` (R-5): one sub-case per `FAULT_STEPS` entry, with `KANBANR_FAULT=<step>` on the first `kanbanr test` and an abort exit expected; `local_mode::concurrent_writers_and_readers_commit_every_write_exactly_once` (R-6), as the test plan says, printing p50, p99 and the longest lock wait, and asserting `LOCK_WAIT ≥ 10 × p99` and the added cost ≤ 50 ms median against a run with `KANBANR_FAULT` unset on the same board before the journal (measure on the line first and record both numbers in the task log); `local_mode::a_write_that_cannot_commit_exits_non_zero_and_changes_nothing` (R-2), with `KANBANR_COMMIT_WAIT_MS=200` and `index.lock` created by the test. Write all three first, against the line's code, and record the red results; then rerun after T4. Depends on T4 (green), — (red). [sonnet] 3 agent-hours."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T12:00:06.675899308Z
   - key: T6
     text: "T6 Text checks keyed on the text — `api/crates/kanbanr-core/src/docdrift.rs`: `Flag.target_hash`; the `text_hash` parameter of `flag_for`/`flag_after`; `flags_for_changes` passes `changed_at` the spec file when it exists, else the YAML. `api/crates/kanbanr-core/src/prepared.rs`: `covers.text_hash` in `prepare_text_check`; `settles` with the hash rule and the legacy rule. Regenerate `docs/guide/reference/openapi.json` (HOT) with `cargo run -p kanbanr-core --features schema --example openapi`. Tests (red first, in `prepared::tests`): `prepared::tests::a_text_check_still_settles_after_a_task_or_test_write_on_its_target` (R-8), `prepared::tests::a_text_check_lapses_when_its_target_text_changes` (R-8), `prepared::tests::a_text_check_still_settles_after_its_target_item_moves` (R-8), `prepared::tests::a_record_made_before_text_hashes_settles_while_the_text_is_unchanged` (R-9). Rerun the DEF-050 cases named under neighbours, `docdrift::tests`, `review::tests` and `contract::server::contract_matches_openapi`. Depends on —. [sonnet] 3 agent-hours."
     state: Completed
@@ -298,4 +299,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T23:19:40.449979573Z
-updated_at: 2026-11-17T11:53:03.195223944Z
+updated_at: 2026-11-17T12:00:06.675899308Z

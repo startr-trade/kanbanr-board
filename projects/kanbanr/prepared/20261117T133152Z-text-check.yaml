@@ -1,0 +1,26 @@
+id: 20261117T133152Z-text-check
+kind: text-check
+subject:
+  item: DEF-105
+  target: doc:design/data-flow.md
+fields:
+  outcome: confirmed
+  why: Checked the docs-folded section's repository-docs paragraph (branch diff plus refs_touched, resolve/renames_on/moved_to with 16 steps, no-file sentence, one Refs log and at most one rename log) against docsbuilt.rs as built.
+  covers:
+    text_changed_at: 2026-11-17T18:59:06+05:30
+    text_hash: 29f10da8b36b5efc
+    commits:
+    - e299ee9fa5f28fa6c956209d2363db6fad17e18d
+    - e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b
+    edits:
+    - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+    - 5fdae2825327dd6ee27c092fb944919b4c52060e
+sources:
+- label: Data flow
+  url: doc:design/data-flow.md
+- label: DEF-105 change
+  url: commit:e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b
+by: Claude
+origin: conversation
+at: 2026-11-17T13:31:52.506476127Z
+rev: e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b

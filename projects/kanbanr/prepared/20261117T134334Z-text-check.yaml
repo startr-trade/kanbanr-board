@@ -1,0 +1,24 @@
+id: 20261117T134334Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:MNT-007
+fields:
+  outcome: confirmed
+  why: MNT-007 says its and MNT-002's tracked test names stay as they are and that it builds after MNT-002 because both edit ci.yml; test_docs_layout.TestLayout names are unchanged and MNT-002 landed first.
+  covers:
+    text_changed_at: 2026-11-17T03:22:28+05:30
+    text_hash: 4c9f559653d50e01
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    edits: []
+sources:
+- label: Bring kanbanr's pipeline in line with the shared Rust CI practices
+  url: item:MNT-007
+- label: MNT-002 change
+  url: commit:3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+by: Claude
+origin: conversation
+at: 2026-11-17T13:43:34.392863381Z
+rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef

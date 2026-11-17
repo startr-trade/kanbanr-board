@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1 Core: an item's Refs commits count, merged or not — `api/crates/kanbanr-core/src/docsbuilt.rs`: `build_started_at`, `refs_touched` (with its private `valid_code` and the time normalisation), `line_of` (extracted), and steps 1 to 3 and 5 of `repository_unbuilt`'s new body without the move part (every listed path judged as named; the \"no commit for <CODE> since it entered <status>\" wording). Add a `#[cfg(test)]` counter of git logs run. Tests (red first): `docsbuilt::tests::a_doc_written_in_an_earlier_merged_wave_reads_as_built` (R-1), `a_doc_touched_by_a_refs_commit_on_another_branch_reads_as_built` (R-1), `a_commit_under_an_earlier_code_counts_for_the_item` (R-1), `an_unmerged_commit_without_a_trailer_on_the_branch_still_counts` (R-2), `a_refs_commit_before_the_build_stage_does_not_count` (R-3), `another_items_commit_through_a_catch_up_merge_does_not_count` (R-3). Update the message assertion of `a_merged_branch_that_changed_nothing_still_reads_as_not_built`. Rerun `docsbuilt::tests::*`, `readiness::tests::*`. Depends on —. [sonnet] 2.5 agent-hours."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T10:18:36.458543325Z
   - key: T2
     text: "T2 Core: listed paths resolved through renames; no-file names said so — `api/crates/kanbanr-core/src/docsbuilt.rs`: `RepoDoc`, `resolve`, `renames_on`, `moved_to`, `resolved_repository_docs`; step 4 and the moved and no-file wording of step 5; `moved_on` and `docs_read_at` over the resolved paths (`docs_read_at` keeps its signature, so `dispatch.rs` is unchanged). Tests (red first): `docsbuilt::tests::a_doc_listed_under_its_old_path_is_judged_at_its_new_path` (R-4), `a_chain_of_renames_is_followed_to_the_path_today` (R-4), `a_signoff_pins_and_lapses_on_the_moved_path` (R-4), `a_name_that_is_no_file_says_so` (R-5), `the_repository_docs_cost_one_log_and_at_most_one_rename_log` (R-6). Rerun `docsbuilt::tests::*`, `readiness::tests::*`, `review::tests::*`, and the CLI's check tests (`cargo test -p kanbanr-cli check`). Depends on T1. [sonnet] 2 agent-hours."
     state: NotStarted
@@ -206,4 +207,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T08:28:45.281157488Z
-updated_at: 2026-11-17T10:16:50.92964178Z
+updated_at: 2026-11-17T10:18:36.458543325Z

@@ -205,7 +205,7 @@ definition:
     tests:
     - name: reviewgroups::tests::the_system_baseline_acceptance_is_its_own_group
       kind: unit
-      state: red
+      state: green
       checked_rev: 981eec4faea4
     - name: web::system_baseline
       kind: unit
@@ -348,4 +348,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243367992Z
-updated_at: 2026-11-17T11:08:54.731533392Z
+updated_at: 2026-11-17T12:16:31.881641433Z

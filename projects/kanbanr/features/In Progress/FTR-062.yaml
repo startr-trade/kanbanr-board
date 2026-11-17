@@ -173,7 +173,8 @@ definition:
       checked_rev: 981eec4faea4
     - name: local_mode::the_merge_queue_integrates_branches_one_at_a_time_on_the_last
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 84175c0
     - name: local_mode::the_merge_queue_refuses_a_red_or_conflicting_branch_and_leaves_the_line
       kind: integration
       state: planned
@@ -371,4 +372,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.775171094Z
-updated_at: 2026-11-17T03:43:39.614976345Z
+updated_at: 2026-11-17T04:02:18.917599241Z

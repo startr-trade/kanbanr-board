@@ -27,7 +27,8 @@ todo_lists:
     changed_at: 2026-11-17T09:56:15.933869839Z
   - key: T3
     text: "T3 Core: the queue, the groups and Needs you say what Claude holds — `api/crates/kanbanr-core/src/review.rs`: `Held`, `ReviewEntry::asked`, `ReviewEntry.held`, `ReviewEntry.claudes`, `Inputs.decisions`/`now`; `api/crates/kanbanr-core/src/reviewgroups.rs`: `ReviewRow.held_by`/`held_until` + pill, held rows `counted: false` and ordered last, `GroupCount.held`, `summary` keeps held-only groups, `Holds`, `HeldDecision`, `summary_with_holds`, `Board.all`/`now`; `api/crates/kanbanr-core/src/attention.rs`: `Attention.delegated`, `DelegatedAttention`, `DelegationHold`, `HeldCount`, `DelegationEnding`, `ENDING_SOON_HOURS = 72`, `DECIDED_MAX = 50`, `delegated_attention`, the `delegated` group line `yours: false` while any delegation is in force. Tests (red first): `review::tests::an_entry_says_which_of_its_decisions_a_delegation_holds` (supporting R-4: approve held → `held` [approve], `claudes` true; approve held + which-release → `claudes` false; two sign-offs, one held → `claudes` false), `reviewgroups::tests::a_row_a_delegation_holds_is_shown_last_and_not_counted` (supporting R-4: count, held, ready, row order, pill text, a held-only group still listed with count 0), `attention::tests::delegated_mode_counts_only_the_persons_decisions` (supporting R-4, R-5: `total` excludes held rows and the delegated line; `delegated.in_force`, `holds` totals by verdict, `decided` newest first), `attention::tests::a_delegation_ending_within_three_days_is_listed_with_what_returns` (R-6 core half); rerun `reviewgroups::tests`, `attention::tests`, `review::tests`. Depends on T1. [sonnet] 4 agent-hours."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T09:56:29.486992956Z
   - key: T4
     text: "T4 Session-start summary counts only the person's — `api/crates/kanbanr-core/src/recover.rs`: `Waiting.held: Vec<(String, usize)>` and the held sentence in `mandatory`; `api/crates/kanbanr-cli/src/recover.rs`: `gather` filters entries with `claudes == true` out of `items` and fills `held` (full and brief forms). Tests (red first): `recover::tests::the_held_line_names_each_delegation` (supporting R-4: render with `held` [(DLG-001, 3), (DLG-002, 1)] prints the sentence; empty `held` prints none; the 400-item budget case unchanged), `local_mode::session_start_counts_only_the_persons_decisions` (R-4, in `api/crates/kanbanr-cli/tests/local_mode.rs`, using `recover_scratch`; the person's grant from the terminal); rerun `local_mode::the_session_summary_of_a_400_item_board_stays_under_budget`. Depends on T3. [sonnet] 2 agent-hours."
     state: NotStarted
@@ -179,4 +180,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:24:43.564058326Z
-updated_at: 2026-11-17T09:56:15.933869839Z
+updated_at: 2026-11-17T09:56:29.486992956Z

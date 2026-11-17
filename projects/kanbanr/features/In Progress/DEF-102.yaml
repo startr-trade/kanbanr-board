@@ -22,8 +22,8 @@ todo_lists:
     state: NotStarted
   - key: T2
     text: "T2 A commit that waits, reports and can be undone — `api/crates/kanbanr-core/src/git.rs`: `COMMIT_WAIT` (+ `KANBANR_COMMIT_WAIT_MS`), `CommitError` with its `Display`, and `commit_write` with the backoff, the `Locked`/`Modified` handling and the `fault(\"staged\")` call (`crate::write::fault`; add a stub `pub(crate) fn fault(_: &str) {}` in `write.rs` if T4 has not landed); `commit_local` over `commit_write`, `changed_paths`, `restore_to_head`; `api/crates/kanbanr-core/src/architecture.rs`: `BOARD_COMMIT_CALLS` gains `\"commit_write(\"`. Tests (red first): `git::tests::commit_write_waits_out_a_held_index_lock` (R-1), `git::tests::commit_write_retries_when_head_moved_under_it` (R-1; a `#[cfg(test)]` hook `BEFORE_COMMIT: thread_local Option<Box<dyn Fn()>>` called between staging and `repo.commit`), `git::tests::commit_write_gives_up_after_its_wait_and_names_the_lock` (R-2), `git::tests::restore_to_head_puts_back_changed_and_removes_new_files` (R-2). Rerun `git::tests` and `architecture::tests`. Depends on —. [sonnet] 3 agent-hours."
-    state: InProgress
-    changed_at: 2026-11-17T11:00:04.020617861Z
+    state: Completed
+    changed_at: 2026-11-17T11:00:06.076770928Z
   - key: T3
     text: "T3 The write journal — `api/crates/kanbanr-core/src/writejournal.rs` (new) with `Journal`, `path`, `begin`, `end`, `pending`, `Recovery` and `recover` as in Public signatures; `lib.rs`: `pub mod writejournal;`. Tests: `writejournal::tests::recover_after_a_commit_only_clears_the_journal` (R-5), `writejournal::tests::recover_restores_only_what_the_dead_write_changed` (R-5), `writejournal::tests::the_journal_lives_in_the_git_dir_and_is_never_tracked` (R-5). Depends on T2. [sonnet] 2 agent-hours."
     state: NotStarted
@@ -280,4 +280,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T23:19:40.449979573Z
-updated_at: 2026-11-17T11:00:04.020617861Z
+updated_at: 2026-11-17T11:00:06.076770928Z

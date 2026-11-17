@@ -209,7 +209,8 @@ definition:
     tests:
     - name: web::check_home_redirects_to_the_only_project
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 2c17f56
   - id: R-13
     kind: functional
     text: WHERE a number on the Overview has no list page (cycle time, rework), THE monitor SHALL show it without a link and offer the sentence 'Ask Claude for the flow report.' to copy
@@ -345,4 +346,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.127420259Z
-updated_at: 2026-11-17T06:56:25.280116063Z
+updated_at: 2026-11-17T06:56:26.358611599Z

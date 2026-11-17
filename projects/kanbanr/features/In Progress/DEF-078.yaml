@@ -85,7 +85,8 @@ definition:
     tests:
     - name: releases::tests::preparing_again_replaces_a_stale_untouched_draft
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 2fc57a1
   - id: R-4
     kind: functional
     text: WHILE a release's notes are an untouched draft that names other items than would ship, THE SYSTEM SHALL warn in the promotion plan, naming the items missing from the draft and those it names that would not ship
@@ -175,4 +176,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:54:56.381247291Z
-updated_at: 2026-11-17T02:14:02.584784709Z
+updated_at: 2026-11-17T02:14:03.100166735Z

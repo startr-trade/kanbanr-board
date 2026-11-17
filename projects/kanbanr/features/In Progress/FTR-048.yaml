@@ -96,7 +96,8 @@ definition:
     tests:
     - name: web::check_needs_you_badge_and_drawer
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 36b3326
   - id: R-4
     kind: functional
     text: "WHEN a project is opened, THE monitor SHALL land on its Overview, showing in order: Needs you, Now, what the board holds, Goals, Recent decisions and ADRs, and Activity; and the Board SHALL move to its own path"
@@ -335,4 +336,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.127420259Z
-updated_at: 2026-11-17T02:26:11.145364437Z
+updated_at: 2026-11-17T02:38:29.81810025Z

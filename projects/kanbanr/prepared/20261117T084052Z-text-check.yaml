@@ -1,0 +1,23 @@
+id: 20261117T084052Z-text-check
+kind: text-check
+subject:
+  item: DEF-077
+  target: item:DEF-019
+fields:
+  outcome: corrected
+  correction: DEF-077
+  covers:
+    text_changed_at: 2026-11-17T03:40:59+05:30
+    commits:
+    - b97bdccd6b74341fbd92b03bed2f3bd9654fa0fc
+    - 09891d4ed3fc1374831a2e4100031e186fa74fac
+    edits: []
+sources:
+- label: An item shows as released before its release is cut
+  url: item:DEF-019
+- label: DEF-077 change
+  url: commit:09891d4ed3fc1374831a2e4100031e186fa74fac
+by: Claude
+origin: conversation
+at: 2026-11-17T08:40:52.011358513Z
+rev: 09891d4ed3fc1374831a2e4100031e186fa74fac

@@ -98,7 +98,8 @@ definition:
     tests:
     - name: web::check_data_cache_records_when_a_read_started
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 53026ea
     - name: web::check_still_working_shows_elapsed_seconds
       kind: unit
       state: planned
@@ -387,4 +388,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T09:14:10.91457062Z
-updated_at: 2026-11-17T11:45:19.726326373Z
+updated_at: 2026-11-17T11:45:20.596420289Z

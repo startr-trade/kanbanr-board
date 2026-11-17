@@ -106,7 +106,8 @@ definition:
     tests:
     - name: monitor_reads::an_unchanged_read_revalidates_as_not_modified
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 3c45db3
     - name: memo::tests::a_stamp_changes_with_a_board_event_a_commit_or_the_day
       kind: unit
       state: green
@@ -343,4 +344,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-17T00:05:57.124743849Z
+updated_at: 2026-11-17T00:05:57.9109302Z

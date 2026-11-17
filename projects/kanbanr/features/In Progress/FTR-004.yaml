@@ -45,8 +45,8 @@ todo_lists:
     changed_at: 2026-11-17T06:17:52.00421484Z
   - key: T7
     text: "T7: CLI. main.rs: DocCmd::Show { path, #[arg(long)] at: Option<String> }; with at, client.get_in(\"/projects/{p}/repo-docs/content?path=&at=\", code_repo().as_deref()), print the banner line, a blank line, the text; --j…"
-    state: InProgress
-    changed_at: 2026-11-17T06:34:03.253815737Z
+    state: Completed
+    changed_at: 2026-11-17T06:40:47.3126814Z
   - key: T8
     text: "T8: Monitor. types.ts (Resolved, RepoDoc, RepoTree, PickView, Signoff.position?, Signoff.docs_read?); api.ts (getPositions, getPosition, getRepoTree, getRepoDoc, repoDocRawUrl); position.ts (currentPick(search), withA…"
     state: NotStarted
@@ -355,4 +355,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243319086Z
-updated_at: 2026-11-17T06:34:03.253815737Z
+updated_at: 2026-11-17T06:40:47.3126814Z

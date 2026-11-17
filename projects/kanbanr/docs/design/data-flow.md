@@ -594,6 +594,54 @@ everything stale.
 Nothing on this path writes. The memo, the generations and the index are derived and in memory
 ([ADR-0005](/p/kanbanr/docs/file/decisions/0005-reading-a-board-never-rewrites-it.md)).
 
+## How the board's lanes know their flow ([FTR-078](/p/kanbanr/feature/FTR-078))
+
+The Board's lane headers say how many items came in and went out lately and how long the oldest
+has waited. Two derived fields in the compact index carry it; nothing is stored (ADR-0005) and no
+route is added.
+
+- **`IndexItem.entered_on`** (`monitorindex::entered_on`): the `YYYY-MM-DD` of the last history
+  move whose `to` is the item's current status and whose `from` differs; else its creation day;
+  empty (and left out of the answer) when that time does not start with a date.
+- **`CompactIndex.flow`** (`monitorindex::lane_flow`): one `LaneFlow { status, days }` per displayed
+  status, each day `FlowDay { day, entered, left }`, ascending, only days on which something moved.
+  A move counts once, `entered` on its `to` lane and `left` on its `from` lane; moves from a status
+  to itself and moves with no date are skipped. The window is `FLOW_WINDOW_DAYS` = 28 days, today
+  included, counted when the index is built from `now_rfc3339()`'s date. The days are absolute, so
+  the monitor counts its own last 7 from them (`boardModel.ts`).
+
+Surfaces: `GET /api/projects/{project}/index`. Affects docs: [the monitor component](/p/kanbanr/docs/file/design/components/monitor.md).
+
+## Who holds a decision, and what "needs you" counts in delegated mode ([DEF-104](/p/kanbanr/feature/DEF-104))
+
+`decisions::holder(d, verdict, item, now)` is the one rule for "Claude holds this". It is `None`
+unless the mode is `delegated`; `None` for a ratify while the item has open overrides (DEF-043,
+never delegable); otherwise the first delegation in file order that `covers` the verdict (granted,
+unexpired, names the verdict, every selector matches). It does not check how the grant was
+recorded. `waiting` places a covered verdict with Claude (`Place::Delegated`, naming the
+delegation), `readiness` leaves its gap out of the person's count, and `review` marks the entry
+as held, all through this function, so they cannot disagree.
+
+`attention::attention` returns `Attention.delegated: Option<DelegatedAttention>`, present only in
+`delegated` mode while a delegation is in force or one has an ending line. It splits what waits in
+three:
+
+- **Yours.** `Attention.total` counts only the person's own lines (`yours`). While a delegation is
+  in force the Review page's `delegated` group is shown but `yours` is false, so Claude's verdicts
+  are checked, not counted.
+- **Decided, to keep or undo.** `decided`: the verdicts Claude recorded under a delegation
+  (`decisions::to_review`, `origin: delegated` approvals, ratifications and sign-offs) that the
+  person has not yet kept or undone, newest first, at most `DECIDED_MAX` = 50, with `decided_total`.
+  That is the "since you last looked" list: a kept or undone decision leaves it.
+- **Held.** `holds`: per delegation in force, the decisions it still holds by verdict, in the
+  delegation's own `verdicts` order, zero counts left out. `ending`: delegations ending within
+  `ENDING_SOON_HOURS` = 72, or ended or revoked within them, with `returns`, how many decisions
+  come back to the person; `in_force` lists the delegations in force.
+
+When a delegation ends or is revoked its verdicts are the person's again (DEF-104 R-2): they leave
+`holds` and count in `total`. Surfaces: the Needs-you badge and drawer, the Overview's action
+cards, the Review page. Affects docs: [the monitor component](/p/kanbanr/docs/file/design/components/monitor.md).
+
 ## How several agents take an item's tasks ([FTR-060](/p/kanbanr/feature/FTR-060))
 
 ```mermaid
@@ -1135,5 +1183,6 @@ the position picker, reached from Docs. A relative `docs/` link in a spec is a `
 board doc: the monitor links it at the item's position, and doctor's `scan_repository_links`
 reports one that is not in the code repository at the item's position (at main for an item with no
 branch yet).
+
 
 

@@ -84,7 +84,7 @@ definition:
     - name: forecast::tests::build_slots_bound_the_lanes_that_help
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: bb86eb4
   - id: R-3
     kind: functional
     text: WHEN a task changes state, THE SYSTEM SHALL keep the change with its time, and with the tokens, cost, model and build time the agent reports when it completes the task, in the project's task log, never trimmed
@@ -307,4 +307,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.298515794Z
-updated_at: 2026-11-17T03:44:40.649195294Z
+updated_at: 2026-11-17T03:44:41.462060656Z

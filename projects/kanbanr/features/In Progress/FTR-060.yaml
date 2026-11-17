@@ -130,7 +130,8 @@ definition:
       checked_rev: 517ea292bce53b94fc103ee8564a5805a238f1c8
     - name: local_mode::two_task_scopes_build_one_item_on_separate_branches
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 517ea29
   - id: R-6
     kind: functional
     text: WHEN `kanbanr scope drift` or `kanbanr git doctor` runs, THE SYSTEM SHALL name each task whose commits touched files its footprint does not declare, and each Completed task that declares files its commits never touched
@@ -317,4 +318,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:21.761566411Z
-updated_at: 2026-11-17T00:14:44.16157499Z
+updated_at: 2026-11-17T00:14:59.37002837Z

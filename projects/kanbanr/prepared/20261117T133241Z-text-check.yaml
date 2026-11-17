@@ -1,0 +1,24 @@
+id: 20261117T133241Z-text-check
+kind: text-check
+subject:
+  item: DEF-105
+  target: item:DEF-106
+fields:
+  outcome: confirmed
+  why: DEF-106's shared drift context and Refs-log attribution live in docdrift.rs, which DEF-105 does not touch; DEF-105 adds its own single Refs log in docsbuilt.rs and DEF-106 names no repository-docs judgement.
+  covers:
+    text_changed_at: 2026-11-17T15:39:38+05:30
+    text_hash: d6fe098da74f92cc
+    commits:
+    - e299ee9fa5f28fa6c956209d2363db6fad17e18d
+    - e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b
+    edits: []
+sources:
+- label: The Review page shows nothing for about a minute, and its reads pile up while it waits
+  url: item:DEF-106
+- label: DEF-105 change
+  url: commit:e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b
+by: Claude
+origin: conversation
+at: 2026-11-17T13:32:41.977968607Z
+rev: e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b

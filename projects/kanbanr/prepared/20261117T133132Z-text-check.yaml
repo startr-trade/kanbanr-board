@@ -1,0 +1,24 @@
+id: 20261117T133132Z-text-check
+kind: text-check
+subject:
+  item: DEF-104
+  target: doc:design/overview.md
+fields:
+  outcome: confirmed
+  why: Its FTR-078 bullet names the readiness read's next stage carrying the gaps a delegation holds (DEF-104), which matches NextStage.delegated in readiness.rs
+  covers:
+    text_changed_at: 2026-11-17T18:53:04+05:30
+    text_hash: d7253ecd5cd52e6b
+    commits:
+    - 7cc0a91bff708ed1079f7f8b248af367e4a9bd8f
+    edits:
+    - 4028a1dc09ab8a4df6243706e4cb5304516f54db
+sources:
+- label: Architecture overview
+  url: doc:design/overview.md
+- label: DEF-104 change
+  url: commit:7cc0a91bff708ed1079f7f8b248af367e4a9bd8f
+by: Claude
+origin: conversation
+at: 2026-11-17T13:31:32.478496071Z
+rev: 7cc0a91bff708ed1079f7f8b248af367e4a9bd8f

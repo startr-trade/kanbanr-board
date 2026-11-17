@@ -31,7 +31,8 @@ todo_lists:
     changed_at: 2026-11-16T20:16:04.996702205Z
   - key: T4
     text: "T4: project.rs: MANIFESTS, suggested_facts, the setup_questions entry; kanbanr-cli/src/main.rs where --json: suggested_facts field. Tests project::tests::manifests_suggest_the_facts (R-3), local_mode::where_suggests_the_f…"
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T03:36:21.939972891Z
   - key: T5
     text: "T5: dispatch.rs: the seven routes and their commit_message texts; openapi.rs lists the two GETs; kanbanr-server/src/routes.rs reads_code_repo adds GET …/catalog; regenerate docs/guide/reference/openapi.json (cargo run -p…"
     state: Completed
@@ -340,4 +341,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243344775Z
-updated_at: 2026-11-17T03:36:21.457548703Z
+updated_at: 2026-11-17T03:36:21.939972891Z

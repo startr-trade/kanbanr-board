@@ -4889,3 +4889,18 @@
   note: v0.8.0 lane
   worktree: .claude/worktrees/ftr-040
   claimed_at: 2026-11-17T02:39:10.289285487Z
+- id: SC-282
+  role: build
+  item: DEF-075
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: fix/DEF-075-the-declares-no-docs-it-affects-warning
+  base: 474cfe30773d43b58fc88043a953d62dadf23d35
+  issued_by: Venkatraman B
+  issued_at: 2026-11-17T02:40:02.085102218Z
+  expires_at: 2026-11-18T02:40:02.085102218Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/def-075
+  claimed_at: 2026-11-17T02:40:02.085102218Z

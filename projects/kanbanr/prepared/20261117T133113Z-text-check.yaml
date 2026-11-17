@@ -1,0 +1,24 @@
+id: 20261117T133113Z-text-check
+kind: text-check
+subject:
+  item: DEF-102
+  target: item:MNT-012
+fields:
+  outcome: confirmed
+  why: MNT-012's scan reads boards with git archive and git log only and fixes hits through ordinary board writes; DEF-102 makes those writes commit once or undo and changes nothing the scan relies on.
+  covers:
+    text_changed_at: 2026-11-17T01:54:05+05:30
+    text_hash: 2d7df2502738ebe7
+    commits:
+    - 192ab1af900b137c5b24ed155f0b4579c89ea165
+    - 596a770793efa573a22ca6a23e3e0fb97a2ca4ef
+    edits: []
+sources:
+- label: A privacy pass over both boards before the hosted site is published
+  url: item:MNT-012
+- label: DEF-102 change
+  url: commit:596a770793efa573a22ca6a23e3e0fb97a2ca4ef
+by: Claude
+origin: conversation
+at: 2026-11-17T13:31:13.543932547Z
+rev: 596a770793efa573a22ca6a23e3e0fb97a2ca4ef

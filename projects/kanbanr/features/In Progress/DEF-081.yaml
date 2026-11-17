@@ -57,6 +57,9 @@ todo_lists:
     text: "T10: the remaining useLiveTick/useAsync reads (Charter lessons; Feature scopes, drift, lessons, meta, releases, activity; Workflow diagram, process, gates, sprints, releases, git model, guards) move to useQuery with urls/TAGS entries (coordinator, 17 Nov)"
     state: Completed
     changed_at: 2026-11-17T04:14:31.951992252Z
+  - key: T11
+    text: "T11: the last useLiveTick pages move to useQuery with urls/TAGS so no page opens a second EventSource: web/src/pages/HomePage.tsx, DocPage.tsx, DocsPage.tsx, PortfolioPage.tsx (Review, Releases, Schedule and Gantt are rebuilt or removed by FTR-038, FTR-041 and FTR-043). Then delete useLiveTick if it has no caller. Checks: check:data-cache, check:live-settle, npm run build. Coordinator follow-up from T10, 17 Nov."
+    state: NotStarted
   created_at: 2026-11-16T18:29:39.396230566Z
 definition:
   statement: A monitor that reads only what each page shows, compressed and revalidated by board revision, for the person deciding and planning on its pages, so that a page opens in under 300 ms instead of moving 8 to 12 MB
@@ -354,4 +357,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-17T04:14:31.951992252Z
+updated_at: 2026-11-17T04:28:27.36964443Z

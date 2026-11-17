@@ -82,7 +82,8 @@ definition:
       checked_rev: 981eec4faea4
     - name: system_baseline::accepting_the_system_baseline_on_the_monitor_records_the_person_and_the_pins
       kind: integration
-      state: planned
+      state: green
+      checked_rev: c250d72
   - id: R-3
     kind: functional
     text: IF Claude tries to accept the system baseline, from the conversation or under any delegation, THEN THE SYSTEM SHALL refuse it and name kanbanr prepare system-baseline as the way
@@ -335,4 +336,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243367992Z
-updated_at: 2026-11-17T07:49:15.496644391Z
+updated_at: 2026-11-17T07:49:16.474851748Z

@@ -98,9 +98,30 @@ definition:
     note: design as recorded
     status: Planned
     origin: terminal
+  - id: design-review
+    by: Venkatraman B
+    at: 2026-11-17T14:15:36.922408894Z
+    rev: b6f3aa41a35d42de
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: ca1eb8c232ba9200
+      "requirements/R-1/tests/hooks::tests::the_hook_scripts_expand_arrays_the_bash_3_2_way": a92ee3032c4d35ec
+      "requirements/R-1/tests/hooks::tests::the_session_start_scripts_print_the_budgeted_summary": b57f557348897ac6
+      statement: ec9799f1715e08fd
+      zachman/how: 1e6b3539eb7a2ab0
+      zachman/what: bfe83f72ce8906cf
+      zachman/when: 12d6533ae6552c3e
+      zachman/where: 457f50b9ea77d28b
+      zachman/who: 88476998c2bdc8f9
+      zachman/why: 4ddac378165c8ea9
+    spec_rev: 3d390521ead22e94
+    note: spec wording corrected to as built, 17 Nov; no requirement changed
+    status: In Progress
+    origin: terminal
 history:
 - at: 2026-11-17T12:09:11.857181178Z
   from: Planned
   to: In Progress
 created_at: 2026-11-16T21:43:34.629331519Z
-updated_at: 2026-11-17T14:01:21.109861604Z
+updated_at: 2026-11-17T14:15:36.923096658Z

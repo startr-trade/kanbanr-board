@@ -1,0 +1,22 @@
+id: 20261117T085740Z-text-check
+kind: text-check
+subject:
+  item: FTR-055
+  target: item:DEF-096
+fields:
+  outcome: confirmed
+  why: "names main.rs, local_mode.rs, prepared.rs, SKILL.md or cli.md but says nothing contradicting FTR-055: --batch on prepare signoff/promotion/gate/ratify (and test), none on prepare text; compared with main.rs batch_of as merged"
+  covers:
+    text_changed_at: 2026-11-17T02:40:39+05:30
+    commits:
+    - 999fa70320d7048b19a7d0cee13ee5a620dbcfbd
+    edits: []
+sources:
+- label: kanbanr git tidy leaves the branches of items that reached the line through a release
+  url: item:DEF-096
+- label: FTR-055 change
+  url: commit:999fa70320d7048b19a7d0cee13ee5a620dbcfbd
+by: Claude
+origin: conversation
+at: 2026-11-17T08:57:40.00081993Z
+rev: 999fa70320d7048b19a7d0cee13ee5a620dbcfbd

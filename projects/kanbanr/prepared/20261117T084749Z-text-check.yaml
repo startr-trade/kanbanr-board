@@ -1,0 +1,27 @@
+id: 20261117T084749Z-text-check
+kind: text-check
+subject:
+  item: DEF-078
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: names a file DEF-078 changed (releases.rs, releaseprep.rs, gitmodel.rs or main.rs) but states nothing about a patch's notes, the parent line, draft_codes, redraft_notes or the stale-draft warning; compared with the merged code
+  covers:
+    text_changed_at: 2026-11-17T13:14:17+05:30
+    commits:
+    - 188f4cb50dab00804860481f8b253af6741638d7
+    - ed78e2287a9917c9f6b6bd887681b73564764793
+    - 2fc57a13cc5e2e3eea8dc1a6e1c407c8ec22894b
+    - d1c74eb43b52b8bcd62abc8c0e92b05644ae07d2
+    - 22310829c0f8316637420427e3c67084fe58309a
+    - 0069aa4fa4a32c34a4470db24f542666d8ed471f
+    edits: []
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: DEF-078 change
+  url: commit:0069aa4fa4a32c34a4470db24f542666d8ed471f
+by: Claude
+origin: conversation
+at: 2026-11-17T08:47:49.207772857Z
+rev: 0069aa4fa4a32c34a4470db24f542666d8ed471f

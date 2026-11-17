@@ -1,0 +1,25 @@
+id: 20261117T091420Z-text-check
+kind: text-check
+subject:
+  item: DEF-075
+  target: item:DEF-070
+fields:
+  outcome: confirmed
+  why: DEF-070's scan_declared_docs reads gate_for_kind; DEF-075's rewrite keeps that and adds affects_no_docs to the skip conditions, as merged
+  covers:
+    text_changed_at: 2026-11-17T03:39:02+05:30
+    commits:
+    - 35c8827c3e56e5806da52f260753cba54e1e69ba
+    - 0a2096dac41a1159b78602ebecbd1c9674e78128
+    - cc9382eee81937083239b30a81e9f205c86d55ae
+    - 1c4da452245f89b1c96b016ac09e0da39a62ef78
+    edits: []
+sources:
+- label: doctor's docs-declared check ignores a custom path that leaves docs out
+  url: item:DEF-070
+- label: DEF-075 change
+  url: commit:1c4da452245f89b1c96b016ac09e0da39a62ef78
+by: Claude
+origin: conversation
+at: 2026-11-17T09:14:20.151732005Z
+rev: 1c4da452245f89b1c96b016ac09e0da39a62ef78

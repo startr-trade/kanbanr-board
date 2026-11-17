@@ -1,0 +1,25 @@
+id: 20261117T133255Z-text-check
+kind: text-check
+subject:
+  item: FTR-056
+  target: doc:notes/v080-design-decisions-2026-11-16.md
+fields:
+  outcome: confirmed
+  why: Compared A-C2 (aliases on each item, no schema bump, katalogr contract), Q5 recode card, Q7 code names one item for ever and B-56 (numbering continues per prefix, never Claude applies) with ADR-0027 and the built FeatureItem.aliases field and prepare recode route; they agree
+  covers:
+    text_changed_at: 2026-11-16T23:39:06+05:30
+    text_hash: 8e1c7347572c8555
+    commits:
+    - 8b09b420d67161e89af8945b5e4c0382200110c2
+    - 1cbbe12f1caf21d9f06023b18736aa2ec29f3793
+    - 804b082b063dc22c5f1a528ecce536a7d97a5696
+    edits: []
+sources:
+- label: "v0.8.0 design wave: the decisions (16 Nov 2026)"
+  url: doc:notes/v080-design-decisions-2026-11-16.md
+- label: FTR-056 change
+  url: commit:804b082b063dc22c5f1a528ecce536a7d97a5696
+by: Claude
+origin: conversation
+at: 2026-11-17T13:32:55.228090571Z
+rev: 804b082b063dc22c5f1a528ecce536a7d97a5696

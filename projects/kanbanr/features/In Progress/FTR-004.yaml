@@ -201,9 +201,6 @@ definition:
       kind: unit
       state: green
       checked_rev: b3f17ffa197516ae630df382bdda1cb0cb89f536
-    - name: "walkthrough: a doc opened from an item, a sprint, a release and main shows the version each position holds"
-      kind: walkthrough
-      state: planned
   - id: R-9
     kind: nfr
     text: IF a read at a position fails (a git error, a bad path, an unreadable repository), THEN THE SYSTEM SHALL answer with the reason and change nothing
@@ -364,4 +361,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243319086Z
-updated_at: 2026-11-17T08:05:58.524513053Z
+updated_at: 2026-11-17T12:57:07.604430081Z

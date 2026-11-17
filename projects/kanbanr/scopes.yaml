@@ -6038,3 +6038,18 @@
   revoked_at: 2026-11-17T06:57:29.388156084Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-345
+  role: build
+  item: FTR-043
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/FTR-043-one-plan-page-joins-the-gantt-and-the-sc
+  base: 54a456ec6d525d23bd7630bc35a29767f6a45c96
+  issued_by: Venkatraman B
+  issued_at: 2026-11-17T06:58:02.962920937Z
+  expires_at: 2026-11-18T06:58:02.962920937Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/ftr-043
+  claimed_at: 2026-11-17T06:58:02.962920937Z

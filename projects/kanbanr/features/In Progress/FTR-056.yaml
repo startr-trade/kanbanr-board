@@ -196,7 +196,8 @@ definition:
     tests:
     - name: aliases::tests::the_contract_example_resolves_as_documented
       kind: unit
-      state: planned
+      state: green
+      checked_rev: de90b4a
   - id: R-9
     kind: functional
     text: IF a board's aliases break the rule that a code names one item (an alias that is another item's code, an alias on two items, or an alias not shaped as a code), THEN `kanbanr doctor` SHALL report each, naming the items
@@ -355,4 +356,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T14:22:10.573701353Z
-updated_at: 2026-11-17T07:57:52.801310484Z
+updated_at: 2026-11-17T07:57:53.319579753Z

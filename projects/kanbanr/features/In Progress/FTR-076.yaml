@@ -120,7 +120,7 @@ definition:
     tests:
     - name: charterview::tests::lesson_counts_match_the_lessons_list
       kind: unit
-      state: red
+      state: green
       checked_rev: 981eec4faea4
     - name: charterview::tests::a_citation_is_a_whole_token_never_a_substring
       kind: unit
@@ -128,7 +128,7 @@ definition:
       checked_rev: 981eec4faea4
     - name: charterview::tests::lessons_fall_into_the_release_cycle_they_were_learned_in
       kind: unit
-      state: red
+      state: green
       checked_rev: 981eec4faea4
   - id: R-7
     kind: functional
@@ -136,7 +136,7 @@ definition:
     tests:
     - name: charterview::tests::each_goal_carries_the_lessons_that_name_it
       kind: unit
-      state: red
+      state: green
       checked_rev: 981eec4faea4
     - name: web::check_charter_goal_rows_show_their_lessons
       kind: unit
@@ -319,4 +319,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T06:16:46.6844283Z
-updated_at: 2026-11-17T07:15:57.864176879Z
+updated_at: 2026-11-17T07:17:28.514507791Z

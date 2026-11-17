@@ -97,7 +97,8 @@ definition:
     tests:
     - name: releases::tests::a_release_item_table_lists_its_items_with_tests_and_signoffs
       kind: unit
-      state: planned
+      state: green
+      checked_rev: c1a9640
     - name: view_daemon::a_release_items_route_returns_only_that_release
       kind: integration
       state: planned
@@ -271,4 +272,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:07:38.862067635Z
-updated_at: 2026-11-17T04:01:11.291115401Z
+updated_at: 2026-11-17T04:01:12.218858173Z

@@ -1,0 +1,24 @@
+id: 20261117T084221Z-text-check
+kind: text-check
+subject:
+  item: DEF-077
+  target: item:DEF-095
+fields:
+  outcome: confirmed
+  why: names a file DEF-077 changed (releases.rs, releasegates.rs, store.rs, gitmodel.rs, main.rs or releaseAction.ts) but states nothing about items_merged, merged_fix's text, the implied checks or the cut-wait reason; compared with the merged code
+  covers:
+    text_changed_at: 2026-11-17T11:14:02+05:30
+    commits:
+    - f950b67c75db7c2fdac4668115686eda60360df8
+    - 57ee30d8cbfdc18a076f17d71243f06e07c8af39
+    - 1bef95424ee7346b7df1515a3e283c89026660a8
+    edits: []
+sources:
+- label: A prepared gate result is shown nowhere when no release stage asks for that gate
+  url: item:DEF-095
+- label: DEF-077 change
+  url: commit:1bef95424ee7346b7df1515a3e283c89026660a8
+by: Claude
+origin: conversation
+at: 2026-11-17T08:42:21.589976262Z
+rev: 1bef95424ee7346b7df1515a3e283c89026660a8

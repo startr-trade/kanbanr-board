@@ -1,0 +1,22 @@
+id: 20261117T092604Z-text-check
+kind: text-check
+subject:
+  item: FTR-061
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: names a file FTR-061 changed (store.rs, sprints.rs, dispatch.rs, batch.rs, main.rs, PlanPage.tsx, the watcher) but states nothing about the plan, the task log or sprint lanes that the merged code contradicts
+  covers:
+    text_changed_at: 2026-11-17T07:00:03+05:30
+    commits:
+    - 1ed6270d7c35ee1dc39af3d71c27d3942b8a0ce1
+    edits: []
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: FTR-061 change
+  url: commit:1ed6270d7c35ee1dc39af3d71c27d3942b8a0ce1
+by: Claude
+origin: conversation
+at: 2026-11-17T09:26:04.52102087Z
+rev: 1ed6270d7c35ee1dc39af3d71c27d3942b8a0ce1

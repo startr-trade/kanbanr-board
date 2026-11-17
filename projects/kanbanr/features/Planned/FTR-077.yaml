@@ -116,8 +116,50 @@ definition:
     - name: ci::the_release_binary_links_no_database_library
       kind: integration
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-17T07:11:34.811533576Z
+    rev: 010f40973e18d11b
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 2ee449c97e7b3c25
+      "requirements/R-1/tests/index::tests::deleting_the_index_changes_no_answer": 6d724e4a3f317768
+      requirements/R-2: b1b79aef52ed778b
+      "requirements/R-2/tests/index::tests::a_new_commit_is_indexed_incrementally": ae600155afe35049
+      requirements/R-3: a2daf087bd36abaa
+      "requirements/R-3/tests/index::tests::a_corrupt_index_is_rebuilt_and_the_read_still_answers": 6e284f4dceb2ef1b
+      "requirements/R-3/tests/index::tests::a_reset_or_rebase_rebuilds": 08f48925e5340d2b
+      requirements/R-4: 4fc2f836317b88b1
+      "requirements/R-4/tests/index::tests::killed_mid_update_recovers": b1970e72a0729570
+      requirements/R-5: 1782082502e79d8c
+      "requirements/R-5/tests/index::tests::index_answers_equal_file_answers_over_random_histories": 891ef22e0e9abad6
+      requirements/R-6: bdb33d1f20839478
+      "requirements/R-6/tests/index::tests::readers_never_wait_on_the_writer": ccafe2952bdb8871
+      requirements/R-7: 6705b5d04444167c
+      "requirements/R-7/tests/index::perf::page_reads_flat_across_history_length": a020e95b0c004d75
+      requirements/R-8: cb9d511a6e3ccaa4
+      "requirements/R-8/tests/index::perf::full_build_on_this_board": 47498be414f18300
+      requirements/R-9: d715106ddabdff5a
+      "requirements/R-9/tests/ci::the_release_binary_links_no_database_library": 7f125334c586df66
+      statement: 281e7b8a4d0c4ecd
+      zachman/how: 13792934890cd252
+      zachman/what: a2e77fbcd43daf33
+      zachman/when: 8fefe4ff3d926dd6
+      zachman/where: 1a9033cdb9ad7f88
+      zachman/who: 2eb08341e766453c
+      zachman/why: 2099c5554d559ba3
+    origin: monitor
+  approvals:
+  - at: 2026-11-17T07:11:34.811533576Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 010f40973e18d11b
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/data-flow.md
   - design/data-model.md
 created_at: 2026-11-17T06:59:52.792563343Z
-updated_at: 2026-11-17T07:00:30.011507781Z
+updated_at: 2026-11-17T07:11:34.811533576Z

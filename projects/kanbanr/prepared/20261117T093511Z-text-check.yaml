@@ -1,0 +1,22 @@
+id: 20261117T093511Z-text-check
+kind: text-check
+subject:
+  item: FTR-046
+  target: doc:notes/v080-design-decisions-2026-11-16.md
+fields:
+  outcome: confirmed
+  why: the FTR-046 decisions (the recommended look, tokens and type scale, the gallery at /ui) match the merged web/src/ui and UiGalleryPage.tsx
+  covers:
+    text_changed_at: 2026-11-16T23:39:06+05:30
+    commits:
+    - 8e9d52366f56b02b95312152a64644c39c9bb4b7
+    edits: []
+sources:
+- label: "v0.8.0 design wave: the decisions (16 Nov 2026)"
+  url: doc:notes/v080-design-decisions-2026-11-16.md
+- label: FTR-046 change
+  url: commit:8e9d52366f56b02b95312152a64644c39c9bb4b7
+by: Claude
+origin: conversation
+at: 2026-11-17T09:35:11.030796591Z
+rev: 8e9d52366f56b02b95312152a64644c39c9bb4b7

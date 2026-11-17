@@ -1,0 +1,25 @@
+id: 20261117T083812Z-text-check
+kind: text-check
+subject:
+  item: DEF-072
+  target: doc:design/data-flow.md
+fields:
+  outcome: confirmed
+  why: "folded DEF-072 into 'It lapses when the branch moves on': compared with the merged docsbuilt::moved_on, lapses_signoff, named_repository_docs, coderepo::changed_between and docdrift::is_test_path (reasons quoted from the code)"
+  covers:
+    text_changed_at: 2026-11-17T14:07:02+05:30
+    commits:
+    - 979f06cb47d1f3e9dcd52d5203b448a7302084a4
+    - 6d950a1eb2a796db4a91dfc8e88786a8949ea729
+    edits:
+    - 28feb974a17879c16bba05ce4335bc080ca1a8fd
+    - 81ce0e427a4668ae959d26b689298c4148cfe350
+sources:
+- label: Data flow
+  url: doc:design/data-flow.md
+- label: DEF-072 change
+  url: commit:6d950a1eb2a796db4a91dfc8e88786a8949ea729
+by: Claude
+origin: conversation
+at: 2026-11-17T08:38:12.108613456Z
+rev: 6d950a1eb2a796db4a91dfc8e88786a8949ea729

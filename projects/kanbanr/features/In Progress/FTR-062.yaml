@@ -115,8 +115,8 @@ definition:
       checked_rev: b0e5fa0
     - name: buildrun::tests::the_cache_server_is_restarted_for_new_worktrees_only_when_no_build_runs
       kind: unit
-      state: red
-      checked_rev: 981eec4faea4
+      state: green
+      checked_rev: b0e5fa0
   - id: R-5
     kind: functional
     text: WHERE the project configures the mold linker and mold is on the PATH of a Linux machine, THE SYSTEM SHALL link through it, and otherwise SHALL leave the toolchain's linker
@@ -367,4 +367,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.775171094Z
-updated_at: 2026-11-17T02:31:29.412876661Z
+updated_at: 2026-11-17T02:31:30.054348612Z

@@ -1,0 +1,24 @@
+id: 20261117T091202Z-text-check
+kind: text-check
+subject:
+  item: DEF-090
+  target: item:FTR-038
+fields:
+  outcome: confirmed
+  why: FTR-038 says its rewrite keeps DEF-090's guardInFlight; the merged GroupView.tsx imports and uses it
+  covers:
+    text_changed_at: 2026-11-17T13:12:45+05:30
+    commits:
+    - 1a6c9376abc78717d88aaa4f5f105bc22f81d9c4
+    - 286323744b09e569b646326e8e1caa465336e30a
+    - 37f5171ac032bf4cb9e1d71d175844696c471e91
+    edits: []
+sources:
+- label: The Review page groups waiting decisions by the decision, and the person selects within one group
+  url: item:FTR-038
+- label: DEF-090 change
+  url: commit:37f5171ac032bf4cb9e1d71d175844696c471e91
+by: Claude
+origin: conversation
+at: 2026-11-17T09:12:02.718465867Z
+rev: 37f5171ac032bf4cb9e1d71d175844696c471e91

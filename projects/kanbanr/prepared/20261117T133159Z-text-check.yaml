@@ -1,0 +1,25 @@
+id: 20261117T133159Z-text-check
+kind: text-check
+subject:
+  item: DEF-104
+  target: item:DEF-043
+fields:
+  outcome: confirmed
+  why: Compared its rule that an open override waits for the person's ratification (Bypass gap, Review page, the person confirms) with decisions::holder, which never lets a delegation hold a ratify while the item has open overrides
+  covers:
+    text_changed_at: 2026-11-15T00:53:54+05:30
+    text_hash: 069cb589c1113efe
+    commits:
+    - 1a65fe4402e898223c06b625abb9c687410dfcad
+    - 7cc0a91bff708ed1079f7f8b248af367e4a9bd8f
+    - 68cec39ec016c3f03f8573aff881332105437a37
+    edits: []
+sources:
+- label: Checks that need a push block Promote to main, and the overrides past them are never ratified
+  url: item:DEF-043
+- label: DEF-104 change
+  url: commit:68cec39ec016c3f03f8573aff881332105437a37
+by: Claude
+origin: conversation
+at: 2026-11-17T13:31:59.111234949Z
+rev: 68cec39ec016c3f03f8573aff881332105437a37

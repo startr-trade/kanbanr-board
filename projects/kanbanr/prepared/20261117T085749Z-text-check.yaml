@@ -1,0 +1,22 @@
+id: 20261117T085749Z-text-check
+kind: text-check
+subject:
+  item: FTR-055
+  target: doc:notes/v080-design-decisions-2026-11-16.md
+fields:
+  outcome: confirmed
+  why: "B-29: --batch allowed on gate and promotion, none on prepare text; matches batch_of (Text and List return None)"
+  covers:
+    text_changed_at: 2026-11-16T23:39:06+05:30
+    commits:
+    - 999fa70320d7048b19a7d0cee13ee5a620dbcfbd
+    edits: []
+sources:
+- label: "v0.8.0 design wave: the decisions (16 Nov 2026)"
+  url: doc:notes/v080-design-decisions-2026-11-16.md
+- label: FTR-055 change
+  url: commit:999fa70320d7048b19a7d0cee13ee5a620dbcfbd
+by: Claude
+origin: conversation
+at: 2026-11-17T08:57:49.111156048Z
+rev: 999fa70320d7048b19a7d0cee13ee5a620dbcfbd

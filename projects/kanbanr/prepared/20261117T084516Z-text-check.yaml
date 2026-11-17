@@ -1,0 +1,22 @@
+id: 20261117T084516Z-text-check
+kind: text-check
+subject:
+  item: DEF-078
+  target: doc:notes/v080-design-decisions-2026-11-16.md
+fields:
+  outcome: confirmed
+  why: B-26 parent line matches releases.rs notes() literally; A-P4 redraft on merge and prepare matches gitmodel::move_item and work_prepare as merged
+  covers:
+    text_changed_at: 2026-11-16T23:39:06+05:30
+    commits:
+    - 22310829c0f8316637420427e3c67084fe58309a
+    edits: []
+sources:
+- label: "v0.8.0 design wave: the decisions (16 Nov 2026)"
+  url: doc:notes/v080-design-decisions-2026-11-16.md
+- label: DEF-078 change
+  url: commit:22310829c0f8316637420427e3c67084fe58309a
+by: Claude
+origin: conversation
+at: 2026-11-17T08:45:16.274182925Z
+rev: 22310829c0f8316637420427e3c67084fe58309a

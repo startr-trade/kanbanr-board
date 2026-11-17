@@ -1,0 +1,26 @@
+id: 20261117T133134Z-text-check
+kind: text-check
+subject:
+  item: DEF-104
+  target: doc:design/process-as-configuration.md
+fields:
+  outcome: confirmed
+  why: Its section 8 bullet says NextStage.delegated lists the held sign-off and approval gaps, counted in missing and not in for_you, as readiness.rs builds them
+  covers:
+    text_changed_at: 2026-11-17T18:53:23+05:30
+    text_hash: 634887c6b5433901
+    commits:
+    - 1a65fe4402e898223c06b625abb9c687410dfcad
+    - 7cc0a91bff708ed1079f7f8b248af367e4a9bd8f
+    - 68cec39ec016c3f03f8573aff881332105437a37
+    edits:
+    - 007ac34d375ef58a1038dff3bb71046dfc12c40f
+sources:
+- label: "Process is configuration: declarable guardrails on workflow transitions"
+  url: doc:design/process-as-configuration.md
+- label: DEF-104 change
+  url: commit:68cec39ec016c3f03f8573aff881332105437a37
+by: Claude
+origin: conversation
+at: 2026-11-17T13:31:34.068994799Z
+rev: 68cec39ec016c3f03f8573aff881332105437a37

@@ -1,0 +1,26 @@
+id: 20261117T133009Z-text-check
+kind: text-check
+subject:
+  item: FTR-058
+  target: item:DEF-068
+fields:
+  outcome: confirmed
+  why: DEF-068's unknown-runner notice and unittest reader sit beside the reader chain FTR-058 extended; its text names cargo nextest only as a runner label, and none of its sentences claims nextest lines are unread
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    text_hash: 78a5a72d91cbe732
+    commits:
+    - 10bc865927e927518988097e74a8cbe13aa11761
+    - 72bbcf970c1d819f3bda614588cb5a88643f75e1
+    - 7280c525e33331e4b5830a46a8f4c2f60bdf90f3
+    - b8bb85ed382717279bfa3b39aa8daa718df00db9
+    edits: []
+sources:
+- label: A Python standard-library project's unittest results are never captured, so no test reaches green
+  url: item:DEF-068
+- label: FTR-058 change
+  url: commit:b8bb85ed382717279bfa3b39aa8daa718df00db9
+by: Claude
+origin: conversation
+at: 2026-11-17T13:30:09.499235016Z
+rev: b8bb85ed382717279bfa3b39aa8daa718df00db9

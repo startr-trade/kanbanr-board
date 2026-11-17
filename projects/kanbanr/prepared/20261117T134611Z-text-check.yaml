@@ -1,0 +1,27 @@
+id: 20261117T134611Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:FTR-041
+fields:
+  outcome: confirmed
+  why: FTR-041 splits ReleasesPage into pages/releases/ReleaseBody.tsx and its X2/X3 order places FTR-016 after it; the built ReleaseBody.tsx imports snapshotLine and renders the System views line, matching FTR-016's T7 on FTR-041's split
+  covers:
+    text_changed_at: 2026-11-17T08:22:42+05:30
+    text_hash: 28022d56759e7bb5
+    commits:
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    - a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+    - 6b24a0262e5ae5b540afffcb565021685c6ab67c
+    - 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+    edits: []
+sources:
+- label: The Releases page groups releases into Current, Planned and Released tabs, each release an accordion with a table of its items
+  url: item:FTR-041
+- label: FTR-016 change
+  url: commit:5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+by: Claude
+origin: conversation
+at: 2026-11-17T13:46:11.212819383Z
+rev: 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c

@@ -35,8 +35,8 @@ todo_lists:
     changed_at: 2026-11-17T11:52:57.009079386Z
   - key: T5
     text: "T5 Budget — `api/crates/kanbanr-core/src/git.rs` (a `perf` test module only, after T3): `git::perf::board_read_on_ten_thousand_commits` (R-3) as in the Test plan, reusing DEF-106 T10's `generated_board_with_history` if it has landed. Measure on the line with the release build before T1 (record it) and after T4, and put both in the task's note, with `kanbanr board`, `kanbanr doctor`, `kanbanr check FTR-076` and `kanbanr check` timed on a copy of this board (the design's `measure/run.sh`). Depends on T3 and T4. [sonnet] 2 agent-hours."
-    state: InProgress
-    changed_at: 2026-11-17T11:53:02.150147442Z
+    state: Completed
+    changed_at: 2026-11-17T12:23:41.911228343Z
   - key: T6
     text: "T6 Docs and changelog — `CHANGELOG.md` (HOT) under Unreleased, Changed: \"History questions (has a doc changed since its sign-off, what did an approval or a grant cover, past notes settings, the texts to settle) are answered from one walk of the board's history per revision, kept by the monitor and grown by each new commit, so `kanbanr check`, `kanbanr doctor` and the monitor's reads no longer slow down with every question asked (MNT-014).\" Then run `tools/docs/sync.sh` and commit `docs/guide/project/changelog.md` with it (L-38). At docs-folded (by the coordinator), fold the Design into [design/data-flow.md](/p/kanbanr/docs/file/design/data-flow.md). Tests: `kanbanr check MNT-014`, `docs::tests::*`. Depends on T5. [haiku] 0.5 agent-hour."
     state: NotStarted
@@ -168,4 +168,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T06:59:51.99977916Z
-updated_at: 2026-11-17T11:59:11.55311293Z
+updated_at: 2026-11-17T12:23:41.913140798Z

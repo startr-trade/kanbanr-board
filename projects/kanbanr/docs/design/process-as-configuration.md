@@ -631,7 +631,27 @@ them:
   role, at the `release` role's stage, or at a non-no-op end status. Moving an item into the
   integrate stage is what merges its branch when the git model is on, so the check reads the board
   only and works without a repository. The detail names each item that is behind and the fix names
-  the stage to move it to, or says to plan it into another release.
+  the move that integrates it: "{c} is at {status}: integrate it into {branch} with `kanbanr
+  feature move {c} "{target}"` from the project folder (it merges {c}'s branch), or plan it into
+  another release" ([DEF-077](/p/kanbanr/feature/DEF-077)).
+- **Implied release checks** ([DEF-077](/p/kanbanr/feature/DEF-077)). Under the git model kanbanr
+  asks `items_merged` of the stage that moves main, or the cut where none does, unless an earlier
+  stage already asks it. A process cannot configure it away: main never moves to a release that
+  lacks one of its planned items. `Cadence::implied_requires(index)` is the one rule; it reads the
+  declared `requires` only, so a baseline stage gate ([FTR-033](/p/kanbanr/feature/FTR-033)) neither
+  adds nor removes it. It is derived from the cadence, never written into `release_gates`
+  ([ADR-0005](/p/kanbanr/docs/file/decisions/0005-reading-a-board-never-rewrites-it.md)), and
+  `ReleaseStageView.implied` carries it. `work_out` adds the implied checks of each stage entered
+  after the declared ones, as `PlanCondition`s with `implied: true`. `release stages` appends
+  `items_merged (implied)` to the stage's REQUIRES (the baseline's gates follow on their own line),
+  and the CLI plan and the Releases page word the condition `items_merged (implied): …`
+  (`releaseAction.ts`). With the recommended stages candidate already asks it, so nothing is
+  implied.
+- **Integrating into the item's own release needs no reason** ([DEF-077](/p/kanbanr/feature/DEF-077)).
+  The cut-wait reason of [DEF-019](/p/kanbanr/feature/DEF-019) is not asked when
+  `gitmodel::integrates_into_release` holds: the move integrates, and merges the item's branch into
+  the branch of the untagged, unshipped release it is planned into. An item with no branch still
+  needs the reason to reach its end status.
 - **`after: [stage, ...]`** on a gate: the release has been moved forward into each named stage.
   It is a gate field, not a check, because a check name takes no argument. `entered_stages` reads
   the stage changes oldest first: a change into a stage at or after the previous one counts, a move

@@ -1,0 +1,22 @@
+id: 20261117T101214Z-text-check
+kind: text-check
+subject:
+  item: FTR-004
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: the kit is unchanged; FTR-004's picker is a select styled with the Tabs' tokens, adding nothing to the kit
+  covers:
+    text_changed_at: 2026-11-17T07:00:03+05:30
+    commits:
+    - b3f17ffa197516ae630df382bdda1cb0cb89f536
+    edits: []
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: FTR-004 change
+  url: commit:b3f17ffa197516ae630df382bdda1cb0cb89f536
+by: Claude
+origin: conversation
+at: 2026-11-17T10:12:14.063165355Z
+rev: b3f17ffa197516ae630df382bdda1cb0cb89f536

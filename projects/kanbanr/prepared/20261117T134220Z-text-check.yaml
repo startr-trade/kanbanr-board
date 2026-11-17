@@ -1,0 +1,24 @@
+id: 20261117T134220Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: doc:notes/v080-design-decisions-2026-11-16.md
+fields:
+  outcome: confirmed
+  why: Compared the log's FTR-016 rows (A-K6 fixtures at the repository root's fixtures/contract/, B-48 nine-op contract copied from int/contract eaec943, A-C2's alias format joining the contract list, the figure look using FTR-046 tokens) with fixtures/contract/{position,views,query-block}-v1, katalogr::query::OPS (nine, comment names eaec943) and ADR-0014's built note; all as built
+  covers:
+    text_changed_at: 2026-11-16T23:39:06+05:30
+    text_hash: 8e1c7347572c8555
+    commits:
+    - f087a243436d3224246ddd5d5700889b35b33cd8
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    edits: []
+sources:
+- label: "v0.8.0 design wave: the decisions (16 Nov 2026)"
+  url: doc:notes/v080-design-decisions-2026-11-16.md
+- label: FTR-016 change
+  url: commit:3945bc36b4f4fa221f64512cf7f70431835e6ea8
+by: Claude
+origin: conversation
+at: 2026-11-17T13:42:20.715448497Z
+rev: 3945bc36b4f4fa221f64512cf7f70431835e6ea8

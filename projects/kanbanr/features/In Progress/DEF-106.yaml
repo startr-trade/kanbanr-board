@@ -35,7 +35,8 @@ todo_lists:
     changed_at: 2026-11-17T10:58:37.773392965Z
   - key: T5
     text: "T5 Core: one queue per revision, shared; the outline — Files: `api/crates/kanbanr-core/src/decisions.rs` (`DecisionsParts`, `view_parts`, `view` = parts + `waiting`, `waiting` through `queue_shared`, `grant_provenance` over `path_history`), `reviewgroups.rs` (`ReviewRev`, `shared`, `SHARED_SLOTS = 4`, `queue_shared`, `Board::load` over `view_parts`, `summary`/`slice` over `shared`, `GroupOutline`, `outline`; a `#[cfg(test)]` switch that bypasses `shared` and `path_history` for the parity test). Tests (red first): `reviewgroups::tests::one_revision_computes_the_queue_once` (R-5), `reviewgroups::tests::a_board_or_code_change_computes_it_again` (R-5), `reviewgroups::tests::the_outline_names_every_group_the_config_can_have` (R-1), `reviewgroups::tests::summary_slices_and_queue_match_the_unshared_answers` (R-6), `decisions::tests::grant_provenance_from_shared_history_matches_file_history` (R-6). Rerun `decisions::tests::*`, `attention::tests::*`, `reviewgroups::tests::*`. Depends on T2, T3, T4. [sonnet] 3.5 agent-hours."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-17T10:58:46.7055428Z
   - key: T6
     text: "T6 Route, contract and memo — Files: `api/crates/kanbanr-core/src/dispatch.rs` (HOT: the outline route; `/review` through `queue_shared`), `openapi.rs` (the outline), `docs/guide/reference/openapi.json` (HOT, regenerated with `cargo run -p kanbanr-core --features schema --example openapi`), `api/crates/kanbanr-server/src/memo.rs` (`Stamp.code`, `stamp_at`, `Memo::with_recheck`, `code_states`, `code_state`, `stamp_for`, `etag`, `CODE_RECHECK_SECS`; update the callers in `background.rs` only if `stamp_at` is called there; the `stamp_for` calls are unchanged), `api/crates/kanbanr-server/tests/review_groups.rs` (`the_outline_answers_from_config_alone`). Tests (red first): `memo::tests::a_code_read_is_kept_while_the_code_repository_is_unchanged` (R-4), `memo::tests::an_uncommitted_code_edit_changes_the_stamp_at_the_next_recheck` (R-4), `memo::tests::a_read_slower_than_the_recheck_is_served_from_the_memo_next_time` (R-4), `review_groups::the_outline_answers_from_config_alone` (R-1); update `memo::tests::a_stamp_changes_with_a_board_event_a_commit_or_the_day`. Rerun `contract::server::contract_matches_openapi`, `background::tests::*`, `review_groups::*`, `monitor_reads::attention_counts_match_the_review_groups`. Depends on T3 and T5. [sonnet] 3 agent-hours."
     state: NotStarted
@@ -375,4 +376,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T09:14:10.91457062Z
-updated_at: 2026-11-17T10:58:40.708431358Z
+updated_at: 2026-11-17T10:58:46.7055428Z

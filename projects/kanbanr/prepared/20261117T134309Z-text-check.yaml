@@ -1,0 +1,24 @@
+id: 20261117T134309Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:FTR-060
+fields:
+  outcome: confirmed
+  why: FTR-060 states its docs paths as docs/guide because MNT-002 renames docs/src on day 1, which is how MNT-002 was built; its task-graph design does not touch the layout.
+  covers:
+    text_changed_at: 2026-11-17T04:33:53+05:30
+    text_hash: 9c57bc1d293f15d6
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    edits: []
+sources:
+- label: Tasks carry their dependencies and file footprint, so agents can take every task that is free to run
+  url: item:FTR-060
+- label: MNT-002 change
+  url: commit:89fc67cbb9feec4d43e159171f51a8913c22be02
+by: Claude
+origin: conversation
+at: 2026-11-17T13:43:09.688977699Z
+rev: 89fc67cbb9feec4d43e159171f51a8913c22be02

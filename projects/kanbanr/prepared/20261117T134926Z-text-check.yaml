@@ -1,0 +1,27 @@
+id: 20261117T134926Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:FTR-019
+fields:
+  outcome: confirmed
+  why: "FTR-019's lighter chore path turns off method parts per kind (method_off: design, design-review) and FTR-006's design_sections check scales by kind, asking chores the smaller Design; FTR-019's text names no check FTR-006 renamed or removed"
+  covers:
+    text_changed_at: 2026-11-08T11:26:27+05:30
+    text_hash: 2112407b3585b1c2
+    commits:
+    - af095d62cfc2c3657c10c119798d8c0b4762d357
+    - c250d7210b113e2025063805114a8c5c99eeee8f
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    - b43057788291d081ff760bf7369ad4b4fddc1871
+    edits: []
+sources:
+- label: Chores take a lighter path through a process
+  url: item:FTR-019
+- label: FTR-006 change
+  url: commit:b43057788291d081ff760bf7369ad4b4fddc1871
+by: Claude
+origin: conversation
+at: 2026-11-17T13:49:26.295612485Z
+rev: b43057788291d081ff760bf7369ad4b4fddc1871

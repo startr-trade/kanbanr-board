@@ -1,0 +1,64 @@
+code: FTR-087
+title: The setup interview asks for kind prefixes, recommending the family map
+status: Planned
+milestone: MS-011
+kind: feature
+priority: medium
+start: null
+due: null
+estimate_days: null
+assignee: null
+team: null
+labels: []
+depends_on: []
+todo_lists: []
+definition:
+  statement: A new project chooses its code prefixes at setup, with the family map recommended, so no board has to be recoded later
+  goals:
+  - G-5
+  - G-2
+  zachman:
+    what: ""
+    how: ""
+    where: ""
+    when: ""
+    who: ""
+    why: ""
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a folder is not yet tracked, THE SYSTEM SHALL list the code-prefix question in the ask_the_user entries of where --json, with the family map as its recommended answer
+    tests:
+    - name: where_json_asks_for_code_prefixes_with_family_map
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL give bug and defect the same prefix in the recommended map
+    tests:
+    - name: family_map_shares_def_for_bug_and_defect
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN the setup plan applies a chosen map, THE SYSTEM SHALL set it before the first item is created, so no item needs a recode
+    tests:
+    - name: setup_sets_codes_before_first_item
+      kind: integration
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHERE a board or the person has a saved code map, THE SYSTEM SHALL offer it as the first option ahead of the family map
+    tests:
+    - name: saved_code_map_offered_first
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN the skill's setup section is read, THE SYSTEM SHALL describe the prefix question in place of the rule that a new project keeps FEAT-
+    tests:
+    - name: "manual: the founder judges whether the skill's setup section asks the prefix question clearly"
+      kind: manual
+      state: planned
+created_at: 2026-11-18T21:03:25.848435208Z
+updated_at: 2026-11-18T21:03:25.848499114Z

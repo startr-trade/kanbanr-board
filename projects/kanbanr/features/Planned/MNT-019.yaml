@@ -130,8 +130,53 @@ definition:
     - name: "manual: the person reads the README's top, the hosted book's Introduction and Working with your agent, kanbanr --help, and the monitor's Overview, Needs you and Review pages under a delegation, and judges that kanbanr reads as a tool for any agent, that each sentence reads naturally rather than as a word swapped, and that Claude Code appears only as the adapter you install today"
       kind: manual
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-21T04:05:06.365101351Z
+    rev: 7ed515c883c39e93
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 27dfc2ca41e8ede1
+      requirements/R-1/tests/test_docs_layout.TestAgentNeutral.test_product_text_names_no_agent_vendor_outside_the_adapter: 4b82edbdc3150e02
+      "requirements/R-1/tests/web::check_card_shows_delegated_gaps_as_claudes": 64e2f581affcb350
+      "requirements/R-1/tests/web::check_needs_you_in_delegated_mode_reads_yours_decided_held": 5ecdef72ac090735
+      requirements/R-2: 20c771d25a947c9c
+      "requirements/R-2/tests/attention::tests::lines_cover_every_waiting_kind_with_counts_and_links": 3bfdecad12c61f9a
+      "requirements/R-2/tests/local_mode::help_names_the_claude_code_adapter_and_no_vendor_elsewhere": d326a294f8dd2873
+      "requirements/R-2/tests/local_mode::patch_release_reports_forward_merge": 4885b73765d1f427
+      "requirements/R-2/tests/recover::tests::the_held_line_names_each_delegation": f99217378e11900a
+      requirements/R-3: 8f331206ebf25861
+      requirements/R-3/tests/test_docs_layout.TestAgentNeutral.test_product_text_names_no_agent_vendor_outside_the_adapter: 4b82edbdc3150e02
+      requirements/R-3/tests/test_guides.WordingTests.every_with_claude_guide_explains_the_interface_question: c0ebb205e336b786
+      requirements/R-4: 0c0bfd6e01b678ae
+      requirements/R-4/tests/test_docs_layout.TestAgentNeutral.test_product_text_names_no_agent_vendor_outside_the_adapter: 4b82edbdc3150e02
+      requirements/R-4/tests/test_docs_layout.TestAgentNeutral.test_the_scan_flags_a_planted_mention_and_spares_the_adapter: 68c214062cfc1151
+      requirements/R-5: 9ea7761c43133530
+      "requirements/R-5/tests/contract::contract_matches_openapi": c735b8442828b064
+      "requirements/R-5/tests/local_mode::signoff_under_a_delegation_still_prints_claude_under_it": 62460370c7215004
+      "requirements/R-5/tests/origin::tests::claude_is_refused_every_verdict_and_a_person_none": 96e5f49a10e1b2bb
+      "requirements/R-5/tests/prepared::tests::claudes_confirmation_of_a_prepared_record_is_refused": e9a0155827656e56
+      requirements/R-5/tests/test_docs_layout.TestLayout.test_summary_paths_match_the_pre_rename_summary: 559c9e61f28cf9ba
+      requirements/R-6: 0cd4622ab1dc5246
+      "requirements/R-6/tests/manual: the person reads the README's top, the hosted book's Introduction and Working with your agent, kanbanr --help, and the monitor's Overview, Needs you and Review pages under a delegation, and judges that kanbanr reads as a tool for any agent, that each sentence reads naturally rather than as a word swapped, and that Claude Code appears only as the adapter you install today": 26e1a70aa4ddf773
+      statement: 95241ce312a2cf2a
+      zachman/how: 11b6092ea0b7db28
+      zachman/what: a4b1bba1b186b6d1
+      zachman/when: 8b01e06e273d92c4
+      zachman/where: 83fae1cfde361153
+      zachman/who: ac9f05ecb956a8a4
+      zachman/why: f13b650aea1dc523
+    origin: terminal
+  approvals:
+  - at: 2026-11-21T04:05:06.365101351Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 7ed515c883c39e93
+    status: Planned
+    origin: terminal
   affects_docs:
   - design/components/monitor.md
   - design/overview.md
 created_at: 2026-11-21T03:50:42.802487096Z
-updated_at: 2026-11-21T04:04:40.045259996Z
+updated_at: 2026-11-21T04:05:06.365101351Z

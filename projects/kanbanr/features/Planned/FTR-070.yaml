@@ -12,7 +12,38 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks:
+  - key: T1
+    text: "T1 The record and its gathering — `api/crates/kanbanr-core/src/handbacks.rs` (new): types, `gather` (parts 1–11, with steps and refusals read through stub functions returning \"not recorded\" until FTR-067/FTR-073 land: `fn steps_of_scope(..) -> Option<Vec<..>>`, `fn refusals_of_scope(..) -> Option<Vec<..>>`, each a one-line call site to re-point), `selects`, `write`, `list`, `view`; `lib.rs` (HOT) `pub mod handbacks;`. Tests (red first, temp repos and boards): `handbacks::tests::a_handback_gathers_the_scopes_commits_board_writes_tests_tasks_and_questions` (R-1), `handbacks::tests::files_outside_the_tasks_footprints_are_named` (R-2), `handbacks::tests::red_first_evidence_comes_from_steps_builds_or_the_agents_word` (R-3, build and stated halves), `handbacks::tests::the_agents_words_and_proposals_are_kept_as_given` (R-4), `handbacks::tests::a_handback_is_written_once_and_never_rewritten` (R-6), `handbacks::tests::gathering_a_long_lane_stays_within_budget` (R-11). Depends on FTR-069 T1. [sonnet] 4 agent-hours."
+    state: NotStarted
+  - key: T2
+    text: "T2 Proposals and their outcome — `handbacks.rs`: `resolve`, proposals from refusals (part 10, over the refusal-log stub's row type, which T1 of FTR-073 defines: agree the type first); `store.rs`: `add_requirement_test`. Tests: `handbacks::tests::a_refused_test_record_becomes_a_proposal_to_add_the_test` (R-5), `handbacks::tests::a_refused_doc_write_becomes_a_doc_proposal_with_its_content` (R-5), `handbacks::tests::applying_a_doc_proposal_writes_the_doc_and_closes_it` (R-7), `handbacks::tests::applying_a_test_proposal_adds_the_test_and_records_its_result` (R-7), `handbacks::tests::a_doc_changed_since_the_proposal_is_not_overwritten` (R-7). Depends on T1, FTR-073 T1 (row type). [sonnet] 3 agent-hours."
+    state: NotStarted
+  - key: T3
+    text: "T3 Routes, scope, attention — `dispatch.rs` (HOT), `openapi.rs` (HOT) and regenerated `openapi.json`; `agentscope.rs`: `Operation::HandbackWrite` (serialise with FTR-069 T3); `attention.rs`: the Records line; `watcher.rs`: the tags. Tests: `dispatch::tests::the_handback_routes_list_summaries_and_serve_one` (R-9), `attention::tests::open_proposals_are_one_records_line` (R-9); `watcher::tests::handback_files_carry_the_handbacks_and_item_tags` (R-10); rerun `contract::server::contract_matches_openapi` and core `--lib`. Depends on T1. [sonnet] 2 agent-hours."
+    state: NotStarted
+  - key: T4
+    text: "T4 The command — `kanbanr-cli/src/main.rs` (HOT): `Command::Handback` (write, list, show, apply, reject). Tests in `api/crates/kanbanr-cli/tests/local_mode.rs` (HOT, own functions): `local_mode::a_build_agent_hands_back_from_its_worktree` (R-1), `local_mode::a_handback_outside_a_scope_is_refused` (R-6), `local_mode::a_build_agent_cannot_apply_a_proposal` (R-8). Depends on T2, T3. [sonnet] 2.5 agent-hours."
+    state: NotStarted
+  - key: T5
+    text: "T5 Re-point to steps and refusals — `handbacks.rs`: the two stubs call `crate::steps` (FTR-067) and `crate::guards::refusals_of_scope` (FTR-073 T1); finish the step half of `handbacks::tests::red_first_evidence_comes_from_steps_builds_or_the_agents_word` (R-3). Depends on T1, FTR-067's steps task, FTR-073 T1. [haiku] 0.75 agent-hour."
+    state: NotStarted
+  - key: T6
+    text: "T6 The card — `web/src/types.ts`, `data/urls.ts` (HOT), `web/src/handbacks.ts`, `web/src/components/HandbackCard.tsx` (new), `web/scripts/check-handbacks.mjs` (new), `web/package.json`, `ci.yml`, `ci_local.py` (HOT, same commit). Tests: `web::check_handback_card_links_and_says_what_is_missing` (R-10), `web::check_handbacks_are_read_through_the_cache_by_tag` (R-10). Gallery screenshots 1440/390 light/dark. Depends on T3 (wire). [sonnet] 3 agent-hours."
+    state: NotStarted
+  - key: T7
+    text: T7 Placement — `web/src/pages/FeaturePage.tsx` (or as the IA review settles, Open question 1) and the attention line's link target; screenshots of each page at 1440/390 light/dark. Depends on T6 and the IA answer. [sonnet] 1 agent-hour.
+    state: NotStarted
+  - key: T8
+    text: "T8 Budget — `monitor_reads.rs`: generator gains hand-backs; `monitor_reads::the_handback_list_stays_within_its_budget` (R-11). Depends on T3. [haiku] 0.75 agent-hour."
+    state: NotStarted
+  - key: T9
+    text: "T9 Docs, skill, briefs, changelog — `skill/kanbanr/SKILL.md` (HOT): a lane ends with `kanbanr handback`; the coordinator applies or rejects proposals at merge; `docs/guide/reference/cli.md`, `http-api.md`, `data-layout.md`, `docs/guide/using/with-claude.md`; `CHANGELOG.md` (HOT) and `tools/docs/sync.sh` with the mirror (L-38); guide tests. The coordinator's build brief template (\"Final report\") changes to `kanbanr handback` (scratch, coordinator's own). Depends on T4, T7. [haiku] 1.5 agent-hours."
+    state: NotStarted
+  created_at: 2026-11-21T03:44:25.586206846Z
 definition:
   statement: A hand-back record written on the item by one command from the agent's scope, gathered from what the agent already left behind (its commits, board writes, test records, build runs and red runs, refusals, questions and the files it changed against its tasks' footprints) with only what it could not do and its proposals in its own words, and proposed board edits the coordinator or the person applies or rejects with one command, for the coordinator who merges a lane and the person who later asks what was and was not done, so that the account of each lane is kept on the board instead of in one session's transcript
   goals:
@@ -152,4 +183,4 @@ definition:
   - design/components/build-coordination.md
   - design/components/monitor.md
 created_at: 2026-11-17T06:06:58.639093742Z
-updated_at: 2026-11-21T03:44:24.998412069Z
+updated_at: 2026-11-21T03:44:25.586243072Z

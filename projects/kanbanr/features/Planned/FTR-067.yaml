@@ -35,7 +35,7 @@ todo_lists:
     text: "T6 Web: the agents panel and the Now summary (placement-free) — `web/src/ui/useClock.ts` (new, extracted from `States.tsx`; `States.tsx` uses it), `web/src/now/agentsModel.ts` (`agentRows`, `summary`), `web/src/now/AgentsPanel.tsx`, `web/src/now/AgentsSummary.tsx`, `web/scripts/check-now-agents.mjs` (new) + `web/package.json` `check:now-agents`; the agents part of `web/scripts/now-fixture.json` (one agent with an identity, one without, one stalled, one building); both on the UI gallery page. The agent column and the summary's icon use FTR-083's agent role (`--agent`, `--agent-text`); until FTR-083 lands, the role's names are used with its fallback values so no ad-hoc colour enters. Tests: `web::check_now_agents_panel_rows` (R-10), `web::check_now_agents_offer_no_action` (R-10), `web::check_now_agent_turns_stalled_on_the_clock` (R-4), `web::check_now_reads_an_older_daemon` (R-11), `web::check_now_agents_summary_names_moving_building_and_stalled` (R-16); rerun `web::check_ui_uses_tokens_only`, `web::check_contrast_pairs`. Screenshots at 1440 and 390, light and dark. Depends on [FTR-068](/p/kanbanr/feature/FTR-068) T3 (types, fixture, `useNowView`), [FTR-083](/p/kanbanr/feature/FTR-083)'s agent role. [sonnet] 3 agent-hours."
     state: NotStarted
   - key: T7
-    text: T7 Docs — `skill/kanbanr/SKILL.md` (agents report steps; the coordinator follows `kanbanr now` and `now --follow`), `docs/guide/using/with-claude.md`, `docs/guide/reference/cli.md` (`kanbanr step`), `docs/guide/reference/data-layout.md` (`steps/`), `CHANGELOG.md`. Depends on T2, T4. [haiku] 1 agent-hour.
+    text: T7 CLI now lines, session start, check and doctor — `api/crates/kanbanr-cli/src/main.rs` (the agent lines of `kanbanr now`, inside FTR-068 T2's command; the check command's pending-steps warning), `api/crates/kanbanr-core/src/recover.rs` (`Inputs.stalled`), `api/crates/kanbanr-cli/src/recover.rs` (the sweep, then fill from `/now`), `api/crates/kanbanr-core/src/doctor.rs` (`steps-pending-orphan`, `steps-pending-torn`, `--fix` runs the sweep); tests `local_mode::now_prints_each_live_agent_and_its_last_step` (R-8), `view_daemon::now_json_matches_the_daemon_route` (R-8), `view_daemon::a_step_reaches_the_now_route_within_one_watcher_pass` (R-7), `recover::tests::the_brief_names_stalled_agents` (R-9), `doctor::tests::a_dead_scopes_pending_steps_are_named_and_fixed` (R-15), `local_mode::check_names_pending_steps_left_by_a_dead_scope` (R-15). Depends on T2, T3, FTR-068 T2. [sonnet] 3 agent-hours.
     state: NotStarted
   created_at: 2026-11-21T03:44:21.212483528Z
 definition:
@@ -234,4 +234,4 @@ definition:
   - design/data-model.md
   - design/data-flow.md
 created_at: 2026-11-17T06:06:58.638982808Z
-updated_at: 2026-11-21T05:39:28.017793684Z
+updated_at: 2026-11-21T05:39:28.406304796Z

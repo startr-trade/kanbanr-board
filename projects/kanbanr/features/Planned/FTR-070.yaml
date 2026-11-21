@@ -23,7 +23,7 @@ todo_lists:
     text: "T2 Proposals, their acceptance and their outcome — `handbacks.rs`: `Acceptance`, `ProposalState`, `accept`, `resolve` (Apply needs an acceptance unless the person applies at a terminal), proposals from refusals (part 10, over the refusal-log stub's row type, which T1 of FTR-073 defines: agree the type first); `store.rs`: `add_requirement_test`. Tests: `handbacks::tests::a_refused_test_record_becomes_a_proposal_to_add_the_test` (R-5), `handbacks::tests::a_refused_doc_write_becomes_a_doc_proposal_with_its_content` (R-5), `handbacks::tests::applying_a_doc_proposal_writes_the_doc_and_closes_it` (R-7, accepted first), `handbacks::tests::applying_a_test_proposal_adds_the_test_and_records_its_result` (R-7), `handbacks::tests::a_doc_changed_since_the_proposal_is_not_overwritten` (R-7), `handbacks::tests::a_proposal_not_accepted_is_not_applied_by_an_agent` (R-7). Depends on T1, FTR-073 T1 (row type). [sonnet] 4 agent-hours."
     state: NotStarted
   - key: T3
-    text: "T3 Routes, scope, attention — `dispatch.rs` (HOT), `openapi.rs` (HOT) and regenerated `openapi.json`; `agentscope.rs`: `Operation::HandbackWrite` (serialise with FTR-069 T3); `attention.rs`: the Records line; `watcher.rs`: the tags. Tests: `dispatch::tests::the_handback_routes_list_summaries_and_serve_one` (R-9), `attention::tests::open_proposals_are_one_records_line` (R-9); `watcher::tests::handback_files_carry_the_handbacks_and_item_tags` (R-10); rerun `contract::server::contract_matches_openapi` and core `--lib`. Depends on T1. [sonnet] 2 agent-hours."
+    text: "T3 Routes, scope, attention — `dispatch.rs` (HOT), `openapi.rs` (HOT) and regenerated `openapi.json`; `agentscope.rs`: `Operation::HandbackWrite` (serialise with FTR-069 T3 and FTR-067 T3); `attention.rs`: the counted `proposals` line and the Records line for accepted ones; `watcher.rs`: the tags. Tests: `dispatch::tests::the_handback_routes_list_summaries_and_serve_one` (R-9), `attention::tests::open_proposals_are_counted_decisions_of_the_person` (R-9); `watcher::tests::handback_files_carry_the_handbacks_and_item_tags` (R-10); rerun `contract::server::contract_matches_openapi` and core `--lib`. Depends on T1. [sonnet] 2 agent-hours."
     state: NotStarted
   - key: T4
     text: "T4 The command — `kanbanr-cli/src/main.rs` (HOT): `Command::Handback` (write, list, show, apply, reject). Tests in `api/crates/kanbanr-cli/tests/local_mode.rs` (HOT, own functions): `local_mode::a_build_agent_hands_back_from_its_worktree` (R-1), `local_mode::a_handback_outside_a_scope_is_refused` (R-6), `local_mode::a_build_agent_cannot_apply_a_proposal` (R-8). Depends on T2, T3. [sonnet] 2.5 agent-hours."
@@ -192,4 +192,4 @@ definition:
   - design/components/build-coordination.md
   - design/components/monitor.md
 created_at: 2026-11-17T06:06:58.639093742Z
-updated_at: 2026-11-21T05:39:40.895893666Z
+updated_at: 2026-11-21T05:39:41.27660688Z

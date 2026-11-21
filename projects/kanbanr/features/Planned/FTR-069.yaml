@@ -40,6 +40,9 @@ todo_lists:
   - key: T8
     text: "T8 Docs, skill, changelog — `skill/kanbanr/SKILL.md` (HOT): the coordinator records each build answer with `kanbanr decide`, agents ask with `decide ask`, fold at docs-folded; `docs/guide/reference/cli.md`, `http-api.md`, `data-layout.md`, `docs/guide/using/with-claude.md`; `CHANGELOG.md` (HOT) Added line, then `tools/docs/sync.sh` and the mirrored page (L-38); run `python3 -m unittest -v scripts.tests.test_guides scripts.tests.test_docs_layout`. Board docs at docs-folded by the coordinator (Affects docs). Depends on T4, T6. [haiku] 1.5 agent-hours."
     state: NotStarted
+  - key: T9
+    text: "T9 Referral and the Inbox group (core) — `clarifications.rs`: `Event::Refer`, `WaitsOn`, `Entry.agent`, the refer and person-only rules; `reviewgroups.rs` (HOT; after [FTR-080](/p/kanbanr/feature/FTR-080) T3 on the same lane, so FTR-080's chain is not held): the `agent-questions` group, its rows by item, `counted: true`, and the accept op; `attention.rs`: its counted line (`yours: true`); `write.rs`: the monitor's accept among the person's decision routes; `main.rs` (HOT): `decide refer`, `decide answer --as-person`. Tests: `clarifications::tests::a_referred_question_waits_on_the_person` (R-10), `attention::tests::questions_waiting_on_the_person_count_and_others_do_not` (R-10), `clarifications::tests::a_question_referred_to_the_person_is_not_the_coordinators_to_decide` (R-11), `review_groups::the_person_accepts_an_agents_reading_from_the_inbox` (R-11, integration in `api/crates/kanbanr-server/tests/review_groups.rs`); rerun `reviewgroups::tests::*`, `attention::tests::*`. Depends on T3, T4, FTR-080 T3. [sonnet] 2.5 agent-hours."
+    state: NotStarted
   created_at: 2026-11-21T03:44:23.970378796Z
 definition:
   statement: Build-time clarifications recorded on the item as they happen (a build agent's question, the coordinator's or the person's decision, a builder's reading accepted) and held open until each is folded into the item's Design or marked as needing no Design change, for the coordinator who answers build agents, the person who answers the questions referred to them and reads why merged code is as it is, so that the reasoning behind merged code is on the board from the moment it is decided and docs-folded cannot pass with any of it left outside the Design
@@ -196,4 +199,4 @@ definition:
   - design/components/monitor.md
   - design/components/build-coordination.md
 created_at: 2026-11-17T06:06:58.63906228Z
-updated_at: 2026-11-21T05:39:37.78591675Z
+updated_at: 2026-11-21T05:39:38.125881269Z

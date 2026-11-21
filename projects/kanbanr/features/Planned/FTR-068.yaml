@@ -33,18 +33,18 @@ todo_lists:
     state: NotStarted
   created_at: 2026-11-21T03:44:22.47177799Z
 definition:
-  statement: One now answer, `GET /projects/{p}/now` and `kanbanr now`/`kanbanr status`, whose top line names the bound that binds now with its number (the person's attention, file conflicts, build capacity, then the critical path), with the running sprint's status in agent-hours (tasks and hours done, running and left, the critical path and its next task, the widest parallelism possible now and what blocks it, items not started, what waits on the person) beside the running agents and the open alerts, for the person asking where the sprint is and Claude answering it, so that 'what is the status?' is read from the board in one place instead of a coordinator's script over its own plan files
+  statement: One now answer, `GET /projects/{p}/now` and `kanbanr now`/`kanbanr status`, whose top line names the bound that binds now with its number (the person's attention, file conflicts, build capacity, then the critical path), with the running sprint's status in agent-hours (tasks and hours done, running and left, the critical path and its next task, the widest parallelism possible now and what blocks it, items not started, what waits on the person) beside the running agents and the open alerts, and the person's attention budget (their open decisions against a cap calibrated from how many they clear per sitting, past which new work that needs their verdict waits), drawn as the Now place, for the person asking where the sprint is and an agent answering it, so that 'what is the status?' is read from the board in one place instead of a coordinator's script over its own plan files
   goals:
   - G-1
   - G-5
   - G-7
   zachman:
-    what: NowView { project, board_rev, generated_at, bound, others, status, agents (FTR-067), alerts (FTR-072), sources }; Bound { kind (attention|conflicts|builds|critical-path|clear), sentence, number, unit, to }; SprintStatus { scope, label, tasks and hours done, running and left, total, critical path (tasks, length, next task), parallel (now, widest, lanes, blocks by reason with counts and an example), items not started, waits on you (decisions, items whose tasks wait on a gate, manual results, person tasks where recorded), unestimated, untasked items, dates a person set }
-    how: now::view composes forecast::plan_for (FTR-061) for the running sprint, else the release in progress, else the open board, attention::attention (FTR-048), now::agents (FTR-067), machine::probe and health::alerts (FTR-072), then now::pick_bound walks the four bounds in the planning principles' order and takes the first that binds; one route serves it, declared with its inputs (FTR-077) and stamped with the machine digest (FTR-072); the CLI prints parts of the same answer; the monitor reads it once through the shared cache and draws the bound line and the status panel from pure models
-    where: kanbanr-core now.rs (new), forecast.rs (read only), attention.rs (read only), dispatch.rs, openapi.rs, lib.rs; docs/guide/reference/openapi.json; kanbanr-server routes.rs (reads_code_repo, reads_machine); kanbanr-cli main.rs, recover.rs, tests/local_mode.rs, tests/view_daemon.rs; web/src/types.ts, data/urls.ts, now/bound.ts, now/statusModel.ts, now/useNowView.ts, now/NowBound.tsx, now/StatusPanel.tsx, now/now.css, now/nowLinks.ts (new); web/scripts/check-now-status.mjs (new); the page placement in App.tsx, nav.ts and HomePage.tsx (its own task); docs/guide/using/the-monitor.md, docs/guide/reference/cli.md, CHANGELOG.md
-    when: Whenever the Now view, the Home's top line or `kanbanr now`/`kanbanr status` is read; at session start; live as items, tasks, steps, scopes, decisions or the machine change
-    who: The person asking where the sprint is and what binds; Claude answering 'what is the status?' and choosing what to run next
-    why: "'What is the status?' took the coordinator a script over its own plan files: tasks merged, running and left with agent-hours, the critical path, what is blocked and why, what waits on the person. FTR-061 brought the forecast and FTR-060 the task graph; nothing put them together as the sprint's status, and the planning principles of 20 Nov ask every view to lead with the bound that binds now (G-1, G-5; no calendar days)"
+    what: NowView { project, board_rev, generated_at, bound, others, status, budget, agents (FTR-067), alerts (FTR-072), sources }; Budget { open, cap, basis (set|calibrated|default), sittings, over, counts by kind }; the setting attention.cap; Bound { kind (attention|conflicts|builds|critical-path|clear), sentence, number, unit, to }; SprintStatus { scope, label, tasks and hours done, running and left, total, critical path (tasks, length, next task), parallel (now, widest, lanes, blocks by reason with counts and an example), items not started, waits on you (decisions, items whose tasks wait on a gate, manual results, person tasks where recorded), unestimated, untasked items, dates a person set }
+    how: now::view composes forecast::plan_for (FTR-061) for the running sprint, else the release in progress, else the open board, attention::attention (FTR-048), now::agents (FTR-067), machine::probe and health::alerts (FTR-072), then now::pick_bound walks the four bounds in the planning principles' order and takes the first that binds; budget::budget counts the person's open decisions from attention (decisions, failing guards, ending delegations; never delegated verdicts or health alerts) against attention.cap, else a cap calibrated from the person's verdicts per sitting in the activity log; the write path refuses an agent's write that would add a decision while the count is over the cap; one route serves it, declared with its inputs (FTR-077) and stamped with the machine digest (FTR-072); the CLI prints parts of the same answer; the monitor reads it once through the shared cache and draws the bound line and the status panel from pure models
+    where: kanbanr-core now.rs (new), budget.rs (new), config.rs (attention.cap), attention.rs (the ending-delegations line), write.rs (the budget check), forecast.rs (read only), dispatch.rs, openapi.rs, lib.rs; docs/guide/reference/openapi.json; kanbanr-server routes.rs (reads_code_repo, reads_machine); kanbanr-cli main.rs, recover.rs, tests/local_mode.rs, tests/view_daemon.rs; web/src/types.ts, data/urls.ts, now/bound.ts, now/statusModel.ts, now/useNowView.ts, now/NowBound.tsx, now/StatusPanel.tsx, now/now.css, now/nowLinks.ts, now/BudgetMeter.tsx (new); web/scripts/check-now-status.mjs (new); the Now page web/src/pages/NowPage.tsx in FTR-084's shell (its own task); docs/guide/using/the-monitor.md, docs/guide/reference/cli.md, CHANGELOG.md
+    when: Whenever Now, the shell's bound strip or `kanbanr now`/`kanbanr status`/`kanbanr ready` is read; whenever an agent's write would add a decision for the person; at session start; live as items, tasks, steps, scopes, decisions or the machine change
+    who: The person asking where the sprint is and what binds, and whose attention the budget protects; agents answering 'what is the status?' and choosing what to run next
+    why: "'What is the status?' took the coordinator a script over its own plan files: tasks merged, running and left with agent-hours, the critical path, what is blocked and why, what waits on the person. FTR-061 brought the forecast and FTR-060 the task graph; nothing put them together as the sprint's status, and the planning principles of 20 Nov ask every view to lead with the bound that binds now and treat focus as a budget (G-1, G-5; no calendar days). The person, 21 Nov 2026: the attention budget is hard"
   requirements:
   - id: R-1
     kind: functional
@@ -86,14 +86,14 @@ definition:
       state: planned
   - id: R-6
     kind: functional
-    text: "WHEN the status is computed, THE SYSTEM SHALL list what waits on the person: the decisions the Needs-you badge counts, the scope's items whose tasks wait on a gate, the manual results waiting, and the open tasks assigned to a person where tasks record an assignee"
+    text: "WHEN the status is computed, THE SYSTEM SHALL list what waits on the person: the decisions the Inbox badge counts, the scope's items whose tasks wait on a gate, the manual results waiting, and the open tasks assigned to a person where tasks record an assignee"
     tests:
     - name: now::tests::what_waits_on_the_person_joins_attention_and_gated_tasks
       kind: unit
       state: planned
   - id: R-7
     kind: functional
-    text: WHEN the now answer is computed, THE SYSTEM SHALL take as its bound the first in the order the person's attention, file conflicts, build capacity, the critical path whose rule holds, give it as one sentence with its number and a link, give every other bound whose rule holds after it, and give a clear bound naming what is ready when no rule holds
+    text: WHEN the now answer is computed, THE SYSTEM SHALL take as its bound the first in the order the person's attention, file conflicts, build capacity, the critical path whose rule holds, give it as one sentence with its number and a link (attention binding WHILE a task waits on the person, nothing else can run, or the open decisions are over the cap), give every other bound whose rule holds after it, and give a clear bound naming what is ready when no rule holds
     tests:
     - name: now::tests::the_bound_is_the_first_that_binds_in_principle_order
       kind: unit
@@ -113,7 +113,7 @@ definition:
       state: planned
   - id: R-9
     kind: functional
-    text: THE SYSTEM SHALL draw the bound as the first line of the now surface and of the Home, and every number of the status as a link to the list it counts
+    text: THE SYSTEM SHALL draw the bound as the first line of Now, and every number of the status as a link to the list it counts
     tests:
     - name: web::check_now_bound_leads_the_surface
       kind: unit
@@ -186,10 +186,63 @@ definition:
     - name: "manual: the person opens the now surface cold during a running wave and judges that its top line, the sprint status and the agents read clearly enough to say, without a second page, what binds the work now, where the sprint stands in agent-hours, what each agent is doing and what waits on them"
       kind: manual
       state: planned
+  - id: R-16
+    kind: functional
+    text: "THE SYSTEM SHALL count against the person's attention budget each of their open decisions: every decision row the Inbox counts (approvals, sign-offs, manual checks, ratifications of recorded bypasses, grants, proposed ADRs, agents' questions referred to the person, proposals to accept), each failing guard rail and each delegation ending within the soon window, once each; and SHALL never count a verdict an agent took under a delegation nor a health alert"
+    tests:
+    - name: budget::tests::the_budget_counts_decisions_failing_guards_and_ending_delegations
+      kind: unit
+      state: planned
+    - name: budget::tests::delegated_verdicts_and_health_alerts_never_count
+      kind: unit
+      state: planned
+  - id: R-17
+    kind: functional
+    text: THE SYSTEM SHALL take as the cap the person's setting attention.cap when set; else the median of how many decisions the person cleared per sitting over their last 10 sittings, a sitting ending after 45 minutes with no verdict of theirs, when at least 3 sittings are known, held between 5 and 50; else 15; and SHALL say which basis it used and on how many sittings
+    tests:
+    - name: budget::tests::the_cap_is_set_else_calibrated_from_sittings_else_15
+      kind: unit
+      state: planned
+    - name: budget::tests::a_sitting_ends_after_45_minutes_without_a_verdict
+      kind: unit
+      state: planned
+  - id: R-18
+    kind: functional
+    text: "IF a write by an agent would add a decision for the person (a definition put up for approval: an item's first definition, or an edit that lapses its approval; a move that asks a person's sign-off such as design-review; a proposed ADR) WHILE the person's open decisions are over the cap, THEN THE SYSTEM SHALL refuse it, naming the cap, its basis and the open count, and saying that work needing no verdict may go on; and SHALL never refuse a write or a verdict of the person's own"
+    tests:
+    - name: write::tests::an_agents_write_that_adds_a_decision_is_refused_over_the_cap
+      kind: unit
+      state: planned
+    - name: write::tests::the_persons_writes_and_verdicts_are_never_held_by_the_budget
+      kind: unit
+      state: planned
+    - name: local_mode::over_the_cap_a_definition_put_up_for_approval_is_refused_naming_the_cap
+      kind: integration
+      state: planned
+  - id: R-19
+    kind: functional
+    text: WHILE the person's open decisions are over the cap, THE SYSTEM SHALL say so with the count and the cap in the bound line, the session-start summary, `kanbanr now`, `kanbanr status` and `kanbanr ready`, and `kanbanr ready` SHALL list first the ready tasks that add no decision for the person
+    tests:
+    - name: recover::tests::the_brief_says_when_the_budget_is_full
+      kind: unit
+      state: planned
+    - name: local_mode::ready_over_the_cap_lists_verdict_free_work_first
+      kind: integration
+      state: planned
+  - id: R-20
+    kind: functional
+    text: THE SYSTEM SHALL draw on Now a budget meter giving the open decisions against the cap with the cap's basis, in the warning style with words when over it, linking to the Inbox, and SHALL draw the agents' summary and the alerts' summary on Now as one line each, linking to their sections in Run
+    tests:
+    - name: web::check_now_budget_meter_shows_open_against_the_cap
+      kind: unit
+      state: planned
+    - name: web::check_now_page_mounts_bound_budget_status_and_summaries
+      kind: unit
+      state: planned
   affects_docs:
   - design/components/monitor.md
   - design/components/plan-forecast.md
   - design/data-flow.md
   - design/overview.md
 created_at: 2026-11-17T06:06:58.639031144Z
-updated_at: 2026-11-21T04:09:59.697189321Z
+updated_at: 2026-11-21T05:39:29.578227267Z

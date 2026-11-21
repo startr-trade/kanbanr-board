@@ -12,7 +12,41 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks:
+  - key: T1
+    text: "T1 The build log knows its commit and gate — `api/crates/kanbanr-core/src/buildplan.rs`: `BuildRow.commit/dirty/check`, `gate_key`, `read_rows_since`, `read_queue` (parse moved from `mergequeue::read_entries`). Tests: `buildplan::tests::a_check_names_its_gate_key_from_its_crates_or_script` (R-1); rerun `buildplan::`. Depends on —. Serialise with any FTR-072/FTR-091 task editing `BuildRow`. [sonnet] 1.5 agent-hours."
+    state: NotStarted
+  - key: T2
+    text: "T2 Fill them — `api/crates/kanbanr-cli/src/buildrun.rs`: `RunRequest.check`, commit and dirty read in `run_planned`, `check` passing `gate_key`; `mergequeue.rs`: `read_entries` calls `buildplan::read_queue`. Tests: `buildrun::tests::a_run_records_the_worktrees_commit_and_whether_it_was_dirty` (R-1); rerun the cli `buildrun::` and `mergequeue::` unit tests. Depends on T1. [sonnet] 1.5 agent-hours."
+    state: NotStarted
+  - key: T3
+    text: "T3 Test patterns — `config.rs` (HOT): `Cadence.gate_tests`, `DEFAULT_GATE_TESTS`, `gate_test_patterns`; `gates.rs`: the `**/<dir>/` form in `is_docs_path`; `store.rs`: validate on the cadence write. Tests: `config::tests::gate_test_patterns_default_and_validate` (R-3); rerun `gates::` and `config::`. Depends on —. [haiku] 1 agent-hour."
+    state: NotStarted
+  - key: T4
+    text: "T4 The derivation — `api/crates/kanbanr-core/src/line.rs` (new): types, `Input`, `LineCommit`, `derive` (steps 1–6); `lib.rs` (HOT) `pub mod line;`. Tests (pure fixtures, red first against an empty `derive`): `line::tests::a_red_gate_stays_red_until_a_newer_commit_is_green` (R-2), `line::tests::a_run_at_an_older_commit_or_a_dirty_tree_does_not_count` (R-2), `line::tests::a_docs_or_test_only_change_keeps_the_green_valid` (R-3), `line::tests::a_shipped_code_change_marks_the_green_stale` (R-3), `line::tests::recorded_gate_results_join_the_line_gates` (R-4), `line::tests::a_break_names_the_merges_between_green_and_red` (R-7). Depends on T1, T3. [sonnet] 3.5 agent-hours."
+    state: NotStarted
+  - key: T5
+    text: "T5 The loader — `line.rs`: `load`, the git reads, merge-tree and fast-path caches, mid-merge, the stamp cache. Tests (temp repos): `line::tests::merges_name_their_item_branch_queue_entry_and_fast_path` (R-5), `line::tests::a_merge_that_resolved_a_conflict_names_its_files` (R-5), `line::tests::open_conflicts_come_from_the_queue_and_a_line_worktree_mid_merge` (R-6), `line::tests::the_line_state_loads_within_budget` (R-11, run with `--release` as the scenario says). Depends on T4. [sonnet] 3 agent-hours."
+    state: NotStarted
+  - key: T6
+    text: "T6 Route, memo, poll, attention — `dispatch.rs` (HOT), `openapi.rs` (HOT) and regenerated `openapi.json`; `kanbanr-server/src/memo.rs`: `is_line` beside `is_drift_latest`; `background.rs`: the stamp poll and `line` tag (Open question 3); `attention.rs`: the Health line. Tests: `dispatch::tests::the_line_route_says_what_it_could_not_read` (R-8), `attention::tests::a_red_line_gate_is_one_health_line` (R-9); `memo::tests::the_line_is_never_memoised` (R-8); rerun `contract::server::contract_matches_openapi` and core `--lib`. Depends on T5. [sonnet] 2.5 agent-hours."
+    state: NotStarted
+  - key: T7
+    text: "T7 The command — `kanbanr-cli/src/main.rs` (HOT): `BuildCmd::Line` and its text. Test in `tests/local_mode.rs` (HOT, own function): `local_mode::build_line_json_matches_the_route` (R-8). Depends on T6. [haiku] 1 agent-hour."
+    state: NotStarted
+  - key: T8
+    text: "T8 The panel — `web/src/types.ts`, `data/urls.ts` (HOT; `line`, `TAGS.line`), `web/src/line.ts`, `web/src/components/LinePanel.tsx`, `web/scripts/check-line.mjs` (new), `web/package.json`, `ci.yml`, `ci_local.py` (HOT, same commit). Tests: `web::check_line_panel_says_each_gates_state_in_words` (R-10), `web::check_line_is_read_through_the_cache_by_tag` (R-10). Gallery screenshots 1440/390 light/dark. Depends on T6 (wire). [sonnet] 3 agent-hours."
+    state: NotStarted
+  - key: T9
+    text: "T9 Placement — the page the IA review chooses (default: the Now view's Line section, Open question 1) and the attention line's link target; screenshots 1440/390 light/dark. Depends on T8, FTR-067's Now view, the IA answer. [sonnet] 1 agent-hour."
+    state: NotStarted
+  - key: T10
+    text: "T10 Docs, skill, changelog — `docs/guide/reference/cli.md`, `http-api.md`, `data-layout.md`, `docs/guide/using/the-monitor.md` (the line in words for the person); `skill/kanbanr/SKILL.md` (HOT): the coordinator runs line gates through `kanbanr build check --tier line` and reads `kanbanr build line` before calling the line green; `CHANGELOG.md` (HOT), `tools/docs/sync.sh` and the mirror (L-38); guide tests. Depends on T7, T9. [haiku] 1.5 agent-hours."
+    state: NotStarted
+  created_at: 2026-11-21T03:44:27.085815859Z
 definition:
   statement: "The state of each integration line derived from what already happens on it (its merge commits, the checks run through `kanbanr build`, the gate results recorded on the board and the merge queue): the last merges with their item, whether each was a fast path and which conflicts it resolved, the conflicts still open, the breaks where a gate went red after green with the merges between, and per gate the commit it was last green at and whether shipped code has changed since, for the coordinator integrating parallel lanes and the person asking whether the line is green, so that \"is the line green, since when, and what broke it\" is answered by the board and not by the coordinator's logs"
   goals:
@@ -148,4 +182,4 @@ definition:
   - design/components/build-coordination.md
   - design/components/monitor.md
 created_at: 2026-11-17T06:06:58.639123199Z
-updated_at: 2026-11-21T03:44:26.543516859Z
+updated_at: 2026-11-21T03:44:27.085853271Z

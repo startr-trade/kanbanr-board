@@ -12,7 +12,26 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks:
+  - key: T1
+    text: "T1 Core: the standing rule and the two lists — `api/crates/kanbanr-core/src/manual.rs`: `WITHDRAWN`, `Standing`, `ManualStanding`, `RetiredCheck`, `standing_of`, `standings_in`, `standings`, `retired_in`, `retired` as in Public signatures and The standing rule; `waiting_in` uses `standing_of`. Tests (red first, boards under `std::env::temp_dir()`, L-41): `manual::tests::a_tests_standing_follows_its_newest_result` (R-1), `manual::tests::a_retired_standing_is_never_proven` (R-1), `manual::tests::an_items_standings_list_each_manual_test_in_order` (R-2), `manual::tests::retired_lists_checks_whose_newest_result_is_retired` (R-5); rerun `manual::tests::*`. Depends on —. [sonnet] 2 agent-hours."
+    state: NotStarted
+  - key: T2
+    text: "T2 Routes and contract — `dispatch.rs`: `GET /projects/{p}/features/{code}/manual`, the `retired=true` branch of `GET /projects/{p}/manual-tests`; `openapi.rs` entries; regenerate `docs/guide/reference/openapi.json` (HOT) with `cargo run -p kanbanr-core --features schema --example openapi`; `web/src/types.ts` (HOT) `Standing`, `ManualStanding`, `RetiredCheck`; `web/src/data/urls.ts` (HOT) `itemManual`, `retiredChecks`, `TAGS.itemManual`. Tests: `monitor_reads::an_items_manual_standing_is_read_alone` (R-2), `monitor_reads::retired_checks_are_listed_with_their_reason` (R-5) in `api/crates/kanbanr-server/tests/monitor_reads.rs`; `view_daemon::manual_standings_meet_their_budget` (R-6) in `api/crates/kanbanr-cli/tests/view_daemon.rs` (median of 20, the shape of `the_board_reads_meet_their_budget`); rerun `contract::server::contract_matches_openapi`, `npm run check:api-types`. Depends on T1. [sonnet] 1.5 agent-hours."
+    state: NotStarted
+  - key: T3
+    text: "T3 The brief — `export.rs`: the `manual` parameter on `to_markdown_with` and `definition_sections_with` (existing callers and tests pass `&[]`); the retired suffix (The brief); `dispatch.rs` export route passes `crate::manual::standings(store, p, code)?`. Tests: `export::tests::a_retired_check_says_so_in_the_brief` (R-4), `export::tests::a_brief_without_retired_checks_is_unchanged` (R-4); rerun `export::tests::*`. Serialise with T2 on `dispatch.rs` (different match arms; land T2 first). Depends on T1. [haiku] 1 agent-hour."
+    state: NotStarted
+  - key: T4
+    text: "T4 The item page — `web/src/manualTests.ts`: `standingLine`, `standingTone`; `web/src/pages/FeaturePage.tsx`: the conditional read, `RequirementTile`'s `standings` prop, `ManualStandingLine`, `TestBadge` `retired`; styles through existing tokens only (`.taskbadge.retired` uses the neutral pill tokens). Tests (render, red first) in `web/scripts/check-manual-tests.mjs`: `web::check_item_page_shows_a_retired_check_apart` (R-3), `web::check_item_page_names_who_judged_a_manual_check` (R-3); rerun `web::check_ui_uses_tokens_only`, `web::check_contrast_pairs`, `web::check_pages_never_fetch_the_whole_board`, `npm run build`. Screenshot an item with a retired check at 1440 and 390, light and dark (`shot.mjs`). Depends on T2. Serialise with any FTR-050 work on `FeaturePage.tsx`. [sonnet] 2 agent-hours."
+    state: NotStarted
+  - key: T5
+    text: "T5 Docs and changelog — `docs/guide/using/the-monitor.md` (the item page's evidence line, in words for the person); `CHANGELOG.md` (HOT) Unreleased, Added: \"An item's page shows who passed, failed or retired each manual check, when and why; a retired check reads as retired, never as planned or passed, and its brief says so (FTR-081).\"; `tools/docs/sync.sh`. Board docs at docs-folded by the coordinator. Depends on T3, T4. [haiku] 0.5 agent-hour."
+    state: NotStarted
+  created_at: 2026-11-21T03:44:33.047633762Z
 definition:
   statement: A manual check's standing (passed, failed, retired or not run) read from its kept results and shown on its item's page and in its brief, a retired check with who retired it, when, from where and why, drawn apart from passed and failed and never as proven, plus one list of a project's retired checks, for the person reading an item's evidence and for Claude reading its brief, so that a check closed without a judgement is seen as exactly that and nobody mistakes a retirement for a pass or loses its reason
   goals:
@@ -102,4 +121,4 @@ definition:
   - design/data-model.md
   - design/data-flow.md
 created_at: 2026-11-17T17:15:58.320191923Z
-updated_at: 2026-11-21T03:44:32.472996165Z
+updated_at: 2026-11-21T03:44:33.047662981Z

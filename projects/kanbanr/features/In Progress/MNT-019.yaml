@@ -191,7 +191,8 @@ definition:
       state: planned
     - name: test_docs_layout.TestAgentNeutral.test_product_text_names_no_agent_vendor_outside_the_adapter
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 3cdcd9ea
   - id: R-2
     kind: functional
     text: WHEN the CLI or the daemon prints a message, an error, a refusal or --help text that refers to the autonomous agent, THE SYSTEM SHALL say "the agent", "an agent" or "your agent", and the `claude`, `hooks` and `skill` commands' help shall name them as the Claude Code adapter
@@ -357,4 +358,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-21T03:50:42.802487096Z
-updated_at: 2026-11-21T08:24:45.507193833Z
+updated_at: 2026-11-21T08:24:46.375478258Z

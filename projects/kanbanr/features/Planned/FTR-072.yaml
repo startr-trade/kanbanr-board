@@ -37,6 +37,9 @@ todo_lists:
   - key: T7
     text: T7 Docs — `docs/guide/using/the-monitor.md` (Run's health, in words for the person; why a pending step file is never dirt), `docs/guide/reference/cli.md`, `skill/kanbanr/SKILL.md` (the coordinator runs `kanbanr now --follow` beside every wave), `CHANGELOG.md`. Depends on T3, T6. [haiku] 1 agent-hour.
     state: NotStarted
+  - key: T8
+    text: "T8 Placement: Run's health section — `web/src/run/runSections.tsx`: the `health` slot of [FTR-084](/p/kanbanr/feature/FTR-084)'s Run page filled with `AlertsPanel` (anchor `#health`), one line, append-style; the shell's Run entry reads `runIndicator` (FTR-084 draws it); `nowLinks.health` → `/p/{p}/run#health`. Now's `AlertsSummary` is mounted by FTR-068 T5. Screenshots of Run at 1440 and 390, light and dark, with a stop alert and with none. Depends on T5 and FTR-084's shell (the Run page, its section slots and the nav indicator). [sonnet] 0.5 agent-hour."
+    state: NotStarted
   created_at: 2026-11-21T03:44:28.545138209Z
 definition:
   statement: Build health alerts, read live from the machine and the board and never stored (a build slot held with nothing building, memory or disk below its floor, a sustained load above the build cap, an agent quiet past the stall threshold, the board left uncommitted, an agent's pending step file apart), each naming its likely cause and the safe action, carried by `kanbanr build status`, Run's health section in full, one summary line on Now, the session-start summary and `kanbanr now --follow`, and never counted among the person's decisions, for the person whose machine the agents share and the agent coordinating them, so that a stalled wave is seen when it stalls rather than when an agent reports it
@@ -190,4 +193,4 @@ definition:
   - design/components/monitor.md
   - design/data-flow.md
 created_at: 2026-11-17T06:06:58.639151774Z
-updated_at: 2026-11-21T05:39:55.347143853Z
+updated_at: 2026-11-21T05:39:55.854173671Z

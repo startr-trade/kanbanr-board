@@ -12,7 +12,32 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks:
+  - key: T1
+    text: "T1 Core: the machine probe — `api/crates/kanbanr-core/src/machine.rs` (new): `Holder` and the slot/queue path helpers moved from `kanbanr-cli/src/buildrun.rs` (same serde shape), `LockOwner`, `SlotFact`, `WaitFact`, `MachineFacts`, `MachineSummary`, `probe`, `summary`, `pid_running`, `lock_owners`, `load_avg`, `mem_available_mib`, `disk_free_mib`; `lib.rs`: `pub mod machine`; `kanbanr-cli/src/buildrun.rs`: use them (no behaviour change except `status_of` no longer try-locks on Linux and `build status` no longer removes stale tickets). Tests (red first): `machine::tests::a_slot_held_by_a_process_that_is_not_a_build_is_found` (R-1), `machine::tests::the_probe_takes_no_slot_lock_and_removes_nothing` (R-1), `machine::tests::the_probe_and_alerts_meet_their_budget` (R-14, the probe half; T2 adds alerts to it); rerun `buildrun::tests::*`. Depends on —. [sonnet] 3.5 agent-hours."
+    state: NotStarted
+  - key: T2
+    text: "T2 Core: the alerts and their limits — `api/crates/kanbanr-core/src/health.rs` (new): `AlertKind`, `Severity`, `Alert`, `Limits`, `StalledAgent`, `HealthInputs`, `alerts`, `digest`, `short_cmd`, `rel_worktree` and the six rules exactly as the table; `config.rs`: `BuildConfig.disk_floor_gib`, `stall_minutes`, `dirty_seconds` (+ `config build --set` keys); `buildplan.rs`: `Effective` fields and defaults. Tests: `health::tests::a_slot_held_with_nothing_building_raises_its_alert` (R-2), `health::tests::memory_disk_and_load_past_their_limits_raise_alerts` (R-3), `health::tests::a_stalled_agent_raises_an_alert_naming_its_scope` (R-4), `health::tests::a_board_dirty_for_longer_than_a_minute_raises_an_alert` (R-5), `health::tests::clearing_the_condition_clears_the_alert` (R-6), `health::tests::a_normal_build_raises_no_alert` (R-7), `health::tests::every_alert_names_its_cause_and_a_safe_action` (R-8), `health::tests::alerts_show_no_absolute_path_or_full_command` (R-13); extend `machine::tests::the_probe_and_alerts_meet_their_budget` (R-14). Depends on T1. [sonnet] 3 agent-hours."
+    state: NotStarted
+  - key: T3
+    text: "T3 Alerts reach the person: build status, attention, session start — `kanbanr-cli/src/buildrun.rs` (`Status.alerts`, printed first), `api/crates/kanbanr-core/src/attention.rs` (Health lines per alert; attention computes alerts through `health::alerts` with `now::agents`' stalled list), `api/crates/kanbanr-core/src/recover.rs` + `api/crates/kanbanr-cli/src/recover.rs` (`Inputs.alerts`), `api/crates/kanbanr-cli/tests/local_mode.rs`. Tests: `local_mode::build_status_flags_a_slot_held_with_nothing_building` (R-2), `attention::tests::open_alerts_are_health_lines_not_decisions` (R-9), `recover::tests::the_brief_leads_with_open_alerts` (R-9). Depends on T2, [FTR-067](/p/kanbanr/feature/FTR-067) T3. [sonnet] 3 agent-hours."
+    state: NotStarted
+  - key: T4
+    text: "T4 The daemon: a 10 s machine pass, its slice and its stamp — `api/crates/kanbanr-server/src/background.rs` (`MACHINE_POLL_SECS`, `machine_poll`, `machine_digest`), `memo.rs` (`Stamp.machine`), `routes.rs` (`reads_machine`). Tests: `background::tests::an_alert_opening_or_clearing_sends_the_machine_slice` (R-10), `memo::tests::a_machine_change_restamps_only_the_reads_that_look_at_it` (R-10); rerun `memo::tests::*`, `background::tests::*`. Depends on T2, [FTR-068](/p/kanbanr/feature/FTR-068) T1 (the `/now` route to stamp). [sonnet] 3 agent-hours."
+    state: NotStarted
+  - key: T5
+    text: "T5 Web: the alert cards and the badge marker (placement-free) — `web/src/now/alertsModel.ts`, `web/src/now/AlertsPanel.tsx` (new), `web/src/needsYouState.ts` (`badgeMarker`), the badge component, `web/src/data/urls.ts` (`\"machine\"` in `TAGS.attention`, `TAGS.overview`), `web/scripts/check-now-alerts.mjs` (new) + `web/package.json` `check:now-alerts`, `web/scripts/check-needs-you.mjs`; the alerts part of `web/scripts/now-fixture.json`; the panel on the UI gallery page. Tests: `web::check_now_alert_cards_and_quiet_when_well` (R-12), `web::check_needs_you_badge_marks_an_open_alert` (R-9). Screenshots at 1440 and 390, light and dark, with and without alerts. Depends on [FTR-068](/p/kanbanr/feature/FTR-068) T3. [sonnet] 2.5 agent-hours."
+    state: NotStarted
+  - key: T6
+    text: "T6 `kanbanr now --follow` — `api/crates/kanbanr-cli/src/main.rs` (the follow loop inside FTR-068 T2's `Command::Now`, `KANBANR_FOLLOW_POLL_MS` for tests), `api/crates/kanbanr-cli/tests/local_mode.rs`. Test: `local_mode::now_follow_prints_an_alert_when_it_opens_and_when_it_clears` (R-11). Depends on FTR-068 T2, T3. [sonnet] 1.5 agent-hours."
+    state: NotStarted
+  - key: T7
+    text: T7 Docs — `docs/guide/using/the-monitor.md`, `docs/guide/reference/cli.md`, `skill/kanbanr/SKILL.md` (the coordinator runs `kanbanr now --follow` beside every wave), `CHANGELOG.md`. Depends on T3, T6. [haiku] 1 agent-hour.
+    state: NotStarted
+  created_at: 2026-11-21T03:44:28.545138209Z
 definition:
   statement: Build health alerts, read live from the machine and the board and never stored (a build slot held with nothing building, memory or disk below its floor, a sustained load above the build cap, an agent quiet past the stall threshold, the board left uncommitted), each naming its likely cause and the safe action, carried by `kanbanr build status`, the Now view, the Needs-you drawer, the session-start summary and `kanbanr now --follow`, for the person whose machine the agents share and Claude coordinating them, so that a stalled wave is seen when it stalls rather than when an agent reports it
   goals:
@@ -159,4 +184,4 @@ definition:
   - design/components/monitor.md
   - design/data-flow.md
 created_at: 2026-11-17T06:06:58.639151774Z
-updated_at: 2026-11-21T03:44:27.96894316Z
+updated_at: 2026-11-21T03:44:28.545171681Z

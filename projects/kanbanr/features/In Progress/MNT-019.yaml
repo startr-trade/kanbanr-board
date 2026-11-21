@@ -34,7 +34,8 @@ todo_lists:
     changed_at: 2026-11-21T04:09:06.481576782Z
   - key: T5
     text: "T5 The guide, part 2: the process guides — `docs/guide/guides/*.md` (16 pages, 331 lines: the seven with-… guides' H1s and \"What the agent runs\" headings, `index.md`, `delivery-pipeline.md` \"Ask your agent to design it with you\", the cli guides' quoted \"next, for the agent:\" output); `scripts/tests/test_guides.py` needles \"The agent asks whether it has a user interface\" and \"the agent also asks how the screens should look\" (R-3). Rerun `test_guides.py`, `test_docs_layout.py`, `make check-docs`. Depends on —. [sonnet] 4 agent-hours."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-21T04:09:07.465641699Z
   - key: T6
     text: "T6 The skill's reader-facing words — `skill/kanbanr/SKILL.md`: the description, and the third-person Claude lines per rule 2 (about 14), keeping every needle its tests read (`kanbanr offers the Claude Code allow rule`, `never accept`, `run \\`kanbanr git forward <V>\\` yourself`, `**d. Facts**`); `next, for the agent:` in its two places (R-3). Rerun `cargo test -p kanbanr-cli skill`, `cargo test -p kanbanr-core design catalog` (they embed the file), `check:docs`. Depends on —. [sonnet] 1.5 agent-hours."
     state: NotStarted
@@ -227,4 +228,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-21T03:50:42.802487096Z
-updated_at: 2026-11-21T04:09:06.481576782Z
+updated_at: 2026-11-21T04:09:07.465641699Z

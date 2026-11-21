@@ -43,7 +43,7 @@ stakeholders:
   role: primary user and maintainer
   interest: wants the plan, the reasoning and the evidence to survive between sessions
 - name: AI coding agents
-  role: the tool's main writers, from any agent framework (Claude Code is the adapter shipped today)
+  role: the tool's main writers, from any agent framework; Claude Code is the adapter shipped today
   interest: need to recover state and be held to the method without being told each time, whichever framework they run in
 - name: Collaborators and reviewers
   role: read-only
@@ -51,7 +51,7 @@ stakeholders:
 - name: Contributors
   role: occasional
   interest: need the same bar explained, and cheap enough to meet
-- name: Prospective adopters and contributors
+- name: Prospective adopters
   role: people meeting kanbanr through its README, guide and public board
   interest: want to see quickly that it works with the agent framework they use and that its claims are backed by the board's own evidence
 constraints:

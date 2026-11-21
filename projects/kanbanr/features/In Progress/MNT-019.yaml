@@ -19,8 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: T1 Monitor strings — `web/src/**` displayed strings per the table and rules (about 55 lines in about 30 files; not `types.ts` fields, not `by` values, comments optional); `web/scripts/check-*.mjs` expected strings updated in the 20 checks listed (R-1), never their logic. Rerun each changed check (`npm --prefix web run check:<name>`; 65 exist, CI runs each as its own step), then `check:ui`, `check:api-types` and `tsc`. Depends on —. [sonnet] 4 agent-hours.
-    state: InProgress
-    changed_at: 2026-11-21T04:06:22.620248767Z
+    state: Completed
+    changed_at: 2026-11-21T04:09:33.648190949Z
   - key: T2
     text: T2 Core messages and the API description — `api/crates/kanbanr-core/src/{reviewgroups,origin,decisions,attention,recover,gitmodel,gitdrift,dispatch,readiness,releases,prepared,project,openapi}.rs` literals per the table; the schema doc comments on serialized types that say Claude (the about 30 openapi.json descriptions); regenerate `docs/guide/reference/openapi.json` with `cargo run -p kanbanr-core --features schema --example openapi`; update the core tests' asserting lines (R-2), leaving stored values; rerun `cargo test -p kanbanr-core` and `cargo test -p kanbanr-server --test contract` (R-5). Depends on —. [sonnet] 4 agent-hours.
     state: InProgress
@@ -228,4 +228,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-21T03:50:42.802487096Z
-updated_at: 2026-11-21T04:09:07.465641699Z
+updated_at: 2026-11-21T04:09:33.648190949Z

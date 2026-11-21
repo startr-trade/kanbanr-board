@@ -35,7 +35,7 @@ todo_lists:
     text: "T6 The card — `web/src/types.ts`, `data/urls.ts` (HOT), `web/src/handbacks.ts`, `web/src/components/HandbackCard.tsx` (new), `web/scripts/check-handbacks.mjs` (new), `web/package.json`, `ci.yml`, `ci_local.py` (HOT, same commit). Tests: `web::check_handback_card_links_and_says_what_is_missing` (R-10), `web::check_handbacks_are_read_through_the_cache_by_tag` (R-10). Gallery screenshots 1440/390 light/dark. Depends on T3 (wire). [sonnet] 3 agent-hours."
     state: NotStarted
   - key: T7
-    text: T7 Placement — `web/src/pages/FeaturePage.tsx` (or as the IA review settles, Open question 1) and the attention line's link target; screenshots of each page at 1440/390 light/dark. Depends on T6 and the IA answer. [sonnet] 1 agent-hour.
+    text: "T7 Placement: the item page and the Inbox rows — `web/src/pages/FeaturePage.tsx`: the Lanes section (HandbackList) under the agent scopes (inside [FTR-050](/p/kanbanr/feature/FTR-050)'s tabs when they have landed); the `proposals` group's row body in FTR-080's group view (`web/src/pages/review/GroupView.tsx` row renderer: `proposalText`, the agent's identity in the agent hue, Accept and Reject; serialise with FTR-080 T7 and FTR-069 T6); the attention lines' link targets (the Inbox group; the item's Lanes section). Test: `web::check_handbacks_are_read_through_the_cache_by_tag` (R-10, each page that reads it). Screenshots of the item page and the Inbox group at 1440/390 light/dark. Depends on T6, T10, FTR-080 T7 and [FTR-084](/p/kanbanr/feature/FTR-084)'s shell (the Inbox and Work places). [sonnet] 1.5 agent-hours."
     state: NotStarted
   - key: T8
     text: "T8 Budget — `monitor_reads.rs`: generator gains hand-backs; `monitor_reads::the_handback_list_stays_within_its_budget` (R-11). Depends on T3. [haiku] 0.75 agent-hour."
@@ -192,4 +192,4 @@ definition:
   - design/components/build-coordination.md
   - design/components/monitor.md
 created_at: 2026-11-17T06:06:58.639093742Z
-updated_at: 2026-11-21T05:39:42.435903779Z
+updated_at: 2026-11-21T05:39:42.806949551Z

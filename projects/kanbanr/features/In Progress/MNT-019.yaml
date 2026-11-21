@@ -127,8 +127,8 @@ todo_lists:
     - scripts/tests/test_guides.py
   - key: T6
     text: "T6 The skill's reader-facing words — `skill/kanbanr/SKILL.md`: the description, and the third-person Claude lines per rule 2 (about 14), keeping every needle its tests read (`kanbanr offers the Claude Code allow rule`, `never accept`, `run \\`kanbanr git forward <V>\\` yourself`, `**d. Facts**`); `next, for the agent:` in its two places (R-3). Rerun `cargo test -p kanbanr-cli skill`, `cargo test -p kanbanr-core design catalog` (they embed the file), `check:docs`. Depends on —. [sonnet] 1.5 agent-hours."
-    state: InProgress
-    changed_at: 2026-11-21T04:09:36.389701626Z
+    state: Completed
+    changed_at: 2026-11-21T04:16:14.643662519Z
   - key: T7
     text: T7 The vendor scan — `scripts/tests/test_docs_layout.py` `TestAgentNeutral` with `scan`, `test_product_text_names_no_agent_vendor_outside_the_adapter` (R-1, R-3, R-4) and `test_the_scan_flags_a_planted_mention_and_spares_the_adapter` (R-4); `scripts/tests/fixtures/agent-neutral-allow.txt`. Write and self-test it at once (the planted test goes green alone; the repository test is red until T1 to T6 land, and its output is the lanes' to-do list). Final run on the merged line. Depends on T1–T6 for the final green. [sonnet] 2 agent-hours.
     state: NotStarted
@@ -318,4 +318,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-21T03:50:42.802487096Z
-updated_at: 2026-11-21T04:10:22.532812476Z
+updated_at: 2026-11-21T04:16:14.643662519Z

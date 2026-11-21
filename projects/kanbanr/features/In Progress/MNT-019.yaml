@@ -68,7 +68,8 @@ todo_lists:
     changed_at: 2026-11-21T06:15:09.507611591Z
   - key: T3
     text: T3 CLI messages, help and the command reference — `api/crates/kanbanr-cli/src/main.rs` literals and clap `///` help per the table ("Claude Code adapter:" on `claude`, `hooks`, `skill`); `docs/guide/reference/cli.md` in step; `tests/local_mode.rs` and `kanbanr-server/tests/*.rs` asserting lines (R-2), including the core-produced "next, for the agent:" and "The agent holds …" (from the table, so it may start at once); new test `local_mode::help_names_the_claude_code_adapter_and_no_vendor_elsewhere` (R-2), red first. Rerun `cargo test -p kanbanr-cli` (local_mode, after T2 has landed for the core strings) and `cargo clippy`. Depends on T2 for the final green run only. [sonnet] 3.5 agent-hours.
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-21T06:15:10.206741429Z
   - key: T4
     text: T4 README, tagline homes and the guide, part 1 — `README.md` (9 lines, diagram node, link text "Working with your agent"); `api/Cargo.toml`, `api/crates/kanbanr-cli/Cargo.toml`, `docs/book.toml`, `assets/brand/kanbanr-social-preview.svg`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.github/ISSUE_TEMPLATE/bug_report.yml` ("Claude Code adapter (skill / hooks)"); `docs/guide/introduction.md`, `SUMMARY.md` (titles of all eight with-… pages, paths unchanged), `using/**` (with-claude.md retitled "Working with your agent", with one paragraph naming Claude Code as today's adapter; the-monitor.md's "Prepared by the agent" heading and the four links to its anchor), `getting-started/**`, `reference/{http-api,data-layout}.md`, `architecture/**`, `project/{contributing,open-sourcing,stability,walkthrough}.md`. Not `releases/`, `project/changelog.md`, `reference/cli.md`, `reference/openapi.json`. (R-3) Rerun `python3 -m unittest` on `test_guides.py` and `test_docs_layout.py`, `make check-docs`, `mdbook build docs`. Depends on —. [sonnet] 4 agent-hours.
     state: Completed
@@ -323,4 +324,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-21T03:50:42.802487096Z
-updated_at: 2026-11-21T06:15:09.507611591Z
+updated_at: 2026-11-21T06:15:10.206741429Z

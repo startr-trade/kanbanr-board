@@ -48,7 +48,7 @@ todo_lists:
     state: NotStarted
   created_at: 2026-11-21T03:44:27.085815859Z
 definition:
-  statement: "The state of each integration line derived from what already happens on it (its merge commits, the checks run through `kanbanr build`, the gate results recorded on the board and the merge queue): the last merges with their item, whether each was a fast path and which conflicts it resolved, the conflicts still open, the breaks where a gate went red after green with the merges between, and per gate the commit it was last green at and whether shipped code has changed since, for the coordinator integrating parallel lanes and the person asking whether the line is green, so that \"is the line green, since when, and what broke it\" is answered by the board and not by the coordinator's logs"
+  statement: "The state of each integration line derived from what already happens on it (its merge commits, the checks run through `kanbanr build`, the gate results recorded on the board and the merge queue): the last merges with their item, whether each was a fast path and which conflicts it resolved, the conflicts still open, the breaks where a gate went red after green with the merges between, and per gate the commit it was last green at and whether shipped code has changed since, for the coordinator integrating parallel lanes and the person asking whether the line is green, drawn in the monitor's Run, so that \"is the line green, since when, and what broke it\" is answered by the board and not by the coordinator's logs"
   goals:
   - G-0
   - G-1
@@ -56,7 +56,7 @@ definition:
   zachman:
     what: "Per line branch: its tip; the last merges (commit, item, branch, tasks, merge-queue entry, fast path or not, files whose conflict the merge resolved); open conflicts (queue entries refused for conflicts, a worktree on the line mid-merge); per gate (each check key run at the line tier, and each recorded commit gate such as make ci's local result) its last run on the line, the commit it is green at, and green, carried (only docs or tests changed since), stale (shipped code changed since), red or never run; the breaks (green at G, red at R, the merges between, whether any resolved a conflict, fixed at F)"
     how: "Each build-log row gains the commit it ran at, whether the tree was clean, and its gate key; core line.rs derives the state on read from the line's first-parent history, `git merge-tree` of each merge's parents, the build log's line-tier rows, the board's gate results and the queue file, classifying changed paths with the project's docs patterns and new test patterns (the costly-gates rule). Nothing new is typed and nothing is stored: the state is derived (ADR-0002) and cached by its sources' stamps"
-    where: kanbanr-core buildplan.rs (BuildRow fields, gate_key, read_rows_since, read_queue), line.rs (new), config.rs (cadence.gate_tests), gates.rs (the any-folder pattern), attention.rs, dispatch.rs, openapi.rs; kanbanr-cli buildrun.rs, mergequeue.rs, main.rs (build line); kanbanr-server memo.rs, background.rs; web/src line.ts, components/LinePanel.tsx, types.ts, data/urls.ts; docs/guide/reference/cli.md, http-api.md, data-layout.md
+    where: kanbanr-core buildplan.rs (BuildRow fields, gate_key, read_rows_since, read_queue), line.rs (new), config.rs (cadence.gate_tests), gates.rs (the any-folder pattern), dispatch.rs, openapi.rs; kanbanr-cli buildrun.rs, mergequeue.rs, main.rs (build line); kanbanr-server memo.rs, background.rs; web/src line.ts, components/LinePanel.tsx, types.ts, data/urls.ts, run/runSections.tsx (the line slot); docs/guide/reference/cli.md, http-api.md, data-layout.md
     when: Whenever a branch merges into a line, a line-tier check runs, a gate result is recorded or the queue changes; read when the coordinator or the person asks, and live on the monitor
     who: The coordinator integrating lanes and deciding which gate to run next; the person asking whether the line is green
     why: The SP-004 line took about 100 merges with conflicts, semantic breaks (a fixture broken by a new rule, a test reading a moved file) and periodic gates; which gate was last green at which commit lived only in the coordinator's line-gate logs, and "is the line green?" had no answer on the board (G-0, G-6)
@@ -140,14 +140,20 @@ definition:
       state: planned
   - id: R-9
     kind: functional
-    text: WHILE a gate of a line is red, THE SYSTEM SHALL show one Health line of the person's attention naming the line, the gate, the commit it went red at and the merges suspected
+    text: WHILE a gate of a line is red, THE SYSTEM SHALL lead the line's headline with it, naming the line, the gate, the commit it went red at and the merges suspected, and raise it as an interrupt on the monitor's Run entry, and SHALL never count it among the person's decisions, in the Inbox or in the attention budget
     tests:
-    - name: attention::tests::a_red_line_gate_is_one_health_line
+    - name: line::tests::a_red_gate_leads_the_headline_with_its_suspects
+      kind: unit
+      state: planned
+    - name: attention::tests::a_red_line_gate_never_reaches_attention
+      kind: unit
+      state: planned
+    - name: web::check_line_indicator_is_an_interrupt_while_a_gate_is_red
       kind: unit
       state: planned
   - id: R-10
     kind: functional
-    text: THE SYSTEM SHALL draw a line panel giving each gate's state in a word and an icon as well as colour, the commit it is green or red at, and what changed since in words; the last merges and open conflicts; and the open and recent breaks; read through the shared cache and refreshed when a line source changes
+    text: THE SYSTEM SHALL draw in Run's Line and gates section a line panel giving each gate's state in a word and an icon as well as colour, the commit it is green or red at, and what changed since in words; the last merges and open conflicts; and the open and recent breaks; read through the shared cache and refreshed when a line source changes
     tests:
     - name: web::check_line_panel_says_each_gates_state_in_words
       kind: unit
@@ -182,4 +188,4 @@ definition:
   - design/components/build-coordination.md
   - design/components/monitor.md
 created_at: 2026-11-17T06:06:58.639123199Z
-updated_at: 2026-11-21T03:44:27.085853271Z
+updated_at: 2026-11-21T05:39:44.35159695Z

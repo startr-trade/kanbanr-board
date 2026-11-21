@@ -35,7 +35,7 @@ todo_lists:
     text: "T6 The failing guard in the Inbox: the band model — `web/src/guardsModel.ts`: `failingGuardBand`; the count itself needs no web change (it is `attention.total`). Test: `web::check_failing_guard_band_names_the_guard_and_its_test` (R-7) in `check-guards.mjs`; rerun `check:needs-you` (the count now includes a red guard). Depends on T4. [haiku] 1 agent-hour."
     state: NotStarted
   - key: T7
-    text: "T7 The autonomy line — `web/src/autonomy.ts`, `web/src/components/AutonomyLine.tsx` (new). Test: `web::check_autonomy_line_names_delegations_verdicts_items_and_what_was_done` (R-9) in `check-guards.mjs`. Depends on — (reads the existing decisions view). [sonnet] 1.5 agent-hours."
+    text: "T7 The autonomy line — `web/src/autonomy.ts`, `web/src/components/AutonomyLine.tsx` (new): the line, its warn tone while a delegation ends soon, the taken count in FTR-083's agent role (`--agent`, `--agent-text`). Tests: `web::check_autonomy_line_names_delegations_verdicts_items_and_what_was_done` (R-9), `web::check_autonomy_line_warns_while_a_delegation_ends_soon` (R-9) in `check-guards.mjs`. Depends on — (reads the existing decisions and attention views), [FTR-083](/p/kanbanr/feature/FTR-083)'s agent role. [sonnet] 1.75 agent-hours."
     state: NotStarted
   - key: T8
     text: "T8 Placement — the panel and the line where the IA review puts them (default: Now view and the top bar, Open question 1), the attention lines' link targets; screenshots 1440/390 light/dark of each page. Depends on T5, T7, the IA answer. [sonnet] 1 agent-hour."
@@ -179,4 +179,4 @@ definition:
   - design/components/build-coordination.md
   - design/components/monitor.md
 created_at: 2026-11-17T06:06:58.63918349Z
-updated_at: 2026-11-21T05:40:00.228286456Z
+updated_at: 2026-11-21T05:40:00.619102332Z

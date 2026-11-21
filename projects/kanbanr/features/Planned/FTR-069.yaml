@@ -12,7 +12,35 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks:
+  - key: T1
+    text: "T1 The record — `api/crates/kanbanr-core/src/clarifications.rs` (new): every type and function of Data format and Public signatures except the routes; `lib.rs` (HOT) `pub mod clarifications;`; `doctor.rs`: issue kind `clarification-out-of-order` (warning) from `fold_events`' rejects and unreadable day files. Tests (red first, temp boards, L-41): `clarifications::tests::a_decision_is_appended_with_who_role_task_commits_and_design_rev` (R-1), `clarifications::tests::entries_are_never_rewritten_and_ids_never_reused` (R-1), `clarifications::tests::an_answer_or_an_acceptance_joins_its_question` (R-2), `clarifications::tests::fold_needs_a_design_change_since_the_decision` (R-4), `clarifications::tests::no_design_change_needs_a_reason` (R-4), `clarifications::tests::an_open_question_cannot_be_folded` (R-4). Depends on —. [sonnet] 3.5 agent-hours."
+    state: NotStarted
+  - key: T2
+    text: "T2 The hold — `store.rs`: the docs-folded check in `signoff_feature_located_as`; `readiness.rs` (HOT): `Check::ClarificationsFolded`, its names, `Context.clarifications`, the gap where DocsUpdated is judged; `docdrift.rs` name table. Tests: `clarifications::tests::the_docs_folded_signoff_is_held_while_one_is_unfolded` (R-5), `readiness::tests::clarifications_folded_is_judged_where_docs_updated_is_asked` (R-5); rerun `readiness::` and `doctor::` and the full core `--lib` (typed_responses golden). Depends on T1. [sonnet] 2 agent-hours."
+    state: NotStarted
+  - key: T3
+    text: "T3 Routes, scope and batch — `dispatch.rs` (HOT): the three routes; `openapi.rs` (HOT) entries and regenerate `docs/guide/reference/openapi.json`; `agentscope.rs`: `Operation::ClarificationAsk` in both roles' operations and `requested`; `batch.rs`: the three ops; `kanbanr-server/src/watcher.rs`: the tag. Tests: `agentscope::tests::a_build_scope_may_ask_on_its_own_item_only` (R-2), `dispatch::tests::the_clarifications_route_filters_by_item_and_state` (R-8), `batch::tests::clarification_ops_apply_in_one_call_under_the_same_rules` (R-8); `watcher::tests::clarification_files_carry_the_clarifications_tag` (R-9); rerun `contract::server::contract_matches_openapi`. Depends on T1. Serialise the `agentscope.rs` edit with FTR-070 T2 and FTR-067's scope task (same `Operation` enum). [sonnet] 2.5 agent-hours."
+    state: NotStarted
+  - key: T4
+    text: "T4 The commands — `kanbanr-cli/src/main.rs` (HOT): `Command::Decide` with its subcommands and handlers; `WhyRef.clarifications` and its text lines; `recover.rs`: the section. Tests (in `api/crates/kanbanr-cli/tests/local_mode.rs`, HOT, own functions only): `local_mode::decide_records_a_clarification_on_the_item` (R-1), `local_mode::a_build_agent_asks_but_cannot_decide_or_fold` (R-3), `local_mode::why_names_the_clarifications_of_the_commit_and_its_task` (R-6), `local_mode::recover_names_open_build_questions` (R-7); rerun the recover size test. Depends on T2, T3. [sonnet] 3 agent-hours."
+    state: NotStarted
+  - key: T5
+    text: "T5 The list component — `web/src/types.ts` (HOT), `web/src/data/urls.ts` (HOT), `web/src/clarifications.ts` (new), `web/src/components/ClarificationList.tsx` (new), `web/scripts/check-clarifications.mjs` (new), `web/package.json` (HOT) `check:clarifications`, `.github/workflows/ci.yml` (HOT) step and `scripts/ci_local.py` (HOT) PLAN entry in the same commit. Tests: `web::check_clarifications_list_says_state_who_and_why` (R-9), `web::check_clarifications_are_read_through_the_cache_by_tag` (R-9, the component half). Screenshot the component in the UI gallery at 1440 and 390 px, light and dark (uxfix recipe, read-only serve). Depends on T3 (wire names; may start on a fixture). [sonnet] 2.5 agent-hours."
+    state: NotStarted
+  - key: T6
+    text: "T6 Placement — `web/src/pages/FeaturePage.tsx` and the list's second home as settled by the IA review (default: the item page section and an attention Records line, Open question 1); the cache half of `web::check_clarifications_are_read_through_the_cache_by_tag` for each page that reads it; screenshots at 1440/390 light/dark of each page. Depends on T5 and the IA review's answer. [sonnet] 1 agent-hour."
+    state: NotStarted
+  - key: T7
+    text: "T7 Budget — `api/crates/kanbanr-server/tests/monitor_reads.rs`: the generator gains clarification events; `monitor_reads::the_clarification_reads_stay_within_their_budget` (R-10). Depends on T3. [haiku] 1 agent-hour."
+    state: NotStarted
+  - key: T8
+    text: "T8 Docs, skill, changelog — `skill/kanbanr/SKILL.md` (HOT): the coordinator records each build answer with `kanbanr decide`, agents ask with `decide ask`, fold at docs-folded; `docs/guide/reference/cli.md`, `http-api.md`, `data-layout.md`, `docs/guide/using/with-claude.md`; `CHANGELOG.md` (HOT) Added line, then `tools/docs/sync.sh` and the mirrored page (L-38); run `python3 -m unittest -v scripts.tests.test_guides scripts.tests.test_docs_layout`. Board docs at docs-folded by the coordinator (Affects docs). Depends on T4, T6. [haiku] 1.5 agent-hours."
+    state: NotStarted
+  created_at: 2026-11-21T03:44:23.970378796Z
 definition:
   statement: Build-time clarifications recorded on the item as they happen (a build agent's question, the coordinator's or the person's decision, a builder's reading accepted) and held open until each is folded into the item's Design or marked as needing no Design change, for the coordinator who answers build agents and the person who reads why merged code is as it is, so that the reasoning behind merged code is on the board from the moment it is decided and docs-folded cannot pass with any of it left outside the Design
   goals:
@@ -145,4 +173,4 @@ definition:
   - design/components/monitor.md
   - design/components/build-coordination.md
 created_at: 2026-11-17T06:06:58.63906228Z
-updated_at: 2026-11-21T03:44:23.386061353Z
+updated_at: 2026-11-21T03:44:23.970409371Z

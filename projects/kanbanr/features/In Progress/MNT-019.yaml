@@ -160,8 +160,8 @@ todo_lists:
     - skill/kanbanr/SKILL.md
   - key: T7
     text: T7 The vendor scan — `scripts/tests/test_docs_layout.py` `TestAgentNeutral` with `scan`, `test_product_text_names_no_agent_vendor_outside_the_adapter` (R-1, R-3, R-4) and `test_the_scan_flags_a_planted_mention_and_spares_the_adapter` (R-4); `scripts/tests/fixtures/agent-neutral-allow.txt`. Write and self-test it at once (the planted test goes green alone; the repository test is red until T1 to T6 land, and its output is the lanes' to-do list). Final run on the merged line. Depends on T1–T6 for the final green. [sonnet] 2 agent-hours.
-    state: InProgress
-    changed_at: 2026-11-21T08:23:49.870215957Z
+    state: Completed
+    changed_at: 2026-11-21T08:24:44.507054391Z
   - key: T8
     text: T8 Changelog and the fold — `CHANGELOG.md` (HOT) Changed line (MNT-019); fold into [the monitor component](/p/kanbanr/docs/file/design/components/monitor.md) and [the overview](/p/kanbanr/docs/file/design/overview.md) with `kanbanr doc`; hand table (c) to FTR-097's spec as a note. Depends on T1–T7. [haiku] 0.5 agent-hour.
     state: NotStarted
@@ -356,4 +356,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-21T03:50:42.802487096Z
-updated_at: 2026-11-21T08:23:51.045826865Z
+updated_at: 2026-11-21T08:24:44.507054391Z

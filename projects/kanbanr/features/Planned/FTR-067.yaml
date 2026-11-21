@@ -13,5 +13,142 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A step log each agent scope reports to (started, red, green, commit, wait, question, done, with its text and commit) and a live list of every running agent with its item, task, last step and how long since, stalled ones marked, on the monitor's Now view and in `kanbanr now`, for the person following delegated work and Claude coordinating build agents, so that what each agent is doing is read from the board, not from the coordinator's memory or scratch files
+  goals:
+  - G-1
+  - G-5
+  - G-7
+  zachman:
+    what: "Step { at, scope, item, task, kind (started|red|green|commit|wait|question|done|note), text (one line, at most 200 characters), commit (the worktree's HEAD, short), by (agent|coordinator) } in a day log projects/<p>/steps/; AgentNow per live scope: scope id, role, item and its title, task and its text, claimed_at, last step (kind, text, at, commit), age in seconds, building (holds a slot or waits for one, from the machine probe), stalled; the stall threshold build.stall_minutes (default 25)"
+    how: steps.rs appends a step to its day's file through the store's committed write, never touching an item; any live, claimed scope may record steps for itself whatever its role or operations; daylog::read_since reads only the days since the oldest live scope's claim; now::agents joins scopes.yaml, the recent steps, the task texts and the machine probe's slot holders by worktree; `kanbanr build run` under a scope records its own wait and result steps; the monitor reads it through the shared /now answer (FTR-068) and refreshes on the steps slice
+    where: kanbanr-core steps.rs (new), daylog.rs, store.rs, dispatch.rs, agentscope.rs, now.rs (agents part), lib.rs; kanbanr-server watcher.rs; kanbanr-cli main.rs (`kanbanr step`), buildrun.rs; web/src/now/agentsModel.ts and AgentsPanel.tsx (new), web/scripts/check-now-agents.mjs (new); skill/kanbanr/SKILL.md, docs/guide/reference/cli.md, docs/guide/using/with-claude.md, CHANGELOG.md
+    when: Each time an agent reaches a step (start of a task, first red, first green, a commit, a wait, a question, the end); each build an agent runs through `kanbanr build run`; whenever the Now view or `kanbanr now` is read; live as steps land and as the stall threshold passes
+    who: Build and design agents reporting their progress; Claude coordinating them; the person following the work while it is delegated
+    why: SP-004 ran eight build agents at once; what each was doing lived in scratch status files the coordinator tailed, and the board knew only that a scope was issued and later that a task moved. The person asking 'what is the status?' got the coordinator's memory, not the board (G-1, G-5, G-7)
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN `kanbanr step "<text>"` runs in a worktree bound to a live scope, THE SYSTEM SHALL append one step with its time, the scope, the scope's item and task, the kind given by --kind (note when none is given), the text and the worktree's HEAD commit to that day's file of the project's step log, and commit it, changing no item, todo-list or scope file
+    tests:
+    - name: steps::tests::a_step_is_appended_to_its_days_log_with_its_scope_item_and_task
+      kind: unit
+      state: planned
+    - name: local_mode::step_records_a_step_and_changes_no_item_file
+      kind: integration
+      state: planned
+  - id: R-2
+    kind: functional
+    text: IF `kanbanr step` runs with no live claimed scope bound to its worktree and no --scope naming one, or with --scope naming a scope other than the one bound to its worktree, or with a text that is empty or longer than 200 characters after trimming, or with a kind it does not know, THEN THE SYSTEM SHALL refuse, naming which, and record nothing
+    tests:
+    - name: steps::tests::a_step_text_is_one_line_of_at_most_200_characters
+      kind: unit
+      state: planned
+    - name: agentscope::tests::a_live_scope_may_record_steps_for_itself_only
+      kind: unit
+      state: planned
+    - name: local_mode::step_outside_a_scope_is_refused
+      kind: integration
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN the Now view is read, THE SYSTEM SHALL list every live scope of the project, oldest claim first, with its id, role, item and title, task and its text, when it was claimed, its last step's kind, text, time and commit, and the seconds since that step, and SHALL read a scope that has recorded no step as last heard from at its claim
+    tests:
+    - name: now::tests::every_live_scope_is_listed_with_its_last_step
+      kind: unit
+      state: planned
+    - name: now::tests::a_scope_with_no_step_reads_from_its_claim
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHILE a live, claimed scope's last step (or its claim, when it has none) is older than the project's stall threshold (build.stall_minutes, default 25) and its worktree neither holds a build slot nor waits for one, THE SYSTEM SHALL mark the scope stalled, and WHILE its worktree holds or waits for a slot THE SYSTEM SHALL mark it building instead
+    tests:
+    - name: now::tests::a_quiet_scope_past_the_threshold_reads_as_stalled
+      kind: unit
+      state: planned
+    - name: now::tests::a_scope_holding_or_waiting_for_a_build_slot_is_building_not_stalled
+      kind: unit
+      state: planned
+    - name: web::check_now_agent_turns_stalled_on_the_clock
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN steps are read for the Now view, THE SYSTEM SHALL read only the step log's day files from the day of the oldest live scope's claim onward, and never the whole log
+    tests:
+    - name: steps::tests::recent_reads_only_the_days_since_the_oldest_live_claim
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN `kanbanr build run` runs in a worktree bound to a live scope, THE SYSTEM SHALL record a wait step when the build has waited 60 seconds for a slot, and a red or green step naming the command's kind when a test or check command ends, without failing or delaying the build when the step cannot be recorded
+    tests:
+    - name: buildrun::tests::a_scoped_build_records_its_wait_and_result_as_steps
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN a step is recorded while the daemon runs, THE SYSTEM SHALL send the steps slice to the monitor, so the Now view shows the step at the next watcher pass
+    tests:
+    - name: watcher::tests::a_changed_path_maps_to_its_slice_tags
+      kind: unit
+      state: planned
+    - name: view_daemon::a_step_reaches_the_now_route_within_one_watcher_pass
+      kind: integration
+      state: planned
+  - id: R-8
+    kind: functional
+    text: WHEN `kanbanr now` runs, THE SYSTEM SHALL print each live agent on one line (scope, item, task, last step kind and text, how long since, building or stalled) after the bound line, and WHEN it runs with --json THE SYSTEM SHALL print the same answer the daemon's /now route gives
+    tests:
+    - name: local_mode::now_prints_each_live_agent_and_its_last_step
+      kind: integration
+      state: planned
+    - name: view_daemon::now_json_matches_the_daemon_route
+      kind: integration
+      state: planned
+  - id: R-9
+    kind: functional
+    text: WHEN the session-start summary is printed and a live scope is stalled, THE SYSTEM SHALL name each stalled scope, its item and task and how long it has been quiet, within the summary's budget
+    tests:
+    - name: recover::tests::the_brief_names_stalled_agents
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: functional
+    text: THE SYSTEM SHALL draw each live agent on the monitor as one row with the item as a link, the task's text, the last step's kind as an icon and a word, its text, how long since in words, the commit, and building or stalled as an icon and a word, recomputing how long since every 30 seconds without a new read, and SHALL offer no action on the row
+    tests:
+    - name: web::check_now_agents_panel_rows
+      kind: unit
+      state: planned
+    - name: web::check_now_agents_offer_no_action
+      kind: unit
+      state: planned
+  - id: R-11
+    kind: functional
+    text: IF the daemon answers no /now route, or an answer without steps, THEN THE SYSTEM SHALL still list the live scopes from /scopes and say once that this kanbanr does not report steps
+    tests:
+    - name: web::check_now_reads_an_older_daemon
+      kind: unit
+      state: planned
+  - id: R-12
+    kind: nfr
+    text: WHERE a project has 8 live scopes and 3 days of steps (600 steps), THE SYSTEM SHALL record a step within 300 ms and answer the agents part of /now within 20 ms of its own work
+    iso25010:
+    - Performance Efficiency
+    scenario:
+      stimulus: An agent records a step; the Now view is read
+      environment: A generated board of 400 items with 8 live scopes and 600 steps over 3 days, on the developer machine, warm file cache
+      response: The step is committed; the agents part is computed
+      measure: Median of 20 `kanbanr step` runs < 300 ms (local_mode::step_records_a_step_and_changes_no_item_file prints it) and median of 20 now::agents computations < 20 ms, checked by now::tests::agents_are_computed_within_budget
+    tests:
+    - name: now::tests::agents_are_computed_within_budget
+      kind: unit
+      state: planned
+  affects_docs:
+  - design/components/monitor.md
+  - design/components/build-coordination.md
+  - design/data-model.md
+  - design/data-flow.md
 created_at: 2026-11-17T06:06:58.638982808Z
-updated_at: 2026-11-17T06:07:32.3228907Z
+updated_at: 2026-11-21T03:44:20.168183989Z

@@ -43,6 +43,9 @@ todo_lists:
   - key: T9
     text: "T9 Docs, skill, briefs, changelog — `skill/kanbanr/SKILL.md` (HOT): a lane ends with `kanbanr handback`; the coordinator applies or rejects proposals at merge; `docs/guide/reference/cli.md`, `http-api.md`, `data-layout.md`, `docs/guide/using/with-claude.md`; `CHANGELOG.md` (HOT) and `tools/docs/sync.sh` with the mirror (L-38); guide tests. The coordinator's build brief template (\"Final report\") changes to `kanbanr handback` (scratch, coordinator's own). Depends on T4, T7. [haiku] 1.5 agent-hours."
     state: NotStarted
+  - key: T10
+    text: "T10 The Inbox group: Accept proposal (core) — `reviewgroups.rs` (HOT; after [FTR-080](/p/kanbanr/feature/FTR-080) T3 on the same lane, so FTR-080's chain is not held): the `proposals` group, rows by item, `counted: true`, the `accept` and `reject` ops through `handbacks::accept` / `resolve`; `write.rs`: the accept route among the person's monitor decisions; `main.rs` (HOT): `handback accept`. Tests: `review_groups::the_person_accepts_a_proposal_from_the_inbox` (R-7, integration in `api/crates/kanbanr-server/tests/review_groups.rs`: accept from the monitor, then the coordinator's apply succeeds; apply before accept is refused); rerun `reviewgroups::tests::*`. Depends on T2, T3, FTR-080 T3. [sonnet] 2 agent-hours."
+    state: NotStarted
   created_at: 2026-11-21T03:44:25.586206846Z
 definition:
   statement: A hand-back record written on the item by one command from the agent's scope, gathered from what the agent already left behind (its commits, board writes, test records, build runs and red runs, refusals, questions and the files it changed against its tasks' footprints) with only what it could not do and its proposals in its own words, and proposed board edits the person accepts or rejects as a decision in their Inbox and the coordinator then applies with one command, for the coordinator who merges a lane and the person who decides what lands and later asks what was and was not done, so that the account of each lane is kept on the board instead of in one session's transcript
@@ -192,4 +195,4 @@ definition:
   - design/components/build-coordination.md
   - design/components/monitor.md
 created_at: 2026-11-17T06:06:58.639093742Z
-updated_at: 2026-11-21T05:39:43.25938417Z
+updated_at: 2026-11-21T05:39:43.632740732Z

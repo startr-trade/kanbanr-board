@@ -13,5 +13,139 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: "The state of each integration line derived from what already happens on it (its merge commits, the checks run through `kanbanr build`, the gate results recorded on the board and the merge queue): the last merges with their item, whether each was a fast path and which conflicts it resolved, the conflicts still open, the breaks where a gate went red after green with the merges between, and per gate the commit it was last green at and whether shipped code has changed since, for the coordinator integrating parallel lanes and the person asking whether the line is green, so that \"is the line green, since when, and what broke it\" is answered by the board and not by the coordinator's logs"
+  goals:
+  - G-0
+  - G-1
+  - G-6
+  zachman:
+    what: "Per line branch: its tip; the last merges (commit, item, branch, tasks, merge-queue entry, fast path or not, files whose conflict the merge resolved); open conflicts (queue entries refused for conflicts, a worktree on the line mid-merge); per gate (each check key run at the line tier, and each recorded commit gate such as make ci's local result) its last run on the line, the commit it is green at, and green, carried (only docs or tests changed since), stale (shipped code changed since), red or never run; the breaks (green at G, red at R, the merges between, whether any resolved a conflict, fixed at F)"
+    how: "Each build-log row gains the commit it ran at, whether the tree was clean, and its gate key; core line.rs derives the state on read from the line's first-parent history, `git merge-tree` of each merge's parents, the build log's line-tier rows, the board's gate results and the queue file, classifying changed paths with the project's docs patterns and new test patterns (the costly-gates rule). Nothing new is typed and nothing is stored: the state is derived (ADR-0002) and cached by its sources' stamps"
+    where: kanbanr-core buildplan.rs (BuildRow fields, gate_key, read_rows_since, read_queue), line.rs (new), config.rs (cadence.gate_tests), gates.rs (the any-folder pattern), attention.rs, dispatch.rs, openapi.rs; kanbanr-cli buildrun.rs, mergequeue.rs, main.rs (build line); kanbanr-server memo.rs, background.rs; web/src line.ts, components/LinePanel.tsx, types.ts, data/urls.ts; docs/guide/reference/cli.md, http-api.md, data-layout.md
+    when: Whenever a branch merges into a line, a line-tier check runs, a gate result is recorded or the queue changes; read when the coordinator or the person asks, and live on the monitor
+    who: The coordinator integrating lanes and deciding which gate to run next; the person asking whether the line is green
+    why: The SP-004 line took about 100 merges with conflicts, semantic breaks (a fixture broken by a new rule, a test reading a moved file) and periodic gates; which gate was last green at which commit lived only in the coordinator's line-gate logs, and "is the line green?" had no answer on the board (G-0, G-6)
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a command runs through `kanbanr build run` or `kanbanr build check`, THE SYSTEM SHALL record in its build-log row the commit the worktree was at, whether the worktree had uncommitted changes, and, for a check, its gate key (the check's name with the crates or the script it covers)
+    tests:
+    - name: buildplan::tests::a_check_names_its_gate_key_from_its_crates_or_script
+      kind: unit
+      state: planned
+    - name: buildrun::tests::a_run_records_the_worktrees_commit_and_whether_it_was_dirty
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL give each gate of a line the result of its run at the newest commit of the line's first-parent history that a clean line-tier run reached, and WHILE that result is red THE SYSTEM SHALL show the gate red, so that a red gate stays red until a later run at a newer commit is green, and a rerun at an older commit changes nothing
+    tests:
+    - name: line::tests::a_red_gate_stays_red_until_a_newer_commit_is_green
+      kind: unit
+      state: planned
+    - name: line::tests::a_run_at_an_older_commit_or_a_dirty_tree_does_not_count
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a gate's last result is green at a commit older than the line's tip, THE SYSTEM SHALL show it as still valid if every file changed since is documentation or test code by the project's patterns, naming how many of each, and as stale if any changed file is shipped code, naming how many and the first commit that changed one
+    tests:
+    - name: line::tests::a_docs_or_test_only_change_keeps_the_green_valid
+      kind: unit
+      state: planned
+    - name: line::tests::a_shipped_code_change_marks_the_green_stale
+      kind: unit
+      state: planned
+    - name: config::tests::gate_test_patterns_default_and_validate
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: THE SYSTEM SHALL include as gates of a line the commit gates the project records on the board (such as make ci's local result and CI), judged at the line's commits by the same rules
+    tests:
+    - name: line::tests::recorded_gate_results_join_the_line_gates
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: THE SYSTEM SHALL list a line's last merges, each with its commit, item, branch, tasks, merge-queue entry where one integrated it, whether the branch was cut from the line's tip at the time (a fast path), and the files whose conflict the merge resolved, worked out from the merge's parents
+    tests:
+    - name: line::tests::merges_name_their_item_branch_queue_entry_and_fast_path
+      kind: unit
+      state: planned
+    - name: line::tests::a_merge_that_resolved_a_conflict_names_its_files
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: "THE SYSTEM SHALL list a line's open conflicts: each merge-queue entry into it refused for conflicts and not since integrated, with its files, and a worktree on the line branch in the middle of a merge, with its unmerged files"
+    tests:
+    - name: line::tests::open_conflicts_come_from_the_queue_and_a_line_worktree_mid_merge
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN a gate went red at a line commit after being green at an earlier one, THE SYSTEM SHALL record a break naming the merges between the two, whether any of them resolved a conflict (a break with none is a semantic break), and the commit at which the gate was next green, if it has been
+    tests:
+    - name: line::tests::a_break_names_the_merges_between_green_and_red
+      kind: unit
+      state: planned
+  - id: R-8
+    kind: functional
+    text: THE SYSTEM SHALL answer `kanbanr build line` and GET /projects/{p}/line with the same state, the JSON of one equal to the other, saying when it was read; and IF the daemon has no code repository or a source cannot be read, THEN THE SYSTEM SHALL say which was not read rather than show an empty line
+    tests:
+    - name: local_mode::build_line_json_matches_the_route
+      kind: integration
+      state: planned
+    - name: dispatch::tests::the_line_route_says_what_it_could_not_read
+      kind: unit
+      state: planned
+    - name: memo::tests::the_line_is_never_memoised
+      kind: unit
+      state: planned
+  - id: R-9
+    kind: functional
+    text: WHILE a gate of a line is red, THE SYSTEM SHALL show one Health line of the person's attention naming the line, the gate, the commit it went red at and the merges suspected
+    tests:
+    - name: attention::tests::a_red_line_gate_is_one_health_line
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: functional
+    text: THE SYSTEM SHALL draw a line panel giving each gate's state in a word and an icon as well as colour, the commit it is green or red at, and what changed since in words; the last merges and open conflicts; and the open and recent breaks; read through the shared cache and refreshed when a line source changes
+    tests:
+    - name: web::check_line_panel_says_each_gates_state_in_words
+      kind: unit
+      state: planned
+    - name: web::check_line_is_read_through_the_cache_by_tag
+      kind: unit
+      state: planned
+  - id: R-11
+    kind: nfr
+    text: WHERE a line has 100 merges and 20 gates over a build log of 5,000 rows, THE SYSTEM SHALL derive its state within 400 ms cold and 5 ms when no source has changed, and answer the route in at most 12 KB gzipped
+    iso25010:
+    - Performance Efficiency
+    scenario:
+      stimulus: The line state is read
+      environment: A temporary repository with a line of 100 merges (5 with resolved conflicts), a build log of 5,000 rows of which 600 are line-tier rows over 20 gate keys, 30 recorded gate results
+      response: The state is derived, then read again with nothing changed
+      measure: Cold < 400 ms and warm < 5 ms in a release build, the serialized answer <= 12 KB gzipped, checked by line::tests::the_line_state_loads_within_budget
+    tests:
+    - name: line::tests::the_line_state_loads_within_budget
+      kind: unit
+      state: planned
+  - id: R-12
+    kind: functional
+    text: WHEN the person looks at the line, THE SYSTEM SHALL let them say whether it is green, since which commit, and what broke it last
+    tests:
+    - name: "manual: the person opens the line during a sprint and judges whether they can say, without asking the coordinator, if the line is green, since which commit, what broke it last and whether shipped code changed since each gate's green"
+      kind: manual
+      state: planned
+  affects_docs:
+  - design/data-flow.md
+  - design/data-model.md
+  - design/components/build-coordination.md
+  - design/components/monitor.md
 created_at: 2026-11-17T06:06:58.639123199Z
-updated_at: 2026-11-17T06:07:34.535633801Z
+updated_at: 2026-11-21T03:44:26.029491778Z

@@ -13,7 +13,35 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks:
+  - key: T1
+    text: T1 Monitor strings — `web/src/**` displayed strings per the table and rules (about 55 lines in about 30 files; not `types.ts` fields, not `by` values, comments optional); `web/scripts/check-*.mjs` expected strings updated in the 20 checks listed (R-1), never their logic. Rerun each changed check (`npm --prefix web run check:<name>`; 65 exist, CI runs each as its own step), then `check:ui`, `check:api-types` and `tsc`. Depends on —. [sonnet] 4 agent-hours.
+    state: NotStarted
+  - key: T2
+    text: T2 Core messages and the API description — `api/crates/kanbanr-core/src/{reviewgroups,origin,decisions,attention,recover,gitmodel,gitdrift,dispatch,readiness,releases,prepared,project,openapi}.rs` literals per the table; the schema doc comments on serialized types that say Claude (the about 30 openapi.json descriptions); regenerate `docs/guide/reference/openapi.json` with `cargo run -p kanbanr-core --features schema --example openapi`; update the core tests' asserting lines (R-2), leaving stored values; rerun `cargo test -p kanbanr-core` and `cargo test -p kanbanr-server --test contract` (R-5). Depends on —. [sonnet] 4 agent-hours.
+    state: NotStarted
+  - key: T3
+    text: T3 CLI messages, help and the command reference — `api/crates/kanbanr-cli/src/main.rs` literals and clap `///` help per the table ("Claude Code adapter:" on `claude`, `hooks`, `skill`); `docs/guide/reference/cli.md` in step; `tests/local_mode.rs` and `kanbanr-server/tests/*.rs` asserting lines (R-2), including the core-produced "next, for the agent:" and "The agent holds …" (from the table, so it may start at once); new test `local_mode::help_names_the_claude_code_adapter_and_no_vendor_elsewhere` (R-2), red first. Rerun `cargo test -p kanbanr-cli` (local_mode, after T2 has landed for the core strings) and `cargo clippy`. Depends on T2 for the final green run only. [sonnet] 3.5 agent-hours.
+    state: NotStarted
+  - key: T4
+    text: T4 README, tagline homes and the guide, part 1 — `README.md` (9 lines, diagram node, link text "Working with your agent"); `api/Cargo.toml`, `api/crates/kanbanr-cli/Cargo.toml`, `docs/book.toml`, `assets/brand/kanbanr-social-preview.svg`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.github/ISSUE_TEMPLATE/bug_report.yml` ("Claude Code adapter (skill / hooks)"); `docs/guide/introduction.md`, `SUMMARY.md` (titles of all eight with-… pages, paths unchanged), `using/**` (with-claude.md retitled "Working with your agent", with one paragraph naming Claude Code as today's adapter; the-monitor.md's "Prepared by the agent" heading and the four links to its anchor), `getting-started/**`, `reference/{http-api,data-layout}.md`, `architecture/**`, `project/{contributing,open-sourcing,stability,walkthrough}.md`. Not `releases/`, `project/changelog.md`, `reference/cli.md`, `reference/openapi.json`. (R-3) Rerun `python3 -m unittest` on `test_guides.py` and `test_docs_layout.py`, `make check-docs`, `mdbook build docs`. Depends on —. [sonnet] 4 agent-hours.
+    state: NotStarted
+  - key: T5
+    text: "T5 The guide, part 2: the process guides — `docs/guide/guides/*.md` (16 pages, 331 lines: the seven with-… guides' H1s and \"What the agent runs\" headings, `index.md`, `delivery-pipeline.md` \"Ask your agent to design it with you\", the cli guides' quoted \"next, for the agent:\" output); `scripts/tests/test_guides.py` needles \"The agent asks whether it has a user interface\" and \"the agent also asks how the screens should look\" (R-3). Rerun `test_guides.py`, `test_docs_layout.py`, `make check-docs`. Depends on —. [sonnet] 4 agent-hours."
+    state: NotStarted
+  - key: T6
+    text: "T6 The skill's reader-facing words — `skill/kanbanr/SKILL.md`: the description, and the third-person Claude lines per rule 2 (about 14), keeping every needle its tests read (`kanbanr offers the Claude Code allow rule`, `never accept`, `run \\`kanbanr git forward <V>\\` yourself`, `**d. Facts**`); `next, for the agent:` in its two places (R-3). Rerun `cargo test -p kanbanr-cli skill`, `cargo test -p kanbanr-core design catalog` (they embed the file), `check:docs`. Depends on —. [sonnet] 1.5 agent-hours."
+    state: NotStarted
+  - key: T7
+    text: T7 The vendor scan — `scripts/tests/test_docs_layout.py` `TestAgentNeutral` with `scan`, `test_product_text_names_no_agent_vendor_outside_the_adapter` (R-1, R-3, R-4) and `test_the_scan_flags_a_planted_mention_and_spares_the_adapter` (R-4); `scripts/tests/fixtures/agent-neutral-allow.txt`. Write and self-test it at once (the planted test goes green alone; the repository test is red until T1 to T6 land, and its output is the lanes' to-do list). Final run on the merged line. Depends on T1–T6 for the final green. [sonnet] 2 agent-hours.
+    state: NotStarted
+  - key: T8
+    text: T8 Changelog and the fold — `CHANGELOG.md` (HOT) Changed line (MNT-019); fold into [the monitor component](/p/kanbanr/docs/file/design/components/monitor.md) and [the overview](/p/kanbanr/docs/file/design/overview.md) with `kanbanr doc`; hand table (c) to FTR-097's spec as a note. Depends on T1–T7. [haiku] 0.5 agent-hour.
+    state: NotStarted
+  created_at: 2026-11-21T04:04:10.132836634Z
 definition:
   statement: Agent-neutral wording in the monitor, the CLI's messages and help, the README, the guide and the skill's description, with Claude Code named only as the adapter installed today, for open-source contributors who drive their work with any agent framework, so that kanbanr does not read as a Claude-only tool at first sight while every board and record keeps reading as it does
   goals:
@@ -106,4 +134,4 @@ definition:
   - design/components/monitor.md
   - design/overview.md
 created_at: 2026-11-21T03:50:42.802487096Z
-updated_at: 2026-11-21T04:03:35.834498154Z
+updated_at: 2026-11-21T04:04:10.132873325Z

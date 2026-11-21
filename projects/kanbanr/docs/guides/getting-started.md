@@ -1,6 +1,6 @@
 # Getting started
 
-![kanbanr architecture](getting-started-diagram.png)
+![Kanbanr architecture](getting-started-diagram.png)
 
 ```bash
 make install

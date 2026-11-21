@@ -1,10 +1,10 @@
-# kanbanr and the fifteen factors: a review from two perspectives
+# Kanbanr and the fifteen factors: a review from two perspectives
 
 6 Nov 2026, rows and gaps updated 8 Nov 2026 against v0.5.0 (released) and the v0.6.0 sprint branch (built, not released). The fifteen factors are 12factor.net's twelve, plus API first, telemetry, and
-authentication and authorization (Hoffman, *Beyond the Twelve-Factor App*). kanbanr is a local
+authentication and authorization (Hoffman, *Beyond the Twelve-Factor App*). Kanbanr is a local
 command-line tool with an optional local monitor, so some factors apply as written and some don't.
 
-## 1. kanbanr using the factors for itself
+## 1. Kanbanr using the factors for itself
 
 The first review read the code at the sprint tip (`sprint/SP-002`, 8096453) on 6 Nov. Nothing was run. The rows below say what is true on 8 Nov. **Released** means in tag v0.5.0; **v0.5.1 candidate** means merged into `release/v0.5.1` and not yet released; **v0.6.0 (built, not released)** means merged into `sprint/SP-002`; **in progress** means the item's own branch holds it and it is not yet merged.
 
@@ -37,10 +37,10 @@ Closed since the first review: **the monitor accepts requests from other origins
 
 ## 2. Helping a tracked project follow the factors
 
-This is guidance, not certification: the charter already rules out audit-compliance tooling. kanbanr
+This is guidance, not certification: the charter already rules out audit-compliance tooling. Kanbanr
 scores nothing and issues no verdict on a project. It points each design in the right direction and
-makes the reasoning visible. kanbanr can't see a project's code. What it can do is make the factors part of what the project
-commits to, how each item is designed and verified, and how it is released. katalogr, which reads
+makes the reasoning visible. Kanbanr can't see a project's code. What it can do is make the factors part of what the project
+commits to, how each item is designed and verified, and how it is released. Katalogr, which reads
 code, supplies the evidence.
 
 **Entry point: one setup question.** "Will this project follow the fifteen factors?" If yes:
@@ -60,10 +60,10 @@ code, supplies the evidence.
    the same build passes through ([FTR-026](/p/kanbanr/feature/FTR-026),
    [ADR-0017](/p/kanbanr/docs/file/decisions/0017-shipping-is-recorded-as-the-user-s-confi.md)).
    The Releases page says config differs per environment, never per build.
-5. **With katalogr linked,** a design review shows hints, not pass or fail: code evidence for the factors a change touches:
+5. **With Katalogr linked,** a design review shows hints, not pass or fail: code evidence for the factors a change touches:
    connection strings or secrets in code, console writes outside the logger, a committed API spec
    that doesn't match the routes, the ports a service binds, health and telemetry endpoints. This is
-   a new contract capability on katalogr's side, so the contract version rises and the link stays optional.
+   a new contract capability on Katalogr's side, so the contract version rises and the link stays optional.
 6. **doctor reminds, once,** when a design touches a committed factor and doesn't say how it keeps it. There is no score, no percentage and no badge.
 
 7. **Agents get the factors in their brief.** The skill tells Claude to use the project's committed
@@ -78,7 +78,7 @@ code, supplies the evidence.
    - logs (11): write events to stdout or stderr through the logger, never to your own log file;
    - API first (13): change the API document first, then the code; the contract test must stay green;
    - security (15): no secret in code or logs; check who is calling before you write.
-   The design-review sign-off is where a person checks the subsection; with katalogr linked, its
+   The design-review sign-off is where a person checks the subsection; with Katalogr linked, its
    evidence is shown beside it. A sub-agent that can't keep a factor stops and reports, as it does
    for any design question.
 
@@ -91,12 +91,12 @@ A project that says no sees nothing new, and can say "we'll follow the fifteen f
 | Setup question, charter commitment, the board doc drafted by Claude | small | FTR-022 (setup) |
 | Factor tags on requirements, the `factors` check, doctor warning | medium | — |
 | Release stages per environment | built in v0.6.0 (not released) | [FTR-026](/p/kanbanr/feature/FTR-026) |
-| katalogr evidence and the contract capability | large, on both boards | katalogr v0.1.0, the MS-010 link |
+| Katalogr evidence and the contract capability | large, on both boards | Katalogr v0.1.0, the MS-010 link |
 
 ## 3. What was decided (6 Nov 2026)
 
 - [DEF-024](/p/kanbanr/feature/DEF-024) in v0.5.0, before its candidate; it shipped on 7 Nov 2026 and its details are on the item.
 - [DEF-025](/p/kanbanr/feature/DEF-025), [DEF-026](/p/kanbanr/feature/DEF-026) and [MNT-004](/p/kanbanr/feature/MNT-004) in v0.6.0; the low-risk gaps stay here.
-- Guiding projects: [FTR-027](/p/kanbanr/feature/FTR-027) in v0.7.0, beside the system view, with katalogr's part on its own board behind its v0.1.0.
-- kanbanr's own agents already get the rules: the build and design briefs carry a factors section, and each design names the factors it touches.
+- Guiding projects: [FTR-027](/p/kanbanr/feature/FTR-027) in v0.7.0, beside the system view, with Katalogr's part on its own board behind its v0.1.0.
+- Kanbanr's own agents already get the rules: the build and design briefs carry a factors section, and each design names the factors it touches.
 

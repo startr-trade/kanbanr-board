@@ -32,7 +32,7 @@ with no human recap. That was goal **G-1**, and it is met.
 ## What it is betting on
 
 That the **behavioural contract is the product**, not the storage. Anything can hold a list of
-tasks. What kanbanr does that a task list does not is oblige the agent working on the project to
+tasks. What Kanbanr does that a task list does not is oblige the agent working on the project to
 record why an item exists, get that reasoning agreed before building, prove each requirement with a
 test the tool watched pass, and leave a path from any line of code back to the goal it serves.
 

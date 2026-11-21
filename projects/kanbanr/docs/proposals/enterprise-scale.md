@@ -20,7 +20,7 @@ refs:
 
 **Status:** Delivered (MS-005). Written as a proposal and handoff before it was built; kept as the record
 **Audience:** the VS Code session working in this repo
-**Goal:** evolve kanbanr from a single-project tracker into a portfolio-scale coordination
+**Goal:** evolve Kanbanr from a single-project tracker into a portfolio-scale coordination
 system — many projects, cross-project dependencies, derived "what's ready/blocked", and safe
 concurrent use — **without abandoning the git-backed, human-readable, file-per-entity design**,
 which is a genuine strength.

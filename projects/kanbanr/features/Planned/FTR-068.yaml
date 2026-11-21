@@ -32,5 +32,164 @@ todo_lists:
     text: "T5 Placement: mount the now surface where the person and the IA review decide (Q1) — default per the recommendation: `web/src/pages/NowPage.tsx` (new: `NowBound`, `AlertsPanel`, `AgentsPanel`, `StatusPanel` in that order, ids `alerts`, `agents`, `status` for the links), the route `/p/:project/now` in `web/src/App.tsx`, the entry `{ key: \"now\", label: \"Now\", path: (p) => \\`${base(p)}/now\\` }` in `web/src/nav.ts` directly after the Home/Overview entry (or FTR-084's side-nav table if it has landed), `NowBound` as the first element of the Home (`HomePage.tsx`/`OverviewPage.tsx`, inside FTR-074's band 1 if it has landed), `nowLinks.ts` targets re-pointed to the chosen page; extend `check-nav.mjs` (`web::check_nav_lists_each_destination_once`) and `check-overview.mjs` for the Home's first line. Screenshots at 1440 and 390, light and dark, of the page and the Home. Depends on T3, [FTR-067](/p/kanbanr/feature/FTR-067) T5, [FTR-072](/p/kanbanr/feature/FTR-072) T5, and the person's answer to Q1 (with [FTR-074](/p/kanbanr/feature/FTR-074) and [FTR-084](/p/kanbanr/feature/FTR-084)). [sonnet] 2 agent-hours."
     state: NotStarted
   created_at: 2026-11-21T03:44:22.47177799Z
+definition:
+  statement: One now answer, `GET /projects/{p}/now` and `kanbanr now`/`kanbanr status`, whose top line names the bound that binds now with its number (the person's attention, file conflicts, build capacity, then the critical path), with the running sprint's status in agent-hours (tasks and hours done, running and left, the critical path and its next task, the widest parallelism possible now and what blocks it, items not started, what waits on the person) beside the running agents and the open alerts, for the person asking where the sprint is and Claude answering it, so that 'what is the status?' is read from the board in one place instead of a coordinator's script over its own plan files
+  goals:
+  - G-1
+  - G-5
+  - G-7
+  zachman:
+    what: NowView { project, board_rev, generated_at, bound, others, status, agents (FTR-067), alerts (FTR-072), sources }; Bound { kind (attention|conflicts|builds|critical-path|clear), sentence, number, unit, to }; SprintStatus { scope, label, tasks and hours done, running and left, total, critical path (tasks, length, next task), parallel (now, widest, lanes, blocks by reason with counts and an example), items not started, waits on you (decisions, items whose tasks wait on a gate, manual results, person tasks where recorded), unestimated, untasked items, dates a person set }
+    how: now::view composes forecast::plan_for (FTR-061) for the running sprint, else the release in progress, else the open board, attention::attention (FTR-048), now::agents (FTR-067), machine::probe and health::alerts (FTR-072), then now::pick_bound walks the four bounds in the planning principles' order and takes the first that binds; one route serves it, declared with its inputs (FTR-077) and stamped with the machine digest (FTR-072); the CLI prints parts of the same answer; the monitor reads it once through the shared cache and draws the bound line and the status panel from pure models
+    where: kanbanr-core now.rs (new), forecast.rs (read only), attention.rs (read only), dispatch.rs, openapi.rs, lib.rs; docs/guide/reference/openapi.json; kanbanr-server routes.rs (reads_code_repo, reads_machine); kanbanr-cli main.rs, recover.rs, tests/local_mode.rs, tests/view_daemon.rs; web/src/types.ts, data/urls.ts, now/bound.ts, now/statusModel.ts, now/useNowView.ts, now/NowBound.tsx, now/StatusPanel.tsx, now/now.css, now/nowLinks.ts (new); web/scripts/check-now-status.mjs (new); the page placement in App.tsx, nav.ts and HomePage.tsx (its own task); docs/guide/using/the-monitor.md, docs/guide/reference/cli.md, CHANGELOG.md
+    when: Whenever the Now view, the Home's top line or `kanbanr now`/`kanbanr status` is read; at session start; live as items, tasks, steps, scopes, decisions or the machine change
+    who: The person asking where the sprint is and what binds; Claude answering 'what is the status?' and choosing what to run next
+    why: "'What is the status?' took the coordinator a script over its own plan files: tasks merged, running and left with agent-hours, the critical path, what is blocked and why, what waits on the person. FTR-061 brought the forecast and FTR-060 the task graph; nothing put them together as the sprint's status, and the planning principles of 20 Nov ask every view to lead with the bound that binds now (G-1, G-5; no calendar days)"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the status is computed, THE SYSTEM SHALL take the running sprint, else the release in progress, else every open item, and SHALL report its tasks and agent-hours done (Completed), running (In progress, with the hours they have left), left (not Completed) and in total, equal to what `kanbanr plan` and the task log give for the same scope
+    tests:
+    - name: now::tests::status_counts_match_the_flow_plan_and_task_log
+      kind: unit
+      state: planned
+    - name: now::tests::the_status_scope_is_the_sprint_else_the_release_else_the_open_board
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL report zero tasks and zero hours left exactly when every task of the scope that is not a person's is Completed
+    tests:
+    - name: now::tests::left_is_zero_exactly_when_every_agent_task_is_completed
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN the status is computed, THE SYSTEM SHALL name the critical path's tasks, its length in agent-hours and its next task that is not Completed
+    tests:
+    - name: now::tests::status_names_the_critical_path_its_length_and_next_task
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN the status is computed, THE SYSTEM SHALL give how many tasks can run at once now without overlapping written files, the widest point of the remaining work, the sprint's lanes where set, and what keeps the other open tasks from running, grouped by reason (a dependency, a file another running task writes, no recorded footprint, the item not at its build stage, the build slots) with each group's count and one example
+    tests:
+    - name: now::tests::what_blocks_parallelism_is_grouped_by_reason
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN the status is computed, THE SYSTEM SHALL name the scope's items none of whose tasks has started, and its items with no tasks
+    tests:
+    - name: now::tests::items_not_started_and_untasked_are_named
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: "WHEN the status is computed, THE SYSTEM SHALL list what waits on the person: the decisions the Needs-you badge counts, the scope's items whose tasks wait on a gate, the manual results waiting, and the open tasks assigned to a person where tasks record an assignee"
+    tests:
+    - name: now::tests::what_waits_on_the_person_joins_attention_and_gated_tasks
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN the now answer is computed, THE SYSTEM SHALL take as its bound the first in the order the person's attention, file conflicts, build capacity, the critical path whose rule holds, give it as one sentence with its number and a link, give every other bound whose rule holds after it, and give a clear bound naming what is ready when no rule holds
+    tests:
+    - name: now::tests::the_bound_is_the_first_that_binds_in_principle_order
+      kind: unit
+      state: planned
+    - name: now::tests::each_bound_names_its_number_and_link
+      kind: unit
+      state: planned
+  - id: R-8
+    kind: functional
+    text: THE SYSTEM SHALL hold in the status and the bound no date but those a person set (a running sprint's last day, a release's target), each shown as set
+    tests:
+    - name: now::tests::the_now_answer_holds_no_date_a_person_did_not_set
+      kind: unit
+      state: planned
+    - name: web::check_now_shows_no_unset_date
+      kind: unit
+      state: planned
+  - id: R-9
+    kind: functional
+    text: THE SYSTEM SHALL draw the bound as the first line of the now surface and of the Home, and every number of the status as a link to the list it counts
+    tests:
+    - name: web::check_now_bound_leads_the_surface
+      kind: unit
+      state: planned
+    - name: web::check_now_every_number_is_a_link
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: functional
+    text: WHEN `kanbanr status` runs, THE SYSTEM SHALL print the bound line, then the status in agent-hours and what waits on the person, and WHEN it runs with --json THE SYSTEM SHALL print the now answer's status part as the route gives it
+    tests:
+    - name: local_mode::status_prints_the_sprint_in_agent_hours
+      kind: integration
+      state: planned
+  - id: R-11
+    kind: functional
+    text: WHEN the session-start summary is printed, THE SYSTEM SHALL give the bound line first, within the summary's budget
+    tests:
+    - name: recover::tests::the_brief_leads_with_the_bound
+      kind: unit
+      state: planned
+  - id: R-12
+    kind: functional
+    text: IF a part of the now answer cannot be read (the task graph, attention, the machine), THEN THE SYSTEM SHALL answer the other parts, name the unread part with its reason under sources, and leave out any bound that depends on it rather than guess
+    tests:
+    - name: now::tests::an_unreadable_part_is_named_and_its_bound_left_out
+      kind: unit
+      state: planned
+  - id: R-13
+    kind: nfr
+    text: WHERE the board holds 400 items with 3 tasks each, THE SYSTEM SHALL answer /now cold within 150 ms and warm within 10 ms, in at most 16 KB gzipped, and SHALL answer it from the memo while neither the board, the code repository nor the machine digest changed
+    iso25010:
+    - Performance Efficiency
+    scenario:
+      stimulus: The now surface is opened
+      environment: The daemon on the generated board of 400 items, 3 tasks each, a running sprint of 60 items, 8 live scopes and 600 steps
+      response: /now answers
+      measure: First read < 150 ms, median of 20 warm reads < 10 ms, gzipped body <= 16 KB, checked by view_daemon::the_now_read_meets_its_budget and monitor_reads::the_now_read_stays_within_its_byte_budget
+    tests:
+    - name: view_daemon::the_now_read_meets_its_budget
+      kind: integration
+      state: planned
+    - name: monitor_reads::the_now_read_stays_within_its_byte_budget
+      kind: integration
+      state: planned
+  - id: R-14
+    kind: nfr
+    text: "THE SYSTEM SHALL make the now surface usable by keyboard and screen reader: the bound a heading-level sentence, each panel a labelled region, each state told by an icon and a word as well as colour, colours from the monitor's tokens only and within its contrast pairs"
+    iso25010:
+    - Interaction Capability
+    scenario:
+      stimulus: The person moves through the now surface by keyboard with a screen reader on
+      environment: The rendered surface on the check's fixture, both themes
+      response: Every link and region is reached by Tab and announced with its name
+      measure: No failure from web::check_now_is_keyboard_and_screen_reader_friendly, web::check_ui_uses_tokens_only and web::check_contrast_pairs
+    tests:
+    - name: web::check_now_is_keyboard_and_screen_reader_friendly
+      kind: unit
+      state: planned
+    - name: web::check_ui_uses_tokens_only
+      kind: unit
+      state: planned
+    - name: web::check_contrast_pairs
+      kind: unit
+      state: planned
+  - id: R-15
+    kind: functional
+    text: WHEN the person opens the now surface during a wave, THE SYSTEM SHALL let them say what binds the work now, where the sprint stands in agent-hours, what each agent is doing and what waits on them
+    tests:
+    - name: "manual: the person opens the now surface cold during a running wave and judges that its top line, the sprint status and the agents read clearly enough to say, without a second page, what binds the work now, where the sprint stands in agent-hours, what each agent is doing and what waits on them"
+      kind: manual
+      state: planned
+  affects_docs:
+  - design/components/monitor.md
+  - design/components/plan-forecast.md
+  - design/data-flow.md
+  - design/overview.md
 created_at: 2026-11-17T06:06:58.639031144Z
-updated_at: 2026-11-21T03:44:22.471804592Z
+updated_at: 2026-11-21T03:44:38.72092447Z

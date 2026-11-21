@@ -48,22 +48,22 @@ todo_lists:
     state: NotStarted
   created_at: 2026-11-21T03:44:31.559481681Z
 definition:
-  statement: "A Review page that works as the person's inbox: one row per item in a group, Passed and Failed and each row's primary verb on the row, multi-select pill filters with counts kept in the URL, a selection bar whose count is exactly what its action sends, an ask-first dialog listing every row, a toast and a Just decided list with Undo, the verdicts Claude took under a delegation shown as a quiet digest of provenance rather than as decisions waiting, a landing on the group that holds the release being cut, one glossary of group titles, help shown once and keys to move, select and ask, for the person clearing a backlog of decisions, so that their attention, the scarcest bound on the work, goes to decisions only they can take, fast, and nothing is ever decided that they did not see"
+  statement: "The Inbox (the Review page, renamed and given its own place): one row per item in a group, Passed and Failed and each row's primary verb on the row, multi-select pill filters with counts kept in the URL, a selection bar at the bottom of the screen whose count is exactly what its action sends, an ask-first dialog listing every row, a toast and a Just decided list with Undo, the verdicts agents took under a delegation shown as a quiet digest of provenance per delegation, with a spot-check and Keep all, that stands without any keep and is never counted, rather than as decisions waiting, a landing on the group that holds the release being cut, one glossary of group titles, help shown once and keys to move, select and ask, for the person clearing a backlog of decisions, so that their attention, the scarcest bound on the work, goes to decisions only they can take, fast, and nothing is ever decided that they did not see"
   goals:
   - G-3
   - G-5
   - G-2
   zachman:
-    what: "Per group: its person-facing title, process term and help (one glossary), its kind (decide or digest), its count, the rows of the release being cut; per row: its facets (state, change, prepared, batch, release, sprint, holder, blocking), its parts when one item carries several delegated verdicts; per decision: the rows sent, what each recorded, and its withdrawal; a manual result withdrawn (state withdrawn, naming the result it takes back); in this browser only: the last group opened, the help dismissed, the last look at the digest and the rows decided on this page"
-    how: Core titles groups from a glossary shipped as data, gives every row structured facets beside its pills and the never approved pill, merges a delegated item's verdicts into one row with parts, marks the delegated group a digest that no count includes, counts each group's rows of the release being cut, and takes a withdraw action through the existing group decision (unapprove, sign-off withdraw, revoke, and a new manual withdrawal). The page draws groups with the FTR-083 kit (ListRow, PillFilter, icons) and new kit pieces (Dialog, Toast, SelectionBar, ActionSheet); a pure model (inboxModel.ts) filters, groups, counts, picks the landing group and maps keys. Every action still asks first and sends only the selected rows on screen
-    where: api/crates/kanbanr-core/presets/review-groups.yaml (new), src/reviewgroups.rs, manual.rs, origin.rs, write.rs, dispatch.rs, attention.rs, openapi.rs; docs/guide/reference/openapi.json; kanbanr-server tests review_groups.rs; web/src/types.ts, data/urls.ts, reviewGroups.ts, inboxModel.ts (new), manualTests.ts, nav.ts, ui/Dialog.tsx, ui/Toast.tsx, ui/SelectionBar.tsx, ui/ActionSheet.tsx (new), ui/index.ts, pages/ReviewPage.tsx, pages/review/GroupView.tsx, ReviewRow.tsx, ManualGroup.tsx, DigestView.tsx (new), RetiredSection.tsx (new), review.css; web/scripts/check-inbox.mjs (new), check-review-groups.mjs, check-manual-groups.mjs; docs/guide/using/the-monitor.md, CHANGELOG.md
-    when: Whenever the person opens the Review page, filters or selects rows, takes or undoes a decision; live as the board changes
-    who: The person, who alone takes these decisions; Claude, who prepares results and takes delegated verdicts but never records the person's verdicts or withdrawals
-    why: "The v0.8.0 sitting (17-18 Nov 2026) and the UX critique of 18 Nov found the Review page reads as a transcript: one item in 2-3 rows, the same sentence on 81 rows, Passed and Failed hidden in the row, no pill filter, no feedback after a decision, a landing that moves with the counts, and 83 delegated verdicts shown as decisions waiting. The person, 21 Nov: a verdict Claude took under a delegation is the autonomous build's provenance, not a warning. Agreeing must stay cheap (G-3), or the gate gets bypassed (G-5)"
+    what: "Per group: its person-facing title, process term and help (one glossary), its kind (decide or digest), its count, the rows of the release being cut; per delegation in the digest: its verdicts by item, a spot-check sample of up to 5 chosen by risk, and how many since the last look; per row: its facets (state, change, prepared, batch, release, sprint, holder, blocking), its parts when one item carries several delegated verdicts; per decision: the rows sent, what each recorded, and its withdrawal; a manual result withdrawn (state withdrawn, naming the result it takes back); in this browser only: the last group opened, the help dismissed, the last look at the digest and the rows decided on this page"
+    how: Core titles groups from a glossary shipped as data (agents' questions and proposals among them), gives every row structured facets beside its pills and the never approved pill, merges a delegated item's verdicts into one row with parts, marks the delegated group a digest that no count includes, counts each group's rows of the release being cut, and takes a withdraw action through the existing group decision (unapprove, sign-off withdraw, revoke, and a new manual withdrawal). The page draws groups with the FTR-083 kit (ListRow, PillFilter, icons, the agent hue for agents' acts) and new kit pieces (Dialog, Toast, SelectionBar pinned to the bottom of the screen, ActionSheet); a pure model (inboxModel.ts) filters, groups, counts, splits the digest by delegation, picks the spot-check, picks the landing group and maps keys. The page is the Inbox place of FTR-084's shell; its badge is the count of the person's decisions. Every action still asks first and sends only the selected rows on screen
+    where: api/crates/kanbanr-core/presets/review-groups.yaml (new), src/reviewgroups.rs, manual.rs, origin.rs, write.rs, dispatch.rs, attention.rs, openapi.rs; docs/guide/reference/openapi.json; kanbanr-server tests review_groups.rs; web/src/types.ts, data/urls.ts, reviewGroups.ts, inboxModel.ts (new), manualTests.ts, the Inbox entry of FTR-084's side nav, ui/Dialog.tsx, ui/Toast.tsx, ui/SelectionBar.tsx, ui/ActionSheet.tsx (new), ui/index.ts, pages/ReviewPage.tsx, pages/review/GroupView.tsx, ReviewRow.tsx, ManualGroup.tsx, DigestView.tsx (new), RetiredSection.tsx (new), review.css; web/scripts/check-inbox.mjs (new), check-review-groups.mjs, check-manual-groups.mjs; docs/guide/using/the-monitor.md, CHANGELOG.md
+    when: Whenever the person opens the Inbox, filters or selects rows, takes or undoes a decision; live as the board changes
+    who: The person, who alone takes these decisions; agents, which prepare results and take delegated verdicts but never record the person's verdicts or withdrawals
+    why: "The v0.8.0 sitting (17-18 Nov 2026) and the UX critique of 18 Nov found the Review page reads as a transcript: one item in 2-3 rows, the same sentence on 81 rows, Passed and Failed hidden in the row, no pill filter, no feedback after a decision, a landing that moves with the counts, and 83 delegated verdicts shown as decisions waiting. The person, 21 Nov: a verdict an agent took under a delegation is the autonomous build's provenance, not a warning, and silence means it stands. Agreeing must stay cheap (G-3), or the gate gets bypassed (G-5)"
   requirements:
   - id: R-1
     kind: functional
-    text: THE SYSTEM SHALL give each item at most one row in a Review group, the verdicts Claude took on one item under delegations being one row whose parts name each verdict, and SHALL draw each Manual check under its item's heading without repeating the item's code and title in the check's row
+    text: THE SYSTEM SHALL give each item at most one row in an Inbox group, the verdicts agents took on one item under delegations being one row whose parts name each verdict, and SHALL draw each Manual check under its item's heading without repeating the item's code and title in the check's row
     tests:
     - name: reviewgroups::tests::no_item_is_in_two_rows_of_a_group
       kind: unit
@@ -79,7 +79,7 @@ definition:
       state: planned
   - id: R-2
     kind: functional
-    text: "THE SYSTEM SHALL show the verdicts Claude took under a delegation as a digest of provenance, never counted in any Review tab's count nor in Needs you and never the group the page opens on: one row per item with each verdict as a quiet mark naming Claude and the delegation, a line saying how many were taken since the person last looked in this browser, Keep all over the rows shown, asked first, and Undo with a reason inside an opened row"
+    text: "THE SYSTEM SHALL show the verdicts agents took under delegations as a digest of provenance, never counted in any Inbox tab's count, in the Inbox badge or against the attention budget and never the group the page opens on: one card per delegation saying how many verdicts it took and how many since the person last looked in this browser, a spot-check of up to 5 of its rows chosen by risk (rows of the release being cut first, then the most verdicts on one item, then the newest), its rows by item with each verdict as a quiet mark in the agent hue naming the agent's recorded identity (or 'an agent') and the delegation, Keep all over the rows shown, asked first, as a convenience, and Undo with a reason inside an opened row"
     tests:
     - name: reviewgroups::tests::delegated_verdicts_are_a_digest_and_never_counted
       kind: unit
@@ -93,14 +93,20 @@ definition:
     - name: web::check_inbox_digest_marks_are_quiet_and_keep_all_takes_the_shown_rows
       kind: unit
       state: planned
+    - name: web::check_inbox_digest_is_one_card_per_delegation_with_a_spot_check
+      kind: unit
+      state: planned
   - id: R-3
     kind: functional
-    text: WHILE a delegation in force ends within the hours Needs you calls soon, or work built under a recorded bypass waits for ratification, THE SYSTEM SHALL say so on the Review page in the warning style, naming the delegation and its end and how many decisions return to the person, and keep Ratify a counted group of decisions
+    text: WHILE a delegation in force ends within the hours the attention read calls soon, or work built under a recorded bypass waits for ratification, THE SYSTEM SHALL say so in the Inbox in the warning style, naming the delegation and its end and how many decisions return to the person, and keep Ratify a counted group of decisions; and WHILE a guard rail is failing THE SYSTEM SHALL name it above the groups in the error style with its red test and what the person can do
     tests:
     - name: web::check_inbox_warns_of_a_delegation_ending
       kind: unit
       state: planned
     - name: reviewgroups::tests::ratify_stays_a_counted_decision_group
+      kind: unit
+      state: planned
+    - name: web::check_inbox_names_a_failing_guard_above_the_groups
       kind: unit
       state: planned
   - id: R-4
@@ -144,7 +150,7 @@ definition:
       state: planned
   - id: R-7
     kind: functional
-    text: WHILE one or more rows of the open group are selected, THE SYSTEM SHALL show a selection bar reading N selected, M hidden by filter when M is above zero, the group's actions each labelled with the number it sends, and Clear, where N always equals the number of rows an action sends, a selected row the filter hides being neither counted in N nor sent; a group SHALL open with nothing selected
+    text: WHILE one or more rows of the open group are selected, THE SYSTEM SHALL show a selection bar pinned to the bottom of the screen (superseding FTR-038 R-9's action bar at the top of the group) reading N selected, M hidden by filter when M is above zero, the group's actions each labelled with the number it sends, and Clear, where N always equals the number of rows an action sends, a selected row the filter hides being neither counted in N nor sent; a group SHALL open with nothing selected
     tests:
     - name: web::check_inbox_selection_bar_count_equals_what_is_sent
       kind: unit
@@ -157,7 +163,7 @@ definition:
       state: planned
   - id: R-8
     kind: functional
-    text: WHEN the person starts any decision or undo on the Review page, THE SYSTEM SHALL ask in a modal dialog listing every row it will send with its code, title and what is waiting, and what a yes records, holding focus inside the dialog, cancelling on Escape, taking any reason the action needs inside the dialog, and recording only on the dialog's confirm button
+    text: WHEN the person starts any decision or undo in the Inbox, THE SYSTEM SHALL ask in a modal dialog listing every row it will send with its code, title and what is waiting, and what a yes records, holding focus inside the dialog, cancelling on Escape, taking any reason the action needs inside the dialog, and recording only on the dialog's confirm button
     tests:
     - name: web::check_inbox_dialog_lists_every_row_it_sends
       kind: unit
@@ -186,7 +192,7 @@ definition:
       state: planned
   - id: R-10
     kind: functional
-    text: WHEN the person withdraws a kept manual result, giving a reason, THE SYSTEM SHALL keep a new result with state withdrawn naming the result it takes back, with the reason, who, when and from where, set the test's state and checked revision back to what they were before that result, and list the check as waiting again; IF Claude withdraws one in any mode or under any delegation, or the result named is not the test's newest, THEN THE SYSTEM SHALL refuse it, saying why, and keep nothing
+    text: WHEN the person withdraws a kept manual result, giving a reason, THE SYSTEM SHALL keep a new result with state withdrawn naming the result it takes back, with the reason, who, when and from where, set the test's state and checked revision back to what they were before that result, and list the check as waiting again; IF an agent withdraws one in any mode or under any delegation, or the result named is not the test's newest, THEN THE SYSTEM SHALL refuse it, saying why, and keep nothing
     tests:
     - name: manual::tests::a_withdrawn_result_restores_the_state_before_it
       kind: unit
@@ -199,7 +205,7 @@ definition:
       state: planned
   - id: R-11
     kind: functional
-    text: WHEN the Review page opens without naming a group it shows, THE SYSTEM SHALL open the first decision group in page order holding a row of the release being cut, else the group last opened in this browser while it is still shown, else the first decision group shown; and IF the URL names a group that is not shown, THEN THE SYSTEM SHALL say in a notice that there is no such group here, naming the key, and open that same default
+    text: WHEN the Inbox opens without naming a group it shows, THE SYSTEM SHALL open the first decision group in page order holding a row of the release being cut, else the group last opened in this browser while it is still shown, else the first decision group shown; and IF the URL names a group that is not shown, THEN THE SYSTEM SHALL say in a notice that there is no such group here, naming the key, and open that same default
     tests:
     - name: reviewgroups::tests::a_group_counts_its_rows_of_the_release_being_cut
       kind: unit
@@ -215,7 +221,7 @@ definition:
       state: planned
   - id: R-12
     kind: functional
-    text: THE SYSTEM SHALL title each Review group, a sign-off's group included, from one glossary shipped as data with kanbanr, showing the process's own term as secondary text, so that a group carries the same title on every board whatever its process
+    text: THE SYSTEM SHALL title each Inbox group, a sign-off's group included, from one glossary shipped as data with kanbanr, showing the process's own term as secondary text, so that a group carries the same title on every board whatever its process
     tests:
     - name: reviewgroups::tests::every_group_and_signoff_has_a_title_from_the_glossary
       kind: unit
@@ -266,7 +272,7 @@ definition:
     iso25010:
     - Performance Efficiency
     scenario:
-      stimulus: The person opens the Review page and each group in turn
+      stimulus: The person opens the Inbox and each group in turn
       environment: The daemon on the generated board of 400 items with 4 requirements each and 83 delegated verdicts, warm; node render of GroupPanel over a 200-row fixture
       response: The summary, each slice and the rendered group
       measure: Medians of 20 reads under 50 ms (summary) and 150 ms (slice) and slice bytes <= 1.2x the line's, by review_groups::the_summary_and_a_group_slice_meet_their_budgets and review_groups::the_inbox_slices_stay_within_their_byte_budget; median of 5 renders < 150 ms and <= 3,000 elements by web::check_inbox_renders_200_rows_within_budget
@@ -282,12 +288,12 @@ definition:
       state: planned
   - id: R-18
     kind: nfr
-    text: "THE SYSTEM SHALL make the Review page usable by keyboard and screen reader: the dialog modal and labelled, the toast a polite status, the selection bar a labelled region, each pill a toggle button with its pressed state, every state told by an icon and a word as well as colour, colours from the monitor's tokens only and within its contrast pairs"
+    text: "THE SYSTEM SHALL make the Inbox usable by keyboard and screen reader: the dialog modal and labelled, the toast a polite status, the selection bar a labelled region, each pill a toggle button with its pressed state, every state told by an icon and a word as well as colour, colours from the monitor's tokens only and within its contrast pairs"
     iso25010:
     - Interaction Capability
     scenario:
       stimulus: The person clears a group by keyboard with a screen reader on
-      environment: The rendered Review page on the check's fixture, both themes
+      environment: The rendered Inbox on the check's fixture, both themes
       response: Every control is reached by Tab or the row keys and announced with its state
       measure: No failure from web::check_inbox_is_keyboard_and_screen_reader_friendly, web::check_ui_uses_tokens_only and web::check_contrast_pairs
     tests:
@@ -302,9 +308,26 @@ definition:
       state: planned
   - id: R-19
     kind: functional
-    text: WHEN the person works through the Review page's groups, THE SYSTEM SHALL let them clear a backlog fast without deciding anything they did not see
+    text: "THE SYSTEM SHALL let the verdicts agents took under a delegation stand without any keep: no release, gate or sign-off SHALL wait on a keep of them, and the digest SHALL never turn into a warning, a count or an interrupt however long it is left unread"
     tests:
-    - name: "manual: on the kanbanr board the person opens the Review page cold, confirms 12 prepared checks and undoes one without opening a row, filters Approve by its pills and approves what is shown, reads the delegated digest, and judges that nothing was decided they did not see, that Claude's delegated verdicts read as provenance and not as warnings, and that the page landed where the release needed them"
+    - name: readiness::tests::no_gate_waits_on_a_keep_of_delegated_verdicts
+      kind: unit
+      state: planned
+    - name: web::check_inbox_digest_never_ages_into_a_warning
+      kind: unit
+      state: planned
+  - id: R-20
+    kind: functional
+    text: THE SYSTEM SHALL give the Inbox its own place in the side navigation with a badge counting only the person's open decisions, and the digest's rows as a quiet secondary number beside it that no badge, bound or budget includes
+    tests:
+    - name: web::check_inbox_badge_counts_decisions_only_and_shows_the_digest_apart
+      kind: unit
+      state: planned
+  - id: R-21
+    kind: functional
+    text: WHEN the person works through the Inbox's groups, THE SYSTEM SHALL let them clear a backlog fast without deciding anything they did not see
+    tests:
+    - name: "manual: on the kanbanr board the person opens the Inbox cold, confirms 12 prepared checks and undoes one without opening a row, filters Approve by its pills and approves what is shown, reads the delegated digest and its spot-check, and judges that nothing was decided they did not see, that agents' delegated verdicts read as provenance and not as warnings, and that the page landed where the release needed them"
       kind: manual
       state: planned
   affects_docs:
@@ -312,4 +335,4 @@ definition:
   - design/data-model.md
   - design/data-flow.md
 created_at: 2026-11-17T15:33:20.830612321Z
-updated_at: 2026-11-21T04:09:59.697443305Z
+updated_at: 2026-11-21T05:40:01.794989064Z

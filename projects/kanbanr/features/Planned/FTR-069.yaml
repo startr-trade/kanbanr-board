@@ -42,18 +42,18 @@ todo_lists:
     state: NotStarted
   created_at: 2026-11-21T03:44:23.970378796Z
 definition:
-  statement: Build-time clarifications recorded on the item as they happen (a build agent's question, the coordinator's or the person's decision, a builder's reading accepted) and held open until each is folded into the item's Design or marked as needing no Design change, for the coordinator who answers build agents and the person who reads why merged code is as it is, so that the reasoning behind merged code is on the board from the moment it is decided and docs-folded cannot pass with any of it left outside the Design
+  statement: Build-time clarifications recorded on the item as they happen (a build agent's question, the coordinator's or the person's decision, a builder's reading accepted) and held open until each is folded into the item's Design or marked as needing no Design change, for the coordinator who answers build agents, the person who answers the questions referred to them and reads why merged code is as it is, so that the reasoning behind merged code is on the board from the moment it is decided and docs-folded cannot pass with any of it left outside the Design
   goals:
   - G-1
   - G-2
   - G-4
   - G-7
   zachman:
-    what: "A clarification CL-n of one item: its question, the builder's reading where one was offered, the decision, the task and commits it concerns, who asked and who decided with their role (builder under a scope, coordinator, the person) and any delegation, the Design revision it was decided against, and its state (open, decided, folded, no Design change, withdrawn); the hold on the docs-folded sign-off while any is unfolded"
-    how: An append-only day log of clarification events under projects/<id>/clarifications/ (FEAT-066 daylog), the state of each CL-n derived on read (ADR-0002, ADR-0005). `kanbanr decide` records, `decide ask` is the one write a build scope gains for it, `decide fold` checks the Design changed since the decision. The docs-folded sign-off and a readiness check judged wherever docs_updated is asked read the same unfolded list; `kanbanr why` and `kanbanr recover` read it too; the monitor lists it through the shared cache
-    where: kanbanr-core clarifications.rs (new), store.rs (sign-off hold), readiness.rs (Check::ClarificationsFolded), agentscope.rs (Operation::ClarificationAsk), dispatch.rs, batch.rs, openapi.rs; kanbanr-server watcher.rs; kanbanr-cli main.rs (decide, why), recover.rs; web/src clarifications.ts, components/ClarificationList.tsx, data/urls.ts, types.ts; skill/kanbanr/SKILL.md; docs/guide/reference/cli.md, http-api.md, data-layout.md
+    what: "A clarification CL-n of one item: its question, the builder's reading where one was offered, the decision, the task and commits it concerns, who asked and who decided with their role (builder under a scope, coordinator, the person) and any delegation, the Design revision it was decided against, whom an open question waits on (the coordinator, or the person once referred), and its state (open, decided, folded, no Design change, withdrawn); the hold on the docs-folded sign-off while any is unfolded"
+    how: An append-only day log of clarification events under projects/<id>/clarifications/ (FEAT-066 daylog), the state of each CL-n derived on read (ADR-0002, ADR-0005). `kanbanr decide` records, `decide ask` is the one write a build scope gains for it, `decide refer` hands an open question to the person, `decide fold` checks the Design changed since the decision. The docs-folded sign-off and a readiness check judged wherever docs_updated is asked read the same unfolded list; `kanbanr why` and `kanbanr recover` read it too; the monitor lists an item's clarifications on its item page through the shared cache, and the questions waiting on the person as the Inbox group Agents ask you, counted among their decisions
+    where: kanbanr-core clarifications.rs (new), store.rs (sign-off hold), readiness.rs (Check::ClarificationsFolded), agentscope.rs (Operation::ClarificationAsk), reviewgroups.rs (the agent-questions group), attention.rs (its counted line), write.rs (the person's accept among the monitor's decisions), dispatch.rs, batch.rs, openapi.rs; kanbanr-server watcher.rs; kanbanr-cli main.rs (decide, why), recover.rs; web/src clarifications.ts, components/ClarificationList.tsx, data/urls.ts, types.ts, pages/FeaturePage.tsx (the item page's Build decisions section), the Inbox's agent-questions rows (FTR-080's group view); skill/kanbanr/SKILL.md; docs/guide/reference/cli.md, http-api.md, data-layout.md
     when: During a build, whenever a build agent meets a question the Design does not answer or makes a reading the coordinator must confirm, and whenever the coordinator or the person decides one; at docs-folded, when the Design is brought up to date
-    who: The coordinator (Claude answering build agents), build agents asking under their scope, the person deciding product questions and reading why code is as it is
+    who: The coordinator (the agent answering build agents), build agents asking under their scope, the person answering the product questions referred to them and reading why code is as it is
     why: In SP-004 the coordinator answered about 150 build questions in a scratch file to fold later (v0.8.0 clarifications log); until the fold, the reasoning behind merged code was not on the board, against G-2 and G-4, and nothing held docs-folded until the fold was done
   requirements:
   - id: R-1
@@ -135,7 +135,7 @@ definition:
       state: planned
   - id: R-9
     kind: functional
-    text: THE SYSTEM SHALL draw a clarification list that gives each entry's id, question, the builder's reading where one was offered, the decision, who asked and who decided with their role, its task and linked commits, and its state in words and an icon, read through the shared cache by the clarifications tag only
+    text: THE SYSTEM SHALL draw on the item page a clarification list that gives each entry's id, question, the builder's reading where one was offered, the decision, who asked and who decided with their role (an agent's role and recorded identity in the agent hue, the person's in the neutral text tone), its task and linked commits, and its state in words and an icon, read through the shared cache by the clarifications tag only
     tests:
     - name: web::check_clarifications_list_says_state_who_and_why
       kind: unit
@@ -147,6 +147,29 @@ definition:
       kind: unit
       state: planned
   - id: R-10
+    kind: functional
+    text: WHEN the coordinator refers an open question to the person with `kanbanr decide refer CL-n`, THE SYSTEM SHALL record that it waits on the person, count it among the person's open decisions, and list it in the Inbox group Agents ask you with its item, task, question, the agent's reading where one was offered and how long it has waited; and WHILE no question waits on the person THE SYSTEM SHALL show no such group
+    tests:
+    - name: clarifications::tests::a_referred_question_waits_on_the_person
+      kind: unit
+      state: planned
+    - name: attention::tests::questions_waiting_on_the_person_count_and_others_do_not
+      kind: unit
+      state: planned
+    - name: web::check_inbox_agent_questions_group_shows_only_while_one_waits
+      kind: unit
+      state: planned
+  - id: R-11
+    kind: functional
+    text: WHEN the person accepts an agent's reading on a question waiting on them in the Inbox, asked first, THE SYSTEM SHALL record the acceptance on that CL-n as the person's from the monitor; and WHEN the person answers one in words in conversation, THE SYSTEM SHALL record the answer as the person's with origin conversation; IF an agent tries to accept or answer a question that waits on the person as its own decision, THEN THE SYSTEM SHALL refuse it, naming that the question is the person's
+    tests:
+    - name: review_groups::the_person_accepts_an_agents_reading_from_the_inbox
+      kind: integration
+      state: planned
+    - name: clarifications::tests::a_question_referred_to_the_person_is_not_the_coordinators_to_decide
+      kind: unit
+      state: planned
+  - id: R-12
     kind: nfr
     text: WHERE a project holds 2,000 clarifications over 300 items, THE SYSTEM SHALL answer an item's clarifications in at most 4 KB gzipped and the unfolded list of 100 in at most 16 KB gzipped, each warm read within 30 ms
     iso25010:
@@ -160,7 +183,7 @@ definition:
     - name: monitor_reads::the_clarification_reads_stay_within_their_budget
       kind: integration
       state: planned
-  - id: R-11
+  - id: R-13
     kind: functional
     text: WHEN the person reads an item's clarifications, THE SYSTEM SHALL let them tell, for each, what was decided, by whom and why, well enough to agree that the Design holds it
     tests:
@@ -173,4 +196,4 @@ definition:
   - design/components/monitor.md
   - design/components/build-coordination.md
 created_at: 2026-11-17T06:06:58.63906228Z
-updated_at: 2026-11-21T03:44:23.970409371Z
+updated_at: 2026-11-21T05:39:33.819355775Z

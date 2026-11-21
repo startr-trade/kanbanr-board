@@ -19,7 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: "T1: — wave 2, slot S4, merge 6. Predecessors: none. It must land before [MNT-010](/p/kanbanr/feature/MNT-010) T3 (conflicts.md X6: FTR-058 T1 → MNT-010 → MNT-007 → MNT-001 → FTR-059)."
-    state: NotStarted
+    state: Completed
+    changed_at: 2026-11-21T10:30:36.402554071Z
   - key: T2
     text: "T1: evidence.rs readers: Timed, Reading.ms, parse_timed_results (with the cargo Running prefix state), parse_results as a wrapper, read_nextest, board_name, the durations from read_playwright and read_marked, and READABLE…"
     state: Completed
@@ -343,4 +344,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:15:32.527469757Z
-updated_at: 2026-11-17T08:14:43.200748302Z
+updated_at: 2026-11-21T10:30:36.40350614Z

@@ -21,6 +21,47 @@ todo_lists:
     text: T1 Monitor strings — `web/src/**` displayed strings per the table and rules (about 55 lines in about 30 files; not `types.ts` fields, not `by` values, comments optional); `web/scripts/check-*.mjs` expected strings updated in the 20 checks listed (R-1), never their logic. Rerun each changed check (`npm --prefix web run check:<name>`; 65 exist, CI runs each as its own step), then `check:ui`, `check:api-types` and `tsc`. Depends on —. [sonnet] 4 agent-hours.
     state: Completed
     changed_at: 2026-11-21T04:09:33.648190949Z
+    writes:
+    - web/scripts/check-board.mjs
+    - web/scripts/check-card-text.mjs
+    - web/scripts/check-charter-page.mjs
+    - web/scripts/check-needs-you.mjs
+    - web/scripts/check-overview.mjs
+    - web/scripts/check-plan-flow.mjs
+    - web/scripts/check-planning.mjs
+    - web/scripts/check-plan-page.mjs
+    - web/scripts/check-release-action.mjs
+    - web/scripts/check-release-notes.mjs
+    - web/scripts/check-review-blocked.mjs
+    - web/scripts/check-review-groups.mjs
+    - web/scripts/check-review-outcome.mjs
+    - web/scripts/check-texts-to-check.mjs
+    - web/scripts/check-ui-figures.mjs
+    - web/src/api.ts
+    - web/src/boardModel.ts
+    - web/src/cardText.ts
+    - web/src/components/DelegatedParts.tsx
+    - web/src/components/PlanningAction.tsx
+    - web/src/diagramCheck.ts
+    - web/src/needsYouState.ts
+    - web/src/pages/BaselinePage.tsx
+    - web/src/pages/CatalogPage.tsx
+    - web/src/pages/charter/LessonsSection.tsx
+    - web/src/pages/CharterPage.tsx
+    - web/src/pages/HomePage.tsx
+    - web/src/pages/OverviewPage.tsx
+    - web/src/pages/plan/FlowPanel.tsx
+    - web/src/pages/PlanPage.tsx
+    - web/src/pages/releases/ReleaseActions.tsx
+    - web/src/pages/releases/ReleaseBody.tsx
+    - web/src/pages/review/DecisionsHere.tsx
+    - web/src/pages/review/EntryEvidence.tsx
+    - web/src/pages/review/GroupView.tsx
+    - web/src/pages/review/ManualEvidence.tsx
+    - web/src/pages/ReviewPage.tsx
+    - web/src/releaseNotes.ts
+    - web/src/reviewGroups.ts
+    - web/src/ui/fixtures.ts
   - key: T2
     text: T2 Core messages and the API description — `api/crates/kanbanr-core/src/{reviewgroups,origin,decisions,attention,recover,gitmodel,gitdrift,dispatch,readiness,releases,prepared,project,openapi}.rs` literals per the table; the schema doc comments on serialized types that say Claude (the about 30 openapi.json descriptions); regenerate `docs/guide/reference/openapi.json` with `cargo run -p kanbanr-core --features schema --example openapi`; update the core tests' asserting lines (R-2), leaving stored values; rerun `cargo test -p kanbanr-core` and `cargo test -p kanbanr-server --test contract` (R-5). Depends on —. [sonnet] 4 agent-hours.
     state: InProgress
@@ -229,4 +270,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-21T03:50:42.802487096Z
-updated_at: 2026-11-21T04:09:36.389701626Z
+updated_at: 2026-11-21T04:10:21.503898583Z

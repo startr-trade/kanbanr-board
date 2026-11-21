@@ -49,8 +49,8 @@ definition:
     tests:
     - name: check:docs
       kind: integration
-      state: green
-      checked_rev: 39c013b573becb23d56b0201057447ff03ff9e78
+      state: red
+      checked_rev: 981eec4faea4
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL render the monitor's diagrams with the pinned Pele through its sanitiser.
@@ -107,4 +107,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-20T13:07:20.661640122Z
-updated_at: 2026-10-21T09:36:45.424196294Z
+updated_at: 2026-11-21T04:07:29.335350149Z

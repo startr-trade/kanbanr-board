@@ -125,13 +125,13 @@ cadence:
     - path: .claude-plugin/plugin.json
     changelog: CHANGELOG.md
     changelog_copies:
-    - docs/src/project/changelog.md
-    notes: docs/src/releases/{version}.md
+    - docs/guide/project/changelog.md
+    notes: docs/guide/releases/{version}.md
     notes_listings:
-    - path: docs/src/SUMMARY.md
+    - path: docs/guide/SUMMARY.md
       after: "- [Release notes](releases/index.md)"
       entry: "  - [{number}](releases/{version}.md)"
-    - path: docs/src/releases/index.md
+    - path: docs/guide/releases/index.md
       after: work toward 1.0's [stability promise](../project/stability.md).
       entry: "- **[{number}]({version}.md)**"
 method:

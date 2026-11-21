@@ -48,8 +48,8 @@ todo_lists:
     changed_at: 2026-11-16T19:31:59.881052643Z
   - key: T8
     text: "M6b: the board's release-prepare config switch to docs/guide and the R-4 integration test, only after a binary with M5 is installed and any v0.7.x patch is prepared (split from M6 by the 16 Nov design; T6 is now M6a, T7 is M7a)"
-    state: InProgress
-    changed_at: 2026-11-17T05:56:09.009640593Z
+    state: Completed
+    changed_at: 2026-11-21T10:30:39.087103043Z
   - key: T9
     text: "M5b: releases.rs stale_draft builds the parent link from the template matching the draft's notes path (src.path), as work_prepare does since 85c805b, so a pre-move patch's untouched draft is recognised and redrafted. Test releases::tests::a_pre_move_patch_draft_is_redrafted_when_stale (R-3). Coordinator follow-up, 17 Nov."
     state: Completed
@@ -299,4 +299,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243298163Z
-updated_at: 2026-11-17T13:05:15.017279471Z
+updated_at: 2026-11-21T10:30:39.087930585Z

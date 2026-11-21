@@ -33,7 +33,7 @@ todo_lists:
     state: NotStarted
   created_at: 2026-11-21T03:44:33.047633762Z
 definition:
-  statement: A manual check's standing (passed, failed, retired or not run) read from its kept results and shown on its item's page and in its brief, a retired check with who retired it, when, from where and why, drawn apart from passed and failed and never as proven, plus one list of a project's retired checks, for the person reading an item's evidence and for Claude reading its brief, so that a check closed without a judgement is seen as exactly that and nobody mistakes a retirement for a pass or loses its reason
+  statement: A manual check's standing (passed, failed, retired or not run) read from its kept results and shown on its item's page and in its brief, a retired check with who retired it, when, from where and why, drawn apart from passed and failed and never as proven, plus one list of a project's retired checks, for the person reading an item's evidence and for an agent reading its brief, so that a check closed without a judgement is seen as exactly that and nobody mistakes a retirement for a pass or loses its reason
   goals:
   - G-2
   - G-6
@@ -41,8 +41,8 @@ definition:
     what: "Per manual test of an item: its standing (green, red, retired, planned), the newest kept result behind it (who, when, origin, note, prepared id) and how many results were kept; per project: the retired checks with their item, requirement, check, release and retirement"
     how: "Core derives the standing from the kept results (manual::standing_of, the same rule manual::waiting_in uses to drop a retired check), serves one item's standings on a per-item route and the project's retired checks on the manual-tests route with ?retired=true; the brief renderer appends a retired line to a retired test; the item page reads the item's standings through the shared cache and draws each manual test's standing line under it. Nothing new is stored: results stay the kept files of DEF-040 and DEF-113"
     where: api/crates/kanbanr-core/src/manual.rs (ManualStanding, standing_of, standings, RetiredCheck, retired), dispatch.rs (GET /projects/{p}/features/{code}/manual, GET /projects/{p}/manual-tests?retired=true, the export route), export.rs (to_markdown_with, definition_sections_with); docs/guide/reference/openapi.json; web/src/types.ts, data/urls.ts, manualTests.ts (standingLine), pages/FeaturePage.tsx (RequirementTile, TestBadge); web/scripts/check-manual-tests.mjs; kanbanr-server tests monitor_reads.rs, kanbanr-cli tests view_daemon.rs
-    when: Whenever an item page or an item's brief is read; whenever the Review page's Manual group shows its retired checks (FTR-080)
-    who: The person, reading what a check's state rests on; Claude, reading the brief before working on an item; a reviewer of the release's evidence
+    when: Whenever an item page or an item's brief is read; whenever the Inbox's Manual group shows its retired checks (FTR-080)
+    who: The person, reading what a check's state rests on; an agent, reading the brief before working on an item; a reviewer of the release's evidence
     why: DEF-113 (v0.8.0) lets the person retire a check left unjudged on a shipped release; only the board file and the decisions ledger keep the retirement, so the item page shows the test as 'planned' with no trace of who closed it or why. The person decided on 17 Nov 2026 to show it in the next release
   requirements:
   - id: R-1
@@ -121,4 +121,4 @@ definition:
   - design/data-model.md
   - design/data-flow.md
 created_at: 2026-11-17T17:15:58.320191923Z
-updated_at: 2026-11-21T04:09:59.6975369Z
+updated_at: 2026-11-21T05:40:07.150054466Z

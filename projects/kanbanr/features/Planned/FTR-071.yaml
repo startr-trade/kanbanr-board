@@ -41,7 +41,7 @@ todo_lists:
     text: "T8 The panel — `web/src/types.ts`, `data/urls.ts` (HOT; `line`, `TAGS.line`), `web/src/line.ts`, `web/src/components/LinePanel.tsx`, `web/scripts/check-line.mjs` (new), `web/package.json`, `ci.yml`, `ci_local.py` (HOT, same commit). Tests: `web::check_line_panel_says_each_gates_state_in_words` (R-10), `web::check_line_is_read_through_the_cache_by_tag` (R-10), `web::check_line_indicator_is_an_interrupt_while_a_gate_is_red` (R-9, `lineIndicator` in `line.ts`). Gallery screenshots 1440/390 light/dark. Depends on T6 (wire). [sonnet] 3 agent-hours."
     state: NotStarted
   - key: T9
-    text: "T9 Placement — the page the IA review chooses (default: the Now view's Line section, Open question 1) and the attention line's link target; screenshots 1440/390 light/dark. Depends on T8, FTR-067's Now view, the IA answer. [sonnet] 1 agent-hour."
+    text: "T9 Placement: Run's Line and gates section — `web/src/run/runSections.tsx`: the `line` slot of [FTR-084](/p/kanbanr/feature/FTR-084)'s Run page filled with `LinePanel` (anchor `#line`), one line, append-style; the shell's Run entry reads `lineIndicator` (FTR-084 draws it with FTR-072's indicator); a link from Know › Process's gate rules to `#line`. Screenshots of Run at 1440/390 light/dark, green and red. Depends on T8 and FTR-084's shell (the Run page, its section slots and the nav indicator). [sonnet] 0.75 agent-hour."
     state: NotStarted
   - key: T10
     text: "T10 Docs, skill, changelog — `docs/guide/reference/cli.md`, `http-api.md`, `data-layout.md`, `docs/guide/using/the-monitor.md` (the line in words for the person); `skill/kanbanr/SKILL.md` (HOT): the coordinator runs line gates through `kanbanr build check --tier line` and reads `kanbanr build line` before calling the line green; `CHANGELOG.md` (HOT), `tools/docs/sync.sh` and the mirror (L-38); guide tests. Depends on T7, T9. [haiku] 1.5 agent-hours."
@@ -188,4 +188,4 @@ definition:
   - design/components/build-coordination.md
   - design/components/monitor.md
 created_at: 2026-11-17T06:06:58.639123199Z
-updated_at: 2026-11-21T05:39:48.842587217Z
+updated_at: 2026-11-21T05:39:49.303482839Z

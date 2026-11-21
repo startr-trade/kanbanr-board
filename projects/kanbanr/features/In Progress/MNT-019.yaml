@@ -30,8 +30,8 @@ todo_lists:
     state: NotStarted
   - key: T4
     text: T4 README, tagline homes and the guide, part 1 — `README.md` (9 lines, diagram node, link text "Working with your agent"); `api/Cargo.toml`, `api/crates/kanbanr-cli/Cargo.toml`, `docs/book.toml`, `assets/brand/kanbanr-social-preview.svg`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.github/ISSUE_TEMPLATE/bug_report.yml` ("Claude Code adapter (skill / hooks)"); `docs/guide/introduction.md`, `SUMMARY.md` (titles of all eight with-… pages, paths unchanged), `using/**` (with-claude.md retitled "Working with your agent", with one paragraph naming Claude Code as today's adapter; the-monitor.md's "Prepared by the agent" heading and the four links to its anchor), `getting-started/**`, `reference/{http-api,data-layout}.md`, `architecture/**`, `project/{contributing,open-sourcing,stability,walkthrough}.md`. Not `releases/`, `project/changelog.md`, `reference/cli.md`, `reference/openapi.json`. (R-3) Rerun `python3 -m unittest` on `test_guides.py` and `test_docs_layout.py`, `make check-docs`, `mdbook build docs`. Depends on —. [sonnet] 4 agent-hours.
-    state: InProgress
-    changed_at: 2026-11-21T04:06:25.770847102Z
+    state: Completed
+    changed_at: 2026-11-21T04:09:06.481576782Z
   - key: T5
     text: "T5 The guide, part 2: the process guides — `docs/guide/guides/*.md` (16 pages, 331 lines: the seven with-… guides' H1s and \"What the agent runs\" headings, `index.md`, `delivery-pipeline.md` \"Ask your agent to design it with you\", the cli guides' quoted \"next, for the agent:\" output); `scripts/tests/test_guides.py` needles \"The agent asks whether it has a user interface\" and \"the agent also asks how the screens should look\" (R-3). Rerun `test_guides.py`, `test_docs_layout.py`, `make check-docs`. Depends on —. [sonnet] 4 agent-hours."
     state: NotStarted
@@ -227,4 +227,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-21T03:50:42.802487096Z
-updated_at: 2026-11-21T04:06:25.770847102Z
+updated_at: 2026-11-21T04:09:06.481576782Z

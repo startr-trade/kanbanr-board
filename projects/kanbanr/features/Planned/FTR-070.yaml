@@ -45,29 +45,32 @@ todo_lists:
     state: NotStarted
   created_at: 2026-11-21T03:44:25.586206846Z
 definition:
-  statement: A hand-back record written on the item by one command from the agent's scope, gathered from what the agent already left behind (its commits, board writes, test records, build runs and red runs, refusals, questions and the files it changed against its tasks' footprints) with only what it could not do and its proposals in its own words, and proposed board edits the coordinator or the person applies or rejects with one command, for the coordinator who merges a lane and the person who later asks what was and was not done, so that the account of each lane is kept on the board instead of in one session's transcript
+  statement: A hand-back record written on the item by one command from the agent's scope, gathered from what the agent already left behind (its commits, board writes, test records, build runs and red runs, refusals, questions and the files it changed against its tasks' footprints) with only what it could not do and its proposals in its own words, and proposed board edits the person accepts or rejects as a decision in their Inbox and the coordinator then applies with one command, for the coordinator who merges a lane and the person who decides what lands and later asks what was and was not done, so that the account of each lane is kept on the board instead of in one session's transcript
   goals:
   - G-1
   - G-4
   - G-5
   - G-7
   zachman:
-    what: "A hand-back HB-n of one item from one scope: the tasks and their states, the commits since the scope's base with the task each names, the board writes made under the scope, the tests recorded with their state and revision, per green test its red-first evidence or the agent's reason there is none, the actions refused under the scope, the files changed outside its tasks' footprints, the clarifications it asked, what `kanbanr check` still names, what it could not do, a note, and its proposed board edits (a doc, a test on a requirement, an ADR, a free note), each open, applied or rejected"
-    how: core handbacks.rs gathers the record from the scope (base, branch, claim time), the code repository's log, the board repository's log filtered by the scope's trailer, the build log rows of the scope (FTR-062), FTR-067's steps and FTR-073's refusal log when present, the task footprints (FTR-060), the clarifications (FTR-069) and the item's readiness; it is written once as a file of its own, and each proposal's outcome as a second file written once (as prepared records are, FTR-034). Applying goes through the edit's own recipe in the same board commit
-    where: kanbanr-core handbacks.rs (new), store.rs (add_requirement_test), agentscope.rs (Operation::HandbackWrite), attention.rs, dispatch.rs, openapi.rs; kanbanr-server watcher.rs; kanbanr-cli main.rs (handback); web/src handbacks.ts, components/HandbackCard.tsx, types.ts, data/urls.ts; skill/kanbanr/SKILL.md; docs/guide/reference/cli.md, http-api.md, data-layout.md
-    when: At the end of each lane (an agent's run on its tasks), from the agent's worktree; proposals applied or rejected by the coordinator at merge or by the person at any time
-    who: Build and design agents handing back; the coordinator merging and applying proposals; the person reading what each lane did
+    what: "A hand-back HB-n of one item from one scope: the tasks and their states, the commits since the scope's base with the task each names, the board writes made under the scope, the tests recorded with their state and revision, per green test its red-first evidence or the agent's reason there is none, the actions refused under the scope, the files changed outside its tasks' footprints, the clarifications it asked, what `kanbanr check` still names, what it could not do, a note, and its proposed board edits (a doc, a test on a requirement, an ADR, a free note), each open, accepted by the person, applied or rejected"
+    how: core handbacks.rs gathers the record from the scope (base, branch, claim time), the code repository's log, the board repository's log filtered by the scope's trailer, the build log rows of the scope (FTR-062), FTR-067's steps (the step log and the scope's pending file) and FTR-073's refusal log when present, the task footprints (FTR-060), the clarifications (FTR-069) and the item's readiness; it is written once as a file of its own, in the same board commit as the scope's pending steps (FTR-067), and each proposal's acceptance and outcome as further files written once (as prepared records are, FTR-034). Each open proposal is a counted decision of the person in the Inbox group Accept proposal; applying an accepted proposal goes through the edit's own recipe in the same board commit
+    where: kanbanr-core handbacks.rs (new), store.rs (add_requirement_test), agentscope.rs (Operation::HandbackWrite), attention.rs, reviewgroups.rs (the proposals group), write.rs (the accept among the person's monitor decisions), dispatch.rs, openapi.rs; kanbanr-server watcher.rs; kanbanr-cli main.rs (handback); web/src handbacks.ts, components/HandbackCard.tsx, types.ts, data/urls.ts, pages/FeaturePage.tsx (the Lanes section), the Inbox's proposal rows (FTR-080's group view); skill/kanbanr/SKILL.md; docs/guide/reference/cli.md, http-api.md, data-layout.md
+    when: At the end of each lane (an agent's run on its tasks), from the agent's worktree; proposals accepted or rejected by the person in their Inbox at any time, and applied by the coordinator once accepted
+    who: Build and design agents handing back; the coordinator merging and applying accepted proposals; the person accepting or rejecting proposals and reading what each lane did
     why: Every SP-004 lane ended with a long report (commits, tests recorded or refused, red-first runs, what the scope refused, questions) that lived only in the coordinator's session; the board kept the commits and test records but not the account of what was and was not done, and refused board writes had to be retyped by the coordinator
   requirements:
   - id: R-1
     kind: functional
-    text: "WHEN an agent runs `kanbanr handback` in the worktree its scope is bound to, THE SYSTEM SHALL write the next hand-back HB-n on the scope's item, gathered without the agent typing them: its tasks and their states, the commits since the scope's base that carry the scope's trailer with the task each names, the board writes made under the scope, the tests recorded under it with their state and revision, the clarifications it asked, the actions refused under it, and what `kanbanr check` names for the item"
+    text: "WHEN an agent runs `kanbanr handback` in the worktree its scope is bound to, THE SYSTEM SHALL write the next hand-back HB-n on the scope's item, gathered without the agent typing them: its tasks and their states, the commits since the scope's base that carry the scope's trailer with the task each names, the board writes made under the scope, the tests recorded under it with their state and revision, the clarifications it asked, the actions refused under it, and what `kanbanr check` names for the item, and SHALL commit the scope's pending steps (FTR-067) in the same board commit"
     tests:
     - name: handbacks::tests::a_handback_gathers_the_scopes_commits_board_writes_tests_tasks_and_questions
       kind: unit
       state: planned
     - name: local_mode::a_build_agent_hands_back_from_its_worktree
       kind: integration
+      state: planned
+    - name: handbacks::tests::a_handback_commits_the_scopes_pending_steps_with_it
+      kind: unit
       state: planned
   - id: R-2
     kind: functional
@@ -78,7 +81,7 @@ definition:
       state: planned
   - id: R-3
     kind: functional
-    text: "WHEN a hand-back lists a test recorded green, THE SYSTEM SHALL give its red-first evidence from the first source that holds: a red step the agent reported for it, a failed run of the scope in the build log before the green record whose command selects it, or the agent's own reason given with `--no-red`; and IF none holds, THEN THE SYSTEM SHALL say that no red run was seen"
+    text: "WHEN a hand-back lists a test recorded green, THE SYSTEM SHALL give its red-first evidence from the first source that holds: a red step the agent reported for it (in the step log or still in the scope's pending file), a failed run of the scope in the build log before the green record whose command selects it, or the agent's own reason given with `--no-red`; and IF none holds, THEN THE SYSTEM SHALL say that no red run was seen"
     tests:
     - name: handbacks::tests::red_first_evidence_comes_from_steps_builds_or_the_agents_word
       kind: unit
@@ -112,7 +115,7 @@ definition:
       state: planned
   - id: R-7
     kind: functional
-    text: WHEN the coordinator or the person applies an open proposal, THE SYSTEM SHALL make that edit through its own write (the doc written, the test added to its requirement with its recorded result, the ADR proposed) and close the proposal as applied in the same board commit, reporting an approval the edit lapses; IF the doc changed since the proposal was made, THEN THE SYSTEM SHALL refuse unless forced; WHEN a proposal is rejected THE SYSTEM SHALL keep the reason
+    text: WHEN the person accepts an open proposal (in the Inbox, asked first, or at a terminal), THE SYSTEM SHALL record the acceptance as the person's; WHEN the coordinator or the person applies an accepted proposal, THE SYSTEM SHALL make that edit through its own write (the doc written, the test added to its requirement with its recorded result, the ADR proposed) and close the proposal as applied in the same board commit, reporting an approval the edit lapses; IF an agent tries to apply a proposal the person has not accepted, THEN THE SYSTEM SHALL refuse it, naming that it waits in the person's Inbox; IF the doc changed since the proposal was made, THEN THE SYSTEM SHALL refuse unless forced; WHEN a proposal is rejected THE SYSTEM SHALL keep the reason
     tests:
     - name: handbacks::tests::applying_a_doc_proposal_writes_the_doc_and_closes_it
       kind: unit
@@ -123,26 +126,32 @@ definition:
     - name: handbacks::tests::a_doc_changed_since_the_proposal_is_not_overwritten
       kind: unit
       state: planned
+    - name: handbacks::tests::a_proposal_not_accepted_is_not_applied_by_an_agent
+      kind: unit
+      state: planned
+    - name: review_groups::the_person_accepts_a_proposal_from_the_inbox
+      kind: integration
+      state: planned
   - id: R-8
     kind: functional
-    text: IF a process under an agent scope tries to apply or reject a proposal, THEN THE SYSTEM SHALL refuse it, naming the scope
+    text: IF a process under an agent scope tries to accept, apply or reject a proposal, THEN THE SYSTEM SHALL refuse it, naming the scope
     tests:
     - name: local_mode::a_build_agent_cannot_apply_a_proposal
       kind: integration
       state: planned
   - id: R-9
     kind: functional
-    text: THE SYSTEM SHALL answer GET /projects/{p}/handbacks with each hand-back's summary (item, scope, time, counts, open proposals), filtered by item and by open proposals, and GET /projects/{p}/handbacks/{code}/{id} with the whole record, and SHALL show open proposals as one Records line of the person's attention
+    text: THE SYSTEM SHALL answer GET /projects/{p}/handbacks with each hand-back's summary (item, scope, time, counts, open proposals), filtered by item and by open proposals, and GET /projects/{p}/handbacks/{code}/{id} with the whole record, and SHALL list each open proposal as one decision of the person in the Inbox group Accept proposal, counted in the Inbox badge and the attention budget, with what applying would change
     tests:
     - name: dispatch::tests::the_handback_routes_list_summaries_and_serve_one
       kind: unit
       state: planned
-    - name: attention::tests::open_proposals_are_one_records_line
+    - name: attention::tests::open_proposals_are_counted_decisions_of_the_person
       kind: unit
       state: planned
   - id: R-10
     kind: functional
-    text: THE SYSTEM SHALL draw a hand-back as a card whose commits and tests link to their records, whose gaps (no red run seen, files outside the footprints, refusals, what was not done) are said in words with an icon, and whose open proposals each show what applying would change and the command that applies it, with no write control on the monitor
+    text: THE SYSTEM SHALL draw a hand-back on its item page as a card headed by the agent's recorded identity and scope in the agent hue, whose commits and tests link to their records, whose gaps (no red run seen, files outside the footprints, refusals, what was not done) are said in words with an icon, and whose open proposals each show what applying would change and their state (waiting for you, accepted, applied, rejected), with no write control on the card
     tests:
     - name: web::check_handback_card_links_and_says_what_is_missing
       kind: unit
@@ -183,4 +192,4 @@ definition:
   - design/components/build-coordination.md
   - design/components/monitor.md
 created_at: 2026-11-17T06:06:58.639093742Z
-updated_at: 2026-11-21T03:44:25.586243072Z
+updated_at: 2026-11-21T05:39:38.880380069Z

@@ -176,10 +176,12 @@ definition:
       state: planned
     - name: local_mode::patch_release_reports_forward_merge
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: local_mode::help_names_the_claude_code_adapter_and_no_vendor_elsewhere
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
   - id: R-3
     kind: functional
     text: WHEN the README, the guide, the book's or a crate's description, the social preview or the skill's description introduces kanbanr or describes working with it, THE SYSTEM SHALL describe agent-driven development with any agent, and name Claude Code only as the adapter you install today
@@ -213,6 +215,7 @@ definition:
     - name: local_mode::signoff_under_a_delegation_still_prints_claude_under_it
       kind: integration
       state: green
+      checked_rev: 981eec4faea4
     - name: test_docs_layout.TestLayout.test_summary_paths_match_the_pre_rename_summary
       kind: unit
       state: green
@@ -320,4 +323,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-21T03:50:42.802487096Z
-updated_at: 2026-11-21T05:40:47.6710009Z
+updated_at: 2026-11-21T06:05:47.067064189Z

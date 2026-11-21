@@ -38,7 +38,7 @@ todo_lists:
     text: "T7 The autonomy line — `web/src/autonomy.ts`, `web/src/components/AutonomyLine.tsx` (new): the line, its warn tone while a delegation ends soon, the taken count in FTR-083's agent role (`--agent`, `--agent-text`). Tests: `web::check_autonomy_line_names_delegations_verdicts_items_and_what_was_done` (R-9), `web::check_autonomy_line_warns_while_a_delegation_ends_soon` (R-9) in `check-guards.mjs`. Depends on — (reads the existing decisions and attention views), [FTR-083](/p/kanbanr/feature/FTR-083)'s agent role. [sonnet] 1.75 agent-hours."
     state: NotStarted
   - key: T8
-    text: "T8 Placement — the panel and the line where the IA review puts them (default: Now view and the top bar, Open question 1), the attention lines' link targets; screenshots 1440/390 light/dark of each page. Depends on T5, T7, the IA answer. [sonnet] 1 agent-hour."
+    text: "T8 Placement: Run's guards section and the top bar — `web/src/run/runSections.tsx`: the `guards` slot of [FTR-084](/p/kanbanr/feature/FTR-084)'s Run page filled with `GuardsPanel` (anchor `#guards`), one line, append-style; `AutonomyLine` in the shell's top bar (FTR-084's slot for it), on every page while delegated; the attention lines' link targets (`/p/{p}/run#guards`); a link from Know › Process's guard tiles. Screenshots of Run and of a page with the top bar delegated, at 1440/390 light/dark. Depends on T5, T7 and FTR-084's shell (the Run page, its section slots and the top bar). [sonnet] 1 agent-hour."
     state: NotStarted
   - key: T9
     text: "T9 Docs, skill, changelog — `docs/guide/reference/cli.md`, `http-api.md`, `data-layout.md`, `docs/guide/using/the-monitor.md` (the guard rails in words for the person); `skill/kanbanr/SKILL.md` (HOT): a new guard adds its catalogue row and tests in the same change; `CHANGELOG.md` (HOT), `tools/docs/sync.sh` and the mirror (L-38); guide tests. Board docs and the ADR (if the person agrees) at docs-folded. Depends on T4, T8. [haiku] 1.5 agent-hours."
@@ -179,4 +179,4 @@ definition:
   - design/components/build-coordination.md
   - design/components/monitor.md
 created_at: 2026-11-17T06:06:58.63918349Z
-updated_at: 2026-11-21T05:40:00.619102332Z
+updated_at: 2026-11-21T05:40:01.018103199Z

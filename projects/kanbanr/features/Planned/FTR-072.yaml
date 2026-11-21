@@ -13,5 +13,150 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: Build health alerts, read live from the machine and the board and never stored (a build slot held with nothing building, memory or disk below its floor, a sustained load above the build cap, an agent quiet past the stall threshold, the board left uncommitted), each naming its likely cause and the safe action, carried by `kanbanr build status`, the Now view, the Needs-you drawer, the session-start summary and `kanbanr now --follow`, for the person whose machine the agents share and Claude coordinating them, so that a stalled wave is seen when it stalls rather than when an agent reports it
+  goals:
+  - G-0
+  - G-5
+  - G-7
+  zachman:
+    what: MachineFacts { read_at, platform, cpus, load_1m, load_5m, mem_available_mib, disk free on the board's and the build folder's volumes, slots (busy, holder, holder alive, the process holding the lock where the platform tells), waiting builds }; Alert { key, kind (slot-held-idle|memory-low|disk-low|load-high|agent-stalled|board-dirty), severity (warn|stop), subject, since, cause, action, to }; thresholds build.reserve_mem_gib and build.max_load (FTR-062), build.disk_floor_gib (5), build.stall_minutes (25), build.dirty_seconds (60)
+    how: machine.rs probes /proc/loadavg, /proc/meminfo, /proc/locks (Linux), fs2::available_space and the slot holder and ticket files without taking a slot lock on Linux and without removing anything; health::alerts is a pure function of the facts, the stalled agents (FTR-067) and the board's dirty files' ages; attention adds each open alert as a Health line (shown, not counted); the daemon re-probes every 10 s, puts a digest of the facts and alerts into the memo stamp of the reads that look at the machine and sends the machine slice when it changes; the CLI prints them in build status, now, now --follow and the session-start summary
+    where: kanbanr-core machine.rs (new), health.rs (new), config.rs, attention.rs, recover.rs, now.rs (alerts part), lib.rs; kanbanr-cli buildrun.rs, recover.rs, main.rs; kanbanr-server background.rs, memo.rs, routes.rs; web/src/now/alertsModel.ts and AlertsPanel.tsx (new), web/src/needsYouState.ts, web/scripts/check-now-alerts.mjs (new), check-needs-you.mjs; docs/guide/using/the-monitor.md, docs/guide/reference/cli.md, skill/kanbanr/SKILL.md, CHANGELOG.md
+    when: Every read of build status, /now, /attention and the session-start summary; every 10 seconds while the daemon runs; continuously under `kanbanr now --follow`
+    who: The person whose desktop the builds share and who follows delegated work; Claude coordinating build agents; build agents waiting for a slot
+    why: "17 Nov 2026: both build slots were held for about 25 minutes by a compiler cache server that had inherited the slot lock; every agent waited and only the agents' own reports revealed it. Load spikes past the CPU cap went unseen until the coordinator looked (G-0, G-5)"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the machine is probed, THE SYSTEM SHALL report each of the project's build slots as busy or free with its holder, whether the holder's process is running, and on Linux the process holding the lock, and each waiting build, without taking any slot lock on Linux and without removing any slot, ticket or holder file
+    tests:
+    - name: machine::tests::a_slot_held_by_a_process_that_is_not_a_build_is_found
+      kind: unit
+      state: planned
+    - name: machine::tests::the_probe_takes_no_slot_lock_and_removes_nothing
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: IF a build slot's lock is held and its holder file is missing or names a process that is not running, THEN THE SYSTEM SHALL raise a slot-held-idle alert of severity stop naming the slot, the process holding the lock where the platform tells, since when, the likely cause and the safe action
+    tests:
+    - name: health::tests::a_slot_held_with_nothing_building_raises_its_alert
+      kind: unit
+      state: planned
+    - name: local_mode::build_status_flags_a_slot_held_with_nothing_building
+      kind: integration
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHILE the available memory is below the build reserve, or the free space on the board's or the build folder's volume is below build.disk_floor_gib (default 5), or the 5-minute load is above the build cap, THE SYSTEM SHALL raise a memory-low, disk-low or load-high alert naming the measure, its limit and the safe action
+    tests:
+    - name: health::tests::memory_disk_and_load_past_their_limits_raise_alerts
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHILE a live scope is stalled (FTR-067), THE SYSTEM SHALL raise an agent-stalled alert naming the scope, its item and task, how long it has been quiet and the safe action
+    tests:
+    - name: health::tests::a_stalled_agent_raises_an_alert_naming_its_scope
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHILE the board's working tree has a change that is not committed and is older than build.dirty_seconds (default 60), THE SYSTEM SHALL raise a board-dirty alert naming how many files and the oldest's age, and the safe action
+    tests:
+    - name: health::tests::a_board_dirty_for_longer_than_a_minute_raises_an_alert
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN the condition behind an alert no longer holds, THE SYSTEM SHALL leave the alert out of the next read, keeping no record of it
+    tests:
+    - name: health::tests::clearing_the_condition_clears_the_alert
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHILE builds run normally (every busy slot held by a running build, load and memory within their limits, agents stepping within the threshold, the board committed), THE SYSTEM SHALL raise no alert
+    tests:
+    - name: health::tests::a_normal_build_raises_no_alert
+      kind: unit
+      state: planned
+  - id: R-8
+    kind: functional
+    text: THE SYSTEM SHALL give every alert a sentence of its likely cause and a safe action that is a command or a page to open, and SHALL never act on an alert itself
+    tests:
+    - name: health::tests::every_alert_names_its_cause_and_a_safe_action
+      kind: unit
+      state: planned
+  - id: R-9
+    kind: functional
+    text: WHEN an alert is open, THE SYSTEM SHALL print it in `kanbanr build status` and `kanbanr now`, list it as a Health line of the Needs-you drawer without counting it among the person's decisions, mark the Needs-you badge with a warning until it clears, and lead the session-start summary with it
+    tests:
+    - name: attention::tests::open_alerts_are_health_lines_not_decisions
+      kind: unit
+      state: planned
+    - name: recover::tests::the_brief_leads_with_open_alerts
+      kind: unit
+      state: planned
+    - name: web::check_needs_you_badge_marks_an_open_alert
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: functional
+    text: WHILE the daemon runs, THE SYSTEM SHALL probe the machine every 10 seconds and WHEN the open alerts or the slots' state change THE SYSTEM SHALL send the machine slice and answer the reads that look at the machine afresh, so a fixture that holds a slot with an idle process is flagged within one pass
+    tests:
+    - name: background::tests::an_alert_opening_or_clearing_sends_the_machine_slice
+      kind: unit
+      state: planned
+    - name: memo::tests::a_machine_change_restamps_only_the_reads_that_look_at_it
+      kind: unit
+      state: planned
+  - id: R-11
+    kind: functional
+    text: WHEN `kanbanr now --follow` runs, THE SYSTEM SHALL print one line each time an alert opens or clears and each time a step is recorded, as JSON lines with --json, until it is stopped
+    tests:
+    - name: local_mode::now_follow_prints_an_alert_when_it_opens_and_when_it_clears
+      kind: integration
+      state: planned
+  - id: R-12
+    kind: functional
+    text: THE SYSTEM SHALL draw each open alert on the monitor as a card with its icon, severity word, sentence, cause and safe action (a command to copy, or a link), stop alerts first, and SHALL draw nothing when no alert is open
+    tests:
+    - name: web::check_now_alert_cards_and_quiet_when_well
+      kind: unit
+      state: planned
+  - id: R-13
+    kind: nfr
+    text: "THE SYSTEM SHALL never show an absolute path outside the repository, a home folder or a full command line in an alert, the machine facts or the Now view: worktrees are shown relative to the main checkout and commands as their program and at most three arguments"
+    iso25010:
+    - Security
+    scenario:
+      stimulus: A slot is held by a build started from a worktree under the home folder with a long command line
+      environment: The health fixture with a holder whose worktree is absolute and whose command carries 12 arguments
+      response: The alert and the probe's answer are serialised
+      measure: No serialised string holds the home folder or more than three arguments, checked by health::tests::alerts_show_no_absolute_path_or_full_command
+    tests:
+    - name: health::tests::alerts_show_no_absolute_path_or_full_command
+      kind: unit
+      state: planned
+  - id: R-14
+    kind: nfr
+    text: THE SYSTEM SHALL probe the machine and compute the alerts within 10 ms on Linux with 2 slots and 4 waiting builds
+    iso25010:
+    - Performance Efficiency
+    scenario:
+      stimulus: The machine is probed and alerts are computed
+      environment: A fixture build folder with 2 slots, 4 tickets and their holder files, on the developer machine
+      response: MachineFacts and the alerts are returned
+      measure: Median of 50 probes plus health::alerts < 10 ms, checked by machine::tests::the_probe_and_alerts_meet_their_budget
+    tests:
+    - name: machine::tests::the_probe_and_alerts_meet_their_budget
+      kind: unit
+      state: planned
+  affects_docs:
+  - design/components/build-coordination.md
+  - design/components/monitor.md
+  - design/data-flow.md
 created_at: 2026-11-17T06:06:58.639151774Z
-updated_at: 2026-11-17T06:07:35.11780354Z
+updated_at: 2026-11-21T03:44:27.522533098Z

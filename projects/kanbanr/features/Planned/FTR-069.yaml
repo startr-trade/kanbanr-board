@@ -35,7 +35,7 @@ todo_lists:
     text: "T6 Placement: the item page and the Inbox rows — `web/src/pages/FeaturePage.tsx` (the Build decisions section; inside [FTR-050](/p/kanbanr/feature/FTR-050)'s Design area when it has landed); `attention.rs`: the Records line \"N build decisions to fold\" (shown, not counted) linking to Work › Items `?state=unfolded`; the `agent-questions` group's row body in FTR-080's group view (`web/src/pages/review/GroupView.tsx` row renderer for the group: question, the agent's reading, task, the two actions; serialise with FTR-080 T7). Tests: the cache half of `web::check_clarifications_are_read_through_the_cache_by_tag` (R-9), `web::check_inbox_agent_questions_group_shows_only_while_one_waits` (R-10); screenshots of the item page and the Inbox group at 1440/390 light/dark. Depends on T5, T9, FTR-080 T7 and [FTR-084](/p/kanbanr/feature/FTR-084)'s shell (the Inbox and Work places). [sonnet] 1.5 agent-hours."
     state: NotStarted
   - key: T7
-    text: "T7 Budget — `api/crates/kanbanr-server/tests/monitor_reads.rs`: the generator gains clarification events; `monitor_reads::the_clarification_reads_stay_within_their_budget` (R-10). Depends on T3. [haiku] 1 agent-hour."
+    text: "T7 Budget — `api/crates/kanbanr-server/tests/monitor_reads.rs`: the generator gains clarification events; `monitor_reads::the_clarification_reads_stay_within_their_budget` (R-12). Depends on T3. [haiku] 1 agent-hour."
     state: NotStarted
   - key: T8
     text: "T8 Docs, skill, changelog — `skill/kanbanr/SKILL.md` (HOT): the coordinator records each build answer with `kanbanr decide`, agents ask with `decide ask`, fold at docs-folded; `docs/guide/reference/cli.md`, `http-api.md`, `data-layout.md`, `docs/guide/using/with-claude.md`; `CHANGELOG.md` (HOT) Added line, then `tools/docs/sync.sh` and the mirrored page (L-38); run `python3 -m unittest -v scripts.tests.test_guides scripts.tests.test_docs_layout`. Board docs at docs-folded by the coordinator (Affects docs). Depends on T4, T6. [haiku] 1.5 agent-hours."
@@ -196,4 +196,4 @@ definition:
   - design/components/monitor.md
   - design/components/build-coordination.md
 created_at: 2026-11-17T06:06:58.63906228Z
-updated_at: 2026-11-21T05:39:37.356720627Z
+updated_at: 2026-11-21T05:39:37.78591675Z

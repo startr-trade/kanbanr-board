@@ -13,5 +13,136 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A catalogue of kanbanr's guard rails, each shown with what it protects, the tests that prove it and their last results, the last time it refused something (the command, who and under which scope) from a refusal log every guard writes as it refuses, and the health of the hooks it runs from, with a red guard raised on the Needs-you badge and a delegated-mode line that says which delegations are in force, until when, over what and what they have done, for the person who lets Claude work under delegations, so that autonomous work is trusted on evidence that the guard rails hold rather than on their silence
+  goals:
+  - G-3
+  - G-5
+  - G-6
+  - G-7
+  zachman:
+    what: "Per guard: its id, name, what it protects, where it is enforced, the hook points it runs from with their health, its tests with the last recorded result of each (state on the requirement that tracks it, newest timed run), its last refusal (time, command cut and redacted, reason, caller, scope, item, where it was refused) and its refusals in the last 7 days, and one state word (working, red, unproven, unhooked, not known); the refusal log rows; the hook-health snapshot; the delegated-mode line"
+    how: core guards.rs gains the catalogue (a const table that names each guard's tests and the wordings of its refusals), the refusal row and its append-only day log beside the build log (<git-common-dir>/kanbanr/refusals/), and the per-guard view joined from the board's tracked tests, the timings, the refusal log and a hook-health snapshot the CLI writes whenever it checks hook health (session start, doctor, guards). Every refusal site in the CLI names its guard when it refuses and appends a row, best effort; refusals coming out of core are classified by the catalogue's wordings at the CLI's one error exit. Attention gains an error Health line for a red guard; the monitor draws the panel and the delegated-mode line from reads it already has
+    where: kanbanr-core guards.rs, attention.rs, dispatch.rs, openapi.rs; kanbanr-cli main.rs (run_guard, run_docs_guard, check-msg/branch/push, real_main, guards command), hookhealth.rs, recover.rs; kanbanr-server background.rs; web/src guardsModel.ts, autonomy.ts, components/GuardsPanel.tsx, components/AutonomyLine.tsx, needsYouState.ts, components/NeedsYou.tsx, types.ts, data/urls.ts, workflowSections.ts; docs/guide/reference/cli.md, http-api.md, data-layout.md, docs/guide/using/the-monitor.md
+    when: Each time a guard refuses (logged at once); each time hook health is checked (every session start); read whenever the person opens the panel or the badge, live when a refusal or test result lands
+    who: The person who grants delegations and watches autonomous work; the coordinator, who sees which agent was refused what
+    why: "Autonomous work under delegation is trust (the person, 17 Nov 2026): acceptable while the tool shows its guard rails are not failing. Today the scope gate, commit guard, hook health, verdict refusals, delegation bounds, build caps and never-push work silently and their evidence is spread over tests and logs (G-3, G-6, G-7; FTR-074 principle 13)"
+  requirements:
+  - id: R-1
+    kind: functional
+    text: THE SYSTEM SHALL keep a catalogue of its guard rails in which every guard has an id, a name, what it protects, where it is enforced, the hook points it runs from, at least one test that exists in the code by its runner name, and the wordings of its refusals, each wording used by the code that refuses
+    tests:
+    - name: guards::tests::every_guard_names_at_least_one_test_that_exists
+      kind: unit
+      state: planned
+    - name: guards::tests::every_refusal_wording_is_one_the_code_uses
+      kind: unit
+      state: planned
+    - name: guards::tests::a_result_for_a_test_its_requirement_does_not_name_is_refused
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: THE SYSTEM SHALL give each guard's tests the last result the board holds for them (the state on the requirement that tracks each, and the newest timed run where it is newer), name a test no item tracks as untracked, and give the guard the state red when any of its tests is red, unproven when any is untracked or never green, and working when all are green and its hook points are healthy
+    tests:
+    - name: guards::tests::a_guards_test_result_comes_from_its_tracked_record_and_newest_run
+      kind: unit
+      state: planned
+    - name: guards::tests::a_guard_whose_test_no_item_tracks_reads_unproven
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a guard refuses an action (a Claude Code hook denies a tool call, a git hook rejects a commit or push, or kanbanr refuses a write or command), THE SYSTEM SHALL append a refusal row naming the guard, when, where it was refused, who asked (an agent with its scope and item, the coordinator, or the person), the command cut to 300 characters with secrets redacted, and the first line of the reason
+    tests:
+    - name: guards::tests::a_refusal_row_is_appended_with_its_guard_caller_and_scope
+      kind: unit
+      state: planned
+    - name: guards::tests::a_refused_command_is_cut_and_its_secrets_redacted
+      kind: unit
+      state: planned
+    - name: local_mode::a_refused_queue_run_appears_under_its_guard
+      kind: integration
+      state: planned
+  - id: R-4
+    kind: functional
+    text: IF a refusal row cannot be written, THEN THE SYSTEM SHALL still refuse the action exactly as it would have, and say on standard error that the refusal was not logged
+    tests:
+    - name: tests::the_guard_denies_even_when_the_refusal_log_cannot_be_written
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN the CLI checks hook health (at session start, in doctor and in `kanbanr guards`), THE SYSTEM SHALL keep a snapshot of the findings with each finding's hook point and the time, and SHALL show each guard's hook points as healthy, missing, replaced or redirected from the newest snapshot with its age, or as not known when there is none
+    tests:
+    - name: hookhealth::tests::each_finding_names_its_hook_point
+      kind: unit
+      state: planned
+    - name: guards::tests::hook_health_comes_from_the_newest_snapshot_with_its_age
+      kind: unit
+      state: planned
+  - id: R-6
+    kind: functional
+    text: THE SYSTEM SHALL answer `kanbanr guards` and GET /projects/{p}/guards with the same catalogue view, each guard with its state, tests, last refusal, refusals in the last 7 days and hook health, and a refusal SHALL appear under its guard on the next read after it was logged
+    tests:
+    - name: local_mode::guards_json_matches_the_route
+      kind: integration
+      state: planned
+    - name: dispatch::tests::the_guards_route_serves_the_catalogue_with_the_last_refusal
+      kind: unit
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHILE a guard is red, THE SYSTEM SHALL show one Health line of the person's attention with the error tone naming the guard and its red test, and the Needs-you badge SHALL carry a mark saying that a guard rail is failing, even when no decision of the person's waits
+    tests:
+    - name: attention::tests::a_red_guard_is_one_error_health_line
+      kind: unit
+      state: planned
+    - name: web::check_needs_you_badge_marks_a_failing_guard
+      kind: unit
+      state: planned
+  - id: R-8
+    kind: functional
+    text: THE SYSTEM SHALL draw a guards panel giving each guard its state in a word and an icon as well as colour, what it protects, its tests with their results, its last refusal with who and when, its refusals in the last 7 days and its hook health with the snapshot's age, read through the shared cache and refreshed when a refusal or result lands
+    tests:
+    - name: web::check_guards_panel_says_each_guards_state_and_evidence
+      kind: unit
+      state: planned
+    - name: web::check_guards_are_read_through_the_cache_by_tag
+      kind: unit
+      state: planned
+  - id: R-9
+    kind: functional
+    text: WHILE the project's decisions are delegated, THE SYSTEM SHALL draw one line reading as the state it is, naming each delegation in force with its end, the verdicts it covers and the number of items they still cover, and how many decisions Claude has taken under them, each delegation linking to what it allows and what it has done
+    tests:
+    - name: web::check_autonomy_line_names_delegations_verdicts_items_and_what_was_done
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: nfr
+    text: WHERE the refusal log holds 10,000 rows over 30 days, THE SYSTEM SHALL append a refusal within 5 ms and answer the guards read within 50 ms warm, and the guards answer SHALL stay within 16 KB gzipped
+    iso25010:
+    - Performance Efficiency
+    scenario:
+      stimulus: A hook refuses a tool call; then the guards view is read
+      environment: A temporary repository whose refusal log holds 10,000 rows over 30 days across 12 guards, a temporary board tracking each guard's tests
+      response: The row is appended; the view is assembled
+      measure: Median of 50 appends < 5 ms, median of 20 warm reads < 50 ms in a release build, the serialized view <= 16 KB gzipped, checked by guards::tests::refusals_are_recorded_and_read_within_budget
+    tests:
+    - name: guards::tests::refusals_are_recorded_and_read_within_budget
+      kind: unit
+      state: planned
+  - id: R-11
+    kind: functional
+    text: WHEN the person reads the guards panel during delegated work, THE SYSTEM SHALL let them judge whether the guard rails hold
+    tests:
+    - name: "manual: the person opens the guards panel while agents work under a delegation and judges whether it shows them, without asking Claude, that each guard rail is tested, has refused what it should, and has healthy hooks, well enough to keep the delegation in force or revoke it"
+      kind: manual
+      state: planned
+  affects_docs:
+  - design/data-flow.md
+  - design/data-model.md
+  - design/components/build-coordination.md
+  - design/components/monitor.md
 created_at: 2026-11-17T06:06:58.63918349Z
-updated_at: 2026-11-17T06:07:35.686212213Z
+updated_at: 2026-11-21T03:44:28.992411444Z

@@ -206,8 +206,8 @@ definition:
     tests:
     - name: monitor_reads::reads_on_a_board_this_size_stay_within_the_byte_budget
       kind: integration
-      state: red
-      checked_rev: 981eec4faea4
+      state: green
+      checked_rev: f833128d
   - id: R-11
     kind: nfr
     text: WHERE the monitor serves this board on localhost, THE SYSTEM SHALL answer a warm summary read in under 50 ms and a tab's slice in under 150 ms, and a page SHALL show something useful in under 300 ms
@@ -486,4 +486,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-22T03:57:50.54210389Z
+updated_at: 2026-11-22T03:57:51.577523412Z

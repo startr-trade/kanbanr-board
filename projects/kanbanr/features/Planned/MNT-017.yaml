@@ -144,8 +144,66 @@ definition:
     - name: "walkthrough: a planning decision made on the Plan page shows pending, then lands when Claude carries it out, and a declined one shows its reason"
       kind: walkthrough
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-22T07:15:20.478846185Z
+    rev: 44dbe2f5b2c56a2b
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-1: ca544db09b8002e6
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-4: ca6587b09b8ed8a7
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-6: ca6c57b09b94a5c5
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 1db31dc77139b60d
+      "requirements/R-1/tests/walkthrough: a release button asks before it acts, Cancel changes nothing, and the second press promotes the release it names": 937f1165878e13ad
+      requirements/R-10: d2b8511c705e4b0e
+      "requirements/R-10/tests/walkthrough: two ratifications prepared with --batch show as one batch on the Review page and are ratified by its one confirmation after the page asks first": a2eddeff49e1730b
+      requirements/R-11: 15f8a12cc118e357
+      "requirements/R-11/tests/walkthrough: setup asks the facts once, the plan drafts a source for each applying row, and the Catalog page lists the gaps first": 153537eef4d30946
+      requirements/R-12: e615cbff59d63fe6
+      "requirements/R-12/tests/walkthrough: a new project's first build waits until the system baseline is accepted on the Review page, then proceeds": 65736b83e3326110
+      requirements/R-13: 7f4097fed2466596
+      "requirements/R-13/tests/walkthrough: the Review page opens on the largest group, a row opens to its evidence, and three items are approved with one confirmation": 361573b7f78a1792
+      requirements/R-14: b784cb72b1ab1670
+      "requirements/R-14/tests/walkthrough: the Overview lists every waiting kind with Review's counts, shows the running sprint and release, and every tile opens its list, within budget": 7a4ab825c717419f
+      requirements/R-15: 00eeae7afe9a6d8b
+      "requirements/R-15/tests/walkthrough: a planning decision made on the Plan page shows pending, then lands when Claude carries it out, and a declined one shows its reason": 7ed17fc1d07ccb06
+      requirements/R-2: dca404c3febd73a4
+      "requirements/R-2/tests/walkthrough: a manual check of an item still in design shows no Passed, and the scripted person cannot record it": 0dc51360b39c3733
+      requirements/R-3: 1c7a2cbeb8c2c808
+      "requirements/R-3/tests/walkthrough: a gate result prepared for a gate no stage asks for appears in the release's Prepared, not required panel and is confirmed there": d2ce1993ef1c8416
+      requirements/R-4: 32dd11f1bcdd4359
+      "requirements/R-4/tests/walkthrough: a doc opened from an item, a sprint, a release and main shows the version each position holds": f78fde8ca5c4b68b
+      requirements/R-5: a44b009bc59fb27a
+      "requirements/R-5/tests/walkthrough: a doc with a query block shows its source and says katalogr is not running": a8a61a78079d53a1
+      requirements/R-6: 4fd5d466dd6f4ba5
+      "requirements/R-6/tests/walkthrough: the first screen and the first table each get their area's question, once": 061cda5ce1d6e8d1
+      requirements/R-7: 2b543151e6111a54
+      "requirements/R-7/tests/walkthrough: the Releases page opens on Current with the release in flight open, Released lists newest first, and a link to one release opens it": ed0da981f6f68359
+      requirements/R-8: a6d9301f6545eb6a
+      "requirements/R-8/tests/walkthrough: the Plan page opens on Current with today in view and the running sprint's row, a row opens to its items, and /gantt opens the Plan page": 5bf925dde559b246
+      requirements/R-9: cf91d468b8d634f0
+      "requirements/R-9/tests/walkthrough: the Manual checks group lists the holding release's items first, marks the check that blocks Promote, and confirms one item's prepared results together": dd1a6c0dba7a4a46
+      statement: c4511759171e76ed
+      zachman/how: 0ab069aca0b5ec63
+      zachman/what: 02d06a48489cc5e7
+      zachman/when: bb76ea5962df1f89
+      zachman/where: 99678e4996e9eb61
+      zachman/who: 7fe364bce03c2b39
+      zachman/why: 2fee5ba63ebbd0cf
+    origin: monitor
+  approvals:
+  - at: 2026-11-22T07:15:20.478846185Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 44dbe2f5b2c56a2b
+    status: Planned
+    origin: monitor
   affects_docs:
   - walkthroughs/togaf.md
   - walkthroughs/agile.md
 created_at: 2026-11-17T13:05:41.31809929Z
-updated_at: 2026-11-17T13:05:42.69709624Z
+updated_at: 2026-11-22T07:15:20.478846185Z

@@ -193,10 +193,72 @@ definition:
     - name: "manual: the person opens an item built with clarifications and judges, without opening the coordinator's notes, whether each entry says what was decided, by whom and why, clearly enough to agree that its fold into the Design is right"
       kind: manual
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-22T07:15:09.033686216Z
+    rev: 7bd1a5d3dad306a8
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-4: ca6587b09b8ed8a7
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 2d42cffb65567ab3
+      "requirements/R-1/tests/clarifications::tests::a_decision_is_appended_with_who_role_task_commits_and_design_rev": db55878884c813b7
+      "requirements/R-1/tests/clarifications::tests::entries_are_never_rewritten_and_ids_never_reused": 6e982e115347ce9f
+      "requirements/R-1/tests/local_mode::decide_records_a_clarification_on_the_item": 646ff22132eb1216
+      requirements/R-10: f2540262cb922d47
+      "requirements/R-10/tests/attention::tests::questions_waiting_on_the_person_count_and_others_do_not": e21b749a7594b8b5
+      "requirements/R-10/tests/clarifications::tests::a_referred_question_waits_on_the_person": c22b0cde1f029944
+      "requirements/R-10/tests/web::check_inbox_agent_questions_group_shows_only_while_one_waits": 76d16e21adbd76c8
+      requirements/R-11: 20b1ca21a8fb2776
+      "requirements/R-11/tests/clarifications::tests::a_question_referred_to_the_person_is_not_the_coordinators_to_decide": 36d2e1ff9a1d9db5
+      "requirements/R-11/tests/review_groups::the_person_accepts_an_agents_reading_from_the_inbox": d0279f4c9d792a57
+      requirements/R-12: c35b39413258ff27
+      "requirements/R-12/tests/monitor_reads::the_clarification_reads_stay_within_their_budget": c87ad164803f4bba
+      requirements/R-13: 6558ecfc2f547015
+      "requirements/R-13/tests/manual: the person opens an item built with clarifications and judges, without opening the coordinator's notes, whether each entry says what was decided, by whom and why, clearly enough to agree that its fold into the Design is right": 560f1ad76934fe0e
+      requirements/R-2: 3b70dff74e3817ae
+      "requirements/R-2/tests/agentscope::tests::a_build_scope_may_ask_on_its_own_item_only": 9143de79752800fd
+      "requirements/R-2/tests/clarifications::tests::an_answer_or_an_acceptance_joins_its_question": a8b004ac52ca30e9
+      requirements/R-3: a3e8978b0b2889c5
+      "requirements/R-3/tests/local_mode::a_build_agent_asks_but_cannot_decide_or_fold": d0943765a3d84ada
+      requirements/R-4: 051f9ccf3b7a45ce
+      "requirements/R-4/tests/clarifications::tests::an_open_question_cannot_be_folded": b759243afee1a05d
+      "requirements/R-4/tests/clarifications::tests::fold_needs_a_design_change_since_the_decision": adf57df5066232c0
+      "requirements/R-4/tests/clarifications::tests::no_design_change_needs_a_reason": 63806b0a2d393945
+      requirements/R-5: 365bbe67924b13a8
+      "requirements/R-5/tests/clarifications::tests::the_docs_folded_signoff_is_held_while_one_is_unfolded": f2becb262b327313
+      "requirements/R-5/tests/readiness::tests::clarifications_folded_is_judged_where_docs_updated_is_asked": 4bef7ea0e7479fcf
+      requirements/R-6: e9f761e5dff9e4f4
+      "requirements/R-6/tests/local_mode::why_names_the_clarifications_of_the_commit_and_its_task": eea94bc47652e282
+      requirements/R-7: 6c37062163545718
+      "requirements/R-7/tests/local_mode::recover_names_open_build_questions": 5b9065d20807edc3
+      requirements/R-8: eff3276edeb80650
+      "requirements/R-8/tests/batch::tests::clarification_ops_apply_in_one_call_under_the_same_rules": 3f077b1802428ed2
+      "requirements/R-8/tests/dispatch::tests::the_clarifications_route_filters_by_item_and_state": "8e75466814419379"
+      requirements/R-9: 01b11470027a6ee6
+      "requirements/R-9/tests/watcher::tests::clarification_files_carry_the_clarifications_tag": 138130e864df7db3
+      "requirements/R-9/tests/web::check_clarifications_are_read_through_the_cache_by_tag": 62240a5cf4b0f429
+      "requirements/R-9/tests/web::check_clarifications_list_says_state_who_and_why": 742e6c3e4056215d
+      statement: 495e9bc335791e3f
+      zachman/how: 07c86b3bf2ba2fe6
+      zachman/what: bdc1ddc69d49112b
+      zachman/when: fafddf53776e5e54
+      zachman/where: a1bdf36564642ec1
+      zachman/who: c8a716b172d3faa0
+      zachman/why: b991b8fc47da9a1d
+    origin: monitor
+  approvals:
+  - at: 2026-11-22T07:15:09.033686216Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 7bd1a5d3dad306a8
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/data-flow.md
   - design/data-model.md
   - design/components/monitor.md
   - design/components/build-coordination.md
 created_at: 2026-11-17T06:06:58.63906228Z
-updated_at: 2026-11-21T05:39:38.507968835Z
+updated_at: 2026-11-22T07:15:09.033686216Z

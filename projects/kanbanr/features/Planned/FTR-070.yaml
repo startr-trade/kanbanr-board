@@ -189,10 +189,70 @@ definition:
     - name: "manual: the person opens a finished lane's hand-back on the item and judges, without the agent's chat report, whether it tells them what was built, what was proven red first, what was refused or left undone, and what waits on them or the coordinator"
       kind: manual
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-22T07:15:10.223708867Z
+    rev: 0dd13b849d8f4061
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-4: ca6587b09b8ed8a7
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: f7e7d4922615d96e
+      "requirements/R-1/tests/handbacks::tests::a_handback_commits_the_scopes_pending_steps_with_it": 79682e5505574a75
+      "requirements/R-1/tests/handbacks::tests::a_handback_gathers_the_scopes_commits_board_writes_tests_tasks_and_questions": f05392f87ba5e7a0
+      "requirements/R-1/tests/local_mode::a_build_agent_hands_back_from_its_worktree": 0cec586077d7a8a1
+      requirements/R-10: 271ff60c35cd5a28
+      "requirements/R-10/tests/watcher::tests::handback_files_carry_the_handbacks_and_item_tags": 16aba398ce4982f6
+      "requirements/R-10/tests/web::check_handback_card_links_and_says_what_is_missing": 9453b2966be4bf81
+      "requirements/R-10/tests/web::check_handbacks_are_read_through_the_cache_by_tag": 2255966de4cc0afb
+      requirements/R-11: 1f5f7490e2e3a003
+      "requirements/R-11/tests/handbacks::tests::gathering_a_long_lane_stays_within_budget": 37e0ed1e95841bef
+      "requirements/R-11/tests/monitor_reads::the_handback_list_stays_within_its_budget": 0019829c0eabbde6
+      requirements/R-12: 266caaba9322fbb1
+      "requirements/R-12/tests/manual: the person opens a finished lane's hand-back on the item and judges, without the agent's chat report, whether it tells them what was built, what was proven red first, what was refused or left undone, and what waits on them or the coordinator": 13794728fea9ae1d
+      requirements/R-2: 89991f8dcfb41af6
+      "requirements/R-2/tests/handbacks::tests::files_outside_the_tasks_footprints_are_named": 3eeb6a7827cbbb1d
+      requirements/R-3: c35ba6466507c548
+      "requirements/R-3/tests/handbacks::tests::red_first_evidence_comes_from_steps_builds_or_the_agents_word": 722026ac0cde0a22
+      requirements/R-4: fcc3557650d14911
+      "requirements/R-4/tests/handbacks::tests::the_agents_words_and_proposals_are_kept_as_given": 147a04454344dfb6
+      requirements/R-5: 6df5f7c9013654a8
+      "requirements/R-5/tests/handbacks::tests::a_refused_doc_write_becomes_a_doc_proposal_with_its_content": 42315cc323b08ffd
+      "requirements/R-5/tests/handbacks::tests::a_refused_test_record_becomes_a_proposal_to_add_the_test": 38c195bb9e0f5795
+      requirements/R-6: 95e00b8c0f1aadb6
+      "requirements/R-6/tests/handbacks::tests::a_handback_is_written_once_and_never_rewritten": 6578e093a19fb764
+      "requirements/R-6/tests/local_mode::a_handback_outside_a_scope_is_refused": 2e4b2035d3d757e3
+      requirements/R-7: 10facf715ec2bca5
+      "requirements/R-7/tests/handbacks::tests::a_doc_changed_since_the_proposal_is_not_overwritten": 83c48455f101b687
+      "requirements/R-7/tests/handbacks::tests::a_proposal_not_accepted_is_not_applied_by_an_agent": 85340063f6aa0a20
+      "requirements/R-7/tests/handbacks::tests::applying_a_doc_proposal_writes_the_doc_and_closes_it": ba40992cce6ee233
+      "requirements/R-7/tests/handbacks::tests::applying_a_test_proposal_adds_the_test_and_records_its_result": df3325514196695b
+      "requirements/R-7/tests/review_groups::the_person_accepts_a_proposal_from_the_inbox": bcb59c3ed8a374fa
+      requirements/R-8: 4b083f4a6543877c
+      "requirements/R-8/tests/local_mode::a_build_agent_cannot_apply_a_proposal": 2c72de4d1843c0e4
+      requirements/R-9: bb303b707f873cd5
+      "requirements/R-9/tests/attention::tests::open_proposals_are_counted_decisions_of_the_person": e2ed40af6ff8b606
+      "requirements/R-9/tests/dispatch::tests::the_handback_routes_list_summaries_and_serve_one": db826f44ad5484c8
+      statement: e9b9fa14136bb5aa
+      zachman/how: 3828a9575a71bf2c
+      zachman/what: d85ea953b3153af4
+      zachman/when: 20e03278d2ed37c8
+      zachman/where: d4a828758c5750ca
+      zachman/who: def1b56cb17b12b3
+      zachman/why: bfe5fcfcc9a19493
+    origin: monitor
+  approvals:
+  - at: 2026-11-22T07:15:10.223708867Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 0dd13b849d8f4061
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/data-flow.md
   - design/data-model.md
   - design/components/build-coordination.md
   - design/components/monitor.md
 created_at: 2026-11-17T06:06:58.639093742Z
-updated_at: 2026-11-21T05:39:44.009162871Z
+updated_at: 2026-11-22T07:15:10.223708867Z

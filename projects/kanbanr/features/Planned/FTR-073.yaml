@@ -173,10 +173,66 @@ definition:
     - name: "manual: the person opens the guards panel while agents work under a delegation and judges whether it shows them, without asking an agent, that each guard rail is tested, has refused what it should, and has healthy hooks, well enough to keep the delegation in force or revoke it"
       kind: manual
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-22T07:15:13.992003137Z
+    rev: eb88e8b4a9fdb002
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-6: ca6c57b09b94a5c5
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 74c702b338a85e4f
+      "requirements/R-1/tests/guards::tests::a_result_for_a_test_its_requirement_does_not_name_is_refused": 0ac642744335edb7
+      "requirements/R-1/tests/guards::tests::every_guard_names_at_least_one_test_that_exists": eacd62ad65e66b0d
+      "requirements/R-1/tests/guards::tests::every_refusal_wording_is_one_the_code_uses": f06a9ba13e3e5c76
+      requirements/R-10: 2dbbb87cb0e01f07
+      "requirements/R-10/tests/guards::tests::refusals_are_recorded_and_read_within_budget": d08bef7e7f3800b6
+      requirements/R-11: 2fa1ee535aff5d8d
+      "requirements/R-11/tests/manual: the person opens the guards panel while agents work under a delegation and judges whether it shows them, without asking an agent, that each guard rail is tested, has refused what it should, and has healthy hooks, well enough to keep the delegation in force or revoke it": e8d442459c3c9da1
+      requirements/R-2: 24295b6660adaa47
+      "requirements/R-2/tests/guards::tests::a_guard_whose_test_no_item_tracks_reads_unproven": b38099170946a1a8
+      "requirements/R-2/tests/guards::tests::a_guards_test_result_comes_from_its_tracked_record_and_newest_run": ff9a049b76a8f87f
+      requirements/R-3: 5f0328d86fc9df7a
+      "requirements/R-3/tests/guards::tests::a_refusal_row_is_appended_with_its_guard_caller_and_scope": fb65761ae1249c35
+      "requirements/R-3/tests/guards::tests::a_refused_command_is_cut_and_its_secrets_redacted": f29bbf987867d9b2
+      "requirements/R-3/tests/local_mode::a_refused_queue_run_appears_under_its_guard": 6b75f5da767f23d3
+      requirements/R-4: 01c5546b9b11b744
+      "requirements/R-4/tests/tests::the_guard_denies_even_when_the_refusal_log_cannot_be_written": 0334459783abea8c
+      requirements/R-5: ff6a0a19a138ec48
+      "requirements/R-5/tests/guards::tests::hook_health_comes_from_the_newest_snapshot_with_its_age": 4c614ba36d0daacb
+      "requirements/R-5/tests/hookhealth::tests::each_finding_names_its_hook_point": 4444f3e1aa7d78f3
+      requirements/R-6: 7d9a2a026df554db
+      "requirements/R-6/tests/dispatch::tests::the_guards_route_serves_the_catalogue_with_the_last_refusal": 976b9294f427f976
+      "requirements/R-6/tests/local_mode::guards_json_matches_the_route": ba884fa7d684d7a7
+      requirements/R-7: b694bf46017320e2
+      "requirements/R-7/tests/attention::tests::a_red_guard_is_one_counted_decision_of_the_person": b5a7c3f1c567d929
+      "requirements/R-7/tests/web::check_failing_guard_band_names_the_guard_and_its_test": 0c65418ef42a1d3f
+      requirements/R-8: a2eb5012b37cde35
+      "requirements/R-8/tests/web::check_guards_are_read_through_the_cache_by_tag": 4aa4cd2f95450be6
+      "requirements/R-8/tests/web::check_guards_panel_says_each_guards_state_and_evidence": a526aade82c6bea9
+      requirements/R-9: 9625d695ca96a906
+      "requirements/R-9/tests/web::check_autonomy_line_names_delegations_verdicts_items_and_what_was_done": c181cba10f589aae
+      "requirements/R-9/tests/web::check_autonomy_line_warns_while_a_delegation_ends_soon": 99162d3934f2b7eb
+      statement: 34acf88b0088b5b8
+      zachman/how: fcc6c74eeb27bda8
+      zachman/what: b8ae45b4f1cbf16f
+      zachman/when: b9c6b7be04cb4ed7
+      zachman/where: 99620c687867a245
+      zachman/who: c1ed02e0d26a7008
+      zachman/why: 7dc3320433b90228
+    origin: monitor
+  approvals:
+  - at: 2026-11-22T07:15:13.992003137Z
+    by: Venkatraman B
+    verdict: approved
+    rev: eb88e8b4a9fdb002
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/data-flow.md
   - design/data-model.md
   - design/components/build-coordination.md
   - design/components/monitor.md
 created_at: 2026-11-17T06:06:58.63918349Z
-updated_at: 2026-11-21T05:40:01.409711566Z
+updated_at: 2026-11-22T07:15:13.992003137Z

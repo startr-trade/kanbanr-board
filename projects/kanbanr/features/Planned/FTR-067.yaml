@@ -234,10 +234,84 @@ definition:
     - name: web::check_now_agents_summary_names_moving_building_and_stalled
       kind: unit
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-22T07:15:06.596132972Z
+    rev: e59069a6ed5bde85
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 6ad252c17d28d014
+      "requirements/R-1/tests/local_mode::step_records_a_pending_step_and_commits_nothing": 5685268f31a1ed71
+      "requirements/R-1/tests/steps::tests::a_step_is_appended_to_its_scopes_pending_file_and_flushed_to_disk": 5aab4eefdfa029cc
+      requirements/R-10: 727306e62c570794
+      "requirements/R-10/tests/web::check_now_agents_offer_no_action": 4d28a1a18bb5cc8f
+      "requirements/R-10/tests/web::check_now_agents_panel_rows": 52b14d32abe40bfe
+      requirements/R-11: 4e411aef60f883f1
+      "requirements/R-11/tests/web::check_now_reads_an_older_daemon": 5fd498d128cdc77a
+      requirements/R-12: 138b27e169ff3b5f
+      "requirements/R-12/tests/now::tests::agents_are_computed_within_budget": adeba574b7008fb1
+      "requirements/R-12/tests/steps::tests::a_flush_of_a_tasks_steps_meets_its_budget": c460d619264a6ee4
+      requirements/R-13: 25a3440760da752a
+      "requirements/R-13/tests/local_mode::an_expired_scopes_pending_steps_are_committed_by_the_next_write": ee0e429758e352f1
+      "requirements/R-13/tests/local_mode::completing_the_task_commits_its_steps_in_the_same_commit": 11c7f1271390e7e5
+      "requirements/R-13/tests/steps::tests::a_flush_moves_pending_steps_into_their_day_files_once": 67b7ae8c56da89e7
+      "requirements/R-13/tests/steps::tests::a_flush_repeated_after_its_commit_records_nothing_twice": 09645c65bc766620
+      "requirements/R-13/tests/steps::tests::a_flush_that_dies_before_its_commit_loses_no_step": df4bfd8755677c3e
+      requirements/R-14: edec9987dbbcf0ee
+      "requirements/R-14/tests/steps::tests::a_pending_step_file_is_not_a_board_change": 17244343c676288f
+      "requirements/R-14/tests/write::tests::a_pending_step_file_never_refuses_a_scoped_write": 0fc5273d342a9906
+      "requirements/R-14/tests/writejournal::tests::recovery_leaves_pending_steps_alone": 556f187ac9552e20
+      requirements/R-15: 57e50a3e50f4b891
+      "requirements/R-15/tests/doctor::tests::a_dead_scopes_pending_steps_are_named_and_fixed": 76a0899eeb435293
+      "requirements/R-15/tests/local_mode::check_names_pending_steps_left_by_a_dead_scope": 26e30b279cd4447b
+      requirements/R-16: 7fb6502de5ca83d8
+      "requirements/R-16/tests/web::check_now_agents_summary_names_moving_building_and_stalled": 42c1fbb4d3acc771
+      requirements/R-2: 828abc81b9c828c7
+      "requirements/R-2/tests/agentscope::tests::a_live_scope_may_record_steps_for_itself_only": ee41bcd69e57e8bd
+      "requirements/R-2/tests/local_mode::step_outside_a_scope_is_refused": b6c4292434ed551b
+      "requirements/R-2/tests/steps::tests::a_step_text_is_one_line_of_at_most_200_characters": 610e2876a0266002
+      requirements/R-3: 19189f410a8e2fbd
+      "requirements/R-3/tests/agentscope::tests::a_claim_records_the_agents_identity_when_known": e99723134c98e127
+      "requirements/R-3/tests/now::tests::a_scope_with_no_step_reads_from_its_claim": b87bb80e9d474b19
+      "requirements/R-3/tests/now::tests::every_live_scope_is_listed_with_its_last_step": 918cd4006adef7c2
+      requirements/R-4: 60f56ec1ea7c94d1
+      "requirements/R-4/tests/now::tests::a_quiet_scope_past_the_threshold_reads_as_stalled": d1c22f97b99d0c57
+      "requirements/R-4/tests/now::tests::a_scope_holding_or_waiting_for_a_build_slot_is_building_not_stalled": bdc119092614bdbc
+      "requirements/R-4/tests/web::check_now_agent_turns_stalled_on_the_clock": aaf25c6fd2f8ab32
+      requirements/R-5: 8e7bb8a7a60c178f
+      "requirements/R-5/tests/steps::tests::recent_reads_only_the_days_since_the_oldest_live_claim_and_the_pending_files": 957eaafa1fef4f2a
+      requirements/R-6: 57eca0e720174995
+      "requirements/R-6/tests/buildrun::tests::a_scoped_build_records_its_wait_and_result_as_steps": 30385c68a7af373d
+      requirements/R-7: 512700f1dbe422e9
+      "requirements/R-7/tests/view_daemon::a_step_reaches_the_now_route_within_one_watcher_pass": a1b3137c8dbe4cf0
+      "requirements/R-7/tests/watcher::tests::a_changed_path_maps_to_its_slice_tags": f818fe202ef4cda8
+      "requirements/R-7/tests/watcher::tests::a_pending_step_bumps_only_the_live_generation": 68465e38dc04afe5
+      requirements/R-8: e356b340624d744a
+      "requirements/R-8/tests/local_mode::now_prints_each_live_agent_and_its_last_step": 8d56cdf5e90f40d5
+      "requirements/R-8/tests/view_daemon::now_json_matches_the_daemon_route": ec4d74e2f1b54e1f
+      requirements/R-9: d8804e8ad75f1592
+      "requirements/R-9/tests/recover::tests::the_brief_names_stalled_agents": f95518c4b8b08c3a
+      statement: 48b750eb7abff45b
+      zachman/how: 5247c78935602a31
+      zachman/what: d3d5a044a0c35c01
+      zachman/when: 0e3ed388765ae055
+      zachman/where: 9fd5f97347cf134b
+      zachman/who: b3547adc3ce554b8
+      zachman/why: e7ccc20053321ce0
+    origin: monitor
+  approvals:
+  - at: 2026-11-22T07:15:06.596132972Z
+    by: Venkatraman B
+    verdict: approved
+    rev: e59069a6ed5bde85
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/components/monitor.md
   - design/components/build-coordination.md
   - design/data-model.md
   - design/data-flow.md
 created_at: 2026-11-17T06:06:58.638982808Z
-updated_at: 2026-11-21T05:39:29.194174008Z
+updated_at: 2026-11-22T07:15:06.596132972Z

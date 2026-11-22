@@ -182,10 +182,67 @@ definition:
     - name: "manual: the person opens the line during a sprint and judges whether they can say, without asking the coordinator, if the line is green, since which commit, what broke it last and whether shipped code changed since each gate's green"
       kind: manual
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-22T07:15:11.449326974Z
+    rev: 3f29e1744355969c
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-1: ca544db09b8002e6
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: 834e2ad6be056871
+      "requirements/R-1/tests/buildplan::tests::a_check_names_its_gate_key_from_its_crates_or_script": 3b6ae72c63e3fbb2
+      "requirements/R-1/tests/buildrun::tests::a_run_records_the_worktrees_commit_and_whether_it_was_dirty": f90fd6489d70f5e3
+      requirements/R-10: 28fd9fbcd529a829
+      "requirements/R-10/tests/web::check_line_is_read_through_the_cache_by_tag": 0f669ca471138c72
+      "requirements/R-10/tests/web::check_line_panel_says_each_gates_state_in_words": d80d409f598d063b
+      requirements/R-11: c9f4133a417aeea4
+      "requirements/R-11/tests/line::tests::the_line_state_loads_within_budget": 8be39e07c6493790
+      requirements/R-12: d0f48a9336dfc022
+      "requirements/R-12/tests/manual: the person opens the line during a sprint and judges whether they can say, without asking the coordinator, if the line is green, since which commit, what broke it last and whether shipped code changed since each gate's green": 65eb65db4362334e
+      requirements/R-2: 870988a0be9d2253
+      "requirements/R-2/tests/line::tests::a_red_gate_stays_red_until_a_newer_commit_is_green": 17a9f3a54af9564e
+      "requirements/R-2/tests/line::tests::a_run_at_an_older_commit_or_a_dirty_tree_does_not_count": 9f607388b7dd9ac4
+      requirements/R-3: b0ffbdea4d203ad9
+      "requirements/R-3/tests/config::tests::gate_test_patterns_default_and_validate": a3c13a64a82c3399
+      "requirements/R-3/tests/line::tests::a_docs_or_test_only_change_keeps_the_green_valid": 42b57513cd74cb76
+      "requirements/R-3/tests/line::tests::a_shipped_code_change_marks_the_green_stale": f82bccd760b7c161
+      requirements/R-4: c8b09b657020d088
+      "requirements/R-4/tests/line::tests::recorded_gate_results_join_the_line_gates": a2a756e9ae460c80
+      requirements/R-5: 0602b9d75073e001
+      "requirements/R-5/tests/line::tests::a_merge_that_resolved_a_conflict_names_its_files": 07467ee4e67c38f6
+      "requirements/R-5/tests/line::tests::merges_name_their_item_branch_queue_entry_and_fast_path": b1276b537fc1ff7f
+      requirements/R-6: 59ac10e35d8da96f
+      "requirements/R-6/tests/line::tests::open_conflicts_come_from_the_queue_and_a_line_worktree_mid_merge": c5fef9cc1ec65cb3
+      requirements/R-7: ab654156635aa5b8
+      "requirements/R-7/tests/line::tests::a_break_names_the_merges_between_green_and_red": 2cd0b6f9f79ad4c5
+      requirements/R-8: 5a26a1b0e386245d
+      "requirements/R-8/tests/dispatch::tests::the_line_route_says_what_it_could_not_read": 15b0477227defe99
+      "requirements/R-8/tests/local_mode::build_line_json_matches_the_route": e3b26474678ac3e0
+      "requirements/R-8/tests/memo::tests::the_line_is_never_memoised": 4bd8d42efc4a85c0
+      requirements/R-9: a2ca50b9a4d16c2c
+      "requirements/R-9/tests/attention::tests::a_red_line_gate_never_reaches_attention": 3d991e338ddde67a
+      "requirements/R-9/tests/line::tests::a_red_gate_leads_the_headline_with_its_suspects": df1110d4e078c9cb
+      "requirements/R-9/tests/web::check_line_indicator_is_an_interrupt_while_a_gate_is_red": c53ad38f13e557cc
+      statement: b9b866ab1ab8ed99
+      zachman/how: 2e40a5ac299373f5
+      zachman/what: 6aa0082af33f9dbb
+      zachman/when: dd4b3d43ab5a4703
+      zachman/where: 3e8d71dbfaa6ba30
+      zachman/who: 12f43598dedae679
+      zachman/why: e982f676f76eb26c
+    origin: monitor
+  approvals:
+  - at: 2026-11-22T07:15:11.449326974Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 3f29e1744355969c
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/data-flow.md
   - design/data-model.md
   - design/components/build-coordination.md
   - design/components/monitor.md
 created_at: 2026-11-17T06:06:58.639123199Z
-updated_at: 2026-11-21T05:39:49.834503074Z
+updated_at: 2026-11-22T07:15:11.449326974Z

@@ -245,10 +245,86 @@ definition:
     - name: web::check_now_page_mounts_bound_budget_status_and_summaries
       kind: unit
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-22T07:15:07.820652471Z
+    rev: 6d7795706d3e00ac
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: f7b5b52b6f4eb8ee
+      "requirements/R-1/tests/now::tests::status_counts_match_the_flow_plan_and_task_log": 1e629ae36275ba33
+      "requirements/R-1/tests/now::tests::the_status_scope_is_the_sprint_else_the_release_else_the_open_board": ef56d3e7dc29d68d
+      requirements/R-10: bb7efd0b4090690f
+      "requirements/R-10/tests/local_mode::status_prints_the_sprint_in_agent_hours": 7c1159defec3acd6
+      requirements/R-11: 9a14d5a54c69c5c6
+      "requirements/R-11/tests/recover::tests::the_brief_leads_with_the_bound": cfc500e73cedb9a6
+      requirements/R-12: 59026914d848fc36
+      "requirements/R-12/tests/now::tests::an_unreadable_part_is_named_and_its_bound_left_out": 6469cbd2b27a6583
+      requirements/R-13: 1af90dd5c9b211d7
+      "requirements/R-13/tests/monitor_reads::the_now_read_stays_within_its_byte_budget": df71b0d5007b1f8b
+      "requirements/R-13/tests/view_daemon::the_now_read_meets_its_budget": 7266e073924ed26a
+      requirements/R-14: fff445f5d9cb4f8e
+      "requirements/R-14/tests/web::check_contrast_pairs": 0ca18defb07a2370
+      "requirements/R-14/tests/web::check_now_is_keyboard_and_screen_reader_friendly": 07402ecfb5d32436
+      "requirements/R-14/tests/web::check_ui_uses_tokens_only": 197aab187ad55d8d
+      requirements/R-15: 91b90b637c4d8065
+      "requirements/R-15/tests/manual: the person opens the now surface cold during a running wave and judges that its top line, the sprint status and the agents read clearly enough to say, without a second page, what binds the work now, where the sprint stands in agent-hours, what each agent is doing and what waits on them": 0a20d734b98e7354
+      requirements/R-16: bbc65079c54e2dc5
+      "requirements/R-16/tests/budget::tests::delegated_verdicts_and_health_alerts_never_count": 02a2adca1922565d
+      "requirements/R-16/tests/budget::tests::the_budget_counts_decisions_failing_guards_and_ending_delegations": 150acdfc7045a127
+      requirements/R-17: bc92bc6394ef2127
+      "requirements/R-17/tests/budget::tests::a_sitting_ends_after_45_minutes_without_a_verdict": 4921cbc4a14a17ec
+      "requirements/R-17/tests/budget::tests::the_cap_is_set_else_calibrated_from_sittings_else_15": 95bb2bc15b2b5e71
+      requirements/R-18: e32f41a06b625309
+      "requirements/R-18/tests/local_mode::over_the_cap_a_definition_put_up_for_approval_is_refused_naming_the_cap": 6aaedb17a10d39cd
+      "requirements/R-18/tests/write::tests::an_agents_write_that_adds_a_decision_is_refused_over_the_cap": 1425f014b39c0861
+      "requirements/R-18/tests/write::tests::the_persons_writes_and_verdicts_are_never_held_by_the_budget": 00717dd87a8ca4bb
+      requirements/R-19: f5a07bee78f553c1
+      "requirements/R-19/tests/local_mode::ready_over_the_cap_lists_verdict_free_work_first": a578e07498abebd7
+      "requirements/R-19/tests/recover::tests::the_brief_says_when_the_budget_is_full": ce5f1e603f07516d
+      requirements/R-2: a467eff592c70887
+      "requirements/R-2/tests/now::tests::left_is_zero_exactly_when_every_agent_task_is_completed": 077c515fcef247ca
+      requirements/R-20: be3b501daf204fad
+      "requirements/R-20/tests/web::check_now_budget_meter_shows_open_against_the_cap": d709654d280b62cb
+      "requirements/R-20/tests/web::check_now_page_mounts_bound_budget_status_and_summaries": 090bf8726ab29600
+      requirements/R-3: 422e97d55dff20e6
+      "requirements/R-3/tests/now::tests::status_names_the_critical_path_its_length_and_next_task": f77da4b6141f8bfd
+      requirements/R-4: db726bd6b2dc5421
+      "requirements/R-4/tests/now::tests::what_blocks_parallelism_is_grouped_by_reason": 4dfbc21518f896a9
+      requirements/R-5: b077fd9ebef81f90
+      "requirements/R-5/tests/now::tests::items_not_started_and_untasked_are_named": 3a65722c7b20edcb
+      requirements/R-6: 0b25b06f80fc5858
+      "requirements/R-6/tests/now::tests::what_waits_on_the_person_joins_attention_and_gated_tasks": 3d1286b348c31411
+      requirements/R-7: 8bc8a132b0e5beac
+      "requirements/R-7/tests/now::tests::each_bound_names_its_number_and_link": adb87292a7f106e7
+      "requirements/R-7/tests/now::tests::the_bound_is_the_first_that_binds_in_principle_order": 54bbe270ae9b30ef
+      requirements/R-8: 61745ec956963a67
+      "requirements/R-8/tests/now::tests::the_now_answer_holds_no_date_a_person_did_not_set": 0fffdb3030159c8c
+      "requirements/R-8/tests/web::check_now_shows_no_unset_date": 28e6e70863a372fc
+      requirements/R-9: 3d42ab4596d858a0
+      "requirements/R-9/tests/web::check_now_bound_leads_the_surface": adf1b0c63942e443
+      "requirements/R-9/tests/web::check_now_every_number_is_a_link": e9eacc6ce127ca5a
+      statement: 21b7474d6d7f7d30
+      zachman/how: 5960e79496d8b3bd
+      zachman/what: 360476c2da0e89df
+      zachman/when: 874c256ab0e15df8
+      zachman/where: "2048679135341e06"
+      zachman/who: 05ef6e118bb85641
+      zachman/why: d0c638c2ff976f73
+    origin: monitor
+  approvals:
+  - at: 2026-11-22T07:15:07.820652471Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 6d7795706d3e00ac
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/components/monitor.md
   - design/components/plan-forecast.md
   - design/data-flow.md
   - design/overview.md
 created_at: 2026-11-17T06:06:58.639031144Z
-updated_at: 2026-11-21T05:39:33.405823336Z
+updated_at: 2026-11-22T07:15:07.820652471Z

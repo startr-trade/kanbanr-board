@@ -188,9 +188,67 @@ definition:
     - name: machine::tests::the_probe_and_alerts_meet_their_budget
       kind: unit
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-22T07:15:12.755338199Z
+    rev: 2caf8ca432a46778
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: a3e9637a145997d8
+      "requirements/R-1/tests/machine::tests::a_slot_held_by_a_process_that_is_not_a_build_is_found": 01f8056f3286b9c3
+      "requirements/R-1/tests/machine::tests::the_probe_takes_no_slot_lock_and_removes_nothing": 8fa608ce358a3ff1
+      requirements/R-10: 82a79d0fd3cbe358
+      "requirements/R-10/tests/background::tests::an_alert_opening_or_clearing_sends_the_machine_slice": 834c0a8028207942
+      "requirements/R-10/tests/memo::tests::a_machine_change_restamps_only_the_reads_that_look_at_it": a0c5b73b4be1235d
+      requirements/R-11: d74499126a4b301a
+      "requirements/R-11/tests/local_mode::now_follow_prints_an_alert_when_it_opens_and_when_it_clears": 91c08c31c400ea09
+      requirements/R-12: aff307cf8fe17c35
+      "requirements/R-12/tests/web::check_now_alert_cards_and_quiet_when_well": 45ffcc9833aa75f2
+      "requirements/R-12/tests/web::check_now_alerts_summary_is_one_line_and_quiet_when_well": 9fe46b2d819599f3
+      requirements/R-13: 99d85eb03be4116c
+      "requirements/R-13/tests/health::tests::alerts_show_no_absolute_path_or_full_command": 9d6d3611252b52d9
+      requirements/R-14: 8835081e04e82f3c
+      "requirements/R-14/tests/machine::tests::the_probe_and_alerts_meet_their_budget": cd26497bee50ee22
+      requirements/R-2: 3ec19dde438e7429
+      "requirements/R-2/tests/health::tests::a_slot_held_with_nothing_building_raises_its_alert": 6aea3267083b9c7a
+      "requirements/R-2/tests/local_mode::build_status_flags_a_slot_held_with_nothing_building": 3cad6d06ace01224
+      requirements/R-3: 748f99bc3dfeda87
+      "requirements/R-3/tests/health::tests::memory_disk_and_load_past_their_limits_raise_alerts": eec2d3ea3bd28f2a
+      requirements/R-4: f423bdb3c3b085db
+      "requirements/R-4/tests/health::tests::a_stalled_agent_raises_an_alert_naming_its_scope": a07dc0a89cbd368d
+      requirements/R-5: f65800f8d3637f74
+      "requirements/R-5/tests/health::tests::a_board_dirty_for_longer_than_a_minute_raises_an_alert": eae8d6f63bb977d9
+      "requirements/R-5/tests/health::tests::a_pending_step_file_never_raises_board_dirty": 5b82c48831bb8434
+      requirements/R-6: ba67967a453fd34e
+      "requirements/R-6/tests/health::tests::clearing_the_condition_clears_the_alert": 2f245e9c57a93165
+      requirements/R-7: 12bf2a547e207660
+      "requirements/R-7/tests/health::tests::a_normal_build_raises_no_alert": c4a52786a8ac8cb3
+      requirements/R-8: b567e2c1f8c0fe45
+      "requirements/R-8/tests/health::tests::every_alert_names_its_cause_and_a_safe_action": 1957cf8c326a047d
+      requirements/R-9: f54337fd72043b39
+      "requirements/R-9/tests/attention::tests::open_alerts_never_reach_attention": 0f141d49289f14b0
+      "requirements/R-9/tests/recover::tests::the_brief_leads_with_open_alerts": 2317bbcc119b70a0
+      "requirements/R-9/tests/web::check_run_indicator_follows_open_alerts": d4f8a0e6e12ac7df
+      statement: 7972092738d69654
+      zachman/how: 3fda65082302f0cb
+      zachman/what: d59eda30acbf9c4a
+      zachman/when: 940b410fefa42bb2
+      zachman/where: d61ab9a939b93d8a
+      zachman/who: 706ea25ba3a5528f
+      zachman/why: 0f0d779a56aa3215
+    origin: monitor
+  approvals:
+  - at: 2026-11-22T07:15:12.755338199Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 2caf8ca432a46778
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/components/build-coordination.md
   - design/components/monitor.md
   - design/data-flow.md
 created_at: 2026-11-17T06:06:58.639151774Z
-updated_at: 2026-11-21T05:39:55.854173671Z
+updated_at: 2026-11-22T07:15:12.755338199Z

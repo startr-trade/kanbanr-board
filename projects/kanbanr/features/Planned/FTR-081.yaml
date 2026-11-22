@@ -116,9 +116,50 @@ definition:
     - name: "manual: the person opens on the kanbanr board an item of a shipped release whose check was retired in the v0.8.0 sitting, reads its requirement's evidence and its brief, and judges that the check reads as retired with who, when and why, plainly neither passed nor failed"
       kind: manual
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-22T07:15:16.572774884Z
+    rev: b4ae16d18e78f7e1
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: 287a68d1164db149
+      "requirements/R-1/tests/manual::tests::a_retired_standing_is_never_proven": 4cc4b09272a5cadf
+      "requirements/R-1/tests/manual::tests::a_tests_standing_follows_its_newest_result": 8921183fe021b99b
+      requirements/R-2: ff1228fe489b2014
+      "requirements/R-2/tests/manual::tests::an_items_standings_list_each_manual_test_in_order": dbd680eeff880906
+      "requirements/R-2/tests/monitor_reads::an_items_manual_standing_is_read_alone": 00fbf4d182cab911
+      requirements/R-3: 3960029a343e913e
+      "requirements/R-3/tests/web::check_item_page_names_who_judged_a_manual_check": ef40aaf5d6cf5f37
+      "requirements/R-3/tests/web::check_item_page_shows_a_retired_check_apart": c246bf36824981ea
+      requirements/R-4: 809f0cd841b1e187
+      "requirements/R-4/tests/export::tests::a_brief_without_retired_checks_is_unchanged": 54181896abb4ed46
+      "requirements/R-4/tests/export::tests::a_retired_check_says_so_in_the_brief": 049a809c8de2ab33
+      requirements/R-5: 4f86351af37a3bf2
+      "requirements/R-5/tests/manual::tests::retired_lists_checks_whose_newest_result_is_retired": 1ec1027b4aef890a
+      "requirements/R-5/tests/monitor_reads::retired_checks_are_listed_with_their_reason": 703792e63ea35310
+      requirements/R-6: 75d86d662f3bd5bc
+      "requirements/R-6/tests/view_daemon::manual_standings_meet_their_budget": 357f20203c97fbba
+      requirements/R-7: 9e5b70101e720b43
+      "requirements/R-7/tests/manual: the person opens on the kanbanr board an item of a shipped release whose check was retired in the v0.8.0 sitting, reads its requirement's evidence and its brief, and judges that the check reads as retired with who, when and why, plainly neither passed nor failed": ff65427c974f5171
+      statement: f791b49cfdb378fc
+      zachman/how: cb06892fa7b65fcc
+      zachman/what: 340232d668725967
+      zachman/when: 382324b75377bb02
+      zachman/where: a39c7c3a6bb9358f
+      zachman/who: d0a7273a73df0163
+      zachman/why: c31a5791841ff27f
+    origin: monitor
+  approvals:
+  - at: 2026-11-22T07:15:16.572774884Z
+    by: Venkatraman B
+    verdict: approved
+    rev: b4ae16d18e78f7e1
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/components/monitor.md
   - design/data-model.md
   - design/data-flow.md
 created_at: 2026-11-17T17:15:58.320191923Z
-updated_at: 2026-11-21T05:40:10.071799636Z
+updated_at: 2026-11-22T07:15:16.572774884Z

@@ -43,7 +43,34 @@ definition:
     - name: "walkthrough: at 390 px every project page is reachable from the menu and nothing in the top bar is clipped"
       kind: walkthrough
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-22T07:15:19.158581423Z
+    rev: 22c9c4ec841cf042
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: 96155aeb4cb75ceb
+      "requirements/R-1/tests/walkthrough::person::tests::a_page_opens_at_the_width_its_step_names": 204c6a313e378672
+      "requirements/R-1/tests/walkthrough::runbook::tests::a_step_reads_its_browser_width": 8fa5415652ecdb29
+      requirements/R-2: bdbef77ad4fc6a45
+      "requirements/R-2/tests/walkthrough: at 390 px every project page is reachable from the menu and nothing in the top bar is clipped": 065a940c2c669869
+      statement: 25aa8b9f3e2b1a10
+      zachman/how: 0d3a4ef3977d9461
+      zachman/what: dc93e847ff544314
+      zachman/when: 7bfbd805d5852bf3
+      zachman/where: 4ca4bc8763719eb1
+      zachman/who: 1268cfd3fd551864
+      zachman/why: 6deeed3b7aade49f
+    origin: monitor
+  approvals:
+  - at: 2026-11-22T07:15:19.158581423Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 22c9c4ec841cf042
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/components/walkthrough.md
 created_at: 2026-11-17T13:05:43.290234851Z
-updated_at: 2026-11-17T13:05:44.691183912Z
+updated_at: 2026-11-22T07:15:19.158581423Z

@@ -61,6 +61,9 @@ todo_lists:
     text: "T11: the last useLiveTick pages move to useQuery with urls/TAGS so no page opens a second EventSource: web/src/pages/HomePage.tsx, DocPage.tsx, DocsPage.tsx, PortfolioPage.tsx (Review, Releases, Schedule and Gantt are rebuilt or removed by FTR-038, FTR-041 and FTR-043). Then delete useLiveTick if it has no caller. Checks: check:data-cache, check:live-settle, npm run build. Coordinator follow-up from T10, 17 Nov."
     state: Completed
     changed_at: 2026-11-17T05:23:52.395375757Z
+  - key: T12
+    text: "Gate fix (v0.8.0 gate, 22 Nov): in a --workspace build ureq gets its gzip feature from kanbanr-cli, so monitor_reads' client silently decompresses and drops Content-Encoding: the gzip test fails and the three byte-budget tests measure raw sizes (real gzipped sizes are far under budget). In api/crates/kanbanr-server/tests/monitor_reads.rs only, replace the ureq get() with a raw HTTP/1.0 request over TcpStream (Host header; headers only for event streams; read to EOF otherwise; decoded() already gunzips), as origin.rs ~277 does; optionally assert a JSON reply over 1 KB is gzipped. Do not drop ureq's gzip feature. Prove with cargo nextest run --workspace -E 'binary(monitor_reads)'. Details: gate diagnosis §4-5. [sonnet] 0.75h."
+    state: NotStarted
   created_at: 2026-11-16T18:29:39.396230566Z
 definition:
   statement: A monitor that reads only what each page shows, compressed and revalidated by board revision, for the person deciding and planning on its pages, so that a page opens in under 300 ms instead of moving 8 to 12 MB
@@ -479,4 +482,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-22T03:19:28.694927131Z
+updated_at: 2026-11-22T03:36:29.400450169Z

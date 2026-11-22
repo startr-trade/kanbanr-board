@@ -45,6 +45,9 @@ todo_lists:
     text: "T7 Docs, ADR, changelog — `docs/guide/architecture/overview.md`: the write path gets a short paragraph. Under the lock, a write recovers a dead one, journals itself and commits, or undoes itself and says so; reads take no git lock; the code repository is outside the journal. The environment reference gets `KANBANR_LOCK_WAIT_SECS` and `KANBANR_COMMIT_WAIT_MS`. `CHANGELOG.md` (HOT), under Unreleased, Fixed: \"A board write whose commit could not be made (another program held git's index) was reported as done and left its files uncommitted, so later agent writes were refused; a write now waits for git, and if it still cannot commit it changes nothing and says so. A write that dies part-way is put back by the next one. kanbanr's reads no longer lock git's index. A text checked for a docs-folded sign-off stays checked when its item records a task or a test, and lapses only when the text changes (DEF-102).\" Run `tools/docs/sync.sh` and commit `docs/guide/project/changelog.md` with it (L-38). Board docs, at docs-folded (by the coordinator, through the CLI): `design/data-flow.md` (the write recipe's steps and the journal), and ADR-0033 written as proposed (Q4). Depends on T4, T6. [haiku] 1 agent-hour."
     state: Completed
     changed_at: 2026-11-17T12:43:38.148505932Z
+  - key: T8
+    text: "Gate fix (v0.8.0 gate, 22 Nov): a refused scoped write rewrites .kanbanr.lock (with_lock_for writes the holder and never clears it), so local_mode::scoped_agent_records_task_and_test_but_cannot_move fails. In api/crates/kanbanr-core/src/write.rs, clear the holder (file.set_len(0)) before unlocking, so the holder is recorded only while a write holds the lock (R-4). Prove with that test, the other snapshot() tests and write::tests. Leave the 'let mut file = std::fs::OpenOptions::new()' line's text unchanged (the atomic_writes exception list names it). Details: gate diagnosis §2. [sonnet] 0.5h."
+    state: NotStarted
   created_at: 2026-11-17T10:20:15.131681329Z
 definition:
   statement: Board writes that are committed exactly once or undone, and text checks that cover the text they checked, for the person and the agents writing one board through several kanbanr processes at once, so that a write reported as done is in the history under its own message, a write that could not be kept changes nothing and says so, no later write is refused for another's leftovers, and a prepared check is not lost to an unrelated write
@@ -347,4 +350,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T23:19:40.449979573Z
-updated_at: 2026-11-17T14:15:37.440248779Z
+updated_at: 2026-11-22T03:36:27.467280896Z

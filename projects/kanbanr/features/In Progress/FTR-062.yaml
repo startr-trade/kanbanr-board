@@ -203,7 +203,8 @@ definition:
       checked_rev: 84175c0
     - name: mergequeue::tests::the_failed_checks_are_read_from_a_check_runs_summary
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 981eec4faea4
     - name: local_mode::a_build_scoped_agent_may_not_run_the_merge_queue
       kind: integration
       state: planned
@@ -475,4 +476,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.775171094Z
-updated_at: 2026-11-22T03:37:22.176680266Z
+updated_at: 2026-11-22T04:01:50.871497562Z

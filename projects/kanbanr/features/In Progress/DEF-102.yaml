@@ -47,7 +47,8 @@ todo_lists:
     changed_at: 2026-11-17T12:43:38.148505932Z
   - key: T8
     text: "Gate fix (v0.8.0 gate, 22 Nov): a refused scoped write rewrites .kanbanr.lock (with_lock_for writes the holder and never clears it), so local_mode::scoped_agent_records_task_and_test_but_cannot_move fails. In api/crates/kanbanr-core/src/write.rs, clear the holder (file.set_len(0)) before unlocking, so the holder is recorded only while a write holds the lock (R-4). Prove with that test, the other snapshot() tests and write::tests. Leave the 'let mut file = std::fs::OpenOptions::new()' line's text unchanged (the atomic_writes exception list names it). Details: gate diagnosis §2. [sonnet] 0.5h."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-22T03:37:22.805497614Z
     writes:
     - api/crates/kanbanr-core/src/write.rs
     estimate_h: 0.5
@@ -353,4 +354,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T23:19:40.449979573Z
-updated_at: 2026-11-22T03:36:27.786862218Z
+updated_at: 2026-11-22T03:37:22.805497614Z

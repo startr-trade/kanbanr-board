@@ -1,0 +1,33 @@
+at: 2026-11-22T03:19:28.69524846Z
+rev: 981eec4faea4
+tests:
+- code: DEF-081
+  requirement: R-3
+  test: monitor_reads::json_reads_are_gzipped_when_asked_and_the_event_stream_is_not
+  passed: false
+  ms: 1034
+- code: DEF-081
+  requirement: R-10
+  test: monitor_reads::reads_on_a_board_this_size_stay_within_the_byte_budget
+  passed: false
+  ms: 82207
+- code: FTR-076
+  requirement: R-11
+  test: monitor_reads::the_charter_page_reads_stay_within_their_byte_budget
+  passed: false
+  ms: 93460
+- code: FTR-078
+  requirement: R-18
+  test: monitor_reads::the_board_page_reads_stay_within_their_byte_budget
+  passed: false
+  ms: 85632
+- code: DEF-025
+  requirement: R-4
+  test: atomic_writes::no_other_write_path_remains
+  passed: false
+  ms: 392
+- code: DEF-025
+  requirement: R-4
+  test: atomic_writes::every_listed_exception_still_exists
+  passed: false
+  ms: 386

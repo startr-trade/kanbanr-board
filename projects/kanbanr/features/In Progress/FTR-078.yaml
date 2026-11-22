@@ -269,8 +269,8 @@ definition:
     tests:
     - name: monitor_reads::the_board_page_reads_stay_within_their_byte_budget
       kind: integration
-      state: green
-      checked_rev: 4add8d4
+      state: red
+      checked_rev: 981eec4faea4
     - name: view_daemon::the_board_reads_meet_their_budget
       kind: integration
       state: green
@@ -631,4 +631,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-17T17:23:31.918985296Z
+updated_at: 2026-11-22T03:19:28.695106902Z

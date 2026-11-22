@@ -55,7 +55,8 @@ todo_lists:
     changed_at: 2026-11-21T10:30:37.096336631Z
   - key: T10
     text: "Gate fix (v0.8.0 gate, 22 Nov): local_mode::cli_git_guardrails_in_a_scratch_repo runs its message checks on main before setup's own commit, which R-5 now refuses by design. In api/crates/kanbanr-cli/tests/local_mode.rs, right after init, stage .kanbanr, CLAUDE.md and .gitignore and commit them with '[no-ref] initial setup', as the tests near lines 2704, 2847 and 3043 do. Details: coordinator's gate diagnosis §1. [sonnet] 0.25h."
-    state: NotStarted
+    state: InProgress
+    changed_at: 2026-11-22T03:37:21.541055768Z
     writes:
     - api/crates/kanbanr-cli/tests/local_mode.rs
     estimate_h: 0.25
@@ -296,4 +297,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:27:47.964505745Z
-updated_at: 2026-11-22T03:36:26.849885046Z
+updated_at: 2026-11-22T03:37:21.541055768Z

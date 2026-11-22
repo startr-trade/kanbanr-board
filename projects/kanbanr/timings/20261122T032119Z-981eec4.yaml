@@ -1,0 +1,13 @@
+at: 2026-11-22T03:21:19.514743863Z
+rev: 981eec4faea4
+tests:
+- code: FTR-076
+  requirement: R-11
+  test: monitor_reads::the_charter_page_reads_stay_within_their_byte_budget
+  passed: false
+  ms: 93460
+- code: FTR-078
+  requirement: R-18
+  test: monitor_reads::the_board_page_reads_stay_within_their_byte_budget
+  passed: false
+  ms: 85632

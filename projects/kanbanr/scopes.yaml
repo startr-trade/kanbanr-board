@@ -7268,3 +7268,18 @@
   revoked_at: 2026-11-21T08:31:45.953614046Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-413
+  role: build
+  item: FTR-059
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/FTR-059-kanbanr-keeps-its-guarantees-when-other
+  base: d428e50e2a7c693ae3da404c0a93ec44769cb7b6
+  issued_by: Venkatraman B
+  issued_at: 2026-11-22T03:36:49.676946144Z
+  expires_at: 2026-11-23T03:36:49.676946144Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/ftr-059
+  claimed_at: 2026-11-22T03:36:49.676946144Z

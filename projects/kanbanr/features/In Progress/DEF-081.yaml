@@ -120,7 +120,7 @@ definition:
     - name: monitor_reads::json_reads_are_gzipped_when_asked_and_the_event_stream_is_not
       kind: integration
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: f833128d
   - id: R-4
     kind: functional
     text: WHEN a read is repeated with the ETag it was given and nothing it depends on has changed, THE SYSTEM SHALL answer 304 Not Modified with no body
@@ -486,4 +486,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-22T03:57:36.38544305Z
+updated_at: 2026-11-22T03:57:50.54210389Z

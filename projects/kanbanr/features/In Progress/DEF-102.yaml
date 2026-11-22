@@ -81,7 +81,7 @@ definition:
     - name: write::tests::a_write_whose_commit_meets_a_locked_index_waits_and_commits
       kind: unit
       state: green
-      checked_rev: 596a770793efa573a22ca6a23e3e0fb97a2ca4ef
+      checked_rev: 981eec4faea4
   - id: R-2
     kind: functional
     text: IF a board write's commit cannot be made, THEN THE SYSTEM SHALL put every file the write changed back as the last commit has it, report that nothing was changed and why, and exit non-zero
@@ -97,7 +97,7 @@ definition:
     - name: write::tests::a_write_whose_commit_cannot_be_made_leaves_the_board_as_it_was
       kind: unit
       state: green
-      checked_rev: 596a770793efa573a22ca6a23e3e0fb97a2ca4ef
+      checked_rev: 981eec4faea4
     - name: write::tests::a_dispatch_that_fails_halfway_leaves_the_board_as_it_was
       kind: unit
       state: green
@@ -119,8 +119,8 @@ definition:
     tests:
     - name: write::tests::a_write_waits_for_the_lock_at_most_its_bound_and_names_the_holder
       kind: unit
-      state: green
-      checked_rev: 596a770793efa573a22ca6a23e3e0fb97a2ca4ef
+      state: red
+      checked_rev: 981eec4faea4
   - id: R-5
     kind: functional
     text: IF a board write stops at any step before its commit (killed, crashed or power lost), THEN THE SYSTEM SHALL, at the next write, put that write's changes back as the last commit has them and say which write and files it put back; and IF it stopped after its commit, THEN THE SYSTEM SHALL keep that commit as the write's only record
@@ -354,4 +354,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T23:19:40.449979573Z
-updated_at: 2026-11-22T03:37:22.805497614Z
+updated_at: 2026-11-22T03:52:22.969288215Z

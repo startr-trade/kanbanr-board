@@ -65,7 +65,8 @@ todo_lists:
     estimate_h: 1.0
   - key: T11
     text: "Gate fix (v0.8.0 gate 2, 22 Nov): the e2e remote's busybox comes from mirror.gcr.io at the same digest, so Trivy's KSV-0125 (untrusted registry) no longer fires on deploy/tests/e2e/remote.yaml."
-    state: NotStarted
+    state: Completed
+    changed_at: 2026-11-22T07:34:27.282990764Z
     writes:
     - deploy/tests/e2e/remote.yaml
     estimate_h: 0.25
@@ -465,4 +466,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-22T07:34:25.728130905Z
+updated_at: 2026-11-22T07:34:27.283909504Z

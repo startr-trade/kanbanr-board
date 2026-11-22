@@ -42,6 +42,7 @@ definition:
     - name: tests::a_path_segment_encodes_its_slashes
       kind: unit
       state: green
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL continue to pass slashes through unescaped in query values and document paths, where they are part of the value.
@@ -49,6 +50,7 @@ definition:
     - name: tests::a_path_segment_encodes_its_slashes
       kind: unit
       state: green
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   approval:
     by: Venkatraman B
     at: 2026-09-28T12:39:11.411634344Z
@@ -73,4 +75,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-28T12:19:13.008712649Z
-updated_at: 2026-09-28T16:02:06.102091907Z
+updated_at: 2026-11-22T07:30:04.857880904Z

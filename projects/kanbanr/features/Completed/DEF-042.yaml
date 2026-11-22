@@ -54,15 +54,15 @@ definition:
     - name: local_mode::setup_with_sprints_and_releases_on_leaves_the_git_model_on
       kind: integration
       state: green
-      checked_rev: f7f228af8e5e1c18a881b51565416031e7a04701
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
     - name: config::tests::the_first_cadence_choice_turns_the_git_model_on
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
     - name: dispatch::tests::applying_a_process_keeps_the_git_model_on
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL give every path of each built-in process with releases a stage that integrates, so a chore merges into the line before the release is cut
@@ -70,7 +70,7 @@ definition:
     - name: config::tests::every_built_in_path_reaches_the_integrate_stage
       kind: unit
       state: green
-      checked_rev: 91c02d9924fe70ecddbaf4d5f6b6afc672187322
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   approval:
     by: Venkatraman B
     at: 2026-11-13T04:40:58.084151184Z
@@ -105,4 +105,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-12T10:24:24.743899054Z
-updated_at: 2026-11-17T07:44:47.983825387Z
+updated_at: 2026-11-22T07:30:04.845290109Z

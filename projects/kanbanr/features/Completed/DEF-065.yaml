@@ -57,11 +57,11 @@ definition:
     - name: claude::tests::the_docs_guard_judges_a_worktree_path_by_its_own_root
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
     - name: docs_guard_worktree::a_linked_worktree_is_judged_by_its_own_root
       kind: integration
       state: green
-      checked_rev: 7f86e9e
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
     violates: FEAT-065/R-4
   - id: R-2
     kind: functional
@@ -70,7 +70,7 @@ definition:
     - name: docs_guard_worktree::a_linked_worktree_is_judged_by_its_own_root
       kind: integration
       state: green
-      checked_rev: 7f86e9e
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
     violates: FEAT-065/R-3
   - id: R-3
     kind: functional
@@ -79,11 +79,11 @@ definition:
     - name: claude::tests::the_docs_guard_judges_a_worktree_path_by_its_own_root
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
     - name: docs_guard_worktree::a_linked_worktree_is_judged_by_its_own_root
       kind: integration
       state: green
-      checked_rev: 7f86e9e
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
     violates: FEAT-111/R-2
   - id: R-4
     kind: functional
@@ -92,7 +92,7 @@ definition:
     - name: local_mode::the_git_guard_leaves_a_scratch_repository_under_temp_alone
       kind: integration
       state: green
-      checked_rev: af582ff
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   approval:
     by: Venkatraman B
     at: 2026-11-16T02:26:31.605200065Z
@@ -219,4 +219,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-15T08:34:15.380583262Z
-updated_at: 2026-11-16T20:47:25.13270733Z
+updated_at: 2026-11-22T07:30:04.851029616Z

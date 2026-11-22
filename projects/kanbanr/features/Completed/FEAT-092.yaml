@@ -51,6 +51,7 @@ definition:
     - name: readme::the_readme_example_is_true
       kind: unit
       state: green
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   - id: R-2
     kind: functional
     text: WHEN crates are published, THE SYSTEM SHALL publish only the standalone library, because a published CLI cannot carry the built web assets.
@@ -90,4 +91,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-28T17:43:35.779738005Z
-updated_at: 2026-09-28T17:46:07.84526557Z
+updated_at: 2026-11-22T07:30:04.858433445Z

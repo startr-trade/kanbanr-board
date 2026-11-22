@@ -127,7 +127,8 @@ definition:
     tests:
     - name: watcher::tests::a_changed_path_maps_to_its_slice_tags
       kind: unit
-      state: planned
+      state: green
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
     - name: watcher::tests::a_pending_step_bumps_only_the_live_generation
       kind: unit
       state: planned
@@ -314,4 +315,4 @@ definition:
   - design/data-model.md
   - design/data-flow.md
 created_at: 2026-11-17T06:06:58.638982808Z
-updated_at: 2026-11-22T07:15:06.596132972Z
+updated_at: 2026-11-22T07:30:04.758857751Z

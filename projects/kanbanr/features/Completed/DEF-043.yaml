@@ -75,19 +75,19 @@ definition:
     - name: releases::tests::a_test_checked_after_push_does_not_hold_main_but_holds_the_cut
       kind: unit
       state: green
-      checked_rev: 3280c54d5582668945380251982db345f54df258
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
     - name: releasegates::tests::a_checked_at_value_names_its_stage
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
     - name: readiness::tests::a_test_checked_later_does_not_hold_the_items_gate
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
     - name: store::tests::a_checked_at_value_must_name_a_release_stage
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   - id: R-2
     kind: functional
     text: WHEN Claude moves an item with an override, THE SYSTEM SHALL list the override on the Review page for the person to ratify, and SHALL not ship the item until it is ratified
@@ -95,11 +95,11 @@ definition:
     - name: readiness::tests::an_override_from_claude_waits_for_ratification_and_holds_the_cut
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
     - name: local_mode::an_override_inside_a_claude_session_records_its_origin
       kind: integration
       state: green
-      checked_rev: ad868c6b819e9cb3452a8d61fd64507d5ec82db8
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   - id: R-3
     kind: functional
     text: IF a release would ship an item with a test not yet run, THEN THE SYSTEM SHALL refuse the cut unless the person accepts it, and SHALL name the untested requirements in the release notes
@@ -107,7 +107,7 @@ definition:
     - name: releases::tests::the_cut_is_refused_for_an_item_with_an_unrun_test_unless_the_person_accepts_it
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   approval:
     by: Venkatraman B
     at: 2026-11-13T04:41:01.475270045Z
@@ -142,4 +142,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-12T10:24:25.53162963Z
-updated_at: 2026-11-17T09:54:42.706323703Z
+updated_at: 2026-11-22T07:30:04.845580095Z

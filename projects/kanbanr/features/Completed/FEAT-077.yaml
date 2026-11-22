@@ -51,6 +51,7 @@ definition:
     - name: tests::a_verdict_with_no_named_approver_is_refused
       kind: unit
       state: green
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   - id: R-2
     kind: functional
     text: WHEN an approval is given or withdrawn, THE SYSTEM SHALL emit an event for it, so that work whose mandate changed can be noticed without reading the item.
@@ -58,7 +59,7 @@ definition:
     - name: eventing::tests::a_withdrawn_approval_is_an_event
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   - id: R-3
     kind: functional
     text: WHERE the monitor offers to record a verdict, THE SYSTEM SHALL attribute it to the board's commit identity, and WHERE no identity is configured SHALL withhold the action and say how to set one.
@@ -97,4 +98,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-28T12:06:50.947612246Z
-updated_at: 2026-11-08T06:01:10.548948324Z
+updated_at: 2026-11-22T07:30:04.857786504Z

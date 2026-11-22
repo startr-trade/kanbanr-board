@@ -68,12 +68,12 @@ definition:
     tests:
     - name: models::tests::a_change_to_tests_only_is_told_apart
       kind: unit
-      state: red
-      checked_rev: 981eec4faea4
+      state: green
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
     - name: store::tests::approving_a_tests_only_change_records_its_scope
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL continue to refuse a definition write that gives an item a second manual test or a manual test a run could observe, so that no edit of the pass reintroduces one
@@ -81,11 +81,11 @@ definition:
     - name: judgement::tests::a_second_manual_test_is_refused
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
     - name: judgement::tests::observable_wording_is_refused_with_the_kind_to_use
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   approval:
     by: Venkatraman B
     at: 2026-11-16T19:21:31.104788798Z
@@ -207,4 +207,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:29:00.610181207Z
-updated_at: 2026-11-21T10:29:58.47711365Z
+updated_at: 2026-11-22T07:30:04.837067525Z

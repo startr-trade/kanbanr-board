@@ -44,7 +44,7 @@ definition:
     - name: readiness::tests::next_stage_names_signoffs_and_open_tasks
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL show on a board card, in plain words styled apart from a status, what its next stage still needs, and SHALL NOT show it as ready while tasks or sign-offs are outstanding.
@@ -87,4 +87,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-20T13:17:29.325185724Z
-updated_at: 2026-11-17T08:45:56.766090914Z
+updated_at: 2026-11-22T07:30:04.862254518Z

@@ -42,7 +42,7 @@ definition:
     - name: retro::tests::a_waves_lessons_are_part_of_its_retrospective
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
     - name: cli_retro_reports_facts_and_writes_a_document
       kind: e2e
       state: green
@@ -54,7 +54,7 @@ definition:
     - name: retro::tests::a_waves_lessons_are_part_of_its_retrospective
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   - id: R-3
     kind: functional
     text: WHERE a lesson has since retired, THE SYSTEM SHALL still list it in the retrospective of the wave that produced it, marked as retired.
@@ -62,7 +62,7 @@ definition:
     - name: retro::tests::a_waves_lessons_are_part_of_its_retrospective
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   approval:
     by: reviewed in the monitor
     at: 2026-09-28T06:02:53.448754067Z
@@ -76,4 +76,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-25T18:40:41.098914606Z
-updated_at: 2026-11-17T05:24:16.215013991Z
+updated_at: 2026-11-22T07:30:04.857208387Z

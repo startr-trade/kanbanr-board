@@ -51,11 +51,11 @@ definition:
     - name: coderepo::tests::changed_since_fork_reads_a_merged_branch_from_its_fork_point
       kind: unit
       state: green
-      checked_rev: 511a1e46e6c656a5df696acbd212f553471ca10a
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
     - name: docsbuilt::tests::a_branch_merged_into_its_release_still_reads_its_changed_docs_as_built
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
     violates: DEF-033/R-2
   - id: R-2
     kind: functional
@@ -63,12 +63,12 @@ definition:
     tests:
     - name: docsbuilt::tests::a_merged_branch_that_changed_nothing_still_reads_as_not_built
       kind: unit
-      state: red
-      checked_rev: 981eec4faea4
+      state: green
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
     - name: coderepo::tests::changed_files_lists_what_a_branch_changed_since_the_merge_base
       kind: unit
       state: green
-      checked_rev: 511a1e46e6c656a5df696acbd212f553471ca10a
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   approval:
     by: Claude
     at: 2026-11-16T18:33:24.826659028Z
@@ -135,4 +135,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T13:09:24.98666713Z
-updated_at: 2026-11-17T10:34:18.336308534Z
+updated_at: 2026-11-22T07:30:04.76770333Z

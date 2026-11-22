@@ -71,7 +71,7 @@ definition:
     - name: doctor::tests::broken_board_references_reported
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL include links between docs, items and ADRs as edges in trace and why.
@@ -79,7 +79,7 @@ definition:
     - name: trace::tests::doc_links_are_trace_edges
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   - id: R-4
     kind: functional
     text: THE SYSTEM SHALL state in the skill that every reference in a design artifact is a live link, and how to write each kind.
@@ -110,4 +110,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-16T14:00:04.95169448Z
-updated_at: 2026-11-17T06:11:29.23815055Z
+updated_at: 2026-11-22T07:30:04.859312424Z

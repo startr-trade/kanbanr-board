@@ -45,7 +45,7 @@ definition:
     - name: hooks::tests::install_registers_session_summary
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   - id: R-2
     kind: functional
     text: WHEN kanbanr hooks uninstall runs, THE SYSTEM SHALL remove the session-summary entries and leave other hooks alone.
@@ -53,7 +53,7 @@ definition:
     - name: hooks::tests::uninstall_removes_session_summary
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL keep the session-summary scripts under version control, and ignore only the machine-local parts of .claude/.
@@ -82,4 +82,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-28T19:14:40.501220304Z
-updated_at: 2026-11-16T20:54:06.808174632Z
+updated_at: 2026-11-22T07:30:04.85860537Z

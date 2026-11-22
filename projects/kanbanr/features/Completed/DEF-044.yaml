@@ -58,11 +58,11 @@ definition:
     - name: releases::tests::candidate_fills_the_changelog_section
       kind: unit
       state: green
-      checked_rev: b086fd2f5ed2e47e69c1d1500af9f378a6370df9
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
     - name: releaseprep::tests::a_changelog_section_is_found_filled_and_bounded
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   - id: R-2
     kind: functional
     text: IF there is nothing to put in the section, THEN THE SYSTEM SHALL say so and SHALL not write an empty section
@@ -70,7 +70,7 @@ definition:
     - name: releases::tests::candidate_reports_an_empty_changelog_section
       kind: unit
       state: green
-      checked_rev: b086fd2f5ed2e47e69c1d1500af9f378a6370df9
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   - id: R-3
     kind: functional
     text: WHEN the notes of a release under test are edited, THE SYSTEM SHALL let the changelog section be updated in the same change, with no fix item
@@ -78,7 +78,7 @@ definition:
     - name: local_mode::release_notes_and_the_changelog_section_are_updated_together
       kind: integration
       state: green
-      checked_rev: 6478f231e1b302359d6f6e868347240370b12a57
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   approval:
     by: Venkatraman B
     at: 2026-11-13T04:41:03.942986513Z
@@ -113,4 +113,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-12T10:24:26.28950015Z
-updated_at: 2026-11-17T05:11:11.865665375Z
+updated_at: 2026-11-22T07:30:04.845694861Z

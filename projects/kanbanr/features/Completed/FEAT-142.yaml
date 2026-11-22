@@ -65,7 +65,7 @@ definition:
     - name: backend::tests::a_failed_push_is_reported_and_stays_pending
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   - id: R-3
     kind: functional
     text: WHILE a board's push policy is debounce with threshold N, WHEN a commit leaves the board N or more commits ahead of its remote, THE SYSTEM SHALL push.
@@ -73,7 +73,7 @@ definition:
     - name: backend::tests::a_debounced_board_pushes_across_separate_commands
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   - id: R-4
     kind: functional
     text: WHEN a board has a push policy in its git config, THE SYSTEM SHALL apply it unless KANBANR_PUSH overrides it.
@@ -81,6 +81,7 @@ definition:
     - name: backend::tests::the_board_setting_applies_and_the_environment_overrides_it
       kind: unit
       state: green
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   - id: R-5
     kind: functional
     text: IF a board with a remote is more commits ahead of it than its push threshold, THEN THE SYSTEM SHALL warn in doctor.
@@ -88,7 +89,7 @@ definition:
     - name: doctor::tests::a_board_far_ahead_of_its_remote_is_reported
       kind: unit
       state: green
-      checked_rev: 1138833941f4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   approval:
     by: Venkatraman B
     at: 2026-10-01T11:05:41.368545794Z
@@ -113,4 +114,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-01T11:03:15.955235643Z
-updated_at: 2026-11-13T06:00:10.075358685Z
+updated_at: 2026-11-22T07:30:04.859113672Z

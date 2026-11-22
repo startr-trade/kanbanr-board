@@ -66,7 +66,7 @@ definition:
     - name: manual::tests::holding_releases_are_those_in_flight_else_the_next_planned
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
     - name: web::check_manual_checks_put_the_release_being_shipped_first
       kind: unit
       state: green
@@ -78,7 +78,7 @@ definition:
     - name: releases::tests::the_tests_a_promotion_waits_for_are_the_same_for_the_plan_and_the_manual_list
       kind: unit
       state: green
-      checked_rev: 7eef7ff
+      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
     - name: web::check_manual_checks_mark_a_check_that_blocks_promote
       kind: unit
       state: green
@@ -197,4 +197,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T14:27:30.68463813Z
-updated_at: 2026-11-21T10:30:35.758544286Z
+updated_at: 2026-11-22T07:30:04.820100522Z

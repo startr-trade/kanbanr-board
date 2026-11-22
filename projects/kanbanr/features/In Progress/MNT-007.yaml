@@ -66,6 +66,10 @@ todo_lists:
     text: "Gate fix (v0.8.0 gate 2, 22 Nov): heavy() passes --expand-environment=no to systemd-run (254+), which otherwise expanded a step's own shell variables (release.yml's ${tag#v}) to empty; test_a_heavy_step_reaches_bash_with_its_shell_variables_unexpanded, seen failing without the switch."
     state: Completed
     changed_at: 2026-11-22T07:33:46.850748645Z
+    writes:
+    - scripts/ci_local.py
+    - scripts/tests/test_ci_local.py
+    estimate_h: 0.5
   created_at: 2026-11-14T19:40:32.570480795Z
 definition:
   statement: A pipeline that follows the shared Rust CI practices — the same checks locally as in CI, test tiers, cache, timeout and build-environment settings, one pinned toolchain, Windows-safe paths — for the maintainer, so that a push is judged in less runner time and disk, a hung test fails within the hour, and a unix-only API or a verbatim Windows path is caught before it costs a run on the hosted runners
@@ -279,4 +283,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-22T07:33:46.851811239Z
+updated_at: 2026-11-22T07:33:53.577201829Z

@@ -63,8 +63,8 @@ todo_lists:
     changed_at: 2026-11-17T05:23:52.395375757Z
   - key: T12
     text: "Gate fix (v0.8.0 gate, 22 Nov): in a --workspace build ureq gets its gzip feature from kanbanr-cli, so monitor_reads' client silently decompresses and drops Content-Encoding: the gzip test fails and the three byte-budget tests measure raw sizes (real gzipped sizes are far under budget). In api/crates/kanbanr-server/tests/monitor_reads.rs only, replace the ureq get() with a raw HTTP/1.0 request over TcpStream (Host header; headers only for event streams; read to EOF otherwise; decoded() already gunzips), as origin.rs ~277 does; optionally assert a JSON reply over 1 KB is gzipped. Do not drop ureq's gzip feature. Prove with cargo nextest run --workspace -E 'binary(monitor_reads)'. Details: gate diagnosis §4-5. [sonnet] 0.75h."
-    state: InProgress
-    changed_at: 2026-11-22T03:37:20.907711422Z
+    state: Completed
+    changed_at: 2026-11-22T03:57:36.38544305Z
     writes:
     - api/crates/kanbanr-server/tests/monitor_reads.rs
     estimate_h: 0.75
@@ -486,4 +486,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-22T03:41:13.484102783Z
+updated_at: 2026-11-22T03:57:36.38544305Z

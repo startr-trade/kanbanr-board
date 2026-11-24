@@ -1,0 +1,35 @@
+id: 20261124T202013Z-text-check
+kind: text-check
+subject:
+  item: FTR-004
+  target: doc:design/data-model.md
+fields:
+  outcome: confirmed
+  why: The sections "A sign-off records where the item stood" (position, docs_read) and "Where an item, a sprint and a release stood" (merge_commit, closed_commit) match what FTR-004 built
+  covers:
+    text_changed_at: 2026-11-24T12:03:47+05:30
+    text_hash: 34213e837a8e332d
+    commits:
+    - b796d845a6eec433e6569990bf98479cb9956cef
+    - 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+    edits:
+    - a6cdd365b560d9af71631d692f7bf34a6dc52854
+    - e3738bb02bdad92d3f472d02074ed29baf045222
+    - 40d0c3f9e935a09d24a9fe7d764f235c90bc8b0e
+    - 0a9bbbed3662c4aaed7cd2d08fced303a8a28e13
+    - d4b4c1269d96c72c1671725693f1243e37bfb2c0
+    - cc35d156f9d248f8a0ecb7315ad8499188942d3c
+    - 5ab9f6226d75be4dda4798ac561520de5963dc13
+    - c7e23de2d5dfaf824e550f514adaebf0c22ae010
+    - 023153bf2c2ff6aea122a179dd78472390c4725c
+    - f52db2e1323909d403379ede57776ba4d9d43011
+    - cbb03923b40127ceef1cb4fbc16868797c339085
+sources:
+- label: Data model
+  url: doc:design/data-model.md
+- label: FTR-004 change
+  url: commit:3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+by: Claude
+origin: conversation
+at: 2026-11-24T20:20:13.81211083Z
+rev: 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52

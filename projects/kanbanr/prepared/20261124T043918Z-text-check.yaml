@@ -1,0 +1,25 @@
+id: 20261124T043918Z-text-check
+kind: text-check
+subject:
+  item: MNT-001
+  target: item:FTR-013
+fields:
+  outcome: confirmed
+  why: FTR-013 names --no-color and dispatch.rs/main.rs for the drift command and routes (T9); MNT-001 adds an unrelated reconcile route and rewrites run_tests, leaving drift's command, routes and git log flags as FTR-013 designs.
+  covers:
+    text_changed_at: 2026-11-09T18:49:09+05:30
+    text_hash: 918b1c617aa8cb89
+    commits:
+    - 760a913168e33d91b76abbe756a7a1fbf19ead3b
+    - 27a019d429c65548edf265e9738f75176cef7d93
+    - b394d6556217779e71b86f25ace890023b943d17
+    edits: []
+sources:
+- label: A drift report command
+  url: item:FTR-013
+- label: MNT-001 change
+  url: commit:b394d6556217779e71b86f25ace890023b943d17
+by: Claude
+origin: conversation
+at: 2026-11-24T04:39:18.683472396Z
+rev: b394d6556217779e71b86f25ace890023b943d17

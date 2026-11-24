@@ -1,0 +1,13 @@
+at: 2026-11-24T20:34:17.925344152Z
+rev: 15a967c07e19
+tests:
+- code: FTR-041
+  requirement: R-7
+  test: view_daemon::the_releases_summary_and_a_tab_slice_meet_their_budgets
+  passed: true
+  ms: 64492
+- code: FTR-043
+  requirement: R-9
+  test: view_daemon::the_plan_summary_and_a_tab_slice_meet_their_budgets
+  passed: true
+  ms: 136252

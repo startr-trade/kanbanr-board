@@ -1,0 +1,28 @@
+id: 20261124T035459Z-text-check
+kind: text-check
+subject:
+  item: FTR-059
+  target: item:DEF-080
+fields:
+  outcome: confirmed
+  why: DEF-080 plans git.rs HistoryError/open_history/warn_once and decisions show output; FTR-059 (fea0125) only adds a test of the board .gitignore append rule in git.rs and (cd02674) reworks guard word-reading in main.rs, touching none of what DEF-080 specifies.
+  covers:
+    text_changed_at: 2026-11-17T19:28:39+05:30
+    text_hash: 40343a73a5a1ce17
+    commits:
+    - cd02674c326b80274035462b3a92c1a54ae53265
+    - fa8b2552f0d01ce01d6f934ceb32cc02e6f03e8e
+    - ff37b1c2d3f82f15d8b49283b53aed949f944bed
+    - fea0125b7a1106507ccadeeb6464699b28b37e19
+    - 7c8ae22403eebc399ce4268cae3c7683c415f3ba
+    edits:
+    - 952802daea05ae7b89edf3f012598f7d5f970000
+sources:
+- label: git history reads return nothing when libgit2 cannot open a repository, so delegation checks read as not granted
+  url: item:DEF-080
+- label: FTR-059 change
+  url: commit:7c8ae22403eebc399ce4268cae3c7683c415f3ba
+by: Claude
+origin: conversation
+at: 2026-11-24T03:54:59.324116285Z
+rev: 7c8ae22403eebc399ce4268cae3c7683c415f3ba

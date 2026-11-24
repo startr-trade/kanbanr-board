@@ -1,0 +1,26 @@
+id: 20261124T043108Z-text-check
+kind: text-check
+subject:
+  item: FTR-048
+  target: item:DEF-082
+fields:
+  outcome: confirmed
+  why: DEF-082 plans the contrast tokens (--accent-strong, --panel, --text), 14 px type and focus rings in styles.css and names HomePage/CharterPage changes; FTR-048 added attention.rs, overview.rs and items.rs with GET attention, overview and items routes, the Overview and Items pages, the Needs-you badge and drawer, moved the Board to /p/<project>/board under a new Overview at the project root, warmed two more routes, and gave Timeline one mark per day. FTR-048's new styles.css rules use those tokens, and HomePage/CharterPage gained only a redirect and an id.
+  covers:
+    text_changed_at: 2026-11-17T05:07:54+05:30
+    text_hash: bf320ad90125d54b
+    commits:
+    - 36b3326431e5dc4c35caa36d89817d06281aca48
+    - 972be08d39df7ca2199c3fd2de02a79869b143d4
+    - 2c17f56227dadc9514f7ae4082d64b615b51f6d5
+    - c1ff3c936e947adfeaeb535042490b53cb061d97
+    edits: []
+sources:
+- label: The monitor fails contrast, uses 11-12 px text, hides keyboard focus and lacks headings
+  url: item:DEF-082
+- label: FTR-048 change
+  url: commit:c1ff3c936e947adfeaeb535042490b53cb061d97
+by: Claude
+origin: conversation
+at: 2026-11-24T04:31:08.983945661Z
+rev: c1ff3c936e947adfeaeb535042490b53cb061d97

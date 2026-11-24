@@ -1,0 +1,23 @@
+id: 20261124T042025Z-text-check
+kind: text-check
+subject:
+  item: FTR-030
+  target: item:MNT-007
+fields:
+  outcome: confirmed
+  why: "MNT-007 requires every run: step of every workflow, deps.yml included, to be classified in scripts/ci_local.py and the heavy steps to run under the lock; FTR-030's 29e6e47 classifies the new deploy.yml steps the same way and runs its e2e under the machine's build lock."
+  covers:
+    text_changed_at: 2026-11-17T03:22:28+05:30
+    text_hash: 4c9f559653d50e01
+    commits:
+    - 29e6e47758329cc5cbb67eadef21cb3672735e5c
+    edits: []
+sources:
+- label: Bring kanbanr's pipeline in line with the shared Rust CI practices
+  url: item:MNT-007
+- label: FTR-030 change
+  url: commit:29e6e47758329cc5cbb67eadef21cb3672735e5c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:20:25.338897622Z
+rev: 29e6e47758329cc5cbb67eadef21cb3672735e5c

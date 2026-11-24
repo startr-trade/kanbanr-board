@@ -1,0 +1,28 @@
+id: 20261124T042829Z-text-check
+kind: text-check
+subject:
+  item: FTR-043
+  target: item:FTR-047
+fields:
+  outcome: confirmed
+  why: FTR-047's NAV table says FTR-043 replaces the Schedule and Gantt entries with one plan entry; nav.ts now has a single Plan entry matching /schedule and /gantt, and 6e7e3e7 makes check-nav skip redirect routes, as the item planned.
+  covers:
+    text_changed_at: 2026-11-17T19:30:08+05:30
+    text_hash: 2c791bfb037d746b
+    commits:
+    - f87b9ed3e8bf86b759d7cb72663faebc6202d8c5
+    - d818e7f9f451e021159a5860459739833fa971ff
+    - bb102e760ee1c64fac8a2b0712e7c296839380f4
+    - 6e7e3e7c115d0e30b8955cb569961bf7ee0bdf10
+    - b378c047b8d9a94bedde40140e6a872130c91918
+    edits:
+    - 6de2cffe88c03184dd8ce6745a4e6daedb14dcc4
+sources:
+- label: Grouped navigation, and a mobile menu, for the monitor
+  url: item:FTR-047
+- label: FTR-043 change
+  url: commit:b378c047b8d9a94bedde40140e6a872130c91918
+by: Claude
+origin: conversation
+at: 2026-11-24T04:28:29.32620412Z
+rev: b378c047b8d9a94bedde40140e6a872130c91918

@@ -1,0 +1,28 @@
+id: 20261124T035811Z-text-check
+kind: text-check
+subject:
+  item: MNT-014
+  target: item:DEF-106
+fields:
+  outcome: confirmed
+  why: "DEF-106's design of the path history (git log --no-merges --raw -M --no-abbrev, merges left out, the %x1e%H%x1f%cI%x1f%s format) is a plan of its own moment and was accurate then; MNT-014 (b200feb) later dropped --no-merges and added %ct and %P so the history knows if it is linear and keeps merges (advisory: that line and the 'Merges are left out' paragraph are superseded by MNT-014's spec). Its --follow, --raw, --no-abbrev and release-perf --ignored mentions otherwise still hold."
+  covers:
+    text_changed_at: 2026-11-17T19:31:23+05:30
+    text_hash: f003a4e4dc3f3cd7
+    commits:
+    - b200febac77ee94e354c2720fc24ac4ca2e6ac1f
+    - 262a32c28a76876145c2d477bdd5041fbbcf0aa3
+    - c0dab82d007953eb256db937d7806ab3ddd6c809
+    - 58cac1b4fd0f209e69ddcad1426fa5355022fbb2
+    - 50d50d7e43c69940101adcdacae3c5edba188914
+    edits:
+    - af1af53838e0a2cece643fbec1858bf46e5da2e3
+sources:
+- label: The Review page shows nothing for about a minute, and its reads pile up while it waits
+  url: item:DEF-106
+- label: MNT-014 change
+  url: commit:50d50d7e43c69940101adcdacae3c5edba188914
+by: Claude
+origin: conversation
+at: 2026-11-24T03:58:11.813138176Z
+rev: 50d50d7e43c69940101adcdacae3c5edba188914

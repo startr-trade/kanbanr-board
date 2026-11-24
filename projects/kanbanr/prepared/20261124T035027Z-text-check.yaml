@@ -1,0 +1,24 @@
+id: 20261124T035027Z-text-check
+kind: text-check
+subject:
+  item: MNT-009
+  target: item:DEF-066
+fields:
+  outcome: confirmed
+  why: DEF-066 names lib.rs only for its position work; MNT-009 added a vocab module (canonical ISO 25010 tags and Zachman columns), made the definition write store new tags canonical in store.rs, made adr new/create_with_body refuse unknown values, made doctor count a quality once and warn on an unknown Zachman column, and reworded one adr new help line in main.rs and lib.rs gained only a pub mod vocab line, so nothing DEF-066 says about positions is affected.
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    text_hash: 89f34859a37fc82b
+    commits:
+    - 7da0e5b31efa2b22898bf31f0d19cff61336a414
+    - 91b1f435170b95f6cf6f63554b48ccd04d332fa6
+    edits: []
+sources:
+- label: A position on a checkout with line-ending conversion reads dirty, where katalogr's contract now says clean
+  url: item:DEF-066
+- label: MNT-009 change
+  url: commit:91b1f435170b95f6cf6f63554b48ccd04d332fa6
+by: Claude
+origin: conversation
+at: 2026-11-24T03:50:27.399148232Z
+rev: 91b1f435170b95f6cf6f63554b48ccd04d332fa6

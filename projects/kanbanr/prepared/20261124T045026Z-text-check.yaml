@@ -1,0 +1,24 @@
+id: 20261124T045026Z-text-check
+kind: text-check
+subject:
+  item: DEF-102
+  target: item:DEF-076
+fields:
+  outcome: confirmed
+  why: DEF-076 concerns refusing manual results before the build stage in prepared.rs; DEF-102's prepared.rs change (text checks cover the text hash) touches text-check records only.
+  covers:
+    text_changed_at: 2026-11-17T19:31:13+05:30
+    text_hash: 15efe247da1fdd2d
+    commits:
+    - 8c2fd11f97b3a7294e2eebb4aaa9c4440fc27049
+    edits:
+    - 8151d66898483e33410a252eead4a35adc773ea6
+sources:
+- label: The Review page offers Passed on a manual check for an item whose code isn't built
+  url: item:DEF-076
+- label: DEF-102 change
+  url: commit:8c2fd11f97b3a7294e2eebb4aaa9c4440fc27049
+by: Claude
+origin: conversation
+at: 2026-11-24T04:50:26.583503392Z
+rev: 8c2fd11f97b3a7294e2eebb4aaa9c4440fc27049

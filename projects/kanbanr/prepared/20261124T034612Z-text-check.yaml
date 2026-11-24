@@ -1,0 +1,25 @@
+id: 20261124T034612Z-text-check
+kind: text-check
+subject:
+  item: DEF-109
+  target: item:FTR-045
+fields:
+  outcome: confirmed
+  why: FTR-045's design is a plan of 16-17 Nov; its Background::start doc ('first pass for every listed project') and 'poked at start' describe the worker as designed. DEF-109 (211a5db, 63b67f3) widened only the warm-up to every served project; drift still runs only for a project with a repo (line 55, R-4 'without a code repository ... never runs' still hold), so the text records its moment accurately.
+  covers:
+    text_changed_at: 2026-11-17T19:31:14+05:30
+    text_hash: 0428e0e802df3dc4
+    commits:
+    - 211a5db9647a7327976ec93c4c935178e10bdf8c
+    - 63b67f3d54ecfd3f8301742c104d883866bcc13f
+    edits:
+    - cc7da6ba2eb6c9169919261a7d65f4470f9e57c5
+sources:
+- label: Docs drift is computed in the background, not on request
+  url: item:FTR-045
+- label: DEF-109 change
+  url: commit:63b67f3d54ecfd3f8301742c104d883866bcc13f
+by: Claude
+origin: conversation
+at: 2026-11-24T03:46:12.584877784Z
+rev: 63b67f3d54ecfd3f8301742c104d883866bcc13f

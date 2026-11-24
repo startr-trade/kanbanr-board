@@ -1,0 +1,24 @@
+id: 20261124T040859Z-text-check
+kind: text-check
+subject:
+  item: FTR-040
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: FTR-046 lists main.tsx, styles.css and package.json as its own files; FTR-040's aa7ef9f changed package.json (check:boards script) and no component or token the item describes.
+  covers:
+    text_changed_at: 2026-11-17T19:29:53+05:30
+    text_hash: e4a533b72d12f0cf
+    commits:
+    - aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+    edits:
+    - 25eda99138853088d85c978bfe6ffb92987f8431
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: FTR-040 change
+  url: commit:aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+by: Claude
+origin: conversation
+at: 2026-11-24T04:08:59.513324135Z
+rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3

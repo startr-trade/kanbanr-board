@@ -1,0 +1,27 @@
+id: 20261124T064116Z-text-check
+kind: text-check
+subject:
+  item: DEF-034
+  target: item:FTR-037
+fields:
+  outcome: confirmed
+  why: Re-read after the 24 Nov correction ee54443f0, which reworded only the R-5 row (batch selection); the lines naming DEF-034's release buttons and ask-first are unchanged and hold
+  covers:
+    text_changed_at: 2026-11-24T12:03:07+05:30
+    text_hash: a1c7fcd4cc6530ba
+    commits:
+    - 7d5815780d923f9afb47e7484fe996f92a9dec21
+    - e190ff311297a3d5676106f511b679bb6eb6aa53
+    - 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+    edits:
+    - 60483c65081590f64b0960c754bf4a3063e00466
+    - ee54443f038b7e9f500149ce77faede90f810927
+sources:
+- label: "Walkthroughs that run themselves: the guide's runs driven headlessly, decisions taken on the scratch board by a scripted person, every question and board claim captured"
+  url: item:FTR-037
+- label: DEF-034 change
+  url: commit:9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+by: Claude
+origin: conversation
+at: 2026-11-24T06:41:16.860244707Z
+rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8

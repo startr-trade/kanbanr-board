@@ -1,0 +1,28 @@
+id: 20261124T034619Z-text-check
+kind: text-check
+subject:
+  item: FTR-076
+  target: item:FTR-048
+fields:
+  outcome: confirmed
+  why: FTR-048 names overview.rs, background.rs warm_routes, CharterPage.tsx id=lessons, styles.css and the web types for the Overview. FTR-076 added only a GET /charter/progress arm in dispatch.rs, its warm-up in background.rs, a pub(crate) on overview.rs goal_facts, a GrowthChart kit entry and Charter page files, CSS and a ci step; nothing was renamed or removed. CharterPage.tsx was rewritten, but the lessons section the plan links to is still part of the page (LessonsSection), and the plan describes its own moment.
+  covers:
+    text_changed_at: 2026-11-17T19:31:15+05:30
+    text_hash: d9b0b21a33698294
+    commits:
+    - 1c9a096cfaf276c9f83df8c3302100afd05cc206
+    - 59c22ca3efb17cd3636d31215f01975e6733c5db
+    - f04ead1506e836b3ab41e0b65d3f8f70b3e4af0c
+    - 50c2190cb8ae8febf5166554a4c566b7e27eeb58
+    - d40f0f4708874d43ee33fc80521e1b835249f8bf
+    edits:
+    - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+sources:
+- label: A Project Overview as the landing page, led by what needs the person and what is happening now
+  url: item:FTR-048
+- label: FTR-076 change
+  url: commit:d40f0f4708874d43ee33fc80521e1b835249f8bf
+by: Claude
+origin: conversation
+at: 2026-11-24T03:46:19.088855641Z
+rev: d40f0f4708874d43ee33fc80521e1b835249f8bf

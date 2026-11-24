@@ -1,0 +1,29 @@
+id: 20261124T045917Z-text-check
+kind: text-check
+subject:
+  item: DEF-104
+  target: item:FTR-078
+fields:
+  outcome: confirmed
+  why: FTR-078's Waiting on you group must agree with nextStageHint (R-2); DEF-104 makes both say 'waiting on you' only for the person's gaps (readiness for_you minus held), so groupOf==='you' still holds exactly when the hint is 'waiting'; the stepper and card claims are extended with a Claude-holds label, not contradicted.
+  covers:
+    text_changed_at: 2026-11-17T19:29:08+05:30
+    text_hash: fe918a1993259469
+    commits:
+    - 1a65fe4402e898223c06b625abb9c687410dfcad
+    - 68cec39ec016c3f03f8573aff881332105437a37
+    - 7bff2be850c443d3c91abda4cbfc6610095e466c
+    - 421cf4e5ad11086047b33e85524fa976f7c8eb1b
+    - e3284e8feb1d6a3ec07138cadee6c5be40f3e1fb
+    edits:
+    - 7fc35cb20016eced21c26a6e3b70a2b2d57a789e
+    - aa6e0130001d038188a18d526a85255c3b537bb5
+sources:
+- label: "The board shows where the work stands: lanes grouped by what each item needs next (no pagination), a lane header with flow and one insight, and cards with progress, the next stage's checks and one cur"
+  url: item:FTR-078
+- label: DEF-104 change
+  url: commit:e3284e8feb1d6a3ec07138cadee6c5be40f3e1fb
+by: Claude
+origin: conversation
+at: 2026-11-24T04:59:17.35301932Z
+rev: e3284e8feb1d6a3ec07138cadee6c5be40f3e1fb

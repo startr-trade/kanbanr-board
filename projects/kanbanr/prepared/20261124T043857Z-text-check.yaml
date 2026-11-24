@@ -1,0 +1,28 @@
+id: 20261124T043857Z-text-check
+kind: text-check
+subject:
+  item: DEF-082
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: Dated plan (17 Nov) naming ci.yml, ci_local.py, package.json, FeaturePage.tsx, HomePage.tsx and styles.css for DEF-082's tasks; the commits 97bb0cf, 216a5ab, 919b726, b2c75d5 and d0c1e47 are those tasks, so it records its moment accurately.
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    text_hash: d44c43513720e0cc
+    commits:
+    - 97bb0cfa048ff37329821a0e6d640f66b3e4eece
+    - 919b726536d9bd693f5ab8e623bc8c8d08214321
+    - b2c75d5f4e2138853f985066dc64b50f11431d64
+    - 8b7861c4811daa1b33ad0bc370caae2020a0c6da
+    - 216a5abf76ad40b13ccf009c9917875eefd84807
+    - d0c1e47147c6e077523ba3f229d85c32b01f2677
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: DEF-082 change
+  url: commit:d0c1e47147c6e077523ba3f229d85c32b01f2677
+by: Claude
+origin: conversation
+at: 2026-11-24T04:38:57.310482026Z
+rev: d0c1e47147c6e077523ba3f229d85c32b01f2677

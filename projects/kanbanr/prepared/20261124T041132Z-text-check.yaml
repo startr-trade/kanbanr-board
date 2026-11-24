@@ -1,0 +1,29 @@
+id: 20261124T041132Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: MNT-002 lays out docs/guide and docs/system; FTR-033 added using/baseline.md and touched ci.yml, openapi.rs, docdrift.rs and doctor.rs without changing that layout.
+  covers:
+    text_changed_at: 2026-11-17T00:45:38+05:30
+    text_hash: cd6bb3bc758bfa15
+    commits:
+    - e92d11ef54182a13bc67fba54a55a4394de381eb
+    - 8bfb240d79365b57c5b81ac7e404f81d95907f78
+    - 9667c8e3ce3811adc1f39609a466a6c2bb374cf9
+    - 0c84e1fd9f43060240e2687255c8e8f3d7be663a
+    - 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+    - 90b7e73d58fbc760b4f939f6023150a4f957c043
+    - 76c8ce785e488609a782ee60296d5f772c7ddcc4
+    edits: []
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: FTR-033 change
+  url: commit:76c8ce785e488609a782ee60296d5f772c7ddcc4
+by: Claude
+origin: conversation
+at: 2026-11-24T04:11:32.919968891Z
+rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4

@@ -1,0 +1,27 @@
+id: 20261124T044012Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:FTR-055
+fields:
+  outcome: confirmed
+  why: FTR-055 says --batch on prepare signoff, promotion, gate and ratify and not on prepare text; FTR-006 added prepare system-baseline to batch_of, which does not contradict that.
+  covers:
+    text_changed_at: 2026-11-17T19:30:00+05:30
+    text_hash: 07efffc0d6a1d51b
+    commits:
+    - af095d62cfc2c3657c10c119798d8c0b4762d357
+    - c250d7210b113e2025063805114a8c5c99eeee8f
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits:
+    - a8aea4d119b84f01cb29942adb765a8d9a3bd5d9
+sources:
+- label: kanbanr prepare ratify and the other prepare commands take --batch
+  url: item:FTR-055
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-24T04:40:12.50653545Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

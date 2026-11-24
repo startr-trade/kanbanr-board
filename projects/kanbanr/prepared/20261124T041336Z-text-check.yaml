@@ -1,0 +1,25 @@
+id: 20261124T041336Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:FTR-003
+fields:
+  outcome: confirmed
+  why: FTR-003 names docs/guide/reference/openapi.json, docs/guide/reference/cli.md and docs/guide/architecture/overview.md, all paths of MNT-002's layout, and its other flagged names (openapi.rs, check-api-types.mjs) were not changed by MNT-002 in meaning.
+  covers:
+    text_changed_at: 2026-11-17T19:27:59+05:30
+    text_hash: 5db25918d82417b5
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    edits:
+    - 21f5ec683932fe928f60ee4ced05acd21b51bd10
+sources:
+- label: A shared position, and a view ID
+  url: item:FTR-003
+- label: MNT-002 change
+  url: commit:89fc67cbb9feec4d43e159171f51a8913c22be02
+by: Claude
+origin: conversation
+at: 2026-11-24T04:13:36.275406668Z
+rev: 89fc67cbb9feec4d43e159171f51a8913c22be02

@@ -1,0 +1,24 @@
+id: 20261124T043808Z-text-check
+kind: text-check
+subject:
+  item: DEF-113
+  target: item:DEF-111
+fields:
+  outcome: confirmed
+  why: DEF-111's tests-only pill on the Review page is unchanged; DEF-113 edited reviewgroups.rs and GroupView.tsx for the manual slice's shipped names and retire action only.
+  covers:
+    text_changed_at: 2026-11-17T19:55:26+05:30
+    text_hash: 2ac23d866bc486c0
+    commits:
+    - 3bcd619a58b98d22d3b1a9c8bbdba6f8718f2fcb
+    - d4b845452f35b18bd56bb3ac8acd258fc8845e53
+    edits: []
+sources:
+- label: The Review page draws no tests-only pill, though FTR-039 and MNT-011 rely on it
+  url: item:DEF-111
+- label: DEF-113 change
+  url: commit:d4b845452f35b18bd56bb3ac8acd258fc8845e53
+by: Claude
+origin: conversation
+at: 2026-11-24T04:38:08.154052515Z
+rev: d4b845452f35b18bd56bb3ac8acd258fc8845e53

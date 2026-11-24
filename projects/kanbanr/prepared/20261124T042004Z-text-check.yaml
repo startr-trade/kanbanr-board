@@ -1,0 +1,24 @@
+id: 20261124T042004Z-text-check
+kind: text-check
+subject:
+  item: FTR-043
+  target: doc:notes/monitor-ui-audit-2026-11-16.md
+fields:
+  outcome: confirmed
+  why: A dated audit (16 Nov 2026) says 16 class names used by Review and Releases have no rule in styles.css; d818e7f only added .plan-* rules for the new Plan page, so the audit's finding stays an accurate record of its moment.
+  covers:
+    text_changed_at: 2026-11-16T13:26:21+05:30
+    text_hash: 53a742b8652e0015
+    commits:
+    - d818e7f9f451e021159a5860459739833fa971ff
+    - b378c047b8d9a94bedde40140e6a872130c91918
+    edits: []
+sources:
+- label: Web monitor audit, as it stands (16 Nov 2026)
+  url: doc:notes/monitor-ui-audit-2026-11-16.md
+- label: FTR-043 change
+  url: commit:b378c047b8d9a94bedde40140e6a872130c91918
+by: Claude
+origin: conversation
+at: 2026-11-24T04:20:04.791906779Z
+rev: b378c047b8d9a94bedde40140e6a872130c91918

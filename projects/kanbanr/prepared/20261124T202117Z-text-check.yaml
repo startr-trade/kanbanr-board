@@ -1,0 +1,29 @@
+id: 20261124T202117Z-text-check
+kind: text-check
+subject:
+  item: FTR-063
+  target: item:FTR-037
+fields:
+  outcome: corrected
+  correction: FTR-063
+  covers:
+    text_changed_at: 2026-11-24T12:03:07+05:30
+    text_hash: a1c7fcd4cc6530ba
+    commits:
+    - 0bda6d64b34a6dc4d77a2ea381d633255a614eda
+    - 8d54c26107113b86a87e9b80ca977429652feb97
+    - 82ae161ab649c6d132f20baf4332c485f87c3772
+    - 8d69fbe97d91ee5ea5824bcc747deb784f289724
+    - 8ae796e18fd9a2c7e61170d7b5df97192250becf
+    edits:
+    - 60483c65081590f64b0960c754bf4a3063e00466
+    - ee54443f038b7e9f500149ce77faede90f810927
+sources:
+- label: "Walkthroughs that run themselves: the guide's runs driven headlessly, decisions taken on the scratch board by a scripted person, every question and board claim captured"
+  url: item:FTR-037
+- label: FTR-063 change
+  url: commit:8ae796e18fd9a2c7e61170d7b5df97192250becf
+by: Claude
+origin: conversation
+at: 2026-11-24T20:21:17.801165951Z
+rev: 8ae796e18fd9a2c7e61170d7b5df97192250becf

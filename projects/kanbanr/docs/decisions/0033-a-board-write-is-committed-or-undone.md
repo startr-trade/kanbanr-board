@@ -1,7 +1,9 @@
 ---
 id: ADR-0033
-status: proposed
+status: accepted
 date: 2026-11-17
+deciders:
+- Venkatraman B
 affects:
 - DEF-102
 - DEF-081
@@ -13,6 +15,8 @@ zachman:
 - How
 - Where
 layer: physical
+decided: 2026-11-24
+decided_origin: monitor
 ---
 
 # A board write is committed or undone

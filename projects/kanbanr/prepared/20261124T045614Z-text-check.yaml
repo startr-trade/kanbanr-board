@@ -1,0 +1,31 @@
+id: 20261124T045614Z-text-check
+kind: text-check
+subject:
+  item: FTR-058
+  target: item:FTR-039
+fields:
+  outcome: confirmed
+  why: FTR-039 says capture and the stale sweep treat the kind 'manual' as before and plan_capture skips manual tests; FTR-058's test.state durations apply to tracked non-manual tests only.
+  covers:
+    text_changed_at: 2026-11-17T19:29:44+05:30
+    text_hash: dc979f51a035d223
+    commits:
+    - 10bc865927e927518988097e74a8cbe13aa11761
+    - a2dcf176b5a714bac49bdc64a5e5aec0b128d5f8
+    - 72bbcf970c1d819f3bda614588cb5a88643f75e1
+    - 3baf817b50dca282f7549db6fe2f5d644c7b6164
+    - 0cc082c536f2bbfb9e05ae7a0e45a0c52a4cb318
+    - 7280c525e33331e4b5830a46a8f4c2f60bdf90f3
+    - b8bb85ed382717279bfa3b39aa8daa718df00db9
+    - b46c751f504da6ced06724316635d844dc1ce82c
+    edits:
+    - 21172a87bc63e19505ef32a88ae7c3206536c262
+sources:
+- label: "A manual check is only for a person's judgement: a rule kanbanr enforces, and one pass that clears the backlog"
+  url: item:FTR-039
+- label: FTR-058 change
+  url: commit:b46c751f504da6ced06724316635d844dc1ce82c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:56:14.075768823Z
+rev: b46c751f504da6ced06724316635d844dc1ce82c

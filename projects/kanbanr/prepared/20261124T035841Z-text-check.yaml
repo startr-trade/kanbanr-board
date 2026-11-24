@@ -1,0 +1,26 @@
+id: 20261124T035841Z-text-check
+kind: text-check
+subject:
+  item: FTR-059
+  target: item:FTR-058
+fields:
+  outcome: confirmed
+  why: FTR-058 plans parse_timed_results with parse_results as a wrapper and READABLE_RUNNERS gaining 'cargo nextest' with the hook's notice following (line 223); ff37b1c changes only test_runner (sees through wrappers) and the unread_run_notice signature, which FTR-058 says it follows, and cd02674's run_capture change is the FTR-059 step in its build order (T7-T9 after MNT-001).
+  covers:
+    text_changed_at: 2026-11-17T01:03:59+05:30
+    text_hash: 31dc6fcc2b0fd4ab
+    commits:
+    - cd02674c326b80274035462b3a92c1a54ae53265
+    - fa8b2552f0d01ce01d6f934ceb32cc02e6f03e8e
+    - ff37b1c2d3f82f15d8b49283b53aed949f944bed
+    - 7c8ae22403eebc399ce4268cae3c7683c415f3ba
+    edits: []
+sources:
+- label: kanbanr capture keeps each test's duration, and the board shows slow and slowing tests
+  url: item:FTR-058
+- label: FTR-059 change
+  url: commit:7c8ae22403eebc399ce4268cae3c7683c415f3ba
+by: Claude
+origin: conversation
+at: 2026-11-24T03:58:41.997059498Z
+rev: 7c8ae22403eebc399ce4268cae3c7683c415f3ba

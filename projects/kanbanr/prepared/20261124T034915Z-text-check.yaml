@@ -1,0 +1,25 @@
+id: 20261124T034915Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: adr:ADR-0021
+fields:
+  outcome: confirmed
+  why: "ADR-0021 is FTR-033's own decision: packs in profiles/ or the binary versioned by profile save, answers in baseline.yaml, a person-only verdict and one more readiness check (baseline) all match the shipped profile.rs, baseline.rs and Check::Baseline."
+  covers:
+    text_changed_at: 2026-11-17T00:52:26+05:30
+    text_hash: 480d354864934b46
+    commits:
+    - 40a4b0034b42a7d56e513843215f4d37773f0c58
+    - 0c84e1fd9f43060240e2687255c8e8f3d7be663a
+    - 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+    edits: []
+sources:
+- label: A project's engineering baseline is board data, built from a practice profile and accepted by the person as a whole
+  url: doc:decisions/0021-a-project-s-engineering-baseline-is.md
+- label: FTR-033 change
+  url: commit:7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+by: Claude
+origin: conversation
+at: 2026-11-24T03:49:15.935739193Z
+rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0

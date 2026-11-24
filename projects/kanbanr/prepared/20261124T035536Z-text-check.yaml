@@ -1,0 +1,23 @@
+id: 20261124T035536Z-text-check
+kind: text-check
+subject:
+  item: FTR-059
+  target: item:DEF-092
+fields:
+  outcome: confirmed
+  why: DEF-092 plans block_hint text and doc comments in scm.rs; fea0125 does not change the hint texts, only adds a message_verdict refusal that calls refuse_with_hint, consistent with the plan and with its note that FTR-059 builds on this item later.
+  covers:
+    text_changed_at: 2026-11-17T02:10:52+05:30
+    text_hash: d959f866dae62e2e
+    commits:
+    - fea0125b7a1106507ccadeeb6464699b28b37e19
+    edits: []
+sources:
+- label: A refresh of katalogr's CLAUDE.md block on the default branch is refused, so its checkout stays dirty
+  url: item:DEF-092
+- label: FTR-059 change
+  url: commit:fea0125b7a1106507ccadeeb6464699b28b37e19
+by: Claude
+origin: conversation
+at: 2026-11-24T03:55:36.646872293Z
+rev: fea0125b7a1106507ccadeeb6464699b28b37e19

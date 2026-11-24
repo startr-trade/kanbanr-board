@@ -1,0 +1,25 @@
+id: 20261124T044113Z-text-check
+kind: text-check
+subject:
+  item: DEF-076
+  target: item:DEF-040
+fields:
+  outcome: confirmed
+  why: DEF-040 records Passed or Failed as a person on the Review page, 'green' or 'red' through the tests route; DEF-076 only refuses that result before the item's build stage and leaves the route, the record and the refusal to Claude as DEF-040 states.
+  covers:
+    text_changed_at: 2026-11-13T11:09:20+05:30
+    text_hash: 7f928b7feafb3f11
+    commits:
+    - a959afa993f2b013ba7319aa2b8c29d3b4793d08
+    - d0af9a7b7034ef8cab5d680ba57f0ff69aa0c434
+    - 11ab9344ec08e193d083792181526ec87083b32d
+    edits: []
+sources:
+- label: A manual test result can be recorded only from the terminal
+  url: item:DEF-040
+- label: DEF-076 change
+  url: commit:11ab9344ec08e193d083792181526ec87083b32d
+by: Claude
+origin: conversation
+at: 2026-11-24T04:41:13.832765147Z
+rev: 11ab9344ec08e193d083792181526ec87083b32d

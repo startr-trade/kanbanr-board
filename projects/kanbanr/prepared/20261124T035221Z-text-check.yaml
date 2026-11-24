@@ -1,0 +1,27 @@
+id: 20261124T035221Z-text-check
+kind: text-check
+subject:
+  item: MNT-009
+  target: item:FTR-005
+fields:
+  outcome: confirmed
+  why: FTR-005 names main.rs, doctor.rs and lib.rs for the catalog and facts (facts.rs, its own vocabulary). MNT-009 added a vocab module (canonical ISO 25010 tags and Zachman columns), made the definition write store new tags canonical in store.rs, made adr new/create_with_body refuse unknown values, made doctor count a quality once and warn on an unknown Zachman column, and reworded one adr new help line in main.rs; the facts vocabulary is separate and untouched.
+  covers:
+    text_changed_at: 2026-11-17T19:27:59+05:30
+    text_hash: ee1ae3a03b42c97a
+    commits:
+    - 7da0e5b31efa2b22898bf31f0d19cff61336a414
+    - 43bbddd339b6297b3e55389e489a936ade4a14e6
+    - 40ba70ed1775a2a05ad05f8f69502bd85fdf7b19
+    - 91b1f435170b95f6cf6f63554b48ccd04d332fa6
+    edits:
+    - 3ec351071a5a1e799fcb39de5b4f0ffe8141c6e4
+sources:
+- label: A content catalog and the project's facts
+  url: item:FTR-005
+- label: MNT-009 change
+  url: commit:91b1f435170b95f6cf6f63554b48ccd04d332fa6
+by: Claude
+origin: conversation
+at: 2026-11-24T03:52:21.344189716Z
+rev: 91b1f435170b95f6cf6f63554b48ccd04d332fa6

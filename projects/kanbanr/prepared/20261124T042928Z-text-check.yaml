@@ -1,0 +1,27 @@
+id: 20261124T042928Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:FTR-037
+fields:
+  outcome: confirmed
+  why: FTR-037's scripted person acts through write routes from web/src/api.ts; FTR-006 added the accept route to the walkthrough's route table as its own change required, leaving FTR-037's design true.
+  covers:
+    text_changed_at: 2026-11-17T19:29:29+05:30
+    text_hash: ef97517d6e9aefc5
+    commits:
+    - af095d62cfc2c3657c10c119798d8c0b4762d357
+    - c250d7210b113e2025063805114a8c5c99eeee8f
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits:
+    - 60483c65081590f64b0960c754bf4a3063e00466
+sources:
+- label: "Walkthroughs that run themselves: the guide's runs driven headlessly, decisions taken on the scratch board by a scripted person, every question and board claim captured"
+  url: item:FTR-037
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-24T04:29:28.482924247Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

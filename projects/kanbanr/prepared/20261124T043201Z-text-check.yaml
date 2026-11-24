@@ -1,0 +1,28 @@
+id: 20261124T043201Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:DEF-033
+fields:
+  outcome: confirmed
+  why: DEF-033's docs-folded sign-off gating (readiness.rs, review.rs, ReviewPage) is unchanged in meaning by FTR-006, which added the system-baseline entry rows and group beside it without touching the unbuilt-documents rule.
+  covers:
+    text_changed_at: 2026-11-17T19:27:06+05:30
+    text_hash: be9b23ebcb8b1e21
+    commits:
+    - af095d62cfc2c3657c10c119798d8c0b4762d357
+    - c250d7210b113e2025063805114a8c5c99eeee8f
+    - 657a7d9f36747222dde5dd14487b2fcf2ae5b982
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits:
+    - 65e6035d01849e0bd7b4485334dd6c9d13e32ae7
+sources:
+- label: A sign-off is offered before the work it confirms is done
+  url: item:DEF-033
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-24T04:32:01.954580504Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

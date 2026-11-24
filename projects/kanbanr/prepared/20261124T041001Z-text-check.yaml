@@ -1,0 +1,27 @@
+id: 20261124T041001Z-text-check
+kind: text-check
+subject:
+  item: FTR-057
+  target: item:FTR-048
+fields:
+  outcome: confirmed
+  why: FTR-048 lists ci.yml, package.json, styles.css (.needs-you*) and types.ts for the Overview and attention; FTR-057's additions to those files are separate (.manual-* rules, check:manual-groups, ManualWaiting fields).
+  covers:
+    text_changed_at: 2026-11-17T19:31:15+05:30
+    text_hash: d9b0b21a33698294
+    commits:
+    - 287e0a2187a2e7224003e521cba97225cda6ef37
+    - d232d66ee17ccaafa39c168b0536ededcac1d63e
+    - 72f05539759bc62c984a651357d8b81cb7466a00
+    - 80d2cda12ee4722a894dfc58c38d4bdef79ef637
+    edits:
+    - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+sources:
+- label: A Project Overview as the landing page, led by what needs the person and what is happening now
+  url: item:FTR-048
+- label: FTR-057 change
+  url: commit:80d2cda12ee4722a894dfc58c38d4bdef79ef637
+by: Claude
+origin: conversation
+at: 2026-11-24T04:10:01.022045498Z
+rev: 80d2cda12ee4722a894dfc58c38d4bdef79ef637

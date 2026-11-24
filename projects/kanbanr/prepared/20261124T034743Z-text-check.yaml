@@ -1,0 +1,26 @@
+id: 20261124T034743Z-text-check
+kind: text-check
+subject:
+  item: DEF-090
+  target: item:DEF-089
+fields:
+  outcome: confirmed
+  why: DEF-089 changes the prepared results' commit field and PreparedPanel's Check label, and orders itself after DEF-090 on ReviewPage.tsx. DEF-090 added inFlight.ts, an Outcome and outcomeLine in manualTests.ts, an OutcomeChip and failure helper in ReviewPage.tsx, a one-request-per-press guard in PreparedPanel.tsx, a check:review-outcome script with its package.json and ci.yml and ci_local.py lines; no route, signature or read was removed. PreparedPanel keeps listing the record's fields; only its press handling changed.
+  covers:
+    text_changed_at: 2026-11-17T19:28:30+05:30
+    text_hash: b5a2398d394ba3f9
+    commits:
+    - 1a6c9376abc78717d88aaa4f5f105bc22f81d9c4
+    - 37f5171ac032bf4cb9e1d71d175844696c471e91
+    edits:
+    - cdcd7cbd5828e442172e3faf68a51d0efb0b4d9f
+    - dcaf8dc61c191e826058e5b80ca4edade4c97917
+sources:
+- label: A walkthrough's prepared results name the commit checked out where it ran, not the build it tested
+  url: item:DEF-089
+- label: DEF-090 change
+  url: commit:37f5171ac032bf4cb9e1d71d175844696c471e91
+by: Claude
+origin: conversation
+at: 2026-11-24T03:47:43.946043948Z
+rev: 37f5171ac032bf4cb9e1d71d175844696c471e91

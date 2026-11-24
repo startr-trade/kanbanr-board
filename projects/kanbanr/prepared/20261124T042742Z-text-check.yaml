@@ -1,0 +1,24 @@
+id: 20261124T042742Z-text-check
+kind: text-check
+subject:
+  item: FTR-047
+  target: item:FTR-006
+fields:
+  outcome: confirmed
+  why: FTR-006 names ci.yml for its own check step only; ae594c6 adds one check:nav step beside it without altering FTR-006's.
+  covers:
+    text_changed_at: 2026-11-17T19:31:07+05:30
+    text_hash: 5cf362befa3e188d
+    commits:
+    - ae594c6c691309e712aadcb71828916381cf17b3
+    edits:
+    - 9de0b0e2781821806718d729491b3b4778adfb61
+sources:
+- label: A system design baseline, and design at several levels
+  url: item:FTR-006
+- label: FTR-047 change
+  url: commit:ae594c6c691309e712aadcb71828916381cf17b3
+by: Claude
+origin: conversation
+at: 2026-11-24T04:27:42.770101874Z
+rev: ae594c6c691309e712aadcb71828916381cf17b3

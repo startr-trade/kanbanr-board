@@ -1,0 +1,28 @@
+id: 20261124T035525Z-text-check
+kind: text-check
+subject:
+  item: FTR-040
+  target: doc:design/overview.md
+fields:
+  outcome: confirmed
+  why: The overview says the monitor is read-only unless started with --allow-writes; e188867 only adds that --board refuses --allow-writes and --data-dir, so the general statement for a single data folder still holds.
+  covers:
+    text_changed_at: 2026-11-17T18:53:04+05:30
+    text_hash: d7253ecd5cd52e6b
+    commits:
+    - e1888672c83c7c967affcfc990065a5108ceebb0
+    edits:
+    - 2f6abf323a102693e55000795eab76ec88174afa
+    - 9c1b7449b967ee3dbbd5607492efa202c1f30678
+    - 5d262f80bc3f6e167f0c2cf3d51bb2e27eb4f703
+    - 48bc48ea07abce74cff38f560ab2ec2390700414
+    - 4028a1dc09ab8a4df6243706e4cb5304516f54db
+sources:
+- label: Architecture overview
+  url: doc:design/overview.md
+- label: FTR-040 change
+  url: commit:e1888672c83c7c967affcfc990065a5108ceebb0
+by: Claude
+origin: conversation
+at: 2026-11-24T03:55:25.945669757Z
+rev: e1888672c83c7c967affcfc990065a5108ceebb0

@@ -1,0 +1,25 @@
+id: 20261124T035420Z-text-check
+kind: text-check
+subject:
+  item: MNT-009
+  target: item:FTR-058
+fields:
+  outcome: confirmed
+  why: FTR-058 plans test durations through capture (main.rs), store.rs and a doctor.rs finding; MNT-009 added a vocab module (canonical ISO 25010 tags and Zachman columns), made the definition write store new tags canonical in store.rs, made adr new/create_with_body refuse unknown values, made doctor count a quality once and warn on an unknown Zachman column, and reworded one adr new help line in main.rs Its Quality lines are requirement tags in its own definition, not the changed functions.
+  covers:
+    text_changed_at: 2026-11-17T01:03:59+05:30
+    text_hash: 31dc6fcc2b0fd4ab
+    commits:
+    - d25a3ff2a0112b7b5d941bda33812f0c60384ee3
+    - 43bbddd339b6297b3e55389e489a936ade4a14e6
+    - 40ba70ed1775a2a05ad05f8f69502bd85fdf7b19
+    edits: []
+sources:
+- label: kanbanr capture keeps each test's duration, and the board shows slow and slowing tests
+  url: item:FTR-058
+- label: MNT-009 change
+  url: commit:40ba70ed1775a2a05ad05f8f69502bd85fdf7b19
+by: Claude
+origin: conversation
+at: 2026-11-24T03:54:20.459893776Z
+rev: 40ba70ed1775a2a05ad05f8f69502bd85fdf7b19

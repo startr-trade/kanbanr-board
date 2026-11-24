@@ -1,0 +1,25 @@
+id: 20261124T034741Z-text-check
+kind: text-check
+subject:
+  item: DEF-090
+  target: item:DEF-080
+fields:
+  outcome: confirmed
+  why: DEF-080 names ReviewPage's delegations panel and a check script, package.json and ci.yml step for grant-unverifiable, ordered after DEF-090 on ReviewPage.tsx. DEF-090 added inFlight.ts, an Outcome and outcomeLine in manualTests.ts, an OutcomeChip and failure helper in ReviewPage.tsx, a one-request-per-press guard in PreparedPanel.tsx, a check:review-outcome script with its package.json and ci.yml and ci_local.py lines; no route, signature or read was removed. Only the added ci.yml and package.json lines are shared, and they are separate entries.
+  covers:
+    text_changed_at: 2026-11-17T19:28:39+05:30
+    text_hash: 40343a73a5a1ce17
+    commits:
+    - 1a6c9376abc78717d88aaa4f5f105bc22f81d9c4
+    - 37f5171ac032bf4cb9e1d71d175844696c471e91
+    edits:
+    - 952802daea05ae7b89edf3f012598f7d5f970000
+sources:
+- label: git history reads return nothing when libgit2 cannot open a repository, so delegation checks read as not granted
+  url: item:DEF-080
+- label: DEF-090 change
+  url: commit:37f5171ac032bf4cb9e1d71d175844696c471e91
+by: Claude
+origin: conversation
+at: 2026-11-24T03:47:41.699733882Z
+rev: 37f5171ac032bf4cb9e1d71d175844696c471e91

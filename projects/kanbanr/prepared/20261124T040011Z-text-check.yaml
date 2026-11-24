@@ -1,0 +1,27 @@
+id: 20261124T040011Z-text-check
+kind: text-check
+subject:
+  item: FTR-040
+  target: item:DEF-081
+fields:
+  outcome: confirmed
+  why: DEF-081's X11 and its store_for note say FTR-040 makes store_for per board; eb5abe0 did (memo::store_for takes the project's board), and the item's other claims on dispatch.rs/routes.rs/api.ts are its own design.
+  covers:
+    text_changed_at: 2026-11-17T19:27:07+05:30
+    text_hash: bf0ad2241c715b32
+    commits:
+    - ba905e7c17410fd28404c8abc2a1d6f9124c66f0
+    - eb5abe0bc2915d5f1414e481af214b747b3705f6
+    - f8fd209702b4109efebb26547883a389ea45b7d7
+    - aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+    edits:
+    - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+sources:
+- label: Every monitor page fetches the whole 4 MB board two or three times, uncompressed and uncached
+  url: item:DEF-081
+- label: FTR-040 change
+  url: commit:aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+by: Claude
+origin: conversation
+at: 2026-11-24T04:00:11.79210542Z
+rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3

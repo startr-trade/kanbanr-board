@@ -1,0 +1,28 @@
+id: 20261124T042036Z-text-check
+kind: text-check
+subject:
+  item: FTR-043
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: A dated build plan (17 Nov 2026) listing FTR-043's touch points (dispatch.rs, openapi.rs, nav.ts, main.tsx, styles.css, types.ts, ci files); the FTR-043 commits changed exactly those, so it records its moment accurately.
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    text_hash: d44c43513720e0cc
+    commits:
+    - 47309a33d26e34c13fbbf38f8ac7e3646219aac5
+    - 8d6e6e16eff68f9f48e590e4b98be233ff0531d2
+    - f87b9ed3e8bf86b759d7cb72663faebc6202d8c5
+    - d818e7f9f451e021159a5860459739833fa971ff
+    - bb102e760ee1c64fac8a2b0712e7c296839380f4
+    - b378c047b8d9a94bedde40140e6a872130c91918
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: FTR-043 change
+  url: commit:b378c047b8d9a94bedde40140e6a872130c91918
+by: Claude
+origin: conversation
+at: 2026-11-24T04:20:36.921676417Z
+rev: b378c047b8d9a94bedde40140e6a872130c91918

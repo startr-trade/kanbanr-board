@@ -1,0 +1,24 @@
+id: 20261124T040640Z-text-check
+kind: text-check
+subject:
+  item: FTR-061
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: FTR-046 names ci.yml and web/package.json for the kit's check step and script; FTR-061 (1ed6270) adds a check-plan-flow step and script beside them, leaving FTR-046's own entries and its shared-component design as written.
+  covers:
+    text_changed_at: 2026-11-17T19:29:53+05:30
+    text_hash: e4a533b72d12f0cf
+    commits:
+    - 1ed6270d7c35ee1dc39af3d71c27d3942b8a0ce1
+    edits:
+    - 25eda99138853088d85c978bfe6ffb92987f8431
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: FTR-061 change
+  url: commit:1ed6270d7c35ee1dc39af3d71c27d3942b8a0ce1
+by: Claude
+origin: conversation
+at: 2026-11-24T04:06:40.561318121Z
+rev: 1ed6270d7c35ee1dc39af3d71c27d3942b8a0ce1

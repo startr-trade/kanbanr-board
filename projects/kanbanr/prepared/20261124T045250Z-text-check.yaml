@@ -1,0 +1,26 @@
+id: 20261124T045250Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: item:DEF-046
+fields:
+  outcome: confirmed
+  why: DEF-046's mentions (on, repo:, when, dispatch.rs, types.ts) are about repository docs listed under Affects docs and sign-off timing; FTR-005 added catalog routes and the repo:<path> source for catalog rows only, leaving that logic as DEF-046 states.
+  covers:
+    text_changed_at: 2026-11-15T00:53:51+05:30
+    text_hash: 20b74dc1f68e3308
+    commits:
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - e1f9964d60c54e74d5a280e44cfc787fefdd1fb5
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    - 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+    edits: []
+sources:
+- label: The docs-folded sign-off is offered before the item is built
+  url: item:DEF-046
+- label: FTR-005 change
+  url: commit:4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+by: Claude
+origin: conversation
+at: 2026-11-24T04:52:50.193974341Z
+rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d

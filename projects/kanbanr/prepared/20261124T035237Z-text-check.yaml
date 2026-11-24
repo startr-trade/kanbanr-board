@@ -1,0 +1,26 @@
+id: 20261124T035237Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: item:FTR-018
+fields:
+  outcome: confirmed
+  why: "FTR-018's design of part hashes, approval_state Lapsed/added and the review queue is a plan of its own moment; FTR-039's changes are additive: ApprovalEvent.scope='tests' and tests_only_change (d49555f), judgement.rs and the check_write rule (c6933f0/27406e3), the TestsGreen judgement exemption and 'judgement test open' note (b2e8ee8/1a70b19), which leaves approval_state, content_rev and the parts logic as described (the new scope field only tags an approval of a tests-only change)."
+  covers:
+    text_changed_at: 2026-11-08T09:29:59+05:30
+    text_hash: 35abe7461560cd09
+    commits:
+    - d49555fd305fda8ba5b99d5d7d64997805a339df
+    - 27406e3e2e6de75638f574d86930bfbc15416401
+    - 1a70b19c5c69524772edd7b8b1b2c41581177ee4
+    - b2e8ee885f602201ed23878048d8f793cfa2e3cb
+    edits: []
+sources:
+- label: An approval lapses only when the text you approved changes
+  url: item:FTR-018
+- label: FTR-039 change
+  url: commit:b2e8ee885f602201ed23878048d8f793cfa2e3cb
+by: Claude
+origin: conversation
+at: 2026-11-24T03:52:37.814237141Z
+rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb

@@ -1,0 +1,28 @@
+id: 20261124T041554Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:FTR-022
+fields:
+  outcome: confirmed
+  why: FTR-022 plans sprint and release remove routes and a Remove button on a release row in ReleasesPage.tsx; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. The Remove button now sits in ReleaseBody.tsx with its handler in ReleasesPage.tsx, with the same conditions; the plan records its own moment.
+  covers:
+    text_changed_at: 2026-11-08T11:29:24+05:30
+    text_hash: bfd4fb9fb059aa64
+    commits:
+    - 1b6c3002136275eaf26081175e6ef0f8b53ef64d
+    - c1a9640c303929b9d72a55c70a180570a2fcb32e
+    - c9d0cd984d02dfd5838342d09fd656758d991966
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - b762d726490649d160858d795ddb4debdccfb174
+    edits: []
+sources:
+- label: Setup leaves no sprint or release you didn't need
+  url: item:FTR-022
+- label: FTR-041 change
+  url: commit:b762d726490649d160858d795ddb4debdccfb174
+by: Claude
+origin: conversation
+at: 2026-11-24T04:15:54.917537812Z
+rev: b762d726490649d160858d795ddb4debdccfb174

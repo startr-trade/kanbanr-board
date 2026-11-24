@@ -1,0 +1,27 @@
+id: 20261124T050150Z-text-check
+kind: text-check
+subject:
+  item: FTR-063
+  target: item:DEF-089
+fields:
+  outcome: confirmed
+  why: DEF-089 is about the commit named in a walkthrough's prepared results; FTR-063's mod.rs change handles a press list in a step and does not touch that.
+  covers:
+    text_changed_at: 2026-11-17T19:28:30+05:30
+    text_hash: b5a2398d394ba3f9
+    commits:
+    - 0bda6d64b34a6dc4d77a2ea381d633255a614eda
+    - 82ae161ab649c6d132f20baf4332c485f87c3772
+    - 6396918d6e72787bfa3312404cdb42ee2f647288
+    edits:
+    - cdcd7cbd5828e442172e3faf68a51d0efb0b4d9f
+    - dcaf8dc61c191e826058e5b80ca4edade4c97917
+sources:
+- label: A walkthrough's prepared results name the commit checked out where it ran, not the build it tested
+  url: item:DEF-089
+- label: FTR-063 change
+  url: commit:6396918d6e72787bfa3312404cdb42ee2f647288
+by: Claude
+origin: conversation
+at: 2026-11-24T05:01:50.972172544Z
+rev: 6396918d6e72787bfa3312404cdb42ee2f647288

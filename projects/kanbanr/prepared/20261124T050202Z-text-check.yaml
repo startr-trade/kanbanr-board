@@ -1,0 +1,26 @@
+id: 20261124T050202Z-text-check
+kind: text-check
+subject:
+  item: DEF-091
+  target: item:DEF-033
+fields:
+  outcome: confirmed
+  why: DEF-033's repository-docs rule 'changed on the item's branch against the line it merges into' still holds for an unmerged branch and DEF-091 extends it to a merged one from the fork point (changed_since_fork); its changed_files helper still exists, with the date-of-design plan unchanged.
+  covers:
+    text_changed_at: 2026-11-17T19:27:06+05:30
+    text_hash: be9b23ebcb8b1e21
+    commits:
+    - a1e0276a0df972b93a8196a32b128613a6d7da75
+    - ebf51457a8f18ad30843db562dc6e02acc883b1b
+    - 511a1e46e6c656a5df696acbd212f553471ca10a
+    edits:
+    - 65e6035d01849e0bd7b4485334dd6c9d13e32ae7
+sources:
+- label: A sign-off is offered before the work it confirms is done
+  url: item:DEF-033
+- label: DEF-091 change
+  url: commit:511a1e46e6c656a5df696acbd212f553471ca10a
+by: Claude
+origin: conversation
+at: 2026-11-24T05:02:02.743381422Z
+rev: 511a1e46e6c656a5df696acbd212f553471ca10a

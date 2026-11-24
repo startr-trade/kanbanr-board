@@ -1,0 +1,25 @@
+id: 20261124T045943Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:FTR-060
+fields:
+  outcome: confirmed
+  why: FTR-060 plans task dependencies in dispatch.rs, openapi.rs and main.rs; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. The main.rs edit is one test string and the dispatch and openapi edits add only the releases routes.
+  covers:
+    text_changed_at: 2026-11-17T04:33:53+05:30
+    text_hash: 9c57bc1d293f15d6
+    commits:
+    - 251e4dfb6b07103edf853f746da029cc8a1656b7
+    - c9d0cd984d02dfd5838342d09fd656758d991966
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    edits: []
+sources:
+- label: Tasks carry their dependencies and file footprint, so agents can take every task that is free to run
+  url: item:FTR-060
+- label: FTR-041 change
+  url: commit:f10fa95d7f316fae0c781ef221f00b75cb50e343
+by: Claude
+origin: conversation
+at: 2026-11-24T04:59:43.780780727Z
+rev: f10fa95d7f316fae0c781ef221f00b75cb50e343

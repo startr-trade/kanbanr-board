@@ -1,0 +1,29 @@
+id: 20261124T045459Z-text-check
+kind: text-check
+subject:
+  item: DEF-102
+  target: item:FEAT-214
+fields:
+  outcome: confirmed
+  why: FEAT-214's scope checks run inside apply_as under the lock as it says (line ~364); DEF-102 made the lock bounded and journalled but kept that ordering, and git/coderepo reads simply take no git lock.
+  covers:
+    text_changed_at: 2026-11-17T19:26:46+05:30
+    text_hash: d8f03b9b1256c852
+    commits:
+    - 49b8c2a53ec0b9e5bfd07bcf8e7f0a7eef5ff2a1
+    - 25c88a3ea7e12bd155f639748325ff7edeff709c
+    - 192ab1af900b137c5b24ed155f0b4579c89ea165
+    - d9310522cbcb58913bac2f70c517e0540c931f23
+    - 596a770793efa573a22ca6a23e3e0fb97a2ca4ef
+    - f3c8e32b4dc589377ae486094c8b31b6df5eac55
+    edits:
+    - 86bb00dda2f5694158ff7bba15383d05cc15b562
+sources:
+- label: "Agent scopes: what a sub-agent may do, enforced by kanbanr"
+  url: item:FEAT-214
+- label: DEF-102 change
+  url: commit:f3c8e32b4dc589377ae486094c8b31b6df5eac55
+by: Claude
+origin: conversation
+at: 2026-11-24T04:54:59.584013912Z
+rev: f3c8e32b4dc589377ae486094c8b31b6df5eac55

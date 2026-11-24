@@ -1,0 +1,28 @@
+id: 20261124T042916Z-text-check
+kind: text-check
+subject:
+  item: FTR-043
+  target: item:FTR-048
+fields:
+  outcome: confirmed
+  why: FTR-048 writes overviewLinks.to.sprint as /p/{p}/plan?tab=current#<sprint> and edits nav.ts and main.tsx after FTR-043; the Plan route and nav entry from bb102e7 are what it links to.
+  covers:
+    text_changed_at: 2026-11-17T19:31:15+05:30
+    text_hash: d9b0b21a33698294
+    commits:
+    - 47309a33d26e34c13fbbf38f8ac7e3646219aac5
+    - f87b9ed3e8bf86b759d7cb72663faebc6202d8c5
+    - d818e7f9f451e021159a5860459739833fa971ff
+    - bb102e760ee1c64fac8a2b0712e7c296839380f4
+    - b378c047b8d9a94bedde40140e6a872130c91918
+    edits:
+    - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+sources:
+- label: A Project Overview as the landing page, led by what needs the person and what is happening now
+  url: item:FTR-048
+- label: FTR-043 change
+  url: commit:b378c047b8d9a94bedde40140e6a872130c91918
+by: Claude
+origin: conversation
+at: 2026-11-24T04:29:16.697841075Z
+rev: b378c047b8d9a94bedde40140e6a872130c91918

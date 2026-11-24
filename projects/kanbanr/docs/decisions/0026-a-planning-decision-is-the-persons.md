@@ -92,3 +92,14 @@ person chose the recorded decision (option B) the same day.
   Claude's checks are skipped.
 - **Treat planning as a verdict the page takes.** It would put plan state behind the person's verdict
   routes, so Claude could no longer plan when the person asks it to in the conversation.
+
+## Compliance
+
+- `planning::tests::a_planning_decision_is_kept_as_a_file_and_changes_no_plan`: recording a decision writes a file and changes no plan.
+- `planning::a_planning_decision_from_the_monitor_is_recorded_as_the_person_in_one_commit`: a decision from the monitor is recorded as the person, in one commit.
+- `web::check_planning_action_asks_first_and_posts_one_decision` (`web/scripts/check-planning.mjs`): the page asks first and posts exactly one decision.
+- `origin::tests::a_planning_decision_is_refused_to_claude` and `planning::claude_cannot_record_a_planning_decision`: the agent cannot record a planning decision, in core and end to end.
+- `planning::tests::carrying_out_records_the_outcome_with_the_change`: carrying a decision out records its outcome in the same change.
+- `local_mode::sprint_plan_with_a_decision_carries_it_out`: `sprint plan` given a decision carries it out.
+- `local_mode::a_plan_command_that_does_not_match_its_decision_is_refused`: a plan command that does not match its decision is refused.
+- `local_mode::the_person_may_carry_out_their_own_planning_decision`: the person may carry out their own decision.

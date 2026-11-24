@@ -1,0 +1,27 @@
+id: 20261124T041028Z-text-check
+kind: text-check
+subject:
+  item: FTR-040
+  target: item:MNT-012
+fields:
+  outcome: confirmed
+  why: "MNT-012 says FTR-040 and FTR-030 host both boards read-only on a public address (B-33), which is what serve --board does (no write routes, writes: false); its ci.yml/ci_local.py line is its own T3 edit."
+  covers:
+    text_changed_at: 2026-11-21T09:28:09+05:30
+    text_hash: 8ec9eb675417d2b3
+    commits:
+    - a29464062b9c8929675951611c8c592c8623ea7c
+    - eb5abe0bc2915d5f1414e481af214b747b3705f6
+    - e1888672c83c7c967affcfc990065a5108ceebb0
+    - aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+    edits:
+    - 56e2262997fd835bdf24ddf04629e289675f9957
+sources:
+- label: A privacy pass over both boards before the hosted site is published
+  url: item:MNT-012
+- label: FTR-040 change
+  url: commit:aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+by: Claude
+origin: conversation
+at: 2026-11-24T04:10:28.674820124Z
+rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3

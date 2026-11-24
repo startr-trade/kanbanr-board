@@ -1,0 +1,24 @@
+id: 20261124T041932Z-text-check
+kind: text-check
+subject:
+  item: FTR-030
+  target: item:MNT-010
+fields:
+  outcome: confirmed
+  why: MNT-010's ci_local.py lines (run_workflow_steps, the nextest step maps) and '--version' nextest probing are unchanged by FTR-030 (29e6e47), which adds deploy.yml classes, a HEAVY pattern and a lock-held variable around the same steps.
+  covers:
+    text_changed_at: 2026-11-17T01:24:38+05:30
+    text_hash: 6140acb7f16e4e9e
+    commits:
+    - c0d7d57d1dcb2a4d17b3d45b235294390bb04d29
+    - 29e6e47758329cc5cbb67eadef21cb3672735e5c
+    edits: []
+sources:
+- label: Run the Rust tests with cargo-nextest, locally and in CI
+  url: item:MNT-010
+- label: FTR-030 change
+  url: commit:29e6e47758329cc5cbb67eadef21cb3672735e5c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:19:32.083454087Z
+rev: 29e6e47758329cc5cbb67eadef21cb3672735e5c

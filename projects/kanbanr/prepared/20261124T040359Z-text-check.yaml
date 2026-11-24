@@ -1,0 +1,24 @@
+id: 20261124T040359Z-text-check
+kind: text-check
+subject:
+  item: FTR-057
+  target: item:DEF-082
+fields:
+  outcome: confirmed
+  why: DEF-082's ci.yml, package.json and styles.css mentions are its a11y check steps and the token definitions in :root; FTR-057 added a check:manual-groups step and six .manual-* rules using existing tokens (var(--sp-*)), which change none of those claims.
+  covers:
+    text_changed_at: 2026-11-17T05:07:54+05:30
+    text_hash: bf320ad90125d54b
+    commits:
+    - 72f05539759bc62c984a651357d8b81cb7466a00
+    - 80d2cda12ee4722a894dfc58c38d4bdef79ef637
+    edits: []
+sources:
+- label: The monitor fails contrast, uses 11-12 px text, hides keyboard focus and lacks headings
+  url: item:DEF-082
+- label: FTR-057 change
+  url: commit:80d2cda12ee4722a894dfc58c38d4bdef79ef637
+by: Claude
+origin: conversation
+at: 2026-11-24T04:03:59.853170218Z
+rev: 80d2cda12ee4722a894dfc58c38d4bdef79ef637

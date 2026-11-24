@@ -1,0 +1,31 @@
+id: 20261124T040659Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: item:MNT-009
+fields:
+  outcome: confirmed
+  why: MNT-009 normalises ISO 25010 tags on requirements and Zachman tags on ADRs; FTR-033's decisions.rs/doctor.rs/readiness.rs changes add baseline entries and ADRs with their own tags and leave the normalisation rule intact.
+  covers:
+    text_changed_at: 2026-11-17T02:10:48+05:30
+    text_hash: a2a3f4b1b8898d0f
+    commits:
+    - 40a4b0034b42a7d56e513843215f4d37773f0c58
+    - e92d11ef54182a13bc67fba54a55a4394de381eb
+    - 8bfb240d79365b57c5b81ac7e404f81d95907f78
+    - 9667c8e3ce3811adc1f39609a466a6c2bb374cf9
+    - 63f242e4fc3a45ac02e56bb8850a313be0374e1e
+    - 0c84e1fd9f43060240e2687255c8e8f3d7be663a
+    - cef14659c8b2730e6a409d238cc00b14f2b2de2c
+    - 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+    - 76c8ce785e488609a782ee60296d5f772c7ddcc4
+    edits: []
+sources:
+- label: Normalise the ISO 25010 tags on requirements and the Zachman tags on ADRs
+  url: item:MNT-009
+- label: FTR-033 change
+  url: commit:76c8ce785e488609a782ee60296d5f772c7ddcc4
+by: Claude
+origin: conversation
+at: 2026-11-24T04:06:59.115352617Z
+rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4

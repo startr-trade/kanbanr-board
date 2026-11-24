@@ -1,0 +1,26 @@
+id: 20261124T044813Z-text-check
+kind: text-check
+subject:
+  item: DEF-080
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: MNT-002 names main.rs, releases.rs, ci.yml, ci_local.py and package.json as code whose docs paths its layout touches; DEF-080's changes (history reads, a decisions show line, a check step) move no docs path.
+  covers:
+    text_changed_at: 2026-11-17T00:45:38+05:30
+    text_hash: cd6bb3bc758bfa15
+    commits:
+    - 8ade773f4fbade85713a54550171be663242dced
+    - 618299f36c5af8f9d20ff5803c5dec3a920673ae
+    - cce23abec8390499bce3ab8d53bc4be1f3585466
+    - 750ed67d32e02c54e35d6cdcc60897078f0d6583
+    edits: []
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: DEF-080 change
+  url: commit:750ed67d32e02c54e35d6cdcc60897078f0d6583
+by: Claude
+origin: conversation
+at: 2026-11-24T04:48:13.847300319Z
+rev: 750ed67d32e02c54e35d6cdcc60897078f0d6583

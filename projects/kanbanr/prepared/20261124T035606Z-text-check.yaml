@@ -1,0 +1,27 @@
+id: 20261124T035606Z-text-check
+kind: text-check
+subject:
+  item: FTR-059
+  target: item:DEF-093
+fields:
+  outcome: confirmed
+  why: DEF-093's R-1 drop order says 'agents before hooks'; 7c8ae22 only renames the Hooks section's title to "kanbanr's hooks" in a doc comment of core recover.rs and fills it, as DEF-093 and FTR-059 (lines 158-164, 198) record; hooks.rs/main.rs changes by FTR-059 are the chain DEF-093 -> FTR-059 that its build order states.
+  covers:
+    text_changed_at: 2026-11-17T01:35:49+05:30
+    text_hash: e36eacb930cb0fad
+    commits:
+    - 8b46e5280a0c91b10a0d898ae412f90af066cc8b
+    - cd02674c326b80274035462b3a92c1a54ae53265
+    - fa8b2552f0d01ce01d6f934ceb32cc02e6f03e8e
+    - ff37b1c2d3f82f15d8b49283b53aed949f944bed
+    - 7c8ae22403eebc399ce4268cae3c7683c415f3ba
+    edits: []
+sources:
+- label: The SessionStart summary is 40 KB, so Claude Code shows Claude only a 2 KB preview of the board
+  url: item:DEF-093
+- label: FTR-059 change
+  url: commit:7c8ae22403eebc399ce4268cae3c7683c415f3ba
+by: Claude
+origin: conversation
+at: 2026-11-24T03:56:06.290746341Z
+rev: 7c8ae22403eebc399ce4268cae3c7683c415f3ba

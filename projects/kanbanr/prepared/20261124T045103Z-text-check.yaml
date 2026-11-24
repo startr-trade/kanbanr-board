@@ -1,0 +1,24 @@
+id: 20261124T045103Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: item:DEF-112
+fields:
+  outcome: confirmed
+  why: DEF-112 plans rowWhat in ReviewRow.tsx and its check in check-review-groups.mjs; ReviewRow keeps drawing pills and its meta as served, and FTR-038's a31f841 changed only column layout there.
+  covers:
+    text_changed_at: 2026-11-17T22:46:55+05:30
+    text_hash: 324d31ec104f67ee
+    commits:
+    - db7c9ad845b08052c1587d1c24e5067ece018077
+    - a31f84144a77203bd343f2da39a5f114f27a4440
+    edits: []
+sources:
+- label: A Review row whose approval lapsed says 'approval lapsed' twice, as text and as a pill
+  url: item:DEF-112
+- label: FTR-038 change
+  url: commit:a31f84144a77203bd343f2da39a5f114f27a4440
+by: Claude
+origin: conversation
+at: 2026-11-24T04:51:03.33065501Z
+rev: a31f84144a77203bd343f2da39a5f114f27a4440

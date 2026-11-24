@@ -1,0 +1,29 @@
+id: 20261124T044611Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: doc:design/overview.md
+fields:
+  outcome: confirmed
+  why: Line 52 says the view ID's facts part is facts_version(board HEAD or none, facts_rev) and the revision is '' until FTR-005's record exists; 39d6c09 reads facts::load(...).content_rev() and keeps '' for a project with no record, so the sentence holds.
+  covers:
+    text_changed_at: 2026-11-17T18:53:04+05:30
+    text_hash: d7253ecd5cd52e6b
+    commits:
+    - 39d6c09e658be665fe7a5f136781a6fbacd83a39
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    edits:
+    - 2f6abf323a102693e55000795eab76ec88174afa
+    - 9c1b7449b967ee3dbbd5607492efa202c1f30678
+    - 5d262f80bc3f6e167f0c2cf3d51bb2e27eb4f703
+    - 48bc48ea07abce74cff38f560ab2ec2390700414
+    - 4028a1dc09ab8a4df6243706e4cb5304516f54db
+sources:
+- label: Architecture overview
+  url: doc:design/overview.md
+- label: FTR-005 change
+  url: commit:0ebad249ea965f968a2966f85eacf2ba6c5c5131
+by: Claude
+origin: conversation
+at: 2026-11-24T04:46:11.731425737Z
+rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131

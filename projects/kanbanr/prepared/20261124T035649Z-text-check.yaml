@@ -1,0 +1,25 @@
+id: 20261124T035649Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: item:FEAT-171
+fields:
+  outcome: confirmed
+  why: FEAT-171 designs process drafting with --from-file and process check --json; FTR-033 added profile check for packs only and left process check and --from-file untouched.
+  covers:
+    text_changed_at: 2026-10-06T23:36:53+05:30
+    text_hash: b0e6df6cdc18a901
+    commits:
+    - 0c84e1fd9f43060240e2687255c8e8f3d7be663a
+    - cef14659c8b2730e6a409d238cc00b14f2b2de2c
+    - 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+    edits: []
+sources:
+- label: Designing a process with Claude, in the setup interview and after
+  url: item:FEAT-171
+- label: FTR-033 change
+  url: commit:7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+by: Claude
+origin: conversation
+at: 2026-11-24T03:56:49.012489589Z
+rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0

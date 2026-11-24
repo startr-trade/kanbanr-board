@@ -1,0 +1,24 @@
+id: 20261124T041823Z-text-check
+kind: text-check
+subject:
+  item: FTR-030
+  target: item:FTR-059
+fields:
+  outcome: confirmed
+  why: FTR-059's '.gitignore' mentions are the board repo's ensure_secret_ignored that appends missing lines, and KANBANR_DATA_DIR is a test setup variable; FTR-030's 29ade53 only added terraform ignore lines to the project's own .gitignore, which that code does not write.
+  covers:
+    text_changed_at: 2026-11-17T03:20:47+05:30
+    text_hash: 75abe033807d3d5a
+    commits:
+    - c0d7d57d1dcb2a4d17b3d45b235294390bb04d29
+    - 29ade53813eb0d4345f163e7f0e830fcf6d16daf
+    edits: []
+sources:
+- label: kanbanr keeps its guarantees when other tools register the same hooks
+  url: item:FTR-059
+- label: FTR-030 change
+  url: commit:29ade53813eb0d4345f163e7f0e830fcf6d16daf
+by: Claude
+origin: conversation
+at: 2026-11-24T04:18:23.327234227Z
+rev: 29ade53813eb0d4345f163e7f0e830fcf6d16daf

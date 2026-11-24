@@ -1,0 +1,28 @@
+id: 20261124T050819Z-text-check
+kind: text-check
+subject:
+  item: DEF-034
+  target: item:DEF-077
+fields:
+  outcome: confirmed
+  why: The 16 Nov v0.6.1 record says the plan read ready for 'Promote to main' while the fix was unmerged; DEF-034 only reworded the button to 'Promote <V> to main' and added undo, and the implied-check text in releaseAction.ts and releases.rs work_out it describes is unchanged.
+  covers:
+    text_changed_at: 2026-11-17T03:31:25+05:30
+    text_hash: 43ef21a3f991496e
+    commits:
+    - 424b4b0b0af838edda9e4cff9579c90d6ac939fb
+    - c5003ae5db5b5c525af5ca7c7acd4dfd681e91db
+    - fbce3e806d197b9ee42ca06008030205456f7751
+    - d22abb58b600b4e11cfa98d27aa16a2c0306ec25
+    - 7d5815780d923f9afb47e7484fe996f92a9dec21
+    - 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+    edits: []
+sources:
+- label: A patch release plans ready for Promote to main while its fix is not yet merged into the release branch
+  url: item:DEF-077
+- label: DEF-034 change
+  url: commit:9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+by: Claude
+origin: conversation
+at: 2026-11-24T05:08:19.263067768Z
+rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8

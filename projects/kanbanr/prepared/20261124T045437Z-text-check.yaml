@@ -1,0 +1,24 @@
+id: 20261124T045437Z-text-check
+kind: text-check
+subject:
+  item: MNT-010
+  target: item:FTR-030
+fields:
+  outcome: confirmed
+  why: FTR-030 names --version only as the docker command to read the git image's version and ci.yml/ci_local.py for the deploy checks; MNT-010 changed the Rust test step, not those.
+  covers:
+    text_changed_at: 2026-11-17T01:43:01+05:30
+    text_hash: 79c3ac0262f581de
+    commits:
+    - a11cff59511bc9acf7139b34ca8f8ed2ae1ed740
+    - 83453b5c6dba12c7634c3c84e617a823b9794c7c
+    edits: []
+sources:
+- label: Host a read-only monitor on Kubernetes, kept current from the board's git remote
+  url: item:FTR-030
+- label: MNT-010 change
+  url: commit:83453b5c6dba12c7634c3c84e617a823b9794c7c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:54:37.116256929Z
+rev: 83453b5c6dba12c7634c3c84e617a823b9794c7c

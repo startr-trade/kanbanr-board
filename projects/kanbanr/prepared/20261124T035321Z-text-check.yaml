@@ -1,0 +1,26 @@
+id: 20261124T035321Z-text-check
+kind: text-check
+subject:
+  item: MNT-009
+  target: item:FTR-039
+fields:
+  outcome: confirmed
+  why: FTR-039 line 173 already says the judgement check runs after MNT-009's canonicalise_iso in set_feature_definition_on, which is what store.rs now does; its main.rs and doctor.rs plans are unaffected by MNT-009.
+  covers:
+    text_changed_at: 2026-11-17T19:29:44+05:30
+    text_hash: dc979f51a035d223
+    commits:
+    - d25a3ff2a0112b7b5d941bda33812f0c60384ee3
+    - 43bbddd339b6297b3e55389e489a936ade4a14e6
+    - 40ba70ed1775a2a05ad05f8f69502bd85fdf7b19
+    edits:
+    - 21172a87bc63e19505ef32a88ae7c3206536c262
+sources:
+- label: "A manual check is only for a person's judgement: a rule kanbanr enforces, and one pass that clears the backlog"
+  url: item:FTR-039
+- label: MNT-009 change
+  url: commit:40ba70ed1775a2a05ad05f8f69502bd85fdf7b19
+by: Claude
+origin: conversation
+at: 2026-11-24T03:53:21.651177494Z
+rev: 40ba70ed1775a2a05ad05f8f69502bd85fdf7b19

@@ -1,0 +1,25 @@
+id: 20261124T043024Z-text-check
+kind: text-check
+subject:
+  item: FTR-043
+  target: item:FTR-058
+fields:
+  outcome: confirmed
+  why: FTR-058 names dispatch.rs, openapi.rs, api.ts and urls.ts for its timings routes and ci_local.py for make ci's capture; FTR-043 added plan routes and urls alongside without changing the timings routes or the capture step.
+  covers:
+    text_changed_at: 2026-11-17T01:03:59+05:30
+    text_hash: 31dc6fcc2b0fd4ab
+    commits:
+    - 47309a33d26e34c13fbbf38f8ac7e3646219aac5
+    - 8d6e6e16eff68f9f48e590e4b98be233ff0531d2
+    - f87b9ed3e8bf86b759d7cb72663faebc6202d8c5
+    edits: []
+sources:
+- label: kanbanr capture keeps each test's duration, and the board shows slow and slowing tests
+  url: item:FTR-058
+- label: FTR-043 change
+  url: commit:f87b9ed3e8bf86b759d7cb72663faebc6202d8c5
+by: Claude
+origin: conversation
+at: 2026-11-24T04:30:24.350167912Z
+rev: f87b9ed3e8bf86b759d7cb72663faebc6202d8c5

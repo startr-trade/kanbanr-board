@@ -1,0 +1,26 @@
+id: 20261124T035626Z-text-check
+kind: text-check
+subject:
+  item: FTR-040
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: A dated build plan (17 Nov 2026) naming FTR-040's touch points (ci.yml, dispatch.rs, openapi.rs, routes.rs, FeaturePage/HomePage, types.ts); the FTR-040 commits changed exactly those files, so the note records its moment accurately.
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    text_hash: d44c43513720e0cc
+    commits:
+    - ba905e7c17410fd28404c8abc2a1d6f9124c66f0
+    - eb5abe0bc2915d5f1414e481af214b747b3705f6
+    - f8fd209702b4109efebb26547883a389ea45b7d7
+    - aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: FTR-040 change
+  url: commit:aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+by: Claude
+origin: conversation
+at: 2026-11-24T03:56:26.760555123Z
+rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3

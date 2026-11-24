@@ -1,0 +1,26 @@
+id: 20261124T035409Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: item:FTR-057
+fields:
+  outcome: confirmed
+  why: FTR-057 says manual::waiting returns ManualWaiting rows with release and holds and names releases.rs tests_due; FTR-039's manual.rs change (27406e3) was only a test fixture, its releases.rs change (b2e8ee8) an added cut test, so the holding/waiting behaviour described holds.
+  covers:
+    text_changed_at: 2026-11-17T09:35:12+05:30
+    text_hash: ea8f1cc61085f7a6
+    commits:
+    - c6933f0a9f434ae445b5d52460610e1e8199f51f
+    - d49555fd305fda8ba5b99d5d7d64997805a339df
+    - 27406e3e2e6de75638f574d86930bfbc15416401
+    - b2e8ee885f602201ed23878048d8f793cfa2e3cb
+    edits: []
+sources:
+- label: The Review page groups manual checks by item and puts the release being shipped first
+  url: item:FTR-057
+- label: FTR-039 change
+  url: commit:b2e8ee885f602201ed23878048d8f793cfa2e3cb
+by: Claude
+origin: conversation
+at: 2026-11-24T03:54:09.583994053Z
+rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb

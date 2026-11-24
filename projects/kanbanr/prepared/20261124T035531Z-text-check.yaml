@@ -1,0 +1,23 @@
+id: 20261124T035531Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: item:MNT-007
+fields:
+  outcome: confirmed
+  why: MNT-007's 'scope' is 'systemd-run --user --scope' for the local build lock, unrelated to ApprovalEvent.scope that FTR-039 added.
+  covers:
+    text_changed_at: 2026-11-17T03:22:28+05:30
+    text_hash: 4c9f559653d50e01
+    commits:
+    - d49555fd305fda8ba5b99d5d7d64997805a339df
+    edits: []
+sources:
+- label: Bring kanbanr's pipeline in line with the shared Rust CI practices
+  url: item:MNT-007
+- label: FTR-039 change
+  url: commit:d49555fd305fda8ba5b99d5d7d64997805a339df
+by: Claude
+origin: conversation
+at: 2026-11-24T03:55:31.457881102Z
+rev: d49555fd305fda8ba5b99d5d7d64997805a339df

@@ -12,5 +12,33 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A walkthrough runbook that names a release button as a guide reads it, for the person relying on automated walkthrough runs, so that DEF-034's versioned buttons do not make every release step report the button absent
+  goals:
+  - G-5
+  - G-0
+  zachman:
+    what: The scripted person's release-button finder and the plan's served button labels
+    how: Compare each served label as served and with the release's version token removed; exact before prefix
+    where: api/crates/kanbanr-cli/src/walkthrough/person.rs (release_button, release_offer)
+    when: Each runbook step that offers a release button
+    who: The person whose walkthrough runs prove v0.8.0 requirements
+    why: DEF-034 put the version into every release button; runbooks name 'Promote to candidate', which no longer matches (found 24 Nov 2026)
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a runbook offer names a release button without the release's version, THE SYSTEM SHALL match the served button that differs from it only by that version
+    tests:
+    - name: walkthrough::person::tests::a_runbook_names_a_release_button_without_the_version
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a runbook offer names a release button exactly as served, or names the again button, THE SYSTEM SHALL match it as before, an exact label winning over a prefix
+    tests:
+    - name: walkthrough::person::tests::a_runbook_names_a_release_button_without_the_version
+      kind: unit
+      state: planned
+  affects_no_docs: The runbooks keep the wording a guide uses; the finder adapts to it
 created_at: 2026-11-24T06:33:05.707469983Z
-updated_at: 2026-11-24T06:33:06.115766804Z
+updated_at: 2026-11-24T06:33:08.189015343Z

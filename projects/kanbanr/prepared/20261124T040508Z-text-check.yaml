@@ -1,0 +1,25 @@
+id: 20261124T040508Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: FTR-046's shared components and tokens are untouched; FTR-033 added a check:baseline step to ci.yml and web/package.json beside the item's own scripts without altering them.
+  covers:
+    text_changed_at: 2026-11-17T19:29:53+05:30
+    text_hash: e4a533b72d12f0cf
+    commits:
+    - 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+    - 90b7e73d58fbc760b4f939f6023150a4f957c043
+    edits:
+    - 25eda99138853088d85c978bfe6ffb92987f8431
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: FTR-033 change
+  url: commit:90b7e73d58fbc760b4f939f6023150a4f957c043
+by: Claude
+origin: conversation
+at: 2026-11-24T04:05:08.070497263Z
+rev: 90b7e73d58fbc760b4f939f6023150a4f957c043

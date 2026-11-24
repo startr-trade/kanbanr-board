@@ -1,0 +1,23 @@
+id: 20261124T034734Z-text-check
+kind: text-check
+subject:
+  item: DEF-034
+  target: doc:notes/v080-design-decisions-2026-11-16.md
+fields:
+  outcome: confirmed
+  why: "A dated decisions record of 16 Nov 2026: it names AskFirst.tsx as the shared ask-first component, and 9faea20 created web/src/components/AskFirst.tsx with {label, ask, onConfirm, disabled} as decided."
+  covers:
+    text_changed_at: 2026-11-16T23:39:06+05:30
+    text_hash: 8e1c7347572c8555
+    commits:
+    - 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+    edits: []
+sources:
+- label: "v0.8.0 design wave: the decisions (16 Nov 2026)"
+  url: doc:notes/v080-design-decisions-2026-11-16.md
+- label: DEF-034 change
+  url: commit:9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+by: Claude
+origin: conversation
+at: 2026-11-24T03:47:34.977316081Z
+rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8

@@ -1,0 +1,26 @@
+id: 20261124T040916Z-text-check
+kind: text-check
+subject:
+  item: FTR-040
+  target: item:FTR-058
+fields:
+  outcome: confirmed
+  why: FTR-058 names FTR-040 T6 as a predecessor on FeaturePage.tsx (line 311); aa7ef9f edited FeaturePage.tsx first, as the order says, and the timings routes and test list it describes are not changed.
+  covers:
+    text_changed_at: 2026-11-17T01:03:59+05:30
+    text_hash: 31dc6fcc2b0fd4ab
+    commits:
+    - ba905e7c17410fd28404c8abc2a1d6f9124c66f0
+    - f8fd209702b4109efebb26547883a389ea45b7d7
+    - e1888672c83c7c967affcfc990065a5108ceebb0
+    - aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+    edits: []
+sources:
+- label: kanbanr capture keeps each test's duration, and the board shows slow and slowing tests
+  url: item:FTR-058
+- label: FTR-040 change
+  url: commit:aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+by: Claude
+origin: conversation
+at: 2026-11-24T04:09:16.617498373Z
+rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3

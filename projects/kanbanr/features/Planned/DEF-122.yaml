@@ -1,0 +1,45 @@
+code: DEF-122
+title: build check compares an item branch with main, not the line it branched from, and reports an unprepared worktree as failures
+status: Planned
+milestone: MS-004
+kind: defect
+priority: medium
+start: null
+due: null
+estimate_days: null
+assignee: null
+team: null
+labels:
+- build
+depends_on:
+- FTR-062
+todo_lists: []
+definition:
+  statement: build check measures a change against the line it branched from, for an agent finishing a task, so that only the checks the change touches run and a missing setup is not reported as a failure
+  goals:
+  - G-5
+  - G-0
+  zachman:
+    what: The base revision of build affected and build check, and how an unprepared check is reported
+    how: Take the merge-base with the git model's line; report unprepared web checks and monitor tests as not run, or prepare the monitor first
+    where: kanbanr-cli build affected and build check (FTR-062)
+    when: Every task-tier check
+    who: Build agents and the coordinator
+    why: A one-file fix ran the full suite and reported 48 environment failures
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN build check or build affected runs on an item branch without --base, THE SYSTEM SHALL compare it with its merge-base on the line of integration the git model names.
+    tests:
+    - name: build::tests::the_task_tier_base_is_the_merge_base_with_the_line
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: IF a check cannot run because its setup is missing in the worktree, THEN THE SYSTEM SHALL report it as not run, with why and the command that prepares it, and SHALL not count it as failed.
+    tests:
+    - name: build::tests::an_unprepared_check_is_not_run_rather_than_failed
+      kind: unit
+      state: planned
+created_at: 2026-11-24T20:34:46.244575713Z
+updated_at: 2026-11-24T20:34:46.263713372Z

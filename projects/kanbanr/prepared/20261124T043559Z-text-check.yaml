@@ -1,0 +1,26 @@
+id: 20261124T043559Z-text-check
+kind: text-check
+subject:
+  item: DEF-076
+  target: item:DEF-089
+fields:
+  outcome: confirmed
+  why: DEF-089's walkthrough-prepared results naming the build's commit are unchanged; DEF-076 only makes prepare and confirm refuse a manual-test record before the item's build stage.
+  covers:
+    text_changed_at: 2026-11-17T19:28:30+05:30
+    text_hash: b5a2398d394ba3f9
+    commits:
+    - d0af9a7b7034ef8cab5d680ba57f0ff69aa0c434
+    - 11ab9344ec08e193d083792181526ec87083b32d
+    edits:
+    - cdcd7cbd5828e442172e3faf68a51d0efb0b4d9f
+    - dcaf8dc61c191e826058e5b80ca4edade4c97917
+sources:
+- label: A walkthrough's prepared results name the commit checked out where it ran, not the build it tested
+  url: item:DEF-089
+- label: DEF-076 change
+  url: commit:11ab9344ec08e193d083792181526ec87083b32d
+by: Claude
+origin: conversation
+at: 2026-11-24T04:35:59.87971212Z
+rev: 11ab9344ec08e193d083792181526ec87083b32d

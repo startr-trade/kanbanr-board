@@ -1,0 +1,26 @@
+id: 20261124T034616Z-text-check
+kind: text-check
+subject:
+  item: FTR-076
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: FTR-046 plans the kit and tokens (--accent, --surface, --text-muted, --fs-1, ui.css, ui/index.ts, the gallery, check-ui-charts). FTR-076 only used those tokens and added a GrowthChart export, gallery entry and check case, as a later addition; the plan records its moment accurately.
+  covers:
+    text_changed_at: 2026-11-17T19:29:53+05:30
+    text_hash: e4a533b72d12f0cf
+    commits:
+    - 00e6afb4912574dd5bf708402e5c3d376fd893ab
+    - 50c2190cb8ae8febf5166554a4c566b7e27eeb58
+    - d40f0f4708874d43ee33fc80521e1b835249f8bf
+    edits:
+    - 25eda99138853088d85c978bfe6ffb92987f8431
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: FTR-076 change
+  url: commit:d40f0f4708874d43ee33fc80521e1b835249f8bf
+by: Claude
+origin: conversation
+at: 2026-11-24T03:46:16.833950269Z
+rev: d40f0f4708874d43ee33fc80521e1b835249f8bf

@@ -1,0 +1,24 @@
+id: 20261124T042354Z-text-check
+kind: text-check
+subject:
+  item: FTR-047
+  target: doc:notes/v080-design-decisions-2026-11-16.md
+fields:
+  outcome: confirmed
+  why: It names --muted in the dated 16 Nov decisions; FTR-047 did not change the --muted value (only styles.css rules and one new layout token), so the decision record stays accurate.
+  covers:
+    text_changed_at: 2026-11-16T23:39:06+05:30
+    text_hash: 8e1c7347572c8555
+    commits:
+    - 4719737bf1e151b087e5cc3d46d2649aea8b1b44
+    - 8f9e01f3fc05b47540e72a7be36a6ab71b3a390b
+    edits: []
+sources:
+- label: "v0.8.0 design wave: the decisions (16 Nov 2026)"
+  url: doc:notes/v080-design-decisions-2026-11-16.md
+- label: FTR-047 change
+  url: commit:8f9e01f3fc05b47540e72a7be36a6ab71b3a390b
+by: Claude
+origin: conversation
+at: 2026-11-24T04:23:54.677807379Z
+rev: 8f9e01f3fc05b47540e72a7be36a6ab71b3a390b

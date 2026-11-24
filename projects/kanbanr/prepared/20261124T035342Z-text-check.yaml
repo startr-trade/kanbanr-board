@@ -1,0 +1,28 @@
+id: 20261124T035342Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: item:DEF-093
+fields:
+  outcome: confirmed
+  why: DEF-093's session summary Inputs and Waiting section stay as designed; FTR-033 only added baseline revisions waiting and drifted packs as further lines recover names.
+  covers:
+    text_changed_at: 2026-11-17T01:35:49+05:30
+    text_hash: e36eacb930cb0fad
+    commits:
+    - 8bfb240d79365b57c5b81ac7e404f81d95907f78
+    - 9667c8e3ce3811adc1f39609a466a6c2bb374cf9
+    - 0c84e1fd9f43060240e2687255c8e8f3d7be663a
+    - cef14659c8b2730e6a409d238cc00b14f2b2de2c
+    - 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+    - 76c8ce785e488609a782ee60296d5f772c7ddcc4
+    edits: []
+sources:
+- label: The SessionStart summary is 40 KB, so Claude Code shows Claude only a 2 KB preview of the board
+  url: item:DEF-093
+- label: FTR-033 change
+  url: commit:76c8ce785e488609a782ee60296d5f772c7ddcc4
+by: Claude
+origin: conversation
+at: 2026-11-24T03:53:42.794130856Z
+rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4

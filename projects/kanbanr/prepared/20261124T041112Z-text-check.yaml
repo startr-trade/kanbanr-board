@@ -1,0 +1,29 @@
+id: 20261124T041112Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:DEF-078
+fields:
+  outcome: confirmed
+  why: DEF-078's docs targets are docs/guide/using/processes.md and tools/docs/sync.sh, the layout MNT-002 made; its release-notes path examples (docs/guide/releases/v0.6.1.md) match the moved book.
+  covers:
+    text_changed_at: 2026-11-17T19:27:46+05:30
+    text_hash: a25791ea5de3cf3f
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    - 7b6354e1fd41abea0d5e7194611e307ded768ec7
+    - 421229ebdcce61b6a9326ac70204f9d0daaed563
+    - 85c805b02ad704b21a056480b0850c0d07519ad3
+    - 43ebf640a84ce813b1a98cb08908fea2a9568777
+    edits:
+    - 70dbde7b36031bcaf532835eaa3d6fb4cfb43622
+sources:
+- label: A patch release's notes list every item of the release it patches, as if they were new
+  url: item:DEF-078
+- label: MNT-002 change
+  url: commit:43ebf640a84ce813b1a98cb08908fea2a9568777
+by: Claude
+origin: conversation
+at: 2026-11-24T04:11:12.915453503Z
+rev: 43ebf640a84ce813b1a98cb08908fea2a9568777

@@ -1,0 +1,26 @@
+id: 20261124T045343Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: item:FTR-039
+fields:
+  outcome: confirmed
+  why: FTR-039 plans review.rs ReviewEntry.tests_only, the judgement rule and openapi/types; FTR-038 added release, sprint and changed_at to ReviewEntry beside it and left tests_only alone.
+  covers:
+    text_changed_at: 2026-11-17T19:29:44+05:30
+    text_hash: dc979f51a035d223
+    commits:
+    - 7ec343570ce9b7ec7b394ddc0cae639084eaa969
+    - ec00eb0a90bc0f66f49e7939ba69b657485868e2
+    - bb3a9241ea13dbc9b966b3a169eaca3dbd9fdd65
+    edits:
+    - 21172a87bc63e19505ef32a88ae7c3206536c262
+sources:
+- label: "A manual check is only for a person's judgement: a rule kanbanr enforces, and one pass that clears the backlog"
+  url: item:FTR-039
+- label: FTR-038 change
+  url: commit:bb3a9241ea13dbc9b966b3a169eaca3dbd9fdd65
+by: Claude
+origin: conversation
+at: 2026-11-24T04:53:43.922853268Z
+rev: bb3a9241ea13dbc9b966b3a169eaca3dbd9fdd65

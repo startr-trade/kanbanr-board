@@ -1,0 +1,26 @@
+id: 20261124T040625Z-text-check
+kind: text-check
+subject:
+  item: FTR-049
+  target: item:FTR-048
+fields:
+  outcome: confirmed
+  why: "FTR-048 line 149 says FTR-049's T6 adds one line to attention.rs, 'Planning decisions waiting for Claude N', section Decisions, yours: false, linked to the Plan page; attention.rs now does exactly that (pending planning decisions are listed but not counted). The rest of its plan is untouched."
+  covers:
+    text_changed_at: 2026-11-17T19:31:15+05:30
+    text_hash: d9b0b21a33698294
+    commits:
+    - 685e457b1af3dda6efb1c00962123bd8fae1467c
+    - 5ea28bbcb10c522b283a6123312c396a5b2066dd
+    - 4419a51052295ba8a44f76ddbd36fc625e1501ef
+    edits:
+    - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+sources:
+- label: A Project Overview as the landing page, led by what needs the person and what is happening now
+  url: item:FTR-048
+- label: FTR-049 change
+  url: commit:4419a51052295ba8a44f76ddbd36fc625e1501ef
+by: Claude
+origin: conversation
+at: 2026-11-24T04:06:25.086112822Z
+rev: 4419a51052295ba8a44f76ddbd36fc625e1501ef

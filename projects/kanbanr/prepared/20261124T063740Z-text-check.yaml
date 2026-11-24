@@ -1,0 +1,24 @@
+id: 20261124T063740Z-text-check
+kind: text-check
+subject:
+  item: MNT-007
+  target: item:FEAT-131
+fields:
+  outcome: corrected
+  correction: MNT-007
+  covers:
+    text_changed_at: 2026-09-30T23:59:27+05:30
+    text_hash: 78ffb674c67dd9e7
+    commits:
+    - 56f77d0f12fc8d42bb3141deae4d978cd46e18eb
+    - b8575db7a77e10414610ac1c94597370b659a1e3
+    edits: []
+sources:
+- label: "make ci: run every workflow check locally before a push"
+  url: item:FEAT-131
+- label: MNT-007 change
+  url: commit:b8575db7a77e10414610ac1c94597370b659a1e3
+by: Claude
+origin: conversation
+at: 2026-11-24T06:37:40.872956979Z
+rev: b8575db7a77e10414610ac1c94597370b659a1e3

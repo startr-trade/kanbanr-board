@@ -1,0 +1,29 @@
+id: 20261124T035701Z-text-check
+kind: text-check
+subject:
+  item: FTR-059
+  target: item:FTR-035
+fields:
+  outcome: confirmed
+  why: FTR-035 plans one more CLI_HOOKS row under FTR-059's matching rules and states 'identifying_hooks_registered keeps its meaning' (line 159); 8b46e52 matches script hooks by file in kanbanr's hooks folder and CLI hooks by exact command, which is the rule FTR-035 builds on, and cd02674 only changes guard word-reading in main.rs.
+  covers:
+    text_changed_at: 2026-11-17T19:31:26+05:30
+    text_hash: f8406f5b14b72933
+    commits:
+    - 8b46e5280a0c91b10a0d898ae412f90af066cc8b
+    - cd02674c326b80274035462b3a92c1a54ae53265
+    - fa8b2552f0d01ce01d6f934ceb32cc02e6f03e8e
+    - ff37b1c2d3f82f15d8b49283b53aed949f944bed
+    - fea0125b7a1106507ccadeeb6464699b28b37e19
+    - 7c8ae22403eebc399ce4268cae3c7683c415f3ba
+    edits:
+    - 75a076d4891c2e8f87dd28f6e373dea46d74cbfc
+sources:
+- label: Decisions taken in the conversation, through a one-time pass
+  url: item:FTR-035
+- label: FTR-059 change
+  url: commit:7c8ae22403eebc399ce4268cae3c7683c415f3ba
+by: Claude
+origin: conversation
+at: 2026-11-24T03:57:01.56379519Z
+rev: 7c8ae22403eebc399ce4268cae3c7683c415f3ba

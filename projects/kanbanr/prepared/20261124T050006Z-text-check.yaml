@@ -1,0 +1,27 @@
+id: 20261124T050006Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: MNT-002 plans the docs layout move and names the same files for path rewrites; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. It ordered itself after FTR-041 on releases.rs (M5) and the docs paths it renames are untouched.
+  covers:
+    text_changed_at: 2026-11-17T00:45:38+05:30
+    text_hash: cd6bb3bc758bfa15
+    commits:
+    - 1b6c3002136275eaf26081175e6ef0f8b53ef64d
+    - 251e4dfb6b07103edf853f746da029cc8a1656b7
+    - c1a9640c303929b9d72a55c70a180570a2fcb32e
+    - c9d0cd984d02dfd5838342d09fd656758d991966
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    edits: []
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: FTR-041 change
+  url: commit:ef8a810bba50ab6d1f3454588c3c41a3272404bb
+by: Claude
+origin: conversation
+at: 2026-11-24T05:00:06.917904457Z
+rev: ef8a810bba50ab6d1f3454588c3c41a3272404bb

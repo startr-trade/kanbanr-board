@@ -1,0 +1,24 @@
+id: 20261124T034737Z-text-check
+kind: text-check
+subject:
+  item: DEF-090
+  target: item:DEF-076
+fields:
+  outcome: confirmed
+  why: DEF-076 plans ManualCheck, notDueLine in manualTests.ts and ReviewPage.tsx edits, placed after DEF-090 in the page order. DEF-090 added inFlight.ts, an Outcome and outcomeLine in manualTests.ts, an OutcomeChip and failure helper in ReviewPage.tsx, a one-request-per-press guard in PreparedPanel.tsx, a check:review-outcome script with its package.json and ci.yml and ci_local.py lines; no route, signature or read was removed. Its additions come after DEF-090's outcome code and conflict with none of it.
+  covers:
+    text_changed_at: 2026-11-17T19:31:13+05:30
+    text_hash: 15efe247da1fdd2d
+    commits:
+    - 37f5171ac032bf4cb9e1d71d175844696c471e91
+    edits:
+    - 8151d66898483e33410a252eead4a35adc773ea6
+sources:
+- label: The Review page offers Passed on a manual check for an item whose code isn't built
+  url: item:DEF-076
+- label: DEF-090 change
+  url: commit:37f5171ac032bf4cb9e1d71d175844696c471e91
+by: Claude
+origin: conversation
+at: 2026-11-24T03:47:37.342755Z
+rev: 37f5171ac032bf4cb9e1d71d175844696c471e91

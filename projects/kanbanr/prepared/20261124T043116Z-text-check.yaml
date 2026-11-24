@@ -1,0 +1,27 @@
+id: 20261124T043116Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:FTR-048
+fields:
+  outcome: confirmed
+  why: FTR-048's Project Overview and Needs-you slot read reviewgroups.rs; FTR-006's new system-baseline group is one more group in the same list and changes no rule the item states.
+  covers:
+    text_changed_at: 2026-11-17T19:31:15+05:30
+    text_hash: d9b0b21a33698294
+    commits:
+    - 92a23082cc902950712d885d3c92f4a8f0dbdc40
+    - c250d7210b113e2025063805114a8c5c99eeee8f
+    - 657a7d9f36747222dde5dd14487b2fcf2ae5b982
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    edits:
+    - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+sources:
+- label: A Project Overview as the landing page, led by what needs the person and what is happening now
+  url: item:FTR-048
+- label: FTR-006 change
+  url: commit:c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+by: Claude
+origin: conversation
+at: 2026-11-24T04:31:16.371092758Z
+rev: c69f7eaef1a76243ec88c3d56840ef98cbdcf495

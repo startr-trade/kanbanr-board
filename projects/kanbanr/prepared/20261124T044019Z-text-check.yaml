@@ -1,0 +1,28 @@
+id: 20261124T044019Z-text-check
+kind: text-check
+subject:
+  item: MNT-001
+  target: item:FTR-039
+fields:
+  outcome: confirmed
+  why: FTR-039 lines 118-119 say plan_capture skips manual and is_unsearchable keeps it out of the stale sweep; both still exist in evidence.rs (plan_capture 637, is_unsearchable 689) and classify returns TestKind::Manual which expected_paths/reconcile skip, so the kind and behaviour are as described (line numbers are its moment's).
+  covers:
+    text_changed_at: 2026-11-17T19:29:44+05:30
+    text_hash: dc979f51a035d223
+    commits:
+    - efc34d8044e8ac3fb40670a051b2ff770e09e112
+    - 945fa338ff0f7bc60103c206af44be405bde81f2
+    - 760a913168e33d91b76abbe756a7a1fbf19ead3b
+    - 27a019d429c65548edf265e9738f75176cef7d93
+    - b394d6556217779e71b86f25ace890023b943d17
+    edits:
+    - 21172a87bc63e19505ef32a88ae7c3206536c262
+sources:
+- label: "A manual check is only for a person's judgement: a rule kanbanr enforces, and one pass that clears the backlog"
+  url: item:FTR-039
+- label: MNT-001 change
+  url: commit:b394d6556217779e71b86f25ace890023b943d17
+by: Claude
+origin: conversation
+at: 2026-11-24T04:40:19.15266711Z
+rev: b394d6556217779e71b86f25ace890023b943d17

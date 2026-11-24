@@ -1,0 +1,31 @@
+id: 20261124T045849Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: item:FTR-033
+fields:
+  outcome: confirmed
+  why: "FTR-033 depends on FTR-005 T1 (facts.rs: Facts, facts::load, FACTS_FILE, VOCABULARY, read only) and Detect::Fact over facts::load (lines 317-325, 655-716); facts.rs has all of them (FACTS_FILE, VOCABULARY, load, save, content_rev), and project.rs's setup question order follows (facts after the charter, catalog last)."
+  covers:
+    text_changed_at: 2026-11-17T19:31:27+05:30
+    text_hash: cab67cf13b3babc9
+    commits:
+    - 39d6c09e658be665fe7a5f136781a6fbacd83a39
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - 22add6ef2b9678e64cc66c34cf4a53a09e83a872
+    - e1f9964d60c54e74d5a280e44cfc787fefdd1fb5
+    - 6e998caa3b9195d413ca6aa3b1ffa109d2378ad7
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    - 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+    - c2fb57ed217124f9517c55733beedc6c08d9108e
+    edits:
+    - b2dc55933c6343d283227afe50a404cf79d7afd1
+sources:
+- label: A project's engineering baseline, built from a practice profile asked at setup or when first needed
+  url: item:FTR-033
+- label: FTR-005 change
+  url: commit:c2fb57ed217124f9517c55733beedc6c08d9108e
+by: Claude
+origin: conversation
+at: 2026-11-24T04:58:49.246590614Z
+rev: c2fb57ed217124f9517c55733beedc6c08d9108e

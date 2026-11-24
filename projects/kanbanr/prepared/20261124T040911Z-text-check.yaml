@@ -1,0 +1,26 @@
+id: 20261124T040911Z-text-check
+kind: text-check
+subject:
+  item: FTR-040
+  target: item:FTR-056
+fields:
+  outcome: confirmed
+  why: FTR-056 names FTR-040 only as part of its build order (the releases.rs chain, shared files); FTR-040 did not touch aliases, recode or the code lookups it describes.
+  covers:
+    text_changed_at: 2026-11-17T19:31:25+05:30
+    text_hash: 960b43dc7819a9c9
+    commits:
+    - ba905e7c17410fd28404c8abc2a1d6f9124c66f0
+    - e1888672c83c7c967affcfc990065a5108ceebb0
+    - aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+    edits:
+    - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+sources:
+- label: Rename an item's code and keep the old code as an alias
+  url: item:FTR-056
+- label: FTR-040 change
+  url: commit:aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+by: Claude
+origin: conversation
+at: 2026-11-24T04:09:11.139057765Z
+rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3

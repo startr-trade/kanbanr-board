@@ -1,0 +1,24 @@
+id: 20261124T050003Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: item:MNT-011
+fields:
+  outcome: confirmed
+  why: MNT-011 line 69 lists FTR-005 among items whose rows are out of scope because the sprint redefines them; it records its moment and FTR-005's build does not contradict it.
+  covers:
+    text_changed_at: 2026-11-17T19:29:45+05:30
+    text_hash: 9eb7206394464805
+    commits:
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    edits:
+    - b332fef3f1bb7dcec87d4551a14ac9ef67411bf2
+sources:
+- label: The judgement pass over the board's open manual tests
+  url: item:MNT-011
+- label: FTR-005 change
+  url: commit:0ebad249ea965f968a2966f85eacf2ba6c5c5131
+by: Claude
+origin: conversation
+at: 2026-11-24T05:00:03.177518134Z
+rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131

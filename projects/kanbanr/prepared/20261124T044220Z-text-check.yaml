@@ -1,0 +1,25 @@
+id: 20261124T044220Z-text-check
+kind: text-check
+subject:
+  item: MNT-010
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: A dated build plan (17 Nov 2026) naming MNT-010's files (scripts/test.sh, Makefile, ci.yml, ci_local.py, project.rs, KANBANR_TEST_RUNNER); the MNT-010 commits (a11cff5, 83453b5, 13e7b54) changed exactly those.
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    text_hash: d44c43513720e0cc
+    commits:
+    - a11cff59511bc9acf7139b34ca8f8ed2ae1ed740
+    - 13e7b540fd97c18469d0249be4d049d1f7a83acc
+    - 83453b5c6dba12c7634c3c84e617a823b9794c7c
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: MNT-010 change
+  url: commit:83453b5c6dba12c7634c3c84e617a823b9794c7c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:42:20.298380653Z
+rev: 83453b5c6dba12c7634c3c84e617a823b9794c7c

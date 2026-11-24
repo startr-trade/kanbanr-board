@@ -1,0 +1,28 @@
+id: 20261124T040112Z-text-check
+kind: text-check
+subject:
+  item: DEF-106
+  target: item:DEF-081
+fields:
+  outcome: confirmed
+  why: DEF-081 line 196 says ReviewPage.tsx and ReleasesPage.tsx are rebuilt by FTR-038/FTR-041 on this layer and DEF-081 does not edit them; DEF-106 (0de4713) rewrites ReviewPage on the shared cache and adds cache.ts/useQuery.ts/urls.ts entries and store.rs/dispatch.rs/openapi.rs routes (outline) additively, so the signatures and routes DEF-081 lists still hold.
+  covers:
+    text_changed_at: 2026-11-17T19:27:07+05:30
+    text_hash: bf0ad2241c715b32
+    commits:
+    - 1ad6a395d60fed46064a6dd72ae7cc2c3c9b4491
+    - e257f552c19634a69a6fe7090e67cf504608905e
+    - 53026ea068f44c231ae5e3f89ca61ddd6585f539
+    - 0de47130ae82e6fce908cdd37908b2dd1c9c4466
+    - c162a2ca8fe8d2836a4043959d4114d64ab7cff0
+    edits:
+    - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+sources:
+- label: Every monitor page fetches the whole 4 MB board two or three times, uncompressed and uncached
+  url: item:DEF-081
+- label: DEF-106 change
+  url: commit:c162a2ca8fe8d2836a4043959d4114d64ab7cff0
+by: Claude
+origin: conversation
+at: 2026-11-24T04:01:12.913368993Z
+rev: c162a2ca8fe8d2836a4043959d4114d64ab7cff0

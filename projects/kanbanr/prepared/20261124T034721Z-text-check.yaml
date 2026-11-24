@@ -1,0 +1,23 @@
+id: 20261124T034721Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: adr:ADR-0023
+fields:
+  outcome: confirmed
+  why: ADR-0023 says a judgement test's name begins 'manual:' and the stored kind stays 'manual'; judgement.rs (c6933f0) sets PREFIX='manual:' and keeps kind manual, as the ADR decides.
+  covers:
+    text_changed_at: 2026-11-17T00:02:28+05:30
+    text_hash: 9f2710f0c20a6590
+    commits:
+    - c6933f0a9f434ae445b5d52460610e1e8199f51f
+    edits: []
+sources:
+- label: A manual test is a judgement and never holds an item
+  url: doc:decisions/0023-a-manual-test-is-a-judgement-and-ne.md
+- label: FTR-039 change
+  url: commit:c6933f0a9f434ae445b5d52460610e1e8199f51f
+by: Claude
+origin: conversation
+at: 2026-11-24T03:47:21.908844258Z
+rev: c6933f0a9f434ae445b5d52460610e1e8199f51f

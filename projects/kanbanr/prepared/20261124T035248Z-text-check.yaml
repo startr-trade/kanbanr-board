@@ -1,0 +1,28 @@
+id: 20261124T035248Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: item:FTR-033
+fields:
+  outcome: confirmed
+  why: "FTR-033 says R-1 is the item's one 'manual:' test and R-2's became a walkthrough: test (Q16); this agrees with the judgement rule (c6933f0). Its main.rs/doctor.rs/readiness.rs/releases.rs/store.rs/types.ts mentions are file lists for baseline and profile work that FTR-039's additive changes do not contradict."
+  covers:
+    text_changed_at: 2026-11-17T19:31:27+05:30
+    text_hash: cab67cf13b3babc9
+    commits:
+    - c6933f0a9f434ae445b5d52460610e1e8199f51f
+    - d49555fd305fda8ba5b99d5d7d64997805a339df
+    - 27406e3e2e6de75638f574d86930bfbc15416401
+    - 1a70b19c5c69524772edd7b8b1b2c41581177ee4
+    - b2e8ee885f602201ed23878048d8f793cfa2e3cb
+    edits:
+    - b2dc55933c6343d283227afe50a404cf79d7afd1
+sources:
+- label: A project's engineering baseline, built from a practice profile asked at setup or when first needed
+  url: item:FTR-033
+- label: FTR-039 change
+  url: commit:b2e8ee885f602201ed23878048d8f793cfa2e3cb
+by: Claude
+origin: conversation
+at: 2026-11-24T03:52:48.56712961Z
+rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb

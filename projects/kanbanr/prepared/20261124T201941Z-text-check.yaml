@@ -1,0 +1,25 @@
+id: 20261124T201941Z-text-check
+kind: text-check
+subject:
+  item: DEF-090
+  target: item:FTR-057
+fields:
+  outcome: confirmed
+  why: DEF-090 changed how ReviewPage.tsx and manualTests.ts show a confirm or reject's outcome; FTR-057 says only that ManualChecks renders the rows flat and gives ReviewPage.tsx:712 as an approximate position, still true
+  covers:
+    text_changed_at: 2026-11-24T12:04:18+05:30
+    text_hash: a2aff4c8fd4a9cc3
+    commits:
+    - 1a6c9376abc78717d88aaa4f5f105bc22f81d9c4
+    - 37f5171ac032bf4cb9e1d71d175844696c471e91
+    edits:
+    - 59c2c928435a6cb1ded373999754a33dcac8e81f
+sources:
+- label: The Review page groups manual checks by item and puts the release being shipped first
+  url: item:FTR-057
+- label: DEF-090 change
+  url: commit:37f5171ac032bf4cb9e1d71d175844696c471e91
+by: Claude
+origin: conversation
+at: 2026-11-24T20:19:41.8104746Z
+rev: 37f5171ac032bf4cb9e1d71d175844696c471e91

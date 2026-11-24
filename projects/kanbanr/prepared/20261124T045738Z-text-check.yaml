@@ -1,0 +1,27 @@
+id: 20261124T045738Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: item:FTR-004
+fields:
+  outcome: confirmed
+  why: FTR-004 line 305 says a catalog row's repo:<path> source is still read from the working tree, with reading it at a position a follow-up; catalog.rs (REPO_PREFIX, repo-doc reads in status) still takes the code repository path, not a picked position.
+  covers:
+    text_changed_at: 2026-11-17T01:47:39+05:30
+    text_hash: 514acae4cc6c3dcb
+    commits:
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - 22add6ef2b9678e64cc66c34cf4a53a09e83a872
+    - e1f9964d60c54e74d5a280e44cfc787fefdd1fb5
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    - 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+    edits: []
+sources:
+- label: Read docs at the position you pick
+  url: item:FTR-004
+- label: FTR-005 change
+  url: commit:4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+by: Claude
+origin: conversation
+at: 2026-11-24T04:57:38.516508584Z
+rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d

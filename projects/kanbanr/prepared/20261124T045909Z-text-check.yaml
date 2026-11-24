@@ -1,0 +1,26 @@
+id: 20261124T045909Z-text-check
+kind: text-check
+subject:
+  item: DEF-104
+  target: item:FTR-076
+fields:
+  outcome: confirmed
+  why: FTR-076 names --accent, styles.css, urls.ts and overviewLinks.ts for the Charter page's accent-hue charts and links; DEF-104 added card and Needs-you rules and one link form (review#DLG-n) without touching the Charter page or its colours.
+  covers:
+    text_changed_at: 2026-11-17T19:31:24+05:30
+    text_hash: 1bd6ad91ca398dac
+    commits:
+    - 68cec39ec016c3f03f8573aff881332105437a37
+    - 7bff2be850c443d3c91abda4cbfc6610095e466c
+    - 421cf4e5ad11086047b33e85524fa976f7c8eb1b
+    edits:
+    - 17711ae446e046c2910579fe736252a8d0b8088c
+sources:
+- label: "The Charter page is compact and visual: goals, non-goals and constraints as tables, the way travelled toward each goal, and lessons drawn as growth"
+  url: item:FTR-076
+- label: DEF-104 change
+  url: commit:421cf4e5ad11086047b33e85524fa976f7c8eb1b
+by: Claude
+origin: conversation
+at: 2026-11-24T04:59:09.273189932Z
+rev: 421cf4e5ad11086047b33e85524fa976f7c8eb1b

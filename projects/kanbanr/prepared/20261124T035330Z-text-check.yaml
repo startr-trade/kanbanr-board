@@ -1,0 +1,26 @@
+id: 20261124T035330Z-text-check
+kind: text-check
+subject:
+  item: FTR-059
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: The plan (17 Nov) orders hooks.rs (DEF-093 -> FTR-059 -> FTR-035), recover.rs (-> FTR-059 T6) and evidence.rs (FTR-058 T1 -> FTR-059 T3 -> MNT-001) as one-holder chains; FTR-059's commits 8b46e52, 7c8ae22 and ff37b1c touch exactly those files in that position, so the dated plan records its moment accurately.
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    text_hash: d44c43513720e0cc
+    commits:
+    - 8b46e5280a0c91b10a0d898ae412f90af066cc8b
+    - fa8b2552f0d01ce01d6f934ceb32cc02e6f03e8e
+    - ff37b1c2d3f82f15d8b49283b53aed949f944bed
+    - 7c8ae22403eebc399ce4268cae3c7683c415f3ba
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: FTR-059 change
+  url: commit:7c8ae22403eebc399ce4268cae3c7683c415f3ba
+by: Claude
+origin: conversation
+at: 2026-11-24T03:53:30.674757808Z
+rev: 7c8ae22403eebc399ce4268cae3c7683c415f3ba

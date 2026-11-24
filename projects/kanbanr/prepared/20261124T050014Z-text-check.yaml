@@ -1,0 +1,26 @@
+id: 20261124T050014Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: item:SPK-001
+fields:
+  outcome: confirmed
+  why: SPK-001 line 179 says the facts revision is '' until FTR-005's facts record exists (facts::content_rev), a dated spike plan; 39d6c09 wires that function into views::project_facts, matching what the spike anticipated.
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    text_hash: 3c7c0bdd8928da76
+    commits:
+    - 39d6c09e658be665fe7a5f136781a6fbacd83a39
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - e1f9964d60c54e74d5a280e44cfc787fefdd1fb5
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    edits: []
+sources:
+- label: "Prove a view at a position: main, a branch and uncommitted"
+  url: item:SPK-001
+- label: FTR-005 change
+  url: commit:0ebad249ea965f968a2966f85eacf2ba6c5c5131
+by: Claude
+origin: conversation
+at: 2026-11-24T05:00:14.518496854Z
+rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131

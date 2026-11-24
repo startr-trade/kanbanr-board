@@ -1,0 +1,26 @@
+id: 20261124T050049Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: FTR-046 line 148 lists bits.tsx's shared components (Loading, ErrorBox, FeatureCard...); f811b58 changes FeatureCard to take a CardItem and keeps those exports, and ci.yml/package.json mentions are step and script lists DEF-081 appended to.
+  covers:
+    text_changed_at: 2026-11-17T19:29:53+05:30
+    text_hash: e4a533b72d12f0cf
+    commits:
+    - 21fdc54a596eae211d7b45f5e5965580ac7b4eb9
+    - d5728e17849301803bcf7538fe7346fedae8e381
+    - f811b5805e71737d524e76adec8645b69cb6aa2a
+    edits:
+    - 25eda99138853088d85c978bfe6ffb92987f8431
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: DEF-081 change
+  url: commit:f811b5805e71737d524e76adec8645b69cb6aa2a
+by: Claude
+origin: conversation
+at: 2026-11-24T05:00:49.443745641Z
+rev: f811b5805e71737d524e76adec8645b69cb6aa2a

@@ -1,0 +1,23 @@
+id: 20261124T041652Z-text-check
+kind: text-check
+subject:
+  item: MNT-007
+  target: item:MNT-001
+fields:
+  outcome: confirmed
+  why: MNT-001 names the Makefile only in a test-case example (cargo deny in a Makefile line is not a definition); e3862fc changed one comment in the Makefile (audit names deps.yml), which does not affect that example.
+  covers:
+    text_changed_at: 2026-11-17T08:09:09+05:30
+    text_hash: 5d1b1c0bc35e98b4
+    commits:
+    - e3862fcf155b8a1efe9d48cb22713d136470ff85
+    edits: []
+sources:
+- label: Reconcile kanbanr's evidence against its code
+  url: item:MNT-001
+- label: MNT-007 change
+  url: commit:e3862fcf155b8a1efe9d48cb22713d136470ff85
+by: Claude
+origin: conversation
+at: 2026-11-24T04:16:52.207725121Z
+rev: e3862fcf155b8a1efe9d48cb22713d136470ff85

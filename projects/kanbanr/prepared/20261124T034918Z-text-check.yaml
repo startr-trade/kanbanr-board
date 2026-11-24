@@ -1,0 +1,28 @@
+id: 20261124T034918Z-text-check
+kind: text-check
+subject:
+  item: FTR-078
+  target: item:FTR-076
+fields:
+  outcome: confirmed
+  why: FTR-076 plans the Charter page using --accent, check-ui-charts, types.ts and urls.ts. FTR-078 added a CheckFamily tally (docs, tests, signoffs, definition, approval), Doing and req_proven fields in readiness.rs, a flow and entered-status day in monitorindex.rs, the board components and model, optional types and a urls entry, and a words prop on StageStepper; nothing existing was renamed or removed. Its additions to those files are separate entries, so the Charter plan holds.
+  covers:
+    text_changed_at: 2026-11-17T19:31:24+05:30
+    text_hash: 1bd6ad91ca398dac
+    commits:
+    - 09a5c6167db22a71c58d2b3bedd91a126df25835
+    - a674fe1dc7d0c253b2854dd626c4302e9026ba73
+    - 7bc770ebe6cb9c99d62cefd32adbe992f702f7c6
+    - 3c8951ae4a7fcea71c9deac0efab50167f280fde
+    - e9459834d0e6333667b0cee4aa97cb16d6fec8fd
+    edits:
+    - 17711ae446e046c2910579fe736252a8d0b8088c
+sources:
+- label: "The Charter page is compact and visual: goals, non-goals and constraints as tables, the way travelled toward each goal, and lessons drawn as growth"
+  url: item:FTR-076
+- label: FTR-078 change
+  url: commit:e9459834d0e6333667b0cee4aa97cb16d6fec8fd
+by: Claude
+origin: conversation
+at: 2026-11-24T03:49:18.637140888Z
+rev: e9459834d0e6333667b0cee4aa97cb16d6fec8fd

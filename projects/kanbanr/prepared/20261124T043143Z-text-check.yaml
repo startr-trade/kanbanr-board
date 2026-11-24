@@ -1,0 +1,26 @@
+id: 20261124T043143Z-text-check
+kind: text-check
+subject:
+  item: MNT-001
+  target: doc:notes/design-review-2026-11-15.md
+fields:
+  outcome: confirmed
+  why: "A dated review (15 Nov): its checked line numbers for run_tests 5168, test_exists 5224 and walk_for 5245 and retro.rs record what the code held at that review; MNT-001 (efc34d8/945fa33 test kinds, Locator and plan_reconciliation in evidence.rs; 760a913 GitLocator, GET /projects/{p}/tests/reconcile and 'kanbanr tests' printing it, test_exists/walk_for removed from main.rs; 27a019d retro::run_in) replaced those later, and the review remains an accurate record of its moment."
+  covers:
+    text_changed_at: 2026-11-15T20:29:37+05:30
+    text_hash: b224f73373150f44
+    commits:
+    - 760a913168e33d91b76abbe756a7a1fbf19ead3b
+    - 27a019d429c65548edf265e9738f75176cef7d93
+    - b394d6556217779e71b86f25ace890023b943d17
+    - debfce3558a22369d885d2659147ff96dcf83e05
+    edits: []
+sources:
+- label: Design review — the v0.7/v0.8 wave (15 Nov 2026)
+  url: doc:notes/design-review-2026-11-15.md
+- label: MNT-001 change
+  url: commit:debfce3558a22369d885d2659147ff96dcf83e05
+by: Claude
+origin: conversation
+at: 2026-11-24T04:31:43.034539249Z
+rev: debfce3558a22369d885d2659147ff96dcf83e05

@@ -1,0 +1,29 @@
+id: 20261124T034849Z-text-check
+kind: text-check
+subject:
+  item: DEF-072
+  target: doc:design/process-as-configuration.md
+fields:
+  outcome: confirmed
+  why: Section 7 (lines 274-300) describes docsbuilt's offer via changed_since_fork and, at 296-300, the branch_heads lapse on shipped code or named docs, tests-only staying, rewritten branch lapsing; that matches 17ccd48's lapses_signoff and a180ad6's changed_between (None when not an ancestor).
+  covers:
+    text_changed_at: 2026-11-17T19:02:04+05:30
+    text_hash: a93dfd9e8b337695
+    commits:
+    - 17ccd4887332a05a33d30f473428a79bcee2d2ce
+    edits:
+    - be5310368855d364602c8f798408fce1bf3ebd99
+    - b9523beb9085f4ae8814cf3c03a4776619f85ae6
+    - 8339d3fc6f11ac4dde29eeb7a899557845f56539
+    - 7781701ba1bc47550550b072988948e4c789a059
+    - 007ac34d375ef58a1038dff3bb71046dfc12c40f
+    - bb3ffc3fd21d57cfba9f41a4a85d90a5b50e7c6c
+sources:
+- label: "Process is configuration: declarable guardrails on workflow transitions"
+  url: doc:design/process-as-configuration.md
+- label: DEF-072 change
+  url: commit:17ccd4887332a05a33d30f473428a79bcee2d2ce
+by: Claude
+origin: conversation
+at: 2026-11-24T03:48:49.429408791Z
+rev: 17ccd4887332a05a33d30f473428a79bcee2d2ce

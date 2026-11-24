@@ -1,0 +1,26 @@
+id: 20261124T045110Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: adr:ADR-0014
+fields:
+  outcome: confirmed
+  why: Decision 4's text says kanbanr's facts part of the view ID is SHA-256 of the board HEAD and the project's facts revision (Facts::content_rev(), '' until that record exists); 39d6c09 builds exactly this in views::project_facts.
+  covers:
+    text_changed_at: 2026-11-17T18:50:55+05:30
+    text_hash: a09f3da097697922
+    commits:
+    - 39d6c09e658be665fe7a5f136781a6fbacd83a39
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    edits:
+    - c500b2984af2ebc1ed9160472a8e3df2fdd946fa
+    - 7ef6b62cc23ab9a37260a145b450aad168d5faaf
+sources:
+- label: Code intelligence is linked by a contract, and docs follow the code
+  url: doc:decisions/0014-code-intelligence-is-linked-by-a-contrac.md
+- label: FTR-005 change
+  url: commit:0ebad249ea965f968a2966f85eacf2ba6c5c5131
+by: Claude
+origin: conversation
+at: 2026-11-24T04:51:10.967747036Z
+rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131

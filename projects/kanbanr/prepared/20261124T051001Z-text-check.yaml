@@ -1,0 +1,25 @@
+id: 20261124T051001Z-text-check
+kind: text-check
+subject:
+  item: DEF-034
+  target: item:FTR-043
+fields:
+  outcome: confirmed
+  why: Its Past tab orders releases by version_key and depends on DEF-034 T1 (version_key), which c5003ae added as pub releases::version_key; the other DEF-034 names (ci.yml step, package.json script, types.ts, dispatch undo route) are not what it relies on.
+  covers:
+    text_changed_at: 2026-11-17T09:35:01+05:30
+    text_hash: 0984d05788f8ae7a
+    commits:
+    - 7d5815780d923f9afb47e7484fe996f92a9dec21
+    - e190ff311297a3d5676106f511b679bb6eb6aa53
+    - 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+    edits: []
+sources:
+- label: One Plan page joins the Gantt and the Schedule, with Current, Planned and Past tabs and today in focus
+  url: item:FTR-043
+- label: DEF-034 change
+  url: commit:9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+by: Claude
+origin: conversation
+at: 2026-11-24T05:10:01.411357543Z
+rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8

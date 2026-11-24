@@ -1,0 +1,25 @@
+id: 20261124T034858Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: doc:notes/v080-design-decisions-2026-11-16.md
+fields:
+  outcome: confirmed
+  why: A dated note recording its own moment (before FTR-033 was built); what it says about the names it carries was accurate then and FTR-033's later additive change does not alter that record.
+  covers:
+    text_changed_at: 2026-11-16T23:39:06+05:30
+    text_hash: 8e1c7347572c8555
+    commits:
+    - 40a4b0034b42a7d56e513843215f4d37773f0c58
+    - 9667c8e3ce3811adc1f39609a466a6c2bb374cf9
+    - 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+    edits: []
+sources:
+- label: "v0.8.0 design wave: the decisions (16 Nov 2026)"
+  url: doc:notes/v080-design-decisions-2026-11-16.md
+- label: FTR-033 change
+  url: commit:7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+by: Claude
+origin: conversation
+at: 2026-11-24T03:48:58.126548585Z
+rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0

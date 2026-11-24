@@ -1,0 +1,31 @@
+id: 20261124T045257Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: item:FTR-035
+fields:
+  outcome: confirmed
+  why: FTR-035 plans the --pass option on approve, ratify and signoff and the conversation-mode option in ReviewPage.tsx's decisions panel; FTR-038 added reviewgroups.rs (summary, slice, evidence, POST /review/decide as the person-only Verdict::GroupDecision), three group reads with warm-up, rebuilt ReviewPage.tsx as a shell over pages/review/* components (GroupView, ReviewRow, the Evidence files), removed BatchBar, and made nothing arrive selected; the earlier routes, prepared confirm and reject and the verdict rules are unchanged. FTR-038 did not change those commands or the mode guard, and the panel moved to DecisionsHere.
+  covers:
+    text_changed_at: 2026-11-17T19:31:26+05:30
+    text_hash: f8406f5b14b72933
+    commits:
+    - 7ec343570ce9b7ec7b394ddc0cae639084eaa969
+    - 993a2a832ce1625947bd5f9f38584eaa3cf6e24f
+    - eee455ab73f504a17faf728d12c1daef33e36648
+    - ec00eb0a90bc0f66f49e7939ba69b657485868e2
+    - bb3a9241ea13dbc9b966b3a169eaca3dbd9fdd65
+    - db171d7102df0e16fb9b8064d138fa42fc8d886f
+    - 44f8ee2e48cc152521578c8cce99cfd1596c1c63
+    - c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159
+    edits:
+    - 75a076d4891c2e8f87dd28f6e373dea46d74cbfc
+sources:
+- label: Decisions taken in the conversation, through a one-time pass
+  url: item:FTR-035
+- label: FTR-038 change
+  url: commit:c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159
+by: Claude
+origin: conversation
+at: 2026-11-24T04:52:57.569755322Z
+rev: c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159

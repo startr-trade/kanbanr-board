@@ -1,0 +1,23 @@
+id: 20261124T045543Z-text-check
+kind: text-check
+subject:
+  item: FTR-062
+  target: item:FTR-071
+fields:
+  outcome: confirmed
+  why: FTR-071 plans 'read_queue' moved from the CLI to buildplan.rs so the daemon can read the merge queue, with mergequeue.rs reading through it; FTR-062 (84175c0, 6d7c7bd) keeps read_queue in mergequeue.rs (65) and only made the queue writes atomic, so that plan line describes work still to do.
+  covers:
+    text_changed_at: 2026-11-21T11:09:45+05:30
+    text_hash: 01447835cec3fe93
+    commits:
+    - 6d7c7bd71422b01b3619d3a0a24e2a50579ab60f
+    edits: []
+sources:
+- label: "The integration line's state is visible: what merged, conflicts resolved, semantic breaks, and the last green result of each gate"
+  url: item:FTR-071
+- label: FTR-062 change
+  url: commit:6d7c7bd71422b01b3619d3a0a24e2a50579ab60f
+by: Claude
+origin: conversation
+at: 2026-11-24T04:55:43.300443764Z
+rev: 6d7c7bd71422b01b3619d3a0a24e2a50579ab60f

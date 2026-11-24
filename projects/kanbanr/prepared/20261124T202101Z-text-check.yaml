@@ -1,0 +1,25 @@
+id: 20261124T202101Z-text-check
+kind: text-check
+subject:
+  item: FTR-055
+  target: item:FTR-037
+fields:
+  outcome: confirmed
+  why: FTR-037 says core prepare accepts batch in the body and a walkthrough prepares one batch; it does not say which CLI prepare commands take --batch, and FTR-055 only added the flag to four
+  covers:
+    text_changed_at: 2026-11-24T12:03:07+05:30
+    text_hash: a1c7fcd4cc6530ba
+    commits:
+    - 9c3d2bdaee146a8cc14da39bb9de88ed84cb1296
+    edits:
+    - 60483c65081590f64b0960c754bf4a3063e00466
+    - ee54443f038b7e9f500149ce77faede90f810927
+sources:
+- label: "Walkthroughs that run themselves: the guide's runs driven headlessly, decisions taken on the scratch board by a scripted person, every question and board claim captured"
+  url: item:FTR-037
+- label: FTR-055 change
+  url: commit:9c3d2bdaee146a8cc14da39bb9de88ed84cb1296
+by: Claude
+origin: conversation
+at: 2026-11-24T20:21:01.843698356Z
+rev: 9c3d2bdaee146a8cc14da39bb9de88ed84cb1296

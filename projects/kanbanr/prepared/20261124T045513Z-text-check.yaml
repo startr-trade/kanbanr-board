@@ -1,0 +1,24 @@
+id: 20261124T045513Z-text-check
+kind: text-check
+subject:
+  item: MNT-010
+  target: item:FTR-058
+fields:
+  outcome: confirmed
+  why: FTR-058 reads nextest lines and JUnit reports and names --locked and ci_local.py; a11cff5/f97628b/83453b5 produce those nextest lines and the JUnit report through scripts/test.sh, matching what FTR-058 reads.
+  covers:
+    text_changed_at: 2026-11-17T01:03:59+05:30
+    text_hash: 31dc6fcc2b0fd4ab
+    commits:
+    - a11cff59511bc9acf7139b34ca8f8ed2ae1ed740
+    - 83453b5c6dba12c7634c3c84e617a823b9794c7c
+    edits: []
+sources:
+- label: kanbanr capture keeps each test's duration, and the board shows slow and slowing tests
+  url: item:FTR-058
+- label: MNT-010 change
+  url: commit:83453b5c6dba12c7634c3c84e617a823b9794c7c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:55:13.571281994Z
+rev: 83453b5c6dba12c7634c3c84e617a823b9794c7c

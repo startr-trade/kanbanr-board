@@ -1,0 +1,24 @@
+id: 20261124T035011Z-text-check
+kind: text-check
+subject:
+  item: DEF-093
+  target: doc:notes/v080-design-decisions-2026-11-16.md
+fields:
+  outcome: confirmed
+  why: B-37 (line 331) says 8000 bytes via KANBANR_SESSION_BUDGET with a floor of 2000, command kanbanr recover, same sections when it fits; e04d277 and the session-start scripts implement exactly that (BUDGET_ENV, --budget, head -c ${KANBANR_SESSION_BUDGET:-8000}).
+  covers:
+    text_changed_at: 2026-11-16T23:39:06+05:30
+    text_hash: 8e1c7347572c8555
+    commits:
+    - e04d277ce404ce8f322a2471f11adce368cd85ac
+    - d315a0187bb62f6582777edbf05eace1699ad4a0
+    edits: []
+sources:
+- label: "v0.8.0 design wave: the decisions (16 Nov 2026)"
+  url: doc:notes/v080-design-decisions-2026-11-16.md
+- label: DEF-093 change
+  url: commit:d315a0187bb62f6582777edbf05eace1699ad4a0
+by: Claude
+origin: conversation
+at: 2026-11-24T03:50:11.438015627Z
+rev: d315a0187bb62f6582777edbf05eace1699ad4a0

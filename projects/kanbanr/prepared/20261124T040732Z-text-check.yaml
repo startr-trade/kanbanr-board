@@ -1,0 +1,27 @@
+id: 20261124T040732Z-text-check
+kind: text-check
+subject:
+  item: FTR-057
+  target: item:FTR-038
+fields:
+  outcome: confirmed
+  why: FTR-038's mentions are the ci.yml, ci_local.py, package.json, styles.css and types.ts file lists for its review groups; FTR-057 (80d2cda) added ManualGroup under review/ and CSS in the same files, which FTR-038 anticipates as the Manual group (its slice) and does not contradict.
+  covers:
+    text_changed_at: 2026-11-17T19:27:21+05:30
+    text_hash: 2c12549f82d10c9f
+    commits:
+    - d232d66ee17ccaafa39c168b0536ededcac1d63e
+    - 7eef7ffd3b4b5c868a529ba5b0a6f6b6dfa21164
+    - 72f05539759bc62c984a651357d8b81cb7466a00
+    - 80d2cda12ee4722a894dfc58c38d4bdef79ef637
+    edits:
+    - 6c1b159dff898aff408d62c1b96e847389969b31
+sources:
+- label: The Review page groups waiting decisions by the decision, and the person selects within one group
+  url: item:FTR-038
+- label: FTR-057 change
+  url: commit:80d2cda12ee4722a894dfc58c38d4bdef79ef637
+by: Claude
+origin: conversation
+at: 2026-11-24T04:07:32.073419441Z
+rev: 80d2cda12ee4722a894dfc58c38d4bdef79ef637

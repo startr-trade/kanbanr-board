@@ -1,0 +1,23 @@
+id: 20261124T043254Z-text-check
+kind: text-check
+subject:
+  item: FTR-048
+  target: item:DEF-104
+fields:
+  outcome: confirmed
+  why: DEF-104 plans the card hint with --text-muted and the Overview Needs-you lines; FTR-048 added attention.rs, overview.rs and items.rs with GET attention, overview and items routes, the Overview and Items pages, the Needs-you badge and drawer, moved the Board to /p/<project>/board under a new Overview at the project root, warmed two more routes, and gave Timeline one mark per day. c1ff3c9 only changed the Overview's milestone rows and Items code wrapping, so the delegated hint plan is untouched.
+  covers:
+    text_changed_at: 2026-11-17T19:28:50+05:30
+    text_hash: 495852df1a8b9586
+    commits:
+    - c1ff3c936e947adfeaeb535042490b53cb061d97
+    edits: []
+sources:
+- label: A card says 'waiting on you' for a decision Claude holds under a delegation
+  url: item:DEF-104
+- label: FTR-048 change
+  url: commit:c1ff3c936e947adfeaeb535042490b53cb061d97
+by: Claude
+origin: conversation
+at: 2026-11-24T04:32:54.169780891Z
+rev: c1ff3c936e947adfeaeb535042490b53cb061d97

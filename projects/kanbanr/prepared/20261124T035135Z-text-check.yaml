@@ -1,0 +1,24 @@
+id: 20261124T035135Z-text-check
+kind: text-check
+subject:
+  item: DEF-093
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: MNT-002 names kanbanr-cli/src/main.rs only for include_str! sites of the docs paths it moves (lines 92, 154, 193 as at its moment); 8148797 refactors board/activity printers in main.rs without touching those include_str! sites, and the item's line numbers record its build moment.
+  covers:
+    text_changed_at: 2026-11-17T00:45:38+05:30
+    text_hash: cd6bb3bc758bfa15
+    commits:
+    - 8148797457392d1f1a98c153a0922614b3b265f0
+    - e04d277ce404ce8f322a2471f11adce368cd85ac
+    edits: []
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: DEF-093 change
+  url: commit:e04d277ce404ce8f322a2471f11adce368cd85ac
+by: Claude
+origin: conversation
+at: 2026-11-24T03:51:35.992834186Z
+rev: e04d277ce404ce8f322a2471f11adce368cd85ac

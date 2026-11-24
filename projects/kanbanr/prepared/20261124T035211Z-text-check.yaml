@@ -1,0 +1,23 @@
+id: 20261124T035211Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: item:DOC-010
+fields:
+  outcome: confirmed
+  why: DOC-010 is about the agile guide's chore path and docs-folded waiting on a manual check; review.rs changed by FTR-039 (d49555f) only gained ReviewEntry.tests_only, which does not touch the guide claims.
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    text_hash: 25116dd5fa867cd6
+    commits:
+    - d49555fd305fda8ba5b99d5d7d64997805a339df
+    edits: []
+sources:
+- label: The agile guide says chores skip Review and omits that a granted delegation does nothing until the mode changes
+  url: item:DOC-010
+- label: FTR-039 change
+  url: commit:d49555fd305fda8ba5b99d5d7d64997805a339df
+by: Claude
+origin: conversation
+at: 2026-11-24T03:52:11.108708821Z
+rev: d49555fd305fda8ba5b99d5d7d64997805a339df

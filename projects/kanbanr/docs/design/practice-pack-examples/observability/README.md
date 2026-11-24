@@ -11,5 +11,7 @@ apart, and makes each release provision the dashboards the person chose.
 
 It uses every schema feature the spec defines, including several that are proposed and wait for
 FTR-033's design review: `explain`, `measure`, requirement templates, checks of the fixed kinds,
-`excludes`, `conflicts` and the semver version. Run its tests with `kanbanr profile test
-observability/` on a scratch board inside the fence.
+`excludes`, `conflicts` and the semver version. No command runs it yet: `kanbanr profile test`
+is proposed in the spec (9.3) and does not exist, and `kanbanr profile check` does not yet accept the
+proposed fields, such as the semver version. Read it against the spec until the design review settles them.
+

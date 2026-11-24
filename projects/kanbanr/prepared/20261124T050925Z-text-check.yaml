@@ -1,0 +1,31 @@
+id: 20261124T050925Z-text-check
+kind: text-check
+subject:
+  item: DEF-034
+  target: item:FTR-033
+fields:
+  outcome: confirmed
+  why: It names releases.rs, dispatch.rs, lib.rs and origin.rs for its own work and counts Verdict::ALL relatively ('17 at v0.7.0', '+1'); DEF-034 added no Verdict variant (release undo maps to Verdict::Promote) and only reworded release buttons and added undo, so its design stands.
+  covers:
+    text_changed_at: 2026-11-17T19:31:27+05:30
+    text_hash: cab67cf13b3babc9
+    commits:
+    - 424b4b0b0af838edda9e4cff9579c90d6ac939fb
+    - c5003ae5db5b5c525af5ca7c7acd4dfd681e91db
+    - fbce3e806d197b9ee42ca06008030205456f7751
+    - d22abb58b600b4e11cfa98d27aa16a2c0306ec25
+    - 7d5815780d923f9afb47e7484fe996f92a9dec21
+    - 4d0438f1c0c4345ccae2cb28a83254ce4ffbd467
+    - e190ff311297a3d5676106f511b679bb6eb6aa53
+    - 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+    edits:
+    - b2dc55933c6343d283227afe50a404cf79d7afd1
+sources:
+- label: A project's engineering baseline, built from a practice profile asked at setup or when first needed
+  url: item:FTR-033
+- label: DEF-034 change
+  url: commit:9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+by: Claude
+origin: conversation
+at: 2026-11-24T05:09:25.44335405Z
+rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8

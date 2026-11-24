@@ -1,0 +1,28 @@
+id: 20261124T034841Z-text-check
+kind: text-check
+subject:
+  item: FTR-078
+  target: item:DEF-104
+fields:
+  outcome: confirmed
+  why: DEF-104 plans NextStage.delegated, for_you, nextStageHint and the card hint styles with --text-muted. FTR-078 added a CheckFamily tally (docs, tests, signoffs, definition, approval), Doing and req_proven fields in readiness.rs, a flow and entered-status day in monitorindex.rs, the board components and model, optional types and a urls entry, and a words prop on StageStepper; nothing existing was renamed or removed. The card's for_you rule and hint design it records are untouched, and the cardText change was only an optional checks field.
+  covers:
+    text_changed_at: 2026-11-17T19:28:50+05:30
+    text_hash: 495852df1a8b9586
+    commits:
+    - 09a5c6167db22a71c58d2b3bedd91a126df25835
+    - 7bc770ebe6cb9c99d62cefd32adbe992f702f7c6
+    - 3c8951ae4a7fcea71c9deac0efab50167f280fde
+    - e9459834d0e6333667b0cee4aa97cb16d6fec8fd
+    edits:
+    - a2d4b9f08bce941db0311dafcccb61b4e34270ea
+    - 2662142c122ade1f57369ee75180da6edf547616
+sources:
+- label: A card says 'waiting on you' for a decision Claude holds under a delegation
+  url: item:DEF-104
+- label: FTR-078 change
+  url: commit:e9459834d0e6333667b0cee4aa97cb16d6fec8fd
+by: Claude
+origin: conversation
+at: 2026-11-24T03:48:41.015099511Z
+rev: e9459834d0e6333667b0cee4aa97cb16d6fec8fd

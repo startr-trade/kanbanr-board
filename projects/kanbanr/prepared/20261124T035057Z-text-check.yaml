@@ -1,0 +1,24 @@
+id: 20261124T035057Z-text-check
+kind: text-check
+subject:
+  item: MNT-009
+  target: item:DEF-075
+fields:
+  outcome: confirmed
+  why: DEF-075 plans undeclared_docs_warning, doctor's scan_declared_docs and Store::check_gate; MNT-009 added a vocab module (canonical ISO 25010 tags and Zachman columns), made the definition write store new tags canonical in store.rs, made adr new/create_with_body refuse unknown values, made doctor count a quality once and warn on an unknown Zachman column, and reworded one adr new help line in main.rs None of those functions changed, and the plan puts DEF-075 T4 after MNT-009 T4 on doctor.rs.
+  covers:
+    text_changed_at: 2026-11-17T01:04:03+05:30
+    text_hash: 7daa496bd66455f1
+    commits:
+    - d25a3ff2a0112b7b5d941bda33812f0c60384ee3
+    - 43bbddd339b6297b3e55389e489a936ade4a14e6
+    edits: []
+sources:
+- label: The 'declares no docs it affects' warning names no way to confirm a doc-free item, and fires only after the move
+  url: item:DEF-075
+- label: MNT-009 change
+  url: commit:43bbddd339b6297b3e55389e489a936ade4a14e6
+by: Claude
+origin: conversation
+at: 2026-11-24T03:50:57.854789036Z
+rev: 43bbddd339b6297b3e55389e489a936ade4a14e6

@@ -1,0 +1,29 @@
+id: 20261124T042141Z-text-check
+kind: text-check
+subject:
+  item: FTR-004
+  target: doc:design/overview.md
+fields:
+  outcome: confirmed
+  why: The overview already describes 'Docs at a position (FTR-004)' with picks.rs and repodocs.rs and says a doc is read there and never checked out, which is what be9ebc1 and 6842ab9 built; its --at/--json mentions are FTR-003's position and view commands.
+  covers:
+    text_changed_at: 2026-11-17T18:53:04+05:30
+    text_hash: d7253ecd5cd52e6b
+    commits:
+    - b796d845a6eec433e6569990bf98479cb9956cef
+    - 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+    edits:
+    - 2f6abf323a102693e55000795eab76ec88174afa
+    - 9c1b7449b967ee3dbbd5607492efa202c1f30678
+    - 5d262f80bc3f6e167f0c2cf3d51bb2e27eb4f703
+    - 48bc48ea07abce74cff38f560ab2ec2390700414
+    - 4028a1dc09ab8a4df6243706e4cb5304516f54db
+sources:
+- label: Architecture overview
+  url: doc:design/overview.md
+- label: FTR-004 change
+  url: commit:3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+by: Claude
+origin: conversation
+at: 2026-11-24T04:21:41.961583344Z
+rev: 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52

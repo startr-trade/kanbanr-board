@@ -1,0 +1,34 @@
+id: 20261124T040839Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: item:FTR-056
+fields:
+  outcome: confirmed
+  why: FTR-056's code rename and alias flow is untouched; FTR-033's changes to config.rs, decisions.rs and store.rs add baseline records and routes only.
+  covers:
+    text_changed_at: 2026-11-17T19:31:25+05:30
+    text_hash: 960b43dc7819a9c9
+    commits:
+    - 40a4b0034b42a7d56e513843215f4d37773f0c58
+    - e92d11ef54182a13bc67fba54a55a4394de381eb
+    - 8bfb240d79365b57c5b81ac7e404f81d95907f78
+    - 9667c8e3ce3811adc1f39609a466a6c2bb374cf9
+    - 63f242e4fc3a45ac02e56bb8850a313be0374e1e
+    - 0c84e1fd9f43060240e2687255c8e8f3d7be663a
+    - cef14659c8b2730e6a409d238cc00b14f2b2de2c
+    - 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+    - 90b7e73d58fbc760b4f939f6023150a4f957c043
+    - 3d862f1c4769f4362dfd8fe393289772a8f2d547
+    - 76c8ce785e488609a782ee60296d5f772c7ddcc4
+    edits:
+    - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+sources:
+- label: Rename an item's code and keep the old code as an alias
+  url: item:FTR-056
+- label: FTR-033 change
+  url: commit:76c8ce785e488609a782ee60296d5f772c7ddcc4
+by: Claude
+origin: conversation
+at: 2026-11-24T04:08:39.639966447Z
+rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4

@@ -1,0 +1,23 @@
+id: 20261124T044535Z-text-check
+kind: text-check
+subject:
+  item: DEF-092
+  target: item:DEF-086
+fields:
+  outcome: confirmed
+  why: DEF-086 adds a skill sentence and a test in skill.rs; DEF-092's only skill.rs edit capitalised 'On an item's branch...' in a different test's expected string, which does not touch DEF-086's sentence or test.
+  covers:
+    text_changed_at: 2026-11-17T04:26:02+05:30
+    text_hash: 40e7e721bbcf0937
+    commits:
+    - 697f167ebd43bcd49dd023edbd72b5e1a96c7747
+    edits: []
+sources:
+- label: The skill says a test is never a kanbanr command, just below the rule that kanbanr proves walkthrough tests
+  url: item:DEF-086
+- label: DEF-092 change
+  url: commit:697f167ebd43bcd49dd023edbd72b5e1a96c7747
+by: Claude
+origin: conversation
+at: 2026-11-24T04:45:35.290299303Z
+rev: 697f167ebd43bcd49dd023edbd72b5e1a96c7747

@@ -1,0 +1,23 @@
+id: 20261124T044807Z-text-check
+kind: text-check
+subject:
+  item: DEF-092
+  target: item:MNT-001
+fields:
+  outcome: confirmed
+  why: MNT-001 reconciles evidence against code; DEF-092's coderepo.rs change added a test and block-refresh reading, which does not affect the evidence reconciliation MNT-001 describes.
+  covers:
+    text_changed_at: 2026-11-17T08:09:09+05:30
+    text_hash: 5d1b1c0bc35e98b4
+    commits:
+    - 82cab20f1ae3f0ecbcaa804a607cd455ac8c62ea
+    edits: []
+sources:
+- label: Reconcile kanbanr's evidence against its code
+  url: item:MNT-001
+- label: DEF-092 change
+  url: commit:82cab20f1ae3f0ecbcaa804a607cd455ac8c62ea
+by: Claude
+origin: conversation
+at: 2026-11-24T04:48:07.150086377Z
+rev: 82cab20f1ae3f0ecbcaa804a607cd455ac8c62ea

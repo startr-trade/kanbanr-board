@@ -1,0 +1,24 @@
+id: 20261124T043637Z-text-check
+kind: text-check
+subject:
+  item: DEF-113
+  target: doc:design/components/monitor.md
+fields:
+  outcome: confirmed
+  why: The doc's dispatch.rs statement is about the four GET read routes (DEF-113 added a POST retire route), and its --sp-1 token is the 0.25 rem space token, which DEF-113's .manual-retire rule only uses.
+  covers:
+    text_changed_at: 2026-11-17T18:53:16+05:30
+    text_hash: 4fdb193b0ddd6933
+    commits:
+    - a8413a31df8bc28c36eef57c525be80b6046ca6d
+    - d4b845452f35b18bd56bb3ac8acd258fc8845e53
+    edits: []
+sources:
+- label: The monitor
+  url: doc:design/components/monitor.md
+- label: DEF-113 change
+  url: commit:d4b845452f35b18bd56bb3ac8acd258fc8845e53
+by: Claude
+origin: conversation
+at: 2026-11-24T04:36:37.751750084Z
+rev: d4b845452f35b18bd56bb3ac8acd258fc8845e53

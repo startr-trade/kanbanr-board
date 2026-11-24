@@ -1,0 +1,31 @@
+id: 20261124T041728Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:FTR-005
+fields:
+  outcome: confirmed
+  why: FTR-005 says docs paths are docs/guide/... because MNT-002's move lands first, and that MNT-002 gives repository docs their home in docs/system, which is what MNT-002 built.
+  covers:
+    text_changed_at: 2026-11-17T19:27:59+05:30
+    text_hash: ee1ae3a03b42c97a
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    - 15e5561579db1049939cc964df82f54cd2445b74
+    - 7b6354e1fd41abea0d5e7194611e307ded768ec7
+    - 421229ebdcce61b6a9326ac70204f9d0daaed563
+    - 85c805b02ad704b21a056480b0850c0d07519ad3
+    - 43ebf640a84ce813b1a98cb08908fea2a9568777
+    edits:
+    - 3ec351071a5a1e799fcb39de5b4f0ffe8141c6e4
+sources:
+- label: A content catalog and the project's facts
+  url: item:FTR-005
+- label: MNT-002 change
+  url: commit:43ebf640a84ce813b1a98cb08908fea2a9568777
+by: Claude
+origin: conversation
+at: 2026-11-24T04:17:28.700875186Z
+rev: 43ebf640a84ce813b1a98cb08908fea2a9568777

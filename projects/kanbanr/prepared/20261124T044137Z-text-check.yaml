@@ -1,0 +1,26 @@
+id: 20261124T044137Z-text-check
+kind: text-check
+subject:
+  item: DEF-113
+  target: item:FTR-039
+fields:
+  outcome: confirmed
+  why: FTR-039's rule on manual checks being judgement tests and the cut pass is unchanged; its 'retires it as covered' line is the test-retirement of the judgement pass, not DEF-113's retirement of a shipped release's check.
+  covers:
+    text_changed_at: 2026-11-17T19:29:44+05:30
+    text_hash: dc979f51a035d223
+    commits:
+    - d0f53612fc471e9cf73a94298adb3bac438e33b2
+    - ed3c17b60ebb7da4c48fd9259718ffd06d8e07f0
+    - 3bcd619a58b98d22d3b1a9c8bbdba6f8718f2fcb
+    - d4b845452f35b18bd56bb3ac8acd258fc8845e53
+    edits: []
+sources:
+- label: "A manual check is only for a person's judgement: a rule kanbanr enforces, and one pass that clears the backlog"
+  url: item:FTR-039
+- label: DEF-113 change
+  url: commit:d4b845452f35b18bd56bb3ac8acd258fc8845e53
+by: Claude
+origin: conversation
+at: 2026-11-24T04:41:37.691686979Z
+rev: d4b845452f35b18bd56bb3ac8acd258fc8845e53

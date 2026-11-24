@@ -1,0 +1,24 @@
+id: 20261124T040427Z-text-check
+kind: text-check
+subject:
+  item: FTR-057
+  target: item:DEF-090
+fields:
+  outcome: confirmed
+  why: DEF-090 names manualTests.ts (Outcome, outcomeOf) and the ci/package.json check list; FTR-057 (72f0553, 80d2cda) added manualGroups and ItemGroup to manualTests.ts and another web check, leaving Outcome and outcomeOf as described.
+  covers:
+    text_changed_at: 2026-11-17T04:00:43+05:30
+    text_hash: a16b70bea38c4e9f
+    commits:
+    - 72f05539759bc62c984a651357d8b81cb7466a00
+    - 80d2cda12ee4722a894dfc58c38d4bdef79ef637
+    edits: []
+sources:
+- label: Rejecting a prepared manual result on the Review page shows no outcome, so the form stays and invites a second click
+  url: item:DEF-090
+- label: FTR-057 change
+  url: commit:80d2cda12ee4722a894dfc58c38d4bdef79ef637
+by: Claude
+origin: conversation
+at: 2026-11-24T04:04:27.016088654Z
+rev: 80d2cda12ee4722a894dfc58c38d4bdef79ef637

@@ -1,0 +1,23 @@
+id: 20261124T034712Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: doc:notes/v080-design-decisions-2026-11-16.md
+fields:
+  outcome: confirmed
+  why: "A-K3 says FTR-039's one-judgement rule makes MNT-001 split its manual test into a walkthrough: test and a short 'manual:' test; judgement.rs (c6933f0) enforces exactly one 'manual:'-named judgement test per item, so the dated record is accurate."
+  covers:
+    text_changed_at: 2026-11-16T23:39:06+05:30
+    text_hash: 8e1c7347572c8555
+    commits:
+    - c6933f0a9f434ae445b5d52460610e1e8199f51f
+    edits: []
+sources:
+- label: "v0.8.0 design wave: the decisions (16 Nov 2026)"
+  url: doc:notes/v080-design-decisions-2026-11-16.md
+- label: FTR-039 change
+  url: commit:c6933f0a9f434ae445b5d52460610e1e8199f51f
+by: Claude
+origin: conversation
+at: 2026-11-24T03:47:12.568712173Z
+rev: c6933f0a9f434ae445b5d52460610e1e8199f51f

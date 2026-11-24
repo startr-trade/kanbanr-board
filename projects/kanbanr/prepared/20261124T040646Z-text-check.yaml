@@ -1,0 +1,27 @@
+id: 20261124T040646Z-text-check
+kind: text-check
+subject:
+  item: FTR-040
+  target: item:FTR-041
+fields:
+  outcome: confirmed
+  why: FTR-041 mentions FTR-040 only as a reason for deep links to one release and for dispatch/openapi/urls.ts edits; FTR-040 added /api/boards and ?board= without touching the releases routes, so its claims hold.
+  covers:
+    text_changed_at: 2026-11-17T19:31:29+05:30
+    text_hash: b1a64ede7fd3c9f5
+    commits:
+    - ba905e7c17410fd28404c8abc2a1d6f9124c66f0
+    - eb5abe0bc2915d5f1414e481af214b747b3705f6
+    - f8fd209702b4109efebb26547883a389ea45b7d7
+    - aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+    edits:
+    - a85739a621bc4414cce4d5002cad0a76c84d265f
+sources:
+- label: The Releases page groups releases into Current, Planned and Released tabs, each release an accordion with a table of its items
+  url: item:FTR-041
+- label: FTR-040 change
+  url: commit:aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+by: Claude
+origin: conversation
+at: 2026-11-24T04:06:46.011531283Z
+rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3

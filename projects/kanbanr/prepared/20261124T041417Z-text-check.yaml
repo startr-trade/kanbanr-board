@@ -1,0 +1,30 @@
+id: 20261124T041417Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: item:FTR-038
+fields:
+  outcome: confirmed
+  why: FTR-038 says its summary/slice routes are memoised per board revision by DEF-081 (line 20), uses urls.ts/api.ts/types.ts and the exemption in check-whole-board.mjs that DEF-081's f811b58 created (ReviewPage is exempt until T5); both hold as DEF-081 built them.
+  covers:
+    text_changed_at: 2026-11-17T19:27:21+05:30
+    text_hash: 2c12549f82d10c9f
+    commits:
+    - 6ab98441553d1b4d0ab5e81dcf0da51b0725b64c
+    - 21fdc54a596eae211d7b45f5e5965580ac7b4eb9
+    - 657049443a03ac1d87053f89bd001bc387143421
+    - d5728e17849301803bcf7538fe7346fedae8e381
+    - f811b5805e71737d524e76adec8645b69cb6aa2a
+    - c7a8e21e57c8226364b1f0fa9dbe8356565bb1bb
+    - 066e4ed46977a5d7ba7af1060720ecd1b8702245
+    edits:
+    - 6c1b159dff898aff408d62c1b96e847389969b31
+sources:
+- label: The Review page groups waiting decisions by the decision, and the person selects within one group
+  url: item:FTR-038
+- label: DEF-081 change
+  url: commit:066e4ed46977a5d7ba7af1060720ecd1b8702245
+by: Claude
+origin: conversation
+at: 2026-11-24T04:14:17.072229339Z
+rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245

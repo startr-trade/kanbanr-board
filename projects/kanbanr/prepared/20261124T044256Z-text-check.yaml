@@ -1,0 +1,25 @@
+id: 20261124T044256Z-text-check
+kind: text-check
+subject:
+  item: DEF-080
+  target: item:DEF-089
+fields:
+  outcome: confirmed
+  why: DEF-089 names ReviewPage.tsx, ci.yml, package.json and ci_local.py for showing each prepared result's runbook check id; DEF-080 added a separate check step and a delegation-panel line there, so DEF-089's claims hold.
+  covers:
+    text_changed_at: 2026-11-17T19:28:30+05:30
+    text_hash: b5a2398d394ba3f9
+    commits:
+    - 750ed67d32e02c54e35d6cdcc60897078f0d6583
+    edits:
+    - cdcd7cbd5828e442172e3faf68a51d0efb0b4d9f
+    - dcaf8dc61c191e826058e5b80ca4edade4c97917
+sources:
+- label: A walkthrough's prepared results name the commit checked out where it ran, not the build it tested
+  url: item:DEF-089
+- label: DEF-080 change
+  url: commit:750ed67d32e02c54e35d6cdcc60897078f0d6583
+by: Claude
+origin: conversation
+at: 2026-11-24T04:42:56.638434758Z
+rev: 750ed67d32e02c54e35d6cdcc60897078f0d6583

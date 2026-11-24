@@ -1,0 +1,25 @@
+id: 20261124T043528Z-text-check
+kind: text-check
+subject:
+  item: DEF-076
+  target: item:DEF-043
+fields:
+  outcome: confirmed
+  why: DEF-043 is about checks that need a push blocking Promote to main and ratifying overrides; DEF-076's readiness.rs/store.rs change adds a build-stage helper for manual checks and leaves those rules untouched.
+  covers:
+    text_changed_at: 2026-11-15T00:53:54+05:30
+    text_hash: 069cb589c1113efe
+    commits:
+    - a959afa993f2b013ba7319aa2b8c29d3b4793d08
+    - d0af9a7b7034ef8cab5d680ba57f0ff69aa0c434
+    - 11ab9344ec08e193d083792181526ec87083b32d
+    edits: []
+sources:
+- label: Checks that need a push block Promote to main, and the overrides past them are never ratified
+  url: item:DEF-043
+- label: DEF-076 change
+  url: commit:11ab9344ec08e193d083792181526ec87083b32d
+by: Claude
+origin: conversation
+at: 2026-11-24T04:35:28.980160261Z
+rev: 11ab9344ec08e193d083792181526ec87083b32d

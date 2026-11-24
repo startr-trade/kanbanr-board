@@ -1,0 +1,26 @@
+id: 20261124T042008Z-text-check
+kind: text-check
+subject:
+  item: FTR-047
+  target: doc:design/components/monitor.md
+fields:
+  outcome: confirmed
+  why: Lines 249-259 describe the tokens (--fs-1..--fs-5, colours, legacy aliases) and line 349 says check:nav covers R-1 to R-8; FTR-047 (ae594c6 nav.ts/navState.ts and a ci step+script; 4719737 App.tsx nav, an empty NeedsYou.tsx slot, nav CSS; 8f9e01f narrow top bar and a token lint over every page stylesheet; 9832017 one new layout token --review-reason-w); no colour or type token value changed, and 8f9e01f's two new check-nav rules are labelled R-4 (narrow top bar, wide content in its frame), so the 'R-1 to R-8' statement and the token text still hold.
+  covers:
+    text_changed_at: 2026-11-17T18:53:16+05:30
+    text_hash: 4fdb193b0ddd6933
+    commits:
+    - 8f9e01f3fc05b47540e72a7be36a6ab71b3a390b
+    - 04a0a644ce7e2e8b12cfa2336b478af9b615dcc8
+    - 9832017ac912ab6bf54daa8454d2980ff4b8dc03
+    - e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+    edits: []
+sources:
+- label: The monitor
+  url: doc:design/components/monitor.md
+- label: FTR-047 change
+  url: commit:e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+by: Claude
+origin: conversation
+at: 2026-11-24T04:20:08.862604474Z
+rev: e3d7f38f2814c7d93302fdc75be1da5d4afd6022

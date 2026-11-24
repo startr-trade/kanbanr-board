@@ -1,0 +1,26 @@
+id: 20261124T040224Z-text-check
+kind: text-check
+subject:
+  item: FTR-040
+  target: item:FTR-004
+fields:
+  outcome: confirmed
+  why: FTR-004 (docs at a chosen position) names dispatch.rs, openapi.rs, routes.rs and types.ts for its own routes; FTR-040 added /api/boards and a board field to ProjectSummary without changing those routes.
+  covers:
+    text_changed_at: 2026-11-17T01:47:39+05:30
+    text_hash: 514acae4cc6c3dcb
+    commits:
+    - ba905e7c17410fd28404c8abc2a1d6f9124c66f0
+    - eb5abe0bc2915d5f1414e481af214b747b3705f6
+    - f8fd209702b4109efebb26547883a389ea45b7d7
+    - aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+    edits: []
+sources:
+- label: Read docs at the position you pick
+  url: item:FTR-004
+- label: FTR-040 change
+  url: commit:aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+by: Claude
+origin: conversation
+at: 2026-11-24T04:02:24.495916738Z
+rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3

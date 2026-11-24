@@ -1,0 +1,27 @@
+id: 20261124T201929Z-text-check
+kind: text-check
+subject:
+  item: DEF-078
+  target: item:FTR-057
+fields:
+  outcome: confirmed
+  why: DEF-078 changed patch release notes and their redraft in releases.rs; FTR-057 names none of that and lists DEF-078 only as part of the releases.rs chain
+  covers:
+    text_changed_at: 2026-11-24T12:04:18+05:30
+    text_hash: a2aff4c8fd4a9cc3
+    commits:
+    - ed78e2287a9917c9f6b6bd887681b73564764793
+    - 2fc57a13cc5e2e3eea8dc1a6e1c407c8ec22894b
+    - d1c74eb43b52b8bcd62abc8c0e92b05644ae07d2
+    - 22310829c0f8316637420427e3c67084fe58309a
+    edits:
+    - 59c2c928435a6cb1ded373999754a33dcac8e81f
+sources:
+- label: The Review page groups manual checks by item and puts the release being shipped first
+  url: item:FTR-057
+- label: DEF-078 change
+  url: commit:22310829c0f8316637420427e3c67084fe58309a
+by: Claude
+origin: conversation
+at: 2026-11-24T20:19:29.816766374Z
+rev: 22310829c0f8316637420427e3c67084fe58309a

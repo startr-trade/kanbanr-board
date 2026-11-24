@@ -1,0 +1,26 @@
+id: 20261124T050945Z-text-check
+kind: text-check
+subject:
+  item: DEF-034
+  target: item:FTR-037
+fields:
+  outcome: confirmed
+  why: Its W8 note that the runbook finder accepts plan.again.button, so a step naming 'Promote to candidate again' is found, is a Completed task record at v0.7.0; DEF-034 only reworded the label to include the version, and the batch routes and Confirm all N asks-first it names are unchanged.
+  covers:
+    text_changed_at: 2026-11-17T19:29:29+05:30
+    text_hash: ef97517d6e9aefc5
+    commits:
+    - 7d5815780d923f9afb47e7484fe996f92a9dec21
+    - e190ff311297a3d5676106f511b679bb6eb6aa53
+    - 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+    edits:
+    - 60483c65081590f64b0960c754bf4a3063e00466
+sources:
+- label: "Walkthroughs that run themselves: the guide's runs driven headlessly, decisions taken on the scratch board by a scripted person, every question and board claim captured"
+  url: item:FTR-037
+- label: DEF-034 change
+  url: commit:9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+by: Claude
+origin: conversation
+at: 2026-11-24T05:09:45.201017789Z
+rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8

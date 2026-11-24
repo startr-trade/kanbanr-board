@@ -1,0 +1,28 @@
+id: 20261124T045932Z-text-check
+kind: text-check
+subject:
+  item: DEF-078
+  target: item:FTR-033
+fields:
+  outcome: confirmed
+  why: FTR-033's releases.rs claim is the gate refusal text for entered stages' gates; DEF-078 changes how patch notes are drafted and the stale-draft plan warning, not gate judgement.
+  covers:
+    text_changed_at: 2026-11-17T19:31:27+05:30
+    text_hash: cab67cf13b3babc9
+    commits:
+    - ed78e2287a9917c9f6b6bd887681b73564764793
+    - 2fc57a13cc5e2e3eea8dc1a6e1c407c8ec22894b
+    - d1c74eb43b52b8bcd62abc8c0e92b05644ae07d2
+    - 22310829c0f8316637420427e3c67084fe58309a
+    - 0069aa4fa4a32c34a4470db24f542666d8ed471f
+    edits:
+    - b2dc55933c6343d283227afe50a404cf79d7afd1
+sources:
+- label: A project's engineering baseline, built from a practice profile asked at setup or when first needed
+  url: item:FTR-033
+- label: DEF-078 change
+  url: commit:0069aa4fa4a32c34a4470db24f542666d8ed471f
+by: Claude
+origin: conversation
+at: 2026-11-24T04:59:32.450661266Z
+rev: 0069aa4fa4a32c34a4470db24f542666d8ed471f

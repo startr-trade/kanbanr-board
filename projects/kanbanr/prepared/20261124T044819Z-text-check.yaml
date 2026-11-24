@@ -1,0 +1,25 @@
+id: 20261124T044819Z-text-check
+kind: text-check
+subject:
+  item: DEF-092
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: MNT-002 lists files that named docs/src (skill.rs:391, claude.rs comments and fixture) as they were at its moment; DEF-092 edited other lines of those files and the list of where the old path appeared stays accurate.
+  covers:
+    text_changed_at: 2026-11-17T00:45:38+05:30
+    text_hash: cd6bb3bc758bfa15
+    commits:
+    - 1effefa6def4288873cf5caf87509c63b291504f
+    - 6d2c09d7bef40066241c4dd6c8043eafa7c344f5
+    - 697f167ebd43bcd49dd023edbd72b5e1a96c7747
+    edits: []
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: DEF-092 change
+  url: commit:697f167ebd43bcd49dd023edbd72b5e1a96c7747
+by: Claude
+origin: conversation
+at: 2026-11-24T04:48:19.872478157Z
+rev: 697f167ebd43bcd49dd023edbd72b5e1a96c7747

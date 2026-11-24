@@ -1,0 +1,28 @@
+id: 20261124T050029Z-text-check
+kind: text-check
+subject:
+  item: FTR-045
+  target: item:DEF-081
+fields:
+  outcome: confirmed
+  why: DEF-081 names the compact index, memo warm-up and bench file monitor-reads.sh; FTR-045 added a background worker that warms the same summary reads and a bench step for drift/latest, leaving DEF-081's budgets and routes as specified.
+  covers:
+    text_changed_at: 2026-11-17T19:27:07+05:30
+    text_hash: bf0ad2241c715b32
+    commits:
+    - 3eb21f8e62b6d9908b64fedb97fbea93d1be9608
+    - 4d0598238de8a2fb7cde94bb6a21845112bba18c
+    - 60d8dbd38bcd48d85a75d29e93926eb19ac636af
+    - d066b9665cadab8dfc2adcd8c524f9f4567f3907
+    - 8aba39d60e246ed810e4f5c5acb3f7869cd57676
+    edits:
+    - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+sources:
+- label: Every monitor page fetches the whole 4 MB board two or three times, uncompressed and uncached
+  url: item:DEF-081
+- label: FTR-045 change
+  url: commit:8aba39d60e246ed810e4f5c5acb3f7869cd57676
+by: Claude
+origin: conversation
+at: 2026-11-24T05:00:29.228787067Z
+rev: 8aba39d60e246ed810e4f5c5acb3f7869cd57676

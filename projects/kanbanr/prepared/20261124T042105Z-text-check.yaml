@@ -1,0 +1,29 @@
+id: 20261124T042105Z-text-check
+kind: text-check
+subject:
+  item: FTR-043
+  target: item:FTR-038
+fields:
+  outcome: confirmed
+  why: FTR-038 uses --fs-1 muted text and removes ReviewPage.tsx from check-whole-board.mjs's exempt list; FTR-043's d818e7f only reads --fs-1 in new .plan-* rules and bb102e7 only dropped the Schedule/Gantt entries, so neither claim is affected.
+  covers:
+    text_changed_at: 2026-11-17T19:27:21+05:30
+    text_hash: 2c12549f82d10c9f
+    commits:
+    - 47309a33d26e34c13fbbf38f8ac7e3646219aac5
+    - 8d6e6e16eff68f9f48e590e4b98be233ff0531d2
+    - f87b9ed3e8bf86b759d7cb72663faebc6202d8c5
+    - d818e7f9f451e021159a5860459739833fa971ff
+    - bb102e760ee1c64fac8a2b0712e7c296839380f4
+    - b378c047b8d9a94bedde40140e6a872130c91918
+    edits:
+    - 6c1b159dff898aff408d62c1b96e847389969b31
+sources:
+- label: The Review page groups waiting decisions by the decision, and the person selects within one group
+  url: item:FTR-038
+- label: FTR-043 change
+  url: commit:b378c047b8d9a94bedde40140e6a872130c91918
+by: Claude
+origin: conversation
+at: 2026-11-24T04:21:05.855671878Z
+rev: b378c047b8d9a94bedde40140e6a872130c91918

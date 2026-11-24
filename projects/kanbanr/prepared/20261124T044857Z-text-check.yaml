@@ -1,0 +1,33 @@
+id: 20261124T044857Z-text-check
+kind: text-check
+subject:
+  item: DEF-077
+  target: doc:design/process-as-configuration.md
+fields:
+  outcome: confirmed
+  why: The doc says '--override "<reason>"' lets a blocked move through and records the reason; DEF-077 (b97bdcc) removes only the cut-wait reason for integrating into the item's own release branch, and its releasegates.rs/releases.rs/main.rs/types.ts changes add an implied items_merged condition without changing how gates and overrides are defined here.
+  covers:
+    text_changed_at: 2026-11-17T19:02:04+05:30
+    text_hash: a93dfd9e8b337695
+    commits:
+    - b97bdccd6b74341fbd92b03bed2f3bd9654fa0fc
+    - f950b67c75db7c2fdac4668115686eda60360df8
+    - 09891d4ed3fc1374831a2e4100031e186fa74fac
+    - 57ee30d8cbfdc18a076f17d71243f06e07c8af39
+    - 1bef95424ee7346b7df1515a3e283c89026660a8
+    edits:
+    - be5310368855d364602c8f798408fce1bf3ebd99
+    - b9523beb9085f4ae8814cf3c03a4776619f85ae6
+    - 8339d3fc6f11ac4dde29eeb7a899557845f56539
+    - 7781701ba1bc47550550b072988948e4c789a059
+    - 007ac34d375ef58a1038dff3bb71046dfc12c40f
+    - bb3ffc3fd21d57cfba9f41a4a85d90a5b50e7c6c
+sources:
+- label: "Process is configuration: declarable guardrails on workflow transitions"
+  url: doc:design/process-as-configuration.md
+- label: DEF-077 change
+  url: commit:1bef95424ee7346b7df1515a3e283c89026660a8
+by: Claude
+origin: conversation
+at: 2026-11-24T04:48:57.367111469Z
+rev: 1bef95424ee7346b7df1515a3e283c89026660a8

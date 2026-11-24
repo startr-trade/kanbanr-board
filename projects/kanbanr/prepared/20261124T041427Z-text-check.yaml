@@ -1,0 +1,24 @@
+id: 20261124T041427Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:DEF-088
+fields:
+  outcome: confirmed
+  why: DEF-088 plans the changelog repair in releases.rs set_release_notes and main.rs; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. Neither the repair nor its CLI line changed.
+  covers:
+    text_changed_at: 2026-11-17T06:00:10+05:30
+    text_hash: 44efa471b889af03
+    commits:
+    - 251e4dfb6b07103edf853f746da029cc8a1656b7
+    - c1a9640c303929b9d72a55c70a180570a2fcb32e
+    edits: []
+sources:
+- label: release notes --changelog keeps a section's own heading, so the changelog gets the version twice and no command can remove the copy
+  url: item:DEF-088
+- label: FTR-041 change
+  url: commit:c1a9640c303929b9d72a55c70a180570a2fcb32e
+by: Claude
+origin: conversation
+at: 2026-11-24T04:14:27.385196876Z
+rev: c1a9640c303929b9d72a55c70a180570a2fcb32e

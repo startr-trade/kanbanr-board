@@ -1,0 +1,27 @@
+id: 20261124T045617Z-text-check
+kind: text-check
+subject:
+  item: MNT-010
+  target: item:MNT-007
+fields:
+  outcome: confirmed
+  why: MNT-007's audit marks nextest, fallback, doctests apart and --build-jobs as 'not met, built by MNT-010, not here' and cites ci.yml/Makefile lines at that moment; a11cff5 and 83453b5 then built them (scripts/test.sh with --build-jobs, doctests after nextest), as the row says.
+  covers:
+    text_changed_at: 2026-11-17T03:22:28+05:30
+    text_hash: 4c9f559653d50e01
+    commits:
+    - a11cff59511bc9acf7139b34ca8f8ed2ae1ed740
+    - f97628bd4bb2bc11a92542213fc26f89da820406
+    - 13e7b540fd97c18469d0249be4d049d1f7a83acc
+    - 83453b5c6dba12c7634c3c84e617a823b9794c7c
+    - 72d8f659982ad8363aec417f9efd22f7c8389713
+    edits: []
+sources:
+- label: Bring kanbanr's pipeline in line with the shared Rust CI practices
+  url: item:MNT-007
+- label: MNT-010 change
+  url: commit:72d8f659982ad8363aec417f9efd22f7c8389713
+by: Claude
+origin: conversation
+at: 2026-11-24T04:56:17.753886499Z
+rev: 72d8f659982ad8363aec417f9efd22f7c8389713

@@ -1,0 +1,26 @@
+id: 20261124T042610Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:FTR-057
+fields:
+  outcome: confirmed
+  why: FTR-057 plans manual-check groups and a releases.rs ordering for the release being shipped; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. releases.rs additions are separate functions and the plan follows FTR-041 in the same chain.
+  covers:
+    text_changed_at: 2026-11-17T09:35:12+05:30
+    text_hash: ea8f1cc61085f7a6
+    commits:
+    - c1a9640c303929b9d72a55c70a180570a2fcb32e
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+    edits: []
+sources:
+- label: The Review page groups manual checks by item and puts the release being shipped first
+  url: item:FTR-057
+- label: FTR-041 change
+  url: commit:fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+by: Claude
+origin: conversation
+at: 2026-11-24T04:26:10.165396017Z
+rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5

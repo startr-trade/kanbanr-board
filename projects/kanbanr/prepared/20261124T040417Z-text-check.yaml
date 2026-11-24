@@ -1,0 +1,28 @@
+id: 20261124T040417Z-text-check
+kind: text-check
+subject:
+  item: FTR-049
+  target: item:FTR-035
+fields:
+  outcome: confirmed
+  why: "FTR-035 plans decisions heard in the conversation, the pass and verdict_refusal in main.rs and origin.rs; FTR-049 added planning decisions: planning.rs, four planning routes, a PlanningDecision verdict (ALL grows by one), a --decision option on sprint plan, sprint unplan and release plan, a planning list|show|check|decline CLI, Plan page and Overview lines The PlanningDecision refusal text is separate from the conversation-mode rules FTR-035 adds and no count in FTR-035 depends on ALL's size."
+  covers:
+    text_changed_at: 2026-11-17T19:31:26+05:30
+    text_hash: f8406f5b14b72933
+    commits:
+    - 6c8c1e4da83c1f9f5cc2dc85953227f382bff07c
+    - 685e457b1af3dda6efb1c00962123bd8fae1467c
+    - 5ea28bbcb10c522b283a6123312c396a5b2066dd
+    - 8dc7bafb48bce3b0b521f5e6f7068ecbd28aca1e
+    - 9bad03db4d337fb9705fa10a20748ed35cf280ce
+    edits:
+    - 75a076d4891c2e8f87dd28f6e373dea46d74cbfc
+sources:
+- label: Decisions taken in the conversation, through a one-time pass
+  url: item:FTR-035
+- label: FTR-049 change
+  url: commit:9bad03db4d337fb9705fa10a20748ed35cf280ce
+by: Claude
+origin: conversation
+at: 2026-11-24T04:04:17.080912266Z
+rev: 9bad03db4d337fb9705fa10a20748ed35cf280ce

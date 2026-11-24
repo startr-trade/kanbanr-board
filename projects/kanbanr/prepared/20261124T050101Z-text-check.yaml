@@ -1,0 +1,28 @@
+id: 20261124T050101Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: doc:notes/design-review-2026-11-15.md
+fields:
+  outcome: confirmed
+  why: "A dated review (15 Nov): it records the ADR order (0021 FTR-005), 'the starter catalog's 21 rows' and 'facts.yaml, kanbanr facts' as decisions; the build has 21 starter rows, projects/<id>/facts.yaml and kanbanr facts, matching what it records for its moment."
+  covers:
+    text_changed_at: 2026-11-15T20:29:37+05:30
+    text_hash: b224f73373150f44
+    commits:
+    - 39d6c09e658be665fe7a5f136781a6fbacd83a39
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - 22add6ef2b9678e64cc66c34cf4a53a09e83a872
+    - e1f9964d60c54e74d5a280e44cfc787fefdd1fb5
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    - 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+    edits: []
+sources:
+- label: Design review — the v0.7/v0.8 wave (15 Nov 2026)
+  url: doc:notes/design-review-2026-11-15.md
+- label: FTR-005 change
+  url: commit:4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+by: Claude
+origin: conversation
+at: 2026-11-24T05:01:01.233477661Z
+rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d

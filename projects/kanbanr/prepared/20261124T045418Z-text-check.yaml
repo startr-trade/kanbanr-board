@@ -1,0 +1,27 @@
+id: 20261124T045418Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: item:DEF-081
+fields:
+  outcome: confirmed
+  why: DEF-081 names dispatch.rs, openapi.rs, routes.rs, watcher.rs, api.ts, types.ts and CI files it adds to; FTR-005's facts/catalog routes, tags_for mapping of facts.yaml and catalog.yaml, and api.ts/types.ts entries are separate additions on its layer (e1f9964, 4b324f6).
+  covers:
+    text_changed_at: 2026-11-17T19:27:07+05:30
+    text_hash: bf0ad2241c715b32
+    commits:
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - e1f9964d60c54e74d5a280e44cfc787fefdd1fb5
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    - 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+    edits:
+    - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+sources:
+- label: Every monitor page fetches the whole 4 MB board two or three times, uncompressed and uncached
+  url: item:DEF-081
+- label: FTR-005 change
+  url: commit:4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+by: Claude
+origin: conversation
+at: 2026-11-24T04:54:18.325278161Z
+rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d

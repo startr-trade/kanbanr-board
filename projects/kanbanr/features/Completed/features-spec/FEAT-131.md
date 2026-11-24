@@ -6,7 +6,7 @@ Every CI failure so far passed locally first: a monitor test against a binary bu
 
 - `make ci` (over `scripts/ci-local.sh`) runs, in a clean copy of the tracked tree at a fixed cache path with its own build cache, every check the workflows run that does not need GitHub:
   - the workflows themselves: YAML parses, **actionlint** (expressions, runner labels, shellcheck of every `run:` block), and every `uses:` reference resolves upstream;
-  - `ci.yml`: web (`npm ci`, build, `check:docs`, `check:ui`), Rust (fmt, clippy, the full test suite with the monitor built), installers (TLS backend, shellcheck, `install.ps1` parse, https pins, published targets);
+  - `ci.yml`: web (`npm ci`, build, `check:docs`, `check:ui`), Rust (fmt, clippy, the full test suite with the monitor built), installers (shellcheck, `install.ps1` parse, https pins, published targets); `deps.yml` ([MNT-007](/p/kanbanr/feature/MNT-007)): supply chain, the TLS backend and the MSRV check;
   - `docs.yml`: table of contents, mirrored chapters in sync, `mdbook build`;
   - `release.yml`: the version is releasable, the Docker image builds;
   - FEAT-130's scanners, once they exist.

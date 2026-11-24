@@ -25,7 +25,7 @@ definition:
   - G-7
   zachman:
     what: A question set with ids, options, reasons, detection and skip logic; a setup.yaml answers file; a survey; init --from
-    how: The question set is data in the processes and packs; every way of answering writes setup.yaml; init applies it with no model
+    how: The question set is data; kanbanr init opens a survey; setup.yaml is shared state; the agent waits with kanbanr setup wait and drafts only marked fields; Apply runs init --from with no model
     where: kanbanr-core (question set, answers file, apply), kanbanr-cli (init --from, setup --ui), the monitor's binary (the survey), the skill, the walkthrough runner
     when: Before the board exists, once per project
     who: The person answers; the agent drafts the charter and relays the questions; the CLI applies
@@ -66,5 +66,26 @@ definition:
     - name: walkthrough::capture::tests::a_setup_question_outside_the_set_is_a_finding
       kind: unit
       state: planned
+  - id: R-6
+    kind: functional
+    text: WHEN kanbanr init runs with no answers file, THE SYSTEM SHALL start the setup survey, open it in the browser, and print its address.
+    tests:
+    - name: cli_init_without_answers_starts_the_survey_and_prints_its_address
+      kind: e2e
+      state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN the person asks the survey for an agent's draft or explanation, or finishes, THE SYSTEM SHALL end a waiting kanbanr setup wait, naming the question and the reason.
+    tests:
+    - name: setupquestions::tests::setup_wait_returns_with_the_question_and_reason_the_survey_raised
+      kind: unit
+      state: planned
+  - id: R-8
+    kind: functional
+    text: IF the agent writes to a setup answer that is not marked as agent-drafted, or adds, removes or rewords a question, THEN THE SYSTEM SHALL refuse the write.
+    tests:
+    - name: setupquestions::tests::the_agent_may_write_only_agent_drafted_fields
+      kind: unit
+      state: planned
 created_at: 2026-11-24T19:33:37.685479097Z
-updated_at: 2026-11-24T19:33:37.691835147Z
+updated_at: 2026-11-24T19:34:26.263271439Z

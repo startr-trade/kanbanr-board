@@ -1,0 +1,27 @@
+id: 20261124T063514Z-text-check
+kind: text-check
+subject:
+  item: DEF-092
+  target: item:DEF-083
+fields:
+  outcome: corrected
+  correction: DEF-092
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    text_hash: 0b3c16065177c4f6
+    commits:
+    - 1effefa6def4288873cf5caf87509c63b291504f
+    - 82cab20f1ae3f0ecbcaa804a607cd455ac8c62ea
+    - 4c16cb84a7d46b8e6ff8fb1626a4cb15bd6b1d14
+    - 6d2c09d7bef40066241c4dd6c8043eafa7c344f5
+    - 697f167ebd43bcd49dd023edbd72b5e1a96c7747
+    edits: []
+sources:
+- label: Agreeing the charter after setup leaves CLAUDE.md modified on main, so Promote to main refuses the dirty checkout
+  url: item:DEF-083
+- label: DEF-092 change
+  url: commit:697f167ebd43bcd49dd023edbd72b5e1a96c7747
+by: Claude
+origin: conversation
+at: 2026-11-24T06:35:14.697215249Z
+rev: 697f167ebd43bcd49dd023edbd72b5e1a96c7747

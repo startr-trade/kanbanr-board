@@ -1,0 +1,24 @@
+id: 20261124T050139Z-text-check
+kind: text-check
+subject:
+  item: DEF-105
+  target: item:FTR-076
+fields:
+  outcome: confirmed
+  why: FTR-076 names --all only in the lesson counts rule (kanbanr lessons --all), unrelated to the git log --all DEF-105 added in docsbuilt.
+  covers:
+    text_changed_at: 2026-11-17T19:31:24+05:30
+    text_hash: 1bd6ad91ca398dac
+    commits:
+    - e299ee9fa5f28fa6c956209d2363db6fad17e18d
+    edits:
+    - 17711ae446e046c2910579fe736252a8d0b8088c
+sources:
+- label: "The Charter page is compact and visual: goals, non-goals and constraints as tables, the way travelled toward each goal, and lessons drawn as growth"
+  url: item:FTR-076
+- label: DEF-105 change
+  url: commit:e299ee9fa5f28fa6c956209d2363db6fad17e18d
+by: Claude
+origin: conversation
+at: 2026-11-24T05:01:39.041275112Z
+rev: e299ee9fa5f28fa6c956209d2363db6fad17e18d

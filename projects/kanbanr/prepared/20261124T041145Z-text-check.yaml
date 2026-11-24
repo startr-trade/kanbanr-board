@@ -1,0 +1,26 @@
+id: 20261124T041145Z-text-check
+kind: text-check
+subject:
+  item: FTR-030
+  target: adr:ADR-0025
+fields:
+  outcome: confirmed
+  why: ADR-0025 says the server runs 'kanbanr serve --board /boards/<name>' once per board and each board is updated by 'git fetch' and 'git merge --ff-only' in its own sync container; the module's locals.tf builds exactly ['kanbanr','serve', '--board','/boards/<name>' ...] and sync.sh follow does 'git fetch --no-tags' then 'git merge --ff-only refs/remotes/origin/<branch>'.
+  covers:
+    text_changed_at: 2026-11-17T00:02:29+05:30
+    text_hash: 8017a898eddc4d24
+    commits:
+    - e44ad4463a89f81498eb90ee9e78504a71cac1e0
+    - c0d7d57d1dcb2a4d17b3d45b235294390bb04d29
+    - 29ade53813eb0d4345f163e7f0e830fcf6d16daf
+    - f782f5af0004e1be79f8e071691e2bb9de2eeb1a
+    edits: []
+sources:
+- label: A hosted site follows each board by fast-forward pulls in place
+  url: doc:decisions/0025-a-hosted-site-follows-each-board-by.md
+- label: FTR-030 change
+  url: commit:f782f5af0004e1be79f8e071691e2bb9de2eeb1a
+by: Claude
+origin: conversation
+at: 2026-11-24T04:11:45.523173078Z
+rev: f782f5af0004e1be79f8e071691e2bb9de2eeb1a

@@ -1,0 +1,29 @@
+id: 20261124T050805Z-text-check
+kind: text-check
+subject:
+  item: DEF-034
+  target: item:DEF-057
+fields:
+  outcome: confirmed
+  why: "A plan of its moment (the 16 Nov spec, shipped in v0.7.0): it quotes the label 'Promote to candidate again', which DEF-034 (d22abb58) now words 'Promote <V> to candidate again' and wraps in AskFirst; the offer, its condition and the test name the_releases_page_offers_promote_to_candidate_again still hold, only the label gained the version."
+  covers:
+    text_changed_at: 2026-11-16T19:55:11+05:30
+    text_hash: de1460d5f66a3d4c
+    commits:
+    - 424b4b0b0af838edda9e4cff9579c90d6ac939fb
+    - c5003ae5db5b5c525af5ca7c7acd4dfd681e91db
+    - fbce3e806d197b9ee42ca06008030205456f7751
+    - d22abb58b600b4e11cfa98d27aa16a2c0306ec25
+    - 7d5815780d923f9afb47e7484fe996f92a9dec21
+    - e190ff311297a3d5676106f511b679bb6eb6aa53
+    - 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+    edits: []
+sources:
+- label: The Releases page can't promote a release to candidate again
+  url: item:DEF-057
+- label: DEF-034 change
+  url: commit:9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+by: Claude
+origin: conversation
+at: 2026-11-24T05:08:05.966679018Z
+rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8

@@ -1,0 +1,27 @@
+id: 20261124T044202Z-text-check
+kind: text-check
+subject:
+  item: FTR-060
+  target: item:FTR-041
+fields:
+  outcome: confirmed
+  why: FTR-041 uses 'reads' only in the ordinary sense; FTR-060's reads/writes task fields and routes do not touch the Releases page design.
+  covers:
+    text_changed_at: 2026-11-17T19:31:29+05:30
+    text_hash: b1a64ede7fd3c9f5
+    commits:
+    - d1f08e8ab24bf0c681ee8e111e9d2070fed90073
+    - 517ea292bce53b94fc103ee8564a5805a238f1c8
+    - 4fb53029f3d913cfeeac5068fcea19740ad3a70c
+    - 2f5a22471f4989d70ddf787884fa4cb28ce68477
+    edits:
+    - a85739a621bc4414cce4d5002cad0a76c84d265f
+sources:
+- label: The Releases page groups releases into Current, Planned and Released tabs, each release an accordion with a table of its items
+  url: item:FTR-041
+- label: FTR-060 change
+  url: commit:2f5a22471f4989d70ddf787884fa4cb28ce68477
+by: Claude
+origin: conversation
+at: 2026-11-24T04:42:02.81017169Z
+rev: 2f5a22471f4989d70ddf787884fa4cb28ce68477

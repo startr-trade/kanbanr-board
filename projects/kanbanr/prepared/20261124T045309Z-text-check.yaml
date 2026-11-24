@@ -1,0 +1,26 @@
+id: 20261124T045309Z-text-check
+kind: text-check
+subject:
+  item: DEF-089
+  target: item:DEF-076
+fields:
+  outcome: confirmed
+  why: DEF-076 names prepared.rs (prepare of manual-test) and ReviewPage.tsx; DEF-089's 365ca99 added a fixed 'check' field to the manual-test record and 95a9a0c a runbook check id line on the Review page, which add to but do not change its refusal before the build stage.
+  covers:
+    text_changed_at: 2026-11-17T19:31:13+05:30
+    text_hash: 15efe247da1fdd2d
+    commits:
+    - 365ca997ec0bb63b15ca6fe944f066e6cbf72b0e
+    - 94f3cab4707184f01a096796b1cebff5cb857a9e
+    - 95a9a0c4f4da9f188c08d1ede4fc9f8f8f6a0eae
+    edits:
+    - 8151d66898483e33410a252eead4a35adc773ea6
+sources:
+- label: The Review page offers Passed on a manual check for an item whose code isn't built
+  url: item:DEF-076
+- label: DEF-089 change
+  url: commit:95a9a0c4f4da9f188c08d1ede4fc9f8f8f6a0eae
+by: Claude
+origin: conversation
+at: 2026-11-24T04:53:09.613643593Z
+rev: 95a9a0c4f4da9f188c08d1ede4fc9f8f8f6a0eae

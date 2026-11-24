@@ -1,0 +1,27 @@
+id: 20261124T042000Z-text-check
+kind: text-check
+subject:
+  item: FTR-030
+  target: item:MNT-012
+fields:
+  outcome: confirmed
+  why: MNT-012 names ci_local.py for one added privacy-scan line after test_guides.py and '--board NAME=PATH' for scripts/privacy_scan.py; FTR-030's '--board' is kanbanr serve's flag in the site module, and its ci_local.py edits are elsewhere (deploy.yml classes, HEAVY, lock).
+  covers:
+    text_changed_at: 2026-11-21T09:28:09+05:30
+    text_hash: 8ec9eb675417d2b3
+    commits:
+    - c0d7d57d1dcb2a4d17b3d45b235294390bb04d29
+    - 29ade53813eb0d4345f163e7f0e830fcf6d16daf
+    - f782f5af0004e1be79f8e071691e2bb9de2eeb1a
+    - 29e6e47758329cc5cbb67eadef21cb3672735e5c
+    edits:
+    - 56e2262997fd835bdf24ddf04629e289675f9957
+sources:
+- label: A privacy pass over both boards before the hosted site is published
+  url: item:MNT-012
+- label: FTR-030 change
+  url: commit:29e6e47758329cc5cbb67eadef21cb3672735e5c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:20:00.230505209Z
+rev: 29e6e47758329cc5cbb67eadef21cb3672735e5c

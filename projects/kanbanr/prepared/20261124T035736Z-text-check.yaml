@@ -1,0 +1,23 @@
+id: 20261124T035736Z-text-check
+kind: text-check
+subject:
+  item: FTR-040
+  target: item:DEF-067
+fields:
+  outcome: confirmed
+  why: DEF-067 names KANBANR_DATA_DIR only as an env var its integration test removes (env_remove); e188867 changes how serve treats that variable with --board and not the setup/commit path, so the claim holds.
+  covers:
+    text_changed_at: 2026-11-16T17:15:54+05:30
+    text_hash: 08b17660f8f4dfad
+    commits:
+    - e1888672c83c7c967affcfc990065a5108ceebb0
+    edits: []
+sources:
+- label: Setup can't commit its marker in a repository that already has a commit
+  url: item:DEF-067
+- label: FTR-040 change
+  url: commit:e1888672c83c7c967affcfc990065a5108ceebb0
+by: Claude
+origin: conversation
+at: 2026-11-24T03:57:36.272522639Z
+rev: e1888672c83c7c967affcfc990065a5108ceebb0

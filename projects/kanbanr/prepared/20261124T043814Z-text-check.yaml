@@ -1,0 +1,23 @@
+id: 20261124T043814Z-text-check
+kind: text-check
+subject:
+  item: DEF-113
+  target: item:DEF-112
+fields:
+  outcome: confirmed
+  why: DEF-112's duplicate 'approval lapsed' text in reviewgroups.rs is untouched by DEF-113, whose changes sit in the manual slice.
+  covers:
+    text_changed_at: 2026-11-17T22:46:55+05:30
+    text_hash: 324d31ec104f67ee
+    commits:
+    - 3bcd619a58b98d22d3b1a9c8bbdba6f8718f2fcb
+    edits: []
+sources:
+- label: A Review row whose approval lapsed says 'approval lapsed' twice, as text and as a pill
+  url: item:DEF-112
+- label: DEF-113 change
+  url: commit:3bcd619a58b98d22d3b1a9c8bbdba6f8718f2fcb
+by: Claude
+origin: conversation
+at: 2026-11-24T04:38:14.730870601Z
+rev: 3bcd619a58b98d22d3b1a9c8bbdba6f8718f2fcb

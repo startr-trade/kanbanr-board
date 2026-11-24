@@ -1,0 +1,25 @@
+id: 20261124T041813Z-text-check
+kind: text-check
+subject:
+  item: FTR-030
+  target: item:FTR-056
+fields:
+  outcome: confirmed
+  why: FTR-056's store.rs lines describe edit_feature_on and the rename; FTR-030's ddcea34 changed only load_index, and its ci_local.py change is the deploy workflow classification.
+  covers:
+    text_changed_at: 2026-11-17T19:31:25+05:30
+    text_hash: 960b43dc7819a9c9
+    commits:
+    - ddcea34a7566eb73c3c74f33645205a1852d78a9
+    - 29e6e47758329cc5cbb67eadef21cb3672735e5c
+    edits:
+    - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+sources:
+- label: Rename an item's code and keep the old code as an alias
+  url: item:FTR-056
+- label: FTR-030 change
+  url: commit:29e6e47758329cc5cbb67eadef21cb3672735e5c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:18:13.658172874Z
+rev: 29e6e47758329cc5cbb67eadef21cb3672735e5c

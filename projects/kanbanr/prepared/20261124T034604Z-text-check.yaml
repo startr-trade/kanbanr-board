@@ -1,0 +1,29 @@
+id: 20261124T034604Z-text-check
+kind: text-check
+subject:
+  item: MNT-014
+  target: item:DEF-022
+fields:
+  outcome: confirmed
+  why: DEF-022's design names git.rs/readiness.rs for DocHistory and Context.history and the '-- --ignored --nocapture' release perf test of review::perf; MNT-014 c3b0c9b only moved check to one shared drift context and b200feb/58cac1b added path-history helpers and a separate git::perf test, so DocHistory, Context.history and the review::perf command still hold.
+  covers:
+    text_changed_at: 2026-11-17T19:27:37+05:30
+    text_hash: 32882a72862c61d1
+    commits:
+    - b200febac77ee94e354c2720fc24ac4ca2e6ac1f
+    - 262a32c28a76876145c2d477bdd5041fbbcf0aa3
+    - c0dab82d007953eb256db937d7806ab3ddd6c809
+    - c3b0c9bb4b3f86a04380847b2dd97e17b495411b
+    - 58cac1b4fd0f209e69ddcad1426fa5355022fbb2
+    - 50d50d7e43c69940101adcdacae3c5edba188914
+    edits:
+    - cc59bca17d6b3006db107c31f4a7913a4f5d7884
+sources:
+- label: The Review page slows down as a board grows
+  url: item:DEF-022
+- label: MNT-014 change
+  url: commit:50d50d7e43c69940101adcdacae3c5edba188914
+by: Claude
+origin: conversation
+at: 2026-11-24T03:46:04.045592561Z
+rev: 50d50d7e43c69940101adcdacae3c5edba188914

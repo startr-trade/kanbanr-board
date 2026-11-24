@@ -1,0 +1,25 @@
+id: 20261124T045400Z-text-check
+kind: text-check
+subject:
+  item: DEF-089
+  target: item:DEF-080
+fields:
+  outcome: confirmed
+  why: DEF-080 names ReviewPage.tsx and main.rs (decisions show) and ci.yml/package.json file lists; DEF-089's 95a9a0c added a check-id display and check step, and d330685 changed walkthrough prepare in main.rs, which DEF-080 does not describe.
+  covers:
+    text_changed_at: 2026-11-17T19:28:39+05:30
+    text_hash: 40343a73a5a1ce17
+    commits:
+    - d330685f5a7a107e705f2e1d464e14309e6e21d1
+    - 95a9a0c4f4da9f188c08d1ede4fc9f8f8f6a0eae
+    edits:
+    - 952802daea05ae7b89edf3f012598f7d5f970000
+sources:
+- label: git history reads return nothing when libgit2 cannot open a repository, so delegation checks read as not granted
+  url: item:DEF-080
+- label: DEF-089 change
+  url: commit:95a9a0c4f4da9f188c08d1ede4fc9f8f8f6a0eae
+by: Claude
+origin: conversation
+at: 2026-11-24T04:54:00.173591929Z
+rev: 95a9a0c4f4da9f188c08d1ede4fc9f8f8f6a0eae

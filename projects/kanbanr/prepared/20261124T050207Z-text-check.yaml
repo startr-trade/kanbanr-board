@@ -1,0 +1,29 @@
+id: 20261124T050207Z-text-check
+kind: text-check
+subject:
+  item: DEF-070
+  target: doc:design/process-as-configuration.md
+fields:
+  outcome: confirmed
+  why: The doc says doctor's docs-declared check (doctor::scan_declared_docs) reads the kind's gate copy and so tells an item whose path leaves docs out nothing (DEF-070); b34f0fd changed doctor.rs exactly so, via project.config.gate_for_kind.
+  covers:
+    text_changed_at: 2026-11-17T19:02:04+05:30
+    text_hash: a93dfd9e8b337695
+    commits:
+    - b34f0fd1f63672d1f744678cad63b3db49befc16
+    edits:
+    - be5310368855d364602c8f798408fce1bf3ebd99
+    - b9523beb9085f4ae8814cf3c03a4776619f85ae6
+    - 8339d3fc6f11ac4dde29eeb7a899557845f56539
+    - 7781701ba1bc47550550b072988948e4c789a059
+    - 007ac34d375ef58a1038dff3bb71046dfc12c40f
+    - bb3ffc3fd21d57cfba9f41a4a85d90a5b50e7c6c
+sources:
+- label: "Process is configuration: declarable guardrails on workflow transitions"
+  url: doc:design/process-as-configuration.md
+- label: DEF-070 change
+  url: commit:b34f0fd1f63672d1f744678cad63b3db49befc16
+by: Claude
+origin: conversation
+at: 2026-11-24T05:02:07.046402334Z
+rev: b34f0fd1f63672d1f744678cad63b3db49befc16

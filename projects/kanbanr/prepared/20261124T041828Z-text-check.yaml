@@ -1,0 +1,23 @@
+id: 20261124T041828Z-text-check
+kind: text-check
+subject:
+  item: FTR-030
+  target: item:MNT-009
+fields:
+  outcome: confirmed
+  why: MNT-009's store.rs line is set_feature_definition_on calling canonicalise_iso; FTR-030's store.rs change (ddcea34) is only load_index and does not touch it.
+  covers:
+    text_changed_at: 2026-11-17T02:10:48+05:30
+    text_hash: a2a3f4b1b8898d0f
+    commits:
+    - ddcea34a7566eb73c3c74f33645205a1852d78a9
+    edits: []
+sources:
+- label: Normalise the ISO 25010 tags on requirements and the Zachman tags on ADRs
+  url: item:MNT-009
+- label: FTR-030 change
+  url: commit:ddcea34a7566eb73c3c74f33645205a1852d78a9
+by: Claude
+origin: conversation
+at: 2026-11-24T04:18:28.658220073Z
+rev: ddcea34a7566eb73c3c74f33645205a1852d78a9

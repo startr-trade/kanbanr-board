@@ -1,0 +1,45 @@
+code: DEF-121
+title: "The Review page lists decisions the person cannot take yet: 23 docs-folded rows wait on the agent, with 'ask your agent'"
+status: Planned
+milestone: MS-004
+kind: defect
+priority: high
+start: null
+due: null
+estimate_days: null
+assignee: null
+team: null
+labels:
+- review
+- monitor
+depends_on: []
+todo_lists: []
+definition:
+  statement: The Review page lists only decisions the person can take now, for the person, so that every row on it is theirs to act on
+  goals:
+  - G-5
+  - G-3
+  zachman:
+    what: Which review rows are listed and counted
+    how: Rows held by agent work are left out of the list and the counts, with at most one quiet line per group
+    where: kanbanr-core review groups (the summary and group rows), the Review page, the Needs-you badge
+    when: Every Review page load
+    who: The person
+    why: Rows the person cannot act on teach them to ignore the page
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHILE a review row's next step belongs to the agent, THE SYSTEM SHALL leave it out of the group's rows, the group's count and the Needs-you count.
+    tests:
+    - name: review::tests::a_row_held_by_the_agent_is_not_listed_or_counted
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a group has rows held by the agent, THE SYSTEM SHALL show at most one line saying how many the agent is preparing, with nothing for the person to do.
+    tests:
+    - name: "walkthrough: a group with held rows shows one line of how many the agent is preparing and no buttons"
+      kind: walkthrough
+      state: planned
+created_at: 2026-11-24T20:12:58.431078993Z
+updated_at: 2026-11-24T20:12:58.431128583Z

@@ -1,0 +1,55 @@
+code: FTR-115
+title: "The agent's queue: kanbanr tells the agent what it must do before each waiting decision can reach the person"
+status: Planned
+milestone: MS-011
+kind: feature
+priority: high
+start: null
+due: null
+estimate_days: null
+assignee: null
+team: null
+labels:
+- agent
+- review
+- predictability
+depends_on:
+- DEF-121
+todo_lists: []
+definition:
+  statement: A queue of the agent's own pending work, with the command for each step, for the agent, so that decisions reach the person without the person relaying them
+  goals:
+  - G-1
+  - G-5
+  - G-7
+  zachman:
+    what: Agent-held work per waiting decision, with commands, ordered by what it blocks
+    how: Derived from the same readiness engine the Review page uses; shown by a command, the session-start summary and the Stop hook
+    where: kanbanr-core readiness and review; kanbanr-cli (agent queue, recover, hooks)
+    when: At session start, on demand, and at each Stop
+    who: The agent works it; the person sees only the decisions it unblocks
+    why: Today the person must tell the agent what kanbanr already knows
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN the agent asks for its queue, THE SYSTEM SHALL list each piece of work held by the agent with the decision it unblocks and the commands that finish it, ordered by what it blocks.
+    tests:
+    - name: readiness::tests::the_agent_queue_names_each_held_step_with_its_command_and_what_it_unblocks
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a session starts or stops with work in the agent's queue, THE SYSTEM SHALL say how much waits for the agent and what it unblocks.
+    tests:
+    - name: cli_session_start_and_stop_name_the_agents_queue
+      kind: e2e
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN the agent finishes the last held step of a decision, THE SYSTEM SHALL offer that decision on the Review page on the next refresh.
+    tests:
+    - name: readiness::tests::a_decision_is_offered_once_its_last_held_step_is_done
+      kind: unit
+      state: planned
+created_at: 2026-11-24T20:12:58.431237055Z
+updated_at: 2026-11-24T20:12:58.446771214Z

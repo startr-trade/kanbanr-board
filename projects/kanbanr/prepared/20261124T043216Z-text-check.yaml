@@ -1,0 +1,24 @@
+id: 20261124T043216Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:MNT-011
+fields:
+  outcome: confirmed
+  why: MNT-011's pass over open manual tests uses kanbanr feature show on items; FTR-006 added a Views changed line to that output without changing what the item relies on.
+  covers:
+    text_changed_at: 2026-11-17T19:29:45+05:30
+    text_hash: 9eb7206394464805
+    commits:
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits:
+    - b332fef3f1bb7dcec87d4551a14ac9ef67411bf2
+sources:
+- label: The judgement pass over the board's open manual tests
+  url: item:MNT-011
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-24T04:32:16.123272463Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

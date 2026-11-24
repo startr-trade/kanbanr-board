@@ -1,0 +1,31 @@
+id: 20261124T044457Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: item:DEF-076
+fields:
+  outcome: confirmed
+  why: DEF-076 plans ManualCheck in ReviewPage.tsx (:755), notDueLine and the tests route, built before FTR-038 by X4. FTR-038 added reviewgroups.rs (summary, slice, evidence, POST /review/decide as the person-only Verdict::GroupDecision), three group reads with warm-up, rebuilt ReviewPage.tsx as a shell over pages/review/* components (GroupView, ReviewRow, the Evidence files), removed BatchBar, and made nothing arrive selected; the earlier routes, prepared confirm and reject and the verdict rules are unchanged; FTR-038 moved ManualCheck's body into ManualEvidence and kept the not-due rule (reviewgroups does not count a manual check not yet due), so the plan records its moment.
+  covers:
+    text_changed_at: 2026-11-17T19:31:13+05:30
+    text_hash: 15efe247da1fdd2d
+    commits:
+    - 7ec343570ce9b7ec7b394ddc0cae639084eaa969
+    - 993a2a832ce1625947bd5f9f38584eaa3cf6e24f
+    - ec00eb0a90bc0f66f49e7939ba69b657485868e2
+    - bb3a9241ea13dbc9b966b3a169eaca3dbd9fdd65
+    - db171d7102df0e16fb9b8064d138fa42fc8d886f
+    - 44f8ee2e48cc152521578c8cce99cfd1596c1c63
+    - c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159
+    - a31f84144a77203bd343f2da39a5f114f27a4440
+    edits:
+    - 8151d66898483e33410a252eead4a35adc773ea6
+sources:
+- label: The Review page offers Passed on a manual check for an item whose code isn't built
+  url: item:DEF-076
+- label: FTR-038 change
+  url: commit:a31f84144a77203bd343f2da39a5f114f27a4440
+by: Claude
+origin: conversation
+at: 2026-11-24T04:44:57.467710645Z
+rev: a31f84144a77203bd343f2da39a5f114f27a4440

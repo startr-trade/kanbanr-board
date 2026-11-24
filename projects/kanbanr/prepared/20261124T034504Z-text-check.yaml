@@ -1,0 +1,24 @@
+id: 20261124T034504Z-text-check
+kind: text-check
+subject:
+  item: MNT-019
+  target: doc:design/overview.md
+fields:
+  outcome: confirmed
+  why: The overview names api/Cargo.toml as the five-crate workspace and reviewgroups.rs as answering counts, rows and evidence and turning a group decision into verdicts; MNT-019 changed only the Cargo.toml description string and Claude-to-agent wording in reviewgroups.rs comments and messages, so structure and behaviour are unchanged.
+  covers:
+    text_changed_at: 2026-11-17T18:53:04+05:30
+    text_hash: d7253ecd5cd52e6b
+    commits:
+    - 2c818af5f3db50cdcd609e1298ff2f9eae00186e
+    - 76fe2a3166365bf196fdf8785e5bda5f11bbde88
+    edits: []
+sources:
+- label: Architecture overview
+  url: doc:design/overview.md
+- label: MNT-019 change
+  url: commit:76fe2a3166365bf196fdf8785e5bda5f11bbde88
+by: Claude
+origin: conversation
+at: 2026-11-24T03:45:04.324411359Z
+rev: 76fe2a3166365bf196fdf8785e5bda5f11bbde88

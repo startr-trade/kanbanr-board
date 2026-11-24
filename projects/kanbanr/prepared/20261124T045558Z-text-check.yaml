@@ -1,0 +1,27 @@
+id: 20261124T045558Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: item:FEAT-180
+fields:
+  outcome: confirmed
+  why: FEAT-180's component docs and docs_updated check are untouched; FTR-005's catalog rows map written sources to docs and doctor.rs gains scan_catalog (22add6e) beside the existing scans, with the generic 'when' word unrelated.
+  covers:
+    text_changed_at: 2026-11-15T00:53:51+05:30
+    text_hash: da1c58753fa20a93
+    commits:
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - 22add6ef2b9678e64cc66c34cf4a53a09e83a872
+    - 6e998caa3b9195d413ca6aa3b1ffa109d2378ad7
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    - 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+    edits: []
+sources:
+- label: "Living architecture docs: component docs fed by each feature's design, and a check that declared docs were updated"
+  url: item:FEAT-180
+- label: FTR-005 change
+  url: commit:4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+by: Claude
+origin: conversation
+at: 2026-11-24T04:55:58.955799559Z
+rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d

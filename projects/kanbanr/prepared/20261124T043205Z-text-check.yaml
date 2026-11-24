@@ -1,0 +1,28 @@
+id: 20261124T043205Z-text-check
+kind: text-check
+subject:
+  item: MNT-001
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: The plan (17 Nov) orders evidence.rs as FTR-058 T1 -> MNT-010 T3 -> FTR-059 T3 -> MNT-001 T1..T4 (line 269) and puts MNT-001 T6-T7 after the walkthrough runs; MNT-001's evidence.rs, dispatch.rs and routes.rs commits are those tasks, as the dated plan records.
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    text_hash: d44c43513720e0cc
+    commits:
+    - efc34d8044e8ac3fb40670a051b2ff770e09e112
+    - 945fa338ff0f7bc60103c206af44be405bde81f2
+    - 760a913168e33d91b76abbe756a7a1fbf19ead3b
+    - 27a019d429c65548edf265e9738f75176cef7d93
+    - b394d6556217779e71b86f25ace890023b943d17
+    - debfce3558a22369d885d2659147ff96dcf83e05
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: MNT-001 change
+  url: commit:debfce3558a22369d885d2659147ff96dcf83e05
+by: Claude
+origin: conversation
+at: 2026-11-24T04:32:05.30812023Z
+rev: debfce3558a22369d885d2659147ff96dcf83e05

@@ -1,0 +1,23 @@
+id: 20261124T043644Z-text-check
+kind: text-check
+subject:
+  item: DEF-113
+  target: doc:design/data-flow.md
+fields:
+  outcome: confirmed
+  why: DEF-113's retire route is a person's own closing of a manual check, stamped with origin but not a verdict route of its own (origin.rs); the doc's manual-test refusal and person-only route lists make no claim that excludes it.
+  covers:
+    text_changed_at: 2026-11-17T19:22:48+05:30
+    text_hash: c86419373a4c4de4
+    commits:
+    - a8413a31df8bc28c36eef57c525be80b6046ca6d
+    edits: []
+sources:
+- label: Data flow
+  url: doc:design/data-flow.md
+- label: DEF-113 change
+  url: commit:a8413a31df8bc28c36eef57c525be80b6046ca6d
+by: Claude
+origin: conversation
+at: 2026-11-24T04:36:44.647168981Z
+rev: a8413a31df8bc28c36eef57c525be80b6046ca6d

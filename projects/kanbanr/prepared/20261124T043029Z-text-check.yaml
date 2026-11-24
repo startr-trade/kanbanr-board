@@ -1,0 +1,23 @@
+id: 20261124T043029Z-text-check
+kind: text-check
+subject:
+  item: FTR-048
+  target: doc:design/components/monitor.md
+fields:
+  outcome: confirmed
+  why: Lines 372-380 say OverviewPage.tsx draws tiles, steppers and progress from the kit with every link spelled in overviewLinks.ts; c1ff3c9 only made each Overview milestone a link with its name and a progress bar (still the kit's ProgressBar) and added a CSS file using tokens, so that sentence holds.
+  covers:
+    text_changed_at: 2026-11-17T18:53:16+05:30
+    text_hash: 4fdb193b0ddd6933
+    commits:
+    - c1ff3c936e947adfeaeb535042490b53cb061d97
+    edits: []
+sources:
+- label: The monitor
+  url: doc:design/components/monitor.md
+- label: FTR-048 change
+  url: commit:c1ff3c936e947adfeaeb535042490b53cb061d97
+by: Claude
+origin: conversation
+at: 2026-11-24T04:30:29.365743514Z
+rev: c1ff3c936e947adfeaeb535042490b53cb061d97

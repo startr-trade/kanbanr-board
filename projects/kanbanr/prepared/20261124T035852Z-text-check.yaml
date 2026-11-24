@@ -1,0 +1,26 @@
+id: 20261124T035852Z-text-check
+kind: text-check
+subject:
+  item: FTR-059
+  target: item:MNT-001
+fields:
+  outcome: confirmed
+  why: MNT-001 line 202 states FTR-059 adds a capture notice to evidence.rs and that MNT-001 rebases on it; ff37b1c is exactly that notice change in evidence.rs/main.rs, and MNT-001's TestKind/Locator/plan_reconciliation design is untouched by it.
+  covers:
+    text_changed_at: 2026-11-17T08:09:09+05:30
+    text_hash: 5d1b1c0bc35e98b4
+    commits:
+    - cd02674c326b80274035462b3a92c1a54ae53265
+    - fa8b2552f0d01ce01d6f934ceb32cc02e6f03e8e
+    - ff37b1c2d3f82f15d8b49283b53aed949f944bed
+    - 7c8ae22403eebc399ce4268cae3c7683c415f3ba
+    edits: []
+sources:
+- label: Reconcile kanbanr's evidence against its code
+  url: item:MNT-001
+- label: FTR-059 change
+  url: commit:7c8ae22403eebc399ce4268cae3c7683c415f3ba
+by: Claude
+origin: conversation
+at: 2026-11-24T03:58:52.087259182Z
+rev: 7c8ae22403eebc399ce4268cae3c7683c415f3ba

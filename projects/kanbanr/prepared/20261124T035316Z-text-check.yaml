@@ -1,0 +1,29 @@
+id: 20261124T035316Z-text-check
+kind: text-check
+subject:
+  item: MNT-009
+  target: item:FTR-033
+fields:
+  outcome: confirmed
+  why: "FTR-033's plan uses adr::create_with_body for a baseline constraint's ADR with quality: entry.iso25010 and plans main.rs commands and doctor lines; MNT-009 added a vocab module (canonical ISO 25010 tags and Zachman columns), made the definition write store new tags canonical in store.rs, made adr new/create_with_body refuse unknown values, made doctor count a quality once and warn on an unknown Zachman column, and reworded one adr new help line in main.rs create_with_body now canonicalises strictly, but pack values are ISO 25010 names, so the plan holds."
+  covers:
+    text_changed_at: 2026-11-17T19:31:27+05:30
+    text_hash: cab67cf13b3babc9
+    commits:
+    - 7da0e5b31efa2b22898bf31f0d19cff61336a414
+    - d25a3ff2a0112b7b5d941bda33812f0c60384ee3
+    - 0f566b8e2a04fb98f134c7dea14c42cbbe156192
+    - 43bbddd339b6297b3e55389e489a936ade4a14e6
+    - 40ba70ed1775a2a05ad05f8f69502bd85fdf7b19
+    - 91b1f435170b95f6cf6f63554b48ccd04d332fa6
+    edits:
+    - b2dc55933c6343d283227afe50a404cf79d7afd1
+sources:
+- label: A project's engineering baseline, built from a practice profile asked at setup or when first needed
+  url: item:FTR-033
+- label: MNT-009 change
+  url: commit:91b1f435170b95f6cf6f63554b48ccd04d332fa6
+by: Claude
+origin: conversation
+at: 2026-11-24T03:53:16.114287269Z
+rev: 91b1f435170b95f6cf6f63554b48ccd04d332fa6

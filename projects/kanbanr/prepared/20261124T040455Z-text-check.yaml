@@ -1,0 +1,24 @@
+id: 20261124T040455Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: item:FTR-044
+fields:
+  outcome: confirmed
+  why: FTR-044 designs the shared pack repository and its authoring spec; FTR-033 built the profile add/list/check commands it relies on without changing what FTR-044 says it will add.
+  covers:
+    text_changed_at: 2026-11-21T09:40:00+05:30
+    text_hash: e8827327ef457c0f
+    commits:
+    - 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+    edits:
+    - cc54dfbb95f8c00e6cb0f549a586f085ab4675fb
+sources:
+- label: A shared repository of practice packs, with a formal authoring spec
+  url: item:FTR-044
+- label: FTR-033 change
+  url: commit:7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+by: Claude
+origin: conversation
+at: 2026-11-24T04:04:55.777075978Z
+rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0

@@ -1,0 +1,26 @@
+id: 20261124T034909Z-text-check
+kind: text-check
+subject:
+  item: FTR-078
+  target: item:FTR-048
+fields:
+  outcome: confirmed
+  why: FTR-048 plans the Overview (attention, overview.rs, types.ts, urls.ts) and its words approval, definition, docs, signoffs, tests are plain prose. FTR-078 added a CheckFamily tally (docs, tests, signoffs, definition, approval), Doing and req_proven fields in readiness.rs, a flow and entered-status day in monitorindex.rs, the board components and model, optional types and a urls entry, and a words prop on StageStepper; nothing existing was renamed or removed. They are additive, so the plan holds.
+  covers:
+    text_changed_at: 2026-11-17T19:31:15+05:30
+    text_hash: d9b0b21a33698294
+    commits:
+    - 09a5c6167db22a71c58d2b3bedd91a126df25835
+    - 7bc770ebe6cb9c99d62cefd32adbe992f702f7c6
+    - 3c8951ae4a7fcea71c9deac0efab50167f280fde
+    edits:
+    - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+sources:
+- label: A Project Overview as the landing page, led by what needs the person and what is happening now
+  url: item:FTR-048
+- label: FTR-078 change
+  url: commit:3c8951ae4a7fcea71c9deac0efab50167f280fde
+by: Claude
+origin: conversation
+at: 2026-11-24T03:49:09.57739869Z
+rev: 3c8951ae4a7fcea71c9deac0efab50167f280fde

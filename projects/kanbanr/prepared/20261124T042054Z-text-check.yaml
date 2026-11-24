@@ -1,0 +1,30 @@
+id: 20261124T042054Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:FTR-041
+fields:
+  outcome: confirmed
+  why: FTR-041 still lists docs/src/... in some task lines, but its wave line says 'Read docs/src/... as docs/guide/... (X7)' and its docs commit changed docs/guide/using/the-monitor.md, so the text is right against MNT-002's move.
+  covers:
+    text_changed_at: 2026-11-17T19:31:29+05:30
+    text_hash: b1a64ede7fd3c9f5
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    - 7b6354e1fd41abea0d5e7194611e307ded768ec7
+    - 421229ebdcce61b6a9326ac70204f9d0daaed563
+    - 85c805b02ad704b21a056480b0850c0d07519ad3
+    - 43ebf640a84ce813b1a98cb08908fea2a9568777
+    edits:
+    - a85739a621bc4414cce4d5002cad0a76c84d265f
+sources:
+- label: The Releases page groups releases into Current, Planned and Released tabs, each release an accordion with a table of its items
+  url: item:FTR-041
+- label: MNT-002 change
+  url: commit:43ebf640a84ce813b1a98cb08908fea2a9568777
+by: Claude
+origin: conversation
+at: 2026-11-24T04:20:54.646421714Z
+rev: 43ebf640a84ce813b1a98cb08908fea2a9568777

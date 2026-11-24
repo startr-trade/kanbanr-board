@@ -1,0 +1,25 @@
+id: 20261124T042152Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: FTR-046 plans the kit and tokens; FTR-041 changed DataTable.tsx so useNarrow reads the width on first draw and used --sp-1 and --text-muted in new styles.css rules; the 720 px collapse, the details row and the token names FTR-046 describes are unchanged.
+  covers:
+    text_changed_at: 2026-11-17T19:29:53+05:30
+    text_hash: e4a533b72d12f0cf
+    commits:
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+    edits:
+    - 25eda99138853088d85c978bfe6ffb92987f8431
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: FTR-041 change
+  url: commit:fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+by: Claude
+origin: conversation
+at: 2026-11-24T04:21:52.081542094Z
+rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5

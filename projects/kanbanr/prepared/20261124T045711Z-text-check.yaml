@@ -1,0 +1,27 @@
+id: 20261124T045711Z-text-check
+kind: text-check
+subject:
+  item: DEF-104
+  target: doc:design/data-flow.md
+fields:
+  outcome: confirmed
+  why: The doc's 'Who holds a decision' section (decisions::holder, Attention.delegated yours/decided/holds/ending, DECIDED_MAX 50, ENDING_SOON_HOURS 72) matches 203a294 and 7cc0a91, and the --under rows match 421d898, which only changes the session summary to count the person's decisions; boardModel.ts's seven-day flow count is unchanged by e3284e8 (a card link).
+  covers:
+    text_changed_at: 2026-11-17T19:22:48+05:30
+    text_hash: c86419373a4c4de4
+    commits:
+    - 421d898d0ea6e5af2f24a41bbb23013780487f36
+    - e3284e8feb1d6a3ec07138cadee6c5be40f3e1fb
+    edits:
+    - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+    - 5fdae2825327dd6ee27c092fb944919b4c52060e
+    - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+sources:
+- label: Data flow
+  url: doc:design/data-flow.md
+- label: DEF-104 change
+  url: commit:e3284e8feb1d6a3ec07138cadee6c5be40f3e1fb
+by: Claude
+origin: conversation
+at: 2026-11-24T04:57:11.771481891Z
+rev: e3284e8feb1d6a3ec07138cadee6c5be40f3e1fb

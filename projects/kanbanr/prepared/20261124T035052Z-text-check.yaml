@@ -1,0 +1,25 @@
+id: 20261124T035052Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: item:DEF-089
+fields:
+  outcome: confirmed
+  why: DEF-089 names prepared.rs for one fixed 'check' field on the manual-test record (T2); FTR-039's prepared.rs change (27406e3) was only test fixtures spread one judgement test per item, so that field and its test still hold.
+  covers:
+    text_changed_at: 2026-11-17T19:28:30+05:30
+    text_hash: b5a2398d394ba3f9
+    commits:
+    - 27406e3e2e6de75638f574d86930bfbc15416401
+    edits:
+    - cdcd7cbd5828e442172e3faf68a51d0efb0b4d9f
+    - dcaf8dc61c191e826058e5b80ca4edade4c97917
+sources:
+- label: A walkthrough's prepared results name the commit checked out where it ran, not the build it tested
+  url: item:DEF-089
+- label: FTR-039 change
+  url: commit:27406e3e2e6de75638f574d86930bfbc15416401
+by: Claude
+origin: conversation
+at: 2026-11-24T03:50:52.786624085Z
+rev: 27406e3e2e6de75638f574d86930bfbc15416401

@@ -1,0 +1,23 @@
+id: 20261124T041848Z-text-check
+kind: text-check
+subject:
+  item: FTR-030
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: MNT-002 names scripts/ci_local.py's plan for the docs layout test; FTR-030's 29e6e47 adds deploy.yml step classes, kind/kubectl to the tool list, a HEAVY pattern and LOCK_HELD to it, and does not change the docs layout test entry.
+  covers:
+    text_changed_at: 2026-11-17T00:45:38+05:30
+    text_hash: cd6bb3bc758bfa15
+    commits:
+    - 29e6e47758329cc5cbb67eadef21cb3672735e5c
+    edits: []
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: FTR-030 change
+  url: commit:29e6e47758329cc5cbb67eadef21cb3672735e5c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:18:48.799611154Z
+rev: 29e6e47758329cc5cbb67eadef21cb3672735e5c

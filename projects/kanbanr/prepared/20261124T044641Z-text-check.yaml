@@ -1,0 +1,28 @@
+id: 20261124T044641Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: item:DEF-082
+fields:
+  outcome: confirmed
+  why: DEF-082 says ReviewPage.tsx is not edited and Review headings come through FTR-038 and FTR-057 rows built on FTR-046's AccordionRow; FTR-038's rows are AccordionRow rows, and its CSS uses the tokens DEF-082 defines.
+  covers:
+    text_changed_at: 2026-11-17T05:07:54+05:30
+    text_hash: bf320ad90125d54b
+    commits:
+    - 7ec343570ce9b7ec7b394ddc0cae639084eaa969
+    - bb3a9241ea13dbc9b966b3a169eaca3dbd9fdd65
+    - db171d7102df0e16fb9b8064d138fa42fc8d886f
+    - 44f8ee2e48cc152521578c8cce99cfd1596c1c63
+    - c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159
+    - db7c9ad845b08052c1587d1c24e5067ece018077
+    edits: []
+sources:
+- label: The monitor fails contrast, uses 11-12 px text, hides keyboard focus and lacks headings
+  url: item:DEF-082
+- label: FTR-038 change
+  url: commit:db7c9ad845b08052c1587d1c24e5067ece018077
+by: Claude
+origin: conversation
+at: 2026-11-24T04:46:41.810771306Z
+rev: db7c9ad845b08052c1587d1c24e5067ece018077

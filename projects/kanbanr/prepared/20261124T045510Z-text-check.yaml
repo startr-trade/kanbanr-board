@@ -1,0 +1,32 @@
+id: 20261124T045510Z-text-check
+kind: text-check
+subject:
+  item: FTR-062
+  target: item:FEAT-214
+fields:
+  outcome: confirmed
+  why: FEAT-214's 'run', 'status', 'list', 'add', 'remove', '--all' and '--json' words belong to 'kanbanr scope issue|claim|list|drift' and its build scope; FTR-062's 'kanbanr build run|status|queue' is a separate command tree, and its lib.rs mention is the plan line 'pub mod agentscope;' beside FTR-062's added 'pub mod buildplan;'.
+  covers:
+    text_changed_at: 2026-11-17T19:26:46+05:30
+    text_hash: d8f03b9b1256c852
+    commits:
+    - c616e37cac95bedfda4af8ebbf203b32acc81989
+    - 2be2d5f7079ef1115473da832478e67650292013
+    - e44bdac864960b16a197d900fc1bbe28c216c2ea
+    - b0e5fa0557afb72b6de8a121e5efaf51b5bee5d3
+    - 8dbc2bb8505ac2064e33a013d4d89aaf066a7010
+    - 84175c04125a87d026a9d6d7850127905783a08b
+    - 609281611cc66e0b2668dcd8b2df2e6c0a70878a
+    - fa2abeb829c44ec58bf11cd78c6c83da3bee4877
+    - bda8440afb8f6464cefa21e990d9cf1fc54b73e5
+    edits:
+    - 86bb00dda2f5694158ff7bba15383d05cc15b562
+sources:
+- label: "Agent scopes: what a sub-agent may do, enforced by kanbanr"
+  url: item:FEAT-214
+- label: FTR-062 change
+  url: commit:bda8440afb8f6464cefa21e990d9cf1fc54b73e5
+by: Claude
+origin: conversation
+at: 2026-11-24T04:55:10.098458461Z
+rev: bda8440afb8f6464cefa21e990d9cf1fc54b73e5

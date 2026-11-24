@@ -1,0 +1,30 @@
+id: 20261124T045536Z-text-check
+kind: text-check
+subject:
+  item: FTR-058
+  target: item:FTR-006
+fields:
+  outcome: confirmed
+  why: FTR-006 does not describe capture or timings; FTR-058's doctor and watcher changes (expecting timings/) leave the system-baseline design as written.
+  covers:
+    text_changed_at: 2026-11-17T19:31:07+05:30
+    text_hash: 5cf362befa3e188d
+    commits:
+    - a2dcf176b5a714bac49bdc64a5e5aec0b128d5f8
+    - 3baf817b50dca282f7549db6fe2f5d644c7b6164
+    - 0cc082c536f2bbfb9e05ae7a0e45a0c52a4cb318
+    - 7280c525e33331e4b5830a46a8f4c2f60bdf90f3
+    - b8bb85ed382717279bfa3b39aa8daa718df00db9
+    - b46c751f504da6ced06724316635d844dc1ce82c
+    - 089c3c4dcce0093a80a46f59d3e8032729db3b9c
+    edits:
+    - 9de0b0e2781821806718d729491b3b4778adfb61
+sources:
+- label: A system design baseline, and design at several levels
+  url: item:FTR-006
+- label: FTR-058 change
+  url: commit:089c3c4dcce0093a80a46f59d3e8032729db3b9c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:55:36.322229957Z
+rev: 089c3c4dcce0093a80a46f59d3e8032729db3b9c

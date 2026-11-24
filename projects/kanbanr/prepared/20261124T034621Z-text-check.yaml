@@ -1,0 +1,29 @@
+id: 20261124T034621Z-text-check
+kind: text-check
+subject:
+  item: FTR-076
+  target: item:FTR-078
+fields:
+  outcome: confirmed
+  why: FTR-078's plan says dispatch.rs, styles.css and types.ts are untouched by that item and uses check-ui-charts.mjs and the kit. FTR-076 added only a GET /charter/progress arm in dispatch.rs, its warm-up in background.rs, a pub(crate) on overview.rs goal_facts, a GrowthChart kit entry and Charter page files, CSS and a ci step; nothing was renamed or removed. Those statements are about FTR-078's own change and stay accurate.
+  covers:
+    text_changed_at: 2026-11-17T19:29:08+05:30
+    text_hash: fe918a1993259469
+    commits:
+    - 59c22ca3efb17cd3636d31215f01975e6733c5db
+    - f04ead1506e836b3ab41e0b65d3f8f70b3e4af0c
+    - 00e6afb4912574dd5bf708402e5c3d376fd893ab
+    - 50c2190cb8ae8febf5166554a4c566b7e27eeb58
+    - d40f0f4708874d43ee33fc80521e1b835249f8bf
+    edits:
+    - 7fc35cb20016eced21c26a6e3b70a2b2d57a789e
+    - aa6e0130001d038188a18d526a85255c3b537bb5
+sources:
+- label: "The board shows where the work stands: lanes grouped by what each item needs next (no pagination), a lane header with flow and one insight, and cards with progress, the next stage's checks and one cur"
+  url: item:FTR-078
+- label: FTR-076 change
+  url: commit:d40f0f4708874d43ee33fc80521e1b835249f8bf
+by: Claude
+origin: conversation
+at: 2026-11-24T03:46:21.34311908Z
+rev: d40f0f4708874d43ee33fc80521e1b835249f8bf

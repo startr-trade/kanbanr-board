@@ -1,0 +1,26 @@
+id: 20261124T064047Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: doc:design/components/monitor.md
+fields:
+  outcome: confirmed
+  why: Re-read after the 24 Nov correction c369d13d8, which only replaced 'Claude' with 'the agent' in the monitor's quoted UI strings (MNT-019); the Review sections and token lines naming FTR-038's changes are unchanged and hold as settled earlier today
+  covers:
+    text_changed_at: 2026-11-24T12:02:12+05:30
+    text_hash: 2db07143ee2d75ee
+    commits:
+    - 901f67559c02c4a27359f40a5bed2c1b35b46723
+    - db7c9ad845b08052c1587d1c24e5067ece018077
+    - a31f84144a77203bd343f2da39a5f114f27a4440
+    edits:
+    - c369d13d8c2cfc8e3c790ecc696abe2f7f0df2c7
+sources:
+- label: The monitor
+  url: doc:design/components/monitor.md
+- label: FTR-038 change
+  url: commit:a31f84144a77203bd343f2da39a5f114f27a4440
+by: Claude
+origin: conversation
+at: 2026-11-24T06:40:47.875094412Z
+rev: a31f84144a77203bd343f2da39a5f114f27a4440

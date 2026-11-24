@@ -1,0 +1,66 @@
+code: FTR-108
+title: A lesson a check can catch names that check, and stops being surfaced once the check exists
+status: Planned
+milestone: MS-006
+kind: feature
+priority: high
+start: null
+due: null
+estimate_days: null
+assignee: null
+team: null
+labels:
+- lessons
+- evidence
+depends_on: []
+todo_lists: []
+definition:
+  statement: A lesson that names the check enforcing it, for the agent starting the next piece of work, so that a mistake a machine can catch is prevented rather than only remembered
+  goals:
+  - G-0
+  - G-7
+  zachman:
+    what: A lesson's enforcing check (test, lint, hook or gate check), an Enforced status, and a not-checkable reason
+    how: Recorded from the CLI; an Enforced lesson leaves the surfaced list and stops decaying; a vanished enforcing test returns it to Active; doctor lists pitfalls with neither a check nor a reason
+    where: kanbanr-core lessons.rs, doctor and the tests reconciliation; the lesson commands in the CLI; the SessionStart summary; the skill
+    when: When the check lands, and on every doctor and tests run after it
+    who: The agent that records the lesson and writes the check; the person who reads doctor
+    why: A lesson only warns; L-41's incident shows a warning was not enough
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a lesson is marked as enforced by a test, lint, hook or gate check, THE SYSTEM SHALL keep the reference, set the lesson's status to Enforced, and keep its history.
+    tests:
+    - name: lessons::tests::an_enforced_lesson_keeps_its_check_and_its_record
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHILE a lesson is Enforced, THE SYSTEM SHALL leave it out of the lessons surfaced at session start and for an item, and SHALL not decay its confidence.
+    tests:
+    - name: lessons::tests::an_enforced_lesson_is_not_surfaced_and_does_not_decay
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: IF the test that enforces a lesson no longer exists in the code, THEN THE SYSTEM SHALL return the lesson to Active and name it in kanbanr tests and kanbanr doctor.
+    tests:
+    - name: lessons::tests::a_lesson_whose_test_vanished_is_active_again
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHILE an active pitfall names neither a check nor a reason it cannot be checked, THE SYSTEM SHALL list it in kanbanr doctor as a lesson to turn into a check.
+    tests:
+    - name: lessons::tests::an_unenforced_pitfall_is_listed_until_it_names_a_check_or_a_reason
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: WHEN a lesson is marked enforced or not checkable from the CLI, THE SYSTEM SHALL record it in one board commit, and SHALL refuse a reference whose kind it does not know.
+    tests:
+    - name: cli_a_lesson_is_enforced_by_a_check_and_reopens_when_the_check_vanishes
+      kind: e2e
+      state: planned
+created_at: 2026-11-24T18:03:57.782325855Z
+updated_at: 2026-11-24T18:03:57.782362439Z

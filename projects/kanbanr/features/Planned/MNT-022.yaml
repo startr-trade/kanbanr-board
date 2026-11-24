@@ -1,0 +1,50 @@
+code: MNT-022
+title: Property-based tests for the store's round-trip, the workflow's transitions and the report's counts
+status: Planned
+milestone: MS-004
+kind: chore
+priority: medium
+start: null
+due: null
+estimate_days: null
+assignee: null
+team: null
+labels:
+- testing
+depends_on: []
+todo_lists: []
+definition:
+  statement: Property-based tests over the store, the workflow and the report, for whoever changes them, so that edge cases no example names are found before release
+  goals:
+  - G-0
+  zachman:
+    what: Three properties and their generators
+    how: proptest in kanbanr-core's test modules, with case counts set by timing
+    where: kanbanr-core store.rs and report.rs tests; Cargo dev-dependencies
+    when: Every test run
+    who: Agents changing the store, the workflow or the reports
+    why: The escaped count and path bugs were cases no example test covered
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN any feature item the model allows is saved and loaded, THE SYSTEM SHALL return it unchanged.
+    tests:
+    - name: store::tests::any_item_survives_a_save_and_a_load
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN any sequence of moves is applied to an item, THE SYSTEM SHALL change its status only along transitions the workflow allows, and SHALL record each change in the item's history.
+    tests:
+    - name: store::tests::any_sequence_of_moves_follows_the_allowed_transitions
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a report is derived from any generated history, THE SYSTEM SHALL give throughput and cycle-time counts equal to a direct count of that history.
+    tests:
+    - name: report::tests::derived_counts_match_a_direct_count_of_any_history
+      kind: unit
+      state: planned
+created_at: 2026-11-24T18:03:57.79237091Z
+updated_at: 2026-11-24T18:03:57.792397226Z

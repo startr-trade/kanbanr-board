@@ -1,0 +1,37 @@
+code: SPK-006
+title: "Spike: model-check the build slots and the merge queue for deadlock, starvation and the slot cap"
+status: Planned
+milestone: MS-004
+kind: spike
+priority: low
+start: null
+due: null
+estimate_days: null
+assignee: null
+team: null
+labels:
+- concurrency
+- build
+depends_on: []
+todo_lists: []
+definition:
+  statement: A model-check of the build slots and merge queue, for agents sharing one machine, so that a deadlock or starvation is found in a model before it stalls a wave
+  goals:
+  - G-0
+  zachman:
+    what: A model of slot grants, priorities and the merge queue, and four properties
+    how: A comparison of TLA+/TLC, stateright and loom, then a model in the chosen one
+    where: The FTR-062 scheduler in the CLI; the model kept beside its tests
+    when: Once, before FTR-062's slots carry more than two lanes
+    who: The coordinator and build agents whose builds queue
+    why: Ordering bugs do not show in example tests
+  requirements:
+  - id: R-1
+    kind: functional
+    text: THE SYSTEM SHALL return a model of the build slots and merge queue, with a result or counterexample for each of the four properties and a proposed change to FTR-062's definition.
+    tests:
+    - name: "manual: the person judges whether the model's results justify changing FTR-062"
+      kind: manual
+      state: planned
+created_at: 2026-11-24T18:03:57.800340317Z
+updated_at: 2026-11-24T18:03:57.800380258Z

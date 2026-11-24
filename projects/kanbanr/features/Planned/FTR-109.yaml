@@ -1,0 +1,60 @@
+code: FTR-109
+title: "An exploratory walkthrough: an agent explores kanbanr from a goal on a scratch board and reports what it found"
+status: Planned
+milestone: MS-011
+kind: feature
+priority: medium
+start: null
+due: null
+estimate_days: null
+assignee: null
+team: null
+labels:
+- walkthrough
+- evidence
+depends_on:
+- FTR-037
+todo_lists: []
+definition:
+  statement: An exploratory walkthrough mode, for a project's release check, so that the bugs a script does not reach are found before the person ships
+  goals:
+  - G-7
+  - G-0
+  zachman:
+    what: An explore command, a goal and budget, findings with reproduction steps, and repeat detection
+    how: The FTR-037 runner's fence, scratch board, scripted person and capture, driven by a goal in place of runbook steps
+    where: kanbanr-cli src/walkthrough (a new explore module beside driver and guard)
+    when: After a release candidate, before the cut
+    who: The coordinating agent runs it; the person reads the findings and decides which become defects
+    why: A scripted walkthrough finds only what its steps reach
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN an exploratory run starts with a goal and a budget, THE SYSTEM SHALL drive the agent on a scratch board inside the fence with no scripted steps, and SHALL stop the run when the budget or time limit is reached.
+    tests:
+    - name: walkthrough::explore::tests::an_exploratory_run_stops_at_its_budget
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN an exploratory run ends, THE SYSTEM SHALL write each finding with steps to reproduce, the commands and pages involved and the evidence captured, and SHALL file no item.
+    tests:
+    - name: walkthrough::explore::tests::findings_carry_reproduction_steps_and_file_nothing
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: IF the exploring agent acts outside the fence, THEN THE SYSTEM SHALL refuse the action and record the attempt as a finding.
+    tests:
+    - name: walkthrough::explore::tests::an_action_outside_the_fence_is_refused_and_reported
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN a finding matches one an earlier run reported, THE SYSTEM SHALL mark it with the run that first reported it.
+    tests:
+    - name: walkthrough::explore::tests::a_repeated_finding_names_the_run_that_first_reported_it
+      kind: unit
+      state: planned
+created_at: 2026-11-24T18:03:57.792523023Z
+updated_at: 2026-11-24T18:03:57.800000555Z

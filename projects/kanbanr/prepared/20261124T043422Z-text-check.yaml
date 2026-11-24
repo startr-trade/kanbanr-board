@@ -1,0 +1,32 @@
+id: 20261124T043422Z-text-check
+kind: text-check
+subject:
+  item: FTR-048
+  target: item:FTR-041
+fields:
+  outcome: confirmed
+  why: FTR-041 plans the Releases routes and warm-up in background.rs, dispatch.rs and openapi.rs; FTR-048 added attention.rs, overview.rs and items.rs with GET attention, overview and items routes, the Overview and Items pages, the Needs-you badge and drawer, moved the Board to /p/<project>/board under a new Overview at the project root, warmed two more routes, and gave Timeline one mark per day. Those files only gained arms for other routes, so the Releases plan holds.
+  covers:
+    text_changed_at: 2026-11-17T19:31:29+05:30
+    text_hash: b1a64ede7fd3c9f5
+    commits:
+    - 07b177c2f41393d719329e2cb8f3f725d2320dd7
+    - 2925d70cc36d09c3452424fb0a67ca753dffe84c
+    - 152898faf5941cedc9cc930719f5453579a4e360
+    - 868c1d7a5e255f1f36145d6a30c093f9c70f46ac
+    - 36b3326431e5dc4c35caa36d89817d06281aca48
+    - ac5110d10af3ce53ee5c230fe2b0ba85b5695961
+    - 972be08d39df7ca2199c3fd2de02a79869b143d4
+    - 2c17f56227dadc9514f7ae4082d64b615b51f6d5
+    - c1ff3c936e947adfeaeb535042490b53cb061d97
+    edits:
+    - a85739a621bc4414cce4d5002cad0a76c84d265f
+sources:
+- label: The Releases page groups releases into Current, Planned and Released tabs, each release an accordion with a table of its items
+  url: item:FTR-041
+- label: FTR-048 change
+  url: commit:c1ff3c936e947adfeaeb535042490b53cb061d97
+by: Claude
+origin: conversation
+at: 2026-11-24T04:34:22.834615812Z
+rev: c1ff3c936e947adfeaeb535042490b53cb061d97

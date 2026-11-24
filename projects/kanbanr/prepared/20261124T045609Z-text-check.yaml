@@ -1,0 +1,23 @@
+id: 20261124T045609Z-text-check
+kind: text-check
+subject:
+  item: MNT-010
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: MNT-002 lists ci.yml, Makefile and ci_local.py as files its docs move edits; 83453b5 changed the Test step but kept the docs/guide paths it moves.
+  covers:
+    text_changed_at: 2026-11-17T00:45:38+05:30
+    text_hash: cd6bb3bc758bfa15
+    commits:
+    - 83453b5c6dba12c7634c3c84e617a823b9794c7c
+    edits: []
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: MNT-010 change
+  url: commit:83453b5c6dba12c7634c3c84e617a823b9794c7c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:56:09.98352466Z
+rev: 83453b5c6dba12c7634c3c84e617a823b9794c7c

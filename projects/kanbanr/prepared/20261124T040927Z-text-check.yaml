@@ -1,0 +1,26 @@
+id: 20261124T040927Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: item:MNT-011
+fields:
+  outcome: confirmed
+  why: MNT-011's pass over open manual tests used kanbanr check and show --json; FTR-033 added one readiness check kind and left those outputs' shape unchanged.
+  covers:
+    text_changed_at: 2026-11-17T19:29:45+05:30
+    text_hash: 9eb7206394464805
+    commits:
+    - 0c84e1fd9f43060240e2687255c8e8f3d7be663a
+    - cef14659c8b2730e6a409d238cc00b14f2b2de2c
+    - 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+    edits:
+    - b332fef3f1bb7dcec87d4551a14ac9ef67411bf2
+sources:
+- label: The judgement pass over the board's open manual tests
+  url: item:MNT-011
+- label: FTR-033 change
+  url: commit:7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+by: Claude
+origin: conversation
+at: 2026-11-24T04:09:27.540645718Z
+rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0

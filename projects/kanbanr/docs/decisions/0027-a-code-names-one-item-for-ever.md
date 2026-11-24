@@ -82,3 +82,17 @@ An item's codes only grow.
   machine before a bulk recode.
 - A bulk recode moves about two files per item in one board commit. Git's rename detection shows it
   as renames.
+
+## Compliance
+
+- `store::tests::a_renamed_item_keeps_its_old_code_as_an_alias`: a rename keeps the old code as an alias.
+- `store::tests::a_rename_rewrites_dependencies_on_the_old_code_across_the_board`: a rename rewrites dependencies on the old code across the board.
+- `store::tests::renaming_back_to_an_earlier_code_keeps_every_code`: renaming back to an earlier code keeps every code.
+- `aliases::tests::an_alias_resolves_to_the_item_that_carries_it`: an alias resolves to the item that carries it.
+- `local_mode::feature_show_answers_an_old_code_with_the_renamed_item`: `feature show` on an old code answers with the renamed item.
+- `local_mode::why_traces_a_commit_trailer_naming_an_old_code`: `why` traces a commit trailer that names an old code.
+- `refs::tests::a_link_to_an_old_code_resolves_and_points_at_the_new_code`: a link to an old code resolves and points at the new code.
+- `docdrift::tests::item_changes_finds_commits_that_name_an_earlier_code` and `trace::tests::a_doc_naming_an_earlier_code_traces_to_the_item`: drift and trace follow an earlier code.
+- `store::tests::an_earlier_code_is_never_given_to_a_new_item`, `store::tests::the_counter_skips_numbers_held_as_aliases` and `store::tests::renaming_to_another_items_earlier_code_is_refused`: an earlier code is never reused.
+- `aliases::tests::the_contract_example_resolves_as_documented`: the documented alias example resolves as written.
+- The consumers' tests listed under [FTR-056](/p/kanbanr/feature/FTR-056#R-2) (retro, sprints, timings, scm, agent scopes, code repository) check that each reader follows an alias.

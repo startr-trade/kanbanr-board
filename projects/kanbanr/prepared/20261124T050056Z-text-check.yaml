@@ -1,0 +1,29 @@
+id: 20261124T050056Z-text-check
+kind: text-check
+subject:
+  item: FTR-045
+  target: item:FTR-048
+fields:
+  outcome: confirmed
+  why: FTR-048 reads drift through drift/latest for a Health line ('Drifted docs N, as of') and lists background::warm_routes and drift/latest as inputs; FTR-045 built exactly that route and state set, including the unavailable text.
+  covers:
+    text_changed_at: 2026-11-17T19:31:15+05:30
+    text_hash: d9b0b21a33698294
+    commits:
+    - 4d0598238de8a2fb7cde94bb6a21845112bba18c
+    - 60d8dbd38bcd48d85a75d29e93926eb19ac636af
+    - d066b9665cadab8dfc2adcd8c524f9f4567f3907
+    - f173ce7d5b61d71452cc7ce2fdfb5ca87c16092b
+    - 14814890ee743d974e3d93ebb0cd719196d4dfe7
+    - 8aba39d60e246ed810e4f5c5acb3f7869cd57676
+    edits:
+    - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+sources:
+- label: A Project Overview as the landing page, led by what needs the person and what is happening now
+  url: item:FTR-048
+- label: FTR-045 change
+  url: commit:8aba39d60e246ed810e4f5c5acb3f7869cd57676
+by: Claude
+origin: conversation
+at: 2026-11-24T05:00:56.92820776Z
+rev: 8aba39d60e246ed810e4f5c5acb3f7869cd57676

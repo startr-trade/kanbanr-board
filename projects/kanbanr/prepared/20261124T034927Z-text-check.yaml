@@ -1,0 +1,23 @@
+id: 20261124T034927Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: item:DEF-073
+fields:
+  outcome: confirmed
+  why: "DEF-073's mention of a 'manual:' replacement test is a narrative of 2026-11-16 events; FTR-039's judgement rule (c6933f0) names tests 'manual: ...' too and does not alter what happened."
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    text_hash: b54b5f8d6fc1fe68
+    commits:
+    - c6933f0a9f434ae445b5d52460610e1e8199f51f
+    edits: []
+sources:
+- label: Claude re-kinds or renames a test the person named, and each change lapses the approval
+  url: item:DEF-073
+- label: FTR-039 change
+  url: commit:c6933f0a9f434ae445b5d52460610e1e8199f51f
+by: Claude
+origin: conversation
+at: 2026-11-24T03:49:27.087674707Z
+rev: c6933f0a9f434ae445b5d52460610e1e8199f51f

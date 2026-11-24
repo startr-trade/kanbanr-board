@@ -1,0 +1,24 @@
+id: 20261124T041324Z-text-check
+kind: text-check
+subject:
+  item: MNT-007
+  target: item:DEF-025
+fields:
+  outcome: confirmed
+  why: DEF-025 plans atomic.rs (write through a link by canonicalize) and self_update.rs; 185d103 only strips Windows' verbatim prefix from the canonicalized target (target_of), leaving the temp-and-rename write and the unix link behaviour as specified.
+  covers:
+    text_changed_at: 2026-11-08T20:22:08+05:30
+    text_hash: d22cfce2b1cd3100
+    commits:
+    - b8575db7a77e10414610ac1c94597370b659a1e3
+    - 185d1039eb844c61afa28276f1900458362e1cb5
+    edits: []
+sources:
+- label: A crash while kanbanr writes can leave a board file half-written
+  url: item:DEF-025
+- label: MNT-007 change
+  url: commit:185d1039eb844c61afa28276f1900458362e1cb5
+by: Claude
+origin: conversation
+at: 2026-11-24T04:13:24.960528328Z
+rev: 185d1039eb844c61afa28276f1900458362e1cb5

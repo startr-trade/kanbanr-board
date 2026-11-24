@@ -1,0 +1,27 @@
+id: 20261124T040954Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: item:SPK-002
+fields:
+  outcome: confirmed
+  why: SPK-002 compares a developer's path (TOGAF and agile) to a release; FTR-033's origin.rs edit adds a verdict and does not change the comparison it records.
+  covers:
+    text_changed_at: 2026-11-13T20:29:59+05:30
+    text_hash: c4cc56531854236b
+    commits:
+    - 40a4b0034b42a7d56e513843215f4d37773f0c58
+    - 9667c8e3ce3811adc1f39609a466a6c2bb374cf9
+    - 0c84e1fd9f43060240e2687255c8e8f3d7be663a
+    - cef14659c8b2730e6a409d238cc00b14f2b2de2c
+    - 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+    edits: []
+sources:
+- label: "Compare a developer's path to a release: TOGAF and agile"
+  url: item:SPK-002
+- label: FTR-033 change
+  url: commit:7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+by: Claude
+origin: conversation
+at: 2026-11-24T04:09:54.821412432Z
+rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0

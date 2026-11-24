@@ -1,0 +1,26 @@
+id: 20261124T035707Z-text-check
+kind: text-check
+subject:
+  item: FTR-040
+  target: adr:ADR-0025
+fields:
+  outcome: confirmed
+  why: ADR-0025 says the site runs 'kanbanr serve --board /boards/<name>' once per board and shows 'history can't be read' in /api/boards; e188867 added the repeatable --board flag and GET /api/boards reports history_unreadable (boards.rs, HomePage.tsx), as the decision states.
+  covers:
+    text_changed_at: 2026-11-17T00:02:29+05:30
+    text_hash: 8017a898eddc4d24
+    commits:
+    - a29464062b9c8929675951611c8c592c8623ea7c
+    - eb5abe0bc2915d5f1414e481af214b747b3705f6
+    - f8fd209702b4109efebb26547883a389ea45b7d7
+    - e1888672c83c7c967affcfc990065a5108ceebb0
+    edits: []
+sources:
+- label: A hosted site follows each board by fast-forward pulls in place
+  url: doc:decisions/0025-a-hosted-site-follows-each-board-by.md
+- label: FTR-040 change
+  url: commit:e1888672c83c7c967affcfc990065a5108ceebb0
+by: Claude
+origin: conversation
+at: 2026-11-24T03:57:07.792237703Z
+rev: e1888672c83c7c967affcfc990065a5108ceebb0

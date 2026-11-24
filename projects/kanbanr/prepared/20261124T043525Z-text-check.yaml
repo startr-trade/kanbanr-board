@@ -1,0 +1,26 @@
+id: 20261124T043525Z-text-check
+kind: text-check
+subject:
+  item: DEF-076
+  target: item:FTR-039
+fields:
+  outcome: confirmed
+  why: FTR-039's rule (a manual test is a judgement, asked at the cut, never holding an item) is unchanged; DEF-076 only adds that a manual result is refused before the item's build stage.
+  covers:
+    text_changed_at: 2026-11-17T19:29:44+05:30
+    text_hash: dc979f51a035d223
+    commits:
+    - a959afa993f2b013ba7319aa2b8c29d3b4793d08
+    - d0af9a7b7034ef8cab5d680ba57f0ff69aa0c434
+    - 11ab9344ec08e193d083792181526ec87083b32d
+    edits:
+    - 21172a87bc63e19505ef32a88ae7c3206536c262
+sources:
+- label: "A manual check is only for a person's judgement: a rule kanbanr enforces, and one pass that clears the backlog"
+  url: item:FTR-039
+- label: DEF-076 change
+  url: commit:11ab9344ec08e193d083792181526ec87083b32d
+by: Claude
+origin: conversation
+at: 2026-11-24T04:35:25.722360809Z
+rev: 11ab9344ec08e193d083792181526ec87083b32d

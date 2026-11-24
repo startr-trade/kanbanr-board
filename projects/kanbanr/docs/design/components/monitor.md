@@ -300,7 +300,7 @@ rows), and `#open=a,b` still works.
 
 **The three states.** `LoadingState` (`role=status`), `ErrorState` (`role=alert`) and `Empty` never
 render together. A page picks one from `useQuery`'s `loading` and `error`. `Empty` can offer an
-"Ask Claude to …" sentence with a Copy button.
+"Ask your agent to …" sentence with a Copy button.
 
 **The gallery.** `/ui` (`web/src/pages/UiGalleryPage.tsx`) is routed in every build and linked
 from nowhere. It draws every component exported from `index.ts` with `ui/fixtures.ts`: the
@@ -358,7 +358,7 @@ reads, each one GET over `load_meta`, memoised per board revision and warmed by 
   Decisions: every non-empty Review group from `reviewgroups::summary`, linked to
   `/p/{p}/review?group=<key>`. Releases: each release at a stage, or tagged and waiting for its
   workflow. Health: red tests (linked to `/p/{p}/items?evidence=red`), doctor errors and, with a
-  repository and the git model, git doctor findings, each with an "Ask Claude to…" sentence where
+  repository and the git model, git doctor findings, each with an "Ask your agent to…" sentence where
   nothing links. Records: each milestone whose retro is due. `total` counts only the person's own
   lines (the decisions and releases); a read error gives a line of its own with count 0.
 - **`GET /projects/{p}/overview`** (`overview.rs`): the attention above, then Now (the running
@@ -377,7 +377,7 @@ link spelled once in `overviewLinks.ts`; the Work area reads Board, Review, Item
 shell's `NeedsYouBadge` reads `/attention` ("Needs you: no decisions waiting", "1 decision
 waiting") and opens `NeedsYouDrawer`, which adds drift from `drift/latest` as a Health line when a
 fresh or stale result has flags, and says "Nothing needs you right now." when empty. Every empty
-state offers an "Ask Claude to…" sentence.
+state offers an "Ask your agent to…" sentence.
 
 ### Needs you in delegated mode ([DEF-104](/p/kanbanr/feature/DEF-104))
 
@@ -391,25 +391,25 @@ with `decided_total`, `holds`, `ending`). `TAGS.readiness` gained `decisions`. A
 outside kanbanr counts as Claude holding the decision, as `waiting` has always treated it.
 
 - **The card.** `cardText.ts` `nextStageHint(n, now)` says "waiting on you" only for the person's
-  gaps, and `delegatedHints` adds one line per delegation: "design review: Claude, under DLG-001",
+  gaps, and `delegatedHints` adds one line per delegation: "design review: the agent, under DLG-001",
   linked to the delegation (`to.delegation`). A gap whose delegation ended since the read
   (`liveDelegated`) is the person's again at once. `FeatureCard` became a stretched-link `<article>`
   (`.card-link::after`) so the delegation can be its own link.
 - **Needs you** (`needsYouState.ts` `needsYouParts`, drawn by `DelegatedParts.tsx`, shared by the
   drawer and the Overview). Without a delegation in force it is the four sections as before. With
   one it reads in three parts, then Health and Records, uncounted: Yours (the badge counts only
-  these, with an ending line first), "Claude decided, since you last looked" (`decidedParts`; ten
-  shown, `DECIDED_SHOWN`, then the earlier ones), and "Claude holds" (`heldWords`: "DLG-001: 4 design
-  reviews, 2 approvals · until 4 Dec"). When Yours is empty it says "Nothing needs you — Claude is
+  these, with an ending line first), "The agent decided, since you last looked" (`decidedParts`; ten
+  shown, `DECIDED_SHOWN`, then the earlier ones), and "The agent holds" (`heldWords`: "DLG-001: 4 design
+  reviews, 2 approvals · until 4 Dec"). When Yours is empty it says "Nothing needs you — the agent is
   working under DLG-001". `endingWords` lists a delegation that ends within 72 hours
   (`ENDING_SOON_HOURS`), was revoked, or ended in the last 72 hours, and how many decisions return.
   "Since you last looked" is the browser's `localStorage` key `seenKey(project)`
   (`kanbanr-needs-you-seen:<project>`), written after `SEEN_AFTER_MS` (10 s) on the page.
 - **The Review page.** A group of only what Claude holds stays listed with count 0 and
-  " · N Claude's" on its tab (`groupTabs`); a held row is shown last, not counted, and still
+  " · N the agent's" on its tab (`groupTabs`); a held row is shown last, not counted, and still
   selectable. `DecisionsHere` lists "Holds now: 4 design reviews, 2 approvals" per granted
   delegation (parsed from `Waiting.what`; a typed verdict field is a later follow-up).
-- **The kit.** `Step.word` lets the stepper say "Claude holds" for a step whose open gaps are all
+- **The kit.** `Step.word` lets the stepper say "Agent holds" for a step whose open gaps are all
   held ([FTR-078](/p/kanbanr/feature/FTR-078)'s Board card uses it).
 - **Checks.** `web::check_card_shows_delegated_gaps_as_claudes`,
   `web::check_needs_you_leaves_out_delegated_gaps`,
@@ -542,7 +542,7 @@ frozen scope, dependencies, capacity and dates, and `POST …/planning/{id}/decl
 decline ([ADR-0026](/p/kanbanr/docs/file/decisions/0026-a-planning-decision-is-the-persons.md)).
 `planning.ts` holds the pure part (the question, the button's words, the request a target or a drop
 makes, pending decisions keyed by lane and by item, `dropRequest`, `nearestRequest`, `nearestLabel`). `PlanningAction` asks
-first (`AskFirst`), drops a press while the call is in flight, and shows "pending: Claude carries it
+first (`AskFirst`), drops a press while the call is in flight, and shows "pending: the agent carries it
 out at its next turn". The drag source is an item's table row in an opened Plan row and the drop
 targets are the Plan page's sprint and release rows (not the Timeline bars, which are the kit's);
 targets come from the compact index (open sprints, planned releases with no stage); out-of-sprint
@@ -570,4 +570,5 @@ shared scale; Lessons, a growth chart of cycles and one accordion per theme; Rec
 non-goals, stakeholders and constraints. `GrowthChart` (`ui/growth.ts`, `ui/GrowthChart.tsx`) joined
 the kit, with a "Show as table" view; data marks are `--accent` only. Read budget: the progress read
 4.3 KB gzipped against 24 KB, warm median 5.9 ms against 50 ms.
+
 

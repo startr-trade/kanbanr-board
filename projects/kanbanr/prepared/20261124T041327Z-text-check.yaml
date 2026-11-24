@@ -1,0 +1,24 @@
+id: 20261124T041327Z-text-check
+kind: text-check
+subject:
+  item: FTR-030
+  target: item:DEF-081
+fields:
+  outcome: confirmed
+  why: DEF-081 names store.rs for the board index read routes; FTR-030's ddcea34 only made load_index serve the in-memory index with a once-only warning when index.yaml cannot be written, leaving the compact index, memo and ETag design as described.
+  covers:
+    text_changed_at: 2026-11-17T19:27:07+05:30
+    text_hash: bf0ad2241c715b32
+    commits:
+    - ddcea34a7566eb73c3c74f33645205a1852d78a9
+    edits:
+    - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+sources:
+- label: Every monitor page fetches the whole 4 MB board two or three times, uncompressed and uncached
+  url: item:DEF-081
+- label: FTR-030 change
+  url: commit:ddcea34a7566eb73c3c74f33645205a1852d78a9
+by: Claude
+origin: conversation
+at: 2026-11-24T04:13:27.558191025Z
+rev: ddcea34a7566eb73c3c74f33645205a1852d78a9

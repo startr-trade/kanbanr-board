@@ -154,6 +154,36 @@ definition:
     origin: monitor
     branch_heads:
       feat/FTR-031-milestones-are-listed-newest-first: a3d7d753a9b4170d26d9dfc3e17857852de6c6be
+  - id: design-review
+    by: Venkatraman B
+    at: 2026-11-24T19:55:09.691023487Z
+    rev: 37b44c2de2f9f290
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 7c271596e68b669e
+      "requirements/R-1/tests/local_mode::milestone_list_is_newest_first_in_text_and_json": c513ef2a4d180175
+      "requirements/R-1/tests/models::tests::milestones_list_newest_first_by_code": 8cc0834a08dfc676
+      requirements/R-2: c2c454ae5ed784ee
+      "requirements/R-2/tests/local_mode::milestone_list_oldest_first_gives_the_old_order": ca6dad0c2ed822d8
+      requirements/R-3: 9b84077837e7c07f
+      "requirements/R-3/tests/web::milestone_order": 96032e47a49fc166
+      statement: bc4e2a5b005607a8
+      zachman/how: 355c4bdea866a078
+      zachman/what: 2bfd7d3a73f61bf3
+      zachman/when: 36c4d2e21532dad5
+      zachman/where: 50d9746329540ac2
+      zachman/who: a0afb59d5e1460a2
+      zachman/why: ec1b9091ae6caeb2
+    spec_rev: a121b0586b5b4e66
+    status: Completed
+    origin: monitor
+    position: 32fcec8036e0d8e96d176c2a0ace26105507ac65
+    docs_read:
+      CHANGELOG.md: 0be6963934c202b434e943a89256f51fec4b71a0
+      docs/src/reference/cli.md: 4d4783ee02c5b8283147643ebc8ef6e22d9de8bd
+      docs/src/using/the-monitor.md: 198f93ac7e196ed4ff78a68d8d5d0b6bf38300c8
+      skill/kanbanr/SKILL.md: dc67586411adb1733cf3b19f59e3aab1d7481744
 history:
 - at: 2026-11-15T07:11:22.198351247Z
   from: Planned
@@ -161,5 +191,8 @@ history:
 - at: 2026-11-16T16:44:30.65645256Z
   from: In Progress
   to: Completed
+- at: 2026-11-24T19:55:09.691908863Z
+  from: Completed
+  to: Completed
 created_at: 2026-11-08T03:52:28.226857667Z
-updated_at: 2026-11-24T06:38:50.658755535Z
+updated_at: 2026-11-24T19:55:09.691908863Z

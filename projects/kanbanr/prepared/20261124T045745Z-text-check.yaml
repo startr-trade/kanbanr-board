@@ -1,0 +1,24 @@
+id: 20261124T045745Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: item:MNT-011
+fields:
+  outcome: confirmed
+  why: MNT-011's text names only the manual group key and the judgement pass over open manual tests; FTR-038's reviewgroups manual group lists them as before, and the pass is not changed.
+  covers:
+    text_changed_at: 2026-11-17T19:29:45+05:30
+    text_hash: 9eb7206394464805
+    commits:
+    - 7ec343570ce9b7ec7b394ddc0cae639084eaa969
+    edits:
+    - b332fef3f1bb7dcec87d4551a14ac9ef67411bf2
+sources:
+- label: The judgement pass over the board's open manual tests
+  url: item:MNT-011
+- label: FTR-038 change
+  url: commit:7ec343570ce9b7ec7b394ddc0cae639084eaa969
+by: Claude
+origin: conversation
+at: 2026-11-24T04:57:45.748431507Z
+rev: 7ec343570ce9b7ec7b394ddc0cae639084eaa969

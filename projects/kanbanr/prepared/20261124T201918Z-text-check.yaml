@@ -1,0 +1,25 @@
+id: 20261124T201918Z-text-check
+kind: text-check
+subject:
+  item: DEF-071
+  target: item:FTR-057
+fields:
+  outcome: confirmed
+  why: FTR-057's "What exists" describes the later_tests_green loop and button_for in work_out; DEF-071 changed the branch step and the Releases page's disabledWhy text, and FTR-057 lists it only as a predecessor
+  covers:
+    text_changed_at: 2026-11-24T12:04:18+05:30
+    text_hash: a2aff4c8fd4a9cc3
+    commits:
+    - fb9e2de654b06e8dc0c1572e04d5c1e69be70bb9
+    - 04d499e94dac27ad7af06d43f044feb7a68a2b7e
+    edits:
+    - 59c2c928435a6cb1ded373999754a33dcac8e81f
+sources:
+- label: The Review page groups manual checks by item and puts the release being shipped first
+  url: item:FTR-057
+- label: DEF-071 change
+  url: commit:04d499e94dac27ad7af06d43f044feb7a68a2b7e
+by: Claude
+origin: conversation
+at: 2026-11-24T20:19:18.720045781Z
+rev: 04d499e94dac27ad7af06d43f044feb7a68a2b7e

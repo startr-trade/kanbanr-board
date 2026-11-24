@@ -1,0 +1,25 @@
+id: 20261124T045132Z-text-check
+kind: text-check
+subject:
+  item: DEF-095
+  target: item:FTR-041
+fields:
+  outcome: confirmed
+  why: FTR-041 describes the Releases page as tabs of release rows and bodies with 'Today ... every release is a tile' as its starting point; DEF-095 (a8e6acc) adds a 'Prepared, not required' list in ReleasesPage.tsx below the button and above the notes, which sits within a release's body.
+  covers:
+    text_changed_at: 2026-11-17T19:31:29+05:30
+    text_hash: b1a64ede7fd3c9f5
+    commits:
+    - 1cc231dd2eb1ee3b5a88fe5a72a69e282c95861a
+    - a8e6acc76dd832f620b239e5ac7913c5848572e3
+    edits:
+    - a85739a621bc4414cce4d5002cad0a76c84d265f
+sources:
+- label: The Releases page groups releases into Current, Planned and Released tabs, each release an accordion with a table of its items
+  url: item:FTR-041
+- label: DEF-095 change
+  url: commit:a8e6acc76dd832f620b239e5ac7913c5848572e3
+by: Claude
+origin: conversation
+at: 2026-11-24T04:51:32.677317028Z
+rev: a8e6acc76dd832f620b239e5ac7913c5848572e3

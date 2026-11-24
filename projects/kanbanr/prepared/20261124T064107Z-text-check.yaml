@@ -1,0 +1,28 @@
+id: 20261124T064107Z-text-check
+kind: text-check
+subject:
+  item: DEF-034
+  target: item:FTR-057
+fields:
+  outcome: confirmed
+  why: Re-read after the 24 Nov correction 59c2c9284, which replaced only the 'Other items' line with DEF-113's three sections; nothing in it names DEF-034's release labels, undo or order, and the rest holds as settled earlier today
+  covers:
+    text_changed_at: 2026-11-24T12:04:18+05:30
+    text_hash: a2aff4c8fd4a9cc3
+    commits:
+    - 424b4b0b0af838edda9e4cff9579c90d6ac939fb
+    - c5003ae5db5b5c525af5ca7c7acd4dfd681e91db
+    - fbce3e806d197b9ee42ca06008030205456f7751
+    - d22abb58b600b4e11cfa98d27aa16a2c0306ec25
+    - 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+    edits:
+    - 59c2c928435a6cb1ded373999754a33dcac8e81f
+sources:
+- label: The Review page groups manual checks by item and puts the release being shipped first
+  url: item:FTR-057
+- label: DEF-034 change
+  url: commit:9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+by: Claude
+origin: conversation
+at: 2026-11-24T06:41:07.24084426Z
+rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8

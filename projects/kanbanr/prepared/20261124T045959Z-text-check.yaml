@@ -1,0 +1,26 @@
+id: 20261124T045959Z-text-check
+kind: text-check
+subject:
+  item: DEF-071
+  target: item:DEF-078
+fields:
+  outcome: confirmed
+  why: DEF-078 is about patch release notes listing only their own items; DEF-071 changed only the branch-adoption rule in releases.rs and main.rs (exact-tip existing branches), which that text never states.
+  covers:
+    text_changed_at: 2026-11-17T19:27:46+05:30
+    text_hash: a25791ea5de3cf3f
+    commits:
+    - fb9e2de654b06e8dc0c1572e04d5c1e69be70bb9
+    - 04d499e94dac27ad7af06d43f044feb7a68a2b7e
+    - cfc8942e372f3d66d172a78f548478b3bc90281a
+    edits:
+    - 70dbde7b36031bcaf532835eaa3d6fb4cfb43622
+sources:
+- label: A patch release's notes list every item of the release it patches, as if they were new
+  url: item:DEF-078
+- label: DEF-071 change
+  url: commit:cfc8942e372f3d66d172a78f548478b3bc90281a
+by: Claude
+origin: conversation
+at: 2026-11-24T04:59:59.105027331Z
+rev: cfc8942e372f3d66d172a78f548478b3bc90281a

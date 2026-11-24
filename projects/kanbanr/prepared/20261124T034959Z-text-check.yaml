@@ -1,0 +1,28 @@
+id: 20261124T034959Z-text-check
+kind: text-check
+subject:
+  item: DEF-093
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: Lines 18, 260, 265, 302 give the one-holder order for recover.rs (DEF-093 -> FTR-033 P6 -> FTR-059 T6) and hooks.rs (DEF-093 -> FTR-059 -> FTR-035); DEF-093's commits touch exactly cli recover.rs, core recover.rs and hooks.rs first, as the dated plan records.
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    text_hash: d44c43513720e0cc
+    commits:
+    - 8cc917ff261d6b5407e2d0eca29d7e2d4a63e1dd
+    - e04d277ce404ce8f322a2471f11adce368cd85ac
+    - 236f8b3ef3338f05cdb0bcac8696624627d53935
+    - d315a0187bb62f6582777edbf05eace1699ad4a0
+    - 9091d64ef2ab70ca4eb331f1c233d18244f64d64
+    - c6e6ca7ada30c8ecfec2559a31f42f251221c893
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: DEF-093 change
+  url: commit:c6e6ca7ada30c8ecfec2559a31f42f251221c893
+by: Claude
+origin: conversation
+at: 2026-11-24T03:49:59.966695365Z
+rev: c6e6ca7ada30c8ecfec2559a31f42f251221c893

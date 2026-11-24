@@ -1,0 +1,23 @@
+id: 20261124T034809Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: item:DEF-013
+fields:
+  outcome: confirmed
+  why: DEF-013 names review.rs and web/src/types.ts for review::pending listing finished items and PendingReview.finished; FTR-039 (d49555f) only added ReviewEntry.tests_only and a 'tests' scope on lapsed/added entries, leaving that listing and field as the item describes.
+  covers:
+    text_changed_at: 2026-11-04T21:24:06+05:30
+    text_hash: c20571c2653c96f6
+    commits:
+    - d49555fd305fda8ba5b99d5d7d64997805a339df
+    edits: []
+sources:
+- label: The Review page does not list finished items whose approval lapsed
+  url: item:DEF-013
+- label: FTR-039 change
+  url: commit:d49555fd305fda8ba5b99d5d7d64997805a339df
+by: Claude
+origin: conversation
+at: 2026-11-24T03:48:09.24539899Z
+rev: d49555fd305fda8ba5b99d5d7d64997805a339df

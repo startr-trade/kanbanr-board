@@ -1,0 +1,23 @@
+id: 20261124T034245Z-text-check
+kind: text-check
+subject:
+  item: DEF-112
+  target: item:DEF-111
+fields:
+  outcome: confirmed
+  why: DEF-111 says ReviewRow.tsx draws row.pills as they come and names check-review-groups.mjs as where its checks go; DEF-112 (6e1a8c3) only blanks the row's text when a pill already says it and adds its own checks to that script, so both statements still hold
+  covers:
+    text_changed_at: 2026-11-17T19:55:26+05:30
+    text_hash: 2ac23d866bc486c0
+    commits:
+    - 6e1a8c3d710c5c71abefe3ca8de1308c8977bb6e
+    edits: []
+sources:
+- label: The Review page draws no tests-only pill, though FTR-039 and MNT-011 rely on it
+  url: item:DEF-111
+- label: DEF-112 change
+  url: commit:6e1a8c3d710c5c71abefe3ca8de1308c8977bb6e
+by: Claude
+origin: conversation
+at: 2026-11-24T03:42:45.128482235Z
+rev: 6e1a8c3d710c5c71abefe3ca8de1308c8977bb6e

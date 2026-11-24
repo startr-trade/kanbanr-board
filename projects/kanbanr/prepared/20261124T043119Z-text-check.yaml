@@ -1,0 +1,28 @@
+id: 20261124T043119Z-text-check
+kind: text-check
+subject:
+  item: FTR-047
+  target: item:FTR-048
+fields:
+  outcome: confirmed
+  why: FTR-048 lines 164 and 182 say nav.ts and an empty NeedsYouBadge slot exist and NeedsYou.tsx is filled by FTR-048; 4719737 created NeedsYou.tsx returning null, exactly the slot.
+  covers:
+    text_changed_at: 2026-11-17T19:31:15+05:30
+    text_hash: d9b0b21a33698294
+    commits:
+    - ae594c6c691309e712aadcb71828916381cf17b3
+    - 4719737bf1e151b087e5cc3d46d2649aea8b1b44
+    - 8f9e01f3fc05b47540e72a7be36a6ab71b3a390b
+    - 9832017ac912ab6bf54daa8454d2980ff4b8dc03
+    - e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+    edits:
+    - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+sources:
+- label: A Project Overview as the landing page, led by what needs the person and what is happening now
+  url: item:FTR-048
+- label: FTR-047 change
+  url: commit:e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+by: Claude
+origin: conversation
+at: 2026-11-24T04:31:19.857110116Z
+rev: e3d7f38f2814c7d93302fdc75be1da5d4afd6022

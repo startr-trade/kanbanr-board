@@ -1,0 +1,24 @@
+id: 20261124T035228Z-text-check
+kind: text-check
+subject:
+  item: MNT-009
+  target: item:FTR-016
+fields:
+  outcome: confirmed
+  why: FTR-016 names main.rs and doctor.rs for the katalogr link and its doctor line; MNT-009 added a vocab module (canonical ISO 25010 tags and Zachman columns), made the definition write store new tags canonical in store.rs, made adr new/create_with_body refuse unknown values, made doctor count a quality once and warn on an unknown Zachman column, and reworded one adr new help line in main.rs Neither the link commands nor its doctor finding changed.
+  covers:
+    text_changed_at: 2026-11-17T12:37:32+05:30
+    text_hash: 51bfcec23311cbe9
+    commits:
+    - 43bbddd339b6297b3e55389e489a936ade4a14e6
+    - 40ba70ed1775a2a05ad05f8f69502bd85fdf7b19
+    edits: []
+sources:
+- label: An optional link to katalogr
+  url: item:FTR-016
+- label: MNT-009 change
+  url: commit:40ba70ed1775a2a05ad05f8f69502bd85fdf7b19
+by: Claude
+origin: conversation
+at: 2026-11-24T03:52:28.785341578Z
+rev: 40ba70ed1775a2a05ad05f8f69502bd85fdf7b19

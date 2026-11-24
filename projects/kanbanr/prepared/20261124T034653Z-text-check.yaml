@@ -1,0 +1,23 @@
+id: 20261124T034653Z-text-check
+kind: text-check
+subject:
+  item: MNT-012
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: The plan (17 Nov) lists ci.yml and ci_local.py as shared append-style files and already names MNT-012/T3 in the ci.yml chain (line 287); 6948365 only appends one 'privacy scan tests' step to each, which is what the plan models.
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    text_hash: d44c43513720e0cc
+    commits:
+    - 6948365b664f0382e1db52095b4423261b23b094
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: MNT-012 change
+  url: commit:6948365b664f0382e1db52095b4423261b23b094
+by: Claude
+origin: conversation
+at: 2026-11-24T03:46:53.877078403Z
+rev: 6948365b664f0382e1db52095b4423261b23b094

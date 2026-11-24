@@ -1,0 +1,24 @@
+id: 20261124T045124Z-text-check
+kind: text-check
+subject:
+  item: MNT-010
+  target: doc:notes/v080-design-decisions-2026-11-16.md
+fields:
+  outcome: confirmed
+  why: A dated decisions record (16 Nov 2026) naming KANBANR_TEST_RUNNER as the way to choose the runner; a11cff5's scripts/test.sh reads KANBANR_TEST_RUNNER and picks nextest or cargo test accordingly, as decided.
+  covers:
+    text_changed_at: 2026-11-16T23:39:06+05:30
+    text_hash: 8e1c7347572c8555
+    commits:
+    - a11cff59511bc9acf7139b34ca8f8ed2ae1ed740
+    - 83453b5c6dba12c7634c3c84e617a823b9794c7c
+    edits: []
+sources:
+- label: "v0.8.0 design wave: the decisions (16 Nov 2026)"
+  url: doc:notes/v080-design-decisions-2026-11-16.md
+- label: MNT-010 change
+  url: commit:83453b5c6dba12c7634c3c84e617a823b9794c7c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:51:24.97522933Z
+rev: 83453b5c6dba12c7634c3c84e617a823b9794c7c

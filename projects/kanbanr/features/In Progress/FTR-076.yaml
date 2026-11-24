@@ -383,6 +383,122 @@ definition:
     note: spec wording corrected to as built, 17 Nov; no requirement changed
     status: In Progress
     origin: terminal
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-24T19:57:55.630461854Z
+    rev: e76e0ae1bc44c2ff
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 384b7924db6ecabc
+      "requirements/R-1/tests/web::check_charter_page_shows_every_charter_field": 8ec0ec4f2ee6c485
+      requirements/R-10: 0745c323ac522489
+      "requirements/R-10/tests/web::check_charter_charts_have_tables_and_links": 89aabff7c8aafb08
+      "requirements/R-10/tests/web::check_charter_says_when_it_was_read": 9d82a6728f54da26
+      requirements/R-11: 9fba2f53b2873cde
+      "requirements/R-11/tests/monitor_reads::the_charter_page_reads_stay_within_their_byte_budget": 8e6beb6abce9f5b2
+      "requirements/R-11/tests/view_daemon::the_charter_progress_read_meets_its_budget": 6ab7a956744c8d3b
+      requirements/R-12: 6cc948bc3fb9353c
+      "requirements/R-12/tests/manual: the person opens the Charter page when they want to see the project moving forward, and it reads as encouragement, not as a form": 2c2ea18601b23cb0
+      requirements/R-2: a6598a00170625e6
+      "requirements/R-2/tests/charterview::tests::a_goal_no_item_serves_reads_as_unserved": 7100db7a019f4a5c
+      "requirements/R-2/tests/charterview::tests::goal_progress_matches_the_overview_goal_counts": 3778de7a57d87c9c
+      "requirements/R-2/tests/web::check_charter_goal_rows_link_to_their_items": ecef9fcc83b97c96
+      requirements/R-3: df8d64b25f9e95b0
+      "requirements/R-3/tests/web::check_charter_lists_are_tables_with_nothing_dropped": 24975784dd38460a
+      requirements/R-4: 962591fbd0c454c4
+      "requirements/R-4/tests/charterview::tests::an_undated_next_release_carries_no_date": aa1de8e57dbd1300
+      "requirements/R-4/tests/charterview::tests::goal_marks_per_release_count_what_the_items_list_shows": f993483882c3f122
+      "requirements/R-4/tests/charterview::tests::the_way_travelled_lists_shipped_releases_in_ship_order_and_the_next_one": 6c1b1d9549bd9def
+      requirements/R-5: 92c072dde22f4aa0
+      "requirements/R-5/tests/charterview::tests::goal_series_rises_with_each_release_from_todays_evidence": 802ae22414a4dcb1
+      "requirements/R-5/tests/web::check_growth_chart_has_a_table_and_one_axis": 47f5d07a7a89b233
+      requirements/R-6: 02d0a1925e0f98a7
+      "requirements/R-6/tests/charterview::tests::a_citation_is_a_whole_token_never_a_substring": 95a4eac2fbf7e42f
+      "requirements/R-6/tests/charterview::tests::lesson_counts_match_the_lessons_list": da98a2d346f20754
+      "requirements/R-6/tests/charterview::tests::lessons_fall_into_the_release_cycle_they_were_learned_in": 568f63a1138c1388
+      requirements/R-7: 474ec41808876d40
+      "requirements/R-7/tests/charterview::tests::each_goal_carries_the_lessons_that_name_it": 0d4db7b5a8e1a5c1
+      "requirements/R-7/tests/web::check_charter_goal_rows_show_their_lessons": 7c90f6c9f0bfb5ea
+      requirements/R-8: b3202bf5364003ed
+      "requirements/R-8/tests/charterview::tests::recent_wins_are_the_latest_finished_items_that_serve_a_goal": 5e1e84e92e5fbca4
+      "requirements/R-8/tests/web::check_charter_since_last_visit_counts_what_changed": 2e12cf34fe953650
+      requirements/R-9: ca3ab04c10f4f1a4
+      "requirements/R-9/tests/charterview::tests::a_fresh_project_has_empty_sections_not_errors": b14c4bb7c2983d5e
+      "requirements/R-9/tests/web::check_charter_fresh_project_says_so_plainly": 2012aa77b56ea336
+      statement: b3b4661af0b3eb46
+      zachman/how: 6db87f16dd8be88f
+      zachman/what: 5a403c96e04a62c3
+      zachman/when: d9a38175491c9b9a
+      zachman/where: 50ded2b1cdee28f4
+      zachman/who: 6dd9700b5f2438d4
+      zachman/why: 2a8e18f9fe2a9998
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: item:FTR-041
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:46:14.695105307Z
+      rev: d40f0f4708874d43ee33fc80521e1b835249f8bf
+      text_changed_at: 2026-11-17T19:31:29+05:30
+      why: FTR-041's design is a plan of its own moment naming dispatch.rs, openapi.rs, background.rs warm_routes, styles.css, api.ts, urls.ts and types.ts for the Releases routes and page. FTR-076 added only a GET /charter/progress arm in dispatch.rs, its warm-up in background.rs, a pub(crate) on overview.rs goal_facts, a GrowthChart kit entry and Charter page files, CSS and a ci step; nothing was renamed or removed. Its Releases claims hold.
+      prepared: 20261124T034614Z-text-check
+      edits:
+      - a85739a621bc4414cce4d5002cad0a76c84d265f
+    - target: item:FTR-046
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:46:16.833950269Z
+      rev: d40f0f4708874d43ee33fc80521e1b835249f8bf
+      text_changed_at: 2026-11-17T19:29:53+05:30
+      why: FTR-046 plans the kit and tokens (--accent, --surface, --text-muted, --fs-1, ui.css, ui/index.ts, the gallery, check-ui-charts). FTR-076 only used those tokens and added a GrowthChart export, gallery entry and check case, as a later addition; the plan records its moment accurately.
+      prepared: 20261124T034616Z-text-check
+      edits:
+      - 25eda99138853088d85c978bfe6ffb92987f8431
+    - target: item:FTR-048
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:46:19.088855641Z
+      rev: d40f0f4708874d43ee33fc80521e1b835249f8bf
+      text_changed_at: 2026-11-17T19:31:15+05:30
+      why: FTR-048 names overview.rs, background.rs warm_routes, CharterPage.tsx id=lessons, styles.css and the web types for the Overview. FTR-076 added only a GET /charter/progress arm in dispatch.rs, its warm-up in background.rs, a pub(crate) on overview.rs goal_facts, a GrowthChart kit entry and Charter page files, CSS and a ci step; nothing was renamed or removed. CharterPage.tsx was rewritten, but the lessons section the plan links to is still part of the page (LessonsSection), and the plan describes its own moment.
+      prepared: 20261124T034619Z-text-check
+      edits:
+      - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+    - target: item:FTR-077
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:49:33.308104868Z
+      rev: 59c22ca3efb17cd3636d31215f01975e6733c5db
+      text_changed_at: 2026-11-17T12:52:21+05:30
+      why: its list of v0.8.0 reads already names the Charter view (FTR-076); the new charter/progress route is memoised and warmed like every GET
+      prepared: 20261117T094933Z-text-check
+    - target: item:FTR-078
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:46:21.34311908Z
+      rev: d40f0f4708874d43ee33fc80521e1b835249f8bf
+      text_changed_at: 2026-11-17T19:29:08+05:30
+      why: FTR-078's plan says dispatch.rs, styles.css and types.ts are untouched by that item and uses check-ui-charts.mjs and the kit. FTR-076 added only a GET /charter/progress arm in dispatch.rs, its warm-up in background.rs, a pub(crate) on overview.rs goal_facts, a GrowthChart kit entry and Charter page files, CSS and a ci step; nothing was renamed or removed. Those statements are about FTR-078's own change and stay accurate.
+      prepared: 20261124T034621Z-text-check
+      edits:
+      - 7fc35cb20016eced21c26a6e3b70a2b2d57a789e
+      - aa6e0130001d038188a18d526a85255c3b537bb5
+    branch_heads:
+      feat/FTR-076-the-charter-page-is-compact-and-visual-g: 5c421b29cb91d491af902852139e44d61ade34f6
+    position: 5c421b29cb91d491af902852139e44d61ade34f6
+    docs_read:
+      CHANGELOG.md: 0d856a8b68829745592ff98620e26736dc43d105
+      docs/guide/project/changelog.md: 0d856a8b68829745592ff98620e26736dc43d105
+      docs/guide/reference/openapi.json: 7001459b859698bbd56e485fa3096b6d3000c354
+      docs/guide/using/the-monitor.md: dbe2cb5414d46e7a92e7b7ede2d46700fc9e9772
   affects_docs:
   - design/components/monitor.md
   - design/data-flow.md
@@ -391,4 +507,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T06:16:46.6844283Z
-updated_at: 2026-11-22T07:30:04.832726958Z
+updated_at: 2026-11-24T19:57:55.631540383Z

@@ -114,9 +114,106 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-24T19:57:11.401827016Z
+    rev: 7ee69d21268ad2c1
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 1cf619ac29e49526
+      "requirements/R-1/tests/doctor::tests::a_path_that_leaves_docs_out_gets_no_docs_warning": 475648fb6c32e3bd
+      requirements/R-2: 1be199569f0f82e8
+      "requirements/R-2/tests/doctor::tests::affects_docs_unknown_and_undeclared_reported": 0e96574f1e0627ae
+      "requirements/R-2/tests/doctor::tests::an_item_that_links_docs_is_not_told_it_names_none": 3f634c80b363bae1
+      statement: e4187db64548dca0
+      zachman/how: 643f08b42b5a9ef6
+      zachman/what: 2ab47dbeaed0ad2c
+      zachman/when: f56df07782bff059
+      zachman/where: 679191a5b502246d
+      zachman/who: 4bedeafbf57001e5
+      zachman/why: b2d61a498e229e2a
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/process-as-configuration.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:02:07.046402334Z
+      rev: b34f0fd1f63672d1f744678cad63b3db49befc16
+      text_changed_at: 2026-11-17T19:02:04+05:30
+      why: The doc says doctor's docs-declared check (doctor::scan_declared_docs) reads the kind's gate copy and so tells an item whose path leaves docs out nothing (DEF-070); b34f0fd changed doctor.rs exactly so, via project.config.gate_for_kind.
+      prepared: 20261124T050207Z-text-check
+      edits:
+      - be5310368855d364602c8f798408fce1bf3ebd99
+      - b9523beb9085f4ae8814cf3c03a4776619f85ae6
+      - 8339d3fc6f11ac4dde29eeb7a899557845f56539
+      - 7781701ba1bc47550550b072988948e4c789a059
+      - 007ac34d375ef58a1038dff3bb71046dfc12c40f
+      - bb3ffc3fd21d57cfba9f41a4a85d90a5b50e7c6c
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:58:33.87874521Z
+      rev: b34f0fd1f63672d1f744678cad63b3db49befc16
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: names doctor.rs for its own checks (scan_repository_links, query blocks, Zachman values, affects_no_docs) and none says scan_declared_docs ignores the kind's path; DEF-070's change is that function's asks closure over gate_for_kind, as merged
+      prepared: 20261117T085833Z-text-check
+    - target: item:DEF-069
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:58:59.749413173Z
+      rev: b34f0fd1f63672d1f744678cad63b3db49befc16
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: DEF-069's gate_for_kind is the copy DEF-070 now reads in scan_declared_docs for the current and next status; DEF-069's text about current_stage_gaps and next_gates is unchanged
+      prepared: 20261117T085859Z-text-check
+    - target: item:DEF-075
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:58:39.325001072Z
+      rev: b34f0fd1f63672d1f744678cad63b3db49befc16
+      text_changed_at: 2026-11-17T01:04:03+05:30
+      why: names doctor.rs for its own checks (scan_repository_links, query blocks, Zachman values, affects_no_docs) and none says scan_declared_docs ignores the kind's path; DEF-070's change is that function's asks closure over gate_for_kind, as merged
+      prepared: 20261117T085839Z-text-check
+    - target: item:FTR-004
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:58:44.619318399Z
+      rev: b34f0fd1f63672d1f744678cad63b3db49befc16
+      text_changed_at: 2026-11-17T01:47:39+05:30
+      why: names doctor.rs for its own checks (scan_repository_links, query blocks, Zachman values, affects_no_docs) and none says scan_declared_docs ignores the kind's path; DEF-070's change is that function's asks closure over gate_for_kind, as merged
+      prepared: 20261117T085844Z-text-check
+    - target: item:FTR-016
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:58:49.821219331Z
+      rev: b34f0fd1f63672d1f744678cad63b3db49befc16
+      text_changed_at: 2026-11-17T12:37:32+05:30
+      why: names doctor.rs for its own checks (scan_repository_links, query blocks, Zachman values, affects_no_docs) and none says scan_declared_docs ignores the kind's path; DEF-070's change is that function's asks closure over gate_for_kind, as merged
+      prepared: 20261117T085849Z-text-check
+    - target: item:MNT-009
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:58:54.828915771Z
+      rev: b34f0fd1f63672d1f744678cad63b3db49befc16
+      text_changed_at: 2026-11-17T02:10:48+05:30
+      why: names doctor.rs for its own checks (scan_repository_links, query blocks, Zachman values, affects_no_docs) and none says scan_declared_docs ignores the kind's path; DEF-070's change is that function's asks closure over gate_for_kind, as merged
+      prepared: 20261117T085854Z-text-check
+    branch_heads:
+      fix/DEF-070-doctor-s-docs-declared-check-ignores-a-c: 641f3c6c26f75772c573bb9998d95c6ba4d494f7
+    position: 641f3c6c26f75772c573bb9998d95c6ba4d494f7
+    docs_read:
+      CHANGELOG.md: 18283f9e1bad8112925f127e71b93d3147598423
 history:
 - at: 2026-11-16T21:51:42.143355917Z
   from: Planned
   to: In Progress
 created_at: 2026-11-15T18:28:20.512912114Z
-updated_at: 2026-11-22T07:30:04.759713998Z
+updated_at: 2026-11-24T19:57:11.402830194Z

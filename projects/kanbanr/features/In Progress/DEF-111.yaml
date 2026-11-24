@@ -134,9 +134,44 @@ definition:
     spec_rev: 1a5f7e85e65a7e4a
     status: Planned
     origin: terminal
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-24T19:57:32.437856556Z
+    rev: 5819492f78b3b583
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 5c907480f9bb296d
+      "requirements/R-1/tests/reviewgroups::tests::a_tests_only_approve_row_carries_the_pill": bd8b24ba54869aef
+      "requirements/R-1/tests/web::check_review_tests_only_rows_show_the_pill": 4c06a8cdf4bdb535
+      requirements/R-2: b6033baed0feb2c9
+      "requirements/R-2/tests/manual: the person opens the Approve group, finds the tests-only rows by their pill, selects them together, and judges that the pill and the control read clearly and leave no doubt which rows are only test changes": a45f47339c12a23b
+      "requirements/R-2/tests/web::check_review_tests_only_rows_select_together": d220d9bb636a28a3
+      statement: 13d7e6885d3ccc99
+      zachman/how: 7b818ab14c9ffc14
+      zachman/what: 8de05d9c9ccf791f
+      zachman/when: 93b3fcfbb210a619
+      zachman/where: 029c8dff201c06ea
+      zachman/who: f0ff004a57b7cf2d
+      zachman/why: 97be117c3f107bed
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: item:FTR-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:02:11.174516051Z
+      rev: 05a3bdd94e977f22d7b766a38948d415b47eb486
+      text_changed_at: 2026-11-17T19:27:21+05:30
+      why: "FTR-038's select-all and one-button-per-group claims hold: DEF-111 adds a 'tests only' pill on Approve rows (reviewgroups.rs) and an explicit 'Select tests only (N)' button, so rows are still never preselected and selection stays within the open group."
+      prepared: 20261124T050211Z-text-check
+    branch_heads:
+      fix/DEF-111-the-review-page-draws-no-tests-only-pill: f4d86dd1ac331bb0bd80ba18b0366ced9220750e
+    position: f4d86dd1ac331bb0bd80ba18b0366ced9220750e
 history:
 - at: 2026-11-17T14:25:26.254388582Z
   from: Planned
   to: In Progress
 created_at: 2026-11-17T13:45:58.272105332Z
-updated_at: 2026-11-22T07:30:04.777163237Z
+updated_at: 2026-11-24T19:57:32.438781507Z

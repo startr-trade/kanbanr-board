@@ -321,6 +321,166 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-24T19:57:18.63383379Z
+    rev: d7c24eb857948eb7
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-6: ca6c57b09b94a5c5
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 3853b8f513517db3
+      "requirements/R-1/tests/walkthrough::a_run_prepares_its_results_at_the_named_commit_not_the_checkout": a1675fb4adfa9ce0
+      "requirements/R-1/tests/walkthrough::a_run_without_rev_uses_the_builds_commit_or_refuses": 905d45b9642f1952
+      "requirements/R-1/tests/walkthrough::tests::the_evidence_rev_is_the_builds_commit_or_the_named_one": cb15278f1e842ce7
+      requirements/R-2: 0541cad9e1c07b9f
+      "requirements/R-2/tests/walkthrough::a_run_without_rev_uses_the_builds_commit_or_refuses": 905d45b9642f1952
+      "requirements/R-2/tests/walkthrough::tests::the_evidence_rev_is_the_builds_commit_or_the_named_one": cb15278f1e842ce7
+      requirements/R-3: 4c64ad777e7faa3f
+      "requirements/R-3/tests/prepared::tests::a_manual_test_record_carries_its_check_id": e65bd122885cc48e
+      "requirements/R-3/tests/walkthrough::a_run_prepares_its_results_at_the_named_commit_not_the_checkout": a1675fb4adfa9ce0
+      "requirements/R-3/tests/web::check_review_page_shows_a_results_check_id": ae780a78892a3773
+      requirements/R-4: 421ef6bbe89c0330
+      "requirements/R-4/tests/walkthrough::a_rerun_skips_a_walkthrough_result_already_recorded_at_its_rev": 00545ead71729592
+      "requirements/R-4/tests/walkthrough::tests::checks_from_two_runs_merge_into_one_result_per_marker": a216b6527c9c10da
+      "requirements/R-4/tests/walkthrough::two_runs_prepare_one_batch": b679066a472f5f04
+      requirements/R-5: d112ada906521522
+      "requirements/R-5/tests/web::check_review_page_shows_a_results_check_id": ae780a78892a3773
+      requirements/R-6: 50302ce3f5087ab7
+      "requirements/R-6/tests/walkthrough::a_run_without_rev_uses_the_builds_commit_or_refuses": 905d45b9642f1952
+      "requirements/R-6/tests/walkthrough::tests::the_evidence_rev_is_the_builds_commit_or_the_named_one": cb15278f1e842ce7
+      statement: f9e598df0faf7a04
+      zachman/how: 154130360d3a6f26
+      zachman/what: c6370a6204fce4eb
+      zachman/when: e69d4af2d72fcf03
+      zachman/where: 1dcf8ae78c7ad950
+      zachman/who: ccaf3d7b5baf816e
+      zachman/why: a7a663243d1ebbb9
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/components/walkthrough.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:04:28.864283329Z
+      rev: 96c85099c6f473897ad9c56cbe4f48347e2d2f43
+      text_changed_at: 2026-11-17T14:33:54+05:30
+      why: folded DEF-089 (mod.rs row, check field and batch summary in GroupView after FTR-038, the tail at the evidence revision, two new sections); names compared with walkthrough/mod.rs (evidence_rev, checks_across, prepare_batch, 'already recorded at')
+      prepared: 20261117T090428Z-text-check
+      edits:
+      - 5af878c3ae5dff6246caee97bc4a5da597b8a576
+      - 8c3c2586e0eac3775e5c0f4a872c58e6bd6000a2
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:04:35.655098997Z
+      rev: 95a9a0c4f4da9f188c08d1ede4fc9f8f8f6a0eae
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: "FTR-054 T5 runs then 'walkthrough prepare --batch': the merged CLI has WalkthroughCmd::Prepare with --batch"
+      prepared: 20261117T090435Z-text-check
+    - target: doc:notes/v080-design-decisions-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:04:42.261689793Z
+      rev: ef5679e658b442f974d6485ace41b5c8902a7168
+      text_changed_at: 2026-11-16T23:39:06+05:30
+      why: DEF-089 Q1 (Check row, '(checks MT-1, MT-4)' in the batch summary; now the group header per batch), B-36 (--rev accepted as given, refused before the session), B-39 (walkthrough prepare --batch) all match the merged code
+      prepared: 20261117T090442Z-text-check
+    - target: item:DEF-076
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:53:09.613643593Z
+      rev: 95a9a0c4f4da9f188c08d1ede4fc9f8f8f6a0eae
+      text_changed_at: 2026-11-17T19:31:13+05:30
+      why: DEF-076 names prepared.rs (prepare of manual-test) and ReviewPage.tsx; DEF-089's 365ca99 added a fixed 'check' field to the manual-test record and 95a9a0c a runbook check id line on the Review page, which add to but do not change its refusal before the build stage.
+      prepared: 20261124T045309Z-text-check
+      edits:
+      - 8151d66898483e33410a252eead4a35adc773ea6
+    - target: item:DEF-080
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:54:00.173591929Z
+      rev: 95a9a0c4f4da9f188c08d1ede4fc9f8f8f6a0eae
+      text_changed_at: 2026-11-17T19:28:39+05:30
+      why: DEF-080 names ReviewPage.tsx and main.rs (decisions show) and ci.yml/package.json file lists; DEF-089's 95a9a0c added a check-id display and check step, and d330685 changed walkthrough prepare in main.rs, which DEF-080 does not describe.
+      prepared: 20261124T045400Z-text-check
+      edits:
+      - 952802daea05ae7b89edf3f012598f7d5f970000
+    - target: item:DEF-087
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T10:17:09.374661546Z
+      rev: ef5679e658b442f974d6485ace41b5c8902a7168
+      text_changed_at: 2026-11-17T05:57:32+05:30
+      why: "Re-checked 17 Nov 15:5x: DEF-087 changed only by the person's docs-folded sign-off (a verdict record), not in its definition or spec text; DEF-089's evidence-revision and check-id notes still agree with it"
+      prepared: 20261117T101709Z-text-check
+    - target: item:DEF-090
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:05:33.051780936Z
+      rev: 95a9a0c4f4da9f188c08d1ede4fc9f8f8f6a0eae
+      text_changed_at: 2026-11-17T04:00:43+05:30
+      why: DEF-090 leaves BatchBar to FTR-038's removal; FTR-038 removed it and DEF-089's check ids moved to GroupView, so DEF-090's sentence stays true
+      prepared: 20261117T090533Z-text-check
+    - target: item:FTR-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:53:31.683729138Z
+      rev: 95a9a0c4f4da9f188c08d1ede4fc9f8f8f6a0eae
+      text_changed_at: 2026-11-17T19:27:21+05:30
+      why: FTR-038 names ReviewPage.tsx as rewritten to a shell and 'batches() in web/src/prepared.ts' for one BatchBar per batch; DEF-089 (95a9a0c) added the check id to each prepared result and the batch summary naming its checks in prepared.ts, which keeps batches() and BatchBar.
+      prepared: 20261124T045331Z-text-check
+      edits:
+      - 6c1b159dff898aff408d62c1b96e847389969b31
+    - target: item:FTR-039
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:53:56.145803205Z
+      rev: d330685f5a7a107e705f2e1d464e14309e6e21d1
+      text_changed_at: 2026-11-17T19:29:44+05:30
+      why: FTR-039 names main.rs only for the 'feature show' and 'check' texts; DEF-089's d330685 changed 'walkthrough prepare --batch' in main.rs, which is not either text.
+      prepared: 20261124T045356Z-text-check
+      edits:
+      - 21172a87bc63e19505ef32a88ae7c3206536c262
+    - target: item:FTR-054
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:05:50.600762813Z
+      rev: ef5679e658b442f974d6485ace41b5c8902a7168
+      text_changed_at: 2026-11-17T09:19:37+05:30
+      why: FTR-054's --no-batch line, walkthrough prepare refusals and evidence_rev reading match the merged walkthrough/mod.rs
+      prepared: 20261117T090550Z-text-check
+    - target: item:FTR-063
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:05:17.064279304Z
+      rev: ef5679e658b442f974d6485ace41b5c8902a7168
+      text_changed_at: 2026-11-17T07:04:13+05:30
+      why: names a file DEF-089 changed (walkthrough/mod.rs, tests/walkthrough.rs, prepared.rs, prepared.ts, the Review page or the walkthrough docs) but states nothing about the evidence revision, --rev, the check id, the joint batch or --no-batch that the merged code contradicts
+      prepared: 20261117T090517Z-text-check
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:05:24.578096062Z
+      rev: 95a9a0c4f4da9f188c08d1ede4fc9f8f8f6a0eae
+      text_changed_at: 2026-11-17T00:45:38+05:30
+      why: names a file DEF-089 changed (walkthrough/mod.rs, tests/walkthrough.rs, prepared.rs, prepared.ts, the Review page or the walkthrough docs) but states nothing about the evidence revision, --rev, the check id, the joint batch or --no-batch that the merged code contradicts
+      prepared: 20261117T090524Z-text-check
+    branch_heads:
+      fix/DEF-089-a-walkthrough-s-prepared-results-name-th: 24a22687cbac1d1ce880708e180f1f692c6c7c1c
+    position: 24a22687cbac1d1ce880708e180f1f692c6c7c1c
   affects_docs:
   - design/components/walkthrough.md
 defect:
@@ -331,4 +491,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T12:14:40.143521872Z
-updated_at: 2026-11-22T07:30:04.76747329Z
+updated_at: 2026-11-24T19:57:18.634844188Z

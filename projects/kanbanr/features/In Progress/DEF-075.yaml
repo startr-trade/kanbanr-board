@@ -241,9 +241,165 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-24T19:57:13.77030813Z
+    rev: 9ddae8db6c5dd94d
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 9a6850b04e3edd87
+      "requirements/R-1/tests/export::tests::feature_show_prints_why_an_item_changes_no_docs": 620ffa009e295f04
+      "requirements/R-1/tests/models::tests::affects_no_docs_round_trips_and_is_outside_the_content": e24f64d1fc7dd53b
+      "requirements/R-1/tests/readiness::tests::affects_no_docs_silences_the_undeclared_docs_warning": d89e5f8117e4317a
+      requirements/R-2: e196e783b938290e
+      "requirements/R-2/tests/readiness::tests::the_next_stage_warns_before_the_move_when_no_docs_are_declared": a440143f89393c6f
+      "requirements/R-2/tests/tests::the_move_into_a_docs_stage_warns_when_no_docs_are_declared": 24bd41a01247f3c0
+      requirements/R-3: cb0a970590ff129e
+      "requirements/R-3/tests/doctor::tests::undeclared_docs_warning_names_affects_no_docs": c800243e8b3a8ae9
+      requirements/R-4: 9c06f92d34aa84bd
+      "requirements/R-4/tests/manual: read the skill's docs_updated row and the definition template; a reader knows to ask before the move and where the answer goes": 0324f393050abcbe
+      requirements/R-5: 12203f1fd2762fdd
+      "requirements/R-5/tests/readiness::tests::the_next_stage_warns_before_the_move_when_no_docs_are_declared": a440143f89393c6f
+      "requirements/R-5/tests/tests::the_move_into_a_docs_stage_warns_when_no_docs_are_declared": 24bd41a01247f3c0
+      requirements/R-6: 914a9eb6b429760a
+      "requirements/R-6/tests/web::check_feature_page_shows_why_an_item_changes_no_docs": 49f4e255fb6d4ea2
+      statement: ec07a06b0424a37b
+      zachman/how: 2ed073a9f371a203
+      zachman/what: 3491220fd226c4e9
+      zachman/when: a01961c4fbb574d4
+      zachman/where: a09f43e9db5a2200
+      zachman/who: 4074b62b43205d16
+      zachman/why: bfbdfc03e85cb0cb
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/process-as-configuration.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:46:35.464552567Z
+      rev: ed735840547f81ff8575de6b9f0ee6444a80b1f1
+      text_changed_at: 2026-11-17T19:02:04+05:30
+      why: "Lines 143-158 describe DEF-075's own design: readiness::undeclared_docs_warning, the affects_no_docs wording, next_gates warnings, Store::check_gate and doctor's scan_declared_docs; the commits add exactly these (readiness.rs, doctor.rs, store.rs, models.rs affects_no_docs), and the file-list lines 917-932 only name files that still hold those things."
+      prepared: 20261124T034635Z-text-check
+      edits:
+      - be5310368855d364602c8f798408fce1bf3ebd99
+      - b9523beb9085f4ae8814cf3c03a4776619f85ae6
+      - 8339d3fc6f11ac4dde29eeb7a899557845f56539
+      - 7781701ba1bc47550550b072988948e4c789a059
+      - 007ac34d375ef58a1038dff3bb71046dfc12c40f
+      - bb3ffc3fd21d57cfba9f41a4a85d90a5b50e7c6c
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:12:41.196333167Z
+      rev: ed735840547f81ff8575de6b9f0ee6444a80b1f1
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: names a file DEF-075 changed (doctor.rs, readiness.rs, store.rs, models.rs, export.rs, FeaturePage.tsx or the skill) but states nothing about the 'declares no docs' warning or affects_no_docs that the merged code contradicts
+      prepared: 20261117T091241Z-text-check
+    - target: doc:notes/v080-design-decisions-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:13:59.660724545Z
+      rev: 35c8827c3e56e5806da52f260753cba54e1e69ba
+      text_changed_at: 2026-11-16T23:39:06+05:30
+      why: the recommendation affects_no_docs, warn only, is what the merged models.rs field and readiness::undeclared_docs_warning (Level::Warning) do
+      prepared: 20261117T091359Z-text-check
+    - target: item:DEF-021
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:14:09.878237287Z
+      rev: 1c4da452245f89b1c96b016ac09e0da39a62ef78
+      text_changed_at: 2026-11-16T13:53:48+05:30
+      why: DEF-021 describes doctor's current-status warning and next-stage count; DEF-075 keeps both in scan_declared_docs over the shared predicate and adds the warning to next_gates and the move, outside doctor
+      prepared: 20261117T091409Z-text-check
+    - target: item:DEF-070
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:14:20.151732005Z
+      rev: 1c4da452245f89b1c96b016ac09e0da39a62ef78
+      text_changed_at: 2026-11-17T03:21:43+05:30
+      why: DEF-070's scan_declared_docs reads gate_for_kind; DEF-075's rewrite keeps that and adds affects_no_docs to the skip conditions, as merged
+      prepared: 20261117T091420Z-text-check
+    - target: item:DEF-077
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:12:52.519728706Z
+      rev: ed735840547f81ff8575de6b9f0ee6444a80b1f1
+      text_changed_at: 2026-11-17T03:31:25+05:30
+      why: names a file DEF-075 changed (doctor.rs, readiness.rs, store.rs, models.rs, export.rs, FeaturePage.tsx or the skill) but states nothing about the 'declares no docs' warning or affects_no_docs that the merged code contradicts
+      prepared: 20261117T091252Z-text-check
+    - target: item:DEF-082
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:13:05.568333465Z
+      rev: ed735840547f81ff8575de6b9f0ee6444a80b1f1
+      text_changed_at: 2026-11-17T05:07:54+05:30
+      why: names a file DEF-075 changed (doctor.rs, readiness.rs, store.rs, models.rs, export.rs, FeaturePage.tsx or the skill) but states nothing about the 'declares no docs' warning or affects_no_docs that the merged code contradicts
+      prepared: 20261117T091305Z-text-check
+    - target: item:FEAT-180
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:14:30.093939513Z
+      rev: ed735840547f81ff8575de6b9f0ee6444a80b1f1
+      text_changed_at: 2026-11-15T00:53:51+05:30
+      why: "FEAT-180: docs_updated passes vacuously with a 'declares no docs' warning; still true, and the warning now also shows at the next stage and the move (DEF-075), which FEAT-180 R-4 does not exclude"
+      prepared: 20261117T091430Z-text-check
+    - target: item:FTR-004
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:13:18.724858339Z
+      rev: ed735840547f81ff8575de6b9f0ee6444a80b1f1
+      text_changed_at: 2026-11-17T01:47:39+05:30
+      why: names a file DEF-075 changed (doctor.rs, readiness.rs, store.rs, models.rs, export.rs, FeaturePage.tsx or the skill) but states nothing about the 'declares no docs' warning or affects_no_docs that the merged code contradicts
+      prepared: 20261117T091318Z-text-check
+    - target: item:FTR-016
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:13:30.315737492Z
+      rev: ed735840547f81ff8575de6b9f0ee6444a80b1f1
+      text_changed_at: 2026-11-17T12:37:32+05:30
+      why: names a file DEF-075 changed (doctor.rs, readiness.rs, store.rs, models.rs, export.rs, FeaturePage.tsx or the skill) but states nothing about the 'declares no docs' warning or affects_no_docs that the merged code contradicts
+      prepared: 20261117T091330Z-text-check
+    - target: item:FTR-058
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:13:39.89857588Z
+      rev: ed735840547f81ff8575de6b9f0ee6444a80b1f1
+      text_changed_at: 2026-11-17T01:03:59+05:30
+      why: names a file DEF-075 changed (doctor.rs, readiness.rs, store.rs, models.rs, export.rs, FeaturePage.tsx or the skill) but states nothing about the 'declares no docs' warning or affects_no_docs that the merged code contradicts
+      prepared: 20261117T091339Z-text-check
+    - target: item:MNT-009
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:13:49.749585464Z
+      rev: 1c4da452245f89b1c96b016ac09e0da39a62ef78
+      text_changed_at: 2026-11-17T02:10:48+05:30
+      why: names a file DEF-075 changed (doctor.rs, readiness.rs, store.rs, models.rs, export.rs, FeaturePage.tsx or the skill) but states nothing about the 'declares no docs' warning or affects_no_docs that the merged code contradicts
+      prepared: 20261117T091349Z-text-check
+    branch_heads:
+      fix/DEF-075-the-declares-no-docs-it-affects-warning: 8a0e85bb0e4a6881eed622fc15ba7470e1c41ef2
+    position: 8a0e85bb0e4a6881eed622fc15ba7470e1c41ef2
+    docs_read:
+      CHANGELOG.md: 90be1908341f6db689bd5acfaa7c717c0a55f320
+      docs/guide/using/living-docs.md: 1439791ab002a1f5e6c5f68dba1ad96449d2c055
+      skill/kanbanr/SKILL.md: 0f76d1f78a654b83c9b2e02779255605de433619
 history:
 - at: 2026-11-16T19:34:03.024064105Z
   from: Planned
   to: In Progress
 created_at: 2026-11-16T02:29:27.263233334Z
-updated_at: 2026-11-22T07:30:04.760669069Z
+updated_at: 2026-11-24T19:57:13.771175485Z

@@ -127,6 +127,89 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-24T19:57:21.119334944Z
+    rev: 08c6ba3cc1445c36
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: c915f45789e776f2
+      "requirements/R-1/tests/coderepo::tests::changed_since_fork_reads_a_merged_branch_from_its_fork_point": 3c9958aea896a0e7
+      "requirements/R-1/tests/docsbuilt::tests::a_branch_merged_into_its_release_still_reads_its_changed_docs_as_built": 7a4638ec0159b12d
+      requirements/R-2: af67b4d907d239aa
+      "requirements/R-2/tests/coderepo::tests::changed_files_lists_what_a_branch_changed_since_the_merge_base": 64946731588bb76c
+      "requirements/R-2/tests/docsbuilt::tests::a_merged_branch_that_changed_nothing_still_reads_as_not_built": 52dd0207e83ae9d6
+      statement: ccec408505bcd38e
+      zachman/how: 0a29fd166dc0868c
+      zachman/what: 1f2a3c0bbe3b86b0
+      zachman/when: 009bf2828fa3e28c
+      zachman/where: c7b65a943713b674
+      zachman/who: c5a4e14dcbc04300
+      zachman/why: db45557f213043e3
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/process-as-configuration.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:01:58.656952699Z
+      rev: ebf51457a8f18ad30843db562dc6e02acc883b1b
+      text_changed_at: 2026-11-17T19:02:04+05:30
+      why: The doc's docs-built section says a repository path counts as written when it changed on the item's branch since it left the line (coderepo::changed_since_fork, so a merged branch keeps its answer, DEF-091) or by a Refs commit (DEF-105); that is what ebf5145 does in docsbuilt.rs.
+      prepared: 20261124T050158Z-text-check
+      edits:
+      - be5310368855d364602c8f798408fce1bf3ebd99
+      - b9523beb9085f4ae8814cf3c03a4776619f85ae6
+      - 8339d3fc6f11ac4dde29eeb7a899557845f56539
+      - 7781701ba1bc47550550b072988948e4c789a059
+      - 007ac34d375ef58a1038dff3bb71046dfc12c40f
+      - bb3ffc3fd21d57cfba9f41a4a85d90a5b50e7c6c
+    - target: item:DEF-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:02:02.743381422Z
+      rev: 511a1e46e6c656a5df696acbd212f553471ca10a
+      text_changed_at: 2026-11-17T19:27:06+05:30
+      why: DEF-033's repository-docs rule 'changed on the item's branch against the line it merges into' still holds for an unmerged branch and DEF-091 extends it to a merged one from the fork point (changed_since_fork); its changed_files helper still exists, with the date-of-design plan unchanged.
+      prepared: 20261124T050202Z-text-check
+      edits:
+      - 65e6035d01849e0bd7b4485334dd6c9d13e32ae7
+    - target: item:DEF-046
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:50:05.560006399Z
+      rev: ebf51457a8f18ad30843db562dc6e02acc883b1b
+      text_changed_at: 2026-11-15T00:53:51+05:30
+      why: DEF-046 sets the docs-folded offer and lapse; DEF-091 changes only how repository docs are compared after a merge (repository_unbuilt), not the lapse
+      prepared: 20261117T085005Z-text-check
+    - target: item:DEF-072
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:50:11.017742684Z
+      rev: 511a1e46e6c656a5df696acbd212f553471ca10a
+      text_changed_at: 2026-11-17T03:24:01+05:30
+      why: DEF-072 names docsbuilt.rs and coderepo.rs for moved_on/changed_between; DEF-091's changed_since_fork in repository_unbuilt is separate and both are as merged
+      prepared: 20261117T085011Z-text-check
+    - target: item:FTR-004
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:50:16.633368697Z
+      rev: 511a1e46e6c656a5df696acbd212f553471ca10a
+      text_changed_at: 2026-11-17T01:47:39+05:30
+      why: FTR-004 says repository docs are judged by docsbuilt::repository_unbuilt; as merged that goes through changed_since_fork instead of changed_files, which FTR-004's text names in 'What exists' only as the state before its own build
+      prepared: 20261117T085016Z-text-check
+    branch_heads:
+      fix/DEF-091-once-an-item-s-branch-is-merged-into-the: 511a1e46e6c656a5df696acbd212f553471ca10a
+    position: 511a1e46e6c656a5df696acbd212f553471ca10a
+    docs_read:
+      CHANGELOG.md: 339facc7c06f9d7249ff1c7c94bb05c3e2ecc088
 defect:
   found_in: v0.7.0
   escaped: false
@@ -135,4 +218,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T13:09:24.98666713Z
-updated_at: 2026-11-22T07:30:04.76770333Z
+updated_at: 2026-11-24T19:57:21.120353706Z

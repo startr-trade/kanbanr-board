@@ -122,9 +122,61 @@ definition:
     spec_rev: 360e08259e587550
     status: Planned
     origin: terminal
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-24T19:57:34.49241194Z
+    rev: 650da9dcc256daf4
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 9cd56cda52743510
+      "requirements/R-1/tests/web::check_review_a_row_names_its_state_once": c0ed934934de58d9
+      requirements/R-2: 5e9f282cf5bb4147
+      "requirements/R-2/tests/reviewgroups::tests::waiting_decisions_are_grouped_by_the_decision_they_need": c21341c1c0d9b41a
+      "requirements/R-2/tests/web::check_review_a_row_names_its_state_once": c0ed934934de58d9
+      "requirements/R-2/tests/web::check_review_tests_only_rows_show_the_pill": 4c06a8cdf4bdb535
+      statement: ddc02206d2a0c7ab
+      zachman/how: 157bc7bb5746525a
+      zachman/what: b38d9ba716b509d6
+      zachman/when: 7b3e891887198b61
+      zachman/where: 19765e353a5cb543
+      zachman/who: 077b72e4f009a4b9
+      zachman/why: 43775a725d35efd3
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: item:DEF-111
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:42:45.128482235Z
+      rev: 6e1a8c3d710c5c71abefe3ca8de1308c8977bb6e
+      text_changed_at: 2026-11-17T19:55:26+05:30
+      why: DEF-111 says ReviewRow.tsx draws row.pills as they come and names check-review-groups.mjs as where its checks go; DEF-112 (6e1a8c3) only blanks the row's text when a pill already says it and adds its own checks to that script, so both statements still hold
+      prepared: 20261124T034245Z-text-check
+    - target: item:DEF-113
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:46:26.513407343Z
+      rev: 6e1a8c3d710c5c71abefe3ca8de1308c8977bb6e
+      text_changed_at: 2026-11-17T22:46:57+05:30
+      why: DEF-113 names ReviewRow.tsx and check-review-groups.mjs only in line 280 (T5 does not touch DEF-112's ReviewRow.tsx or the check); DEF-112's commit 6e1a8c3 adds rowWhat to those two files and changes nothing about DEF-113's scope, so the file-ownership statement holds.
+      prepared: 20261124T034626Z-text-check
+    - target: item:FTR-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:46:28.606474801Z
+      rev: 6e1a8c3d710c5c71abefe3ca8de1308c8977bb6e
+      text_changed_at: 2026-11-17T19:27:21+05:30
+      why: "FTR-038's row header (line 390: code, title, what, pills) is a design written as a plan on 16 Nov; DEF-112 (6e1a8c3) only leaves the 'what' span out when a pill already equals it (rowWhat, exact match), the served row.what is unchanged, so the plan's data and file list still hold and it records its moment accurately."
+      prepared: 20261124T034628Z-text-check
+    branch_heads:
+      fix/DEF-112-a-review-row-whose-approval-lapsed-says: 777de501760a6568da52c0356fc6e5933b994b5c
+    position: 777de501760a6568da52c0356fc6e5933b994b5c
 history:
 - at: 2026-11-17T17:16:54.888145173Z
   from: Planned
   to: In Progress
 created_at: 2026-11-17T15:33:21.550693206Z
-updated_at: 2026-11-22T07:30:04.777206284Z
+updated_at: 2026-11-24T19:57:34.493234363Z

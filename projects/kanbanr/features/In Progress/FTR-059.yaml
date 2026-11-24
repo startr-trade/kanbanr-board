@@ -289,6 +289,215 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-24T19:57:47.928562019Z
+    rev: a840a79887bdf0a0
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: 73c0970b6624c0d3
+      "requirements/R-1/tests/hookhealth::tests::a_replaced_missing_or_redirected_git_hook_is_named_with_its_fix": 93ce3a10e210db38
+      "requirements/R-1/tests/local_mode::doctor_git_status_and_recover_name_a_hook_another_tool_replaced": 484f4a10f30da1c8
+      requirements/R-10: ec3353bb1a3eab86
+      "requirements/R-10/tests/evidence::tests::a_condensed_test_run_names_the_wrapper_that_condensed_it": c7e2e4368b5d35ec
+      "requirements/R-10/tests/evidence::tests::test_runner_sees_through_known_wrappers": 3ce7b1da04b01654
+      "requirements/R-10/tests/local_mode::capture_says_when_a_wrapper_condensed_a_test_run": 31cbd05aad584287
+      requirements/R-11: 163f91cd8a5fcfd5
+      "requirements/R-11/tests/shellwrap::tests::known_wrappers_are_set_aside_by_whole_word": 662f3b68f2964dee
+      requirements/R-2: f7a0c0c76b49bcdc
+      "requirements/R-2/tests/scm::tests::a_chained_hook_runs_first_and_its_failure_fails_the_commit": 4c06e8dfd7302ffb
+      requirements/R-3: 33e2db32fca2d621
+      "requirements/R-3/tests/local_mode::a_wrapped_commit_is_judged_by_the_guard_like_a_bare_one": 49c35d3e1a9241f8
+      "requirements/R-3/tests/shellwrap::tests::known_wrappers_are_set_aside_by_whole_word": 662f3b68f2964dee
+      "requirements/R-3/tests/tests::the_guard_judges_a_wrapped_command_as_the_bare_one": caa515526967c899
+      requirements/R-4: 5c980dc36f4e209c
+      "requirements/R-4/tests/tests::kanbanr_guards_only_ever_deny_or_stay_silent": 85f6b75698f08949
+      requirements/R-5: a3101cea89cb4435
+      "requirements/R-5/tests/scm::tests::every_commit_rule_the_guard_applies_a_git_hook_applies_too": 5d59307097385aa9
+      requirements/R-6: 63d559d0ebb7ca83
+      "requirements/R-6/tests/hooks::tests::the_stop_check_blocks_once_and_never_after_another_hooks_block": 71afbfd1a48eb931
+      requirements/R-7: cae3654b1c07ba93
+      "requirements/R-7/tests/hooks::tests::install_and_uninstall_leave_other_tools_entries_in_place": 739fcd3a9ae109a0
+      requirements/R-8: 57d4ca0bedba3d78
+      "requirements/R-8/tests/hookhealth::tests::kanbanr_claude_hooks_dropped_from_settings_are_named": c0b7a007cad25ea1
+      "requirements/R-8/tests/local_mode::doctor_git_status_and_recover_name_a_hook_another_tool_replaced": 484f4a10f30da1c8
+      requirements/R-9: 6ebcb79ca0b7fe08
+      "requirements/R-9/tests/git::tests::the_board_gitignore_gains_lines_and_never_loses_or_reorders_one": 659ca31f0f42ac9e
+      statement: 6e302b323b4dbacb
+      zachman/how: 440207d33c951ef1
+      zachman/what: 90ffd5c85aeeba36
+      zachman/when: 57c037310563bb0c
+      zachman/where: b5020d4938ea8ac3
+      zachman/who: 2064a04ac8159589
+      zachman/why: 3fb59e3b10925edf
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/data-flow.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:52:51.544820352Z
+      rev: 8b46e5280a0c91b10a0d898ae412f90af066cc8b
+      text_changed_at: 2026-11-17T19:22:48+05:30
+      why: Lines 880-884 say flags and KANBANR_DATA_DIR / KANBANR_PROJECT still win for a temporary board; FTR-059's 8b46e52 only sets those variables in a test of stop-check.sh and changes no env resolution.
+      prepared: 20261124T035251Z-text-check
+      edits:
+      - 28feb974a17879c16bba05ce4335bc080ca1a8fd
+      - 81ce0e427a4668ae959d26b689298c4148cfe350
+      - 344fa138861768d137cecd9236feb5378a405dc6
+      - cbe762dce8cb3f3f6f50aeb3b0ffe5c3e729edf5
+      - fd5e22ddb5bc83243af59eeb17e2a25f782339ca
+      - f10a9ae9bc26cc9950a9469a07e4d663f410bf4c
+      - d4c84fcb3cc42c0111df6eb6d13587444fce10b3
+      - 152fdfaf542228a053ae56f9dd010d439443a13c
+      - 54f6dcf578af0810c389a9db207dc18da27c1201
+      - 3fde543b6acc3a4c9d0c5707d978b1457300428c
+      - e167c637a947846ee2cb420dc7d7fc3fe44d9080
+      - b496945fb45efa25a6c9d4bf87a2de5b07a17152
+      - 297f6df496ecd6ab75e50c42b11979bd18939a80
+      - feb2834372e70efc83122ec32544abb23c5fec9e
+      - a0163d072269950982870aadc737c1af3aa53879
+      - b37c06543f51d278217b4470655e2f3c0e8faceb
+      - 8668bacc73567ec0be01b936632a5ad0066429e4
+      - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+      - 5fdae2825327dd6ee27c092fb944919b4c52060e
+      - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:53:30.674757808Z
+      rev: 7c8ae22403eebc399ce4268cae3c7683c415f3ba
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: The plan (17 Nov) orders hooks.rs (DEF-093 -> FTR-059 -> FTR-035), recover.rs (-> FTR-059 T6) and evidence.rs (FTR-058 T1 -> FTR-059 T3 -> MNT-001) as one-holder chains; FTR-059's commits 8b46e52, 7c8ae22 and ff37b1c touch exactly those files in that position, so the dated plan records its moment accurately.
+      prepared: 20261124T035330Z-text-check
+    - target: adr:ADR-0024
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:53:50.828873244Z
+      rev: fa8b2552f0d01ce01d6f934ceb32cc02e6f03e8e
+      text_changed_at: 2026-11-17T00:02:28+05:30
+      why: Point 4 (hooks identified by script file name inside kanbanr's hooks folder, own entries only) is what 8b46e52 built in hooks.rs; point 5's fix text 'install-hooks --force chains it' is the exact fix string in hookhealth.rs (fa8b255); point 2 names --no-verify as the one guard-only rule, and the guard still refuses it.
+      prepared: 20261124T035350Z-text-check
+    - target: item:DEF-068
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:54:37.527766006Z
+      rev: 7c8ae22403eebc399ce4268cae3c7683c415f3ba
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: "DEF-068's spec is the plan for the v0.7.0 unittest reader and capture notice; it records unread_run_notice(commands, results_empty) as designed then. FTR-059 (ff37b1c) later widened that signature to (commands, results_read, condensed_by) and made test_runner see through wrappers, which FTR-059 and MNT-001 record themselves, so DEF-068's moment-of-design text is accurate (note: its signature block is superseded by ff37b1c)."
+      prepared: 20261124T035437Z-text-check
+    - target: item:DEF-080
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:54:59.324116285Z
+      rev: 7c8ae22403eebc399ce4268cae3c7683c415f3ba
+      text_changed_at: 2026-11-17T19:28:39+05:30
+      why: DEF-080 plans git.rs HistoryError/open_history/warn_once and decisions show output; FTR-059 (fea0125) only adds a test of the board .gitignore append rule in git.rs and (cd02674) reworks guard word-reading in main.rs, touching none of what DEF-080 specifies.
+      prepared: 20261124T035459Z-text-check
+      edits:
+      - 952802daea05ae7b89edf3f012598f7d5f970000
+    - target: item:DEF-083
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:55:09.661405561Z
+      rev: fea0125b7a1106507ccadeeb6464699b28b37e19
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: "DEF-083's design (line 153: message_verdict skips the line refusal when setup_commit or block_commit holds; R-2 'wip' stays refused with the block hint) still holds after fea0125, which only adds a refusal of a non-setup, non-block message inside the window, as the guard does. Its --no-verify and KANBANR_* lines are unchanged facts (guard still refuses --no-verify)."
+      prepared: 20261124T035509Z-text-check
+    - target: item:DEF-085
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:55:20.713216829Z
+      rev: fea0125b7a1106507ccadeeb6464699b28b37e19
+      text_changed_at: 2026-11-17T02:51:19+05:30
+      why: DEF-085 plans the setup_hint wording ('is let through') in scm.rs and the both-hints test, and says FTR-059 T7 adds a test to the same file; fea0125 adds a window refusal and tests but leaves setup_hint and block_hint texts as DEF-085 describes.
+      prepared: 20261124T035520Z-text-check
+    - target: item:DEF-092
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:55:36.646872293Z
+      rev: fea0125b7a1106507ccadeeb6464699b28b37e19
+      text_changed_at: 2026-11-17T02:10:52+05:30
+      why: DEF-092 plans block_hint text and doc comments in scm.rs; fea0125 does not change the hint texts, only adds a message_verdict refusal that calls refuse_with_hint, consistent with the plan and with its note that FTR-059 builds on this item later.
+      prepared: 20261124T035536Z-text-check
+    - target: item:DEF-093
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:56:06.290746341Z
+      rev: 7c8ae22403eebc399ce4268cae3c7683c415f3ba
+      text_changed_at: 2026-11-17T01:35:49+05:30
+      why: DEF-093's R-1 drop order says 'agents before hooks'; 7c8ae22 only renames the Hooks section's title to "kanbanr's hooks" in a doc comment of core recover.rs and fills it, as DEF-093 and FTR-059 (lines 158-164, 198) record; hooks.rs/main.rs changes by FTR-059 are the chain DEF-093 -> FTR-059 that its build order states.
+      prepared: 20261124T035606Z-text-check
+    - target: item:FTR-030
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:56:33.873455369Z
+      rev: 7c8ae22403eebc399ce4268cae3c7683c415f3ba
+      text_changed_at: 2026-11-17T01:43:01+05:30
+      why: FTR-030 uses KANBANR_DATA_DIR only as the image's /data default overridden by --board (line 288) and refers to main.rs for the CLI's --board; FTR-059's 8b46e52 sets KANBANR_DATA_DIR only in a stop-check test and cd02674 reworks guard word-reading, with no change to env or serve semantics.
+      prepared: 20261124T035633Z-text-check
+    - target: item:FTR-035
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:57:01.56379519Z
+      rev: 7c8ae22403eebc399ce4268cae3c7683c415f3ba
+      text_changed_at: 2026-11-17T19:31:26+05:30
+      why: FTR-035 plans one more CLI_HOOKS row under FTR-059's matching rules and states 'identifying_hooks_registered keeps its meaning' (line 159); 8b46e52 matches script hooks by file in kanbanr's hooks folder and CLI hooks by exact command, which is the rule FTR-035 builds on, and cd02674 only changes guard word-reading in main.rs.
+      prepared: 20261124T035701Z-text-check
+      edits:
+      - 75a076d4891c2e8f87dd28f6e373dea46d74cbfc
+    - target: item:FTR-040
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:58:25.490193866Z
+      rev: 7c8ae22403eebc399ce4268cae3c7683c415f3ba
+      text_changed_at: 2026-11-17T06:10:00+05:30
+      why: FTR-040's KANBANR_DATA_DIR (ignored with --board, I-3) and main.rs/git.rs mentions are about serve --board; FTR-059 touches KANBANR_DATA_DIR only in a hook test, main.rs guard word-reading and a git.rs gitignore test, none of which changes serve or board-list semantics.
+      prepared: 20261124T035825Z-text-check
+    - target: item:FTR-058
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:58:41.997059498Z
+      rev: 7c8ae22403eebc399ce4268cae3c7683c415f3ba
+      text_changed_at: 2026-11-17T01:03:59+05:30
+      why: FTR-058 plans parse_timed_results with parse_results as a wrapper and READABLE_RUNNERS gaining 'cargo nextest' with the hook's notice following (line 223); ff37b1c changes only test_runner (sees through wrappers) and the unread_run_notice signature, which FTR-058 says it follows, and cd02674's run_capture change is the FTR-059 step in its build order (T7-T9 after MNT-001).
+      prepared: 20261124T035841Z-text-check
+    - target: item:MNT-001
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:58:52.087259182Z
+      rev: 7c8ae22403eebc399ce4268cae3c7683c415f3ba
+      text_changed_at: 2026-11-17T08:09:09+05:30
+      why: MNT-001 line 202 states FTR-059 adds a capture notice to evidence.rs and that MNT-001 rebases on it; ff37b1c is exactly that notice change in evidence.rs/main.rs, and MNT-001's TestKind/Locator/plan_reconciliation design is untouched by it.
+      prepared: 20261124T035852Z-text-check
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:59:57.564961012Z
+      rev: 7c8ae22403eebc399ce4268cae3c7683c415f3ba
+      text_changed_at: 2026-11-17T00:45:38+05:30
+      why: MNT-002 names kanbanr-cli/src/main.rs only for include_str! sites of the docs paths it moves; cd02674 reworks the git guard's word-reading in main.rs and leaves those sites alone.
+      prepared: 20261124T035957Z-text-check
+    branch_heads:
+      feat/FTR-059-kanbanr-keeps-its-guarantees-when-other: 14aa402138f6ae2cbe06d5fbb358006cab9e3dbd
+      fix/FTR-059-coverage-test-ignores-the-scratch-path: debfce3558a22369d885d2659147ff96dcf83e05
   affects_docs:
   - design/data-flow.md
   - design/overview.md
@@ -297,4 +506,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:27:47.964505745Z
-updated_at: 2026-11-22T07:30:04.823256676Z
+updated_at: 2026-11-24T19:57:47.929650369Z

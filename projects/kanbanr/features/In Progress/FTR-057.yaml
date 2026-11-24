@@ -192,9 +192,223 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-24T19:57:42.714344185Z
+    rev: 7a95f37aabec4696
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 1c651d780800b988
+      "requirements/R-1/tests/web::check_manual_checks_group_under_their_item": 07a7eb3134c60f8a
+      requirements/R-2: 7f2264b8c1aec9be
+      "requirements/R-2/tests/manual::tests::holding_releases_are_those_in_flight_else_the_next_planned": 585f175a024be579
+      "requirements/R-2/tests/web::check_manual_checks_put_the_release_being_shipped_first": 84b135734f8f34d3
+      requirements/R-3: 1050543486fd0aae
+      "requirements/R-3/tests/releases::tests::the_tests_a_promotion_waits_for_are_the_same_for_the_plan_and_the_manual_list": 1258ec6f585218e2
+      "requirements/R-3/tests/web::check_manual_checks_mark_a_check_that_blocks_promote": dacb845733a9e451
+      requirements/R-4: 2804060c9175b2aa
+      "requirements/R-4/tests/web::check_manual_item_group_confirms_its_prepared_results_together": c7afa88e558d5261
+      statement: faa97628db11f78b
+      zachman/how: 91a7830b84b0994f
+      zachman/what: 6616f3967aaf13c0
+      zachman/when: b0950742f41cc846
+      zachman/where: ae7e19702daf0008
+      zachman/who: c664034173ac5149
+      zachman/why: fab7a685874519f5
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:58:46.956982203Z
+      rev: 80d2cda12ee4722a894dfc58c38d4bdef79ef637
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: Dated plan (17 Nov) that names ci.yml, ci_local.py, package.json, styles.css, types.ts, manual.rs and releases.rs for FTR-057's tasks; the commits (287e0a2, d232d66, 72f0553, 80d2cda) are exactly those tasks, so the record is accurate for its moment.
+      prepared: 20261124T035846Z-text-check
+    - target: item:DEF-034
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:59:04.895143063Z
+      rev: 72f05539759bc62c984a651357d8b81cb7466a00
+      text_changed_at: 2026-11-17T01:03:50+05:30
+      why: DEF-034's mentions of releases.rs (order, button text) and the ci.yml/package.json/ci_local.py/types.ts file lists are its own plan; FTR-057 (287e0a2) only extracted button_text and tests_due from work_out with the same strings ('Cut V', 'Confirm S for V', 'Promote V to S'), and the others only added a check:manual-groups step and fields.
+      prepared: 20261124T035904Z-text-check
+    - target: item:DEF-043
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:00:04.78579867Z
+      rev: 72f05539759bc62c984a651357d8b81cb7466a00
+      text_changed_at: 2026-11-15T00:53:54+05:30
+      why: DEF-043 names releases.rs StageChange.accepted_untested/untested and web/src/types.ts fields; FTR-057's 287e0a2 is a pure extraction of the later-tests loop into tests_due (the plan's later_tests_green reads it unchanged) and 72f0553 only added types to types.ts.
+      prepared: 20261124T040004Z-text-check
+    - target: item:DEF-071
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:00:45.142534635Z
+      rev: d232d66ee17ccaafa39c168b0536ededcac1d63e
+      text_changed_at: 2026-11-17T19:31:08+05:30
+      why: DEF-071 cites work_out in releases.rs for pushing a branch reason to blocks; 287e0a2 only moved the later-tests loop out of work_out into tests_due and left the branch step alone, so its description holds (its line numbers are from its own moment).
+      prepared: 20261124T040045Z-text-check
+      edits:
+      - da9644c71e95c55ca69344715db18d1ecfaf4327
+    - target: item:DEF-076
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:01:27.09035389Z
+      rev: 80d2cda12ee4722a894dfc58c38d4bdef79ef637
+      text_changed_at: 2026-11-17T19:31:13+05:30
+      why: DEF-076 describes manual::waiting listing every non-green manual test with opens_at; FTR-057 (d232d66) added ManualWaiting.release and holds and manual::holding without changing that list or opens_at, and manualTests.ts/types.ts got additive fields and groups.
+      prepared: 20261124T040127Z-text-check
+      edits:
+      - 8151d66898483e33410a252eead4a35adc773ea6
+    - target: item:DEF-077
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:03:07.360587842Z
+      rev: 72f05539759bc62c984a651357d8b81cb7466a00
+      text_changed_at: 2026-11-17T03:31:25+05:30
+      why: DEF-077's work_out and items_merged lines describe implied checks per entered stage; FTR-057's 287e0a2 refactor of work_out only extracted the tests loop and button text, with the same later_tests_green behaviour, and types.ts gained only unrelated fields.
+      prepared: 20261124T040307Z-text-check
+    - target: item:DEF-078
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:05:48.766023518Z
+      rev: d232d66ee17ccaafa39c168b0536ededcac1d63e
+      text_changed_at: 2026-11-17T19:27:46+05:30
+      why: DEF-078 names releases::notes, ship_release, work_prepare and work_out for its notes redraft; FTR-057 (287e0a2, d232d66) touched work_out only to extract tests_due/button_text and added holding fields, leaving notes() and the redraft untouched.
+      prepared: 20261124T040548Z-text-check
+      edits:
+      - 70dbde7b36031bcaf532835eaa3d6fb4cfb43622
+    - target: item:DEF-082
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:04:04.888980748Z
+      rev: 80d2cda12ee4722a894dfc58c38d4bdef79ef637
+      text_changed_at: 2026-11-17T05:07:54+05:30
+      why: DEF-082's ci.yml, package.json and styles.css mentions are its a11y check steps and the token definitions in :root; FTR-057 added a check:manual-groups step and six .manual-* rules using existing tokens (var(--sp-*)), which change none of those claims.
+      prepared: 20261124T040404Z-text-check
+    - target: item:DEF-090
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:05:01.326664116Z
+      rev: 80d2cda12ee4722a894dfc58c38d4bdef79ef637
+      text_changed_at: 2026-11-17T04:00:43+05:30
+      why: DEF-090 names manualTests.ts (Outcome, outcomeOf) and the ci/package.json check list; FTR-057 (72f0553, 80d2cda) added manualGroups and ItemGroup to manualTests.ts and another web check, leaving Outcome and outcomeOf as described.
+      prepared: 20261124T040501Z-text-check
+    - target: item:FTR-016
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:05:19.371213901Z
+      rev: 80d2cda12ee4722a894dfc58c38d4bdef79ef637
+      text_changed_at: 2026-11-17T12:37:32+05:30
+      why: FTR-016's ci.yml, package.json, styles.css and types.ts mentions are file lists for its own T5/T7 web tasks (DocViews, KatalogrState); FTR-057 added only a check script, a CSS block for .manual-groups and ManualWaiting fields.
+      prepared: 20261124T040519Z-text-check
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:07:21.569235303Z
+      rev: 72f05539759bc62c984a651357d8b81cb7466a00
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: FTR-033's mentions are the ci.yml and ci_local.py steps for check:baseline (beside check:prepared) and types.ts for baseline types; FTR-057 only added the check:manual-groups step and fields, so those lists and 'check:prepared at :250' (a line number at its moment) are unchanged in meaning.
+      prepared: 20261124T040721Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:07:36.409049126Z
+      rev: 80d2cda12ee4722a894dfc58c38d4bdef79ef637
+      text_changed_at: 2026-11-17T19:27:21+05:30
+      why: FTR-038's mentions are the ci.yml, ci_local.py, package.json, styles.css and types.ts file lists for its review groups; FTR-057 (80d2cda) added ManualGroup under review/ and CSS in the same files, which FTR-038 anticipates as the Manual group (its slice) and does not contradict.
+      prepared: 20261124T040736Z-text-check
+      edits:
+      - 6c1b159dff898aff408d62c1b96e847389969b31
+    - target: item:FTR-039
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:08:33.840689247Z
+      rev: 72f05539759bc62c984a651357d8b81cb7466a00
+      text_changed_at: 2026-11-17T19:29:44+05:30
+      why: FTR-039 names types.ts for fields only and models.rs/store.rs for ApprovalEvent.scope; FTR-057's types.ts change (72f0553) added ManualWaiting release/holds fields only.
+      prepared: 20261124T040833Z-text-check
+      edits:
+      - 21172a87bc63e19505ef32a88ae7c3206536c262
+    - target: item:FTR-041
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:09:32.530697468Z
+      rev: 80d2cda12ee4722a894dfc58c38d4bdef79ef637
+      text_changed_at: 2026-11-17T19:31:29+05:30
+      why: FTR-041 describes the Releases page summary, slices and release items; FTR-057 (287e0a2) extracted tests_due/button_text from releases.rs without changing the release buttons, and the CSS, package.json and types.ts changes were additive.
+      prepared: 20261124T040932Z-text-check
+      edits:
+      - a85739a621bc4414cce4d5002cad0a76c84d265f
+    - target: item:FTR-046
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:09:47.845623645Z
+      rev: 80d2cda12ee4722a894dfc58c38d4bdef79ef637
+      text_changed_at: 2026-11-17T19:29:53+05:30
+      why: FTR-046 names ci.yml/package.json steps and the --sp-*/--fs-* tokens plus styles.css layout; FTR-057 added a check step and six .manual-* CSS rules using var(--sp-1..3) and var(--fs-*), leaving the token definitions and values as FTR-046 states.
+      prepared: 20261124T040947Z-text-check
+      edits:
+      - 25eda99138853088d85c978bfe6ffb92987f8431
+    - target: item:FTR-048
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:10:01.022045498Z
+      rev: 80d2cda12ee4722a894dfc58c38d4bdef79ef637
+      text_changed_at: 2026-11-17T19:31:15+05:30
+      why: FTR-048 lists ci.yml, package.json, styles.css (.needs-you*) and types.ts for the Overview and attention; FTR-057's additions to those files are separate (.manual-* rules, check:manual-groups, ManualWaiting fields).
+      prepared: 20261124T041001Z-text-check
+      edits:
+      - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+    - target: item:FTR-056
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:10:32.920245319Z
+      rev: 80d2cda12ee4722a894dfc58c38d4bdef79ef637
+      text_changed_at: 2026-11-17T19:31:25+05:30
+      why: FTR-056 names the recode group in reviewgroups.rs and GroupView.tsx and web/package.json check:aliases; FTR-057's reviewgroups.rs change (d232d66) only fills the manual slice with release and holds, and GroupView.tsx gained a render of ManualGroup for the manual key, with no change to the recode group.
+      prepared: 20261124T041032Z-text-check
+      edits:
+      - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:11:05.541888476Z
+      rev: 72f05539759bc62c984a651357d8b81cb7466a00
+      text_changed_at: 2026-11-17T00:45:38+05:30
+      why: MNT-002's mentions are the docs-layout test and step in ci.yml and ci_local.py plus package.json check:docs globs; FTR-057 added a web check step and plan line without touching docs paths.
+      prepared: 20261124T041105Z-text-check
+    branch_heads:
+      feat/FTR-057-the-review-page-groups-manual-checks-by: 3ea6e81b2afb663b15354f116ed4c1be36e7c5a2
+    position: 3ea6e81b2afb663b15354f116ed4c1be36e7c5a2
+    docs_read:
+      CHANGELOG.md: 1893b1a621526ddb5b47ed35c20e053b51940295
 history:
 - at: 2026-11-17T04:05:11.867938922Z
   from: Planned
   to: In Progress
 created_at: 2026-11-16T14:27:30.68463813Z
-updated_at: 2026-11-24T06:34:18.327385664Z
+updated_at: 2026-11-24T19:57:42.715282296Z

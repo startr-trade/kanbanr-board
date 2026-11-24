@@ -110,9 +110,44 @@ definition:
     note: design as recorded
     status: Planned
     origin: terminal
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-24T19:57:28.093822414Z
+    rev: 1a7cf520ebc4b67d
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: f97f925124da1e76
+      "requirements/R-1/tests/local_mode::signoff_by_the_person_prints_the_person_when_an_earlier_signoff_was_delegated": 2c6828a1c22ba418
+      "requirements/R-1/tests/local_mode::signoff_under_a_delegation_still_prints_claude_under_it": 62460370c7215004
+      "requirements/R-1/tests/tests::recorded_by_reads_the_named_signoff": d6d8a2c7e189819b
+      statement: 3d36b14a20c0762b
+      zachman/how: 0464becc00a3eb63
+      zachman/what: 0dfe86cb3ae8f98d
+      zachman/when: d48120a6f92fefca
+      zachman/where: dbbd2dbc13b31a1a
+      zachman/who: 3d9af65629ef35b0
+      zachman/why: 0b34f872c64001a6
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: item:FTR-028
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:01:05.008107743Z
+      rev: 31cd1104b9b908229e9b999cb2cd7451560b2553
+      text_changed_at: 2026-11-17T19:30:22+05:30
+      why: FTR-028 says a delegated verdict is recorded with origin delegated, by Claude and delegation DLG-n; DEF-107 changed only which stored record (the approval or the sign-off with the asked name) the CLI's confirmation line reads, so a person's terminal sign-off no longer reads as under DLG.
+      prepared: 20261124T050105Z-text-check
+      edits:
+      - 77e5a37896d6e1f7912d948bbaf604c243305f42
+    branch_heads:
+      fix/DEF-107-signoff-prints-recorded-by-claude-under: 53f8b138fab026a0b215d0f3c21295f093062359
+    position: 53f8b138fab026a0b215d0f3c21295f093062359
 history:
 - at: 2026-11-17T12:08:59.967060588Z
   from: Planned
   to: In Progress
 created_at: 2026-11-17T10:02:31.719764009Z
-updated_at: 2026-11-22T07:30:04.776999205Z
+updated_at: 2026-11-24T19:57:28.094684499Z

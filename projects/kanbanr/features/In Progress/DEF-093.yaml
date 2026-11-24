@@ -185,6 +185,127 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-24T19:57:25.888109579Z
+    rev: a8b2d1dcc06bd964
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: df987933350056dd
+      "requirements/R-1/tests/local_mode::the_session_summary_of_a_400_item_board_stays_under_budget": 45cfaa46319aff4f
+      "requirements/R-1/tests/recover::tests::sections_are_dropped_lowest_first_to_fit_the_budget": dd4355a631cccb86
+      requirements/R-2: f431e32573af7971
+      "requirements/R-2/tests/local_mode::the_session_summary_of_a_400_item_board_stays_under_budget": 45cfaa46319aff4f
+      "requirements/R-2/tests/recover::tests::every_in_progress_item_is_named_even_when_titles_are_cut": ac97806ff9f25f54
+      requirements/R-3: 1e576ac79a17e61e
+      "requirements/R-3/tests/local_mode::an_empty_boards_session_summary_keeps_its_full_form": 1b3e942bb333a6b2
+      requirements/R-4: 5ca550bc217f2cb1
+      "requirements/R-4/tests/hooks::tests::the_session_start_scripts_print_the_budgeted_summary": b57f557348897ac6
+      requirements/R-5: 62c5133a89269d76
+      "requirements/R-5/tests/hooks::tests::the_session_start_scripts_print_the_budgeted_summary": b57f557348897ac6
+      "requirements/R-5/tests/local_mode::the_session_summary_of_a_400_item_board_stays_under_budget": 45cfaa46319aff4f
+      statement: 06892afdbc6cef2e
+      zachman/how: 1b7f620ba45c5d9b
+      zachman/what: 16ef3095464d7e85
+      zachman/when: 7d789340c346961e
+      zachman/where: d6647e0e4b324857
+      zachman/who: 80f9b66293cf316e
+      zachman/why: 2f0b38bbd8a5f107
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/data-flow.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:49:45.664888283Z
+      rev: d315a0187bb62f6582777edbf05eace1699ad4a0
+      text_changed_at: 2026-11-17T19:22:48+05:30
+      why: Its only hits are line 880-884 on KANBANR_DATA_DIR / KANBANR_PROJECT being overridden by flags for temporary boards; DEF-093 (d315a01) only reads KANBANR_PROJECT in session-start.sh as before and adds KANBANR_SESSION_BUDGET, so that statement is unchanged.
+      prepared: 20261124T034945Z-text-check
+      edits:
+      - 28feb974a17879c16bba05ce4335bc080ca1a8fd
+      - 81ce0e427a4668ae959d26b689298c4148cfe350
+      - 344fa138861768d137cecd9236feb5378a405dc6
+      - cbe762dce8cb3f3f6f50aeb3b0ffe5c3e729edf5
+      - fd5e22ddb5bc83243af59eeb17e2a25f782339ca
+      - f10a9ae9bc26cc9950a9469a07e4d663f410bf4c
+      - d4c84fcb3cc42c0111df6eb6d13587444fce10b3
+      - 152fdfaf542228a053ae56f9dd010d439443a13c
+      - 54f6dcf578af0810c389a9db207dc18da27c1201
+      - 3fde543b6acc3a4c9d0c5707d978b1457300428c
+      - e167c637a947846ee2cb420dc7d7fc3fe44d9080
+      - b496945fb45efa25a6c9d4bf87a2de5b07a17152
+      - 297f6df496ecd6ab75e50c42b11979bd18939a80
+      - feb2834372e70efc83122ec32544abb23c5fec9e
+      - a0163d072269950982870aadc737c1af3aa53879
+      - b37c06543f51d278217b4470655e2f3c0e8faceb
+      - 8668bacc73567ec0be01b936632a5ad0066429e4
+      - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+      - 5fdae2825327dd6ee27c092fb944919b4c52060e
+      - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:49:59.966695365Z
+      rev: c6e6ca7ada30c8ecfec2559a31f42f251221c893
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: Lines 18, 260, 265, 302 give the one-holder order for recover.rs (DEF-093 -> FTR-033 P6 -> FTR-059 T6) and hooks.rs (DEF-093 -> FTR-059 -> FTR-035); DEF-093's commits touch exactly cli recover.rs, core recover.rs and hooks.rs first, as the dated plan records.
+      prepared: 20261124T034959Z-text-check
+    - target: doc:notes/v080-design-decisions-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:50:11.438015627Z
+      rev: d315a0187bb62f6582777edbf05eace1699ad4a0
+      text_changed_at: 2026-11-16T23:39:06+05:30
+      why: B-37 (line 331) says 8000 bytes via KANBANR_SESSION_BUDGET with a floor of 2000, command kanbanr recover, same sections when it fits; e04d277 and the session-start scripts implement exactly that (BUDGET_ENV, --budget, head -c ${KANBANR_SESSION_BUDGET:-8000}).
+      prepared: 20261124T035011Z-text-check
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:50:22.141875399Z
+      rev: c6e6ca7ada30c8ecfec2559a31f42f251221c893
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: "FTR-033 lines 215, 424 and 626 say the practice-profile notice is an optional section of DEF-093's kanbanr recover (core recover.rs) and that P6 does not edit the shell scripts; recover.rs exists as 8cc917f/e04d277 built it with optional sections under a budget, so the design holds. (Minor: todo T6's title still lists session-start.sh/.ps1.)"
+      prepared: 20261124T035022Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-035
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:50:31.617062749Z
+      rev: 9091d64ef2ab70ca4eb331f1c233d18244f64d64
+      text_changed_at: 2026-11-17T19:31:26+05:30
+      why: FTR-035 uses hooks.rs and main.rs only to add a CLI_HOOKS row and decisions commands, ordering it after DEF-093 and FTR-059 (line 262); d315a01 adds only SessionStart script tests to hooks.rs and 8148797 refactors printers in main.rs, leaving CLI_HOOKS (3 rows) as the item describes.
+      prepared: 20261124T035031Z-text-check
+      edits:
+      - 75a076d4891c2e8f87dd28f6e373dea46d74cbfc
+    - target: item:FTR-059
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:51:20.30240227Z
+      rev: c6e6ca7ada30c8ecfec2559a31f42f251221c893
+      text_changed_at: 2026-11-17T03:20:47+05:30
+      why: "FTR-059 line 148 notes SessionStart 'Size: DEF-093' and lines 158-164, 198 say recover's Hooks section comes from DEF-093 and is filled here; core recover.rs (8cc917f) has the Hooks optional section dropped last, and the scripts now print kanbanr recover, so the design's premises hold."
+      prepared: 20261124T035120Z-text-check
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:51:35.992834186Z
+      rev: e04d277ce404ce8f322a2471f11adce368cd85ac
+      text_changed_at: 2026-11-17T00:45:38+05:30
+      why: MNT-002 names kanbanr-cli/src/main.rs only for include_str! sites of the docs paths it moves (lines 92, 154, 193 as at its moment); 8148797 refactors board/activity printers in main.rs without touching those include_str! sites, and the item's line numbers record its build moment.
+      prepared: 20261124T035135Z-text-check
+    branch_heads:
+      fix/DEF-093-the-sessionstart-summary-is-40-kb-so-cla: c6e6ca7ada30c8ecfec2559a31f42f251221c893
+    position: c6e6ca7ada30c8ecfec2559a31f42f251221c893
   affects_docs:
   - design/data-flow.md
 defect:
@@ -195,4 +316,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:21:06.552318381Z
-updated_at: 2026-11-22T07:30:04.768340495Z
+updated_at: 2026-11-24T19:57:25.889198213Z

@@ -336,6 +336,271 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-24T19:57:45.587665098Z
+    rev: 5015b6012aaf285e
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 059be3412ede28ce
+      "requirements/R-1/tests/evidence::tests::nextest_lines_keep_their_durations": 1e765cf22f35be55
+      "requirements/R-1/tests/evidence::tests::nextest_output_is_read_as_the_boards_test_names": a98a492faa5bf2d5
+      requirements/R-10: 9592a9bf6eaeb62e
+      requirements/R-10/tests/test_ci_local.KeptRuns.test_a_clean_run_captures_its_kept_report_at_head: d706e45df55ab664
+      requirements/R-10/tests/test_ci_local.ScopedWrites.test_a_capture_record_with_a_timings_file_passes: 32c6a57a0604313f
+      requirements/R-11: 65abfe0f78335a99
+      "requirements/R-11/tests/timings::tests::reads_stay_within_budget_on_500_runs": 3d71ac076231556f
+      requirements/R-12: ba1f62ad63c76dd3
+      "requirements/R-12/tests/evidence::tests::a_junit_report_with_a_doctype_or_entity_is_refused": 330b67521791b31a
+      requirements/R-2: 0c731fa09c318589
+      "requirements/R-2/tests/evidence::tests::vitest_and_playwright_lines_keep_their_durations": acb8139fac04fbd1
+      requirements/R-3: d4bd965b93409e0b
+      "requirements/R-3/tests/evidence::tests::cargo_test_integration_output_is_read_as_the_boards_test_names": 121590239faa17a8
+      requirements/R-4: 1562568afcc8c745
+      "requirements/R-4/tests/local_mode::capture_records_results_from_a_nextest_run": ceeda9320a91e997
+      "requirements/R-4/tests/store::tests::a_timed_result_is_kept_in_a_run_file_and_an_unchanged_state_leaves_the_item_alone": dbacb96aea8af028
+      "requirements/R-4/tests/timings::tests::a_run_file_is_written_once_and_read_back": c9d93b93b21f1bfd
+      requirements/R-5: 022a7a3b7fa988d3
+      "requirements/R-5/tests/evidence::tests::a_run_without_durations_records_results_and_no_timing": cea8831d134c9b60
+      "requirements/R-5/tests/local_mode::a_cargo_test_run_records_results_and_keeps_no_timing": 200716fb92b51197
+      requirements/R-6: 883b779f9c309c2d
+      "requirements/R-6/tests/tests::an_agents_capture_keeps_only_its_own_items_durations": 6b9182f4f778fbdc
+      requirements/R-7: 48f33b23cecf64b8
+      "requirements/R-7/tests/evidence::tests::a_nextest_junit_report_is_read_with_names_results_and_durations": 67c07c48577af363
+      "requirements/R-7/tests/local_mode::capture_reads_a_junit_report_into_results_and_durations": 1f2d39a851557162
+      requirements/R-8: 511d03e5ec057faf
+      "requirements/R-8/tests/local_mode::feature_show_and_check_name_the_last_durations": 85e2145f993dd1e0
+      "requirements/R-8/tests/timings::tests::the_last_duration_is_the_newest_kept_one": b6ad56519a418320
+      "requirements/R-8/tests/web::check_item_page_shows_a_tests_last_duration": c201ec3cc31b5ea6
+      requirements/R-9: 0250defe1d5d45b4
+      "requirements/R-9/tests/timings::tests::the_report_ranks_slowest_and_slowing_from_kept_runs_only": f8f2ceab2e7e03a9
+      "requirements/R-9/tests/timings::tests::with_no_shipped_release_the_report_says_there_is_no_baseline": a44794e21487eaab
+      "requirements/R-9/tests/view_daemon::the_timings_routes_answer_last_durations_and_the_report": 22eba13f9ac8fbea
+      statement: 612453e9de0f65a2
+      zachman/how: 5dd547e279b3a599
+      zachman/what: f3b4ce2ec85d00bb
+      zachman/when: 60288812639fc4f6
+      zachman/where: 49911e1dc60d2b51
+      zachman/who: 3bac9c064b53cf96
+      zachman/why: a5c34282e834670b
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/data-flow.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:53:08.052367164Z
+      rev: 089c3c4dcce0093a80a46f59d3e8032729db3b9c
+      text_changed_at: 2026-11-17T19:22:48+05:30
+      why: Compared the test-duration section and the capture-chain paragraph (read_nextest between read_unittest and read_cargo, Timed {passed, ms}, parse_junit refusing DOCTYPE and ENTITY and 64 MiB, plan_capture timing-only ops, Pending.timings flushed to timings/<stamp>-<sha7>.yaml before the item files with a dry run writing nothing, TIMINGS_WINDOW 50 and the baseline window, the CLI duration and slowest lines) with evidence.rs, timings.rs, store.rs and main.rs; each is as built
+      prepared: 20261117T135308Z-text-check
+      edits:
+      - 28feb974a17879c16bba05ce4335bc080ca1a8fd
+      - 81ce0e427a4668ae959d26b689298c4148cfe350
+      - 344fa138861768d137cecd9236feb5378a405dc6
+      - cbe762dce8cb3f3f6f50aeb3b0ffe5c3e729edf5
+      - fd5e22ddb5bc83243af59eeb17e2a25f782339ca
+      - f10a9ae9bc26cc9950a9469a07e4d663f410bf4c
+      - d4c84fcb3cc42c0111df6eb6d13587444fce10b3
+      - 152fdfaf542228a053ae56f9dd010d439443a13c
+      - 54f6dcf578af0810c389a9db207dc18da27c1201
+      - 3fde543b6acc3a4c9d0c5707d978b1457300428c
+      - e167c637a947846ee2cb420dc7d7fc3fe44d9080
+      - b496945fb45efa25a6c9d4bf87a2de5b07a17152
+      - 297f6df496ecd6ab75e50c42b11979bd18939a80
+      - feb2834372e70efc83122ec32544abb23c5fec9e
+      - a0163d072269950982870aadc737c1af3aa53879
+      - b37c06543f51d278217b4470655e2f3c0e8faceb
+      - 8668bacc73567ec0be01b936632a5ad0066429e4
+      - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+      - 5fdae2825327dd6ee27c092fb944919b4c52060e
+      - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:29:49.802003159Z
+      rev: 089c3c4dcce0093a80a46f59d3e8032729db3b9c
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: Compared the plan's FTR-058 lines (todo T1 as the wave note, X6 evidence.rs order FTR-058 T1 before MNT-010 T3, T7-T9 after MNT-001) with FTR-058's Implementation tasks and its 9/10 todo-list; they match
+      prepared: 20261117T132949Z-text-check
+    - target: doc:notes/v080-design-decisions-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:29:56.689096568Z
+      rev: 089c3c4dcce0093a80a46f59d3e8032729db3b9c
+      text_changed_at: 2026-11-16T23:39:06+05:30
+      why: Compared the decision log's FTR-058 rows (Q3 muted '· 4 ms', A-C5 make ci records at HEAD, B-43 tracked tests only, hand-written JUnit reader, no threshold, T8 split only if late) with FTR-058's R-4, R-8, R-9, R-10, R-12 and the built timings routes; they match
+      prepared: 20261117T132956Z-text-check
+    - target: item:DEF-061
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:30:02.134020572Z
+      rev: b8bb85ed382717279bfa3b39aa8daa718df00db9
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: DEF-061's Vitest 5 and Playwright readers still record each result under its name with the duration dropped from the name; FTR-058 keeps the duration beside the result through parse_timed_results, with parse_results a wrapper, so DEF-061's recorded results are unchanged
+      prepared: 20261117T133002Z-text-check
+    - target: item:DEF-068
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:30:09.499235016Z
+      rev: b8bb85ed382717279bfa3b39aa8daa718df00db9
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: DEF-068's unknown-runner notice and unittest reader sit beside the reader chain FTR-058 extended; its text names cargo nextest only as a runner label, and none of its sentences claims nextest lines are unread
+      prepared: 20261117T133009Z-text-check
+    - target: item:DEF-075
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:30:11.053138649Z
+      rev: b46c751f504da6ced06724316635d844dc1ce82c
+      text_changed_at: 2026-11-17T01:04:03+05:30
+      why: DEF-075's FeaturePage line (Changes no docs) sits beside FTR-058's muted test duration in the same page but they are separate elements; DEF-075 says nothing about test durations or capture
+      prepared: 20261117T133011Z-text-check
+    - target: item:DEF-081
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:55:28.744902441Z
+      rev: b46c751f504da6ced06724316635d844dc1ce82c
+      text_changed_at: 2026-11-17T19:27:07+05:30
+      why: DEF-081 line 161 says FTR-058 adds a timings row and tag to watcher::tags_for, and FTR-058 built timings/ with its watcher tag; DEF-081's data-cache design is otherwise untouched.
+      prepared: 20261124T045528Z-text-check
+      edits:
+      - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+    - target: item:FTR-006
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:55:36.322229957Z
+      rev: 089c3c4dcce0093a80a46f59d3e8032729db3b9c
+      text_changed_at: 2026-11-17T19:31:07+05:30
+      why: FTR-006 does not describe capture or timings; FTR-058's doctor and watcher changes (expecting timings/) leave the system-baseline design as written.
+      prepared: 20261124T045536Z-text-check
+      edits:
+      - 9de0b0e2781821806718d729491b3b4778adfb61
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:55:50.834600374Z
+      rev: 089c3c4dcce0093a80a46f59d3e8032729db3b9c
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: FTR-033's text on capture and --rev is about the baseline's ci-tiers practice wording; FTR-058's duration capture does not change what the baseline does.
+      prepared: 20261124T045550Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-039
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:56:14.075768823Z
+      rev: b46c751f504da6ced06724316635d844dc1ce82c
+      text_changed_at: 2026-11-17T19:29:44+05:30
+      why: FTR-039 says capture and the stale sweep treat the kind 'manual' as before and plan_capture skips manual tests; FTR-058's test.state durations apply to tracked non-manual tests only.
+      prepared: 20261124T045614Z-text-check
+      edits:
+      - 21172a87bc63e19505ef32a88ae7c3206536c262
+    - target: item:FTR-040
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:30:39.313655241Z
+      rev: 089c3c4dcce0093a80a46f59d3e8032729db3b9c
+      text_changed_at: 2026-11-17T06:10:00+05:30
+      why: FTR-040's FeaturePage.tsx changes are the board links on depends_on chips, a different part of the page from FTR-058's per-test duration span; no sentence of FTR-040 describes the test list
+      prepared: 20261117T133039Z-text-check
+    - target: item:FTR-043
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:30:40.903723503Z
+      rev: 089c3c4dcce0093a80a46f59d3e8032729db3b9c
+      text_changed_at: 2026-11-17T09:35:01+05:30
+      why: FTR-043 (the Plan page) never mentions capture, durations or the timings folder; its only link to FTR-058 is build order after the same wave, which the plan note and FTR-058's T2-T6 fallback line agree with
+      prepared: 20261117T133040Z-text-check
+    - target: item:FTR-056
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:56:33.988548258Z
+      rev: 089c3c4dcce0093a80a46f59d3e8032729db3b9c
+      text_changed_at: 2026-11-17T19:31:25+05:30
+      why: FTR-056's alias resolution at stored-record comparisons names timings.rs run rows (T10), which FTR-058 built; its --rev and doctor statements are unchanged.
+      prepared: 20261124T045633Z-text-check
+      edits:
+      - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+    - target: item:FTR-059
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:31:18.404320226Z
+      rev: 089c3c4dcce0093a80a46f59d3e8032729db3b9c
+      text_changed_at: 2026-11-17T03:20:47+05:30
+      why: FTR-059's line that capture may read the runner's own report such as nextest's JUnit report points at FTR-058 and MNT-010, and FTR-058 built kanbanr capture --junit; its build-order and T3 evidence.rs lines name FTR-058 T1 as predecessor, which landed
+      prepared: 20261117T133118Z-text-check
+    - target: item:FTR-060
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:31:20.105892556Z
+      rev: b46c751f504da6ced06724316635d844dc1ce82c
+      text_changed_at: 2026-11-17T04:33:53+05:30
+      why: FTR-060's only FTR-058 mention is an illustrative example line of ready --tasks output (a waits-on reason naming FTR-058/TL-001/T4 writing store.rs), which is sample text, not a claim about FTR-058
+      prepared: 20261117T133120Z-text-check
+    - target: item:MNT-001
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:31:21.768333694Z
+      rev: b8bb85ed382717279bfa3b39aa8daa718df00db9
+      text_changed_at: 2026-11-17T08:09:09+05:30
+      why: MNT-001 depends on FTR-058 T1's nextest reader and on R-10's make ci recording at HEAD; both were built as it says (read_nextest and board_name in evidence.rs, capture_kept_run in ci_local.py)
+      prepared: 20261117T133121Z-text-check
+    - target: item:MNT-007
+      outcome: corrected
+      correction: FTR-058
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:31:03.597117362Z
+      rev: 089c3c4dcce0093a80a46f59d3e8032729db3b9c
+      text_changed_at: 2026-11-17T03:22:28+05:30
+      prepared: 20261117T133103Z-text-check
+    - target: item:MNT-009
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:31:39.837216667Z
+      rev: b8bb85ed382717279bfa3b39aa8daa718df00db9
+      text_changed_at: 2026-11-17T02:10:48+05:30
+      why: MNT-009 (vocabulary canonical forms in store.rs definition writes) names no capture or timings behaviour; its only touchpoint with FTR-058 is a different function in store.rs, and the sentences about definition writes still describe what FTR-058 left alone
+      prepared: 20261117T133139Z-text-check
+    - target: item:MNT-010
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:31:41.439570417Z
+      rev: 089c3c4dcce0093a80a46f59d3e8032729db3b9c
+      text_changed_at: 2026-11-17T01:24:38+05:30
+      why: MNT-010 says CI pins cargo-nextest 0.9.151 because FTR-058's reader parses its lines, and that FTR-058 reads the JUnit reports into the board; ci.yml pins cargo-nextest@0.9.151, nextest.toml writes junit.xml, and capture --junit reads it
+      prepared: 20261117T133141Z-text-check
+    branch_heads:
+      feat/FTR-058-kanbanr-capture-keeps-each-test-s-durati: 089c3c4dcce0093a80a46f59d3e8032729db3b9c
+    position: 089c3c4dcce0093a80a46f59d3e8032729db3b9c
+    docs_read:
+      CHANGELOG.md: ceacda418d6cabb52c3c786a3f348e23ba67911b
+      docs/guide/reference/cli.md: d8cb9859ea61495970eac1cd1f4c3fb6ed6fadfb
+      docs/guide/reference/data-layout.md: 44b30e9f9f28d3ce4fb2a420b25e9bec21d99336
+      docs/guide/reference/http-api.md: 8b82c6af5e6d5c960a4ea3b7401093edcf8cf72e
+      docs/guide/reference/openapi.json: c0550db6387b688090e9180567fd3b83238443b9
+      docs/guide/using/with-claude.md: 74d60390bdd23ca8e8482ace40a8f6b1d5c0d4e9
+      skill/kanbanr/SKILL.md: f2695be10eef6d46c898b6408254f4595150650f
   affects_docs:
   - design/data-model.md
   - design/data-flow.md
@@ -344,4 +609,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:15:32.527469757Z
-updated_at: 2026-11-22T07:30:04.821786828Z
+updated_at: 2026-11-24T19:57:45.58876573Z

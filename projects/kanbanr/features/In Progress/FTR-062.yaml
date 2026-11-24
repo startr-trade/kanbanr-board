@@ -473,6 +473,203 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-002
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-24T19:57:53.036854309Z
+    rev: c108b2031ef402a6
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 09efd41b834f9e8b
+      "requirements/R-1/tests/buildplan::tests::default_slots_leave_two_vcpus_free": 2884d41285234296
+      "requirements/R-1/tests/buildrun::tests::a_job_waits_for_a_free_slot_and_no_more_than_the_slots_run_at_once": b2afba1bd86642d1
+      "requirements/R-1/tests/local_mode::config_build_shows_and_sets_the_build_settings": b13ccf9fbc28ddc1
+      requirements/R-10: ddb16e0c7238b5e3
+      "requirements/R-10/tests/buildrun::tests::a_free_slot_adds_under_200_ms": 631eb3e217850616
+      requirements/R-2: 87d90180ea91c9a2
+      "requirements/R-2/tests/buildplan::tests::waiting_jobs_are_served_by_priority_then_arrival": cff527e5309db01b
+      "requirements/R-2/tests/buildrun::tests::a_critical_path_task_takes_the_next_free_slot_first": 5c0abc4a38dc9cba
+      requirements/R-3: 5660e92486e7afc7
+      "requirements/R-3/tests/buildplan::tests::build_rows_are_appended_and_read_back_by_task": 6c40ef086abf4217
+      "requirements/R-3/tests/buildrun::tests::each_run_is_recorded_with_its_task_wait_and_run_time": 7e58804f07246fd8
+      requirements/R-4: 437742117024e83b
+      "requirements/R-4/tests/buildplan::tests::the_build_env_points_cargo_at_the_projects_compiler_cache_with_every_worktree_as_a_base_dir": 90e550082a9855b8
+      "requirements/R-4/tests/buildrun::tests::the_cache_server_holds_no_lock_of_the_build_that_started_it": b348b1522879ecfd
+      "requirements/R-4/tests/buildrun::tests::the_cache_server_is_restarted_for_new_worktrees_only_when_no_build_runs": cbf1da3b2bb9fb3f
+      requirements/R-5: 0f1a182063520012
+      "requirements/R-5/tests/buildplan::tests::mold_is_used_only_where_configured_and_present": e4ef6d1c1324bfb8
+      requirements/R-6: 356e848ec57ce93a
+      "requirements/R-6/tests/buildplan::tests::the_web_bundle_key_follows_its_sources_only": 1345f1754c62785e
+      "requirements/R-6/tests/buildrun::tests::a_kept_bundle_for_the_current_sources_goes_to_the_build": d16c41f8943c40ef
+      "requirements/R-6/tests/local_mode::build_web_reuses_the_cached_bundle_for_unchanged_sources": 447cdc7ecf7cc98e
+      requirements/R-7: 84dc0de7aab83634
+      "requirements/R-7/tests/buildplan::tests::a_crate_with_a_library_runs_its_modules_through_the_library": 0952026ee04cf7bd
+      "requirements/R-7/tests/buildplan::tests::a_line_check_without_a_rust_workspace_runs_no_cargo_checks": c77bbf035817de38
+      "requirements/R-7/tests/buildplan::tests::a_lockfile_toolchain_or_build_script_change_runs_the_full_suite": d065fd4ef81c6ff6
+      "requirements/R-7/tests/buildplan::tests::a_merge_check_tests_the_changed_crates_and_their_dependents": b9321bbd4242210c
+      "requirements/R-7/tests/buildplan::tests::a_task_check_runs_the_changed_modules_tests_and_checks_dependents": 9056d9caea1e665e
+      "requirements/R-7/tests/buildplan::tests::web_and_docs_changes_run_their_checks_only": dc899b9d369ec9c3
+      requirements/R-8: 967dc3f081283f63
+      "requirements/R-8/tests/buildplan::tests::a_red_batch_is_retried_one_entry_at_a_time": b3d1eb134018a9a8
+      "requirements/R-8/tests/buildplan::tests::the_queue_takes_entries_by_priority_and_batches_one_target": e511161296356021
+      "requirements/R-8/tests/local_mode::a_build_scoped_agent_may_not_run_the_merge_queue": 0416fe3796a381c8
+      "requirements/R-8/tests/local_mode::the_merge_queue_integrates_branches_one_at_a_time_on_the_last": fb4bd5d9540425e6
+      "requirements/R-8/tests/local_mode::the_merge_queue_refuses_a_red_or_conflicting_branch_and_leaves_the_line": e71df8c1b383fef0
+      "requirements/R-8/tests/mergequeue::tests::the_failed_checks_are_read_from_a_check_runs_summary": 7b8217d96f2785ba
+      requirements/R-9: 4fb7e51b70e1afbe
+      "requirements/R-9/tests/local_mode::build_bench_records_before_and_after_rows_for_each_scenario": ba03b4fcd147d562
+      "requirements/R-9/tests/walkthrough: build bench on the repository records cold, warm and task-check rows before and after, and the rows are kept in a board doc": 4775a8de706daea5
+      statement: 8b8027a05f4b8029
+      zachman/how: 79ca4191f9a36d4c
+      zachman/what: 6749ab2783a81a23
+      zachman/when: 6d0ca542ca4a2773
+      zachman/where: 8e6af3dbbde8541e
+      zachman/who: 02612cb43c571c3e
+      zachman/why: faecd59a676e83a2
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/data-flow.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:54:24.883853327Z
+      rev: bda8440afb8f6464cefa21e990d9cf1fc54b73e5
+      text_changed_at: 2026-11-17T19:22:48+05:30
+      why: The flagged words ('check', 'list', 'run', 'status', '--since', '--json') appear in release notes and gate checks, the forward merge ('kanbanr git forward V'), drift's '--item/--since' and views' answer_bytes; FTR-062's new 'kanbanr build run|status|list|check' commands are not described there.
+      prepared: 20261124T045424Z-text-check
+      edits:
+      - 28feb974a17879c16bba05ce4335bc080ca1a8fd
+      - 81ce0e427a4668ae959d26b689298c4148cfe350
+      - 344fa138861768d137cecd9236feb5378a405dc6
+      - cbe762dce8cb3f3f6f50aeb3b0ffe5c3e729edf5
+      - fd5e22ddb5bc83243af59eeb17e2a25f782339ca
+      - f10a9ae9bc26cc9950a9469a07e4d663f410bf4c
+      - d4c84fcb3cc42c0111df6eb6d13587444fce10b3
+      - 152fdfaf542228a053ae56f9dd010d439443a13c
+      - 54f6dcf578af0810c389a9db207dc18da27c1201
+      - 3fde543b6acc3a4c9d0c5707d978b1457300428c
+      - e167c637a947846ee2cb420dc7d7fc3fe44d9080
+      - b496945fb45efa25a6c9d4bf87a2de5b07a17152
+      - 297f6df496ecd6ab75e50c42b11979bd18939a80
+      - feb2834372e70efc83122ec32544abb23c5fec9e
+      - a0163d072269950982870aadc737c1af3aa53879
+      - b37c06543f51d278217b4470655e2f3c0e8faceb
+      - 8668bacc73567ec0be01b936632a5ad0066429e4
+      - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+      - 5fdae2825327dd6ee27c092fb944919b4c52060e
+      - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+    - target: doc:design/overview.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:55:25.14166984Z
+      rev: bda8440afb8f6464cefa21e990d9cf1fc54b73e5
+      text_changed_at: 2026-11-17T18:53:04+05:30
+      why: "The overview already says 'Builds on one machine (FTR-062, ADR-0031): kanbanr build gives agents' builds slots from a priority queue, a per-project compiler cache, a cached monitor bundle, checks chosen by what changed and a merge queue', which matches 2be2d5f, bda8440, 8dbc2bb, e44bdac and 84175c0; its other 'list' and '--json' mentions are the position and views commands."
+      prepared: 20261124T045525Z-text-check
+      edits:
+      - 2f6abf323a102693e55000795eab76ec88174afa
+      - 9c1b7449b967ee3dbbd5607492efa202c1f30678
+      - 5d262f80bc3f6e167f0c2cf3d51bb2e27eb4f703
+      - 48bc48ea07abce74cff38f560ab2ec2390700414
+      - 4028a1dc09ab8a4df6243706e4cb5304516f54db
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:27:04.870708939Z
+      rev: bda8440afb8f6464cefa21e990d9cf1fc54b73e5
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: names a file FTR-062 changed (config.rs, dispatch.rs, main.rs, local_mode.rs, the skill) but states nothing about build slots, the cache server, affected checks or the merge queue that the merged code contradicts
+      prepared: 20261117T092704Z-text-check
+    - target: adr:ADR-0031
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:28:22.371222004Z
+      rev: fa2abeb829c44ec58bf11cd78c6c83da3bee4877
+      text_changed_at: 2026-11-17T14:57:47+05:30
+      why: after the correction (dropped the stale 'Proposed; kanbanr adr new assigns the number' sentence), its Decision and Compliance match buildplan.rs, buildrun.rs and mergequeue.rs as merged; both compliance tests exist
+      prepared: 20261117T092822Z-text-check
+      edits:
+      - c6448790847ed0f2194eac20693de91304ca9785
+    - target: item:FEAT-189
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:27:28.658124808Z
+      rev: bda8440afb8f6464cefa21e990d9cf1fc54b73e5
+      text_changed_at: 2026-10-19T20:17:27+05:30
+      why: FEAT-189's lines and protected branches are unchanged; the merge queue moves a line only through kanbanr move (the integrate merge) or a fast-forward of a checked merge, never pushing
+      prepared: 20261117T092728Z-text-check
+    - target: item:FEAT-214
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:55:10.098458461Z
+      rev: bda8440afb8f6464cefa21e990d9cf1fc54b73e5
+      text_changed_at: 2026-11-17T19:26:46+05:30
+      why: FEAT-214's 'run', 'status', 'list', 'add', 'remove', '--all' and '--json' words belong to 'kanbanr scope issue|claim|list|drift' and its build scope; FTR-062's 'kanbanr build run|status|queue' is a separate command tree, and its lib.rs mention is the plan line 'pub mod agentscope;' beside FTR-062's added 'pub mod buildplan;'.
+      prepared: 20261124T045510Z-text-check
+      edits:
+      - 86bb00dda2f5694158ff7bba15383d05cc15b562
+    - target: item:FTR-060
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:27:34.936893459Z
+      rev: bda8440afb8f6464cefa21e990d9cf1fc54b73e5
+      text_changed_at: 2026-11-17T04:33:53+05:30
+      why: FTR-060's critical path and task branches are what the build queue and merge queue read, as merged
+      prepared: 20261117T092734Z-text-check
+    - target: item:FTR-061
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:27:41.190738527Z
+      rev: bda8440afb8f6464cefa21e990d9cf1fc54b73e5
+      text_changed_at: 2026-11-17T03:45:19+05:30
+      why: FTR-061 reads BuildConfig::effective_slots and the build log's task_totals, as merged
+      prepared: 20261117T092741Z-text-check
+    - target: item:FTR-071
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:56:06.232456996Z
+      rev: 6d7c7bd71422b01b3619d3a0a24e2a50579ab60f
+      text_changed_at: 2026-11-21T11:09:45+05:30
+      why: FTR-071 plans 'read_queue' moved from the CLI to buildplan.rs so the daemon can read the merge queue, with mergequeue.rs reading through it; FTR-062 (84175c0, 6d7c7bd) keeps read_queue in mergequeue.rs (65) and only made the queue writes atomic, so that plan line describes work still to do.
+      prepared: 20261124T045606Z-text-check
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:27:16.532949155Z
+      rev: bda8440afb8f6464cefa21e990d9cf1fc54b73e5
+      text_changed_at: 2026-11-17T00:45:38+05:30
+      why: names a file FTR-062 changed (config.rs, dispatch.rs, main.rs, local_mode.rs, the skill) but states nothing about build slots, the cache server, affected checks or the merge queue that the merged code contradicts
+      prepared: 20261117T092716Z-text-check
+    - target: item:MNT-010
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:27:22.415055665Z
+      rev: fa2abeb829c44ec58bf11cd78c6c83da3bee4877
+      text_changed_at: 2026-11-17T01:24:38+05:30
+      why: names a file FTR-062 changed (config.rs, dispatch.rs, main.rs, local_mode.rs, the skill) but states nothing about build slots, the cache server, affected checks or the merge queue that the merged code contradicts
+      prepared: 20261117T092722Z-text-check
+    branch_heads:
+      feat/FTR-062-co-ordinate-builds-across-agents-shared: 6d7c7bd71422b01b3619d3a0a24e2a50579ab60f
+    position: 6d7c7bd71422b01b3619d3a0a24e2a50579ab60f
+    docs_read:
+      CHANGELOG.md: 5669de4d3ba99ce7f46ed96cf2b7cab135fde925
+      docs/guide/reference/cli.md: e82ac0edbb894338f0c8f24aad127f07ef232438
+      docs/guide/reference/data-layout.md: 155d9436fdca4e91c0794bf06a7446e27203626b
+      docs/guide/reference/http-api.md: 6bdf1423456d524cb2c1c439c2d7b4d73ecc8229
+      docs/guide/using/with-claude.md: 9db786937cb77c5febf6cc0d10cf22cf8371ae5d
+      skill/kanbanr/SKILL.md: ebd0549fc40e169aba9b4c86d2110c28ee9fda1c
   affects_docs:
   - design/data-flow.md
   - design/overview.md
@@ -481,4 +678,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.775171094Z
-updated_at: 2026-11-22T07:30:04.830624784Z
+updated_at: 2026-11-24T19:57:53.037965033Z

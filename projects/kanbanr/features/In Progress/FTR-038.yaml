@@ -590,6 +590,478 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-24T19:57:36.983044981Z
+    rev: 98a752cb942df6ae
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 5002673572a2e139
+      "requirements/R-1/tests/review_groups::the_summary_counts_each_group_and_hides_the_empty_ones": 5a8c9b96965abcc9
+      "requirements/R-1/tests/reviewgroups::tests::waiting_decisions_are_grouped_by_the_decision_they_need": c21341c1c0d9b41a
+      "requirements/R-1/tests/web::check_review_tabs_carry_counts_and_open_the_largest_group": 103d953bbefa571a
+      requirements/R-10: 366a6d6419fe8ebc
+      "requirements/R-10/tests/web::check_review_rows_are_headed": 73325459a51ef439
+      requirements/R-11: 34220c24eb6cc334
+      "requirements/R-11/tests/web::check_review_reasoned_actions_stay_in_the_row": e123de6251fde9fd
+      requirements/R-2: 6e35c4cd2d4a6659
+      "requirements/R-2/tests/reviewgroups::tests::a_manual_check_not_yet_due_is_not_counted_in_its_group": 2c7b883efbe43c74
+      "requirements/R-2/tests/web::check_group_action_takes_only_the_rows_shown": 05ae004de50db996
+      "requirements/R-2/tests/web::check_review_select_all_shows_part_selection_and_the_count": 380ee57a4ac3ef3b
+      "requirements/R-2/tests/web::check_review_select_all_ticks_and_unticks_without_error": 5aa657be8d472300
+      "requirements/R-2/tests/web::check_review_selection_stays_within_one_group": 4134a3c2b55987d9
+      "requirements/R-2/tests/web::check_review_undecidable_row_says_why_and_cannot_be_selected": 4a99fc92d6ff9840
+      requirements/R-3: 4aca7fb29162715c
+      "requirements/R-3/tests/manual: the grouped Review page lets the person clear a backlog of one decision without reading any item twice, and the person judges that it opens on the largest group, that a row opens to its evidence, and that three items are approved with one confirmation": 64d1f2d0e12a7e82
+      "requirements/R-3/tests/review_groups::a_group_decision_from_the_monitor_records_each_verdict_as_the_person": 87cc2bc6a04b9c62
+      "requirements/R-3/tests/reviewgroups::tests::a_row_the_page_blocks_on_drift_is_refused_by_the_decision": 151ed3e23827273e
+      "requirements/R-3/tests/web::check_review_group_action_asks_first_naming_the_items": cfc3279513c33f1f
+      "requirements/R-3/tests/write::tests::a_group_decision_records_one_verdict_per_item_in_one_commit": f1f1d78be4ea20e4
+      requirements/R-4: fce0af9c6d42ee8e
+      "requirements/R-4/tests/origin::tests::a_group_decision_is_a_verdict_refused_to_claude": f877346f613a2a3d
+      "requirements/R-4/tests/review_groups::a_group_decision_that_mixes_decisions_or_comes_from_claude_is_refused": 96a1b2c81642367d
+      requirements/R-5: 310aa697094662c0
+      "requirements/R-5/tests/web::check_review_batch_is_selected_by_its_own_button": 5a8211a890f6cb77
+      "requirements/R-5/tests/web::check_review_batch_selection_confirms_the_batch_after_asking": d3d7767443848ea6
+      "requirements/R-5/tests/web::check_review_prepared_rows_arrive_unselected": 8469c8c1e54ebcbd
+      requirements/R-6: 2189373c3fce81f2
+      "requirements/R-6/tests/web::check_review_url_names_the_group_and_open_rows": ecc2126c6f1baa90
+      requirements/R-7: 457a39f102eb7ec5
+      "requirements/R-7/tests/review_groups::a_rows_evidence_is_read_alone": df1cec5d135e41c7
+      requirements/R-8: a292ebd4bb2c82ed
+      "requirements/R-8/tests/review_groups::the_summary_and_a_group_slice_meet_their_budgets": 91cbd7df21ba52af
+      requirements/R-9: caa7d56d5c96e13e
+      "requirements/R-9/tests/web::check_manual_check_rows_fit_the_page_with_their_arrow": 21326868ae59ff19
+      "requirements/R-9/tests/web::check_manual_item_arrow_sits_beside_its_heading": e464711c598030ad
+      "requirements/R-9/tests/web::check_review_row_columns_hold_their_place": 910643533c0a9922
+      "requirements/R-9/tests/web::check_review_rows_are_single_line_and_the_action_bar_is_sticky": 51ca94c9c1c33c75
+      "requirements/R-9/tests/web::check_review_rows_fit_a_390_px_screen": 328904d65d1975b5
+      "requirements/R-9/tests/web::check_row_arrow_sits_beside_the_title": 2f3a96fc911b96b8
+      statement: 163c34570b6616b3
+      zachman/how: cb475745408f025f
+      zachman/what: 7f3a91cbc41cb560
+      zachman/when: 33e30b2923e9d856
+      zachman/where: 65fb3093a5021f09
+      zachman/who: d06dee451d401fdb
+      zachman/why: 0fcf1f7eada16978
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/components/monitor.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T06:40:47.875094412Z
+      rev: a31f84144a77203bd343f2da39a5f114f27a4440
+      text_changed_at: 2026-11-24T12:02:12+05:30
+      why: Re-read after the 24 Nov correction c369d13d8, which only replaced 'Claude' with 'the agent' in the monitor's quoted UI strings (MNT-019); the Review sections and token lines naming FTR-038's changes are unchanged and hold as settled earlier today
+      prepared: 20261124T064047Z-text-check
+      edits:
+      - c369d13d8c2cfc8e3c790ecc696abe2f7f0df2c7
+    - target: doc:design/components/walkthrough.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T10:00:02.71044207Z
+      rev: 0ca501c956fec6408ea0b5d843c80fbfedd59ef0
+      text_changed_at: 2026-11-17T14:33:54+05:30
+      why: its BatchBar-folded-into-Review-groups sentence and the person.rs/press rows match the build; FTR-038 added only a review/decide write-route row
+      prepared: 20261117T100002Z-text-check
+      edits:
+      - 5af878c3ae5dff6246caee97bc4a5da597b8a576
+      - 8c3c2586e0eac3775e5c0f4a872c58e6bd6000a2
+    - target: doc:design/data-flow.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:40:50.860220019Z
+      rev: db171d7102df0e16fb9b8064d138fa42fc8d886f
+      text_changed_at: 2026-11-17T19:22:48+05:30
+      why: "Lines 700-716 describe a group decision as built: POST /review/decide, reviewgroups::ops, the 200 item and one-verdict limits, write::apply_verdict_ops in one board commit, Verdict::GroupDecision refused to Claude, the batch route for one prepared batch and the button labels; the prepared confirm and reject text at 336-362 matches 993a2a8, which left the reject route unchanged."
+      prepared: 20261124T044050Z-text-check
+      edits:
+      - 28feb974a17879c16bba05ce4335bc080ca1a8fd
+      - 81ce0e427a4668ae959d26b689298c4148cfe350
+      - 344fa138861768d137cecd9236feb5378a405dc6
+      - cbe762dce8cb3f3f6f50aeb3b0ffe5c3e729edf5
+      - fd5e22ddb5bc83243af59eeb17e2a25f782339ca
+      - f10a9ae9bc26cc9950a9469a07e4d663f410bf4c
+      - d4c84fcb3cc42c0111df6eb6d13587444fce10b3
+      - 152fdfaf542228a053ae56f9dd010d439443a13c
+      - 54f6dcf578af0810c389a9db207dc18da27c1201
+      - 3fde543b6acc3a4c9d0c5707d978b1457300428c
+      - e167c637a947846ee2cb420dc7d7fc3fe44d9080
+      - b496945fb45efa25a6c9d4bf87a2de5b07a17152
+      - 297f6df496ecd6ab75e50c42b11979bd18939a80
+      - feb2834372e70efc83122ec32544abb23c5fec9e
+      - a0163d072269950982870aadc737c1af3aa53879
+      - b37c06543f51d278217b4470655e2f3c0e8faceb
+      - 8668bacc73567ec0be01b936632a5ad0066429e4
+      - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+      - 5fdae2825327dd6ee27c092fb944919b4c52060e
+      - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+    - target: doc:notes/monitor-ui-audit-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:42:53.181060077Z
+      rev: db7c9ad845b08052c1587d1c24e5067ece018077
+      text_changed_at: 2026-11-16T13:26:21+05:30
+      why: The audit's styles.css line (class names with no rule) records 16 Nov; FTR-038 added rules for its own classes afterwards, so the dated note still records its moment accurately.
+      prepared: 20261124T044253Z-text-check
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:44:06.092702841Z
+      rev: db7c9ad845b08052c1587d1c24e5067ece018077
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: The plan's X4 order (DEF-090, DEF-076, DEF-080 T5, DEF-089 T5, then FTR-038, then FTR-057 T3) and FTR-038 task rows name dispatch.rs, openapi.rs, origin.rs, routes.rs, types.ts and ReviewPage.tsx, which FTR-038 changed as planned; it is a dated plan.
+      prepared: 20261124T044406Z-text-check
+    - target: doc:notes/v080-design-decisions-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T10:02:31.386643852Z
+      rev: 7ec343570ce9b7ec7b394ddc0cae639084eaa969
+      text_changed_at: 2026-11-16T23:39:06+05:30
+      why: a dated record of the person's decisions on FTR-038 (group actions, keys, per-row exceptions); the build followed them
+      prepared: 20261117T100231Z-text-check
+    - target: adr:ADR-0023
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T10:02:54.708015167Z
+      rev: 7ec343570ce9b7ec7b394ddc0cae639084eaa969
+      text_changed_at: 2026-11-17T00:02:28+05:30
+      why: its tests-only approval rule is carried by the grouped Approve action as it says; FTR-038 did not change the rule
+      prepared: 20261117T100254Z-text-check
+    - target: item:DEF-034
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T10:03:22.078905581Z
+      rev: 44f8ee2e48cc152521578c8cce99cfd1596c1c63
+      text_changed_at: 2026-11-17T01:03:50+05:30
+      why: AskFirst is reused by FTR-038's group actions as stated, behaviour unchanged
+      prepared: 20261117T100322Z-text-check
+    - target: item:DEF-064
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T10:04:02.196134647Z
+      rev: c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: a completed defect whose blocked-sentence behaviour is unchanged; only the page file layout moved (Brief evidence into the split evidence components), its check repointed
+      prepared: 20261117T100402Z-text-check
+    - target: item:DEF-072
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T10:04:35.012340534Z
+      rev: ec00eb0a90bc0f66f49e7939ba69b657485868e2
+      text_changed_at: 2026-11-17T03:24:01+05:30
+      why: nothing it states names a Review page part FTR-038 changed
+      prepared: 20261117T100435Z-text-check
+    - target: item:DEF-076
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:44:57.467710645Z
+      rev: a31f84144a77203bd343f2da39a5f114f27a4440
+      text_changed_at: 2026-11-17T19:31:13+05:30
+      why: DEF-076 plans ManualCheck in ReviewPage.tsx (:755), notDueLine and the tests route, built before FTR-038 by X4. FTR-038 added reviewgroups.rs (summary, slice, evidence, POST /review/decide as the person-only Verdict::GroupDecision), three group reads with warm-up, rebuilt ReviewPage.tsx as a shell over pages/review/* components (GroupView, ReviewRow, the Evidence files), removed BatchBar, and made nothing arrive selected; the earlier routes, prepared confirm and reject and the verdict rules are unchanged; FTR-038 moved ManualCheck's body into ManualEvidence and kept the not-due rule (reviewgroups does not count a manual check not yet due), so the plan records its moment.
+      prepared: 20261124T044457Z-text-check
+      edits:
+      - 8151d66898483e33410a252eead4a35adc773ea6
+    - target: item:DEF-080
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:45:46.818499617Z
+      rev: c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159
+      text_changed_at: 2026-11-17T19:28:39+05:30
+      why: DEF-080 plans the grant-unverifiable line on the delegations panel (ReviewPage.tsx, later DecisionsHere.tsx per its T5 note) and a write.rs change. FTR-038 added reviewgroups.rs (summary, slice, evidence, POST /review/decide as the person-only Verdict::GroupDecision), three group reads with warm-up, rebuilt ReviewPage.tsx as a shell over pages/review/* components (GroupView, ReviewRow, the Evidence files), removed BatchBar, and made nothing arrive selected; the earlier routes, prepared confirm and reject and the verdict rules are unchanged; DecisionsHere.tsx is where FTR-038 put the panel and write.rs only gained apply_verdict_ops.
+      prepared: 20261124T044546Z-text-check
+      edits:
+      - 952802daea05ae7b89edf3f012598f7d5f970000
+    - target: item:DEF-081
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:46:32.140908211Z
+      rev: c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159
+      text_changed_at: 2026-11-17T19:27:07+05:30
+      why: DEF-081 lists ReviewPage as rebuilt by FTR-038, which removes its check-whole-board exempt entry; db171d7 removed exactly that entry and the page reads /index through the cache. FTR-038 added reviewgroups.rs (summary, slice, evidence, POST /review/decide as the person-only Verdict::GroupDecision), three group reads with warm-up, rebuilt ReviewPage.tsx as a shell over pages/review/* components (GroupView, ReviewRow, the Evidence files), removed BatchBar, and made nothing arrive selected; the earlier routes, prepared confirm and reject and the verdict rules are unchanged.
+      prepared: 20261124T044632Z-text-check
+      edits:
+      - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+    - target: item:DEF-082
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:46:41.810771306Z
+      rev: db7c9ad845b08052c1587d1c24e5067ece018077
+      text_changed_at: 2026-11-17T05:07:54+05:30
+      why: DEF-082 says ReviewPage.tsx is not edited and Review headings come through FTR-038 and FTR-057 rows built on FTR-046's AccordionRow; FTR-038's rows are AccordionRow rows, and its CSS uses the tokens DEF-082 defines.
+      prepared: 20261124T044641Z-text-check
+    - target: item:DEF-089
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:47:01.707771945Z
+      rev: a31f84144a77203bd343f2da39a5f114f27a4440
+      text_changed_at: 2026-11-17T19:28:30+05:30
+      why: DEF-089 plans the Check label in PreparedPanel, the batch summary in GroupView.tsx's GroupPanel sticky head and a check-review-check-id script, ordered after the page order up to FTR-038; c1cd1b4 built that batch line in GroupView.tsx as the plan says.
+      prepared: 20261124T044701Z-text-check
+      edits:
+      - cdcd7cbd5828e442172e3faf68a51d0efb0b4d9f
+      - dcaf8dc61c191e826058e5b80ca4edade4c97917
+    - target: item:DEF-090
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T10:06:05.270328833Z
+      rev: c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159
+      text_changed_at: 2026-11-17T04:00:43+05:30
+      why: "its fix (one outcome map, PreparedPanel busy guard) is kept: guardInFlight and Outcome stay in ReviewPage as it expects"
+      prepared: 20261117T100605Z-text-check
+    - target: item:DEF-106
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:48:49.77421461Z
+      rev: a31f84144a77203bd343f2da39a5f114f27a4440
+      text_changed_at: 2026-11-17T19:31:23+05:30
+      why: DEF-106 plans reviewTabs/groupTabs, useQuery reads and ReviewRow in reviewGroups.ts and pages/review/*; FTR-038 added reviewgroups.rs (summary, slice, evidence, POST /review/decide as the person-only Verdict::GroupDecision), three group reads with warm-up, rebuilt ReviewPage.tsx as a shell over pages/review/* components (GroupView, ReviewRow, the Evidence files), removed BatchBar, and made nothing arrive selected; the earlier routes, prepared confirm and reject and the verdict rules are unchanged. a31f841 changed selection helpers in reviewGroups.ts and ReviewRow's columns, not tabs or reads.
+      prepared: 20261124T044849Z-text-check
+    - target: item:DEF-111
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:49:13.058759705Z
+      rev: a31f84144a77203bd343f2da39a5f114f27a4440
+      text_changed_at: 2026-11-17T19:55:26+05:30
+      why: DEF-111 plans a tests-only pill, selectTestsOnly in reviewGroups.ts and a Select tests only button in GroupView.tsx beside Select all; FTR-038 added reviewgroups.rs (summary, slice, evidence, POST /review/decide as the person-only Verdict::GroupDecision), three group reads with warm-up, rebuilt ReviewPage.tsx as a shell over pages/review/* components (GroupView, ReviewRow, the Evidence files), removed BatchBar, and made nothing arrive selected; the earlier routes, prepared confirm and reject and the verdict rules are unchanged. Select all and selectBatch replace the selection as DEF-111's selection rule expects.
+      prepared: 20261124T044913Z-text-check
+    - target: item:DEF-112
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:51:03.33065501Z
+      rev: a31f84144a77203bd343f2da39a5f114f27a4440
+      text_changed_at: 2026-11-17T22:46:55+05:30
+      why: DEF-112 plans rowWhat in ReviewRow.tsx and its check in check-review-groups.mjs; ReviewRow keeps drawing pills and its meta as served, and FTR-038's a31f841 changed only column layout there.
+      prepared: 20261124T045103Z-text-check
+    - target: item:DEF-113
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:51:57.010069895Z
+      rev: a31f84144a77203bd343f2da39a5f114f27a4440
+      text_changed_at: 2026-11-17T22:46:57+05:30
+      why: DEF-113 plans the Manual checks group's reason line in GroupView.tsx and its own Shipped-without-a-judgement section with Select all (N); db7c9ad changed only which rows a group action takes and arrow placement, not that plan.
+      prepared: 20261124T045157Z-text-check
+    - target: item:FEAT-159
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:34:18.205291073Z
+      rev: 7ec343570ce9b7ec7b394ddc0cae639084eaa969
+      text_changed_at: 2026-10-04T23:08:40+05:30
+      why: Its Problem paragraph says a person approves with kanbanr approve or the Review page's button and that Claude records no verdict; the grouped Review page still has those buttons as group actions and FTR-038 R-4 still refuses Claude any group decision
+      prepared: 20261117T133418Z-text-check
+    - target: item:FEAT-185
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:52:10.270090934Z
+      rev: c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159
+      text_changed_at: 2026-11-17T19:29:16+05:30
+      why: FEAT-185 line 75 already says the release choice buttons live in pages/review/EntryEvidence.tsx as built, after the page split; its dispatch route and types.ts plans match 993a2a8 and bb3a924.
+      prepared: 20261124T045210Z-text-check
+      edits:
+      - af0cfc7644b9b96f6084f4a34da176234ce7785e
+    - target: item:FTR-006
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:52:23.489522844Z
+      rev: a31f84144a77203bd343f2da39a5f114f27a4440
+      text_changed_at: 2026-11-17T19:31:07+05:30
+      why: FTR-006 plans the system-baseline group body in review/GroupView.tsx and reviewGroups.ts as FTR-038 T6 split them, a WRITE_ROUTES row in person.rs and Verdict::ALL counted relatively; FTR-038 added reviewgroups.rs (summary, slice, evidence, POST /review/decide as the person-only Verdict::GroupDecision), three group reads with warm-up, rebuilt ReviewPage.tsx as a shell over pages/review/* components (GroupView, ReviewRow, the Evidence files), removed BatchBar, and made nothing arrive selected; the earlier routes, prepared confirm and reject and the verdict rules are unchanged. 0ca501c added the decide row to person.rs and ALL grew by one.
+      prepared: 20261124T045223Z-text-check
+      edits:
+      - 9de0b0e2781821806718d729491b3b4778adfb61
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:52:43.422860801Z
+      rev: c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: FTR-033 plans Verdict::AcceptBaseline after FTR-038's GroupDecision in ALL, asserted through ALL.len(), and says GroupDecision keeps refusing Claude and expands only into person-only-allowed verdicts; FTR-038 added reviewgroups.rs (summary, slice, evidence, POST /review/decide as the person-only Verdict::GroupDecision), three group reads with warm-up, rebuilt ReviewPage.tsx as a shell over pages/review/* components (GroupView, ReviewRow, the Evidence files), removed BatchBar, and made nothing arrive selected; the earlier routes, prepared confirm and reject and the verdict rules are unchanged matches that (reviewgroups::ops judges each expanded op).
+      prepared: 20261124T045243Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-035
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:52:57.569755322Z
+      rev: c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159
+      text_changed_at: 2026-11-17T19:31:26+05:30
+      why: FTR-035 plans the --pass option on approve, ratify and signoff and the conversation-mode option in ReviewPage.tsx's decisions panel; FTR-038 added reviewgroups.rs (summary, slice, evidence, POST /review/decide as the person-only Verdict::GroupDecision), three group reads with warm-up, rebuilt ReviewPage.tsx as a shell over pages/review/* components (GroupView, ReviewRow, the Evidence files), removed BatchBar, and made nothing arrive selected; the earlier routes, prepared confirm and reject and the verdict rules are unchanged. FTR-038 did not change those commands or the mode guard, and the panel moved to DecisionsHere.
+      prepared: 20261124T045257Z-text-check
+      edits:
+      - 75a076d4891c2e8f87dd28f6e373dea46d74cbfc
+    - target: item:FTR-037
+      outcome: corrected
+      correction: FTR-038
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T06:33:14.273451943Z
+      rev: a31f84144a77203bd343f2da39a5f114f27a4440
+      text_changed_at: 2026-11-24T12:03:07+05:30
+      prepared: 20261124T063314Z-text-check
+      edits:
+      - 60483c65081590f64b0960c754bf4a3063e00466
+      - ee54443f038b7e9f500149ce77faede90f810927
+    - target: item:FTR-039
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:53:43.922853268Z
+      rev: bb3a9241ea13dbc9b966b3a169eaca3dbd9fdd65
+      text_changed_at: 2026-11-17T19:29:44+05:30
+      why: FTR-039 plans review.rs ReviewEntry.tests_only, the judgement rule and openapi/types; FTR-038 added release, sprint and changed_at to ReviewEntry beside it and left tests_only alone.
+      prepared: 20261124T045343Z-text-check
+      edits:
+      - 21172a87bc63e19505ef32a88ae7c3206536c262
+    - target: item:FTR-041
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:54:55.779386955Z
+      rev: db7c9ad845b08052c1587d1c24e5067ece018077
+      text_changed_at: 2026-11-17T19:31:29+05:30
+      why: FTR-041 plans the Releases routes and page and the check-whole-board entry for ReleasesPage; FTR-038 added reviewgroups.rs (summary, slice, evidence, POST /review/decide as the person-only Verdict::GroupDecision), three group reads with warm-up, rebuilt ReviewPage.tsx as a shell over pages/review/* components (GroupView, ReviewRow, the Evidence files), removed BatchBar, and made nothing arrive selected; the earlier routes, prepared confirm and reject and the verdict rules are unchanged. db171d7 removed only ReviewPage's exempt entry, and ReleaseBody.tsx got a select-all fix that its table plan does not contradict.
+      prepared: 20261124T045455Z-text-check
+      edits:
+      - a85739a621bc4414cce4d5002cad0a76c84d265f
+    - target: item:FTR-043
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:55:21.492692253Z
+      rev: db7c9ad845b08052c1587d1c24e5067ece018077
+      text_changed_at: 2026-11-17T09:35:01+05:30
+      why: FTR-043 plans the Plan page and its own check-whole-board entries for pages it deletes; FTR-038 added reviewgroups.rs (summary, slice, evidence, POST /review/decide as the person-only Verdict::GroupDecision), three group reads with warm-up, rebuilt ReviewPage.tsx as a shell over pages/review/* components (GroupView, ReviewRow, the Evidence files), removed BatchBar, and made nothing arrive selected; the earlier routes, prepared confirm and reject and the verdict rules are unchanged. FTR-038 removed only the Review entry.
+      prepared: 20261124T045521Z-text-check
+    - target: item:FTR-045
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T06:40:54.84041706Z
+      rev: bb3a9241ea13dbc9b966b3a169eaca3dbd9fdd65
+      text_changed_at: 2026-11-24T12:07:02+05:30
+      why: Re-read after the 24 Nov correction 249a7a152, which rewrote only the several-boards paragraph (no code repository on a list of boards, DEF-109 warm-up); the warm_routes and reads_code_repo plan FTR-038 extended is unchanged and holds
+      prepared: 20261124T064054Z-text-check
+      edits:
+      - cc7da6ba2eb6c9169919261a7d65f4470f9e57c5
+      - 249a7a1525645577099304bb5d565bc32ec7cc4b
+    - target: item:FTR-046
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:55:54.860341103Z
+      rev: a31f84144a77203bd343f2da39a5f114f27a4440
+      text_changed_at: 2026-11-17T19:29:53+05:30
+      why: FTR-046 plans the kit and tokens (--border, --surface, --ok, AccordionRow, ui.css); FTR-038 used those tokens, gave AccordionRow a small layout tweak (a31f841) and added disclosure-arrow rules to ui.css, none of which changes what FTR-046 specifies.
+      prepared: 20261124T045554Z-text-check
+      edits:
+      - 25eda99138853088d85c978bfe6ffb92987f8431
+    - target: item:FTR-048
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:56:21.812424261Z
+      rev: db7c9ad845b08052c1587d1c24e5067ece018077
+      text_changed_at: 2026-11-17T19:31:15+05:30
+      why: FTR-048 plans attention.rs mapping each review group to a Decisions line by key and warm routes, naming reviewgroups.rs; FTR-038 added reviewgroups.rs (summary, slice, evidence, POST /review/decide as the person-only Verdict::GroupDecision), three group reads with warm-up, rebuilt ReviewPage.tsx as a shell over pages/review/* components (GroupView, ReviewRow, the Evidence files), removed BatchBar, and made nothing arrive selected; the earlier routes, prepared confirm and reject and the verdict rules are unchanged. FTR-048 was built on reviewgroups::summary as designed.
+      prepared: 20261124T045621Z-text-check
+      edits:
+      - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+    - target: item:FTR-049
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:56:40.664970801Z
+      rev: ec8dc397f075605d7e15ce9a2fa294c61e7b488a
+      text_changed_at: 2026-11-17T19:31:16+05:30
+      why: FTR-049 plans PlanningAction, ReleaseBody selection and origin.rs/write.rs verdicts after FTR-038's X14 order; FTR-038 added reviewgroups.rs (summary, slice, evidence, POST /review/decide as the person-only Verdict::GroupDecision), three group reads with warm-up, rebuilt ReviewPage.tsx as a shell over pages/review/* components (GroupView, ReviewRow, the Evidence files), removed BatchBar, and made nothing arrive selected; the earlier routes, prepared confirm and reject and the verdict rules are unchanged. ReleaseBody.tsx got only a select-all fix from FTR-038 and ALL grew by one as FTR-049 expects.
+      prepared: 20261124T045640Z-text-check
+      edits:
+      - 0b653f6aa2bb73d7910d7eb18db1b519971904de
+    - target: item:FTR-055
+      outcome: corrected
+      correction: FTR-038
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T06:33:21.629160019Z
+      rev: a31f84144a77203bd343f2da39a5f114f27a4440
+      text_changed_at: 2026-11-24T12:02:46+05:30
+      prepared: 20261124T063321Z-text-check
+      edits:
+      - a8aea4d119b84f01cb29942adb765a8d9a3bd5d9
+      - 150d684717134c5b85812aab10dd52f0c8c1418c
+    - target: item:FTR-056
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:56:52.912415798Z
+      rev: a31f84144a77203bd343f2da39a5f114f27a4440
+      text_changed_at: 2026-11-17T19:31:25+05:30
+      why: FTR-056 plans the recode group rendered by FTR-038's review/GroupView.tsx for key recode, reviewGroups.ts labels and origin.rs verdicts; FTR-038 added reviewgroups.rs (summary, slice, evidence, POST /review/decide as the person-only Verdict::GroupDecision), three group reads with warm-up, rebuilt ReviewPage.tsx as a shell over pages/review/* components (GroupView, ReviewRow, the Evidence files), removed BatchBar, and made nothing arrive selected; the earlier routes, prepared confirm and reject and the verdict rules are unchanged. That is the extension point FTR-038 built.
+      prepared: 20261124T045652Z-text-check
+      edits:
+      - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+    - target: item:FTR-057
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T06:40:58.803066259Z
+      rev: a31f84144a77203bd343f2da39a5f114f27a4440
+      text_changed_at: 2026-11-24T12:04:18+05:30
+      why: Re-read after the 24 Nov correction 59c2c9284, which replaced only the 'Other items' line with the three sections DEF-113 draws; ManualGroup rendered by GroupView for key manual and the heading action over FTR-038's selection are unchanged and hold
+      prepared: 20261124T064058Z-text-check
+      edits:
+      - 59c2c928435a6cb1ded373999754a33dcac8e81f
+    - target: item:FTR-063
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:36:33.190422567Z
+      rev: 0ca501c956fec6408ea0b5d843c80fbfedd59ef0
+      text_changed_at: 2026-11-17T07:04:13+05:30
+      why: Its need for a two-press step on one page for FTR-038 T8 (press a group's ask-first button, then its confirmation) and its T7 checkbox press for Select all both match the merged person.rs and FTR-038's runbook step
+      prepared: 20261117T133633Z-text-check
+    - target: item:MNT-011
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:57:45.748431507Z
+      rev: 7ec343570ce9b7ec7b394ddc0cae639084eaa969
+      text_changed_at: 2026-11-17T19:29:45+05:30
+      why: MNT-011's text names only the manual group key and the judgement pass over open manual tests; FTR-038's reviewgroups manual group lists them as before, and the pass is not changed.
+      prepared: 20261124T045745Z-text-check
+      edits:
+      - b332fef3f1bb7dcec87d4551a14ac9ef67411bf2
+    branch_heads:
+      feat/FTR-038-the-review-page-groups-waiting-decisions: a31f84144a77203bd343f2da39a5f114f27a4440
+      fix/FTR-038-write-routes-review-decide: 0ca501c956fec6408ea0b5d843c80fbfedd59ef0
   affects_docs:
   - design/data-flow.md
   - design/overview.md
@@ -598,4 +1070,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T15:14:07.757743325Z
-updated_at: 2026-11-22T07:40:25.925561259Z
+updated_at: 2026-11-24T19:57:36.984135427Z

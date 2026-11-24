@@ -383,6 +383,170 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-002
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-24T19:57:50.347276987Z
+    rev: d88d93ad8d08ff49
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: bb4f769ac4bd819c
+      "requirements/R-1/tests/forecast::tests::the_critical_path_and_widest_parallelism_of_a_fixture_graph": 6c65ba8b316f9001
+      "requirements/R-1/tests/forecast::tests::unestimated_tasks_and_untasked_items_are_named_not_invented": 6280caa1c43f0ecb
+      requirements/R-2: a39ecd94dca496d0
+      "requirements/R-2/tests/forecast::tests::build_slots_bound_the_lanes_that_help": 00e4ead6848c28cc
+      "requirements/R-2/tests/forecast::tests::the_forecast_for_one_four_and_eight_lanes": 65fda06fce612636
+      requirements/R-3: ec2002cc5711abef
+      "requirements/R-3/tests/local_mode::task_state_records_tokens_and_build_time_on_completion": d73871d3c5130e69
+      "requirements/R-3/tests/store::tests::a_task_state_change_is_logged_with_its_reported_cost": 2a1b98a394932c41
+      requirements/R-4: 99dbe7258d7dd0b0
+      "requirements/R-4/tests/tasklog::tests::a_task_of_another_project_with_the_same_local_id_is_never_paired": d9b89ec90ece3e7c
+      "requirements/R-4/tests/tasklog::tests::actuals_are_derived_from_recorded_task_events": 475d701228c58407
+      "requirements/R-4/tests/tasklog::tests::estimates_are_compared_with_actuals_per_kind_of_task": 0ba0e6b9d8471f69
+      requirements/R-5: 410e60e0c8f193a7
+      "requirements/R-5/tests/local_mode::plan_shows_running_ready_blocked_the_critical_path_and_the_forecast": 4ee2f0ee1e18c429
+      requirements/R-6: ae2a2afdc18203c2
+      "requirements/R-6/tests/manual: the Plan page's Flow panel reads as what can run now, what holds the rest, and how long the work takes with more agents": 5b5d9de74f015c81
+      "requirements/R-6/tests/view_daemon::the_plan_flow_route_answers_the_forecast": f6d66195f6acdfcb
+      "requirements/R-6/tests/web::check_plan_flow_folds_long_id_lists": fd858aae665c77e4
+      "requirements/R-6/tests/web::check_plan_flow_renders_task_text_markdown": f027212d88f4e910
+      "requirements/R-6/tests/web::check_plan_flow_shows_running_ready_blocked_and_the_forecast": ddb2ec9487e2919c
+      requirements/R-7: 1bd0092a153d2361
+      "requirements/R-7/tests/forecast::tests::a_forecast_is_in_hours_and_names_only_dates_a_person_set": 9aece81645e64fa8
+      "requirements/R-7/tests/web::check_plan_flow_quotes_no_calendar_days": 7c6fce7d44399fa9
+      requirements/R-8: c767d9c8053877da
+      "requirements/R-8/tests/sprints::tests::a_sprint_can_state_lanes_and_build_slots_and_day_capacity_still_works": 189cae28701998cd
+      requirements/R-9: 909cbc9dddca03af
+      "requirements/R-9/tests/forecast::tests::the_plan_stays_within_budget_on_3000_tasks": 57e7bc2a4f808856
+      statement: d7f9d40314f9a40e
+      zachman/how: c4294e860ab0b0a0
+      zachman/what: ca3870492f29fa4f
+      zachman/when: 35c76d7bf92cd125
+      zachman/where: 75aa768aebdc086c
+      zachman/who: da8489f41c21827e
+      zachman/why: 04738ae120799394
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/components/plan-forecast.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:04:38.354554087Z
+      rev: 14fbc0d7c2cfd08ff0e3e9efc6d69633b4bf76b1
+      text_changed_at: 2026-11-17T14:54:07+05:30
+      why: Line 38 says the Flow panel (FlowPanel.tsx with planFlow.ts) is read through useQuery with tags items, sprints, releases and tasklog; 14fbc0d only changes how FlowPanel draws task text and long id notes (taskTextParts, a folded details list) and leaves the read, tags and the unestimated weighting (line 44) as documented.
+      prepared: 20261124T040438Z-text-check
+    - target: doc:design/data-flow.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:05:43.854462051Z
+      rev: f6621d31253e6e3338296e1b702f49575d61de8d
+      text_changed_at: 2026-11-17T19:22:48+05:30
+      why: Section 'How the plan is read (FTR-061)' (line 753) describes kanbanr plan and GET /projects/{p}/plan/flow as built in f6621d3/507bf91; the other 'plan' hits (lines 137-142, 439, 733-740) are release/sprint plans unrelated to the new command.
+      prepared: 20261124T040543Z-text-check
+      edits:
+      - 28feb974a17879c16bba05ce4335bc080ca1a8fd
+      - 81ce0e427a4668ae959d26b689298c4148cfe350
+      - 344fa138861768d137cecd9236feb5378a405dc6
+      - cbe762dce8cb3f3f6f50aeb3b0ffe5c3e729edf5
+      - fd5e22ddb5bc83243af59eeb17e2a25f782339ca
+      - f10a9ae9bc26cc9950a9469a07e4d663f410bf4c
+      - d4c84fcb3cc42c0111df6eb6d13587444fce10b3
+      - 152fdfaf542228a053ae56f9dd010d439443a13c
+      - 54f6dcf578af0810c389a9db207dc18da27c1201
+      - 3fde543b6acc3a4c9d0c5707d978b1457300428c
+      - e167c637a947846ee2cb420dc7d7fc3fe44d9080
+      - b496945fb45efa25a6c9d4bf87a2de5b07a17152
+      - 297f6df496ecd6ab75e50c42b11979bd18939a80
+      - feb2834372e70efc83122ec32544abb23c5fec9e
+      - a0163d072269950982870aadc737c1af3aa53879
+      - b37c06543f51d278217b4470655e2f3c0e8faceb
+      - 8668bacc73567ec0be01b936632a5ad0066429e4
+      - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+      - 5fdae2825327dd6ee27c092fb944919b4c52060e
+      - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:25:48.052905226Z
+      rev: 1ed6270d7c35ee1dc39af3d71c27d3942b8a0ce1
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: names a file FTR-061 changed (store.rs, sprints.rs, dispatch.rs, batch.rs, main.rs, PlanPage.tsx, the watcher) but states nothing about the plan, the task log or sprint lanes that the merged code contradicts
+      prepared: 20261117T092548Z-text-check
+    - target: item:DEF-081
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:06:29.778059164Z
+      rev: 893f230548120d7336f828491804b1f7d0254d07
+      text_changed_at: 2026-11-17T19:27:07+05:30
+      why: DEF-081 lists dispatch.rs, openapi.rs, store.rs, watcher.rs, api.ts, types.ts, web/package.json and ci.yml as files it adds routes, tags and a check to; FTR-061 appends its own plan/flow route, openapi entry, tasklog tag and check:plan-flow step in those files without altering what DEF-081 specifies.
+      prepared: 20261124T040629Z-text-check
+      edits:
+      - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+    - target: item:FEAT-119
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:26:20.855019781Z
+      rev: f6621d31253e6e3338296e1b702f49575d61de8d
+      text_changed_at: 2026-09-30T00:49:17+05:30
+      why: FEAT-119's sprints keep day capacity, burndown and carry-over; FTR-061 adds lanes and build_slots beside capacity (sprint show prints both), as merged
+      prepared: 20261117T092620Z-text-check
+    - target: item:FTR-043
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:26:29.093946939Z
+      rev: 1ed6270d7c35ee1dc39af3d71c27d3942b8a0ce1
+      text_changed_at: 2026-11-17T09:35:01+05:30
+      why: FTR-043's Plan page keeps its tabs and timeline; FTR-061 adds FlowPanel at the top of the Current tab, as merged in PlanPage.tsx
+      prepared: 20261117T092629Z-text-check
+    - target: item:FTR-046
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:06:40.561318121Z
+      rev: 1ed6270d7c35ee1dc39af3d71c27d3942b8a0ce1
+      text_changed_at: 2026-11-17T19:29:53+05:30
+      why: FTR-046 names ci.yml and web/package.json for the kit's check step and script; FTR-061 (1ed6270) adds a check-plan-flow step and script beside them, leaving FTR-046's own entries and its shared-component design as written.
+      prepared: 20261124T040640Z-text-check
+      edits:
+      - 25eda99138853088d85c978bfe6ffb92987f8431
+    - target: item:FTR-060
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:26:37.572601761Z
+      rev: 1ed6270d7c35ee1dc39af3d71c27d3942b8a0ce1
+      text_changed_at: 2026-11-17T04:33:53+05:30
+      why: FTR-060's graph is what forecast::plan reads; nothing FTR-060 states changed
+      prepared: 20261117T092637Z-text-check
+    - target: item:FTR-062
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:26:45.857867853Z
+      rev: 1ed6270d7c35ee1dc39af3d71c27d3942b8a0ce1
+      text_changed_at: 2026-11-17T04:51:21+05:30
+      why: FTR-062's task_totals returns tasklog::BuildTotals, which FTR-061's task state CLI sends as build; as merged
+      prepared: 20261117T092645Z-text-check
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:26:12.61563648Z
+      rev: 1ed6270d7c35ee1dc39af3d71c27d3942b8a0ce1
+      text_changed_at: 2026-11-17T00:45:38+05:30
+      why: names a file FTR-061 changed (store.rs, sprints.rs, dispatch.rs, batch.rs, main.rs, PlanPage.tsx, the watcher) but states nothing about the plan, the task log or sprint lanes that the merged code contradicts
+      prepared: 20261117T092612Z-text-check
+    branch_heads:
+      feat/FTR-061-plan-agentic-work-by-its-critical-path-a: 14fbc0d7c2cfd08ff0e3e9efc6d69633b4bf76b1
+      fix/FTR-061-watcher-tags-the-task-log: 893f230548120d7336f828491804b1f7d0254d07
   affects_docs:
   - design/data-model.md
   - design/data-flow.md
@@ -392,4 +556,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:15:22.298515794Z
-updated_at: 2026-11-22T07:30:04.826633353Z
+updated_at: 2026-11-24T19:57:50.34838234Z

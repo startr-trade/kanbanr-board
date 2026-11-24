@@ -138,6 +138,135 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-24T19:57:16.303828948Z
+    rev: f9dee1099a292cec
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: bd1910d7e0c0192d
+      "requirements/R-1/tests/releaseprep::tests::a_body_with_its_own_heading_leaves_one_heading": 37a52bf20e14f2e3
+      "requirements/R-1/tests/releaseprep::tests::a_body_without_a_heading_is_filled_as_before": a66e2ac7d1a4f9af
+      requirements/R-2: b23b43c4ce34f43c
+      "requirements/R-2/tests/local_mode::release_notes_changelog_says_it_removed_duplicate_sections": 846ed226d8ad200b
+      "requirements/R-2/tests/releaseprep::tests::one_write_removes_later_copies_of_the_section": 3b8be5ab8a5e5409
+      "requirements/R-2/tests/releases::tests::a_changelog_write_repairs_a_tripled_section_and_says_so": f7a720b864f092d2
+      statement: 44373082a8cdfec7
+      zachman/how: 9a8fc5276dc5c3bf
+      zachman/what: 4eeceb1b71b935b5
+      zachman/when: c3bb87dabe44f368
+      zachman/where: 4865619793eeb7c5
+      zachman/who: 35ca97ec9540fc2e
+      zachman/why: aa842202bbf421eb
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:48:19.107824685Z
+      rev: 3c51764e1b36bcc02fc03839d7fa6d2ca51dc15c
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: names a file DEF-088 changed (releaseprep.rs, releases.rs, main.rs or local_mode.rs) but states nothing about the changelog section write's heading handling or copy removal; compared with the merged fill_section_counted/drop_later_copies
+      prepared: 20261117T084819Z-text-check
+    - target: item:DEF-034
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:48:26.208947674Z
+      rev: 3c51764e1b36bcc02fc03839d7fa6d2ca51dc15c
+      text_changed_at: 2026-11-17T01:03:50+05:30
+      why: names a file DEF-088 changed (releaseprep.rs, releases.rs, main.rs or local_mode.rs) but states nothing about the changelog section write's heading handling or copy removal; compared with the merged fill_section_counted/drop_later_copies
+      prepared: 20261117T084826Z-text-check
+    - target: item:DEF-044
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:49:20.101172Z
+      rev: cd33eb2dfe9f672c0b263569e4430c3d067e9d9f
+      text_changed_at: 2026-11-13T13:59:54+05:30
+      why: DEF-044 describes fill_section(text, number, body) -> Result<String, String> and the --changelog notes write; DEF-088 keeps that signature (now over fill_section_counted) and the write's behaviour, adding heading stripping and copy removal DEF-044 does not contradict
+      prepared: 20261117T084920Z-text-check
+    - target: item:DEF-071
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:47:03.100686796Z
+      rev: 3c51764e1b36bcc02fc03839d7fa6d2ca51dc15c
+      text_changed_at: 2026-11-17T19:31:08+05:30
+      why: DEF-071 plans work_out, promote_with's Branch step, undo_stage and the promote output line adopting a branch in releases.rs and main.rs. DEF-088 added a changelog_copies_removed count to the saved-notes result, a fill_section_counted that drops later copies of the version's section, and a CLI line printing the count; no existing function or flag was renamed or changed in signature. Those parts are untouched, so the plan holds.
+      prepared: 20261124T034703Z-text-check
+      edits:
+      - da9644c71e95c55ca69344715db18d1ecfaf4327
+    - target: item:DEF-077
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:48:39.232018364Z
+      rev: 3c51764e1b36bcc02fc03839d7fa6d2ca51dc15c
+      text_changed_at: 2026-11-17T03:31:25+05:30
+      why: names a file DEF-088 changed (releaseprep.rs, releases.rs, main.rs or local_mode.rs) but states nothing about the changelog section write's heading handling or copy removal; compared with the merged fill_section_counted/drop_later_copies
+      prepared: 20261117T084839Z-text-check
+    - target: item:DEF-078
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:47:07.715870308Z
+      rev: cd33eb2dfe9f672c0b263569e4430c3d067e9d9f
+      text_changed_at: 2026-11-17T19:27:46+05:30
+      why: DEF-078's plan names releases::notes, set_release_notes, redraft_notes, releaseprep relative_link and redate_notes and a move message in main.rs. DEF-088 added a changelog_copies_removed count to the saved-notes result, a fill_section_counted that drops later copies of the version's section, and a CLI line printing the count; no existing function or flag was renamed or changed in signature. Its R-2 test calls set_release_notes with the same arguments as before.
+      prepared: 20261124T034707Z-text-check
+      edits:
+      - 70dbde7b36031bcaf532835eaa3d6fb4cfb43622
+    - target: item:FTR-016
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:48:52.481897328Z
+      rev: 3c51764e1b36bcc02fc03839d7fa6d2ca51dc15c
+      text_changed_at: 2026-11-17T12:37:32+05:30
+      why: names a file DEF-088 changed (releaseprep.rs, releases.rs, main.rs or local_mode.rs) but states nothing about the changelog section write's heading handling or copy removal; compared with the merged fill_section_counted/drop_later_copies
+      prepared: 20261117T084852Z-text-check
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:47:14.680619176Z
+      rev: 3c51764e1b36bcc02fc03839d7fa6d2ca51dc15c
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: FTR-033 names releases.rs only for judging stage gates in plan_promotion and main.rs for kanbanr profile and baseline commands. DEF-088 added a changelog_copies_removed count to the saved-notes result, a fill_section_counted that drops later copies of the version's section, and a CLI line printing the count; no existing function or flag was renamed or changed in signature. It touches neither.
+      prepared: 20261124T034714Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-041
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:47:17.153995528Z
+      rev: 686cf50db5321946ff902fe5e90323785bef676b
+      text_changed_at: 2026-11-17T19:31:29+05:30
+      why: FTR-041 names releases.rs for Scope, scope_of, summary, slice, items_table and ReleaseItemRow, which DEF-088 did not touch. DEF-088 added a changelog_copies_removed count to the saved-notes result, a fill_section_counted that drops later copies of the version's section, and a CLI line printing the count; no existing function or flag was renamed or changed in signature.
+      prepared: 20261124T034717Z-text-check
+      edits:
+      - a85739a621bc4414cce4d5002cad0a76c84d265f
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:49:12.838158951Z
+      rev: cd33eb2dfe9f672c0b263569e4430c3d067e9d9f
+      text_changed_at: 2026-11-17T00:45:38+05:30
+      why: names a file DEF-088 changed (releaseprep.rs, releases.rs, main.rs or local_mode.rs) but states nothing about the changelog section write's heading handling or copy removal; compared with the merged fill_section_counted/drop_later_copies
+      prepared: 20261117T084912Z-text-check
+    branch_heads:
+      fix/DEF-088-release-notes-changelog-keeps-a-section: cd33eb2dfe9f672c0b263569e4430c3d067e9d9f
+    position: cd33eb2dfe9f672c0b263569e4430c3d067e9d9f
+    docs_read:
+      CHANGELOG.md: 4af11d2166ba87a0a4d57f05e7ef79f329caa301
+      docs/guide/reference/cli.md: 4cd4f7ab2340c2c77787faf1763b713aeddb6b25
+      skill/kanbanr/SKILL.md: e8a5df09b1811d98127dc0b81f703dde7bd9bf62
 defect:
   found_in: v0.7.0
   escaped: false
@@ -146,4 +275,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T12:06:49.117716136Z
-updated_at: 2026-11-22T07:30:04.766233113Z
+updated_at: 2026-11-24T19:57:16.30474712Z

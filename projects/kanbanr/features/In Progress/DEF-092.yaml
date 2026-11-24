@@ -156,6 +156,99 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-24T19:57:23.376327686Z
+    rev: 7d9c8a0469a895e5
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 14f4b75905c43815
+      "requirements/R-1/tests/claude::tests::a_change_confined_to_any_generated_block_is_a_block_only_change": ae0fc64e5e2afbf9
+      "requirements/R-1/tests/coderepo::tests::a_katalogr_block_refresh_is_read_from_the_index_and_the_tree": 3b0b6fbc945132c3
+      "requirements/R-1/tests/local_mode::a_katalogr_block_refresh_commits_on_main_and_an_author_edit_does_not": dfad2b76a01f85ed
+      requirements/R-2: 3e554f740eddf7af
+      "requirements/R-2/tests/claude::tests::a_block_only_change_leaves_the_authors_text_alone": 9231930aade23039
+      "requirements/R-2/tests/claude::tests::a_generated_block_is_read_by_its_whole_markers": 753a9661962d9af6
+      "requirements/R-2/tests/local_mode::a_katalogr_block_refresh_commits_on_main_and_an_author_edit_does_not": dfad2b76a01f85ed
+      requirements/R-3: ad46753aeb056742
+      "requirements/R-3/tests/claude::tests::a_change_confined_to_any_generated_block_is_a_block_only_change": ae0fc64e5e2afbf9
+      statement: 742f45c54f9e671d
+      zachman/how: 5f8183acc1fa3cae
+      zachman/what: b2f3fa2906e43c37
+      zachman/when: ae93022a019b596d
+      zachman/where: fafb2f5d67b6632d
+      zachman/who: dd64700778eaad6f
+      zachman/why: e7de95646ff39114
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: item:DEF-083
+      outcome: corrected
+      correction: DEF-092
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T06:35:38.171434823Z
+      rev: 697f167ebd43bcd49dd023edbd72b5e1a96c7747
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      prepared: 20261124T063538Z-text-check
+    - target: item:DEF-085
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:48:35.808958496Z
+      rev: 4c16cb84a7d46b8e6ff8fb1626a4cb15bd6b1d14
+      text_changed_at: 2026-11-17T02:51:19+05:30
+      why: DEF-085's 'What exists' quotes setup_hint and block_hint ('...generated block is let through too') as they stood when written; DEF-092 later widened block_hint to 'generated blocks' of any tool, but DEF-085's requirement (name each as let through, never the one exception) and its record of that moment hold.
+      prepared: 20261124T044835Z-text-check
+    - target: item:DEF-086
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:49:46.097055567Z
+      rev: 697f167ebd43bcd49dd023edbd72b5e1a96c7747
+      text_changed_at: 2026-11-17T04:26:02+05:30
+      why: DEF-086 adds a skill sentence and a test in skill.rs; DEF-092's only skill.rs edit capitalised 'On an item's branch...' in a different test's expected string, which does not touch DEF-086's sentence or test.
+      prepared: 20261124T044946Z-text-check
+    - target: item:DEF-097
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:50:14.774386818Z
+      rev: 6d2c09d7bef40066241c4dd6c8043eafa7c344f5
+      text_changed_at: 2026-11-17T04:26:05+05:30
+      why: DEF-097's gitignore_covers/check_ignored in claude.rs and coderepo.rs are not changed by DEF-092, which added block-scan code and a block-refresh test there.
+      prepared: 20261124T045014Z-text-check
+    - target: item:FTR-059
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:50:45.548611593Z
+      rev: 4c16cb84a7d46b8e6ff8fb1626a4cb15bd6b1d14
+      text_changed_at: 2026-11-17T03:20:47+05:30
+      why: FTR-059 line 123 already says a change confined to any tool's generated block in CLAUDE.md is accepted, citing DEF-092, and only adds a test to scm.rs.
+      prepared: 20261124T045045Z-text-check
+    - target: item:MNT-001
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:52:03.144839775Z
+      rev: 82cab20f1ae3f0ecbcaa804a607cd455ac8c62ea
+      text_changed_at: 2026-11-17T08:09:09+05:30
+      why: MNT-001 reconciles evidence against code; DEF-092's coderepo.rs change added a test and block-refresh reading, which does not affect the evidence reconciliation MNT-001 describes.
+      prepared: 20261124T045203Z-text-check
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:53:15.540570851Z
+      rev: 697f167ebd43bcd49dd023edbd72b5e1a96c7747
+      text_changed_at: 2026-11-17T00:45:38+05:30
+      why: MNT-002 lists files that named docs/src (skill.rs:391, claude.rs comments and fixture) as they were at its moment; DEF-092 edited other lines of those files and the list of where the old path appeared stays accurate.
+      prepared: 20261124T045315Z-text-check
+    branch_heads:
+      fix/DEF-092-a-refresh-of-katalogr-s-claude-md-block: 697f167ebd43bcd49dd023edbd72b5e1a96c7747
+    position: 697f167ebd43bcd49dd023edbd72b5e1a96c7747
   affects_docs:
   - design/data-flow.md
 defect:
@@ -166,4 +259,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:09:51.255695264Z
-updated_at: 2026-11-22T07:30:04.76797971Z
+updated_at: 2026-11-24T19:57:23.377246338Z

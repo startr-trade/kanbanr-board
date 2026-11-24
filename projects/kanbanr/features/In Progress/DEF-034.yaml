@@ -225,6 +225,356 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-24T19:57:08.715835302Z
+    rev: 83619baf14284c60
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: f468353517564d79
+      "requirements/R-1/tests/local_mode::release_list_prints_newest_first": f20abdbbb54fa729
+      "requirements/R-1/tests/releases::tests::releases_are_listed_newest_first_by_version": 729eaf7e21be5b80
+      requirements/R-2: 6da7460bd2cb0bcf
+      "requirements/R-2/tests/releases::tests::the_plan_button_names_the_release_and_the_stage": e3714e7f1d8c13ea
+      requirements/R-3: 13b20b9146d346f1
+      "requirements/R-3/tests/web::release_button_names_the_release_and_asks_first": c530139bf967cd66
+      requirements/R-4: 3f86c64e3ddeb95f
+      "requirements/R-4/tests/local_mode::release_undo_steps_a_mistaken_candidate_back_from_the_cli": f0bbf49b89ec2839
+      "requirements/R-4/tests/releases::tests::undo_refuses_a_tagged_pushed_or_main_moving_stage_and_a_foreign_commit": b8b31c63b90c9cf6
+      "requirements/R-4/tests/releases::tests::undo_steps_the_newest_stage_back_and_deletes_a_branch_only_kanbanr_wrote": af4ceb4f9df28f25
+      requirements/R-5: 4aa166159a9b928d
+      "requirements/R-5/tests/origin::tests::release_undo_is_a_verdict_refused_to_claude": 405e3cf7fc9889df
+      statement: 6c3b7e4b8f33a958
+      zachman/how: b20bbd5e647909ad
+      zachman/what: bdd6c485f76f55c8
+      zachman/when: dc344ff62d4b15c5
+      zachman/where: 5010b88a03816fa1
+      zachman/who: 66fa547b8fcddc3e
+      zachman/why: 36c882ccd51dc038
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/data-flow.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:46:56.416524194Z
+      rev: 7d5815780d923f9afb47e7484fe996f92a9dec21
+      text_changed_at: 2026-11-17T19:22:48+05:30
+      why: "Compared the doc's origin.rs claims (the one guard on who may take a verdict, verdict_of_route, Taker::of_origin) with 7d58157: it only adds release undo as a Verdict::Promote command and route, so the guard text holds. Side note: line 142 still shows the button as 'Promote to candidate again', now 'Promote <V> to candidate again' (d22abb58)."
+      prepared: 20261124T034656Z-text-check
+      edits:
+      - 28feb974a17879c16bba05ce4335bc080ca1a8fd
+      - 81ce0e427a4668ae959d26b689298c4148cfe350
+      - 344fa138861768d137cecd9236feb5378a405dc6
+      - cbe762dce8cb3f3f6f50aeb3b0ffe5c3e729edf5
+      - fd5e22ddb5bc83243af59eeb17e2a25f782339ca
+      - f10a9ae9bc26cc9950a9469a07e4d663f410bf4c
+      - d4c84fcb3cc42c0111df6eb6d13587444fce10b3
+      - 152fdfaf542228a053ae56f9dd010d439443a13c
+      - 54f6dcf578af0810c389a9db207dc18da27c1201
+      - 3fde543b6acc3a4c9d0c5707d978b1457300428c
+      - e167c637a947846ee2cb420dc7d7fc3fe44d9080
+      - b496945fb45efa25a6c9d4bf87a2de5b07a17152
+      - 297f6df496ecd6ab75e50c42b11979bd18939a80
+      - feb2834372e70efc83122ec32544abb23c5fec9e
+      - a0163d072269950982870aadc737c1af3aa53879
+      - b37c06543f51d278217b4470655e2f3c0e8faceb
+      - 8668bacc73567ec0be01b936632a5ad0066429e4
+      - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+      - 5fdae2825327dd6ee27c092fb944919b4c52060e
+      - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+    - target: doc:notes/design-review-2026-11-15-b.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:47:10.161132815Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-15T20:29:26+05:30
+      why: a dated review/plan note records its own moment (15-17 Nov 2026) and DEF-034 as then planned (release undo, newest-first order, ask-first buttons), which 7d58157/424b4b0/c5003ae/9faea20 built as written; the note's releases.rs and ci_local.py mentions (button_for rename, ask-first press path) match what was built.
+      prepared: 20261124T034710Z-text-check
+    - target: doc:notes/design-review-2026-11-15.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:47:19.612954913Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-15T20:29:37+05:30
+      why: a dated review/plan note records its own moment (15-17 Nov 2026) and DEF-034 as then planned (release undo, newest-first order, ask-first buttons), which 7d58157/424b4b0/c5003ae/9faea20 built as written; its findings 10 and 21-22 (button_for shared with DEF-049, release undo limits, label wording) match 7d58157/424b4b0/d22abb58.
+      prepared: 20261124T034719Z-text-check
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:47:26.897281915Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: "A dated build plan of 17 Nov 2026: it lists DEF-034's files (releases.rs, origin.rs, ci.yml, ReleasesPage.tsx) as the plan's touch points, and the commits changed exactly those; the plan is an accurate record of that moment."
+      prepared: 20261124T034726Z-text-check
+    - target: doc:notes/v080-design-decisions-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:47:34.977316081Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-16T23:39:06+05:30
+      why: "A dated decisions record of 16 Nov 2026: it names AskFirst.tsx as the shared ask-first component, and 9faea20 created web/src/components/AskFirst.tsx with {label, ask, onConfirm, disabled} as decided."
+      prepared: 20261124T034734Z-text-check
+    - target: item:DEF-031
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:07:53.220654304Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-08T11:43:32+05:30
+      why: Its steps list names the stage 'Promote to main' and says the page offers it; DEF-034 (d22abb58) now words the button 'Promote <V> to main' and adds release undo, but the spec is the 7 Nov record of a release sent back, its stage step and 'release promote <V> candidate --reason' (unchanged) still hold.
+      prepared: 20261124T050753Z-text-check
+    - target: item:DEF-049
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:07:59.429530674Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: It names releases.rs plan/settle, dispatch.rs gate-results and the tag panel on ReleasesPage; DEF-034 only added undo_stage, the undo route and AskFirst around the buttons, and its button wording 'Ship vX' is explicitly a placeholder, so the tagged/settle design is unaffected.
+      prepared: 20261124T050759Z-text-check
+    - target: item:DEF-057
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:08:05.966679018Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-16T19:55:11+05:30
+      why: "A plan of its moment (the 16 Nov spec, shipped in v0.7.0): it quotes the label 'Promote to candidate again', which DEF-034 (d22abb58) now words 'Promote <V> to candidate again' and wraps in AskFirst; the offer, its condition and the test name the_releases_page_offers_promote_to_candidate_again still hold, only the label gained the version."
+      prepared: 20261124T050805Z-text-check
+    - target: item:DEF-071
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:08:12.772644393Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-17T19:31:08+05:30
+      why: It names undo_stage and the test undo_steps_the_newest_stage_back_and_deletes_a_branch_only_kanbanr_wrote, which exist as DEF-034 built them (424b4b0), and its disabledWhy line and again button text on the page are carried through DEF-034's AskFirst (disabledWhy prop) and the release-why note on the integrated line.
+      prepared: 20261124T050812Z-text-check
+      edits:
+      - da9644c71e95c55ca69344715db18d1ecfaf4327
+    - target: item:DEF-077
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:08:19.263067768Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-17T03:31:25+05:30
+      why: The 16 Nov v0.6.1 record says the plan read ready for 'Promote to main' while the fix was unmerged; DEF-034 only reworded the button to 'Promote <V> to main' and added undo, and the implied-check text in releaseAction.ts and releases.rs work_out it describes is unchanged.
+      prepared: 20261124T050819Z-text-check
+    - target: item:DEF-078
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:08:25.622719899Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-17T19:27:46+05:30
+      why: It describes drafting patch release notes again on merge (Moved.notes_redrafted, release preparation); DEF-034 touched main.rs and releases.rs only for release undo, undo_stage and newest-first reporting, none of which is a notes-draft path it names.
+      prepared: 20261124T050825Z-text-check
+      edits:
+      - 70dbde7b36031bcaf532835eaa3d6fb4cfb43622
+    - target: item:DEF-088
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:08:32.505418594Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-17T06:00:10+05:30
+      why: It covers release notes --changelog keeping a section heading in main.rs and releases.rs; DEF-034 added the release undo command and undo_stage and newest_first there, leaving the notes/changelog code it names untouched.
+      prepared: 20261124T050832Z-text-check
+    - target: item:DEF-090
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:08:39.076080764Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-17T04:00:43+05:30
+      why: Its list of files for the new check (web/package.json check:review-outcome, a ci.yml web step, a ci_local.py PLAN entry) is a plan of its own; DEF-034 only added one more check:release-confirm script and step beside them, so nothing it says about its own entries is changed.
+      prepared: 20261124T050839Z-text-check
+    - target: item:DEF-095
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:08:45.668709386Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-17T04:58:33+05:30
+      why: It places a 'Prepared, not required' panel below the release's button on ReleasesPage and adds a check script wired into npm run check; DEF-034 changed how the button asks first (AskFirst) and added types and dispatch for undo, not the panel position or the wiring.
+      prepared: 20261124T050845Z-text-check
+    - target: item:FEAT-212
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:08:52.555176607Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-15T18:55:37+05:30
+      why: Its R-12 (one button naming the next step, a second 'again' button) still holds with DEF-034's AskFirst; the 21 Oct 'one click cuts' decision and the v0.3.0 manual test are records of that moment, and 'a move back needs --reason, main is never moved back' stands because release undo is a separate command that refuses a main-moving stage.
+      prepared: 20261124T050852Z-text-check
+    - target: item:FTR-006
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:08:58.956473856Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-17T19:31:07+05:30
+      why: It names origin.rs Verdict::ALL and the ManualTest arm by relative counts and orders its own merge after 'DEF-034 T6'; DEF-034 mapped release undo to the existing Verdict::Promote (no new variant), so the counts and the design hold.
+      prepared: 20261124T050858Z-text-check
+      edits:
+      - 9de0b0e2781821806718d729491b3b4778adfb61
+    - target: item:FTR-016
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:09:05.599085989Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-17T12:37:32+05:30
+      why: Its file lists name main.rs Serve, dispatch.rs, ci.yml 'one web step ... after The Review page lists manual checks', ci_local.py PLAN and package.json check:katalogr; DEF-034 only appended one separate step and script (check:release-confirm), leaving the named order and entries intact.
+      prepared: 20261124T050905Z-text-check
+    - target: item:FTR-022
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:09:12.12298135Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-08T11:29:24+05:30
+      why: Its plan has a Remove button on a planned release in ReleasesPage using 'the page's existing confirm pattern' and reads report_all; DEF-034 made report_all sort newest first at its end and routed direct presses through AskFirst, both compatible with the design.
+      prepared: 20261124T050912Z-text-check
+    - target: item:FTR-026
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:09:18.873872086Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-08T10:31:20+05:30
+      why: "A plan of its moment (the v0.6.0 Design): it quotes button text 'Confirm {stage}' and a Confirm dialog with a note; DEF-034 (d22abb58) now words non-last stages 'Confirm <stage> for <V>' and keeps the dialog for confirm stages, and --note/--reason is unchanged, so the design is accurate for v0.6.0 and its behaviour still holds."
+      prepared: 20261124T050918Z-text-check
+    - target: item:FTR-031
+      outcome: corrected
+      correction: DEF-034
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T06:38:54.681001893Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-24T12:08:50+05:30
+      prepared: 20261124T063854Z-text-check
+      edits:
+      - da10ecf2e174898f34163e40adb7adce88630f80
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:09:25.44335405Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: It names releases.rs, dispatch.rs, lib.rs and origin.rs for its own work and counts Verdict::ALL relatively ('17 at v0.7.0', '+1'); DEF-034 added no Verdict variant (release undo maps to Verdict::Promote) and only reworded release buttons and added undo, so its design stands.
+      prepared: 20261124T050925Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-034
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:09:32.099226319Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-16T02:02:52+05:30
+      why: The 'one click' it promises is the person's confirm of a prepared record, which DEF-034 left alone (a prepared promotion hides the direct button, preparedPromotion branch); its ReleasesPage and origin.rs line references are the record of the moment the design was written.
+      prepared: 20261124T050932Z-text-check
+    - target: item:FTR-035
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:09:38.686586484Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-17T19:31:26+05:30
+      why: "Its origin.rs/dispatch.rs/main.rs references are pinned to 981eec4 (v0.7.0) as the text says, and its guard design (verdict_refusal, Verdict::ALL iterated) is unaffected: DEF-034 added undo as Verdict::Promote with no new variant."
+      prepared: 20261124T050938Z-text-check
+      edits:
+      - 75a076d4891c2e8f87dd28f6e373dea46d74cbfc
+    - target: item:FTR-037
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T06:41:16.860244707Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-24T12:03:07+05:30
+      why: Re-read after the 24 Nov correction ee54443f0, which reworded only the R-5 row (batch selection); the lines naming DEF-034's release buttons and ask-first are unchanged and hold
+      prepared: 20261124T064116Z-text-check
+      edits:
+      - 60483c65081590f64b0960c754bf4a3063e00466
+      - ee54443f038b7e9f500149ce77faede90f810927
+    - target: item:FTR-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:09:51.424808602Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-17T19:27:21+05:30
+      why: It says DEF-034 T4 writes web/src/components/AskFirst.tsx with {label, ask, onConfirm, disabled} and that the group action reuses it; that is what 9faea20 built (plus optional disabledWhy, className, asking), and the 'asks first' pattern it cites is DEF-034 R-3.
+      prepared: 20261124T050951Z-text-check
+      edits:
+      - 6c1b159dff898aff408d62c1b96e847389969b31
+    - target: item:FTR-041
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:09:56.998746611Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-17T19:31:29+05:30
+      why: It builds on DEF-034 R-1 (newest first by version via newest_first/version_key), on StageChange.undoes (an undone stage reads not reached) and on the label 'Promote <V> to candidate'; all three match 424b4b0, c5003ae and d22abb58.
+      prepared: 20261124T050956Z-text-check
+      edits:
+      - a85739a621bc4414cce4d5002cad0a76c84d265f
+    - target: item:FTR-043
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:10:01.411357543Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-17T09:35:01+05:30
+      why: Its Past tab orders releases by version_key and depends on DEF-034 T1 (version_key), which c5003ae added as pub releases::version_key; the other DEF-034 names (ci.yml step, package.json script, types.ts, dispatch undo route) are not what it relies on.
+      prepared: 20261124T051001Z-text-check
+    - target: item:FTR-049
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:10:06.429780934Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-17T19:31:16+05:30
+      why: It says PlanningAction uses DEF-034 T4's AskFirst.tsx for its question and orders itself after DEF-034 T1 and T4; AskFirst exists as built (9faea20) with an asking prop for the Plan page's drop, and planning decline --reason is a different command from release undo --reason.
+      prepared: 20261124T051006Z-text-check
+      edits:
+      - 0b653f6aa2bb73d7910d7eb18db1b519971904de
+    - target: item:FTR-057
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T06:41:07.24084426Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-24T12:04:18+05:30
+      why: Re-read after the 24 Nov correction 59c2c9284, which replaced only the 'Other items' line with DEF-113's three sections; nothing in it names DEF-034's release labels, undo or order, and the rest holds as settled earlier today
+      prepared: 20261124T064107Z-text-check
+      edits:
+      - 59c2c928435a6cb1ded373999754a33dcac8e81f
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:10:19.101505141Z
+      rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+      text_changed_at: 2026-11-17T00:45:38+05:30
+      why: It plans the docs/guide and docs/system layout; the DEF-034 files it matches (ci.yml, ci_local.py, package.json, dispatch.rs, releases.rs, main.rs) gained one check step and the release undo code, none of which is a path or section the layout item moves.
+      prepared: 20261124T051019Z-text-check
+    branch_heads:
+      fix/DEF-034-the-releases-page-lists-releases-in-the: f004c4874af692d37b8bd8bb8d36c0851c690641
+    position: f004c4874af692d37b8bd8bb8d36c0851c690641
+    docs_read:
+      CHANGELOG.md: c6a7008cf860e367451373dc726a158abcf0e656
+      skill/kanbanr/SKILL.md: 14b45c492f6f57c7ace8eb88a420fc575a3b7091
   affects_docs:
   - design/data-flow.md
   - design/data-model.md
@@ -233,4 +583,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T14:48:59.876747942Z
-updated_at: 2026-11-22T07:30:04.759616651Z
+updated_at: 2026-11-24T19:57:08.716768268Z

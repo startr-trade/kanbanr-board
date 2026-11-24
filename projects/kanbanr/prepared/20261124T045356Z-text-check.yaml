@@ -1,0 +1,24 @@
+id: 20261124T045356Z-text-check
+kind: text-check
+subject:
+  item: DEF-089
+  target: item:FTR-039
+fields:
+  outcome: confirmed
+  why: FTR-039 names main.rs only for the 'feature show' and 'check' texts; DEF-089's d330685 changed 'walkthrough prepare --batch' in main.rs, which is not either text.
+  covers:
+    text_changed_at: 2026-11-17T19:29:44+05:30
+    text_hash: dc979f51a035d223
+    commits:
+    - d330685f5a7a107e705f2e1d464e14309e6e21d1
+    edits:
+    - 21172a87bc63e19505ef32a88ae7c3206536c262
+sources:
+- label: "A manual check is only for a person's judgement: a rule kanbanr enforces, and one pass that clears the backlog"
+  url: item:FTR-039
+- label: DEF-089 change
+  url: commit:d330685f5a7a107e705f2e1d464e14309e6e21d1
+by: Claude
+origin: conversation
+at: 2026-11-24T04:53:56.145803205Z
+rev: d330685f5a7a107e705f2e1d464e14309e6e21d1

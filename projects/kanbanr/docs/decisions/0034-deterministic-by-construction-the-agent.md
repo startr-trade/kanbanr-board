@@ -6,6 +6,7 @@ affects:
 - FTR-113
 - FTR-110
 - FTR-111
+- FTR-114
 quality:
 - Reliability
 - Interaction Capability

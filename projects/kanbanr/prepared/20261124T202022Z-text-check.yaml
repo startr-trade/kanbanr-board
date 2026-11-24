@@ -1,0 +1,28 @@
+id: 20261124T202022Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:FTR-045
+fields:
+  outcome: confirmed
+  why: FTR-041 added the releases/summary route to warm_routes; FTR-045's T2 says warm_routes returns the index "for now" and that other items add routes, so it claims no complete list
+  covers:
+    text_changed_at: 2026-11-24T12:07:02+05:30
+    text_hash: ea7efa4e7abb31bd
+    commits:
+    - c9d0cd984d02dfd5838342d09fd656758d991966
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - 1db01f2f93ff1c9f9c8206b1c9683c0d1fab1870
+    edits:
+    - cc7da6ba2eb6c9169919261a7d65f4470f9e57c5
+    - 249a7a1525645577099304bb5d565bc32ec7cc4b
+sources:
+- label: Docs drift is computed in the background, not on request
+  url: item:FTR-045
+- label: FTR-041 change
+  url: commit:1db01f2f93ff1c9f9c8206b1c9683c0d1fab1870
+by: Claude
+origin: conversation
+at: 2026-11-24T20:20:22.092581416Z
+rev: 1db01f2f93ff1c9f9c8206b1c9683c0d1fab1870

@@ -1,0 +1,26 @@
+id: 20261124T041310Z-text-check
+kind: text-check
+subject:
+  item: FTR-030
+  target: item:DEF-079
+fields:
+  outcome: confirmed
+  why: "DEF-079 says localhost is always allowed so the image's HEALTHCHECK passes and a proxy reader still needs KANBANR_ALLOWED_HOSTS; FTR-030's module relies on exactly that (probes send Host: localhost, KANBANR_ALLOWED_HOSTS is the ingress host), and its ci_local.py change (29e6e47) only adds deploy.yml steps and a HEAVY pattern, not uses_equivalents or check-image-health."
+  covers:
+    text_changed_at: 2026-11-17T01:04:01+05:30
+    text_hash: f8cb3bce9e5e8cdc
+    commits:
+    - c0d7d57d1dcb2a4d17b3d45b235294390bb04d29
+    - 29ade53813eb0d4345f163e7f0e830fcf6d16daf
+    - f782f5af0004e1be79f8e071691e2bb9de2eeb1a
+    - 29e6e47758329cc5cbb67eadef21cb3672735e5c
+    edits: []
+sources:
+- label: The image's HEALTHCHECK is refused by the monitor's host check, so Docker reports it unhealthy
+  url: item:DEF-079
+- label: FTR-030 change
+  url: commit:29e6e47758329cc5cbb67eadef21cb3672735e5c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:13:10.879281867Z
+rev: 29e6e47758329cc5cbb67eadef21cb3672735e5c

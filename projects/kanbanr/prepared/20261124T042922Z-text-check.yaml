@@ -1,0 +1,31 @@
+id: 20261124T042922Z-text-check
+kind: text-check
+subject:
+  item: FTR-004
+  target: item:FTR-033
+fields:
+  outcome: confirmed
+  why: FTR-033's main.rs, dispatch.rs, doctor.rs, lib.rs, openapi.rs, store.rs, ci.yml and web file lists are its profile and baseline plan, and its '--at'/'--json' mentions belong to profile commands and saved-process output; FTR-004's commits add position, doc-show and doctor link-scan code that does not change them.
+  covers:
+    text_changed_at: 2026-11-17T19:31:27+05:30
+    text_hash: cab67cf13b3babc9
+    commits:
+    - cd0a7218a73c84faae1872ea34deec7417b549ff
+    - be9ebc10ed5bf3387cab1ce89be5ef6a9d1205a8
+    - bb1da79885c48fdcabd9ed71f9fa501eeb3c050b
+    - 6842ab9006d766bdbc229b2b9ef00d2099b5c31e
+    - 6b52d63a4c94e4a2d566eed4897a69aa7c1e0a35
+    - b796d845a6eec433e6569990bf98479cb9956cef
+    - 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+    - b3f17ffa197516ae630df382bdda1cb0cb89f536
+    edits:
+    - b2dc55933c6343d283227afe50a404cf79d7afd1
+sources:
+- label: A project's engineering baseline, built from a practice profile asked at setup or when first needed
+  url: item:FTR-033
+- label: FTR-004 change
+  url: commit:b3f17ffa197516ae630df382bdda1cb0cb89f536
+by: Claude
+origin: conversation
+at: 2026-11-24T04:29:22.562549949Z
+rev: b3f17ffa197516ae630df382bdda1cb0cb89f536

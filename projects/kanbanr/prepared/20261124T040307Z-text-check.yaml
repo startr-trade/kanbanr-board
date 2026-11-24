@@ -1,0 +1,25 @@
+id: 20261124T040307Z-text-check
+kind: text-check
+subject:
+  item: FTR-057
+  target: item:DEF-077
+fields:
+  outcome: confirmed
+  why: DEF-077's work_out and items_merged lines describe implied checks per entered stage; FTR-057's 287e0a2 refactor of work_out only extracted the tests loop and button text, with the same later_tests_green behaviour, and types.ts gained only unrelated fields.
+  covers:
+    text_changed_at: 2026-11-17T03:31:25+05:30
+    text_hash: 43ef21a3f991496e
+    commits:
+    - 287e0a2187a2e7224003e521cba97225cda6ef37
+    - d232d66ee17ccaafa39c168b0536ededcac1d63e
+    - 72f05539759bc62c984a651357d8b81cb7466a00
+    edits: []
+sources:
+- label: A patch release plans ready for Promote to main while its fix is not yet merged into the release branch
+  url: item:DEF-077
+- label: FTR-057 change
+  url: commit:72f05539759bc62c984a651357d8b81cb7466a00
+by: Claude
+origin: conversation
+at: 2026-11-24T04:03:07.360587842Z
+rev: 72f05539759bc62c984a651357d8b81cb7466a00

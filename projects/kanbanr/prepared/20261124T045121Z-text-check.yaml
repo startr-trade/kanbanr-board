@@ -1,0 +1,26 @@
+id: 20261124T045121Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: adr:ADR-0022
+fields:
+  outcome: confirmed
+  why: ADR-0022 says a catalog.yaml of rows (answers, for, level, notation, source written/generated/enforced, protection), applicability from facts.yaml via a row's when, off with a reason, derived status, a 21-row starter and catalog init/off/add; catalog.rs (79e00a9, ab29b69) and the starter catalog.yaml (21 rows) implement each of those.
+  covers:
+    text_changed_at: 2026-11-17T00:52:23+05:30
+    text_hash: bbee277fb2849a2a
+    commits:
+    - 39d6c09e658be665fe7a5f136781a6fbacd83a39
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - 6e998caa3b9195d413ca6aa3b1ffa109d2378ad7
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    edits: []
+sources:
+- label: What a project documents is a catalog by question and perspective; notations and sources follow it
+  url: doc:decisions/0022-what-a-project-documents-is-a-catal.md
+- label: FTR-005 change
+  url: commit:0ebad249ea965f968a2966f85eacf2ba6c5c5131
+by: Claude
+origin: conversation
+at: 2026-11-24T04:51:21.706368164Z
+rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131

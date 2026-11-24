@@ -1,0 +1,25 @@
+id: 20261124T034606Z-text-check
+kind: text-check
+subject:
+  item: MNT-014
+  target: item:DEF-105
+fields:
+  outcome: confirmed
+  why: DEF-105 names --no-merges and --format only for its own docsbuilt.rs log calls (refs_touched, renames_on), which MNT-014 did not touch; MNT-014 changed the separate PathHistory log in git.rs (dropped --no-merges, added %ct/%P to the format), and DEF-105 says it does not use that.
+  covers:
+    text_changed_at: 2026-11-17T19:31:23+05:30
+    text_hash: 452aea946dbce1a0
+    commits:
+    - b200febac77ee94e354c2720fc24ac4ca2e6ac1f
+    - c0dab82d007953eb256db937d7806ab3ddd6c809
+    edits:
+    - 0f9241259f3f96c99b02892eef98081e9357f6e0
+sources:
+- label: check reports an item's repository docs as unchanged once its branch is merged into the sprint
+  url: item:DEF-105
+- label: MNT-014 change
+  url: commit:c0dab82d007953eb256db937d7806ab3ddd6c809
+by: Claude
+origin: conversation
+at: 2026-11-24T03:46:06.198253904Z
+rev: c0dab82d007953eb256db937d7806ab3ddd6c809

@@ -1,0 +1,33 @@
+id: 20261124T045804Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: item:FTR-006
+fields:
+  outcome: confirmed
+  why: FTR-006 uses catalog::status, views_changed and a new generate, the starter's system rows and 'katalogr:structure' as a source (lines 156, 184, 280-284); catalog.rs has status, views_changed, views_changed_of/split and generate with kanbanr:/katalogr:<op> generators, so its use of FTR-005 holds.
+  covers:
+    text_changed_at: 2026-11-17T19:31:07+05:30
+    text_hash: 5cf362befa3e188d
+    commits:
+    - 39d6c09e658be665fe7a5f136781a6fbacd83a39
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - ab29b699b9f11fa45ab22b118a6052456cb13cf8
+    - 22add6ef2b9678e64cc66c34cf4a53a09e83a872
+    - e1f9964d60c54e74d5a280e44cfc787fefdd1fb5
+    - 6e998caa3b9195d413ca6aa3b1ffa109d2378ad7
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    - 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+    - 29e90b7bcd7be914922244fe0d61ba2b05040a21
+    - c2fb57ed217124f9517c55733beedc6c08d9108e
+    edits:
+    - 9de0b0e2781821806718d729491b3b4778adfb61
+sources:
+- label: A system design baseline, and design at several levels
+  url: item:FTR-006
+- label: FTR-005 change
+  url: commit:c2fb57ed217124f9517c55733beedc6c08d9108e
+by: Claude
+origin: conversation
+at: 2026-11-24T04:58:04.795999131Z
+rev: c2fb57ed217124f9517c55733beedc6c08d9108e

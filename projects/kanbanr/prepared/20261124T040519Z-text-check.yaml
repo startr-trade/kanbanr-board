@@ -1,0 +1,26 @@
+id: 20261124T040519Z-text-check
+kind: text-check
+subject:
+  item: FTR-057
+  target: item:FTR-016
+fields:
+  outcome: confirmed
+  why: FTR-016's ci.yml, package.json, styles.css and types.ts mentions are file lists for its own T5/T7 web tasks (DocViews, KatalogrState); FTR-057 added only a check script, a CSS block for .manual-groups and ManualWaiting fields.
+  covers:
+    text_changed_at: 2026-11-17T12:37:32+05:30
+    text_hash: 51bfcec23311cbe9
+    commits:
+    - 287e0a2187a2e7224003e521cba97225cda6ef37
+    - d232d66ee17ccaafa39c168b0536ededcac1d63e
+    - 72f05539759bc62c984a651357d8b81cb7466a00
+    - 80d2cda12ee4722a894dfc58c38d4bdef79ef637
+    edits: []
+sources:
+- label: An optional link to katalogr
+  url: item:FTR-016
+- label: FTR-057 change
+  url: commit:80d2cda12ee4722a894dfc58c38d4bdef79ef637
+by: Claude
+origin: conversation
+at: 2026-11-24T04:05:19.371213901Z
+rev: 80d2cda12ee4722a894dfc58c38d4bdef79ef637

@@ -1,0 +1,24 @@
+id: 20261124T035831Z-text-check
+kind: text-check
+subject:
+  item: FTR-056
+  target: item:DEF-105
+fields:
+  outcome: confirmed
+  why: DEF-105 says coderepo.rs is not touched by DEF-105 and cites FeatureItem::codes() (current code first, then earlier ones, FTR-056); FTR-056 changed coderepo.rs merge_commit_for to take codes, which DEF-105's design does not call, so both statements hold.
+  covers:
+    text_changed_at: 2026-11-17T19:31:23+05:30
+    text_hash: 452aea946dbce1a0
+    commits:
+    - e92d2a83d61afe6493a5684b2b3ec889b21ac409
+    edits:
+    - 0f9241259f3f96c99b02892eef98081e9357f6e0
+sources:
+- label: check reports an item's repository docs as unchanged once its branch is merged into the sprint
+  url: item:DEF-105
+- label: FTR-056 change
+  url: commit:e92d2a83d61afe6493a5684b2b3ec889b21ac409
+by: Claude
+origin: conversation
+at: 2026-11-24T03:58:31.47419466Z
+rev: e92d2a83d61afe6493a5684b2b3ec889b21ac409

@@ -1,0 +1,34 @@
+id: 20261124T045731Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: item:FTR-057
+fields:
+  outcome: confirmed
+  why: FTR-057 plans ManualGroup rendered by GroupView for key manual, and a heading action that sets FTR-038's selection to one item's prepared unblocked rows and arms the ask-first button; FTR-038 added reviewgroups.rs (summary, slice, evidence, POST /review/decide as the person-only Verdict::GroupDecision), three group reads with warm-up, rebuilt ReviewPage.tsx as a shell over pages/review/* components (GroupView, ReviewRow, the Evidence files), removed BatchBar, and made nothing arrive selected; the earlier routes, prepared confirm and reject and the verdict rules are unchanged. nothing arriving selected agrees with that explicit action.
+  covers:
+    text_changed_at: 2026-11-17T09:35:12+05:30
+    text_hash: ea8f1cc61085f7a6
+    commits:
+    - 7ec343570ce9b7ec7b394ddc0cae639084eaa969
+    - 993a2a832ce1625947bd5f9f38584eaa3cf6e24f
+    - eee455ab73f504a17faf728d12c1daef33e36648
+    - bb3a9241ea13dbc9b966b3a169eaca3dbd9fdd65
+    - db171d7102df0e16fb9b8064d138fa42fc8d886f
+    - 6c5a05ebf5f6ac4de963ca4ff722a40e087b74b9
+    - 44f8ee2e48cc152521578c8cce99cfd1596c1c63
+    - ae861db632e819baeee04f5485a31a298d806ce0
+    - c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159
+    - ec8dc397f075605d7e15ce9a2fa294c61e7b488a
+    - db7c9ad845b08052c1587d1c24e5067ece018077
+    - a31f84144a77203bd343f2da39a5f114f27a4440
+    edits: []
+sources:
+- label: The Review page groups manual checks by item and puts the release being shipped first
+  url: item:FTR-057
+- label: FTR-038 change
+  url: commit:a31f84144a77203bd343f2da39a5f114f27a4440
+by: Claude
+origin: conversation
+at: 2026-11-24T04:57:31.948856083Z
+rev: a31f84144a77203bd343f2da39a5f114f27a4440

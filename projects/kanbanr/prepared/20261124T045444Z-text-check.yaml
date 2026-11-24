@@ -1,0 +1,23 @@
+id: 20261124T045444Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: item:FEAT-168
+fields:
+  outcome: confirmed
+  why: FEAT-168 (process files checked before apply) uses --from-file and 'vocabulary' for process-file checks; FTR-005's kanbanr facts vocabulary prints the facts vocabulary and is unrelated to those flags.
+  covers:
+    text_changed_at: 2026-10-05T16:26:13+05:30
+    text_hash: 96ee9da837e69df7
+    commits:
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    edits: []
+sources:
+- label: Process files checked before they are applied
+  url: item:FEAT-168
+- label: FTR-005 change
+  url: commit:0ebad249ea965f968a2966f85eacf2ba6c5c5131
+by: Claude
+origin: conversation
+at: 2026-11-24T04:54:44.114487586Z
+rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131

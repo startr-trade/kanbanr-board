@@ -1,0 +1,24 @@
+id: 20261124T034717Z-text-check
+kind: text-check
+subject:
+  item: DEF-088
+  target: item:FTR-041
+fields:
+  outcome: confirmed
+  why: FTR-041 names releases.rs for Scope, scope_of, summary, slice, items_table and ReleaseItemRow, which DEF-088 did not touch. DEF-088 added a changelog_copies_removed count to the saved-notes result, a fill_section_counted that drops later copies of the version's section, and a CLI line printing the count; no existing function or flag was renamed or changed in signature.
+  covers:
+    text_changed_at: 2026-11-17T19:31:29+05:30
+    text_hash: b1a64ede7fd3c9f5
+    commits:
+    - 686cf50db5321946ff902fe5e90323785bef676b
+    edits:
+    - a85739a621bc4414cce4d5002cad0a76c84d265f
+sources:
+- label: The Releases page groups releases into Current, Planned and Released tabs, each release an accordion with a table of its items
+  url: item:FTR-041
+- label: DEF-088 change
+  url: commit:686cf50db5321946ff902fe5e90323785bef676b
+by: Claude
+origin: conversation
+at: 2026-11-24T03:47:17.153995528Z
+rev: 686cf50db5321946ff902fe5e90323785bef676b

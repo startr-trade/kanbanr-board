@@ -1,0 +1,26 @@
+id: 20261124T035225Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: item:FTR-016
+fields:
+  outcome: confirmed
+  why: "FTR-016's 'scope' mentions are the monitor/katalogr scopes and its main.rs/doctor.rs/releases.rs/types.ts mentions are file lists for the katalogr status command and warnings; FTR-039's changes are additive: ApprovalEvent.scope='tests' and tests_only_change (d49555f), judgement.rs and the check_write rule (c6933f0/27406e3), the TestsGreen judgement exemption and 'judgement test open' note (b2e8ee8/1a70b19), none of which these lines describe; its R-6 'manual:' test already follows the one-judgement-test rule."
+  covers:
+    text_changed_at: 2026-11-17T12:37:32+05:30
+    text_hash: 51bfcec23311cbe9
+    commits:
+    - c6933f0a9f434ae445b5d52460610e1e8199f51f
+    - d49555fd305fda8ba5b99d5d7d64997805a339df
+    - 1a70b19c5c69524772edd7b8b1b2c41581177ee4
+    - b2e8ee885f602201ed23878048d8f793cfa2e3cb
+    edits: []
+sources:
+- label: An optional link to katalogr
+  url: item:FTR-016
+- label: FTR-039 change
+  url: commit:b2e8ee885f602201ed23878048d8f793cfa2e3cb
+by: Claude
+origin: conversation
+at: 2026-11-24T03:52:25.268244807Z
+rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb

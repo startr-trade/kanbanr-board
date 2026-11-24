@@ -1,0 +1,26 @@
+id: 20261124T040301Z-text-check
+kind: text-check
+subject:
+  item: FTR-049
+  target: item:FEAT-185
+fields:
+  outcome: confirmed
+  why: "FEAT-185 plans the monitor adding an item to a release and promoting it through dispatch routes for release plan; FTR-049 added planning decisions: planning.rs, four planning routes, a PlanningDecision verdict (ALL grows by one), a --decision option on sprint plan, sprint unplan and release plan, a planning list|show|check|decline CLI, Plan page and Overview lines The release plan route keeps its old behaviour when no decision is named."
+  covers:
+    text_changed_at: 2026-11-17T19:29:16+05:30
+    text_hash: 226145733a89e0aa
+    commits:
+    - 6c8c1e4da83c1f9f5cc2dc85953227f382bff07c
+    - 685e457b1af3dda6efb1c00962123bd8fae1467c
+    - 5ea28bbcb10c522b283a6123312c396a5b2066dd
+    edits:
+    - af0cfc7644b9b96f6084f4a34da176234ce7785e
+sources:
+- label: "Monitor: add an item to a release when it is ready, and promote a release between stages"
+  url: item:FEAT-185
+- label: FTR-049 change
+  url: commit:5ea28bbcb10c522b283a6123312c396a5b2066dd
+by: Claude
+origin: conversation
+at: 2026-11-24T04:03:01.467278448Z
+rev: 5ea28bbcb10c522b283a6123312c396a5b2066dd

@@ -1,0 +1,28 @@
+id: 20261124T044002Z-text-check
+kind: text-check
+subject:
+  item: MNT-001
+  target: item:FTR-037
+fields:
+  outcome: confirmed
+  why: FTR-037 names evidence.rs/dispatch.rs only for the walkthrough kind hint and test a_walkthrough_test_is_automated_evidence_not_a_manual_check; MNT-001's classify treats Walkthrough as its own kind (never a manual ask), consistent with that requirement.
+  covers:
+    text_changed_at: 2026-11-17T19:29:29+05:30
+    text_hash: ef97517d6e9aefc5
+    commits:
+    - efc34d8044e8ac3fb40670a051b2ff770e09e112
+    - 945fa338ff0f7bc60103c206af44be405bde81f2
+    - 760a913168e33d91b76abbe756a7a1fbf19ead3b
+    - 27a019d429c65548edf265e9738f75176cef7d93
+    - b394d6556217779e71b86f25ace890023b943d17
+    edits:
+    - 60483c65081590f64b0960c754bf4a3063e00466
+sources:
+- label: "Walkthroughs that run themselves: the guide's runs driven headlessly, decisions taken on the scratch board by a scripted person, every question and board claim captured"
+  url: item:FTR-037
+- label: MNT-001 change
+  url: commit:b394d6556217779e71b86f25ace890023b943d17
+by: Claude
+origin: conversation
+at: 2026-11-24T04:40:02.057673845Z
+rev: b394d6556217779e71b86f25ace890023b943d17

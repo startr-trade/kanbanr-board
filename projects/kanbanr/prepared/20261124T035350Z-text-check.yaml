@@ -1,0 +1,25 @@
+id: 20261124T035350Z-text-check
+kind: text-check
+subject:
+  item: FTR-059
+  target: adr:ADR-0024
+fields:
+  outcome: confirmed
+  why: Point 4 (hooks identified by script file name inside kanbanr's hooks folder, own entries only) is what 8b46e52 built in hooks.rs; point 5's fix text 'install-hooks --force chains it' is the exact fix string in hookhealth.rs (fa8b255); point 2 names --no-verify as the one guard-only rule, and the guard still refuses it.
+  covers:
+    text_changed_at: 2026-11-17T00:02:28+05:30
+    text_hash: fad606acee8c2482
+    commits:
+    - 8b46e5280a0c91b10a0d898ae412f90af066cc8b
+    - cd02674c326b80274035462b3a92c1a54ae53265
+    - fa8b2552f0d01ce01d6f934ceb32cc02e6f03e8e
+    edits: []
+sources:
+- label: kanbanr's rules never depend on being the only hook
+  url: doc:decisions/0024-kanbanr-s-rules-never-depend-on-bei.md
+- label: FTR-059 change
+  url: commit:fa8b2552f0d01ce01d6f934ceb32cc02e6f03e8e
+by: Claude
+origin: conversation
+at: 2026-11-24T03:53:50.828873244Z
+rev: fa8b2552f0d01ce01d6f934ceb32cc02e6f03e8e

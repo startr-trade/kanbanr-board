@@ -1,0 +1,29 @@
+id: 20261124T042240Z-text-check
+kind: text-check
+subject:
+  item: FTR-004
+  target: item:FTR-003
+fields:
+  outcome: confirmed
+  why: FTR-003 defines PositionRef, the view ID, 'kanbanr position [--json]' and 'kanbanr view docs [--at P] [--json]' with exit 6; FTR-004 added 'doc show --at', /positions and /repo-docs routes beside them and did not change those commands, routes, schemas or reads_code_repo's two routes as FTR-003 planned them.
+  covers:
+    text_changed_at: 2026-11-17T19:27:59+05:30
+    text_hash: 5db25918d82417b5
+    commits:
+    - 6842ab9006d766bdbc229b2b9ef00d2099b5c31e
+    - 6b52d63a4c94e4a2d566eed4897a69aa7c1e0a35
+    - 7e2221623b349445c34507a11b815ef8d7a02969
+    - b796d845a6eec433e6569990bf98479cb9956cef
+    - 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+    - b3f17ffa197516ae630df382bdda1cb0cb89f536
+    edits:
+    - 21f5ec683932fe928f60ee4ced05acd21b51bd10
+sources:
+- label: A shared position, and a view ID
+  url: item:FTR-003
+- label: FTR-004 change
+  url: commit:b3f17ffa197516ae630df382bdda1cb0cb89f536
+by: Claude
+origin: conversation
+at: 2026-11-24T04:22:40.132603108Z
+rev: b3f17ffa197516ae630df382bdda1cb0cb89f536

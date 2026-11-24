@@ -1,0 +1,25 @@
+id: 20261124T034714Z-text-check
+kind: text-check
+subject:
+  item: DEF-088
+  target: item:FTR-033
+fields:
+  outcome: confirmed
+  why: FTR-033 names releases.rs only for judging stage gates in plan_promotion and main.rs for kanbanr profile and baseline commands. DEF-088 added a changelog_copies_removed count to the saved-notes result, a fill_section_counted that drops later copies of the version's section, and a CLI line printing the count; no existing function or flag was renamed or changed in signature. It touches neither.
+  covers:
+    text_changed_at: 2026-11-17T19:31:27+05:30
+    text_hash: cab67cf13b3babc9
+    commits:
+    - 686cf50db5321946ff902fe5e90323785bef676b
+    - 3c51764e1b36bcc02fc03839d7fa6d2ca51dc15c
+    edits:
+    - b2dc55933c6343d283227afe50a404cf79d7afd1
+sources:
+- label: A project's engineering baseline, built from a practice profile asked at setup or when first needed
+  url: item:FTR-033
+- label: DEF-088 change
+  url: commit:3c51764e1b36bcc02fc03839d7fa6d2ca51dc15c
+by: Claude
+origin: conversation
+at: 2026-11-24T03:47:14.680619176Z
+rev: 3c51764e1b36bcc02fc03839d7fa6d2ca51dc15c

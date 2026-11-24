@@ -1,0 +1,31 @@
+id: 20261124T064112Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: item:FTR-037
+fields:
+  outcome: confirmed
+  why: Re-read after the 24 Nov correction ee54443f0, which reworded only the R-5 row to say the batch line's 'Select these N' selects the batch; the lines naming FTR-033's changes are unchanged and hold
+  covers:
+    text_changed_at: 2026-11-24T12:03:07+05:30
+    text_hash: a1c7fcd4cc6530ba
+    commits:
+    - 9667c8e3ce3811adc1f39609a466a6c2bb374cf9
+    - 0c84e1fd9f43060240e2687255c8e8f3d7be663a
+    - cef14659c8b2730e6a409d238cc00b14f2b2de2c
+    - 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+    - 90b7e73d58fbc760b4f939f6023150a4f957c043
+    - 3d862f1c4769f4362dfd8fe393289772a8f2d547
+    - 76c8ce785e488609a782ee60296d5f772c7ddcc4
+    edits:
+    - 60483c65081590f64b0960c754bf4a3063e00466
+    - ee54443f038b7e9f500149ce77faede90f810927
+sources:
+- label: "Walkthroughs that run themselves: the guide's runs driven headlessly, decisions taken on the scratch board by a scripted person, every question and board claim captured"
+  url: item:FTR-037
+- label: FTR-033 change
+  url: commit:76c8ce785e488609a782ee60296d5f772c7ddcc4
+by: Claude
+origin: conversation
+at: 2026-11-24T06:41:12.304650509Z
+rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4

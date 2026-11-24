@@ -1,0 +1,31 @@
+id: 20261124T034754Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: doc:design/practice-pack-spec.md
+fields:
+  outcome: confirmed
+  why: "The commands FTR-033 built (profile list|show|check|save|add|remove|ask|status|diff|update, baseline propose --answers, KANBANR_PROFILES_DIR, 'answers kept: N', the shadowing line in profile list) match what the spec says in 7.1, 7.2, 8.3 and 9; profile test, source and fetch are unbuilt but the spec marks them Proposed."
+  covers:
+    text_changed_at: 2026-11-17T19:11:41+05:30
+    text_hash: 625f9f4f0b6e1a51
+    commits:
+    - 40a4b0034b42a7d56e513843215f4d37773f0c58
+    - 9667c8e3ce3811adc1f39609a466a6c2bb374cf9
+    - 0c84e1fd9f43060240e2687255c8e8f3d7be663a
+    - cef14659c8b2730e6a409d238cc00b14f2b2de2c
+    - 8f6ce668fe544888066bbb6a7cefe62ded09db80
+    - f976b48adbdfe5299e0a0edb4c3c4916b17faf77
+    - 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+    edits:
+    - 32e2ca635a447aa92da89746ba4ed34ac473a4bb
+    - ebe056cf338ea01e801d1dc96d8225606f0781a5
+sources:
+- label: "Practice packs: an authoring specification"
+  url: doc:design/practice-pack-spec.md
+- label: FTR-033 change
+  url: commit:7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+by: Claude
+origin: conversation
+at: 2026-11-24T03:47:54.557803195Z
+rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0

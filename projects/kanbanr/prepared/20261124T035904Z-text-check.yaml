@@ -1,0 +1,25 @@
+id: 20261124T035904Z-text-check
+kind: text-check
+subject:
+  item: FTR-057
+  target: item:DEF-034
+fields:
+  outcome: confirmed
+  why: DEF-034's mentions of releases.rs (order, button text) and the ci.yml/package.json/ci_local.py/types.ts file lists are its own plan; FTR-057 (287e0a2) only extracted button_text and tests_due from work_out with the same strings ('Cut V', 'Confirm S for V', 'Promote V to S'), and the others only added a check:manual-groups step and fields.
+  covers:
+    text_changed_at: 2026-11-17T01:03:50+05:30
+    text_hash: 2cbf97c51b34db11
+    commits:
+    - 287e0a2187a2e7224003e521cba97225cda6ef37
+    - d232d66ee17ccaafa39c168b0536ededcac1d63e
+    - 72f05539759bc62c984a651357d8b81cb7466a00
+    edits: []
+sources:
+- label: The Releases page lists releases in the order they were added, and a stage button has no confirmation
+  url: item:DEF-034
+- label: FTR-057 change
+  url: commit:72f05539759bc62c984a651357d8b81cb7466a00
+by: Claude
+origin: conversation
+at: 2026-11-24T03:59:04.895143063Z
+rev: 72f05539759bc62c984a651357d8b81cb7466a00

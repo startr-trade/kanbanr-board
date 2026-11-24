@@ -1,0 +1,26 @@
+id: 20261124T043305Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:DEF-078
+fields:
+  outcome: confirmed
+  why: DEF-078 plans redraft_notes and notes in releases.rs and the move message in main.rs; FTR-016's 001a1ac appends a '## System views' section at the cut and ship, which does not touch the draft-before-cut rewrite or the Included-from rule it states.
+  covers:
+    text_changed_at: 2026-11-17T19:27:46+05:30
+    text_hash: a25791ea5de3cf3f
+    commits:
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    - a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+    edits:
+    - 70dbde7b36031bcaf532835eaa3d6fb4cfb43622
+sources:
+- label: A patch release's notes list every item of the release it patches, as if they were new
+  url: item:DEF-078
+- label: FTR-016 change
+  url: commit:a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+by: Claude
+origin: conversation
+at: 2026-11-24T04:33:05.308178482Z
+rev: a1398ec28c8879fc1b62eff876a02d6c4fa522b4

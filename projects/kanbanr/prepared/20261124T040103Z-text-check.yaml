@@ -1,0 +1,29 @@
+id: 20261124T040103Z-text-check
+kind: text-check
+subject:
+  item: DEF-106
+  target: item:DEF-022
+fields:
+  outcome: confirmed
+  why: "DEF-022 (lines 90-112) records the Review page's cost at its moment and plans DocHistory/doc_changed_since in git.rs with 'ReviewPage.tsx: no change for this item'; DEF-106 (86c3055, 299a91b, 0de4713) builds a further shared PathHistory and reshapes ReviewPage after it, which does not make DEF-022's own plan or its #[ignore] perf test (--release ... --ignored) misstate what it did."
+  covers:
+    text_changed_at: 2026-11-17T19:27:37+05:30
+    text_hash: 32882a72862c61d1
+    commits:
+    - 86c3055eaa50e4dec9f55b6efb83e40cba86e02b
+    - dfe5aa52258c3eeab66b66d9a1710cdfc78c775a
+    - 299a91bc4dca02f103b8495bceb5f09538d6591d
+    - 2ec2a55bb69c89886a4a52bf989ff05e2b3a9842
+    - 0de47130ae82e6fce908cdd37908b2dd1c9c4466
+    - c162a2ca8fe8d2836a4043959d4114d64ab7cff0
+    edits:
+    - cc59bca17d6b3006db107c31f4a7913a4f5d7884
+sources:
+- label: The Review page slows down as a board grows
+  url: item:DEF-022
+- label: DEF-106 change
+  url: commit:c162a2ca8fe8d2836a4043959d4114d64ab7cff0
+by: Claude
+origin: conversation
+at: 2026-11-24T04:01:03.766858814Z
+rev: c162a2ca8fe8d2836a4043959d4114d64ab7cff0

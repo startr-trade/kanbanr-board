@@ -1,0 +1,31 @@
+id: 20261124T045525Z-text-check
+kind: text-check
+subject:
+  item: FTR-062
+  target: doc:design/overview.md
+fields:
+  outcome: confirmed
+  why: "The overview already says 'Builds on one machine (FTR-062, ADR-0031): kanbanr build gives agents' builds slots from a priority queue, a per-project compiler cache, a cached monitor bundle, checks chosen by what changed and a merge queue', which matches 2be2d5f, bda8440, 8dbc2bb, e44bdac and 84175c0; its other 'list' and '--json' mentions are the position and views commands."
+  covers:
+    text_changed_at: 2026-11-17T18:53:04+05:30
+    text_hash: d7253ecd5cd52e6b
+    commits:
+    - 2be2d5f7079ef1115473da832478e67650292013
+    - 84175c04125a87d026a9d6d7850127905783a08b
+    - fa2abeb829c44ec58bf11cd78c6c83da3bee4877
+    - bda8440afb8f6464cefa21e990d9cf1fc54b73e5
+    edits:
+    - 2f6abf323a102693e55000795eab76ec88174afa
+    - 9c1b7449b967ee3dbbd5607492efa202c1f30678
+    - 5d262f80bc3f6e167f0c2cf3d51bb2e27eb4f703
+    - 48bc48ea07abce74cff38f560ab2ec2390700414
+    - 4028a1dc09ab8a4df6243706e4cb5304516f54db
+sources:
+- label: Architecture overview
+  url: doc:design/overview.md
+- label: FTR-062 change
+  url: commit:bda8440afb8f6464cefa21e990d9cf1fc54b73e5
+by: Claude
+origin: conversation
+at: 2026-11-24T04:55:25.14166984Z
+rev: bda8440afb8f6464cefa21e990d9cf1fc54b73e5

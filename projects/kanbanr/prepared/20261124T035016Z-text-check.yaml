@@ -1,0 +1,25 @@
+id: 20261124T035016Z-text-check
+kind: text-check
+subject:
+  item: MNT-009
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: "The plan lists MNT-009 T1 as vocab.rs, T4 as the doctor.rs step (X22: MNT-009 T4 then DEF-070 then DEF-075 T4) and T2 on store.rs; MNT-009 added a vocab module (canonical ISO 25010 tags and Zachman columns), made the definition write store new tags canonical in store.rs, made adr new/create_with_body refuse unknown values, made doctor count a quality once and warn on an unknown Zachman column, and reworded one adr new help line in main.rs, matching those tasks, so the dated plan records its moment accurately."
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    text_hash: d44c43513720e0cc
+    commits:
+    - 7da0e5b31efa2b22898bf31f0d19cff61336a414
+    - d25a3ff2a0112b7b5d941bda33812f0c60384ee3
+    - 43bbddd339b6297b3e55389e489a936ade4a14e6
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: MNT-009 change
+  url: commit:43bbddd339b6297b3e55389e489a936ade4a14e6
+by: Claude
+origin: conversation
+at: 2026-11-24T03:50:16.872810833Z
+rev: 43bbddd339b6297b3e55389e489a936ade4a14e6

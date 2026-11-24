@@ -1,0 +1,27 @@
+id: 20261124T034707Z-text-check
+kind: text-check
+subject:
+  item: DEF-088
+  target: item:DEF-078
+fields:
+  outcome: confirmed
+  why: DEF-078's plan names releases::notes, set_release_notes, redraft_notes, releaseprep relative_link and redate_notes and a move message in main.rs. DEF-088 added a changelog_copies_removed count to the saved-notes result, a fill_section_counted that drops later copies of the version's section, and a CLI line printing the count; no existing function or flag was renamed or changed in signature. Its R-2 test calls set_release_notes with the same arguments as before.
+  covers:
+    text_changed_at: 2026-11-17T19:27:46+05:30
+    text_hash: a25791ea5de3cf3f
+    commits:
+    - 4c39b716833f862446b801389cf441d01a474973
+    - 686cf50db5321946ff902fe5e90323785bef676b
+    - 3c51764e1b36bcc02fc03839d7fa6d2ca51dc15c
+    - cd33eb2dfe9f672c0b263569e4430c3d067e9d9f
+    edits:
+    - 70dbde7b36031bcaf532835eaa3d6fb4cfb43622
+sources:
+- label: A patch release's notes list every item of the release it patches, as if they were new
+  url: item:DEF-078
+- label: DEF-088 change
+  url: commit:cd33eb2dfe9f672c0b263569e4430c3d067e9d9f
+by: Claude
+origin: conversation
+at: 2026-11-24T03:47:07.715870308Z
+rev: cd33eb2dfe9f672c0b263569e4430c3d067e9d9f

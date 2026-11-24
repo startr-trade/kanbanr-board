@@ -1,0 +1,29 @@
+id: 20261124T050142Z-text-check
+kind: text-check
+subject:
+  item: FTR-063
+  target: doc:design/components/walkthrough.md
+fields:
+  outcome: confirmed
+  why: The component doc says press is the browser step (none is no-browser) and lists runbook.rs and person.rs responsibilities; FTR-063 made a step's press a list pressed in turn (0bda6d6, 8d54c26), which extends but does not contradict those lines.
+  covers:
+    text_changed_at: 2026-11-17T14:33:54+05:30
+    text_hash: 01716d4198e77215
+    commits:
+    - 0bda6d64b34a6dc4d77a2ea381d633255a614eda
+    - 8d54c26107113b86a87e9b80ca977429652feb97
+    - 82ae161ab649c6d132f20baf4332c485f87c3772
+    - 8d69fbe97d91ee5ea5824bcc747deb784f289724
+    - 8ae796e18fd9a2c7e61170d7b5df97192250becf
+    edits:
+    - 5af878c3ae5dff6246caee97bc4a5da597b8a576
+    - 8c3c2586e0eac3775e5c0f4a872c58e6bd6000a2
+sources:
+- label: Walkthroughs that run themselves
+  url: doc:design/components/walkthrough.md
+- label: FTR-063 change
+  url: commit:8ae796e18fd9a2c7e61170d7b5df97192250becf
+by: Claude
+origin: conversation
+at: 2026-11-24T05:01:42.904616052Z
+rev: 8ae796e18fd9a2c7e61170d7b5df97192250becf

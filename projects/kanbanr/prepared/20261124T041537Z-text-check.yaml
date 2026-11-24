@@ -1,0 +1,26 @@
+id: 20261124T041537Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:DEF-081
+fields:
+  outcome: confirmed
+  why: DEF-081 says every path is docs/guide/... once MNT-002 M1-M4 land and lists docs/guide/reference/http-api.md; the single docs/src/reference/openapi.json flag is no longer in its text.
+  covers:
+    text_changed_at: 2026-11-17T19:27:07+05:30
+    text_hash: bf0ad2241c715b32
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    edits:
+    - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+sources:
+- label: Every monitor page fetches the whole 4 MB board two or three times, uncompressed and uncached
+  url: item:DEF-081
+- label: MNT-002 change
+  url: commit:3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+by: Claude
+origin: conversation
+at: 2026-11-24T04:15:37.78191454Z
+rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef

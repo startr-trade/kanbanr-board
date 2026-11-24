@@ -1,0 +1,26 @@
+id: 20261124T040751Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: item:MNT-010
+fields:
+  outcome: confirmed
+  why: MNT-010 runs tests through nextest locally and in CI; FTR-033's ci.yml and ci_local.py edits only add the check:baseline step and leave the nextest runner and its flags as the item describes.
+  covers:
+    text_changed_at: 2026-11-17T01:24:38+05:30
+    text_hash: 6140acb7f16e4e9e
+    commits:
+    - 40a4b0034b42a7d56e513843215f4d37773f0c58
+    - 8bfb240d79365b57c5b81ac7e404f81d95907f78
+    - cef14659c8b2730e6a409d238cc00b14f2b2de2c
+    - 90b7e73d58fbc760b4f939f6023150a4f957c043
+    edits: []
+sources:
+- label: Run the Rust tests with cargo-nextest, locally and in CI
+  url: item:MNT-010
+- label: FTR-033 change
+  url: commit:90b7e73d58fbc760b4f939f6023150a4f957c043
+by: Claude
+origin: conversation
+at: 2026-11-24T04:07:51.364045694Z
+rev: 90b7e73d58fbc760b4f939f6023150a4f957c043

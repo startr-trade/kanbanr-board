@@ -1,0 +1,24 @@
+id: 20261124T043401Z-text-check
+kind: text-check
+subject:
+  item: MNT-001
+  target: item:FEAT-053
+fields:
+  outcome: confirmed
+  why: FEAT-053's line 90 and T3 say 'kanbanr tests --write flags test names that no longer exist'; MNT-001 keeps --write returning vanished results to planned (main.rs run_tests doc comment), now with more categories, so the original claim still holds.
+  covers:
+    text_changed_at: 2026-09-28T12:28:07+05:30
+    text_hash: 0275e5b96b05b09d
+    commits:
+    - 945fa338ff0f7bc60103c206af44be405bde81f2
+    - 760a913168e33d91b76abbe756a7a1fbf19ead3b
+    edits: []
+sources:
+- label: "Measurement: transition history, defects, test capture hook, report"
+  url: item:FEAT-053
+- label: MNT-001 change
+  url: commit:760a913168e33d91b76abbe756a7a1fbf19ead3b
+by: Claude
+origin: conversation
+at: 2026-11-24T04:34:01.441423994Z
+rev: 760a913168e33d91b76abbe756a7a1fbf19ead3b

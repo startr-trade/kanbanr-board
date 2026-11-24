@@ -1,0 +1,26 @@
+id: 20261124T044636Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: doc:design/practice-pack-spec.md
+fields:
+  outcome: confirmed
+  why: The spec's facts references (line 95 'languages, runtimes, production, parts, data'; line 372 detect keys; line 678 the fact check) match facts.rs (FACTS_FILE, VOCABULARY, the five fields); its when/answers/level words are pack-area keys, unrelated to catalog.yaml's when clause.
+  covers:
+    text_changed_at: 2026-11-17T19:11:41+05:30
+    text_hash: 625f9f4f0b6e1a51
+    commits:
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    edits:
+    - 32e2ca635a447aa92da89746ba4ed34ac473a4bb
+    - ebe056cf338ea01e801d1dc96d8225606f0781a5
+sources:
+- label: "Practice packs: an authoring specification"
+  url: doc:design/practice-pack-spec.md
+- label: FTR-005 change
+  url: commit:0ebad249ea965f968a2966f85eacf2ba6c5c5131
+by: Claude
+origin: conversation
+at: 2026-11-24T04:46:36.757578128Z
+rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131

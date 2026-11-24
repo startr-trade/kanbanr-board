@@ -1,0 +1,26 @@
+id: 20261124T050120Z-text-check
+kind: text-check
+subject:
+  item: DEF-105
+  target: item:DEF-033
+fields:
+  outcome: confirmed
+  why: DEF-033's behaviour lines (87 and 110) already say a repository doc counts as written when changed on the item's branch or touched since the build stage by a non-merge Refs commit (DEF-105), which is what docsbuilt.rs now does; its Design for changed_files is the plan of its own date.
+  covers:
+    text_changed_at: 2026-11-17T19:27:06+05:30
+    text_hash: be9b23ebcb8b1e21
+    commits:
+    - e299ee9fa5f28fa6c956209d2363db6fad17e18d
+    - e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b
+    - 23946dcba8bb5bca338852729a2159a02752cf1a
+    edits:
+    - 65e6035d01849e0bd7b4485334dd6c9d13e32ae7
+sources:
+- label: A sign-off is offered before the work it confirms is done
+  url: item:DEF-033
+- label: DEF-105 change
+  url: commit:23946dcba8bb5bca338852729a2159a02752cf1a
+by: Claude
+origin: conversation
+at: 2026-11-24T05:01:20.309273569Z
+rev: 23946dcba8bb5bca338852729a2159a02752cf1a

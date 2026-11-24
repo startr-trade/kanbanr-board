@@ -1,0 +1,27 @@
+id: 20261124T042654Z-text-check
+kind: text-check
+subject:
+  item: FTR-043
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: FTR-046 defines the tokens --accent, --border, --fs-1, --r-2, --sp-1, --surface-2 and --text-muted and the stylesheet layout; d818e7f only uses those tokens in new .plan-* rules ('tokens only') and defines none, so the kit's claims hold.
+  covers:
+    text_changed_at: 2026-11-17T19:29:53+05:30
+    text_hash: e4a533b72d12f0cf
+    commits:
+    - f87b9ed3e8bf86b759d7cb72663faebc6202d8c5
+    - d818e7f9f451e021159a5860459739833fa971ff
+    - bb102e760ee1c64fac8a2b0712e7c296839380f4
+    - b378c047b8d9a94bedde40140e6a872130c91918
+    edits:
+    - 25eda99138853088d85c978bfe6ffb92987f8431
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: FTR-043 change
+  url: commit:b378c047b8d9a94bedde40140e6a872130c91918
+by: Claude
+origin: conversation
+at: 2026-11-24T04:26:54.296271106Z
+rev: b378c047b8d9a94bedde40140e6a872130c91918

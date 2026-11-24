@@ -1,0 +1,30 @@
+id: 20261124T043112Z-text-check
+kind: text-check
+subject:
+  item: FTR-047
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: FTR-046's token tables (lines 90, 99, 108, 144-145) describe values at its own build; FTR-047 changed none of them (one new layout token only), and 8f9e01f's check-ui-tokens.mjs/ui.css and 9832017's DataTable.tsx edits extend rather than contradict the kit.
+  covers:
+    text_changed_at: 2026-11-17T19:29:53+05:30
+    text_hash: e4a533b72d12f0cf
+    commits:
+    - ae594c6c691309e712aadcb71828916381cf17b3
+    - 4719737bf1e151b087e5cc3d46d2649aea8b1b44
+    - 6f445f7dc4f4cf861f3d751eba3a54384b4f8243
+    - 8f9e01f3fc05b47540e72a7be36a6ab71b3a390b
+    - 04a0a644ce7e2e8b12cfa2336b478af9b615dcc8
+    - 9832017ac912ab6bf54daa8454d2980ff4b8dc03
+    - e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+    edits:
+    - 25eda99138853088d85c978bfe6ffb92987f8431
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: FTR-047 change
+  url: commit:e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+by: Claude
+origin: conversation
+at: 2026-11-24T04:31:12.244669849Z
+rev: e3d7f38f2814c7d93302fdc75be1da5d4afd6022

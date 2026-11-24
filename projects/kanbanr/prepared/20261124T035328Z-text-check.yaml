@@ -1,0 +1,27 @@
+id: 20261124T035328Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: item:DEF-088
+fields:
+  outcome: confirmed
+  why: DEF-088 is about release notes --changelog headings in releaseprep; FTR-033's main.rs and releases.rs changes do not touch fill_section or the changelog path.
+  covers:
+    text_changed_at: 2026-11-17T06:00:10+05:30
+    text_hash: 44efa471b889af03
+    commits:
+    - 8bfb240d79365b57c5b81ac7e404f81d95907f78
+    - 9667c8e3ce3811adc1f39609a466a6c2bb374cf9
+    - 0c84e1fd9f43060240e2687255c8e8f3d7be663a
+    - 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+    - 76c8ce785e488609a782ee60296d5f772c7ddcc4
+    edits: []
+sources:
+- label: release notes --changelog keeps a section's own heading, so the changelog gets the version twice and no command can remove the copy
+  url: item:DEF-088
+- label: FTR-033 change
+  url: commit:76c8ce785e488609a782ee60296d5f772c7ddcc4
+by: Claude
+origin: conversation
+at: 2026-11-24T03:53:28.098882731Z
+rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4

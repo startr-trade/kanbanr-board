@@ -1,0 +1,29 @@
+id: 20261124T051019Z-text-check
+kind: text-check
+subject:
+  item: DEF-034
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: It plans the docs/guide and docs/system layout; the DEF-034 files it matches (ci.yml, ci_local.py, package.json, dispatch.rs, releases.rs, main.rs) gained one check step and the release undo code, none of which is a path or section the layout item moves.
+  covers:
+    text_changed_at: 2026-11-17T00:45:38+05:30
+    text_hash: cd6bb3bc758bfa15
+    commits:
+    - 424b4b0b0af838edda9e4cff9579c90d6ac939fb
+    - c5003ae5db5b5c525af5ca7c7acd4dfd681e91db
+    - fbce3e806d197b9ee42ca06008030205456f7751
+    - d22abb58b600b4e11cfa98d27aa16a2c0306ec25
+    - 7d5815780d923f9afb47e7484fe996f92a9dec21
+    - e190ff311297a3d5676106f511b679bb6eb6aa53
+    - 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+    edits: []
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: DEF-034 change
+  url: commit:9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+by: Claude
+origin: conversation
+at: 2026-11-24T05:10:19.101505141Z
+rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8

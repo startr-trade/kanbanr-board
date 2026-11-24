@@ -1,0 +1,31 @@
+id: 20261124T045621Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: item:FTR-048
+fields:
+  outcome: confirmed
+  why: FTR-048 plans attention.rs mapping each review group to a Decisions line by key and warm routes, naming reviewgroups.rs; FTR-038 added reviewgroups.rs (summary, slice, evidence, POST /review/decide as the person-only Verdict::GroupDecision), three group reads with warm-up, rebuilt ReviewPage.tsx as a shell over pages/review/* components (GroupView, ReviewRow, the Evidence files), removed BatchBar, and made nothing arrive selected; the earlier routes, prepared confirm and reject and the verdict rules are unchanged. FTR-048 was built on reviewgroups::summary as designed.
+  covers:
+    text_changed_at: 2026-11-17T19:31:15+05:30
+    text_hash: d9b0b21a33698294
+    commits:
+    - 7ec343570ce9b7ec7b394ddc0cae639084eaa969
+    - 993a2a832ce1625947bd5f9f38584eaa3cf6e24f
+    - eee455ab73f504a17faf728d12c1daef33e36648
+    - ec00eb0a90bc0f66f49e7939ba69b657485868e2
+    - bb3a9241ea13dbc9b966b3a169eaca3dbd9fdd65
+    - db171d7102df0e16fb9b8064d138fa42fc8d886f
+    - 6c5a05ebf5f6ac4de963ca4ff722a40e087b74b9
+    - db7c9ad845b08052c1587d1c24e5067ece018077
+    edits:
+    - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+sources:
+- label: A Project Overview as the landing page, led by what needs the person and what is happening now
+  url: item:FTR-048
+- label: FTR-038 change
+  url: commit:db7c9ad845b08052c1587d1c24e5067ece018077
+by: Claude
+origin: conversation
+at: 2026-11-24T04:56:21.812424261Z
+rev: db7c9ad845b08052c1587d1c24e5067ece018077

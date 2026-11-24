@@ -1,0 +1,27 @@
+id: 20261124T041808Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:FTR-039
+fields:
+  outcome: confirmed
+  why: FTR-039 plans the cut list in releases.rs untested, a main.rs rule and types; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. untested and the cut condition are untouched, and the added item-table pills read existing fields.
+  covers:
+    text_changed_at: 2026-11-17T19:29:44+05:30
+    text_hash: dc979f51a035d223
+    commits:
+    - 251e4dfb6b07103edf853f746da029cc8a1656b7
+    - c1a9640c303929b9d72a55c70a180570a2fcb32e
+    - c9d0cd984d02dfd5838342d09fd656758d991966
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    edits:
+    - 21172a87bc63e19505ef32a88ae7c3206536c262
+sources:
+- label: "A manual check is only for a person's judgement: a rule kanbanr enforces, and one pass that clears the backlog"
+  url: item:FTR-039
+- label: FTR-041 change
+  url: commit:f10fa95d7f316fae0c781ef221f00b75cb50e343
+by: Claude
+origin: conversation
+at: 2026-11-24T04:18:08.918635802Z
+rev: f10fa95d7f316fae0c781ef221f00b75cb50e343

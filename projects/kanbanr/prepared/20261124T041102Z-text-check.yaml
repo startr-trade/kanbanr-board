@@ -1,0 +1,31 @@
+id: 20261124T041102Z-text-check
+kind: text-check
+subject:
+  item: FTR-046
+  target: item:FTR-048
+fields:
+  outcome: confirmed
+  why: FTR-048 names ci.yml, package.json, main.tsx and styles.css for its overview page, route and check; FTR-046 appends its own step/script and a /ui gallery route and moves tokens into ui/tokens.css, leaving FTR-048's landing-page design unchanged.
+  covers:
+    text_changed_at: 2026-11-17T19:31:15+05:30
+    text_hash: d9b0b21a33698294
+    commits:
+    - 8e9d52366f56b02b95312152a64644c39c9bb4b7
+    - ac8e2528b686a3ca910bafb557c331cebc32fe20
+    - ad33a7d1f993337571d50f4b595f37ac211b2471
+    - 9b78cbb75402eb0e6d318b04d2fe497d8eea98ad
+    - 90f6e720eaada85dbf58ce651b23d83f80a40db0
+    - a71134862f7552cafec2b0176c9a662bd5b209e7
+    - 0a93f75aeb45a7db3c4ae2d10152e2539f923bd0
+    - 588b099c7c67dbbdea81bf73ae0607d1af9e74e7
+    edits:
+    - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+sources:
+- label: A Project Overview as the landing page, led by what needs the person and what is happening now
+  url: item:FTR-048
+- label: FTR-046 change
+  url: commit:588b099c7c67dbbdea81bf73ae0607d1af9e74e7
+by: Claude
+origin: conversation
+at: 2026-11-24T04:11:02.59427966Z
+rev: 588b099c7c67dbbdea81bf73ae0607d1af9e74e7

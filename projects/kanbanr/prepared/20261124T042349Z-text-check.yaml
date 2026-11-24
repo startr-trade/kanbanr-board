@@ -1,0 +1,25 @@
+id: 20261124T042349Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:MNT-012
+fields:
+  outcome: confirmed
+  why: MNT-012 says 'per MNT-002 (X7) the user docs live under docs/guide/' and puts hosting.md at docs/guide/using/hosting.md and runs tools/docs/sync.sh, matching MNT-002's layout.
+  covers:
+    text_changed_at: 2026-11-21T09:28:09+05:30
+    text_hash: 8ec9eb675417d2b3
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    edits:
+    - 56e2262997fd835bdf24ddf04629e289675f9957
+sources:
+- label: A privacy pass over both boards before the hosted site is published
+  url: item:MNT-012
+- label: MNT-002 change
+  url: commit:3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+by: Claude
+origin: conversation
+at: 2026-11-24T04:23:49.893501982Z
+rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef

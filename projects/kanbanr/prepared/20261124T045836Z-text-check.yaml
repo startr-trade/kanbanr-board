@@ -1,0 +1,27 @@
+id: 20261124T045836Z-text-check
+kind: text-check
+subject:
+  item: FTR-040
+  target: item:FTR-030
+fields:
+  outcome: confirmed
+  why: FTR-030's interface section I-1..I-6 (repeatable --board, folder name is the board name, --data-dir refused and KANBANR_DATA_DIR ignored with --board, read-only by construction) matches e188867 and eb5abe0; its 'no --board option yet' line is the 0.7.0 what-exists, dated at design time.
+  covers:
+    text_changed_at: 2026-11-17T01:43:01+05:30
+    text_hash: 79c3ac0262f581de
+    commits:
+    - a29464062b9c8929675951611c8c592c8623ea7c
+    - eb5abe0bc2915d5f1414e481af214b747b3705f6
+    - f8fd209702b4109efebb26547883a389ea45b7d7
+    - e1888672c83c7c967affcfc990065a5108ceebb0
+    - aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+    edits: []
+sources:
+- label: Host a read-only monitor on Kubernetes, kept current from the board's git remote
+  url: item:FTR-030
+- label: FTR-040 change
+  url: commit:aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+by: Claude
+origin: conversation
+at: 2026-11-24T04:58:36.22703172Z
+rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3

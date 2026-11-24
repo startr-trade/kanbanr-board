@@ -233,7 +233,7 @@ A manual test says a person checked something, so kanbanr keeps who did it besid
 ([DEF-040](/p/kanbanr/feature/DEF-040)).
 
 - **One file per result, written once.** `manual/<YYYYMMDDTHHMMSSZ>-<CODE>-<R-n>.yaml` holds `code`,
-  `requirement`, `test`, `state` (`green` or `red`), `by`, `at`, and, when known, `origin`, `checked_rev`,
+  `requirement`, `test`, `state` (`green`, `red` or `retired`), `by`, `at`, and, when known, `origin`, `checked_rev`,
   `note` (at most 4000 characters) and `prepared` (the prepared record it was confirmed from). Unknown
   keys are kept through `extra`. Nothing new goes on the item's `TestRef`, so no approval lapses.
 - **The test's state is set as `kanbanr test` sets it.** The result file is written first; if setting
@@ -241,7 +241,7 @@ A manual test says a person checked something, so kanbanr keeps who did it besid
 - **Only a person records one.** A manual result is a verdict: `origin::verdict_refusal` refuses it from
   Claude through the tests route and through `batch`. Claude can prepare one instead (the `manual-test`
   kind, [FTR-034](/p/kanbanr/feature/FTR-034)), which the person confirms on the Review page.
-- **What waits.** `GET /projects/{p}/manual-tests` lists every manual test not green on an item outside a
+- **What waits.** `GET /projects/{p}/manual-tests` lists every manual test that is neither green nor retired, on an item outside a
   no-op status, live work first, with its requirement and the newest kept result.
 - **A walkthrough test is not a manual one** ([FTR-037](/p/kanbanr/feature/FTR-037)). A test of kind
   `walkthrough` is proved by a walkthrough run: automated evidence in check, drift and the retro, but its
@@ -412,5 +412,6 @@ A rename keeps the old code in the item's own file as `aliases`, a top-level lis
 ## What the index and the readiness read carry ([FTR-078](/p/kanbanr/feature/FTR-078), [DEF-104](/p/kanbanr/feature/DEF-104))
 
 Derived, never stored. `IndexItem.entered_on` is the day (`YYYY-MM-DD`) the item entered its current status, absent when no time is known. The index's `flow` is one `LaneFlow {status, days: [{day, entered, left}]}` per displayed lane for the last days (counted when the index is built; only days on which something moved). `NextStage` gained `checks`, a `CheckTally {family, asked, missing}` for each of the five families (`definition`, `approval`, `signoffs`, `tests`, `docs`), and `delegated`, the sign-off and approval gaps a delegation in force holds for Claude (`DelegatedGap {check, name, delegation, until}`); those gaps count in `missing` and stay out of `for_you`. Both are omitted when empty and additive.
+
 
 

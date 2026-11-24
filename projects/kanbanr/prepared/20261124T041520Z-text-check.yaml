@@ -1,0 +1,23 @@
+id: 20261124T041520Z-text-check
+kind: text-check
+subject:
+  item: MNT-007
+  target: item:FTR-059
+fields:
+  outcome: confirmed
+  why: FTR-059 names git.rs only for a test of the board .gitignore (ensure_secret_ignored); 185d103 changes git.rs's docs history path handling (verbatim prefix), not the gitignore appending the test pins.
+  covers:
+    text_changed_at: 2026-11-17T03:20:47+05:30
+    text_hash: 75abe033807d3d5a
+    commits:
+    - 185d1039eb844c61afa28276f1900458362e1cb5
+    edits: []
+sources:
+- label: kanbanr keeps its guarantees when other tools register the same hooks
+  url: item:FTR-059
+- label: MNT-007 change
+  url: commit:185d1039eb844c61afa28276f1900458362e1cb5
+by: Claude
+origin: conversation
+at: 2026-11-24T04:15:20.052461276Z
+rev: 185d1039eb844c61afa28276f1900458362e1cb5

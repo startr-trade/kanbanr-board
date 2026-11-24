@@ -1,0 +1,13 @@
+at: 2026-11-24T20:31:13.010549081Z
+rev: 15a967c07e19
+tests:
+- code: FEAT-084
+  requirement: R-1
+  test: view_daemon::the_monitor_is_served_from_the_binary_with_no_ui_dir
+  passed: false
+  ms: 376
+- code: FEAT-084
+  requirement: R-2
+  test: view_daemon::the_monitor_is_served_from_the_binary_with_no_ui_dir
+  passed: false
+  ms: 376

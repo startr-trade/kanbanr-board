@@ -1,0 +1,29 @@
+id: 20261124T045022Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: "The plan's one-holder chains (X15 project.rs: FTR-033 P6 -> FTR-005 T4; shared ci.yml, nav.ts, main.tsx, dispatch.rs, routes.rs) match FTR-005's commits 6e998ca, 4b324f6, e1f9964 in those files; its dated task graph is accurate for its moment."
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    text_hash: d44c43513720e0cc
+    commits:
+    - 39d6c09e658be665fe7a5f136781a6fbacd83a39
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - 22add6ef2b9678e64cc66c34cf4a53a09e83a872
+    - e1f9964d60c54e74d5a280e44cfc787fefdd1fb5
+    - 6e998caa3b9195d413ca6aa3b1ffa109d2378ad7
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    - 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: FTR-005 change
+  url: commit:4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+by: Claude
+origin: conversation
+at: 2026-11-24T04:50:22.703606335Z
+rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d

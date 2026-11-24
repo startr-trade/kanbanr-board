@@ -1,0 +1,24 @@
+id: 20261124T045137Z-text-check
+kind: text-check
+subject:
+  item: DEF-107
+  target: item:FTR-028
+fields:
+  outcome: confirmed
+  why: FTR-028 says a delegated verdict is recorded with origin delegated, by Claude and delegation DLG-n; DEF-107 changed only which stored record (the approval or the sign-off with the asked name) the CLI's confirmation line reads, so a person's terminal sign-off no longer reads as under DLG.
+  covers:
+    text_changed_at: 2026-11-17T19:30:22+05:30
+    text_hash: 07e3ee091085e8ac
+    commits:
+    - 31cd1104b9b908229e9b999cb2cd7451560b2553
+    edits:
+    - 77e5a37896d6e1f7912d948bbaf604c243305f42
+sources:
+- label: Decisions in one place, by the project's choice, with delegation
+  url: item:FTR-028
+- label: DEF-107 change
+  url: commit:31cd1104b9b908229e9b999cb2cd7451560b2553
+by: Claude
+origin: conversation
+at: 2026-11-24T04:51:37.575117853Z
+rev: 31cd1104b9b908229e9b999cb2cd7451560b2553

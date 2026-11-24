@@ -1,0 +1,28 @@
+id: 20261124T043503Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: item:FTR-037
+fields:
+  outcome: confirmed
+  why: FTR-037 says hooks.rs gains the run-only AskUserQuestion hook and Claude's questions are answered from the runbook; FTR-035's 6d1e3bc/73628de add the PostToolUse decisions heard hook and a hooks status warning for a PreToolUse hook on AskUserQuestion that exempts 'kanbanr walkthrough answer', so the walkthrough's hook is explicitly left allowed.
+  covers:
+    text_changed_at: 2026-11-17T19:29:29+05:30
+    text_hash: ef97517d6e9aefc5
+    commits:
+    - 6d1e3bc9e75b37773af12dc4fc5675e92a8a5aa8
+    - 26d9f33f3f5e5a9362599073a7921ed7280001ac
+    - 34c47ce1f07454f1f03fa2268735353959e05517
+    - 73628de691ce83c086ab94b3deb401e77049ccf9
+    - 601381902e53a1011556e9746b8c22d4b5069baa
+    edits:
+    - 60483c65081590f64b0960c754bf4a3063e00466
+sources:
+- label: "Walkthroughs that run themselves: the guide's runs driven headlessly, decisions taken on the scratch board by a scripted person, every question and board claim captured"
+  url: item:FTR-037
+- label: FTR-035 change
+  url: commit:601381902e53a1011556e9746b8c22d4b5069baa
+by: Claude
+origin: conversation
+at: 2026-11-24T04:35:03.011053612Z
+rev: 601381902e53a1011556e9746b8c22d4b5069baa

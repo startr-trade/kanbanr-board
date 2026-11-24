@@ -1,0 +1,27 @@
+id: 20261124T040800Z-text-check
+kind: text-check
+subject:
+  item: FTR-057
+  target: item:FTR-041
+fields:
+  outcome: confirmed
+  why: FTR-041 describes the Releases page summary, slices and release items; FTR-057 (287e0a2) extracted tests_due/button_text from releases.rs without changing the release buttons, and the CSS, package.json and types.ts changes were additive.
+  covers:
+    text_changed_at: 2026-11-17T19:31:29+05:30
+    text_hash: b1a64ede7fd3c9f5
+    commits:
+    - 287e0a2187a2e7224003e521cba97225cda6ef37
+    - d232d66ee17ccaafa39c168b0536ededcac1d63e
+    - 72f05539759bc62c984a651357d8b81cb7466a00
+    - 80d2cda12ee4722a894dfc58c38d4bdef79ef637
+    edits:
+    - a85739a621bc4414cce4d5002cad0a76c84d265f
+sources:
+- label: The Releases page groups releases into Current, Planned and Released tabs, each release an accordion with a table of its items
+  url: item:FTR-041
+- label: FTR-057 change
+  url: commit:80d2cda12ee4722a894dfc58c38d4bdef79ef637
+by: Claude
+origin: conversation
+at: 2026-11-24T04:08:00.501658722Z
+rev: 80d2cda12ee4722a894dfc58c38d4bdef79ef637

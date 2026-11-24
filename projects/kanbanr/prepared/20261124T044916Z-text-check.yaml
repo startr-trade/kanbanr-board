@@ -1,0 +1,26 @@
+id: 20261124T044916Z-text-check
+kind: text-check
+subject:
+  item: DEF-077
+  target: item:DEF-071
+fields:
+  outcome: confirmed
+  why: DEF-071 describes work_out pushing a branch reason to blocks, disabledWhy and the promote output; DEF-077 (09891d4) adds an implied items_merged check to work_out for the stage that moves main and does not touch the branch step.
+  covers:
+    text_changed_at: 2026-11-17T19:31:08+05:30
+    text_hash: 9a42cacb657d7117
+    commits:
+    - 09891d4ed3fc1374831a2e4100031e186fa74fac
+    - 57ee30d8cbfdc18a076f17d71243f06e07c8af39
+    - 1bef95424ee7346b7df1515a3e283c89026660a8
+    edits:
+    - da9644c71e95c55ca69344715db18d1ecfaf4327
+sources:
+- label: The Releases page disables a promotion blocked by an existing release branch and does not say why
+  url: item:DEF-071
+- label: DEF-077 change
+  url: commit:1bef95424ee7346b7df1515a3e283c89026660a8
+by: Claude
+origin: conversation
+at: 2026-11-24T04:49:16.629521186Z
+rev: 1bef95424ee7346b7df1515a3e283c89026660a8

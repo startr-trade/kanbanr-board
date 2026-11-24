@@ -1,0 +1,25 @@
+id: 20261124T044652Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: doc:notes/SPK-001-view-at-a-position.md
+fields:
+  outcome: confirmed
+  why: "A dated spike note (15 Nov): it records views.rs facts_version and says the facts revision is '' until FTR-005's record exists (facts::content_rev), which was true of the spike; 39d6c09 later wires that exact function, as the note anticipates."
+  covers:
+    text_changed_at: 2026-11-15T15:53:16+05:30
+    text_hash: f5e7767802131c5c
+    commits:
+    - 39d6c09e658be665fe7a5f136781a6fbacd83a39
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    edits: []
+sources:
+- label: "SPK-001 result: a view at a position (main, a branch, uncommitted)"
+  url: doc:notes/SPK-001-view-at-a-position.md
+- label: FTR-005 change
+  url: commit:0ebad249ea965f968a2966f85eacf2ba6c5c5131
+by: Claude
+origin: conversation
+at: 2026-11-24T04:46:52.015931203Z
+rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131

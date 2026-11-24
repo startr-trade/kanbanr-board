@@ -1,0 +1,29 @@
+id: 20261124T201949Z-text-check
+kind: text-check
+subject:
+  item: DEF-095
+  target: item:FTR-055
+fields:
+  outcome: confirmed
+  why: FTR-055 says prepare gate takes --batch and sends it in the body; DEF-095 added only a stderr warning to the same command and left batch handling alone
+  covers:
+    text_changed_at: 2026-11-24T12:02:46+05:30
+    text_hash: ca2626a2ca8ef6c6
+    commits:
+    - 03a261e3ca853ff4b6e7022e552614dc0feabd8b
+    - 1cc231dd2eb1ee3b5a88fe5a72a69e282c95861a
+    - ee89e61ecd696d6b1374b438d5049e8be6d9eca9
+    - da8ee12f950f2c42e4786f88d58cb5ba801d025c
+    - a8e6acc76dd832f620b239e5ac7913c5848572e3
+    edits:
+    - a8aea4d119b84f01cb29942adb765a8d9a3bd5d9
+    - 150d684717134c5b85812aab10dd52f0c8c1418c
+sources:
+- label: kanbanr prepare ratify and the other prepare commands take --batch
+  url: item:FTR-055
+- label: DEF-095 change
+  url: commit:a8e6acc76dd832f620b239e5ac7913c5848572e3
+by: Claude
+origin: conversation
+at: 2026-11-24T20:19:49.577435775Z
+rev: a8e6acc76dd832f620b239e5ac7913c5848572e3

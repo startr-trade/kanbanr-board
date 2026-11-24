@@ -1,0 +1,24 @@
+id: 20261124T041040Z-text-check
+kind: text-check
+subject:
+  item: FTR-030
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: Dated plan (17 Nov) naming store.rs and scripts/ci_local.py for FTR-030's tasks; the commits ddcea34 (load_index on a read-only board) and 29e6e47 (deploy.yml classified in ci_local.py) are those tasks, so the record is accurate for its moment.
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    text_hash: d44c43513720e0cc
+    commits:
+    - ddcea34a7566eb73c3c74f33645205a1852d78a9
+    - 29e6e47758329cc5cbb67eadef21cb3672735e5c
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: FTR-030 change
+  url: commit:29e6e47758329cc5cbb67eadef21cb3672735e5c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:10:40.599808818Z
+rev: 29e6e47758329cc5cbb67eadef21cb3672735e5c

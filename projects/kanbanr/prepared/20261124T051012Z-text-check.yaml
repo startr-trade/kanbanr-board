@@ -1,0 +1,27 @@
+id: 20261124T051012Z-text-check
+kind: text-check
+subject:
+  item: DEF-034
+  target: item:FTR-057
+fields:
+  outcome: confirmed
+  why: It reads releases newest first by releases::version_key (DEF-034) and shows holds like 'Promote v0.7.0 to main', which is exactly the versioned label d22abb58 produces; its quotes of the old 'Promote to main' on 16 Nov are the record of that day.
+  covers:
+    text_changed_at: 2026-11-17T09:35:12+05:30
+    text_hash: ea8f1cc61085f7a6
+    commits:
+    - 424b4b0b0af838edda9e4cff9579c90d6ac939fb
+    - c5003ae5db5b5c525af5ca7c7acd4dfd681e91db
+    - fbce3e806d197b9ee42ca06008030205456f7751
+    - d22abb58b600b4e11cfa98d27aa16a2c0306ec25
+    - 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+    edits: []
+sources:
+- label: The Review page groups manual checks by item and puts the release being shipped first
+  url: item:FTR-057
+- label: DEF-034 change
+  url: commit:9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+by: Claude
+origin: conversation
+at: 2026-11-24T05:10:12.726100301Z
+rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8

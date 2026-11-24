@@ -1,0 +1,25 @@
+id: 20261124T045048Z-text-check
+kind: text-check
+subject:
+  item: DEF-095
+  target: item:DEF-071
+fields:
+  outcome: confirmed
+  why: DEF-071 names main.rs's promote output and ReleasesPage.tsx's ReleaseButton and disabled sentence; DEF-095 (a8e6acc, da8ee12) added a 'Prepared, not required' section and a stderr warning for prepare gate, not those.
+  covers:
+    text_changed_at: 2026-11-17T19:31:08+05:30
+    text_hash: 9a42cacb657d7117
+    commits:
+    - da8ee12f950f2c42e4786f88d58cb5ba801d025c
+    - a8e6acc76dd832f620b239e5ac7913c5848572e3
+    edits:
+    - da9644c71e95c55ca69344715db18d1ecfaf4327
+sources:
+- label: The Releases page disables a promotion blocked by an existing release branch and does not say why
+  url: item:DEF-071
+- label: DEF-095 change
+  url: commit:a8e6acc76dd832f620b239e5ac7913c5848572e3
+by: Claude
+origin: conversation
+at: 2026-11-24T04:50:48.73469062Z
+rev: a8e6acc76dd832f620b239e5ac7913c5848572e3

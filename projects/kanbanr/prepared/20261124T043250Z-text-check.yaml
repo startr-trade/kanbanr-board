@@ -1,0 +1,24 @@
+id: 20261124T043250Z-text-check
+kind: text-check
+subject:
+  item: FTR-004
+  target: item:MNT-011
+fields:
+  outcome: confirmed
+  why: MNT-011's only flagged name is '--json' in 'kanbanr feature show <CODE> --json must show tests_only_change true'; FTR-004's 3c008e4 added --json to doc show and does not change feature show --json.
+  covers:
+    text_changed_at: 2026-11-17T19:29:45+05:30
+    text_hash: 9eb7206394464805
+    commits:
+    - 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+    edits:
+    - b332fef3f1bb7dcec87d4551a14ac9ef67411bf2
+sources:
+- label: The judgement pass over the board's open manual tests
+  url: item:MNT-011
+- label: FTR-004 change
+  url: commit:3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+by: Claude
+origin: conversation
+at: 2026-11-24T04:32:50.305733782Z
+rev: 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52

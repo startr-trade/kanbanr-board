@@ -1,0 +1,26 @@
+id: 20261124T044931Z-text-check
+kind: text-check
+subject:
+  item: DEF-077
+  target: item:DEF-078
+fields:
+  outcome: confirmed
+  why: DEF-078 names releases.rs, gitmodel.rs and main.rs for patch notes and redrafting on merge; DEF-077's 09891d4/b97bdcc add an implied condition and integrates_into_release without changing notes() or the redraft, and the A-P2 note says the redraft happens on the same merge.
+  covers:
+    text_changed_at: 2026-11-17T19:27:46+05:30
+    text_hash: a25791ea5de3cf3f
+    commits:
+    - b97bdccd6b74341fbd92b03bed2f3bd9654fa0fc
+    - 09891d4ed3fc1374831a2e4100031e186fa74fac
+    - 57ee30d8cbfdc18a076f17d71243f06e07c8af39
+    edits:
+    - 70dbde7b36031bcaf532835eaa3d6fb4cfb43622
+sources:
+- label: A patch release's notes list every item of the release it patches, as if they were new
+  url: item:DEF-078
+- label: DEF-077 change
+  url: commit:57ee30d8cbfdc18a076f17d71243f06e07c8af39
+by: Claude
+origin: conversation
+at: 2026-11-24T04:49:31.823838529Z
+rev: 57ee30d8cbfdc18a076f17d71243f06e07c8af39

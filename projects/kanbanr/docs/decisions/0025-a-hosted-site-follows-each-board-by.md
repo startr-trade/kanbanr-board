@@ -77,3 +77,20 @@ how:
 - The sync image is trusted at its digest. It sits outside kanbanr's own scan and attestation.
 - A wrong owner or a shallow clone shows up as "history can't be read" in `/api/boards`
   ([DEF-080](/p/kanbanr/feature/DEF-080)) rather than going unnoticed.
+
+## Compliance
+
+- `deploy/modules/kanbanr-site/tests/module.tftest.hcl`, run `a_list_of_one_makes_one_deployment_and_one_sync_per_board`: a list of one board makes one deployment and one sync.
+- `deploy/modules/kanbanr-site/tests/module.tftest.hcl`, run `two_boards_make_two_clones_two_syncs_and_one_monitor`: two boards make two clones, two syncs and one monitor.
+- `deploy/modules/kanbanr-site/tests/module.tftest.hcl`, run `the_monitor_is_non_root_read_only_and_probes_as_localhost`: the monitor runs non-root with a read-only mount.
+- `deploy/tests/test_sync_sh.py::test_clone_makes_a_full_checkout_owned_by_the_runner`: the clone is full, not shallow or blob-less, and owned by the user that runs the monitor.
+- `deploy/tests/test_sync_sh.py::test_a_failed_clone_leaves_no_partial_checkout`: a failed clone leaves no partial checkout.
+- `deploy/tests/test_sync_sh.py::test_clone_twice_keeps_the_first_checkout`: a second clone keeps the first checkout.
+- `deploy/tests/test_sync_sh.py::test_clone_all_clones_each_board_and_stops_at_a_failure`: every board gets its own clone, and the run stops at the first failure.
+- `deploy/tests/test_sync_sh.py::test_follow_fast_forwards_in_place`: a pull fast-forwards the checkout in place, with no folder swap.
+- `deploy/tests/test_sync_sh.py::test_follow_all_runs_one_loop_per_board`: each board gets its own follow loop.
+- `deploy/tests/test_sync_sh.py::test_follow_keeps_the_checkout_when_the_remote_is_not_a_fast_forward`: a remote that is not a fast-forward leaves the checkout as it was.
+- `deploy/tests/test_sync_sh.py::test_follow_backs_off_on_failed_fetches_and_recovers`: failed fetches back off, and the loop recovers when they stop.
+- `deploy/tests/test_sync_sh.py::test_follow_reports_a_stalled_loop_to_its_probe`: a stalled loop is reported to the liveness probe.
+- `store::tests::a_missing_index_on_a_read_only_board_is_built_in_memory`: a read-only board with no index still reads, building it in memory without writing.
+- The hosted-site end-to-end run ([FTR-030](/p/kanbanr/feature/FTR-030)): one site serves two boards, a pushed change shows within one pull interval, and live refresh fires for a pulled change. It runs only in the deploy environment.

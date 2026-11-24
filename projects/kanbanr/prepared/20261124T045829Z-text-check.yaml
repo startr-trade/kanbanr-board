@@ -1,0 +1,28 @@
+id: 20261124T045829Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: item:FTR-016
+fields:
+  outcome: confirmed
+  why: "FTR-016's katalogr: generator prefix, repo:<path> and the catalog's source/level fields (the optional link) match catalog.rs (generator kanbanr:<view> or katalogr:<op>, REPO_PREFIX); FTR-005's routes and doctor scan sit beside FTR-016's own."
+  covers:
+    text_changed_at: 2026-11-17T12:37:32+05:30
+    text_hash: 51bfcec23311cbe9
+    commits:
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - 22add6ef2b9678e64cc66c34cf4a53a09e83a872
+    - e1f9964d60c54e74d5a280e44cfc787fefdd1fb5
+    - 6e998caa3b9195d413ca6aa3b1ffa109d2378ad7
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    - 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+    edits: []
+sources:
+- label: An optional link to katalogr
+  url: item:FTR-016
+- label: FTR-005 change
+  url: commit:4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+by: Claude
+origin: conversation
+at: 2026-11-24T04:58:29.18253767Z
+rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d

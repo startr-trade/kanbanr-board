@@ -1,0 +1,26 @@
+id: 20261124T045955Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: item:MNT-009
+fields:
+  outcome: confirmed
+  why: MNT-009's 'add' and main.rs mentions are about 'kanbanr doc add --file' for ADR tags and the stored requirement tags (line 83, which names FTR-005 only as a holder of one tag); FTR-005's new commands change none of that.
+  covers:
+    text_changed_at: 2026-11-17T02:10:48+05:30
+    text_hash: a2a3f4b1b8898d0f
+    commits:
+    - 22add6ef2b9678e64cc66c34cf4a53a09e83a872
+    - e1f9964d60c54e74d5a280e44cfc787fefdd1fb5
+    - 6e998caa3b9195d413ca6aa3b1ffa109d2378ad7
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    edits: []
+sources:
+- label: Normalise the ISO 25010 tags on requirements and the Zachman tags on ADRs
+  url: item:MNT-009
+- label: FTR-005 change
+  url: commit:0ebad249ea965f968a2966f85eacf2ba6c5c5131
+by: Claude
+origin: conversation
+at: 2026-11-24T04:59:55.371413608Z
+rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131

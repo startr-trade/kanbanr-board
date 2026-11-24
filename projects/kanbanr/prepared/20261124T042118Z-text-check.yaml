@@ -1,0 +1,25 @@
+id: 20261124T042118Z-text-check
+kind: text-check
+subject:
+  item: FTR-047
+  target: doc:notes/ux-critique-2026-11-18.md
+fields:
+  outcome: confirmed
+  why: "A dated critique (18 Nov): it counts 338 px literals in styles.css and 9 legacy aliases, and proposes extending check-ui-tokens.mjs; it records the state it read in the line worktree that morning, and FTR-047's later commits (8f9e01f widening the lint to page stylesheets) are the follow-up it asks for, so it remains accurate as a record of its moment."
+  covers:
+    text_changed_at: 2026-11-18T00:31:15+05:30
+    text_hash: e1bad1ba1423f120
+    commits:
+    - 8f9e01f3fc05b47540e72a7be36a6ab71b3a390b
+    - 9832017ac912ab6bf54daa8454d2980ff4b8dc03
+    - e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+    edits: []
+sources:
+- label: "kanbanr monitor: UX, IA and visual-design critique before v0.8.0"
+  url: doc:notes/ux-critique-2026-11-18.md
+- label: FTR-047 change
+  url: commit:e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+by: Claude
+origin: conversation
+at: 2026-11-24T04:21:18.599692823Z
+rev: e3d7f38f2814c7d93302fdc75be1da5d4afd6022

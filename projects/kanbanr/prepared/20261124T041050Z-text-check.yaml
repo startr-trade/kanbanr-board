@@ -1,0 +1,31 @@
+id: 20261124T041050Z-text-check
+kind: text-check
+subject:
+  item: FTR-046
+  target: item:FTR-047
+fields:
+  outcome: confirmed
+  why: FTR-047 names ci.yml, package.json, check-affordance.mjs, render.mjs, main.tsx and styles.css as files its navigation work edits; FTR-046 (8e9d523, ac8e252, 588b099) only adds a token check, a small check-affordance edit for the kit and the /ui gallery route, none of which changes the grouped-navigation design.
+  covers:
+    text_changed_at: 2026-11-17T19:30:08+05:30
+    text_hash: 2c791bfb037d746b
+    commits:
+    - 8e9d52366f56b02b95312152a64644c39c9bb4b7
+    - ac8e2528b686a3ca910bafb557c331cebc32fe20
+    - ad33a7d1f993337571d50f4b595f37ac211b2471
+    - 9b78cbb75402eb0e6d318b04d2fe497d8eea98ad
+    - 90f6e720eaada85dbf58ce651b23d83f80a40db0
+    - a71134862f7552cafec2b0176c9a662bd5b209e7
+    - 0a93f75aeb45a7db3c4ae2d10152e2539f923bd0
+    - 588b099c7c67dbbdea81bf73ae0607d1af9e74e7
+    edits:
+    - 6de2cffe88c03184dd8ce6745a4e6daedb14dcc4
+sources:
+- label: Grouped navigation, and a mobile menu, for the monitor
+  url: item:FTR-047
+- label: FTR-046 change
+  url: commit:588b099c7c67dbbdea81bf73ae0607d1af9e74e7
+by: Claude
+origin: conversation
+at: 2026-11-24T04:10:50.218329008Z
+rev: 588b099c7c67dbbdea81bf73ae0607d1af9e74e7

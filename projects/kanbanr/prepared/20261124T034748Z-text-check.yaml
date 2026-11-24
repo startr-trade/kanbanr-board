@@ -1,0 +1,26 @@
+id: 20261124T034748Z-text-check
+kind: text-check
+subject:
+  item: DEF-090
+  target: item:FTR-038
+fields:
+  outcome: confirmed
+  why: FTR-038 lists ReviewPage.tsx as rewritten into a shell, orders itself after DEF-090 (X4) and says PreparedPanel is reused by the evidence views. DEF-090 added inFlight.ts, an Outcome and outcomeLine in manualTests.ts, an OutcomeChip and failure helper in ReviewPage.tsx, a one-request-per-press guard in PreparedPanel.tsx, a check:review-outcome script with its package.json and ci.yml and ci_local.py lines; no route, signature or read was removed. The page's six reads and the panel it names still exist.
+  covers:
+    text_changed_at: 2026-11-17T19:27:21+05:30
+    text_hash: 2c12549f82d10c9f
+    commits:
+    - 1a6c9376abc78717d88aaa4f5f105bc22f81d9c4
+    - 286323744b09e569b646326e8e1caa465336e30a
+    - 37f5171ac032bf4cb9e1d71d175844696c471e91
+    edits:
+    - 6c1b159dff898aff408d62c1b96e847389969b31
+sources:
+- label: The Review page groups waiting decisions by the decision, and the person selects within one group
+  url: item:FTR-038
+- label: DEF-090 change
+  url: commit:37f5171ac032bf4cb9e1d71d175844696c471e91
+by: Claude
+origin: conversation
+at: 2026-11-24T03:47:48.907676961Z
+rev: 37f5171ac032bf4cb9e1d71d175844696c471e91

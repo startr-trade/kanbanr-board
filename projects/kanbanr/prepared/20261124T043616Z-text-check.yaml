@@ -1,0 +1,25 @@
+id: 20261124T043616Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: item:MNT-011
+fields:
+  outcome: confirmed
+  why: MNT-011's only flagged name is '--json' in 'kanbanr feature show <CODE> --json must show tests_only_change true'; FTR-035's 34c47ce adds --json to decisions question only and does not change feature show --json.
+  covers:
+    text_changed_at: 2026-11-17T19:29:45+05:30
+    text_hash: 9eb7206394464805
+    commits:
+    - 34c47ce1f07454f1f03fa2268735353959e05517
+    - 601381902e53a1011556e9746b8c22d4b5069baa
+    edits:
+    - b332fef3f1bb7dcec87d4551a14ac9ef67411bf2
+sources:
+- label: The judgement pass over the board's open manual tests
+  url: item:MNT-011
+- label: FTR-035 change
+  url: commit:601381902e53a1011556e9746b8c22d4b5069baa
+by: Claude
+origin: conversation
+at: 2026-11-24T04:36:16.992540463Z
+rev: 601381902e53a1011556e9746b8c22d4b5069baa

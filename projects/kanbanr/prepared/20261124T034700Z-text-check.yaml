@@ -1,0 +1,25 @@
+id: 20261124T034700Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: doc:notes/monitor-recommendation-2026-11-16.md
+fields:
+  outcome: confirmed
+  why: Every 'scope' in the note is plan or sprint scope ('scope is frozen', '?scope=current'), not the ApprovalEvent.scope='tests' field FTR-039 added (d49555f); the note records its own moment (2026-11-16) accurately.
+  covers:
+    text_changed_at: 2026-11-17T19:08:58+05:30
+    text_hash: ae1d742e1ad9b24e
+    commits:
+    - d49555fd305fda8ba5b99d5d7d64997805a339df
+    edits:
+    - 93309d8d98ac6e55f1b72cdfb6d6413f674f1816
+    - 83a93f56ce0d7749f4a3a9f55d8da091b7765f67
+sources:
+- label: "The monitor: a recommendation to redesign it for deciding and planning (16 Nov 2026)"
+  url: doc:notes/monitor-recommendation-2026-11-16.md
+- label: FTR-039 change
+  url: commit:d49555fd305fda8ba5b99d5d7d64997805a339df
+by: Claude
+origin: conversation
+at: 2026-11-24T03:47:00.914643641Z
+rev: d49555fd305fda8ba5b99d5d7d64997805a339df

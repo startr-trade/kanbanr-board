@@ -1,0 +1,25 @@
+id: 20261124T035509Z-text-check
+kind: text-check
+subject:
+  item: FTR-059
+  target: item:DEF-083
+fields:
+  outcome: confirmed
+  why: "DEF-083's design (line 153: message_verdict skips the line refusal when setup_commit or block_commit holds; R-2 'wip' stays refused with the block hint) still holds after fea0125, which only adds a refusal of a non-setup, non-block message inside the window, as the guard does. Its --no-verify and KANBANR_* lines are unchanged facts (guard still refuses --no-verify)."
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    text_hash: 0b3c16065177c4f6
+    commits:
+    - 8b46e5280a0c91b10a0d898ae412f90af066cc8b
+    - cd02674c326b80274035462b3a92c1a54ae53265
+    - fea0125b7a1106507ccadeeb6464699b28b37e19
+    edits: []
+sources:
+- label: Agreeing the charter after setup leaves CLAUDE.md modified on main, so Promote to main refuses the dirty checkout
+  url: item:DEF-083
+- label: FTR-059 change
+  url: commit:fea0125b7a1106507ccadeeb6464699b28b37e19
+by: Claude
+origin: conversation
+at: 2026-11-24T03:55:09.661405561Z
+rev: fea0125b7a1106507ccadeeb6464699b28b37e19

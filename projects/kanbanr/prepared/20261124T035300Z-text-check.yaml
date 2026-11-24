@@ -1,0 +1,24 @@
+id: 20261124T035300Z-text-check
+kind: text-check
+subject:
+  item: MNT-009
+  target: item:FTR-030
+fields:
+  outcome: confirmed
+  why: FTR-030 names main.rs for the hosting commands and store.rs for sync reads; MNT-009 added a vocab module (canonical ISO 25010 tags and Zachman columns), made the definition write store new tags canonical in store.rs, made adr new/create_with_body refuse unknown values, made doctor count a quality once and warn on an unknown Zachman column, and reworded one adr new help line in main.rs The store.rs edit is confined to the definition write, which FTR-030 does not plan to change.
+  covers:
+    text_changed_at: 2026-11-17T01:43:01+05:30
+    text_hash: 79c3ac0262f581de
+    commits:
+    - d25a3ff2a0112b7b5d941bda33812f0c60384ee3
+    - 40ba70ed1775a2a05ad05f8f69502bd85fdf7b19
+    edits: []
+sources:
+- label: Host a read-only monitor on Kubernetes, kept current from the board's git remote
+  url: item:FTR-030
+- label: MNT-009 change
+  url: commit:40ba70ed1775a2a05ad05f8f69502bd85fdf7b19
+by: Claude
+origin: conversation
+at: 2026-11-24T03:53:00.21542574Z
+rev: 40ba70ed1775a2a05ad05f8f69502bd85fdf7b19

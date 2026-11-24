@@ -1,0 +1,27 @@
+id: 20261124T045658Z-text-check
+kind: text-check
+subject:
+  item: DEF-104
+  target: doc:design/components/monitor.md
+fields:
+  outcome: confirmed
+  why: The doc's 'Needs you in delegated mode' section and the index fields (NextStage.delegated, held_by, Attention.delegated, nextStageHint, delegatedHints, needsYouParts, DelegatedParts.tsx) describe what 7cc0a91, 7bff2be, 421cf4e and 68cec39 built; its token names (--accent, --text-muted, --text) and the stepper wording are used, not redefined.
+  covers:
+    text_changed_at: 2026-11-17T18:53:16+05:30
+    text_hash: 4fdb193b0ddd6933
+    commits:
+    - 7cc0a91bff708ed1079f7f8b248af367e4a9bd8f
+    - 7bff2be850c443d3c91abda4cbfc6610095e466c
+    - 421cf4e5ad11086047b33e85524fa976f7c8eb1b
+    - e3284e8feb1d6a3ec07138cadee6c5be40f3e1fb
+    edits:
+    - 59c431aae37cc2b73701b42cf839c78923268d26
+sources:
+- label: The monitor
+  url: doc:design/components/monitor.md
+- label: DEF-104 change
+  url: commit:e3284e8feb1d6a3ec07138cadee6c5be40f3e1fb
+by: Claude
+origin: conversation
+at: 2026-11-24T04:56:58.809643945Z
+rev: e3284e8feb1d6a3ec07138cadee6c5be40f3e1fb

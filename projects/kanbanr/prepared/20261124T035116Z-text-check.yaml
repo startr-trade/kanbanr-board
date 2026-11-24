@@ -1,0 +1,23 @@
+id: 20261124T035116Z-text-check
+kind: text-check
+subject:
+  item: MNT-009
+  target: item:FTR-002
+fields:
+  outcome: confirmed
+  why: FTR-002 names main.rs for the gate-requirement commands; MNT-009 changed only one adr new help string there, which FTR-002 does not describe.
+  covers:
+    text_changed_at: 2026-11-08T10:31:20+05:30
+    text_hash: 237ec9a5cd89efac
+    commits:
+    - 40ba70ed1775a2a05ad05f8f69502bd85fdf7b19
+    edits: []
+sources:
+- label: A release stage can require that the gate passed
+  url: item:FTR-002
+- label: MNT-009 change
+  url: commit:40ba70ed1775a2a05ad05f8f69502bd85fdf7b19
+by: Claude
+origin: conversation
+at: 2026-11-24T03:51:16.342810896Z
+rev: 40ba70ed1775a2a05ad05f8f69502bd85fdf7b19

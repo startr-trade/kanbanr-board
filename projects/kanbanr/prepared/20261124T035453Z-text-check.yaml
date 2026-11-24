@@ -1,0 +1,24 @@
+id: 20261124T035453Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: item:DOC-008
+fields:
+  outcome: confirmed
+  why: DOC-008 says which speed-ups apply come from the project's baseline once FTR-033 exists; FTR-033 now provides the baseline and the guides' interface wording is kept through it, so the sentence is accurate.
+  covers:
+    text_changed_at: 2026-11-13T19:41:42+05:30
+    text_hash: 16ad9285d6fc6a92
+    commits:
+    - 8bfb240d79365b57c5b81ac7e404f81d95907f78
+    - 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+    edits: []
+sources:
+- label: "The process guides: style questions, one push path, recording CI, and a staged pipeline"
+  url: item:DOC-008
+- label: FTR-033 change
+  url: commit:7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+by: Claude
+origin: conversation
+at: 2026-11-24T03:54:53.940658893Z
+rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0

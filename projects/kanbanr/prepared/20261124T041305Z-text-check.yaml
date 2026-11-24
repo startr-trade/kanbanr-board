@@ -1,0 +1,26 @@
+id: 20261124T041305Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:DEF-089
+fields:
+  outcome: confirmed
+  why: DEF-089 states 'Per MNT-002 (conflicts X7), the user docs live under docs/guide/' and names docs/guide/reference/cli.md and docs/guide/project/walkthrough.md, matching the layout MNT-002 made.
+  covers:
+    text_changed_at: 2026-11-17T19:28:30+05:30
+    text_hash: b5a2398d394ba3f9
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    edits:
+    - cdcd7cbd5828e442172e3faf68a51d0efb0b4d9f
+    - dcaf8dc61c191e826058e5b80ca4edade4c97917
+sources:
+- label: A walkthrough's prepared results name the commit checked out where it ran, not the build it tested
+  url: item:DEF-089
+- label: MNT-002 change
+  url: commit:3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+by: Claude
+origin: conversation
+at: 2026-11-24T04:13:05.297187221Z
+rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef

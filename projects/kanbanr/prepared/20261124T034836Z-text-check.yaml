@@ -1,0 +1,28 @@
+id: 20261124T034836Z-text-check
+kind: text-check
+subject:
+  item: FTR-078
+  target: item:DEF-081
+fields:
+  outcome: confirmed
+  why: DEF-081 plans monitorindex.rs compact, the index route and the page conversions including BoardPage. FTR-078 added a CheckFamily tally (docs, tests, signoffs, definition, approval), Doing and req_proven fields in readiness.rs, a flow and entered-status day in monitorindex.rs, the board components and model, optional types and a urls entry, and a words prop on StageStepper; nothing existing was renamed or removed. It is a plan of its own moment and its tests still describe the original index.
+  covers:
+    text_changed_at: 2026-11-17T19:27:07+05:30
+    text_hash: bf0ad2241c715b32
+    commits:
+    - 09a5c6167db22a71c58d2b3bedd91a126df25835
+    - e3c37eb5f3b2db118fa27c74ae25cc6b3850eee9
+    - 7bc770ebe6cb9c99d62cefd32adbe992f702f7c6
+    - 3c8951ae4a7fcea71c9deac0efab50167f280fde
+    - 9e9886dd820fa610c31a6ca10e5400f5f280e58b
+    edits:
+    - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+sources:
+- label: Every monitor page fetches the whole 4 MB board two or three times, uncompressed and uncached
+  url: item:DEF-081
+- label: FTR-078 change
+  url: commit:9e9886dd820fa610c31a6ca10e5400f5f280e58b
+by: Claude
+origin: conversation
+at: 2026-11-24T03:48:36.332867008Z
+rev: 9e9886dd820fa610c31a6ca10e5400f5f280e58b

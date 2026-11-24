@@ -1,0 +1,28 @@
+id: 20261124T045041Z-text-check
+kind: text-check
+subject:
+  item: DEF-102
+  target: item:DEF-050
+fields:
+  outcome: confirmed
+  why: DEF-050's rule (a covering text check; edits recorded and reopening the flag) still holds in prepared::settles; DEF-102 added text_hash to flag_for and covers beside it, so its four/five-argument signature note records DEF-050's moment.
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    text_hash: e6c750ef4d4f5499
+    commits:
+    - 49b8c2a53ec0b9e5bfd07bcf8e7f0a7eef5ff2a1
+    - 596a770793efa573a22ca6a23e3e0fb97a2ca4ef
+    - 8c2fd11f97b3a7294e2eebb4aaa9c4440fc27049
+    - a3b6573aec8e0ba534ba0403e53d6e015996282d
+    - 96241f02008158c3a635f607fbf5230929e5f923
+    - f3c8e32b4dc589377ae486094c8b31b6df5eac55
+    edits: []
+sources:
+- label: A sign-off can rest on a text edited only to clear its flag
+  url: item:DEF-050
+- label: DEF-102 change
+  url: commit:f3c8e32b4dc589377ae486094c8b31b6df5eac55
+by: Claude
+origin: conversation
+at: 2026-11-24T04:50:41.962022871Z
+rev: f3c8e32b4dc589377ae486094c8b31b6df5eac55

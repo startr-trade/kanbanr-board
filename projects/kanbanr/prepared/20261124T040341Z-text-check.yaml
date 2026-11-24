@@ -1,0 +1,25 @@
+id: 20261124T040341Z-text-check
+kind: text-check
+subject:
+  item: FTR-057
+  target: item:DEF-078
+fields:
+  outcome: confirmed
+  why: DEF-078 names releases::notes, ship_release, work_prepare and work_out for its notes redraft; FTR-057 (287e0a2, d232d66) touched work_out only to extract tests_due/button_text and added holding fields, leaving notes() and the redraft untouched.
+  covers:
+    text_changed_at: 2026-11-17T19:27:46+05:30
+    text_hash: a25791ea5de3cf3f
+    commits:
+    - 287e0a2187a2e7224003e521cba97225cda6ef37
+    - d232d66ee17ccaafa39c168b0536ededcac1d63e
+    edits:
+    - 70dbde7b36031bcaf532835eaa3d6fb4cfb43622
+sources:
+- label: A patch release's notes list every item of the release it patches, as if they were new
+  url: item:DEF-078
+- label: FTR-057 change
+  url: commit:d232d66ee17ccaafa39c168b0536ededcac1d63e
+by: Claude
+origin: conversation
+at: 2026-11-24T04:03:41.584308779Z
+rev: d232d66ee17ccaafa39c168b0536ededcac1d63e

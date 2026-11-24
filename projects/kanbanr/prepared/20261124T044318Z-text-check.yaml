@@ -1,0 +1,26 @@
+id: 20261124T044318Z-text-check
+kind: text-check
+subject:
+  item: DEF-071
+  target: item:FTR-033
+fields:
+  outcome: confirmed
+  why: FTR-033's 'adopted' wording is about adopting a pack version, and its releases.rs change (baseline stage gates) is separate from DEF-071's branch-adoption refusal.
+  covers:
+    text_changed_at: 2026-11-17T19:31:27+05:30
+    text_hash: cab67cf13b3babc9
+    commits:
+    - fb9e2de654b06e8dc0c1572e04d5c1e69be70bb9
+    - 04d499e94dac27ad7af06d43f044feb7a68a2b7e
+    - cfc8942e372f3d66d172a78f548478b3bc90281a
+    edits:
+    - b2dc55933c6343d283227afe50a404cf79d7afd1
+sources:
+- label: A project's engineering baseline, built from a practice profile asked at setup or when first needed
+  url: item:FTR-033
+- label: DEF-071 change
+  url: commit:cfc8942e372f3d66d172a78f548478b3bc90281a
+by: Claude
+origin: conversation
+at: 2026-11-24T04:43:18.059929032Z
+rev: cfc8942e372f3d66d172a78f548478b3bc90281a

@@ -1,0 +1,23 @@
+id: 20261124T045326Z-text-check
+kind: text-check
+subject:
+  item: MNT-010
+  target: item:DEF-079
+fields:
+  outcome: confirmed
+  why: DEF-079 names ci_local.py for its HEALTHCHECK step; 83453b5 changes only how the Test step is run and kept, not the image-health step.
+  covers:
+    text_changed_at: 2026-11-17T01:04:01+05:30
+    text_hash: f8cb3bce9e5e8cdc
+    commits:
+    - 83453b5c6dba12c7634c3c84e617a823b9794c7c
+    edits: []
+sources:
+- label: The image's HEALTHCHECK is refused by the monitor's host check, so Docker reports it unhealthy
+  url: item:DEF-079
+- label: MNT-010 change
+  url: commit:83453b5c6dba12c7634c3c84e617a823b9794c7c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:53:26.732999713Z
+rev: 83453b5c6dba12c7634c3c84e617a823b9794c7c

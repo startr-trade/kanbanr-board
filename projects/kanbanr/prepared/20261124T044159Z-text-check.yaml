@@ -1,0 +1,26 @@
+id: 20261124T044159Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:MNT-011
+fields:
+  outcome: confirmed
+  why: MNT-011 asks that kanbanr doctor report no judgement-rule warning on the 41 items; FTR-016's doctor change adds an unrelated query-block warning for docs, so the check it describes is unchanged.
+  covers:
+    text_changed_at: 2026-11-17T19:29:45+05:30
+    text_hash: 9eb7206394464805
+    commits:
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    - a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+    edits:
+    - b332fef3f1bb7dcec87d4551a14ac9ef67411bf2
+sources:
+- label: The judgement pass over the board's open manual tests
+  url: item:MNT-011
+- label: FTR-016 change
+  url: commit:a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+by: Claude
+origin: conversation
+at: 2026-11-24T04:41:59.273510471Z
+rev: a1398ec28c8879fc1b62eff876a02d6c4fa522b4

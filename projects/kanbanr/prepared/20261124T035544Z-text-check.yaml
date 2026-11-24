@@ -1,0 +1,23 @@
+id: 20261124T035544Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: item:FEAT-169
+fields:
+  outcome: confirmed
+  why: FEAT-169's process save/list/show --personal --from-file are unchanged; FTR-033's profile save/list/show are separate commands for packs.
+  covers:
+    text_changed_at: 2026-10-05T16:54:15+05:30
+    text_hash: cdd3fb832aee652d
+    commits:
+    - 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+    edits: []
+sources:
+- label: "Saved processes: on the board or personal, reused by name"
+  url: item:FEAT-169
+- label: FTR-033 change
+  url: commit:7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+by: Claude
+origin: conversation
+at: 2026-11-24T03:55:44.167800618Z
+rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0

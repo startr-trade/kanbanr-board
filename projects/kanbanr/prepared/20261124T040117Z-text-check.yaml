@@ -1,0 +1,27 @@
+id: 20261124T040117Z-text-check
+kind: text-check
+subject:
+  item: FTR-057
+  target: item:DEF-076
+fields:
+  outcome: confirmed
+  why: DEF-076 describes manual::waiting listing every non-green manual test with opens_at; FTR-057 (d232d66) added ManualWaiting.release and holds and manual::holding without changing that list or opens_at, and manualTests.ts/types.ts got additive fields and groups.
+  covers:
+    text_changed_at: 2026-11-17T19:31:13+05:30
+    text_hash: 15efe247da1fdd2d
+    commits:
+    - d232d66ee17ccaafa39c168b0536ededcac1d63e
+    - 7eef7ffd3b4b5c868a529ba5b0a6f6b6dfa21164
+    - 72f05539759bc62c984a651357d8b81cb7466a00
+    - 80d2cda12ee4722a894dfc58c38d4bdef79ef637
+    edits:
+    - 8151d66898483e33410a252eead4a35adc773ea6
+sources:
+- label: The Review page offers Passed on a manual check for an item whose code isn't built
+  url: item:DEF-076
+- label: FTR-057 change
+  url: commit:80d2cda12ee4722a894dfc58c38d4bdef79ef637
+by: Claude
+origin: conversation
+at: 2026-11-24T04:01:17.276946086Z
+rev: 80d2cda12ee4722a894dfc58c38d4bdef79ef637

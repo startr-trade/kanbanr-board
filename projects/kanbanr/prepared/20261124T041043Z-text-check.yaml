@@ -1,0 +1,31 @@
+id: 20261124T041043Z-text-check
+kind: text-check
+subject:
+  item: FTR-046
+  target: item:FTR-041
+fields:
+  outcome: confirmed
+  why: FTR-041 names --fs-1 for the stepper's dates under the dots (line 247), which tokens.css still defines (0.8125rem); the ci.yml, package.json, ci_local and render.mjs mentions are lists FTR-046 appended its own entries to.
+  covers:
+    text_changed_at: 2026-11-17T19:31:29+05:30
+    text_hash: b1a64ede7fd3c9f5
+    commits:
+    - 8e9d52366f56b02b95312152a64644c39c9bb4b7
+    - ac8e2528b686a3ca910bafb557c331cebc32fe20
+    - ad33a7d1f993337571d50f4b595f37ac211b2471
+    - 9b78cbb75402eb0e6d318b04d2fe497d8eea98ad
+    - 90f6e720eaada85dbf58ce651b23d83f80a40db0
+    - a71134862f7552cafec2b0176c9a662bd5b209e7
+    - 0a93f75aeb45a7db3c4ae2d10152e2539f923bd0
+    - 588b099c7c67dbbdea81bf73ae0607d1af9e74e7
+    edits:
+    - a85739a621bc4414cce4d5002cad0a76c84d265f
+sources:
+- label: The Releases page groups releases into Current, Planned and Released tabs, each release an accordion with a table of its items
+  url: item:FTR-041
+- label: FTR-046 change
+  url: commit:588b099c7c67dbbdea81bf73ae0607d1af9e74e7
+by: Claude
+origin: conversation
+at: 2026-11-24T04:10:43.809661979Z
+rev: 588b099c7c67dbbdea81bf73ae0607d1af9e74e7

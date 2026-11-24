@@ -1,0 +1,24 @@
+id: 20261124T044155Z-text-check
+kind: text-check
+subject:
+  item: DEF-080
+  target: item:DEF-076
+fields:
+  outcome: confirmed
+  why: DEF-076 names ReviewPage.tsx (ManualCheck) and types.ts for its not-due manual check display; DEF-080 (750ed67) added one line saying a grant cannot be checked and a grant_unverifiable field on the delegation view, which sit beside and do not change that display.
+  covers:
+    text_changed_at: 2026-11-17T19:31:13+05:30
+    text_hash: 15efe247da1fdd2d
+    commits:
+    - 750ed67d32e02c54e35d6cdcc60897078f0d6583
+    edits:
+    - 8151d66898483e33410a252eead4a35adc773ea6
+sources:
+- label: The Review page offers Passed on a manual check for an item whose code isn't built
+  url: item:DEF-076
+- label: DEF-080 change
+  url: commit:750ed67d32e02c54e35d6cdcc60897078f0d6583
+by: Claude
+origin: conversation
+at: 2026-11-24T04:41:55.353035448Z
+rev: 750ed67d32e02c54e35d6cdcc60897078f0d6583

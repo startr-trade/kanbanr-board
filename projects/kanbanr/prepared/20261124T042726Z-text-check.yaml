@@ -1,0 +1,28 @@
+id: 20261124T042726Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:FTR-038
+fields:
+  outcome: confirmed
+  why: FTR-038 line 324 gives the group order 'system-baseline first (while the baseline awaits its first acceptance)', which is the system-baseline group FTR-006 added to reviewgroups.rs.
+  covers:
+    text_changed_at: 2026-11-17T19:27:21+05:30
+    text_hash: 2c12549f82d10c9f
+    commits:
+    - af095d62cfc2c3657c10c119798d8c0b4762d357
+    - c250d7210b113e2025063805114a8c5c99eeee8f
+    - 657a7d9f36747222dde5dd14487b2fcf2ae5b982
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits:
+    - 6c1b159dff898aff408d62c1b96e847389969b31
+sources:
+- label: The Review page groups waiting decisions by the decision, and the person selects within one group
+  url: item:FTR-038
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-24T04:27:26.904280756Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

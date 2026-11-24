@@ -87,3 +87,12 @@ person's judgement" lived in Claude's memory, not in the tool.
 - An approval that predates parts (FTR-018) has no baseline, so it can never be marked tests-only.
 - The guides say "a judgement check never holds an item" where they said "a manual check comes before
   docs-folded" ([DOC-010](/p/kanbanr/feature/DOC-010)'s R-2 is corrected to match).
+
+## Compliance
+
+- `judgement::tests::a_second_manual_test_is_refused`: an item cannot hold a second manual test.
+- `judgement::tests::an_item_that_already_had_two_keeps_them_until_one_is_added_or_renamed`: an item that already had two keeps them until one is added or renamed, so the rule never rewrites old items.
+- `local_mode::feature_define_refuses_a_second_manual_test`: the CLI refuses a definition with a second manual test.
+- `readiness::tests::a_judgement_test_never_holds_an_items_gate`: an open judgement test does not hold the item's gate.
+- `local_mode::finish_completes_an_item_whose_only_open_test_is_a_judgement_test`: finishing an item succeeds when its only open test is a judgement test.
+- `releases::tests::an_open_judgement_test_is_asked_at_the_cut`: an open judgement test is put to the person at the release's cut.

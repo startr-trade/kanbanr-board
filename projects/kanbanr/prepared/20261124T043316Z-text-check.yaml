@@ -1,0 +1,24 @@
+id: 20261124T043316Z-text-check
+kind: text-check
+subject:
+  item: FTR-004
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: FTR-046 names ci.yml/package.json steps and the --fs/--sp/--accent tokens; FTR-004's b3f17ff added a check:position script and step and a PositionPicker using existing tokens, leaving the token definitions and values as stated.
+  covers:
+    text_changed_at: 2026-11-17T19:29:53+05:30
+    text_hash: e4a533b72d12f0cf
+    commits:
+    - b3f17ffa197516ae630df382bdda1cb0cb89f536
+    edits:
+    - 25eda99138853088d85c978bfe6ffb92987f8431
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: FTR-004 change
+  url: commit:b3f17ffa197516ae630df382bdda1cb0cb89f536
+by: Claude
+origin: conversation
+at: 2026-11-24T04:33:16.788451924Z
+rev: b3f17ffa197516ae630df382bdda1cb0cb89f536

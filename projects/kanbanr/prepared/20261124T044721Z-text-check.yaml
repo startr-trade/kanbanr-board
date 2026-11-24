@@ -1,0 +1,25 @@
+id: 20261124T044721Z-text-check
+kind: text-check
+subject:
+  item: DEF-080
+  target: item:FTR-040
+fields:
+  outcome: confirmed
+  why: FTR-040 says git::head_time uses DEF-080's open_history and that FTR-040 T1 depends on DEF-080 T1 (open_history, reason_text, warn_once); git.rs at the line tip has open_history, reason_text and warn_once, which 8ade773 added, so those dependency lines are correct.
+  covers:
+    text_changed_at: 2026-11-17T06:10:00+05:30
+    text_hash: 662177a0a4edadd7
+    commits:
+    - 8ade773f4fbade85713a54550171be663242dced
+    - cce23abec8390499bce3ab8d53bc4be1f3585466
+    - 750ed67d32e02c54e35d6cdcc60897078f0d6583
+    edits: []
+sources:
+- label: One read-only server shows several boards' projects
+  url: item:FTR-040
+- label: DEF-080 change
+  url: commit:750ed67d32e02c54e35d6cdcc60897078f0d6583
+by: Claude
+origin: conversation
+at: 2026-11-24T04:47:21.130885576Z
+rev: 750ed67d32e02c54e35d6cdcc60897078f0d6583

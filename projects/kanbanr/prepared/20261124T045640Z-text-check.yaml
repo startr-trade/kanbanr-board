@@ -1,0 +1,30 @@
+id: 20261124T045640Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: item:FTR-049
+fields:
+  outcome: confirmed
+  why: FTR-049 plans PlanningAction, ReleaseBody selection and origin.rs/write.rs verdicts after FTR-038's X14 order; FTR-038 added reviewgroups.rs (summary, slice, evidence, POST /review/decide as the person-only Verdict::GroupDecision), three group reads with warm-up, rebuilt ReviewPage.tsx as a shell over pages/review/* components (GroupView, ReviewRow, the Evidence files), removed BatchBar, and made nothing arrive selected; the earlier routes, prepared confirm and reject and the verdict rules are unchanged. ReleaseBody.tsx got only a select-all fix from FTR-038 and ALL grew by one as FTR-049 expects.
+  covers:
+    text_changed_at: 2026-11-17T19:31:16+05:30
+    text_hash: 3b97f239a9e0eb16
+    commits:
+    - 7ec343570ce9b7ec7b394ddc0cae639084eaa969
+    - 993a2a832ce1625947bd5f9f38584eaa3cf6e24f
+    - eee455ab73f504a17faf728d12c1daef33e36648
+    - ec00eb0a90bc0f66f49e7939ba69b657485868e2
+    - bb3a9241ea13dbc9b966b3a169eaca3dbd9fdd65
+    - 44f8ee2e48cc152521578c8cce99cfd1596c1c63
+    - ec8dc397f075605d7e15ce9a2fa294c61e7b488a
+    edits:
+    - 0b653f6aa2bb73d7910d7eb18db1b519971904de
+sources:
+- label: The person's planning decisions from the monitor pages, carried out by Claude
+  url: item:FTR-049
+- label: FTR-038 change
+  url: commit:ec8dc397f075605d7e15ce9a2fa294c61e7b488a
+by: Claude
+origin: conversation
+at: 2026-11-24T04:56:40.664970801Z
+rev: ec8dc397f075605d7e15ce9a2fa294c61e7b488a

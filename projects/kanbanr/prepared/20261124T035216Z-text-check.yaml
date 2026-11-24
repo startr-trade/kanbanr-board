@@ -1,0 +1,29 @@
+id: 20261124T035216Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: item:DEF-071
+fields:
+  outcome: confirmed
+  why: DEF-071 is about the branch-adoption refusal text on the Releases page (disabledWhy); FTR-033's releases.rs and ReleasesPage.tsx changes only add baseline gate lines to stages and leave that branch rule untouched.
+  covers:
+    text_changed_at: 2026-11-17T19:31:08+05:30
+    text_hash: 9a42cacb657d7117
+    commits:
+    - 8bfb240d79365b57c5b81ac7e404f81d95907f78
+    - 9667c8e3ce3811adc1f39609a466a6c2bb374cf9
+    - 0c84e1fd9f43060240e2687255c8e8f3d7be663a
+    - cef14659c8b2730e6a409d238cc00b14f2b2de2c
+    - 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+    - 76c8ce785e488609a782ee60296d5f772c7ddcc4
+    edits:
+    - da9644c71e95c55ca69344715db18d1ecfaf4327
+sources:
+- label: The Releases page disables a promotion blocked by an existing release branch and does not say why
+  url: item:DEF-071
+- label: FTR-033 change
+  url: commit:76c8ce785e488609a782ee60296d5f772c7ddcc4
+by: Claude
+origin: conversation
+at: 2026-11-24T03:52:16.3777908Z
+rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4

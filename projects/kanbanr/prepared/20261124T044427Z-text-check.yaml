@@ -1,0 +1,25 @@
+id: 20261124T044427Z-text-check
+kind: text-check
+subject:
+  item: DEF-096
+  target: item:FEAT-214
+fields:
+  outcome: confirmed
+  why: FEAT-214 only says git tidy is an Outside command and that scope revoke takes --reason; DEF-096 changed tidy to hold a branch for a live scope only while its item is unfinished and to print 'scope revoke <id> --reason', which does not contradict those lines.
+  covers:
+    text_changed_at: 2026-11-17T19:26:46+05:30
+    text_hash: d8f03b9b1256c852
+    commits:
+    - 6edd921359be4181de246e4b41e6e0c9d0a8804c
+    - a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+    edits:
+    - 86bb00dda2f5694158ff7bba15383d05cc15b562
+sources:
+- label: "Agent scopes: what a sub-agent may do, enforced by kanbanr"
+  url: item:FEAT-214
+- label: DEF-096 change
+  url: commit:a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+by: Claude
+origin: conversation
+at: 2026-11-24T04:44:27.661309358Z
+rev: a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8

@@ -1,0 +1,25 @@
+id: 20261124T045928Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:FTR-047
+fields:
+  outcome: confirmed
+  why: FTR-047 plans grouped navigation and a mobile menu with its styles.css and render.mjs checks; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. FTR-041 added a render helper and its own css rules without touching nav rules.
+  covers:
+    text_changed_at: 2026-11-17T19:30:08+05:30
+    text_hash: 2c791bfb037d746b
+    commits:
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+    edits:
+    - 6de2cffe88c03184dd8ce6745a4e6daedb14dcc4
+sources:
+- label: Grouped navigation, and a mobile menu, for the monitor
+  url: item:FTR-047
+- label: FTR-041 change
+  url: commit:fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+by: Claude
+origin: conversation
+at: 2026-11-24T04:59:28.767610971Z
+rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5

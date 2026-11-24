@@ -1,0 +1,27 @@
+id: 20261124T045724Z-text-check
+kind: text-check
+subject:
+  item: DEF-104
+  target: item:FTR-028
+fields:
+  outcome: confirmed
+  why: FTR-028 says Claude's delegated verdicts go on a list for the person to keep or undo and that --under is Claude's; DEF-104 added decisions::holder (203a294, one line changed in decisions.rs) and views of what Claude holds, without changing who may take a verdict.
+  covers:
+    text_changed_at: 2026-11-17T19:30:22+05:30
+    text_hash: 07e3ee091085e8ac
+    commits:
+    - 203a29423d33b26639f3ff3c33a7656eb82b4168
+    - 7cc0a91bff708ed1079f7f8b248af367e4a9bd8f
+    - 421d898d0ea6e5af2f24a41bbb23013780487f36
+    - 68cec39ec016c3f03f8573aff881332105437a37
+    edits:
+    - 77e5a37896d6e1f7912d948bbaf604c243305f42
+sources:
+- label: Decisions in one place, by the project's choice, with delegation
+  url: item:FTR-028
+- label: DEF-104 change
+  url: commit:68cec39ec016c3f03f8573aff881332105437a37
+by: Claude
+origin: conversation
+at: 2026-11-24T04:57:24.710721397Z
+rev: 68cec39ec016c3f03f8573aff881332105437a37

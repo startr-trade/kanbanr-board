@@ -1,0 +1,29 @@
+id: 20261124T043242Z-text-check
+kind: text-check
+subject:
+  item: FTR-004
+  target: item:FTR-056
+fields:
+  outcome: confirmed
+  why: FTR-056's main.rs, dispatch.rs, doctor.rs, models.rs, refs.rs and store.rs lines describe aliases, recode and edit_feature_on; FTR-004's changes there are doctor's repository-link scan, Ref::RepoDoc, a merge-commit field on items and sprints, and doc show --at, none of which alter the rename or alias behaviour (its --json is feature show/recode).
+  covers:
+    text_changed_at: 2026-11-17T19:31:25+05:30
+    text_hash: 960b43dc7819a9c9
+    commits:
+    - cd0a7218a73c84faae1872ea34deec7417b549ff
+    - 6842ab9006d766bdbc229b2b9ef00d2099b5c31e
+    - 6b52d63a4c94e4a2d566eed4897a69aa7c1e0a35
+    - b796d845a6eec433e6569990bf98479cb9956cef
+    - 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+    - b3f17ffa197516ae630df382bdda1cb0cb89f536
+    edits:
+    - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+sources:
+- label: Rename an item's code and keep the old code as an alias
+  url: item:FTR-056
+- label: FTR-004 change
+  url: commit:b3f17ffa197516ae630df382bdda1cb0cb89f536
+by: Claude
+origin: conversation
+at: 2026-11-24T04:32:42.213618985Z
+rev: b3f17ffa197516ae630df382bdda1cb0cb89f536

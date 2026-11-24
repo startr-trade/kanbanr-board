@@ -1,0 +1,24 @@
+id: 20261124T041503Z-text-check
+kind: text-check
+subject:
+  item: FTR-030
+  target: item:FTR-028
+fields:
+  outcome: confirmed
+  why: FTR-028 names store.rs for the record functions taking delegation and heard; FTR-030's store.rs change (ddcea34) is only load_index tolerating an unwritable index, which does not touch those.
+  covers:
+    text_changed_at: 2026-11-17T19:30:22+05:30
+    text_hash: 07e3ee091085e8ac
+    commits:
+    - ddcea34a7566eb73c3c74f33645205a1852d78a9
+    edits:
+    - 77e5a37896d6e1f7912d948bbaf604c243305f42
+sources:
+- label: Decisions in one place, by the project's choice, with delegation
+  url: item:FTR-028
+- label: FTR-030 change
+  url: commit:ddcea34a7566eb73c3c74f33645205a1852d78a9
+by: Claude
+origin: conversation
+at: 2026-11-24T04:15:03.901108884Z
+rev: ddcea34a7566eb73c3c74f33645205a1852d78a9

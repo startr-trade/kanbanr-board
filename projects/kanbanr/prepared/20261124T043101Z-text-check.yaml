@@ -1,0 +1,31 @@
+id: 20261124T043101Z-text-check
+kind: text-check
+subject:
+  item: FTR-048
+  target: item:DEF-081
+fields:
+  outcome: confirmed
+  why: DEF-081 plans the compact index and says its check-whole-board exempt list and watcher tags are extended by later items; FTR-048 added attention.rs, overview.rs and items.rs with GET attention, overview and items routes, the Overview and Items pages, the Needs-you badge and drawer, moved the Board to /p/<project>/board under a new Overview at the project root, warmed two more routes, and gave Timeline one mark per day. The new routes read the board through core and the server's reads_code_repo list, as its plan allows.
+  covers:
+    text_changed_at: 2026-11-17T19:27:07+05:30
+    text_hash: bf0ad2241c715b32
+    commits:
+    - 07b177c2f41393d719329e2cb8f3f725d2320dd7
+    - 2925d70cc36d09c3452424fb0a67ca753dffe84c
+    - 152898faf5941cedc9cc930719f5453579a4e360
+    - 868c1d7a5e255f1f36145d6a30c093f9c70f46ac
+    - 36b3326431e5dc4c35caa36d89817d06281aca48
+    - ac5110d10af3ce53ee5c230fe2b0ba85b5695961
+    - 972be08d39df7ca2199c3fd2de02a79869b143d4
+    - 2c17f56227dadc9514f7ae4082d64b615b51f6d5
+    edits:
+    - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+sources:
+- label: Every monitor page fetches the whole 4 MB board two or three times, uncompressed and uncached
+  url: item:DEF-081
+- label: FTR-048 change
+  url: commit:2c17f56227dadc9514f7ae4082d64b615b51f6d5
+by: Claude
+origin: conversation
+at: 2026-11-24T04:31:01.25714791Z
+rev: 2c17f56227dadc9514f7ae4082d64b615b51f6d5

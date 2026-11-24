@@ -1,0 +1,27 @@
+id: 20261124T045037Z-text-check
+kind: text-check
+subject:
+  item: DEF-095
+  target: item:FTR-033
+fields:
+  outcome: confirmed
+  why: FTR-033's ci.yml, ci_local.py, package.json, main.rs, dispatch.rs, releasegates.rs and types.ts mentions are its baseline plan's file lists; DEF-095 adds a check step, a warning on prepare gate and stages_asking_gate there, none of which the plan contradicts.
+  covers:
+    text_changed_at: 2026-11-17T19:31:27+05:30
+    text_hash: cab67cf13b3babc9
+    commits:
+    - 8788b2d86f1131b137f5d491771fda8d8cf6631c
+    - 1cc231dd2eb1ee3b5a88fe5a72a69e282c95861a
+    - da8ee12f950f2c42e4786f88d58cb5ba801d025c
+    - a8e6acc76dd832f620b239e5ac7913c5848572e3
+    edits:
+    - b2dc55933c6343d283227afe50a404cf79d7afd1
+sources:
+- label: A project's engineering baseline, built from a practice profile asked at setup or when first needed
+  url: item:FTR-033
+- label: DEF-095 change
+  url: commit:a8e6acc76dd832f620b239e5ac7913c5848572e3
+by: Claude
+origin: conversation
+at: 2026-11-24T04:50:37.994053523Z
+rev: a8e6acc76dd832f620b239e5ac7913c5848572e3

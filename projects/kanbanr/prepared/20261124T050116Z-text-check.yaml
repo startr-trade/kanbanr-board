@@ -1,0 +1,27 @@
+id: 20261124T050116Z-text-check
+kind: text-check
+subject:
+  item: FTR-047
+  target: item:DEF-082
+fields:
+  outcome: confirmed
+  why: DEF-082's token names (--accent, --bg, --border, --fs-*, --panel, --surface, --text...) are listed as the values it sets (line 80) and a baseline (line 117); FTR-047 changed no token value, only used them in nav CSS, plus one new --review-reason-w.
+  covers:
+    text_changed_at: 2026-11-17T05:07:54+05:30
+    text_hash: bf320ad90125d54b
+    commits:
+    - ae594c6c691309e712aadcb71828916381cf17b3
+    - 4719737bf1e151b087e5cc3d46d2649aea8b1b44
+    - 8f9e01f3fc05b47540e72a7be36a6ab71b3a390b
+    - 9832017ac912ab6bf54daa8454d2980ff4b8dc03
+    - e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+    edits: []
+sources:
+- label: The monitor fails contrast, uses 11-12 px text, hides keyboard focus and lacks headings
+  url: item:DEF-082
+- label: FTR-047 change
+  url: commit:e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+by: Claude
+origin: conversation
+at: 2026-11-24T05:01:16.626255944Z
+rev: e3d7f38f2814c7d93302fdc75be1da5d4afd6022

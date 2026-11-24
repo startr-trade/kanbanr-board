@@ -1,0 +1,25 @@
+id: 20261124T050845Z-text-check
+kind: text-check
+subject:
+  item: DEF-034
+  target: item:DEF-095
+fields:
+  outcome: confirmed
+  why: It places a 'Prepared, not required' panel below the release's button on ReleasesPage and adds a check script wired into npm run check; DEF-034 changed how the button asks first (AskFirst) and added types and dispatch for undo, not the panel position or the wiring.
+  covers:
+    text_changed_at: 2026-11-17T04:58:33+05:30
+    text_hash: 9c08f71c362af5c4
+    commits:
+    - 7d5815780d923f9afb47e7484fe996f92a9dec21
+    - e190ff311297a3d5676106f511b679bb6eb6aa53
+    - 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+    edits: []
+sources:
+- label: A prepared gate result is shown nowhere when no release stage asks for that gate
+  url: item:DEF-095
+- label: DEF-034 change
+  url: commit:9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+by: Claude
+origin: conversation
+at: 2026-11-24T05:08:45.668709386Z
+rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8

@@ -1,0 +1,25 @@
+id: 20261124T040004Z-text-check
+kind: text-check
+subject:
+  item: FTR-057
+  target: item:DEF-043
+fields:
+  outcome: confirmed
+  why: DEF-043 names releases.rs StageChange.accepted_untested/untested and web/src/types.ts fields; FTR-057's 287e0a2 is a pure extraction of the later-tests loop into tests_due (the plan's later_tests_green reads it unchanged) and 72f0553 only added types to types.ts.
+  covers:
+    text_changed_at: 2026-11-15T00:53:54+05:30
+    text_hash: 069cb589c1113efe
+    commits:
+    - 287e0a2187a2e7224003e521cba97225cda6ef37
+    - d232d66ee17ccaafa39c168b0536ededcac1d63e
+    - 72f05539759bc62c984a651357d8b81cb7466a00
+    edits: []
+sources:
+- label: Checks that need a push block Promote to main, and the overrides past them are never ratified
+  url: item:DEF-043
+- label: FTR-057 change
+  url: commit:72f05539759bc62c984a651357d8b81cb7466a00
+by: Claude
+origin: conversation
+at: 2026-11-24T04:00:04.78579867Z
+rev: 72f05539759bc62c984a651357d8b81cb7466a00

@@ -1,0 +1,23 @@
+id: 20261124T034739Z-text-check
+kind: text-check
+subject:
+  item: MNT-012
+  target: item:MNT-007
+fields:
+  outcome: confirmed
+  why: MNT-007 is a dated audit and plan of ci.yml/ci_local.py (16 Nov); its ci.yml:NNN references record that audit's moment, and the single step 6948365 inserts (LOCAL in PLAN) does not contradict any requirement (every step classified, test_ci_local still holds).
+  covers:
+    text_changed_at: 2026-11-17T03:22:28+05:30
+    text_hash: 4c9f559653d50e01
+    commits:
+    - 6948365b664f0382e1db52095b4423261b23b094
+    edits: []
+sources:
+- label: Bring kanbanr's pipeline in line with the shared Rust CI practices
+  url: item:MNT-007
+- label: MNT-012 change
+  url: commit:6948365b664f0382e1db52095b4423261b23b094
+by: Claude
+origin: conversation
+at: 2026-11-24T03:47:39.481423261Z
+rev: 6948365b664f0382e1db52095b4423261b23b094

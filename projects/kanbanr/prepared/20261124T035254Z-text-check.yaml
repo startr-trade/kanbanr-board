@@ -1,0 +1,27 @@
+id: 20261124T035254Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: item:FTR-037
+fields:
+  outcome: confirmed
+  why: FTR-037's person.rs write-path table and prepared.rs batch description are untouched by FTR-039 (27406e3 only edited a test fixture line in person.rs and test fixtures in prepared.rs/manual.rs); its 'manual:' MT-1 name is a record of a test on FTR-034.
+  covers:
+    text_changed_at: 2026-11-17T19:29:29+05:30
+    text_hash: ef97517d6e9aefc5
+    commits:
+    - c6933f0a9f434ae445b5d52460610e1e8199f51f
+    - d49555fd305fda8ba5b99d5d7d64997805a339df
+    - 27406e3e2e6de75638f574d86930bfbc15416401
+    - b2e8ee885f602201ed23878048d8f793cfa2e3cb
+    edits:
+    - 60483c65081590f64b0960c754bf4a3063e00466
+sources:
+- label: "Walkthroughs that run themselves: the guide's runs driven headlessly, decisions taken on the scratch board by a scripted person, every question and board claim captured"
+  url: item:FTR-037
+- label: FTR-039 change
+  url: commit:b2e8ee885f602201ed23878048d8f793cfa2e3cb
+by: Claude
+origin: conversation
+at: 2026-11-24T03:52:54.360583252Z
+rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb

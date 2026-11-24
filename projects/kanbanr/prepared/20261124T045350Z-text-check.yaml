@@ -1,0 +1,28 @@
+id: 20261124T045350Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: item:DEF-053
+fields:
+  outcome: confirmed
+  why: DEF-053 line 161 says FTR-005 and FTR-033 rebase to setup_questions(tracked, git_identity, has_remote) and 'where --json' gains suggested_repository (DEF-053) and suggested_facts (FTR-005); 6e998ca keeps the three-argument form and adds suggested_facts and two questions (count 6 -> 8).
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    text_hash: f29d989c5295b528
+    commits:
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - 22add6ef2b9678e64cc66c34cf4a53a09e83a872
+    - e1f9964d60c54e74d5a280e44cfc787fefdd1fb5
+    - 6e998caa3b9195d413ca6aa3b1ffa109d2378ad7
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    - 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+    edits: []
+sources:
+- label: A board's README names kanbanr, not the project it tracks
+  url: item:DEF-053
+- label: FTR-005 change
+  url: commit:4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+by: Claude
+origin: conversation
+at: 2026-11-24T04:53:50.528549813Z
+rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d

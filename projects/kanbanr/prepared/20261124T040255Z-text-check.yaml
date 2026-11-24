@@ -1,0 +1,30 @@
+id: 20261124T040255Z-text-check
+kind: text-check
+subject:
+  item: DEF-106
+  target: item:FTR-045
+fields:
+  outcome: confirmed
+  why: FTR-045 plans docdrift::report and the background worker with its warm routes; DEF-106 (299a91b) adds drift_ctx/flags_for_item_in and a shared code log that give the same flags as the per-item path (kept as flags_for_item_unshared and tested equal), so the report, the latest route and the types it names are unchanged.
+  covers:
+    text_changed_at: 2026-11-17T19:31:14+05:30
+    text_hash: 0428e0e802df3dc4
+    commits:
+    - 86c3055eaa50e4dec9f55b6efb83e40cba86e02b
+    - b860b26c554cb72409685f39ea7f4031d55a84bf
+    - 299a91bc4dca02f103b8495bceb5f09538d6591d
+    - 2ec2a55bb69c89886a4a52bf989ff05e2b3a9842
+    - e257f552c19634a69a6fe7090e67cf504608905e
+    - 53026ea068f44c231ae5e3f89ca61ddd6585f539
+    - c162a2ca8fe8d2836a4043959d4114d64ab7cff0
+    edits:
+    - cc7da6ba2eb6c9169919261a7d65f4470f9e57c5
+sources:
+- label: Docs drift is computed in the background, not on request
+  url: item:FTR-045
+- label: DEF-106 change
+  url: commit:c162a2ca8fe8d2836a4043959d4114d64ab7cff0
+by: Claude
+origin: conversation
+at: 2026-11-24T04:02:55.510275813Z
+rev: c162a2ca8fe8d2836a4043959d4114d64ab7cff0

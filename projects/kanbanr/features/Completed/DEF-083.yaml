@@ -57,7 +57,7 @@ definition:
   requirements:
   - id: R-1
     kind: functional
-    text: WHEN a non-merge commit is made on the default branch of a repository with commits, staging only CLAUDE.md, whose CLAUDE.md differs from HEAD's only inside a tool's generated block, between its markers, and saying `[no-ref] <why>` with no reference, THE SYSTEM SHALL allow it at the Claude Code guard, the pre-commit hook and the commit-msg hook, whether the git model is on or off
+    text: WHEN a non-merge commit is made on the default branch of a repository with commits, staging only CLAUDE.md, whose CLAUDE.md differs from HEAD's only inside any tool's generated block, between its markers, and saying `[no-ref] <why>` with no reference, THE SYSTEM SHALL allow it at the Claude Code guard, the pre-commit hook and the commit-msg hook, whether the git model is on or off
     tests:
     - name: claude::tests::a_block_only_change_leaves_the_authors_text_alone
       kind: unit
@@ -77,7 +77,7 @@ definition:
       checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   - id: R-2
     kind: functional
-    text: IF a commit on the default branch while CLAUDE.md's block differs from HEAD's stages any other path, changes CLAUDE.md outside a tool's generated block, between its markers, or carries no `[no-ref] <why>`, THEN THE SYSTEM SHALL refuse it as before and SHALL add to the refusal which file and which message a block refresh takes
+    text: IF a commit on the default branch while CLAUDE.md's block differs from HEAD's stages any other path, changes CLAUDE.md outside any tool's generated block, or carries no `[no-ref] <why>`, THEN THE SYSTEM SHALL refuse it as before and SHALL add to the refusal which file and which message a block refresh takes
     tests:
     - name: scm::tests::a_block_refresh_takes_only_claude_md
       kind: unit

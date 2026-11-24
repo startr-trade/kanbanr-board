@@ -1,0 +1,28 @@
+id: 20261124T045951Z-text-check
+kind: text-check
+subject:
+  item: DEF-078
+  target: item:FTR-041
+fields:
+  outcome: confirmed
+  why: FTR-041 names dispatch.rs and releases.rs for its releases summary and plan reads; DEF-078 added only a notes_redrafted field on the move reply and a stale-draft plan warning, leaving the releases routes it plans unchanged.
+  covers:
+    text_changed_at: 2026-11-17T19:31:29+05:30
+    text_hash: b1a64ede7fd3c9f5
+    commits:
+    - ed78e2287a9917c9f6b6bd887681b73564764793
+    - 2fc57a13cc5e2e3eea8dc1a6e1c407c8ec22894b
+    - d1c74eb43b52b8bcd62abc8c0e92b05644ae07d2
+    - 22310829c0f8316637420427e3c67084fe58309a
+    - 0069aa4fa4a32c34a4470db24f542666d8ed471f
+    edits:
+    - a85739a621bc4414cce4d5002cad0a76c84d265f
+sources:
+- label: The Releases page groups releases into Current, Planned and Released tabs, each release an accordion with a table of its items
+  url: item:FTR-041
+- label: DEF-078 change
+  url: commit:0069aa4fa4a32c34a4470db24f542666d8ed471f
+by: Claude
+origin: conversation
+at: 2026-11-24T04:59:51.325843903Z
+rev: 0069aa4fa4a32c34a4470db24f542666d8ed471f

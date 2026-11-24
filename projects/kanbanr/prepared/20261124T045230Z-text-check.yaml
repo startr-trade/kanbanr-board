@@ -1,0 +1,27 @@
+id: 20261124T045230Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: item:DEF-033
+fields:
+  outcome: confirmed
+  why: "DEF-033 names dispatch.rs, types.ts and the generic words on/add/off/level/repo: in its own docs-folded design; FTR-005's catalog routes and a repo: source kind are additions elsewhere that do not change what DEF-033 specifies."
+  covers:
+    text_changed_at: 2026-11-17T19:27:06+05:30
+    text_hash: be9b23ebcb8b1e21
+    commits:
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - e1f9964d60c54e74d5a280e44cfc787fefdd1fb5
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    - 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+    edits:
+    - 65e6035d01849e0bd7b4485334dd6c9d13e32ae7
+sources:
+- label: A sign-off is offered before the work it confirms is done
+  url: item:DEF-033
+- label: FTR-005 change
+  url: commit:4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+by: Claude
+origin: conversation
+at: 2026-11-24T04:52:30.293110723Z
+rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d

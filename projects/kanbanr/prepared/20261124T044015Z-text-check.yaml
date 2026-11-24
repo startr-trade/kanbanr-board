@@ -1,0 +1,30 @@
+id: 20261124T044015Z-text-check
+kind: text-check
+subject:
+  item: FTR-058
+  target: item:FTR-056
+fields:
+  outcome: confirmed
+  why: FTR-056's alias resolution at stored-record comparisons names timings.rs run rows (T10), which FTR-058 built; its --rev and doctor statements are unchanged.
+  covers:
+    text_changed_at: 2026-11-17T19:31:25+05:30
+    text_hash: 960b43dc7819a9c9
+    commits:
+    - a2dcf176b5a714bac49bdc64a5e5aec0b128d5f8
+    - 3baf817b50dca282f7549db6fe2f5d644c7b6164
+    - 0cc082c536f2bbfb9e05ae7a0e45a0c52a4cb318
+    - 7280c525e33331e4b5830a46a8f4c2f60bdf90f3
+    - b8bb85ed382717279bfa3b39aa8daa718df00db9
+    - b46c751f504da6ced06724316635d844dc1ce82c
+    - 089c3c4dcce0093a80a46f59d3e8032729db3b9c
+    edits:
+    - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+sources:
+- label: Rename an item's code and keep the old code as an alias
+  url: item:FTR-056
+- label: FTR-058 change
+  url: commit:089c3c4dcce0093a80a46f59d3e8032729db3b9c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:40:15.718070205Z
+rev: 089c3c4dcce0093a80a46f59d3e8032729db3b9c

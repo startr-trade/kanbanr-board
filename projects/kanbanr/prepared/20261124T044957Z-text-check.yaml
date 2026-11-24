@@ -1,0 +1,25 @@
+id: 20261124T044957Z-text-check
+kind: text-check
+subject:
+  item: DEF-077
+  target: item:FTR-041
+fields:
+  outcome: confirmed
+  why: FTR-041 names releases.rs and types.ts for the Releases summary, slices and rows; DEF-077 added an implied flag on the plan condition and stage view, which does not alter those.
+  covers:
+    text_changed_at: 2026-11-17T19:31:29+05:30
+    text_hash: b1a64ede7fd3c9f5
+    commits:
+    - 09891d4ed3fc1374831a2e4100031e186fa74fac
+    - 1bef95424ee7346b7df1515a3e283c89026660a8
+    edits:
+    - a85739a621bc4414cce4d5002cad0a76c84d265f
+sources:
+- label: The Releases page groups releases into Current, Planned and Released tabs, each release an accordion with a table of its items
+  url: item:FTR-041
+- label: DEF-077 change
+  url: commit:1bef95424ee7346b7df1515a3e283c89026660a8
+by: Claude
+origin: conversation
+at: 2026-11-24T04:49:57.578690165Z
+rev: 1bef95424ee7346b7df1515a3e283c89026660a8

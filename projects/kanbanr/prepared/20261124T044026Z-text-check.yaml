@@ -1,0 +1,28 @@
+id: 20261124T044026Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:FTR-056
+fields:
+  outcome: confirmed
+  why: FTR-056's aliases, doctor.rs alias check and recode claims concern item codes; FTR-016 changed doctor.rs and releases.rs only for query-block warnings and the release snapshot.
+  covers:
+    text_changed_at: 2026-11-17T19:31:25+05:30
+    text_hash: 960b43dc7819a9c9
+    commits:
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    - a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+    - 6b24a0262e5ae5b540afffcb565021685c6ab67c
+    - 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+    edits:
+    - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+sources:
+- label: Rename an item's code and keep the old code as an alias
+  url: item:FTR-056
+- label: FTR-016 change
+  url: commit:5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:40:26.575425258Z
+rev: 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c

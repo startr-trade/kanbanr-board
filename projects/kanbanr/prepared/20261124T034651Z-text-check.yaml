@@ -1,0 +1,26 @@
+id: 20261124T034651Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: doc:design/practice-pack-spec.md
+fields:
+  outcome: confirmed
+  why: V21 and the other 'manual:' lines say a pack has at most one manual test whose text starts with 'manual:' and names a judgement, which is the rule judgement.rs (c6933f0) enforces; its 'scope' mentions are unrelated to ApprovalEvent.scope.
+  covers:
+    text_changed_at: 2026-11-17T19:11:41+05:30
+    text_hash: 625f9f4f0b6e1a51
+    commits:
+    - c6933f0a9f434ae445b5d52460610e1e8199f51f
+    - d49555fd305fda8ba5b99d5d7d64997805a339df
+    edits:
+    - 32e2ca635a447aa92da89746ba4ed34ac473a4bb
+    - ebe056cf338ea01e801d1dc96d8225606f0781a5
+sources:
+- label: "Practice packs: an authoring specification"
+  url: doc:design/practice-pack-spec.md
+- label: FTR-039 change
+  url: commit:d49555fd305fda8ba5b99d5d7d64997805a339df
+by: Claude
+origin: conversation
+at: 2026-11-24T03:46:51.675343282Z
+rev: d49555fd305fda8ba5b99d5d7d64997805a339df

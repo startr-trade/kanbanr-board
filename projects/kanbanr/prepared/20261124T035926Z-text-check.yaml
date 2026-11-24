@@ -1,0 +1,24 @@
+id: 20261124T035926Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: item:FTR-027
+fields:
+  outcome: confirmed
+  why: FTR-027 names kanbanr check only as a way to guide a project toward the fifteen factors; FTR-033's added baseline check kind does not change what it says.
+  covers:
+    text_changed_at: 2026-11-21T09:40:00+05:30
+    text_hash: 4f845dad3b415e50
+    commits:
+    - 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+    edits:
+    - cc54dfbb95f8c00e6cb0f549a586f085ab4675fb
+sources:
+- label: Guide a project toward the fifteen factors, if it chooses to follow them
+  url: item:FTR-027
+- label: FTR-033 change
+  url: commit:7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+by: Claude
+origin: conversation
+at: 2026-11-24T03:59:26.43634469Z
+rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0

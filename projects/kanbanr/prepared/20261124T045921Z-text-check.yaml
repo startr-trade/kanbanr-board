@@ -1,0 +1,26 @@
+id: 20261124T045921Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: FTR-046's mentions of add/level/rows/when and main.tsx are the kit's own generic words and its gallery route; 4b324f6 adds only a catalog route in main.tsx beside it.
+  covers:
+    text_changed_at: 2026-11-17T19:29:53+05:30
+    text_hash: e4a533b72d12f0cf
+    commits:
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    - 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+    edits:
+    - 25eda99138853088d85c978bfe6ffb92987f8431
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: FTR-005 change
+  url: commit:4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+by: Claude
+origin: conversation
+at: 2026-11-24T04:59:21.158994303Z
+rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d

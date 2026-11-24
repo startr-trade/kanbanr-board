@@ -1,0 +1,23 @@
+id: 20261124T035339Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: item:FTR-054
+fields:
+  outcome: confirmed
+  why: FTR-054's 'manual:' mention is a description of how a walkthrough puts its checks on the target board as a batch; FTR-039's judgement rule (c6933f0) constrains only definition writes, not that batch.
+  covers:
+    text_changed_at: 2026-11-17T09:19:37+05:30
+    text_hash: ab86da60d64d8a30
+    commits:
+    - c6933f0a9f434ae445b5d52460610e1e8199f51f
+    edits: []
+sources:
+- label: Both guides run headlessly to a cut release (FTR-037 R-7, carried into v0.8.0)
+  url: item:FTR-054
+- label: FTR-039 change
+  url: commit:c6933f0a9f434ae445b5d52460610e1e8199f51f
+by: Claude
+origin: conversation
+at: 2026-11-24T03:53:39.106149784Z
+rev: c6933f0a9f434ae445b5d52460610e1e8199f51f

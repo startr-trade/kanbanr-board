@@ -1,0 +1,30 @@
+id: 20261124T043439Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: item:FTR-028
+fields:
+  outcome: confirmed
+  why: "FTR-028 already reads 'As built by FTR-035' for the one-time pass: the AskUserQuestion PostToolUse hook 'kanbanr decisions heard', the --pass id on the verdict command, a pass matching project, code, verdict and rev, 15 minutes, and the new 'heard' field; passes.rs (TTL_MINUTES = 15, tag_text) and 83f918d implement exactly that, and its 'C1 moved to FTR-035' note matches."
+  covers:
+    text_changed_at: 2026-11-17T19:30:22+05:30
+    text_hash: 07e3ee091085e8ac
+    commits:
+    - d54985574d2a98ba6b1d3ffce80163173269bd99
+    - 6d1e3bc9e75b37773af12dc4fc5675e92a8a5aa8
+    - 26d9f33f3f5e5a9362599073a7921ed7280001ac
+    - 83f918db98ee99439f0bc5f627d6e4902c91b49e
+    - 34c47ce1f07454f1f03fa2268735353959e05517
+    - 73628de691ce83c086ab94b3deb401e77049ccf9
+    - 601381902e53a1011556e9746b8c22d4b5069baa
+    edits:
+    - 77e5a37896d6e1f7912d948bbaf604c243305f42
+sources:
+- label: Decisions in one place, by the project's choice, with delegation
+  url: item:FTR-028
+- label: FTR-035 change
+  url: commit:601381902e53a1011556e9746b8c22d4b5069baa
+by: Claude
+origin: conversation
+at: 2026-11-24T04:34:39.822133127Z
+rev: 601381902e53a1011556e9746b8c22d4b5069baa

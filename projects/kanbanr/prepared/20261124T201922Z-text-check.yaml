@@ -1,0 +1,35 @@
+id: 20261124T201922Z-text-check
+kind: text-check
+subject:
+  item: DEF-072
+  target: doc:design/data-model.md
+fields:
+  outcome: confirmed
+  why: The "What a docs-folded sign-off checked" section already says a later commit that changes shipped code or a doc the item names lapses the sign-off, which is what DEF-072 built
+  covers:
+    text_changed_at: 2026-11-24T12:03:47+05:30
+    text_hash: 34213e837a8e332d
+    commits:
+    - 979f06cb47d1f3e9dcd52d5203b448a7302084a4
+    - 6d950a1eb2a796db4a91dfc8e88786a8949ea729
+    edits:
+    - a6cdd365b560d9af71631d692f7bf34a6dc52854
+    - e3738bb02bdad92d3f472d02074ed29baf045222
+    - 40d0c3f9e935a09d24a9fe7d764f235c90bc8b0e
+    - 0a9bbbed3662c4aaed7cd2d08fced303a8a28e13
+    - d4b4c1269d96c72c1671725693f1243e37bfb2c0
+    - cc35d156f9d248f8a0ecb7315ad8499188942d3c
+    - 5ab9f6226d75be4dda4798ac561520de5963dc13
+    - c7e23de2d5dfaf824e550f514adaebf0c22ae010
+    - 023153bf2c2ff6aea122a179dd78472390c4725c
+    - f52db2e1323909d403379ede57776ba4d9d43011
+    - cbb03923b40127ceef1cb4fbc16868797c339085
+sources:
+- label: Data model
+  url: doc:design/data-model.md
+- label: DEF-072 change
+  url: commit:6d950a1eb2a796db4a91dfc8e88786a8949ea729
+by: Claude
+origin: conversation
+at: 2026-11-24T20:19:22.309139901Z
+rev: 6d950a1eb2a796db4a91dfc8e88786a8949ea729

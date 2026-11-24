@@ -1,0 +1,23 @@
+id: 20261124T034732Z-text-check
+kind: text-check
+subject:
+  item: MNT-012
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: MNT-002 names ci.yml and ci_local.py (lines 99, 104) as files it edits to run test_docs_layout.py beside test_guides.py; 6948365 adds a privacy-scan step after test_guides and before the docs-layout step, leaving that step and PLAN entry intact.
+  covers:
+    text_changed_at: 2026-11-17T00:45:38+05:30
+    text_hash: cd6bb3bc758bfa15
+    commits:
+    - 6948365b664f0382e1db52095b4423261b23b094
+    edits: []
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: MNT-012 change
+  url: commit:6948365b664f0382e1db52095b4423261b23b094
+by: Claude
+origin: conversation
+at: 2026-11-24T03:47:32.385527451Z
+rev: 6948365b664f0382e1db52095b4423261b23b094

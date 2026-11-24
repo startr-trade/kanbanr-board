@@ -1,0 +1,23 @@
+id: 20261124T035520Z-text-check
+kind: text-check
+subject:
+  item: FTR-059
+  target: item:DEF-085
+fields:
+  outcome: confirmed
+  why: DEF-085 plans the setup_hint wording ('is let through') in scm.rs and the both-hints test, and says FTR-059 T7 adds a test to the same file; fea0125 adds a window refusal and tests but leaves setup_hint and block_hint texts as DEF-085 describes.
+  covers:
+    text_changed_at: 2026-11-17T02:51:19+05:30
+    text_hash: 3ef55e4382444804
+    commits:
+    - fea0125b7a1106507ccadeeb6464699b28b37e19
+    edits: []
+sources:
+- label: The default-branch refusal says setup's commit is the one exception, then names a second
+  url: item:DEF-085
+- label: FTR-059 change
+  url: commit:fea0125b7a1106507ccadeeb6464699b28b37e19
+by: Claude
+origin: conversation
+at: 2026-11-24T03:55:20.713216829Z
+rev: fea0125b7a1106507ccadeeb6464699b28b37e19

@@ -1,0 +1,23 @@
+id: 20261124T050839Z-text-check
+kind: text-check
+subject:
+  item: DEF-034
+  target: item:DEF-090
+fields:
+  outcome: confirmed
+  why: Its list of files for the new check (web/package.json check:review-outcome, a ci.yml web step, a ci_local.py PLAN entry) is a plan of its own; DEF-034 only added one more check:release-confirm script and step beside them, so nothing it says about its own entries is changed.
+  covers:
+    text_changed_at: 2026-11-17T04:00:43+05:30
+    text_hash: a16b70bea38c4e9f
+    commits:
+    - 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+    edits: []
+sources:
+- label: Rejecting a prepared manual result on the Review page shows no outcome, so the form stays and invites a second click
+  url: item:DEF-090
+- label: DEF-034 change
+  url: commit:9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+by: Claude
+origin: conversation
+at: 2026-11-24T05:08:39.076080764Z
+rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8

@@ -1,0 +1,27 @@
+id: 20261124T040833Z-text-check
+kind: text-check
+subject:
+  item: FTR-057
+  target: item:FTR-039
+fields:
+  outcome: confirmed
+  why: FTR-039 names types.ts for fields only and models.rs/store.rs for ApprovalEvent.scope; FTR-057's types.ts change (72f0553) added ManualWaiting release/holds fields only.
+  covers:
+    text_changed_at: 2026-11-17T19:29:44+05:30
+    text_hash: dc979f51a035d223
+    commits:
+    - 287e0a2187a2e7224003e521cba97225cda6ef37
+    - d232d66ee17ccaafa39c168b0536ededcac1d63e
+    - 7eef7ffd3b4b5c868a529ba5b0a6f6b6dfa21164
+    - 72f05539759bc62c984a651357d8b81cb7466a00
+    edits:
+    - 21172a87bc63e19505ef32a88ae7c3206536c262
+sources:
+- label: "A manual check is only for a person's judgement: a rule kanbanr enforces, and one pass that clears the backlog"
+  url: item:FTR-039
+- label: FTR-057 change
+  url: commit:72f05539759bc62c984a651357d8b81cb7466a00
+by: Claude
+origin: conversation
+at: 2026-11-24T04:08:33.840689247Z
+rev: 72f05539759bc62c984a651357d8b81cb7466a00

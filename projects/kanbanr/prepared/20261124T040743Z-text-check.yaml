@@ -1,0 +1,24 @@
+id: 20261124T040743Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: doc:notes/monitor-ui-audit-2026-11-16.md
+fields:
+  outcome: confirmed
+  why: The note's styles.css line (16 class names used by Review and Releases have no rule) records the audit on 16 Nov; FTR-041 added rules for its own classes afterwards, so the dated note still records its moment accurately.
+  covers:
+    text_changed_at: 2026-11-16T13:26:21+05:30
+    text_hash: 53a742b8652e0015
+    commits:
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+    edits: []
+sources:
+- label: Web monitor audit, as it stands (16 Nov 2026)
+  url: doc:notes/monitor-ui-audit-2026-11-16.md
+- label: FTR-041 change
+  url: commit:fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+by: Claude
+origin: conversation
+at: 2026-11-24T04:07:43.1557912Z
+rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5

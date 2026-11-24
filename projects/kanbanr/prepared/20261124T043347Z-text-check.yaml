@@ -1,0 +1,24 @@
+id: 20261124T043347Z-text-check
+kind: text-check
+subject:
+  item: MNT-001
+  target: item:DEF-096
+fields:
+  outcome: confirmed
+  why: DEF-096 names main.rs for the git tidy listing line and --is-ancestor for its branch check; 760a913 reworks run_tests in main.rs only, and the tidy printer and ancestor logic it describes are untouched.
+  covers:
+    text_changed_at: 2026-11-17T02:15:33+05:30
+    text_hash: 46ed50d2816abf4a
+    commits:
+    - 760a913168e33d91b76abbe756a7a1fbf19ead3b
+    - 27a019d429c65548edf265e9738f75176cef7d93
+    edits: []
+sources:
+- label: kanbanr git tidy leaves the branches of items that reached the line through a release
+  url: item:DEF-096
+- label: MNT-001 change
+  url: commit:27a019d429c65548edf265e9738f75176cef7d93
+by: Claude
+origin: conversation
+at: 2026-11-24T04:33:47.23513394Z
+rev: 27a019d429c65548edf265e9738f75176cef7d93

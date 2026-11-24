@@ -1,0 +1,25 @@
+id: 20261124T041249Z-text-check
+kind: text-check
+subject:
+  item: FTR-030
+  target: item:DEF-080
+fields:
+  outcome: confirmed
+  why: DEF-080's '--global' is the 'git config --global --add safe.directory' advice in a refusal message and its ci_local.py mention is a file list; FTR-030's sync.sh uses 'git config --global credential.helper' inside its own container, which does not affect that message.
+  covers:
+    text_changed_at: 2026-11-17T19:28:39+05:30
+    text_hash: 40343a73a5a1ce17
+    commits:
+    - e44ad4463a89f81498eb90ee9e78504a71cac1e0
+    - 29e6e47758329cc5cbb67eadef21cb3672735e5c
+    edits:
+    - 952802daea05ae7b89edf3f012598f7d5f970000
+sources:
+- label: git history reads return nothing when libgit2 cannot open a repository, so delegation checks read as not granted
+  url: item:DEF-080
+- label: FTR-030 change
+  url: commit:29e6e47758329cc5cbb67eadef21cb3672735e5c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:12:49.140126241Z
+rev: 29e6e47758329cc5cbb67eadef21cb3672735e5c

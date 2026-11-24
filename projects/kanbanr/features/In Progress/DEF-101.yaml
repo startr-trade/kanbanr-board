@@ -119,9 +119,41 @@ definition:
     note: spec wording corrected to as built, 17 Nov; no requirement changed
     status: In Progress
     origin: terminal
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-24T03:35:16.521328899Z
+    rev: b6f3aa41a35d42de
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: ca1eb8c232ba9200
+      "requirements/R-1/tests/hooks::tests::the_hook_scripts_expand_arrays_the_bash_3_2_way": a92ee3032c4d35ec
+      "requirements/R-1/tests/hooks::tests::the_session_start_scripts_print_the_budgeted_summary": b57f557348897ac6
+      statement: ec9799f1715e08fd
+      zachman/how: 1e6b3539eb7a2ab0
+      zachman/what: bfe83f72ce8906cf
+      zachman/when: 12d6533ae6552c3e
+      zachman/where: 457f50b9ea77d28b
+      zachman/who: 88476998c2bdc8f9
+      zachman/why: 4ddac378165c8ea9
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: item:DEF-093
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:25:16.622111189Z
+      rev: 38f96c1e5d107dac9fce57b307125dae2c6e4819
+      text_changed_at: 2026-11-17T01:35:49+05:30
+      why: "Read DEF-093's spec against DEF-101's change (bash 3.2-safe array expansions in session-start.sh): its description of the budgeted session-start summary and the hook scripts is unchanged as built"
+      prepared: 20261117T132516Z-text-check
+    branch_heads:
+      fix/DEF-101-the-sessionstart-hook-stops-on-macos-s-s: 38f96c1e5d107dac9fce57b307125dae2c6e4819
+    position: 38f96c1e5d107dac9fce57b307125dae2c6e4819
 history:
 - at: 2026-11-17T12:09:11.857181178Z
   from: Planned
   to: In Progress
 created_at: 2026-11-16T21:43:34.629331519Z
-updated_at: 2026-11-22T07:30:04.769507695Z
+updated_at: 2026-11-24T03:35:16.522116211Z

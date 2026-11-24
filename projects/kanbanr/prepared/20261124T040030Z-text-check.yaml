@@ -1,0 +1,28 @@
+id: 20261124T040030Z-text-check
+kind: text-check
+subject:
+  item: FTR-056
+  target: item:FTR-038
+fields:
+  outcome: confirmed
+  why: FTR-038 plans reviewgroups.rs, GroupDecision and the page shell. FTR-056 added a Recode review group and evidence via the same group mechanism, a Recode verdict refused to Claude, and alias-resolving reads; FTR-038 asserts through ALL.len() and does not list the groups as closed.
+  covers:
+    text_changed_at: 2026-11-17T19:27:21+05:30
+    text_hash: 2c12549f82d10c9f
+    commits:
+    - 7e65e41c4517073e3a4d0301259ac81c987c612d
+    - 1cbbe12f1caf21d9f06023b18736aa2ec29f3793
+    - 6752136f5cb1289059c9c6f4803972d6c95e2daf
+    - 5cfd799c619ac8ac16633bfa4db2138afe1c3b6b
+    - 804b082b063dc22c5f1a528ecce536a7d97a5696
+    edits:
+    - 6c1b159dff898aff408d62c1b96e847389969b31
+sources:
+- label: The Review page groups waiting decisions by the decision, and the person selects within one group
+  url: item:FTR-038
+- label: FTR-056 change
+  url: commit:804b082b063dc22c5f1a528ecce536a7d97a5696
+by: Claude
+origin: conversation
+at: 2026-11-24T04:00:30.313485398Z
+rev: 804b082b063dc22c5f1a528ecce536a7d97a5696

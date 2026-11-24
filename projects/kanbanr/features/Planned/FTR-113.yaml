@@ -1,0 +1,70 @@
+code: FTR-113
+title: "Setup is a fixed questionnaire: one question set per process and pack, answered by a survey, the conversation or a bootstrap file, and applied with no model in the loop"
+status: Planned
+milestone: MS-011
+kind: feature
+priority: high
+start: null
+due: null
+estimate_days: null
+assignee: null
+team: null
+labels:
+- setup
+- predictability
+depends_on:
+- FTR-033
+- FTR-087
+- FTR-105
+todo_lists: []
+definition:
+  statement: Setup asked as a fixed, versioned questionnaire per process and pack, answered by survey, conversation or file into one bootstrap file applied deterministically, for a person starting a project, so that setup is the same every time and a walkthrough can predict it
+  goals:
+  - G-5
+  - G-1
+  - G-7
+  zachman:
+    what: A question set with ids, options, reasons, detection and skip logic; a setup.yaml answers file; a survey; init --from
+    how: The question set is data in the processes and packs; every way of answering writes setup.yaml; init applies it with no model
+    where: kanbanr-core (question set, answers file, apply), kanbanr-cli (init --from, setup --ui), the monitor's binary (the survey), the skill, the walkthrough runner
+    when: Before the board exists, once per project
+    who: The person answers; the agent drafts the charter and relays the questions; the CLI applies
+    why: Agent-chosen, interleaved questions make setup different every run and unpredictable to scripts
+  requirements:
+  - id: R-1
+    kind: functional
+    text: THE SYSTEM SHALL define every setup question in a versioned set, with an id, options with a reason each, a recommended option, its detection and its skip condition, drawn from the core set, the chosen process and the chosen packs.
+    tests:
+    - name: setupquestions::tests::the_question_set_is_the_core_set_plus_the_process_and_packs
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN the same answers file is applied to two empty folders, THE SYSTEM SHALL produce the same board in each, apart from timestamps and identity.
+    tests:
+    - name: setupquestions::tests::one_answers_file_gives_the_same_board_twice
+      kind: unit
+      state: planned
+  - id: R-3
+    kind: functional
+    text: WHEN a setup survey is completed, THE SYSTEM SHALL write the same answers file that answering the same questions in the conversation writes.
+    tests:
+    - name: setupquestions::tests::survey_and_conversation_answers_write_the_same_file
+      kind: unit
+      state: planned
+  - id: R-4
+    kind: functional
+    text: WHEN the repository is read for answers to propose, THE SYSTEM SHALL propose the same answers on every run over the same repository.
+    tests:
+    - name: setupquestions::tests::detection_proposes_the_same_answers_every_run
+      kind: unit
+      state: planned
+  - id: R-5
+    kind: functional
+    text: IF a walkthrough's agent asks a setup question that is not in the set, THEN THE SYSTEM SHALL record it as a finding with the question's text.
+    tests:
+    - name: walkthrough::capture::tests::a_setup_question_outside_the_set_is_a_finding
+      kind: unit
+      state: planned
+created_at: 2026-11-24T19:33:37.685479097Z
+updated_at: 2026-11-24T19:33:37.691835147Z

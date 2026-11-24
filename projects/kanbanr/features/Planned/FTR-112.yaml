@@ -1,0 +1,46 @@
+code: FTR-112
+title: "A light path for small features: a statement, requirements, tests and one approval, with design-review and docs-folded only when the item touches a doc"
+status: Planned
+milestone: MS-011
+kind: feature
+priority: medium
+start: null
+due: null
+estimate_days: null
+assignee: null
+team: null
+labels:
+- process
+- friction
+depends_on:
+- FTR-019
+todo_lists: []
+definition:
+  statement: A lighter path for small features, for one developer and their agent, so that small work costs about what the work itself does
+  goals:
+  - G-5
+  - G-3
+  zachman:
+    what: A small-feature path in a process, and the rule that decides when it applies
+    how: The same path mechanism chores use, with design-review and docs-folded conditional on the docs the item names
+    where: kanbanr-core gates.rs and method.rs, the built-in processes, the skill
+    when: When a feature is scoped
+    who: The person decides what counts as small
+    why: The full method's cost is out of proportion for small work
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHERE a process gives small features a path, THE SYSTEM SHALL ask an item on it only for a statement, a goal, requirements with named tests and one approval.
+    tests:
+    - name: gates::tests::a_small_feature_path_asks_only_for_its_own_conditions
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHILE an item on the small-feature path names a doc it changes, THE SYSTEM SHALL ask for design-review and docs-folded as on the full path.
+    tests:
+    - name: gates::tests::a_small_feature_that_names_a_doc_meets_the_full_doc_gates
+      kind: unit
+      state: planned
+created_at: 2026-11-24T19:33:37.678735771Z
+updated_at: 2026-11-24T19:33:37.685198812Z

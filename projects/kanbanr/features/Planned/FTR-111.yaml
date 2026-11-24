@@ -1,0 +1,46 @@
+code: FTR-111
+title: "A friction benchmark: the same task run with and without kanbanr, repeated, with time, tokens, questions and their variance"
+status: Planned
+milestone: MS-011
+kind: feature
+priority: high
+start: null
+due: null
+estimate_days: null
+assignee: null
+team: null
+labels:
+- walkthrough
+- friction
+depends_on:
+- FTR-037
+todo_lists: []
+definition:
+  statement: A repeatable benchmark of a task with and without kanbanr, for the maintainer, so that kanbanr's overhead and its run-to-run variance are measured rather than felt
+  goals:
+  - G-5
+  - G-7
+  zachman:
+    what: Paired runs, per-run metrics, spread across runs, and questions that differ between runs
+    how: The walkthrough runner drives the task N times on a board and N times without one; derive computes the report
+    where: kanbanr-cli src/walkthrough (a bench module beside derive); a board doc per report
+    when: Per release, and on demand
+    who: The maintainer reads it; the person sets the budget
+    why: The overhead and the variance are felt in walkthroughs but never measured
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a benchmark runs, THE SYSTEM SHALL run the task the given number of times with a board and the same number without one, each from the same starting state.
+    tests:
+    - name: walkthrough::bench::tests::a_benchmark_pairs_runs_with_and_without_a_board
+      kind: unit
+      state: planned
+  - id: R-2
+    kind: functional
+    text: WHEN a benchmark ends, THE SYSTEM SHALL report per run and across runs the wall-clock time, tokens, cost, questions and decisions, with the spread of each, and the questions asked in some runs and not others.
+    tests:
+    - name: walkthrough::bench::tests::the_report_gives_each_measure_its_spread_and_the_questions_that_varied
+      kind: unit
+      state: planned
+created_at: 2026-11-24T19:33:37.672532048Z
+updated_at: 2026-11-24T19:33:37.678405197Z

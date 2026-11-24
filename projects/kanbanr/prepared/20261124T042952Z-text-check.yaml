@@ -1,0 +1,28 @@
+id: 20261124T042952Z-text-check
+kind: text-check
+subject:
+  item: FTR-047
+  target: item:FTR-041
+fields:
+  outcome: confirmed
+  why: FTR-041 uses --fs-1 for the stepper's dates and lists ci.yml/package.json/styles.css; 4719737 and 8f9e01f only add nav and narrow-layout rules to styles.css and leave --fs-1 (0.8125rem) unchanged.
+  covers:
+    text_changed_at: 2026-11-17T19:31:29+05:30
+    text_hash: b1a64ede7fd3c9f5
+    commits:
+    - ae594c6c691309e712aadcb71828916381cf17b3
+    - 4719737bf1e151b087e5cc3d46d2649aea8b1b44
+    - 8f9e01f3fc05b47540e72a7be36a6ab71b3a390b
+    - 9832017ac912ab6bf54daa8454d2980ff4b8dc03
+    - e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+    edits:
+    - a85739a621bc4414cce4d5002cad0a76c84d265f
+sources:
+- label: The Releases page groups releases into Current, Planned and Released tabs, each release an accordion with a table of its items
+  url: item:FTR-041
+- label: FTR-047 change
+  url: commit:e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+by: Claude
+origin: conversation
+at: 2026-11-24T04:29:52.720453819Z
+rev: e3d7f38f2814c7d93302fdc75be1da5d4afd6022

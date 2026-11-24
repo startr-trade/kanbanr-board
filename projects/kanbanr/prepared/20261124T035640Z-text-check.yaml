@@ -1,0 +1,25 @@
+id: 20261124T035640Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: item:MNT-011
+fields:
+  outcome: confirmed
+  why: "MNT-011 says each edited item records tests-only approval with scope 'tests' and that a kept manual test is the item's one judgement test worded 'manual: ...'; this is exactly what d49555f (ApprovalEvent.scope='tests') and c6933f0 (the rule) built."
+  covers:
+    text_changed_at: 2026-11-17T19:29:45+05:30
+    text_hash: 9eb7206394464805
+    commits:
+    - c6933f0a9f434ae445b5d52460610e1e8199f51f
+    - d49555fd305fda8ba5b99d5d7d64997805a339df
+    edits:
+    - b332fef3f1bb7dcec87d4551a14ac9ef67411bf2
+sources:
+- label: The judgement pass over the board's open manual tests
+  url: item:MNT-011
+- label: FTR-039 change
+  url: commit:d49555fd305fda8ba5b99d5d7d64997805a339df
+by: Claude
+origin: conversation
+at: 2026-11-24T03:56:40.153351537Z
+rev: d49555fd305fda8ba5b99d5d7d64997805a339df

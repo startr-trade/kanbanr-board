@@ -1,0 +1,23 @@
+id: 20261124T045052Z-text-check
+kind: text-check
+subject:
+  item: DEF-102
+  target: item:FTR-067
+fields:
+  outcome: confirmed
+  why: FTR-067 says pending step files take no write lock, journal or commit and stay out of the journal's recovery, which is consistent with DEF-102's journal (writejournal recovers only the write's own paths).
+  covers:
+    text_changed_at: 2026-11-21T11:09:25+05:30
+    text_hash: 89832a52649a96bf
+    commits:
+    - f3c8e32b4dc589377ae486094c8b31b6df5eac55
+    edits: []
+sources:
+- label: "The monitor shows each running agent: its item, task, last step and how long since, live"
+  url: item:FTR-067
+- label: DEF-102 change
+  url: commit:f3c8e32b4dc589377ae486094c8b31b6df5eac55
+by: Claude
+origin: conversation
+at: 2026-11-24T04:50:52.18181226Z
+rev: f3c8e32b4dc589377ae486094c8b31b6df5eac55

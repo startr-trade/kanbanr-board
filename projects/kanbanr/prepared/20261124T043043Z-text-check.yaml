@@ -1,0 +1,27 @@
+id: 20261124T043043Z-text-check
+kind: text-check
+subject:
+  item: FTR-047
+  target: item:FTR-043
+fields:
+  outcome: confirmed
+  why: FTR-043 names --accent, nav.ts, styles.css, ci.yml and package.json (its Plan route and tokens-only CSS); FTR-047 leaves --accent as is and nav.ts holds the Plan entry as data, as FTR-043 expects.
+  covers:
+    text_changed_at: 2026-11-17T09:35:01+05:30
+    text_hash: 0984d05788f8ae7a
+    commits:
+    - ae594c6c691309e712aadcb71828916381cf17b3
+    - 4719737bf1e151b087e5cc3d46d2649aea8b1b44
+    - 8f9e01f3fc05b47540e72a7be36a6ab71b3a390b
+    - 9832017ac912ab6bf54daa8454d2980ff4b8dc03
+    - e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+    edits: []
+sources:
+- label: One Plan page joins the Gantt and the Schedule, with Current, Planned and Past tabs and today in focus
+  url: item:FTR-043
+- label: FTR-047 change
+  url: commit:e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+by: Claude
+origin: conversation
+at: 2026-11-24T04:30:43.295605012Z
+rev: e3d7f38f2814c7d93302fdc75be1da5d4afd6022

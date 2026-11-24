@@ -1,0 +1,29 @@
+id: 20261124T043522Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: item:FTR-049
+fields:
+  outcome: confirmed
+  why: FTR-049 says a planning decision is refused to Claude in every mode through verdict_refusal; FTR-035's origin.rs/write.rs changes add a pass for conversation-mode verdicts only and remove a 'heard' key from request bodies, so 'refused in every mode' and its file lists still hold.
+  covers:
+    text_changed_at: 2026-11-17T19:31:16+05:30
+    text_hash: 3b97f239a9e0eb16
+    commits:
+    - 6d1e3bc9e75b37773af12dc4fc5675e92a8a5aa8
+    - 26d9f33f3f5e5a9362599073a7921ed7280001ac
+    - 83f918db98ee99439f0bc5f627d6e4902c91b49e
+    - 34c47ce1f07454f1f03fa2268735353959e05517
+    - 73628de691ce83c086ab94b3deb401e77049ccf9
+    - 601381902e53a1011556e9746b8c22d4b5069baa
+    edits:
+    - 0b653f6aa2bb73d7910d7eb18db1b519971904de
+sources:
+- label: The person's planning decisions from the monitor pages, carried out by Claude
+  url: item:FTR-049
+- label: FTR-035 change
+  url: commit:601381902e53a1011556e9746b8c22d4b5069baa
+by: Claude
+origin: conversation
+at: 2026-11-24T04:35:22.637555202Z
+rev: 601381902e53a1011556e9746b8c22d4b5069baa

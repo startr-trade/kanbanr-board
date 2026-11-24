@@ -1,0 +1,24 @@
+id: 20261124T043710Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: FTR-046 defines the design tokens (--bg, --surface, --text, --text-muted, --warn, --accent, spacing, radius, type steps); 6b24a02's styles.css edit adds katalogr figure rules that use them and defines no token, so the kit's claims hold.
+  covers:
+    text_changed_at: 2026-11-17T19:29:53+05:30
+    text_hash: e4a533b72d12f0cf
+    commits:
+    - 6b24a0262e5ae5b540afffcb565021685c6ab67c
+    edits:
+    - 25eda99138853088d85c978bfe6ffb92987f8431
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: FTR-016 change
+  url: commit:6b24a0262e5ae5b540afffcb565021685c6ab67c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:37:10.824921319Z
+rev: 6b24a0262e5ae5b540afffcb565021685c6ab67c

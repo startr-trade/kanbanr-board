@@ -1,0 +1,29 @@
+id: 20261124T042222Z-text-check
+kind: text-check
+subject:
+  item: FTR-004
+  target: item:DEF-081
+fields:
+  outcome: confirmed
+  why: DEF-081's dispatch.rs, openapi.rs, routes.rs, store.rs, ci.yml, package.json, api.ts, FeaturePage.tsx and types.ts mentions are the file lists of its monitor read and cache design; FTR-004 added routes, a merge-commit field and a position picker beside them without changing those routes or the memo and ETag design.
+  covers:
+    text_changed_at: 2026-11-17T19:27:07+05:30
+    text_hash: bf0ad2241c715b32
+    commits:
+    - cd0a7218a73c84faae1872ea34deec7417b549ff
+    - 6842ab9006d766bdbc229b2b9ef00d2099b5c31e
+    - 6b52d63a4c94e4a2d566eed4897a69aa7c1e0a35
+    - 7e2221623b349445c34507a11b815ef8d7a02969
+    - b796d845a6eec433e6569990bf98479cb9956cef
+    - b3f17ffa197516ae630df382bdda1cb0cb89f536
+    edits:
+    - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+sources:
+- label: Every monitor page fetches the whole 4 MB board two or three times, uncompressed and uncached
+  url: item:DEF-081
+- label: FTR-004 change
+  url: commit:b3f17ffa197516ae630df382bdda1cb0cb89f536
+by: Claude
+origin: conversation
+at: 2026-11-24T04:22:22.766208299Z
+rev: b3f17ffa197516ae630df382bdda1cb0cb89f536

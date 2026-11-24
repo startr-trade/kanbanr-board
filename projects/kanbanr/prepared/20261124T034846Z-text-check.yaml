@@ -1,0 +1,25 @@
+id: 20261124T034846Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: item:DEF-050
+fields:
+  outcome: confirmed
+  why: DEF-050's 'scope' is the process scope (ProcessScope::Scoped) in write::current_item, and models.rs/prepared.rs/types.ts appear only in its file list; FTR-039's ApprovalEvent.scope='tests' (d49555f) and the prepared.rs test-fixture change (27406e3) do not touch that.
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    text_hash: e6c750ef4d4f5499
+    commits:
+    - d49555fd305fda8ba5b99d5d7d64997805a339df
+    - 27406e3e2e6de75638f574d86930bfbc15416401
+    - 1a70b19c5c69524772edd7b8b1b2c41581177ee4
+    edits: []
+sources:
+- label: A sign-off can rest on a text edited only to clear its flag
+  url: item:DEF-050
+- label: FTR-039 change
+  url: commit:1a70b19c5c69524772edd7b8b1b2c41581177ee4
+by: Claude
+origin: conversation
+at: 2026-11-24T03:48:46.941543903Z
+rev: 1a70b19c5c69524772edd7b8b1b2c41581177ee4

@@ -1,0 +1,28 @@
+id: 20261124T043641Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:FTR-041
+fields:
+  outcome: confirmed
+  why: FTR-041 plans ReleaseBody.tsx carrying the DEF-077/DEF-095 panels and the order of releases; 5e0629a adds a nine-line katalogr snapshot line to ReleaseBody.tsx and --fs-1 in styles.css is used, not redefined, so its claims hold.
+  covers:
+    text_changed_at: 2026-11-17T19:31:29+05:30
+    text_hash: b1a64ede7fd3c9f5
+    commits:
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    - a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+    - 6b24a0262e5ae5b540afffcb565021685c6ab67c
+    - 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+    edits:
+    - a85739a621bc4414cce4d5002cad0a76c84d265f
+sources:
+- label: The Releases page groups releases into Current, Planned and Released tabs, each release an accordion with a table of its items
+  url: item:FTR-041
+- label: FTR-016 change
+  url: commit:5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:36:41.381851821Z
+rev: 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c

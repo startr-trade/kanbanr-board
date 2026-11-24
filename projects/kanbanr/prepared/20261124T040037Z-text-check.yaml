@@ -1,0 +1,28 @@
+id: 20261124T040037Z-text-check
+kind: text-check
+subject:
+  item: DEF-106
+  target: doc:design/data-flow.md
+fields:
+  outcome: confirmed
+  why: "Lines 256, 269-270, 581 and 688 already describe DEF-106 as built: drift_ctx and flags_for_item_in (one board load, index, docs read, status, prepared read and one code log attributing commits by trailer, 299a91b), the shared history walk, and one snapshot per revision."
+  covers:
+    text_changed_at: 2026-11-17T19:22:48+05:30
+    text_hash: c86419373a4c4de4
+    commits:
+    - 299a91bc4dca02f103b8495bceb5f09538d6591d
+    - 2ec2a55bb69c89886a4a52bf989ff05e2b3a9842
+    - c162a2ca8fe8d2836a4043959d4114d64ab7cff0
+    edits:
+    - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+    - 5fdae2825327dd6ee27c092fb944919b4c52060e
+    - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+sources:
+- label: Data flow
+  url: doc:design/data-flow.md
+- label: DEF-106 change
+  url: commit:c162a2ca8fe8d2836a4043959d4114d64ab7cff0
+by: Claude
+origin: conversation
+at: 2026-11-24T04:00:37.173628627Z
+rev: c162a2ca8fe8d2836a4043959d4114d64ab7cff0

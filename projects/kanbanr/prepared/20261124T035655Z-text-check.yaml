@@ -1,0 +1,23 @@
+id: 20261124T035655Z-text-check
+kind: text-check
+subject:
+  item: FTR-056
+  target: doc:design/overview.md
+fields:
+  outcome: confirmed
+  why: The overview describes picks.rs resolving a pick, with an item pick found through its merge. FTR-056 changed picks.rs only to pass the item's current and earlier codes to merge_commit_for, so an item pick resolves the same or better; the sentence stays true.
+  covers:
+    text_changed_at: 2026-11-17T18:53:04+05:30
+    text_hash: d7253ecd5cd52e6b
+    commits:
+    - e92d2a83d61afe6493a5684b2b3ec889b21ac409
+    edits: []
+sources:
+- label: Architecture overview
+  url: doc:design/overview.md
+- label: FTR-056 change
+  url: commit:e92d2a83d61afe6493a5684b2b3ec889b21ac409
+by: Claude
+origin: conversation
+at: 2026-11-24T03:56:55.550831915Z
+rev: e92d2a83d61afe6493a5684b2b3ec889b21ac409

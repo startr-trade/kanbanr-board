@@ -1,0 +1,28 @@
+id: 20261124T041201Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:DEF-077
+fields:
+  outcome: confirmed
+  why: DEF-077 plans the patch-release ready state (--patch-of, releaseAction.ts, the Promote button); FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. Those pieces are unchanged and its predecessor order with FTR-041 is stated in FTR-041's X2/X3.
+  covers:
+    text_changed_at: 2026-11-17T03:31:25+05:30
+    text_hash: 43ef21a3f991496e
+    commits:
+    - 1b6c3002136275eaf26081175e6ef0f8b53ef64d
+    - 251e4dfb6b07103edf853f746da029cc8a1656b7
+    - c1a9640c303929b9d72a55c70a180570a2fcb32e
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - b762d726490649d160858d795ddb4debdccfb174
+    edits: []
+sources:
+- label: A patch release plans ready for Promote to main while its fix is not yet merged into the release branch
+  url: item:DEF-077
+- label: FTR-041 change
+  url: commit:b762d726490649d160858d795ddb4debdccfb174
+by: Claude
+origin: conversation
+at: 2026-11-24T04:12:01.970022418Z
+rev: b762d726490649d160858d795ddb4debdccfb174

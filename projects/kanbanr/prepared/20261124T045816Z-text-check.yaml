@@ -1,0 +1,26 @@
+id: 20261124T045816Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: item:FTR-013
+fields:
+  outcome: confirmed
+  why: FTR-013 names dispatch.rs, api.ts and types.ts for drift routes and the generic show/set/on/repo:/when words; FTR-005's facts/catalog additions in those files do not alter drift's design.
+  covers:
+    text_changed_at: 2026-11-09T18:49:09+05:30
+    text_hash: 918b1c617aa8cb89
+    commits:
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - e1f9964d60c54e74d5a280e44cfc787fefdd1fb5
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    - 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+    edits: []
+sources:
+- label: A drift report command
+  url: item:FTR-013
+- label: FTR-005 change
+  url: commit:4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+by: Claude
+origin: conversation
+at: 2026-11-24T04:58:16.773826164Z
+rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d

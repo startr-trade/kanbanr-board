@@ -1,0 +1,25 @@
+id: 20261124T040206Z-text-check
+kind: text-check
+subject:
+  item: FTR-040
+  target: item:FEAT-183
+fields:
+  outcome: confirmed
+  why: FEAT-183's release-stage spec of 19 Oct does not mention serve flags or boards; the FTR-040 changes to main.rs, dispatch.rs and types.ts are in the serve and project-list paths, so its release-stage claims are untouched.
+  covers:
+    text_changed_at: 2026-10-19T16:00:16+05:30
+    text_hash: 265f9dda572a51d2
+    commits:
+    - ba905e7c17410fd28404c8abc2a1d6f9124c66f0
+    - e1888672c83c7c967affcfc990065a5108ceebb0
+    - aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+    edits: []
+sources:
+- label: "Release stages: a release moves through environments (e.g. test, staging, production); production is the cut, with a tag and a merge to the main branch"
+  url: item:FEAT-183
+- label: FTR-040 change
+  url: commit:aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+by: Claude
+origin: conversation
+at: 2026-11-24T04:02:06.135727631Z
+rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3

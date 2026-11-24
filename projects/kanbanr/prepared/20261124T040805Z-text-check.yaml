@@ -1,0 +1,29 @@
+id: 20261124T040805Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: The plan's X2 chain (releases.rs), X3 chain (ReleasesPage.tsx to pages/releases/*) and FTR-041 task rows name the same files FTR-041 changed (releases.rs, dispatch.rs, openapi.rs, routes.rs, ReleasesPage.tsx, styles.css); it is a dated plan and matches what was built.
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    text_hash: d44c43513720e0cc
+    commits:
+    - 1b6c3002136275eaf26081175e6ef0f8b53ef64d
+    - c1a9640c303929b9d72a55c70a180570a2fcb32e
+    - c9d0cd984d02dfd5838342d09fd656758d991966
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+    - b762d726490649d160858d795ddb4debdccfb174
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: FTR-041 change
+  url: commit:b762d726490649d160858d795ddb4debdccfb174
+by: Claude
+origin: conversation
+at: 2026-11-24T04:08:05.193697679Z
+rev: b762d726490649d160858d795ddb4debdccfb174

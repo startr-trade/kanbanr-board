@@ -1,0 +1,28 @@
+id: 20261124T201957Z-text-check
+kind: text-check
+subject:
+  item: DEF-102
+  target: doc:design/data-model.md
+fields:
+  outcome: confirmed
+  why: The "Text checks last as long as their text" and "The write journal" sections were written for DEF-102 and match it (covers.text_hash, kanbanr-write.json under the git dir)
+  covers:
+    text_changed_at: 2026-11-24T12:03:47+05:30
+    text_hash: 34213e837a8e332d
+    commits:
+    - 8c2fd11f97b3a7294e2eebb4aaa9c4440fc27049
+    - a3b6573aec8e0ba534ba0403e53d6e015996282d
+    - 96241f02008158c3a635f607fbf5230929e5f923
+    edits:
+    - 023153bf2c2ff6aea122a179dd78472390c4725c
+    - f52db2e1323909d403379ede57776ba4d9d43011
+    - cbb03923b40127ceef1cb4fbc16868797c339085
+sources:
+- label: Data model
+  url: doc:design/data-model.md
+- label: DEF-102 change
+  url: commit:96241f02008158c3a635f607fbf5230929e5f923
+by: Claude
+origin: conversation
+at: 2026-11-24T20:19:57.02149169Z
+rev: 96241f02008158c3a635f607fbf5230929e5f923

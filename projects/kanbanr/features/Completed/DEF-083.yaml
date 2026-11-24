@@ -97,17 +97,17 @@ definition:
       checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   approval:
     by: Venkatraman B
-    at: 2026-11-16T11:08:42.747974306Z
-    rev: 729e8558026fcd3c
+    at: 2026-11-24T19:54:09.582574158Z
+    rev: 74ad6bed4811a05b
     parts:
       goals/G-1: ca544db09b8002e6
       goals/G-5: ca61e5b09b8b8f8a
-      requirements/R-1: e512a8b5e87ecf3d
+      requirements/R-1: edcd64290cd4178f
       "requirements/R-1/tests/claude::tests::a_block_only_change_leaves_the_authors_text_alone": 9231930aade23039
       "requirements/R-1/tests/coderepo::tests::a_block_refresh_is_read_from_the_index_and_the_tree": f2cae2cb82986b11
       "requirements/R-1/tests/local_mode::the_charter_agreed_after_setup_commits_its_block_on_main": f7ef61ee9ba6335b
       "requirements/R-1/tests/scm::tests::a_block_refresh_lands_on_the_default_branch": 86d7a742715b8b6a
-      requirements/R-2: 0122e1aea895f341
+      requirements/R-2: 187362ec8ad9afc4
       "requirements/R-2/tests/local_mode::the_charter_agreed_after_setup_commits_its_block_on_main": f7ef61ee9ba6335b
       "requirements/R-2/tests/scm::tests::a_block_refresh_takes_only_claude_md": 091d4127ae8b4777
       requirements/R-3: fc632b7d12c3fd4f
@@ -126,6 +126,12 @@ definition:
     verdict: approved
     rev: 729e8558026fcd3c
     status: Planned
+    origin: monitor
+  - at: 2026-11-24T19:54:09.582574158Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 74ad6bed4811a05b
+    status: Completed
     origin: monitor
   signoffs:
   - id: design-review
@@ -246,4 +252,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T10:47:11.115470972Z
-updated_at: 2026-11-24T06:35:27.380358235Z
+updated_at: 2026-11-24T19:54:09.582574158Z

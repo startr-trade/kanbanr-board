@@ -111,5 +111,50 @@ definition:
     - name: setupquestions::tests::conversation_mode_asks_the_survey_questions_in_the_same_order
       kind: unit
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-24T19:54:14.319684902Z
+    rev: 60b83420246e6200
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 1d9482cb6603a961
+      "requirements/R-1/tests/setupquestions::tests::the_question_set_is_the_core_set_plus_the_process_and_packs": 4c2a8692f04dfcaf
+      requirements/R-10: dae0c27e8cf1912c
+      "requirements/R-10/tests/setupquestions::tests::apply_lists_each_agreement_with_its_source_and_skips_unconfirmed_ones": 3336330bc49a6f7d
+      requirements/R-11: e31ff4d17389b6d1
+      "requirements/R-11/tests/setupquestions::tests::conversation_mode_asks_the_survey_questions_in_the_same_order": ce3d4b063534f5f5
+      requirements/R-2: 08f566d52b187d56
+      "requirements/R-2/tests/setupquestions::tests::one_answers_file_gives_the_same_board_twice": 6fdc62ceea9f5225
+      requirements/R-3: abb70ab6c78b45e2
+      "requirements/R-3/tests/setupquestions::tests::survey_and_conversation_answers_write_the_same_file": 5f0aea33ae9563f4
+      requirements/R-4: 9110f44c73c88e4f
+      "requirements/R-4/tests/setupquestions::tests::detection_proposes_the_same_answers_every_run": b454c1afd1ddd218
+      requirements/R-5: 17e4361e366bfb86
+      "requirements/R-5/tests/walkthrough::capture::tests::a_setup_question_outside_the_set_is_a_finding": c8445d55b8ce169a
+      requirements/R-6: 3f6cf2e74feb3988
+      requirements/R-6/tests/cli_init_without_answers_prints_the_survey_address_and_waits_for_enter: 490193a37805cb96
+      requirements/R-7: bb39d41b4be262e2
+      "requirements/R-7/tests/setupquestions::tests::setup_wait_returns_with_the_question_and_reason_the_survey_raised": d17185d665b59ed8
+      requirements/R-8: ea85b38235e84dbe
+      "requirements/R-8/tests/setupquestions::tests::the_agent_may_write_only_agent_drafted_fields": 4a81af0f4296706b
+      requirements/R-9: 9d87b0c9b6922c0a
+      "requirements/R-9/tests/setupquestions::tests::a_reply_changes_the_survey_only_through_declared_effects": 14fd675e5d7d415c
+      statement: b6e06a97625d2764
+      zachman/how: 406833d942e9fc0a
+      zachman/what: 884f069279feb01c
+      zachman/when: f9a703f57c480f7a
+      zachman/where: 4856a8d4e98b7dd7
+      zachman/who: 1dc143174062c84c
+      zachman/why: dd81dcaf2cf89d21
+    origin: monitor
+  approvals:
+  - at: 2026-11-24T19:54:14.319684902Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 60b83420246e6200
+    status: Planned
+    origin: monitor
 created_at: 2026-11-24T19:33:37.685479097Z
-updated_at: 2026-11-24T19:50:27.765899538Z
+updated_at: 2026-11-24T19:54:14.319684902Z

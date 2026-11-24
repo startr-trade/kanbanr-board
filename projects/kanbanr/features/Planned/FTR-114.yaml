@@ -115,5 +115,52 @@ definition:
     - name: flowsession::tests::an_open_session_writes_nothing_to_the_board_until_apply
       kind: unit
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-24T19:54:14.873655835Z
+    rev: 08101c6b0545bae3
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: a4dd8036fb8a7659
+      "requirements/R-1/tests/flowsession::tests::a_session_resumes_at_its_step_after_a_restart": c0afe557a48948e2
+      requirements/R-10: 62b9ce08a6ef757b
+      "requirements/R-10/tests/flowsession::tests::apply_hands_the_agent_a_summary_and_the_starting_request": 6c2641624bfd97dd
+      requirements/R-11: 0e5ba1c2595e1d62
+      "requirements/R-11/tests/flowsession::tests::conversation_mode_shows_only_the_session_steps": 79b61f4e6f85bb36
+      requirements/R-12: 9dd2a5cdb79dc47c
+      "requirements/R-12/tests/flowsession::tests::an_open_session_writes_nothing_to_the_board_until_apply": 1fca08f0e1852fcd
+      requirements/R-2: 944fc5c21613dde6
+      "requirements/R-2/tests/flowsession::tests::an_event_on_an_old_revision_is_refused_with_the_current_state": 4d0b6cadc58d0aa7
+      requirements/R-3: 949ed27b418ccb7a
+      "requirements/R-3/tests/flowsession::tests::session_wait_returns_one_event_with_its_allowed_answers": e6bd321e3dfae68b
+      requirements/R-4: 9c9c62bd93ebc8dc
+      "requirements/R-4/tests/flowsession::tests::an_answer_the_event_does_not_allow_is_refused": dbe6166cda3fca7f
+      requirements/R-5: 45f9614f1eff7f4c
+      "requirements/R-5/tests/flowsession::tests::steps_without_an_agent_go_on_and_agent_steps_say_they_wait": 98b28451a8ec06c0
+      requirements/R-6: d4ac1b40d55f9811
+      "requirements/R-6/tests/flowsession::tests::server_and_conversation_runs_give_the_same_log": 5854eb2a7af0f3ea
+      requirements/R-7: db40106bd94f6336
+      "requirements/R-7/tests/flowsession::tests::init_from_an_agent_connects_it_and_keeps_the_request_before_the_first_step": 20a2d410cfb72a6c
+      requirements/R-8: 99d868ec965cfcbc
+      "requirements/R-8/tests/hooks::tests::an_agent_starting_beside_an_open_setup_session_joins_it": 6dfecf2659318dff
+      requirements/R-9: 61a0872c5bc31955
+      "requirements/R-9/tests/hooks::tests::a_chat_message_during_setup_is_answered_with_the_session_address": 8f8ee4427d4d2c9a
+      statement: df4c14f6fcb32707
+      zachman/how: ad204acdf4bac1b4
+      zachman/what: 7bd015c4c254f286
+      zachman/when: cc9069009d46d894
+      zachman/where: ecc9d26e1d334bdc
+      zachman/who: 96b3a69ef6587e33
+      zachman/why: b38daf02e762efda
+    origin: monitor
+  approvals:
+  - at: 2026-11-24T19:54:14.873655835Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 08101c6b0545bae3
+    status: Planned
+    origin: monitor
 created_at: 2026-11-24T19:42:47.622148822Z
-updated_at: 2026-11-24T19:50:27.977285874Z
+updated_at: 2026-11-24T19:54:14.873655835Z

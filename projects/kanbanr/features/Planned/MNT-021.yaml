@@ -51,5 +51,33 @@ definition:
     - name: readiness::tests::the_stage_entry_fixture_commits_docs_before_the_move
       kind: unit
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-24T19:54:15.433679314Z
+    rev: 0fa80915c1077ec8
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 0845bfa37a8a2c26
+      requirements/R-1/tests/a_test_board_under_a_kanbanr_marker_is_refused_before_the_cli_runs: a0e50424868ba31e
+      requirements/R-2: 2b8b4c5afa3a352f
+      "requirements/R-2/tests/testpaths::tests::paths_compare_equal_across_verbatim_and_linked_forms": a352c44ea97ed5ae
+      requirements/R-3: 882ad0dd864eb096
+      "requirements/R-3/tests/readiness::tests::the_stage_entry_fixture_commits_docs_before_the_move": 748c7784d65ae842
+      statement: 2d5c7556b58fe461
+      zachman/how: a242b563170e68c6
+      zachman/what: 342476024905818e
+      zachman/when: 695f304a4c322633
+      zachman/where: e3357e38268be343
+      zachman/who: 4c324f1f286f446e
+      zachman/why: 646769251a935db0
+    origin: monitor
+  approvals:
+  - at: 2026-11-24T19:54:15.433679314Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 0fa80915c1077ec8
+    status: Planned
+    origin: monitor
 created_at: 2026-11-24T18:03:57.782416722Z
-updated_at: 2026-11-24T19:50:26.055927859Z
+updated_at: 2026-11-24T19:54:15.433679314Z

@@ -64,5 +64,37 @@ definition:
     - name: cli_a_lesson_is_enforced_by_a_check_and_reopens_when_the_check_vanishes
       kind: e2e
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-24T19:54:11.363869837Z
+    rev: aad72187d38286d5
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 4778cc93273576a4
+      "requirements/R-1/tests/lessons::tests::an_enforced_lesson_keeps_its_check_and_its_record": 24f8ae60ae8a7c88
+      requirements/R-2: 6518daada2fb5d28
+      "requirements/R-2/tests/lessons::tests::an_enforced_lesson_is_not_surfaced_and_does_not_decay": 035ec0bde989d716
+      requirements/R-3: 76e89259e21d24a2
+      "requirements/R-3/tests/lessons::tests::a_lesson_whose_test_vanished_is_active_again": b0fa51a101a94d8f
+      requirements/R-4: 672d7838c76ab38d
+      "requirements/R-4/tests/lessons::tests::an_unenforced_pitfall_is_listed_until_it_names_a_check_or_a_reason": 3e474158be52a25c
+      requirements/R-5: b6ced2493b5bd9b1
+      requirements/R-5/tests/cli_a_lesson_is_enforced_by_a_check_and_reopens_when_the_check_vanishes: a76cf42213c63e1e
+      statement: a2dd835b4eabcbdc
+      zachman/how: 255252afdaf30456
+      zachman/what: 416c54be89e02585
+      zachman/when: 51dad8423b4ed2f2
+      zachman/where: a4f26a7dba90b170
+      zachman/who: ae0ba63201885c66
+      zachman/why: badf7ec933920feb
+    origin: monitor
+  approvals:
+  - at: 2026-11-24T19:54:11.363869837Z
+    by: Venkatraman B
+    verdict: approved
+    rev: aad72187d38286d5
+    status: Planned
+    origin: monitor
 created_at: 2026-11-24T18:03:57.782325855Z
-updated_at: 2026-11-24T19:50:25.861982462Z
+updated_at: 2026-11-24T19:54:11.363869837Z

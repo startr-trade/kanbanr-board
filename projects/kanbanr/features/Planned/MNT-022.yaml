@@ -48,5 +48,32 @@ definition:
     - name: report::tests::derived_counts_match_a_direct_count_of_any_history
       kind: unit
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-24T19:54:16.003338503Z
+    rev: 836c40ad3d9c28a0
+    parts:
+      goals/G-0: ca57efb09b834c03
+      requirements/R-1: 8b943613f95bf012
+      "requirements/R-1/tests/store::tests::any_item_survives_a_save_and_a_load": 55119c24e83de25c
+      requirements/R-2: b41e029b17e2cf9e
+      "requirements/R-2/tests/store::tests::any_sequence_of_moves_follows_the_allowed_transitions": abf8b4d177a16f5b
+      requirements/R-3: b3e8761822799981
+      "requirements/R-3/tests/report::tests::derived_counts_match_a_direct_count_of_any_history": a983f1e8d02e0b7a
+      statement: b2150387295dc3fd
+      zachman/how: 2a89000a06633d44
+      zachman/what: 83f90505e70d289d
+      zachman/when: 0dadb3ccc5050f1d
+      zachman/where: 7023df6e6b2f62e5
+      zachman/who: f75359a81a195991
+      zachman/why: 8dfffdc56314d4e0
+    origin: monitor
+  approvals:
+  - at: 2026-11-24T19:54:16.003338503Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 836c40ad3d9c28a0
+    status: Planned
+    origin: monitor
 created_at: 2026-11-24T18:03:57.79237091Z
-updated_at: 2026-11-24T19:50:26.262246512Z
+updated_at: 2026-11-24T19:54:16.003338503Z

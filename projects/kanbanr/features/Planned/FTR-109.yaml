@@ -58,5 +58,35 @@ definition:
     - name: walkthrough::explore::tests::a_repeated_finding_names_the_run_that_first_reported_it
       kind: unit
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-24T19:54:11.951859568Z
+    rev: c7d70b89fd83349a
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: dc42344a115411b5
+      "requirements/R-1/tests/walkthrough::explore::tests::an_exploratory_run_stops_at_its_budget": 4ecb26b05cb277a1
+      requirements/R-2: 74f2983c7613dd45
+      "requirements/R-2/tests/walkthrough::explore::tests::findings_carry_reproduction_steps_and_file_nothing": afd7ed85a100d149
+      requirements/R-3: 510e60be73adc8e7
+      "requirements/R-3/tests/walkthrough::explore::tests::an_action_outside_the_fence_is_refused_and_reported": 370f9d551fb65929
+      requirements/R-4: 7d0162a971ca9920
+      "requirements/R-4/tests/walkthrough::explore::tests::a_repeated_finding_names_the_run_that_first_reported_it": 512e96af556ab733
+      statement: 5be5cd383577ca8c
+      zachman/how: 1d1eb8d75122e773
+      zachman/what: f5c2b27f0f57086a
+      zachman/when: dc433e7c7ce9bdec
+      zachman/where: 6fa85ea2ea3bde19
+      zachman/who: 3997b1728e36aaae
+      zachman/why: 18ad29737c99bc48
+    origin: monitor
+  approvals:
+  - at: 2026-11-24T19:54:11.951859568Z
+    by: Venkatraman B
+    verdict: approved
+    rev: c7d70b89fd83349a
+    status: Planned
+    origin: monitor
 created_at: 2026-11-24T18:03:57.792523023Z
-updated_at: 2026-11-24T19:50:26.709125527Z
+updated_at: 2026-11-24T19:54:11.951859568Z

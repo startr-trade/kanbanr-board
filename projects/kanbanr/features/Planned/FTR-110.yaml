@@ -60,5 +60,35 @@ definition:
     - name: manual::tests::a_check_a_run_can_observe_is_not_offered_to_the_person
       kind: unit
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-24T19:54:12.56341579Z
+    rev: 1fbee20747932d73
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 7e34ceb19ef0914e
+      "requirements/R-1/tests/prepared::tests::a_manual_check_keeps_its_evidence_and_its_source": e0c7b6901197dfc9
+      requirements/R-2: b771b28599fde983
+      "requirements/R-2/tests/walkthrough: a prepared manual check shows its evidence, an Open it link and what it unblocks": fdee15766ccc980d
+      requirements/R-3: b1abd28c3e3484dd
+      "requirements/R-3/tests/walkthrough: a check session takes three checks by keyboard and ends naming the unblocked cut": 6dd81dafeebcc3bc
+      requirements/R-4: 3fd05acec7e4749c
+      "requirements/R-4/tests/manual::tests::a_check_a_run_can_observe_is_not_offered_to_the_person": 875e18b6d7249def
+      statement: 772eb0b3bde6269d
+      zachman/how: 77943b9fa656eba0
+      zachman/what: 3a9148a2c6398054
+      zachman/when: 337e9019c811bf4f
+      zachman/where: b2e064d1eedf8808
+      zachman/who: c7a7dee9f6b6dda4
+      zachman/why: 5601c34c437c8334
+    origin: monitor
+  approvals:
+  - at: 2026-11-24T19:54:12.56341579Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 1fbee20747932d73
+    status: Planned
+    origin: monitor
 created_at: 2026-11-24T19:33:37.662516523Z
-updated_at: 2026-11-24T19:50:27.12475659Z
+updated_at: 2026-11-24T19:54:12.56341579Z

@@ -1,0 +1,28 @@
+id: 20261124T040319Z-text-check
+kind: text-check
+subject:
+  item: FTR-040
+  target: item:FTR-006
+fields:
+  outcome: confirmed
+  why: FTR-006 names FTR-040 T6 only as a predecessor of its FeaturePage.tsx task (line 372) and the shared files for its own routes; aa7ef9f edited FeaturePage.tsx as planned and changed no baseline route.
+  covers:
+    text_changed_at: 2026-11-17T19:31:07+05:30
+    text_hash: 5cf362befa3e188d
+    commits:
+    - a29464062b9c8929675951611c8c592c8623ea7c
+    - ba905e7c17410fd28404c8abc2a1d6f9124c66f0
+    - f8fd209702b4109efebb26547883a389ea45b7d7
+    - e1888672c83c7c967affcfc990065a5108ceebb0
+    - aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+    edits:
+    - 9de0b0e2781821806718d729491b3b4778adfb61
+sources:
+- label: A system design baseline, and design at several levels
+  url: item:FTR-006
+- label: FTR-040 change
+  url: commit:aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+by: Claude
+origin: conversation
+at: 2026-11-24T04:03:19.878833947Z
+rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3

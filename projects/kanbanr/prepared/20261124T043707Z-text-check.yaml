@@ -1,0 +1,29 @@
+id: 20261124T043707Z-text-check
+kind: text-check
+subject:
+  item: FTR-048
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: FTR-046 plans the kit and tokens (--accent, --fs-1, --panel aliases, info and warn tones, Timeline). FTR-048 only used those tokens and changed Timeline so marks on one day draw as one mark; the timeline scaling and clamping FTR-046 specifies is unchanged.
+  covers:
+    text_changed_at: 2026-11-17T19:29:53+05:30
+    text_hash: e4a533b72d12f0cf
+    commits:
+    - 152898faf5941cedc9cc930719f5453579a4e360
+    - 36b3326431e5dc4c35caa36d89817d06281aca48
+    - 972be08d39df7ca2199c3fd2de02a79869b143d4
+    - 2c17f56227dadc9514f7ae4082d64b615b51f6d5
+    - c9e1fa8d93cff124d3ad9fead7223da42db35919
+    - c1ff3c936e947adfeaeb535042490b53cb061d97
+    edits:
+    - 25eda99138853088d85c978bfe6ffb92987f8431
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: FTR-048 change
+  url: commit:c1ff3c936e947adfeaeb535042490b53cb061d97
+by: Claude
+origin: conversation
+at: 2026-11-24T04:37:07.287742259Z
+rev: c1ff3c936e947adfeaeb535042490b53cb061d97

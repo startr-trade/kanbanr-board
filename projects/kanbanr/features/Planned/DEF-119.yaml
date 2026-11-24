@@ -16,7 +16,10 @@ depends_on: []
 todo_lists:
 - code: TL-001
   description: Build
-  tasks: []
+  tasks:
+  - key: T1
+    text: T1 The test, red first (R-1)
+    state: NotStarted
   created_at: 2026-11-24T06:33:27.506345767Z
 definition:
   statement: A walkthrough runbook that names a release button as a guide reads it, for the person relying on automated walkthrough runs, so that DEF-034's versioned buttons do not make every release step report the button absent
@@ -52,4 +55,4 @@ defect:
   found_in: In Progress
   escaped: false
 created_at: 2026-11-24T06:33:05.707469983Z
-updated_at: 2026-11-24T06:33:27.506352003Z
+updated_at: 2026-11-24T06:33:28.5926343Z

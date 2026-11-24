@@ -1,0 +1,29 @@
+id: 20261124T040853Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:DEF-034
+fields:
+  outcome: confirmed
+  why: DEF-034 plans newest-first order, the confirmation and ReleaseButton edits in ReleasesPage.tsx and releases.rs; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. Those pieces survive the move and its tests are cited by the new files, so the plan records its moment accurately.
+  covers:
+    text_changed_at: 2026-11-17T01:03:50+05:30
+    text_hash: 2cbf97c51b34db11
+    commits:
+    - 1b6c3002136275eaf26081175e6ef0f8b53ef64d
+    - 251e4dfb6b07103edf853f746da029cc8a1656b7
+    - c1a9640c303929b9d72a55c70a180570a2fcb32e
+    - c9d0cd984d02dfd5838342d09fd656758d991966
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - b762d726490649d160858d795ddb4debdccfb174
+    edits: []
+sources:
+- label: The Releases page lists releases in the order they were added, and a stage button has no confirmation
+  url: item:DEF-034
+- label: FTR-041 change
+  url: commit:b762d726490649d160858d795ddb4debdccfb174
+by: Claude
+origin: conversation
+at: 2026-11-24T04:08:53.516517025Z
+rev: b762d726490649d160858d795ddb4debdccfb174

@@ -1,0 +1,25 @@
+id: 20261124T043609Z-text-check
+kind: text-check
+subject:
+  item: DEF-076
+  target: item:FTR-057
+fields:
+  outcome: confirmed
+  why: FTR-057 already says rows with opens_at (DEF-076) go to notDue and 'Not due yet (N)' is a collapsed section, which is what DEF-076 built (manual::waiting opens_at, 11ab9344).
+  covers:
+    text_changed_at: 2026-11-17T09:35:12+05:30
+    text_hash: ea8f1cc61085f7a6
+    commits:
+    - a959afa993f2b013ba7319aa2b8c29d3b4793d08
+    - d0af9a7b7034ef8cab5d680ba57f0ff69aa0c434
+    - 11ab9344ec08e193d083792181526ec87083b32d
+    edits: []
+sources:
+- label: The Review page groups manual checks by item and puts the release being shipped first
+  url: item:FTR-057
+- label: DEF-076 change
+  url: commit:11ab9344ec08e193d083792181526ec87083b32d
+by: Claude
+origin: conversation
+at: 2026-11-24T04:36:09.700736442Z
+rev: 11ab9344ec08e193d083792181526ec87083b32d

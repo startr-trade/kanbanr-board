@@ -1,0 +1,34 @@
+id: 20261124T042122Z-text-check
+kind: text-check
+subject:
+  item: FTR-004
+  target: doc:design/data-model.md
+fields:
+  outcome: confirmed
+  why: The doc says a sign-off given with the code repository carries 'position' and 'docs_read' (each listed repository doc mapped to its blob id), both empty without a repository; b796d84 added Signoff.position and Signoff.docs_read with that meaning and the same empty rule, and its PositionRef/--json lines are FTR-003's, untouched.
+  covers:
+    text_changed_at: 2026-11-17T18:59:50+05:30
+    text_hash: 1f3b6b056183732f
+    commits:
+    - b796d845a6eec433e6569990bf98479cb9956cef
+    - 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+    edits:
+    - a6cdd365b560d9af71631d692f7bf34a6dc52854
+    - e3738bb02bdad92d3f472d02074ed29baf045222
+    - 40d0c3f9e935a09d24a9fe7d764f235c90bc8b0e
+    - 0a9bbbed3662c4aaed7cd2d08fced303a8a28e13
+    - d4b4c1269d96c72c1671725693f1243e37bfb2c0
+    - cc35d156f9d248f8a0ecb7315ad8499188942d3c
+    - 5ab9f6226d75be4dda4798ac561520de5963dc13
+    - c7e23de2d5dfaf824e550f514adaebf0c22ae010
+    - 023153bf2c2ff6aea122a179dd78472390c4725c
+    - f52db2e1323909d403379ede57776ba4d9d43011
+sources:
+- label: Data model
+  url: doc:design/data-model.md
+- label: FTR-004 change
+  url: commit:3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+by: Claude
+origin: conversation
+at: 2026-11-24T04:21:22.625789965Z
+rev: 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52

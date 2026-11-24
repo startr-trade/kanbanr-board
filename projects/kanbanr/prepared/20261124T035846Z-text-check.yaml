@@ -1,0 +1,27 @@
+id: 20261124T035846Z-text-check
+kind: text-check
+subject:
+  item: FTR-057
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: Dated plan (17 Nov) that names ci.yml, ci_local.py, package.json, styles.css, types.ts, manual.rs and releases.rs for FTR-057's tasks; the commits (287e0a2, d232d66, 72f0553, 80d2cda) are exactly those tasks, so the record is accurate for its moment.
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    text_hash: d44c43513720e0cc
+    commits:
+    - 287e0a2187a2e7224003e521cba97225cda6ef37
+    - d232d66ee17ccaafa39c168b0536ededcac1d63e
+    - 7eef7ffd3b4b5c868a529ba5b0a6f6b6dfa21164
+    - 72f05539759bc62c984a651357d8b81cb7466a00
+    - 80d2cda12ee4722a894dfc58c38d4bdef79ef637
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: FTR-057 change
+  url: commit:80d2cda12ee4722a894dfc58c38d4bdef79ef637
+by: Claude
+origin: conversation
+at: 2026-11-24T03:58:46.956982203Z
+rev: 80d2cda12ee4722a894dfc58c38d4bdef79ef637

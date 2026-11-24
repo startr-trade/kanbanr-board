@@ -1,0 +1,24 @@
+id: 20261124T040108Z-text-check
+kind: text-check
+subject:
+  item: FTR-056
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: FTR-046 names ci.yml and package.json only to add its check scripts; FTR-056 added a separate check:aliases line to the same files, which does not alter FTR-046's own entries.
+  covers:
+    text_changed_at: 2026-11-17T19:29:53+05:30
+    text_hash: e4a533b72d12f0cf
+    commits:
+    - 5cfd799c619ac8ac16633bfa4db2138afe1c3b6b
+    edits:
+    - 25eda99138853088d85c978bfe6ffb92987f8431
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: FTR-056 change
+  url: commit:5cfd799c619ac8ac16633bfa4db2138afe1c3b6b
+by: Claude
+origin: conversation
+at: 2026-11-24T04:01:08.675925756Z
+rev: 5cfd799c619ac8ac16633bfa4db2138afe1c3b6b

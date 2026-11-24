@@ -1,0 +1,26 @@
+id: 20261124T045936Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: item:FTR-047
+fields:
+  outcome: confirmed
+  why: FTR-047 line 156 lists the Records area's Catalog entry '/p/{p}/catalog, added by FTR-005 T6'; 4b324f6 adds that NavEntry in nav.ts and the route p/:project/catalog in main.tsx, as designed.
+  covers:
+    text_changed_at: 2026-11-17T19:30:08+05:30
+    text_hash: 2c791bfb037d746b
+    commits:
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    - 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+    edits:
+    - 6de2cffe88c03184dd8ce6745a4e6daedb14dcc4
+sources:
+- label: Grouped navigation, and a mobile menu, for the monitor
+  url: item:FTR-047
+- label: FTR-005 change
+  url: commit:4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+by: Claude
+origin: conversation
+at: 2026-11-24T04:59:36.502155848Z
+rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d

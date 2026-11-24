@@ -1,0 +1,27 @@
+id: 20261124T045822Z-text-check
+kind: text-check
+subject:
+  item: DEF-104
+  target: item:FTR-048
+fields:
+  outcome: confirmed
+  why: FTR-048 says the badge counts only the person's decisions and the drawer lists lines by section; DEF-104 keeps that and, with a delegation in force, reads the drawer in Yours, Claude decided and Claude holds parts (needsYouParts), the badge counting Yours only.
+  covers:
+    text_changed_at: 2026-11-17T19:31:15+05:30
+    text_hash: d9b0b21a33698294
+    commits:
+    - 7cc0a91bff708ed1079f7f8b248af367e4a9bd8f
+    - 68cec39ec016c3f03f8573aff881332105437a37
+    - 7bff2be850c443d3c91abda4cbfc6610095e466c
+    - 421cf4e5ad11086047b33e85524fa976f7c8eb1b
+    edits:
+    - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+sources:
+- label: A Project Overview as the landing page, led by what needs the person and what is happening now
+  url: item:FTR-048
+- label: DEF-104 change
+  url: commit:421cf4e5ad11086047b33e85524fa976f7c8eb1b
+by: Claude
+origin: conversation
+at: 2026-11-24T04:58:22.064667631Z
+rev: 421cf4e5ad11086047b33e85524fa976f7c8eb1b

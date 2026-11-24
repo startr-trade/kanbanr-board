@@ -1,0 +1,28 @@
+id: 20261124T043728Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:FTR-049
+fields:
+  outcome: confirmed
+  why: FTR-049 names releases.rs for the --decision hook on release plan; 001a1ac adds the snapshot step at the cut and does not change release plan or planning decisions.
+  covers:
+    text_changed_at: 2026-11-17T19:31:16+05:30
+    text_hash: 3b97f239a9e0eb16
+    commits:
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    - a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+    - 6b24a0262e5ae5b540afffcb565021685c6ab67c
+    - 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+    edits:
+    - 0b653f6aa2bb73d7910d7eb18db1b519971904de
+sources:
+- label: The person's planning decisions from the monitor pages, carried out by Claude
+  url: item:FTR-049
+- label: FTR-016 change
+  url: commit:5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:37:28.263769417Z
+rev: 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c

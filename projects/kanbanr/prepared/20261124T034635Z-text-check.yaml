@@ -1,0 +1,33 @@
+id: 20261124T034635Z-text-check
+kind: text-check
+subject:
+  item: DEF-075
+  target: doc:design/process-as-configuration.md
+fields:
+  outcome: confirmed
+  why: "Lines 143-158 describe DEF-075's own design: readiness::undeclared_docs_warning, the affects_no_docs wording, next_gates warnings, Store::check_gate and doctor's scan_declared_docs; the commits add exactly these (readiness.rs, doctor.rs, store.rs, models.rs affects_no_docs), and the file-list lines 917-932 only name files that still hold those things."
+  covers:
+    text_changed_at: 2026-11-17T19:02:04+05:30
+    text_hash: a93dfd9e8b337695
+    commits:
+    - 35c8827c3e56e5806da52f260753cba54e1e69ba
+    - 0a2096dac41a1159b78602ebecbd1c9674e78128
+    - cc9382eee81937083239b30a81e9f205c86d55ae
+    - 1c4da452245f89b1c96b016ac09e0da39a62ef78
+    - ed735840547f81ff8575de6b9f0ee6444a80b1f1
+    edits:
+    - be5310368855d364602c8f798408fce1bf3ebd99
+    - b9523beb9085f4ae8814cf3c03a4776619f85ae6
+    - 8339d3fc6f11ac4dde29eeb7a899557845f56539
+    - 7781701ba1bc47550550b072988948e4c789a059
+    - 007ac34d375ef58a1038dff3bb71046dfc12c40f
+    - bb3ffc3fd21d57cfba9f41a4a85d90a5b50e7c6c
+sources:
+- label: "Process is configuration: declarable guardrails on workflow transitions"
+  url: doc:design/process-as-configuration.md
+- label: DEF-075 change
+  url: commit:ed735840547f81ff8575de6b9f0ee6444a80b1f1
+by: Claude
+origin: conversation
+at: 2026-11-24T03:46:35.464552567Z
+rev: ed735840547f81ff8575de6b9f0ee6444a80b1f1

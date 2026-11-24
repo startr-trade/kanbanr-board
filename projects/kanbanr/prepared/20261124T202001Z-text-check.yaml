@@ -1,0 +1,28 @@
+id: 20261124T202001Z-text-check
+kind: text-check
+subject:
+  item: DEF-106
+  target: doc:design/components/monitor.md
+fields:
+  outcome: confirmed
+  why: The "Review page reads (DEF-106)" section and the memo stamp bullet (fingerprint, ended delegations, shared snapshot, git::PathHistory) describe DEF-106 as built
+  covers:
+    text_changed_at: 2026-11-24T12:02:12+05:30
+    text_hash: 2db07143ee2d75ee
+    commits:
+    - 2ec2a55bb69c89886a4a52bf989ff05e2b3a9842
+    - e257f552c19634a69a6fe7090e67cf504608905e
+    - 53026ea068f44c231ae5e3f89ca61ddd6585f539
+    - b531caf046121d48eed79c15b07b649cd6bb4249
+    edits:
+    - 59c431aae37cc2b73701b42cf839c78923268d26
+    - c369d13d8c2cfc8e3c790ecc696abe2f7f0df2c7
+sources:
+- label: The monitor
+  url: doc:design/components/monitor.md
+- label: DEF-106 change
+  url: commit:b531caf046121d48eed79c15b07b649cd6bb4249
+by: Claude
+origin: conversation
+at: 2026-11-24T20:20:01.064458341Z
+rev: b531caf046121d48eed79c15b07b649cd6bb4249

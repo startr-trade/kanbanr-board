@@ -1,0 +1,26 @@
+id: 20261124T202008Z-text-check
+kind: text-check
+subject:
+  item: DEF-109
+  target: item:FTR-045
+fields:
+  outcome: confirmed
+  why: DEF-109 made the warm-up cover every project the served boards hold; FTR-045's X11 paragraph already says the worker warms every project the boards hold (DEF-109)
+  covers:
+    text_changed_at: 2026-11-24T12:07:02+05:30
+    text_hash: ea7efa4e7abb31bd
+    commits:
+    - 211a5db9647a7327976ec93c4c935178e10bdf8c
+    - 63b67f3d54ecfd3f8301742c104d883866bcc13f
+    edits:
+    - cc7da6ba2eb6c9169919261a7d65f4470f9e57c5
+    - 249a7a1525645577099304bb5d565bc32ec7cc4b
+sources:
+- label: Docs drift is computed in the background, not on request
+  url: item:FTR-045
+- label: DEF-109 change
+  url: commit:63b67f3d54ecfd3f8301742c104d883866bcc13f
+by: Claude
+origin: conversation
+at: 2026-11-24T20:20:08.944834682Z
+rev: 63b67f3d54ecfd3f8301742c104d883866bcc13f

@@ -1,0 +1,29 @@
+id: 20261124T041623Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:FTR-033
+fields:
+  outcome: confirmed
+  why: FTR-033 plans stage-gate judgement in plan_promotion and a Releases page gate display; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. plan_promotion is untouched, --passed is unchanged and its page parts moved unchanged.
+  covers:
+    text_changed_at: 2026-11-17T19:31:27+05:30
+    text_hash: cab67cf13b3babc9
+    commits:
+    - 1b6c3002136275eaf26081175e6ef0f8b53ef64d
+    - 251e4dfb6b07103edf853f746da029cc8a1656b7
+    - c1a9640c303929b9d72a55c70a180570a2fcb32e
+    - c9d0cd984d02dfd5838342d09fd656758d991966
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    edits:
+    - b2dc55933c6343d283227afe50a404cf79d7afd1
+sources:
+- label: A project's engineering baseline, built from a practice profile asked at setup or when first needed
+  url: item:FTR-033
+- label: FTR-041 change
+  url: commit:ef8a810bba50ab6d1f3454588c3c41a3272404bb
+by: Claude
+origin: conversation
+at: 2026-11-24T04:16:23.767791615Z
+rev: ef8a810bba50ab6d1f3454588c3c41a3272404bb

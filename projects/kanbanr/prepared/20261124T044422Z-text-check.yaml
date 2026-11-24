@@ -1,0 +1,27 @@
+id: 20261124T044422Z-text-check
+kind: text-check
+subject:
+  item: DEF-080
+  target: item:FTR-028
+fields:
+  outcome: confirmed
+  why: "FTR-028 says a delegation is honoured only when decisions.yaml is clean and its first commit carries Kanbanr-Origin monitor or terminal, otherwise refused with 'not granted through kanbanr'; DEF-080 keeps that for a grant made elsewhere and adds a separate 'could not be checked' refusal when the history cannot be read (decisions::grant_provenance, write.rs judge). Advisory: T9's 'file_history -> Vec<FileVersion>' is now Result<Vec<FileVersion>, HistoryError> (git.rs:1439), a plan signature of its moment."
+  covers:
+    text_changed_at: 2026-11-17T19:30:22+05:30
+    text_hash: 07e3ee091085e8ac
+    commits:
+    - 8ade773f4fbade85713a54550171be663242dced
+    - 4f907a9c3b6c135c96f513752dbbbbd737759947
+    - cce23abec8390499bce3ab8d53bc4be1f3585466
+    - 750ed67d32e02c54e35d6cdcc60897078f0d6583
+    edits:
+    - 77e5a37896d6e1f7912d948bbaf604c243305f42
+sources:
+- label: Decisions in one place, by the project's choice, with delegation
+  url: item:FTR-028
+- label: DEF-080 change
+  url: commit:750ed67d32e02c54e35d6cdcc60897078f0d6583
+by: Claude
+origin: conversation
+at: 2026-11-24T04:44:22.263341013Z
+rev: 750ed67d32e02c54e35d6cdcc60897078f0d6583

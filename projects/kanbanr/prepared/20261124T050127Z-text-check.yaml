@@ -1,0 +1,25 @@
+id: 20261124T050127Z-text-check
+kind: text-check
+subject:
+  item: MNT-001
+  target: item:FEAT-176
+fields:
+  outcome: confirmed
+  why: FEAT-176's table row 5 ('run_tests stale-evidence planning' moved to evidence::plan_stale_tests(repo_search)) is a Oct 2026 refactor plan; plan_stale_tests still exists as an adapter over the new planner (evidence.rs:1541), and routes.rs gains only the reconcile read, so the record of that refactor is accurate.
+  covers:
+    text_changed_at: 2026-10-21T16:15:43+05:30
+    text_hash: 921c6f081c09e7dc
+    commits:
+    - 760a913168e33d91b76abbe756a7a1fbf19ead3b
+    - 27a019d429c65548edf265e9738f75176cef7d93
+    - debfce3558a22369d885d2659147ff96dcf83e05
+    edits: []
+sources:
+- label: "Refactor: domain logic lives in kanbanr-core; CLI and server are thin wrappers"
+  url: item:FEAT-176
+- label: MNT-001 change
+  url: commit:debfce3558a22369d885d2659147ff96dcf83e05
+by: Claude
+origin: conversation
+at: 2026-11-24T05:01:27.889943496Z
+rev: debfce3558a22369d885d2659147ff96dcf83e05

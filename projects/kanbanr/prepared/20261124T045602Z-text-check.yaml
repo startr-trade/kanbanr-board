@@ -1,0 +1,23 @@
+id: 20261124T045602Z-text-check
+kind: text-check
+subject:
+  item: MNT-010
+  target: item:MNT-001
+fields:
+  outcome: confirmed
+  why: MNT-001 names the Makefile only in a test-case example (a cargo deny line in a Makefile is not a test definition); 83453b5's Makefile change to make test does not affect that.
+  covers:
+    text_changed_at: 2026-11-17T08:09:09+05:30
+    text_hash: 5d1b1c0bc35e98b4
+    commits:
+    - 83453b5c6dba12c7634c3c84e617a823b9794c7c
+    edits: []
+sources:
+- label: Reconcile kanbanr's evidence against its code
+  url: item:MNT-001
+- label: MNT-010 change
+  url: commit:83453b5c6dba12c7634c3c84e617a823b9794c7c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:56:02.51628418Z
+rev: 83453b5c6dba12c7634c3c84e617a823b9794c7c

@@ -1,0 +1,23 @@
+id: 20261124T041432Z-text-check
+kind: text-check
+subject:
+  item: FTR-030
+  target: item:FEAT-132
+fields:
+  outcome: confirmed
+  why: FEAT-132 says Trivy must report nothing not recorded in .trivyignore.yaml with its reason and expiry; FTR-030's 72306ff adds one KSV-0023 misconfiguration entry for deploy/tests/e2e/remote.yaml with a statement and expired_at 2027-01-31, which is that recording.
+  covers:
+    text_changed_at: 2026-10-01T07:01:04+05:30
+    text_hash: 28e2bf5cf3a85a4e
+    commits:
+    - 72306ff3ba4caf7743d9e83ff5a7842e7ba2c6c1
+    edits: []
+sources:
+- label: "Defect: dependency advisories in the binary, the monitor and the tests"
+  url: item:FEAT-132
+- label: FTR-030 change
+  url: commit:72306ff3ba4caf7743d9e83ff5a7842e7ba2c6c1
+by: Claude
+origin: conversation
+at: 2026-11-24T04:14:32.232869835Z
+rev: 72306ff3ba4caf7743d9e83ff5a7842e7ba2c6c1

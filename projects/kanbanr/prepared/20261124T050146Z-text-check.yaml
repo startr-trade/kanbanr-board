@@ -1,0 +1,28 @@
+id: 20261124T050146Z-text-check
+kind: text-check
+subject:
+  item: FTR-063
+  target: item:DEF-087
+fields:
+  outcome: confirmed
+  why: "DEF-087's runbook.rs, person.rs and mod.rs claims (expect.talk since key, lint warning for a subject-less press on the Review page) still hold: FTR-063 changed press parsing to a list and kept the press-without-subject warning's rule."
+  covers:
+    text_changed_at: 2026-11-17T05:57:32+05:30
+    text_hash: ab50c4bc6eecdf3c
+    commits:
+    - 0bda6d64b34a6dc4d77a2ea381d633255a614eda
+    - 8d54c26107113b86a87e9b80ca977429652feb97
+    - 82ae161ab649c6d132f20baf4332c485f87c3772
+    - 6396918d6e72787bfa3312404cdb42ee2f647288
+    - 8d69fbe97d91ee5ea5824bcc747deb784f289724
+    - 8ae796e18fd9a2c7e61170d7b5df97192250becf
+    edits: []
+sources:
+- label: A walkthrough can expect a question only in one step, but Claude asks the style question when it first scopes the screen
+  url: item:DEF-087
+- label: FTR-063 change
+  url: commit:8ae796e18fd9a2c7e61170d7b5df97192250becf
+by: Claude
+origin: conversation
+at: 2026-11-24T05:01:46.946513547Z
+rev: 8ae796e18fd9a2c7e61170d7b5df97192250becf

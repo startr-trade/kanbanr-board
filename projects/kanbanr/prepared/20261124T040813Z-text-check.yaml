@@ -1,0 +1,31 @@
+id: 20261124T040813Z-text-check
+kind: text-check
+subject:
+  item: FTR-046
+  target: item:DEF-081
+fields:
+  outcome: confirmed
+  why: "DEF-081 names ci.yml and web/package.json only as the files that gain its check:data-cache and check:whole-board steps; FTR-046's commits (8e9d523: tokens.css, styles.css, one ci.yml step, one package.json script; a711348: ci_local PLAN entry; 588b099: /ui gallery route in main.tsx; ac8e252: render.mjs) append their own step and script beside them and do not alter DEF-081's."
+  covers:
+    text_changed_at: 2026-11-17T19:27:07+05:30
+    text_hash: bf0ad2241c715b32
+    commits:
+    - 8e9d52366f56b02b95312152a64644c39c9bb4b7
+    - ac8e2528b686a3ca910bafb557c331cebc32fe20
+    - ad33a7d1f993337571d50f4b595f37ac211b2471
+    - 9b78cbb75402eb0e6d318b04d2fe497d8eea98ad
+    - 90f6e720eaada85dbf58ce651b23d83f80a40db0
+    - a71134862f7552cafec2b0176c9a662bd5b209e7
+    - 0a93f75aeb45a7db3c4ae2d10152e2539f923bd0
+    - 588b099c7c67dbbdea81bf73ae0607d1af9e74e7
+    edits:
+    - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+sources:
+- label: Every monitor page fetches the whole 4 MB board two or three times, uncompressed and uncached
+  url: item:DEF-081
+- label: FTR-046 change
+  url: commit:588b099c7c67dbbdea81bf73ae0607d1af9e74e7
+by: Claude
+origin: conversation
+at: 2026-11-24T04:08:13.84627056Z
+rev: 588b099c7c67dbbdea81bf73ae0607d1af9e74e7

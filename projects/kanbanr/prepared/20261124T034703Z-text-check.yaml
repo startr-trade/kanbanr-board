@@ -1,0 +1,25 @@
+id: 20261124T034703Z-text-check
+kind: text-check
+subject:
+  item: DEF-088
+  target: item:DEF-071
+fields:
+  outcome: confirmed
+  why: DEF-071 plans work_out, promote_with's Branch step, undo_stage and the promote output line adopting a branch in releases.rs and main.rs. DEF-088 added a changelog_copies_removed count to the saved-notes result, a fill_section_counted that drops later copies of the version's section, and a CLI line printing the count; no existing function or flag was renamed or changed in signature. Those parts are untouched, so the plan holds.
+  covers:
+    text_changed_at: 2026-11-17T19:31:08+05:30
+    text_hash: 9a42cacb657d7117
+    commits:
+    - 686cf50db5321946ff902fe5e90323785bef676b
+    - 3c51764e1b36bcc02fc03839d7fa6d2ca51dc15c
+    edits:
+    - da9644c71e95c55ca69344715db18d1ecfaf4327
+sources:
+- label: The Releases page disables a promotion blocked by an existing release branch and does not say why
+  url: item:DEF-071
+- label: DEF-088 change
+  url: commit:3c51764e1b36bcc02fc03839d7fa6d2ca51dc15c
+by: Claude
+origin: conversation
+at: 2026-11-24T03:47:03.100686796Z
+rev: 3c51764e1b36bcc02fc03839d7fa6d2ca51dc15c

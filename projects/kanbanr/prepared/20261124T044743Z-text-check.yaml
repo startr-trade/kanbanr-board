@@ -1,0 +1,24 @@
+id: 20261124T044743Z-text-check
+kind: text-check
+subject:
+  item: DEF-080
+  target: item:FTR-059
+fields:
+  outcome: confirmed
+  why: FTR-059 names main.rs functions (commit_invocation, run_doctor) and git.rs's ensure_secret_ignored/the_board_gitignore test; DEF-080 (cce23ab, 8ade773) changed decisions show output and the history reads in git.rs, not those.
+  covers:
+    text_changed_at: 2026-11-17T03:20:47+05:30
+    text_hash: 75abe033807d3d5a
+    commits:
+    - 8ade773f4fbade85713a54550171be663242dced
+    - cce23abec8390499bce3ab8d53bc4be1f3585466
+    edits: []
+sources:
+- label: kanbanr keeps its guarantees when other tools register the same hooks
+  url: item:FTR-059
+- label: DEF-080 change
+  url: commit:cce23abec8390499bce3ab8d53bc4be1f3585466
+by: Claude
+origin: conversation
+at: 2026-11-24T04:47:43.760540262Z
+rev: cce23abec8390499bce3ab8d53bc4be1f3585466

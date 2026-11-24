@@ -1,0 +1,27 @@
+id: 20261124T041458Z-text-check
+kind: text-check
+subject:
+  item: FTR-030
+  target: item:FTR-040
+fields:
+  outcome: confirmed
+  why: FTR-040 says --board is read-only, ignores KANBANR_DATA_DIR, leaves KANBANR_BIND and KANBANR_ALLOWED_HOSTS as today, and that FTR-030 T1 makes load_index safe on a read-only board; FTR-030's module passes --board per board with no KANBANR_DATA_DIR, sets KANBANR_BIND=0.0.0.0:8080 and KANBANR_ALLOWED_HOSTS, and ddcea34 is that T1.
+  covers:
+    text_changed_at: 2026-11-17T06:10:00+05:30
+    text_hash: 662177a0a4edadd7
+    commits:
+    - c0d7d57d1dcb2a4d17b3d45b235294390bb04d29
+    - 29ade53813eb0d4345f163e7f0e830fcf6d16daf
+    - f782f5af0004e1be79f8e071691e2bb9de2eeb1a
+    - ddcea34a7566eb73c3c74f33645205a1852d78a9
+    - 29e6e47758329cc5cbb67eadef21cb3672735e5c
+    edits: []
+sources:
+- label: One read-only server shows several boards' projects
+  url: item:FTR-040
+- label: FTR-030 change
+  url: commit:29e6e47758329cc5cbb67eadef21cb3672735e5c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:14:58.732218515Z
+rev: 29e6e47758329cc5cbb67eadef21cb3672735e5c

@@ -1,0 +1,24 @@
+id: 20261124T034932Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: adr:ADR-0028
+fields:
+  outcome: confirmed
+  why: ADR-0028 says the system baseline is a different record from FTR-033's engineering baseline; FTR-033 built baseline.yaml and left system-baseline.yaml unchanged, so the ADR's baseline wording holds.
+  covers:
+    text_changed_at: 2026-11-17T00:51:52+05:30
+    text_hash: 30966c169ca29094
+    commits:
+    - 0c84e1fd9f43060240e2687255c8e8f3d7be663a
+    - 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+    edits: []
+sources:
+- label: Design is kept at three levels, and the system level is accepted once before the first build
+  url: doc:decisions/0028-design-is-kept-at-three-levels-and.md
+- label: FTR-033 change
+  url: commit:7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+by: Claude
+origin: conversation
+at: 2026-11-24T03:49:32.330468045Z
+rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0

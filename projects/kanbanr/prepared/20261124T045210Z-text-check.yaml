@@ -1,0 +1,29 @@
+id: 20261124T045210Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: item:FEAT-185
+fields:
+  outcome: confirmed
+  why: FEAT-185 line 75 already says the release choice buttons live in pages/review/EntryEvidence.tsx as built, after the page split; its dispatch route and types.ts plans match 993a2a8 and bb3a924.
+  covers:
+    text_changed_at: 2026-11-17T19:29:16+05:30
+    text_hash: 226145733a89e0aa
+    commits:
+    - 993a2a832ce1625947bd5f9f38584eaa3cf6e24f
+    - ec00eb0a90bc0f66f49e7939ba69b657485868e2
+    - bb3a9241ea13dbc9b966b3a169eaca3dbd9fdd65
+    - db171d7102df0e16fb9b8064d138fa42fc8d886f
+    - 44f8ee2e48cc152521578c8cce99cfd1596c1c63
+    - c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159
+    edits:
+    - af0cfc7644b9b96f6084f4a34da176234ce7785e
+sources:
+- label: "Monitor: add an item to a release when it is ready, and promote a release between stages"
+  url: item:FEAT-185
+- label: FTR-038 change
+  url: commit:c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159
+by: Claude
+origin: conversation
+at: 2026-11-24T04:52:10.270090934Z
+rev: c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159

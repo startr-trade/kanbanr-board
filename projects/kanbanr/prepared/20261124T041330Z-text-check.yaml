@@ -1,0 +1,29 @@
+id: 20261124T041330Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: item:FTR-033
+fields:
+  outcome: confirmed
+  why: FTR-033's references to dispatch.rs, openapi.rs, store.rs, watcher.rs, api.ts, types.ts, ci.yml and walkthrough/person.rs are lists of files it adds baseline/profile routes, checks and walkthrough rows to; 390d262 only adds a commit to a lapsed-approval walkthrough test, and the others are DEF-081's separate additions.
+  covers:
+    text_changed_at: 2026-11-17T19:31:27+05:30
+    text_hash: cab67cf13b3babc9
+    commits:
+    - 390d2621f0e4ae294d30c82bd234d7a3d76cdfe8
+    - 6ab98441553d1b4d0ab5e81dcf0da51b0725b64c
+    - 21fdc54a596eae211d7b45f5e5965580ac7b4eb9
+    - 657049443a03ac1d87053f89bd001bc387143421
+    - d5728e17849301803bcf7538fe7346fedae8e381
+    - f811b5805e71737d524e76adec8645b69cb6aa2a
+    edits:
+    - b2dc55933c6343d283227afe50a404cf79d7afd1
+sources:
+- label: A project's engineering baseline, built from a practice profile asked at setup or when first needed
+  url: item:FTR-033
+- label: DEF-081 change
+  url: commit:f811b5805e71737d524e76adec8645b69cb6aa2a
+by: Claude
+origin: conversation
+at: 2026-11-24T04:13:30.50165492Z
+rev: f811b5805e71737d524e76adec8645b69cb6aa2a

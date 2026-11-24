@@ -1,0 +1,25 @@
+id: 20261124T043941Z-text-check
+kind: text-check
+subject:
+  item: FTR-048
+  target: item:FTR-076
+fields:
+  outcome: confirmed
+  why: FTR-076 plans the Charter page rewrite and says the Overview links to its lessons section; FTR-048 added attention.rs, overview.rs and items.rs with GET attention, overview and items routes, the Overview and Items pages, the Needs-you badge and drawer, moved the Board to /p/<project>/board under a new Overview at the project root, warmed two more routes, and gave Timeline one mark per day. FTR-048 changed CharterPage.tsx by one line (id=lessons), which the rewritten page keeps.
+  covers:
+    text_changed_at: 2026-11-17T19:31:24+05:30
+    text_hash: 1bd6ad91ca398dac
+    commits:
+    - 2c17f56227dadc9514f7ae4082d64b615b51f6d5
+    - c1ff3c936e947adfeaeb535042490b53cb061d97
+    edits:
+    - 17711ae446e046c2910579fe736252a8d0b8088c
+sources:
+- label: "The Charter page is compact and visual: goals, non-goals and constraints as tables, the way travelled toward each goal, and lessons drawn as growth"
+  url: item:FTR-076
+- label: FTR-048 change
+  url: commit:c1ff3c936e947adfeaeb535042490b53cb061d97
+by: Claude
+origin: conversation
+at: 2026-11-24T04:39:41.96498305Z
+rev: c1ff3c936e947adfeaeb535042490b53cb061d97

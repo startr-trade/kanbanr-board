@@ -1,0 +1,23 @@
+id: 20261124T035245Z-text-check
+kind: text-check
+subject:
+  item: MNT-009
+  target: item:FTR-026
+fields:
+  outcome: confirmed
+  why: FTR-026 names main.rs for the post-tag release stages; MNT-009 changed only an adr new help string there.
+  covers:
+    text_changed_at: 2026-11-08T10:31:20+05:30
+    text_hash: 209b92717728fd2d
+    commits:
+    - 40ba70ed1775a2a05ad05f8f69502bd85fdf7b19
+    edits: []
+sources:
+- label: Release stages can follow the tag, with the tag's CI result on the Releases page
+  url: item:FTR-026
+- label: MNT-009 change
+  url: commit:40ba70ed1775a2a05ad05f8f69502bd85fdf7b19
+by: Claude
+origin: conversation
+at: 2026-11-24T03:52:45.654703185Z
+rev: 40ba70ed1775a2a05ad05f8f69502bd85fdf7b19

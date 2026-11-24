@@ -1,0 +1,23 @@
+id: 20261124T034803Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: item:DEF-003
+fields:
+  outcome: confirmed
+  why: "DEF-003's design is a plan of 2026-11-04 recording check's note 'manual test not run: R-4: <name>' as a note, not a gap; FTR-039 (b2e8ee8) reworded the printed line to 'judgement test open: ... (asked at the release's cut, or in a walkthrough)' but kept it a note that leaves readiness and exit status unchanged, so the record is accurate for its moment (advisory: the line wording is superseded)."
+  covers:
+    text_changed_at: 2026-11-04T20:44:09+05:30
+    text_hash: 1baab50ec9d73bf0
+    commits:
+    - b2e8ee885f602201ed23878048d8f793cfa2e3cb
+    edits: []
+sources:
+- label: kanbanr check does not name a manual test nobody ran
+  url: item:DEF-003
+- label: FTR-039 change
+  url: commit:b2e8ee885f602201ed23878048d8f793cfa2e3cb
+by: Claude
+origin: conversation
+at: 2026-11-24T03:48:03.53859163Z
+rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb

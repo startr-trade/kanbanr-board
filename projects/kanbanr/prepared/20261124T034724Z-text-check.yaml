@@ -1,0 +1,24 @@
+id: 20261124T034724Z-text-check
+kind: text-check
+subject:
+  item: MNT-012
+  target: item:FTR-040
+fields:
+  outcome: confirmed
+  why: FTR-040's '--board' is 'kanbanr serve --board <path>' (lines 30-46, 115); 645d1b8 only adds scripts/privacy_scan.py whose own --board NAME=PATH flag is unrelated. Its ci.yml/ci_local.py lines (166, 395) plan one added step each; 6948365's extra step does not touch that.
+  covers:
+    text_changed_at: 2026-11-17T06:10:00+05:30
+    text_hash: 662177a0a4edadd7
+    commits:
+    - 645d1b859c5add9b7ff4c081668d56f87d68a0a9
+    - 6948365b664f0382e1db52095b4423261b23b094
+    edits: []
+sources:
+- label: One read-only server shows several boards' projects
+  url: item:FTR-040
+- label: MNT-012 change
+  url: commit:6948365b664f0382e1db52095b4423261b23b094
+by: Claude
+origin: conversation
+at: 2026-11-24T03:47:24.11932871Z
+rev: 6948365b664f0382e1db52095b4423261b23b094

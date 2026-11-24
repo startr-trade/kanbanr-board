@@ -1,0 +1,23 @@
+id: 20261124T044514Z-text-check
+kind: text-check
+subject:
+  item: DEF-092
+  target: item:DEF-085
+fields:
+  outcome: confirmed
+  why: DEF-085's 'What exists' quotes setup_hint and block_hint ('...generated block is let through too') as they stood when written; DEF-092 later widened block_hint to 'generated blocks' of any tool, but DEF-085's requirement (name each as let through, never the one exception) and its record of that moment hold.
+  covers:
+    text_changed_at: 2026-11-17T02:51:19+05:30
+    text_hash: 3ef55e4382444804
+    commits:
+    - 4c16cb84a7d46b8e6ff8fb1626a4cb15bd6b1d14
+    edits: []
+sources:
+- label: The default-branch refusal says setup's commit is the one exception, then names a second
+  url: item:DEF-085
+- label: DEF-092 change
+  url: commit:4c16cb84a7d46b8e6ff8fb1626a4cb15bd6b1d14
+by: Claude
+origin: conversation
+at: 2026-11-24T04:45:14.620088184Z
+rev: 4c16cb84a7d46b8e6ff8fb1626a4cb15bd6b1d14

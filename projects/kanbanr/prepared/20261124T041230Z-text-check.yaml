@@ -1,0 +1,25 @@
+id: 20261124T041230Z-text-check
+kind: text-check
+subject:
+  item: FTR-030
+  target: item:DEF-024
+fields:
+  outcome: confirmed
+  why: "DEF-024 says a reader behind a proxy needs KANBANR_ALLOWED_HOSTS (comma-separated name[:port]); FTR-030's module sets KANBANR_ALLOWED_HOSTS to var.ingress_host in the monitor container and probes with Host: localhost, which the guard always allows, so the described guard is used as designed."
+  covers:
+    text_changed_at: 2026-11-07T00:57:24+05:30
+    text_hash: 207a67fb52947392
+    commits:
+    - c0d7d57d1dcb2a4d17b3d45b235294390bb04d29
+    - 29ade53813eb0d4345f163e7f0e830fcf6d16daf
+    - f782f5af0004e1be79f8e071691e2bb9de2eeb1a
+    edits: []
+sources:
+- label: The monitor accepts requests from other origins
+  url: item:DEF-024
+- label: FTR-030 change
+  url: commit:f782f5af0004e1be79f8e071691e2bb9de2eeb1a
+by: Claude
+origin: conversation
+at: 2026-11-24T04:12:30.553598857Z
+rev: f782f5af0004e1be79f8e071691e2bb9de2eeb1a

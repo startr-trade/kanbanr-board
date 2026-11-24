@@ -1,0 +1,26 @@
+id: 20261124T043758Z-text-check
+kind: text-check
+subject:
+  item: DEF-082
+  target: doc:notes/v080-design-decisions-2026-11-16.md
+fields:
+  outcome: confirmed
+  why: "The note records the options for DEF-082 as they stood on 16 Nov ('B: reuse --muted, this loses the third grey step'; tabs underline or a filled pill 'needs --on-accent at 4.5:1'); the build took the recorded choices (an underlined tab, a computed palette) and the note stays an accurate record of the options."
+  covers:
+    text_changed_at: 2026-11-16T23:39:06+05:30
+    text_hash: 8e1c7347572c8555
+    commits:
+    - 97bb0cfa048ff37329821a0e6d640f66b3e4eece
+    - 919b726536d9bd693f5ab8e623bc8c8d08214321
+    - b2c75d5f4e2138853f985066dc64b50f11431d64
+    - 8b7861c4811daa1b33ad0bc370caae2020a0c6da
+    edits: []
+sources:
+- label: "v0.8.0 design wave: the decisions (16 Nov 2026)"
+  url: doc:notes/v080-design-decisions-2026-11-16.md
+- label: DEF-082 change
+  url: commit:8b7861c4811daa1b33ad0bc370caae2020a0c6da
+by: Claude
+origin: conversation
+at: 2026-11-24T04:37:58.816515504Z
+rev: 8b7861c4811daa1b33ad0bc370caae2020a0c6da

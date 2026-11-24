@@ -1,0 +1,26 @@
+id: 20261124T035242Z-text-check
+kind: text-check
+subject:
+  item: DEF-034
+  target: item:FTR-037
+fields:
+  outcome: confirmed
+  why: "Compared the spec's mentions of the files DEF-034 touched (releases.rs, dispatch.rs, main.rs, ReleasesPage.tsx, types.ts, ci files, --reason) with the commits: they only add release undo, newest-first release order and ask-first labels that name the release, so the spec's own claims (its design at its date, or the pointers to DEF-034's order, AskFirst and undo_stage) still hold."
+  covers:
+    text_changed_at: 2026-11-17T19:29:29+05:30
+    text_hash: ef97517d6e9aefc5
+    commits:
+    - 7d5815780d923f9afb47e7484fe996f92a9dec21
+    - e190ff311297a3d5676106f511b679bb6eb6aa53
+    - 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+    edits:
+    - 60483c65081590f64b0960c754bf4a3063e00466
+sources:
+- label: "Walkthroughs that run themselves: the guide's runs driven headlessly, decisions taken on the scratch board by a scripted person, every question and board claim captured"
+  url: item:FTR-037
+- label: DEF-034 change
+  url: commit:9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+by: Claude
+origin: conversation
+at: 2026-11-24T03:52:42.184350845Z
+rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8

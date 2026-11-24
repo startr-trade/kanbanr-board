@@ -1,0 +1,23 @@
+id: 20261124T044716Z-text-check
+kind: text-check
+subject:
+  item: DEF-092
+  target: item:FTR-059
+fields:
+  outcome: confirmed
+  why: FTR-059 line 123 already says a change confined to any tool's generated block in CLAUDE.md is accepted, citing DEF-092, and only adds a test to scm.rs.
+  covers:
+    text_changed_at: 2026-11-17T03:20:47+05:30
+    text_hash: 75abe033807d3d5a
+    commits:
+    - 4c16cb84a7d46b8e6ff8fb1626a4cb15bd6b1d14
+    edits: []
+sources:
+- label: kanbanr keeps its guarantees when other tools register the same hooks
+  url: item:FTR-059
+- label: DEF-092 change
+  url: commit:4c16cb84a7d46b8e6ff8fb1626a4cb15bd6b1d14
+by: Claude
+origin: conversation
+at: 2026-11-24T04:47:16.219522133Z
+rev: 4c16cb84a7d46b8e6ff8fb1626a4cb15bd6b1d14

@@ -1,0 +1,30 @@
+id: 20261124T040336Z-text-check
+kind: text-check
+subject:
+  item: FTR-049
+  target: item:FTR-033
+fields:
+  outcome: confirmed
+  why: "FTR-033 plans Verdict::AcceptBaseline (ALL grows by one, asserted through ALL.len()), dispatch, releases.rs plan_promotion and the CLI commands; FTR-049 added planning decisions: planning.rs, four planning routes, a PlanningDecision verdict (ALL grows by one), a --decision option on sprint plan, sprint unplan and release plan, a planning list|show|check|decline CLI, Plan page and Overview lines The release plan change touched releases.rs outside plan_promotion's gate judgement."
+  covers:
+    text_changed_at: 2026-11-17T19:31:27+05:30
+    text_hash: cab67cf13b3babc9
+    commits:
+    - 1cc395fb4c2871d21e44a3df9d56ee57b055f96e
+    - 6c8c1e4da83c1f9f5cc2dc85953227f382bff07c
+    - 685e457b1af3dda6efb1c00962123bd8fae1467c
+    - 6c6930aa5997dcff54b999406ef29b568a5076c2
+    - 5ea28bbcb10c522b283a6123312c396a5b2066dd
+    - 8dc7bafb48bce3b0b521f5e6f7068ecbd28aca1e
+    - b41c3141f99473085e864b28ebefc10d888a32b5
+    edits:
+    - b2dc55933c6343d283227afe50a404cf79d7afd1
+sources:
+- label: A project's engineering baseline, built from a practice profile asked at setup or when first needed
+  url: item:FTR-033
+- label: FTR-049 change
+  url: commit:b41c3141f99473085e864b28ebefc10d888a32b5
+by: Claude
+origin: conversation
+at: 2026-11-24T04:03:36.676580671Z
+rev: b41c3141f99473085e864b28ebefc10d888a32b5

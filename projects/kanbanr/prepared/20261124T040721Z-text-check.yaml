@@ -1,0 +1,26 @@
+id: 20261124T040721Z-text-check
+kind: text-check
+subject:
+  item: FTR-057
+  target: item:FTR-033
+fields:
+  outcome: confirmed
+  why: FTR-033's mentions are the ci.yml and ci_local.py steps for check:baseline (beside check:prepared) and types.ts for baseline types; FTR-057 only added the check:manual-groups step and fields, so those lists and 'check:prepared at :250' (a line number at its moment) are unchanged in meaning.
+  covers:
+    text_changed_at: 2026-11-17T19:31:27+05:30
+    text_hash: cab67cf13b3babc9
+    commits:
+    - 287e0a2187a2e7224003e521cba97225cda6ef37
+    - d232d66ee17ccaafa39c168b0536ededcac1d63e
+    - 72f05539759bc62c984a651357d8b81cb7466a00
+    edits:
+    - b2dc55933c6343d283227afe50a404cf79d7afd1
+sources:
+- label: A project's engineering baseline, built from a practice profile asked at setup or when first needed
+  url: item:FTR-033
+- label: FTR-057 change
+  url: commit:72f05539759bc62c984a651357d8b81cb7466a00
+by: Claude
+origin: conversation
+at: 2026-11-24T04:07:21.569235303Z
+rev: 72f05539759bc62c984a651357d8b81cb7466a00

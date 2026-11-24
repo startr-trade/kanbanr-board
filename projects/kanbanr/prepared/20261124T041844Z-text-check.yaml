@@ -1,0 +1,30 @@
+id: 20261124T041844Z-text-check
+kind: text-check
+subject:
+  item: MNT-007
+  target: item:MNT-010
+fields:
+  outcome: confirmed
+  why: "MNT-010 says a hung test is ended by the job's timeout-minutes (MNT-007): 56f77d0 gave every job a timeout, so it holds; its ci.yml and Makefile claims are MNT-010's own test.sh design."
+  covers:
+    text_changed_at: 2026-11-17T01:24:38+05:30
+    text_hash: 6140acb7f16e4e9e
+    commits:
+    - a2dbd4e0b3039b5b1e5ca6f66df52b59caff5ba5
+    - 56f77d0f12fc8d42bb3141deae4d978cd46e18eb
+    - 1187585fa3377a2778b6ca821a2bd4273eb20d88
+    - b8575db7a77e10414610ac1c94597370b659a1e3
+    - e3862fcf155b8a1efe9d48cb22713d136470ff85
+    - e40d209ebebad6b8a53edcaaea2550e92f706564
+    - 64a318882cfd4bd380c09858048be9f74dc28dee
+    - 5c4d7dd20b7ccd98329be4ef47aca6ab8f8b2c19
+    edits: []
+sources:
+- label: Run the Rust tests with cargo-nextest, locally and in CI
+  url: item:MNT-010
+- label: MNT-007 change
+  url: commit:5c4d7dd20b7ccd98329be4ef47aca6ab8f8b2c19
+by: Claude
+origin: conversation
+at: 2026-11-24T04:18:44.207727597Z
+rev: 5c4d7dd20b7ccd98329be4ef47aca6ab8f8b2c19

@@ -1,0 +1,25 @@
+id: 20261124T040045Z-text-check
+kind: text-check
+subject:
+  item: FTR-057
+  target: item:DEF-071
+fields:
+  outcome: confirmed
+  why: DEF-071 cites work_out in releases.rs for pushing a branch reason to blocks; 287e0a2 only moved the later-tests loop out of work_out into tests_due and left the branch step alone, so its description holds (its line numbers are from its own moment).
+  covers:
+    text_changed_at: 2026-11-17T19:31:08+05:30
+    text_hash: 9a42cacb657d7117
+    commits:
+    - 287e0a2187a2e7224003e521cba97225cda6ef37
+    - d232d66ee17ccaafa39c168b0536ededcac1d63e
+    edits:
+    - da9644c71e95c55ca69344715db18d1ecfaf4327
+sources:
+- label: The Releases page disables a promotion blocked by an existing release branch and does not say why
+  url: item:DEF-071
+- label: FTR-057 change
+  url: commit:d232d66ee17ccaafa39c168b0536ededcac1d63e
+by: Claude
+origin: conversation
+at: 2026-11-24T04:00:45.142534635Z
+rev: d232d66ee17ccaafa39c168b0536ededcac1d63e

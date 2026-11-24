@@ -51,5 +51,34 @@ definition:
     - name: readiness::tests::a_decision_is_offered_once_its_last_held_step_is_done
       kind: unit
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-24T20:13:50.158061903Z
+    rev: ba30a93c1e5627d4
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: f661b7766eec016c
+      "requirements/R-1/tests/readiness::tests::the_agent_queue_names_each_held_step_with_its_command_and_what_it_unblocks": 5300f8752210d814
+      requirements/R-2: eefa370487d0780c
+      requirements/R-2/tests/cli_session_start_and_stop_name_the_agents_queue: 15dfc03a3bee5331
+      requirements/R-3: 1f844be917e60d6f
+      "requirements/R-3/tests/readiness::tests::a_decision_is_offered_once_its_last_held_step_is_done": 801b3f628fa5179e
+      statement: aa2244ba4a6d3617
+      zachman/how: 9fbea20795f6c9cf
+      zachman/what: c4a3beb70db1a73e
+      zachman/when: c278a5c91ab679bd
+      zachman/where: eeb84af4d374d88d
+      zachman/who: 9bc74e14dd1098e7
+      zachman/why: b70650508ffe0e9d
+    origin: monitor
+  approvals:
+  - at: 2026-11-24T20:13:50.158061903Z
+    by: Venkatraman B
+    verdict: approved
+    rev: ba30a93c1e5627d4
+    status: Planned
+    origin: monitor
 created_at: 2026-11-24T20:12:58.431237055Z
-updated_at: 2026-11-24T20:12:58.446771214Z
+updated_at: 2026-11-24T20:13:50.158061903Z

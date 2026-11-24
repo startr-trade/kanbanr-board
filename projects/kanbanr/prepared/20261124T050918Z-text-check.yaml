@@ -1,0 +1,29 @@
+id: 20261124T050918Z-text-check
+kind: text-check
+subject:
+  item: DEF-034
+  target: item:FTR-026
+fields:
+  outcome: confirmed
+  why: "A plan of its moment (the v0.6.0 Design): it quotes button text 'Confirm {stage}' and a Confirm dialog with a note; DEF-034 (d22abb58) now words non-last stages 'Confirm <stage> for <V>' and keeps the dialog for confirm stages, and --note/--reason is unchanged, so the design is accurate for v0.6.0 and its behaviour still holds."
+  covers:
+    text_changed_at: 2026-11-08T10:31:20+05:30
+    text_hash: 209b92717728fd2d
+    commits:
+    - 424b4b0b0af838edda9e4cff9579c90d6ac939fb
+    - c5003ae5db5b5c525af5ca7c7acd4dfd681e91db
+    - fbce3e806d197b9ee42ca06008030205456f7751
+    - d22abb58b600b4e11cfa98d27aa16a2c0306ec25
+    - 7d5815780d923f9afb47e7484fe996f92a9dec21
+    - e190ff311297a3d5676106f511b679bb6eb6aa53
+    - 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+    edits: []
+sources:
+- label: Release stages can follow the tag, with the tag's CI result on the Releases page
+  url: item:FTR-026
+- label: DEF-034 change
+  url: commit:9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+by: Claude
+origin: conversation
+at: 2026-11-24T05:09:18.873872086Z
+rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8

@@ -1,0 +1,23 @@
+id: 20261124T040438Z-text-check
+kind: text-check
+subject:
+  item: FTR-061
+  target: doc:design/components/plan-forecast.md
+fields:
+  outcome: confirmed
+  why: Line 38 says the Flow panel (FlowPanel.tsx with planFlow.ts) is read through useQuery with tags items, sprints, releases and tasklog; 14fbc0d only changes how FlowPanel draws task text and long id notes (taskTextParts, a folded details list) and leaves the read, tags and the unestimated weighting (line 44) as documented.
+  covers:
+    text_changed_at: 2026-11-17T14:54:07+05:30
+    text_hash: b8266098cea838a4
+    commits:
+    - 14fbc0d7c2cfd08ff0e3e9efc6d69633b4bf76b1
+    edits: []
+sources:
+- label: The plan and its forecast
+  url: doc:design/components/plan-forecast.md
+- label: FTR-061 change
+  url: commit:14fbc0d7c2cfd08ff0e3e9efc6d69633b4bf76b1
+by: Claude
+origin: conversation
+at: 2026-11-24T04:04:38.354554087Z
+rev: 14fbc0d7c2cfd08ff0e3e9efc6d69633b4bf76b1

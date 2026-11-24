@@ -15,7 +15,25 @@ labels:
 - monitor
 - install
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks:
+  - key: T1
+    text: "`main.rs`: replace `ui_dir_for_review()` with the pure `review_ui_dir(env: Option<String>) -> Option<String>` (returns the env value when non-empty, else"
+    state: NotStarted
+    writes:
+    - api/crates/kanbanr-cli/src/main.rs
+    estimate_h: 0.5
+  - key: T2
+    text: "`CHANGELOG.md`: a Fixed line under `## [Unreleased]`: \"`kanbanr review --ui` serves the monitor built into the binary, not a `web/dist` found in the current"
+    state: NotStarted
+    depends_on:
+    - T1
+    writes:
+    - CHANGELOG.md
+    estimate_h: 0.1
+  created_at: 2026-11-24T20:00:50.940412233Z
 definition:
   statement: review --ui serves the monitor built into the binary, for the person reviewing, so that what they review is the installed version's page
   goals:
@@ -61,4 +79,4 @@ definition:
     status: Planned
     origin: monitor
 created_at: 2026-11-24T19:53:13.10293394Z
-updated_at: 2026-11-24T20:00:50.094792122Z
+updated_at: 2026-11-24T20:00:50.94043492Z

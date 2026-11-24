@@ -1,0 +1,23 @@
+id: 20261124T035836Z-text-check
+kind: text-check
+subject:
+  item: DEF-110
+  target: item:FTR-035
+fields:
+  outcome: confirmed
+  why: "FTR-035's Design is the plan of its own moment (17 Nov) and its enum line 'Listened { Quiet, Answered(Vec<Answered>), Declined(...) }' was accurate then; DEF-110 (8aab808) later made Answered carry the declined list beside the approved one and added passes::declined_line (advisory: line 119 and the Declined line of run_decisions_heard are superseded by DEF-110's spec). The rest of its passes.rs and main.rs lines still hold."
+  covers:
+    text_changed_at: 2026-11-17T19:31:26+05:30
+    text_hash: f8406f5b14b72933
+    commits:
+    - 8aab808f40f88b6495366cc5d416bfcddaa5dc4b
+    edits: []
+sources:
+- label: Decisions taken in the conversation, through a one-time pass
+  url: item:FTR-035
+- label: DEF-110 change
+  url: commit:8aab808f40f88b6495366cc5d416bfcddaa5dc4b
+by: Claude
+origin: conversation
+at: 2026-11-24T03:58:36.764477711Z
+rev: 8aab808f40f88b6495366cc5d416bfcddaa5dc4b

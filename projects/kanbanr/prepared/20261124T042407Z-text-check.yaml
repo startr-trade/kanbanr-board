@@ -1,0 +1,26 @@
+id: 20261124T042407Z-text-check
+kind: text-check
+subject:
+  item: FTR-047
+  target: item:DEF-081
+fields:
+  outcome: confirmed
+  why: DEF-081 names ci.yml, package.json and App.tsx for its own step, script and compact-index read; FTR-047 (4719737) builds the nav in App.tsx on that compact-index read (visibility rules from the index) and adds its own step beside DEF-081's.
+  covers:
+    text_changed_at: 2026-11-17T19:27:07+05:30
+    text_hash: bf0ad2241c715b32
+    commits:
+    - ae594c6c691309e712aadcb71828916381cf17b3
+    - 4719737bf1e151b087e5cc3d46d2649aea8b1b44
+    - 8f9e01f3fc05b47540e72a7be36a6ab71b3a390b
+    edits:
+    - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+sources:
+- label: Every monitor page fetches the whole 4 MB board two or three times, uncompressed and uncached
+  url: item:DEF-081
+- label: FTR-047 change
+  url: commit:8f9e01f3fc05b47540e72a7be36a6ab71b3a390b
+by: Claude
+origin: conversation
+at: 2026-11-24T04:24:07.50512391Z
+rev: 8f9e01f3fc05b47540e72a7be36a6ab71b3a390b

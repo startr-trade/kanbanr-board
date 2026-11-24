@@ -1,0 +1,31 @@
+id: 20261124T063728Z-text-check
+kind: text-check
+subject:
+  item: MNT-007
+  target: item:MNT-006
+fields:
+  outcome: corrected
+  correction: MNT-007
+  covers:
+    text_changed_at: 2026-11-24T12:07:23+05:30
+    text_hash: b9825bdd42100921
+    commits:
+    - a2dbd4e0b3039b5b1e5ca6f66df52b59caff5ba5
+    - 56f77d0f12fc8d42bb3141deae4d978cd46e18eb
+    - 1187585fa3377a2778b6ca821a2bd4273eb20d88
+    - b8575db7a77e10414610ac1c94597370b659a1e3
+    - e3862fcf155b8a1efe9d48cb22713d136470ff85
+    - e40d209ebebad6b8a53edcaaea2550e92f706564
+    - 64a318882cfd4bd380c09858048be9f74dc28dee
+    - 5c4d7dd20b7ccd98329be4ef47aca6ab8f8b2c19
+    edits:
+    - 41e119c9da7fc040521bad4102b8503d20dab606
+sources:
+- label: The release gate is fooled by a cached image layer and by unmarked capture records
+  url: item:MNT-006
+- label: MNT-007 change
+  url: commit:5c4d7dd20b7ccd98329be4ef47aca6ab8f8b2c19
+by: Claude
+origin: conversation
+at: 2026-11-24T06:37:28.935352069Z
+rev: 5c4d7dd20b7ccd98329be4ef47aca6ab8f8b2c19

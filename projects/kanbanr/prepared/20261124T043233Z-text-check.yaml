@@ -1,0 +1,27 @@
+id: 20261124T043233Z-text-check
+kind: text-check
+subject:
+  item: MNT-001
+  target: item:DEF-040
+fields:
+  outcome: confirmed
+  why: DEF-040 lines 66-83 describe the manual-test write path as at its moment (kanbanr test, the batch route, plan_capture skipping manual tests); MNT-001 leaves the route, batch and plan_capture alone (plan_capture is still in evidence.rs and skips Manual) and only adds the reconcile route and classify beside them.
+  covers:
+    text_changed_at: 2026-11-13T11:09:20+05:30
+    text_hash: 7f928b7feafb3f11
+    commits:
+    - efc34d8044e8ac3fb40670a051b2ff770e09e112
+    - 945fa338ff0f7bc60103c206af44be405bde81f2
+    - 760a913168e33d91b76abbe756a7a1fbf19ead3b
+    - 27a019d429c65548edf265e9738f75176cef7d93
+    - b394d6556217779e71b86f25ace890023b943d17
+    edits: []
+sources:
+- label: A manual test result can be recorded only from the terminal
+  url: item:DEF-040
+- label: MNT-001 change
+  url: commit:b394d6556217779e71b86f25ace890023b943d17
+by: Claude
+origin: conversation
+at: 2026-11-24T04:32:33.542986531Z
+rev: b394d6556217779e71b86f25ace890023b943d17

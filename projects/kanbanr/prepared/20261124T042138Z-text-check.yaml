@@ -1,0 +1,27 @@
+id: 20261124T042138Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:FTR-045
+fields:
+  outcome: confirmed
+  why: FTR-045 plans background drift, routes.rs reads_code_repo and background.rs; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. The background.rs edit only added the releases summary to warm_routes, which FTR-045's design does not exclude.
+  covers:
+    text_changed_at: 2026-11-17T19:31:14+05:30
+    text_hash: 0428e0e802df3dc4
+    commits:
+    - c9d0cd984d02dfd5838342d09fd656758d991966
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - 1db01f2f93ff1c9f9c8206b1c9683c0d1fab1870
+    edits:
+    - cc7da6ba2eb6c9169919261a7d65f4470f9e57c5
+sources:
+- label: Docs drift is computed in the background, not on request
+  url: item:FTR-045
+- label: FTR-041 change
+  url: commit:1db01f2f93ff1c9f9c8206b1c9683c0d1fab1870
+by: Claude
+origin: conversation
+at: 2026-11-24T04:21:38.269512752Z
+rev: 1db01f2f93ff1c9f9c8206b1c9683c0d1fab1870

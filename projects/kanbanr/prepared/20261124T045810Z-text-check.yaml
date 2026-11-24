@@ -1,0 +1,27 @@
+id: 20261124T045810Z-text-check
+kind: text-check
+subject:
+  item: FTR-040
+  target: item:DEF-080
+fields:
+  outcome: confirmed
+  why: DEF-080 line 169 says /api/boards gives a history-unreadable reason without the server path; boards.rs history_unreadable (a294640/eb5abe0) does exactly that by replacing the board and repository folders with <board>, though it is a path-free text of its own rather than a literal reason_text() call.
+  covers:
+    text_changed_at: 2026-11-17T19:28:39+05:30
+    text_hash: 40343a73a5a1ce17
+    commits:
+    - a29464062b9c8929675951611c8c592c8623ea7c
+    - f8fd209702b4109efebb26547883a389ea45b7d7
+    - e1888672c83c7c967affcfc990065a5108ceebb0
+    - aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+    edits:
+    - 952802daea05ae7b89edf3f012598f7d5f970000
+sources:
+- label: git history reads return nothing when libgit2 cannot open a repository, so delegation checks read as not granted
+  url: item:DEF-080
+- label: FTR-040 change
+  url: commit:aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+by: Claude
+origin: conversation
+at: 2026-11-24T04:58:10.921899141Z
+rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3

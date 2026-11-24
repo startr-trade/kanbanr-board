@@ -1,0 +1,25 @@
+id: 20261124T034955Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: item:DEF-078
+fields:
+  outcome: confirmed
+  why: DEF-078 names releases.rs (notes, ship_release, work_prepare) and main.rs (the move output prints notes_redrafted); FTR-039's releases.rs change (b2e8ee8) is only an added cut test and the main.rs change (1a70b19) is a doctor note line, so notes() and the move output are as described.
+  covers:
+    text_changed_at: 2026-11-17T19:27:46+05:30
+    text_hash: a25791ea5de3cf3f
+    commits:
+    - 1a70b19c5c69524772edd7b8b1b2c41581177ee4
+    - b2e8ee885f602201ed23878048d8f793cfa2e3cb
+    edits:
+    - 70dbde7b36031bcaf532835eaa3d6fb4cfb43622
+sources:
+- label: A patch release's notes list every item of the release it patches, as if they were new
+  url: item:DEF-078
+- label: FTR-039 change
+  url: commit:b2e8ee885f602201ed23878048d8f793cfa2e3cb
+by: Claude
+origin: conversation
+at: 2026-11-24T03:49:55.171458773Z
+rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb

@@ -1,0 +1,25 @@
+id: 20261124T064050Z-text-check
+kind: text-check
+subject:
+  item: DEF-113
+  target: doc:design/components/monitor.md
+fields:
+  outcome: confirmed
+  why: Re-read after the 24 Nov correction c369d13d8, which only replaced 'Claude' with 'the agent' in quoted UI strings; the Manual checks lines naming DEF-113's files are unchanged and hold as settled earlier today
+  covers:
+    text_changed_at: 2026-11-24T12:02:12+05:30
+    text_hash: 2db07143ee2d75ee
+    commits:
+    - a8413a31df8bc28c36eef57c525be80b6046ca6d
+    - d4b845452f35b18bd56bb3ac8acd258fc8845e53
+    edits:
+    - c369d13d8c2cfc8e3c790ecc696abe2f7f0df2c7
+sources:
+- label: The monitor
+  url: doc:design/components/monitor.md
+- label: DEF-113 change
+  url: commit:d4b845452f35b18bd56bb3ac8acd258fc8845e53
+by: Claude
+origin: conversation
+at: 2026-11-24T06:40:50.972251331Z
+rev: d4b845452f35b18bd56bb3ac8acd258fc8845e53

@@ -1,0 +1,23 @@
+id: 20261124T045532Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: item:FEAT-176
+fields:
+  outcome: confirmed
+  why: FEAT-176 names routes.rs as the server's single thin entry point (line 119); e1f9964 adds facts/catalog route arms there that call core (facts, catalog), consistent with the thin-wrapper rule.
+  covers:
+    text_changed_at: 2026-10-21T16:15:43+05:30
+    text_hash: 921c6f081c09e7dc
+    commits:
+    - e1f9964d60c54e74d5a280e44cfc787fefdd1fb5
+    edits: []
+sources:
+- label: "Refactor: domain logic lives in kanbanr-core; CLI and server are thin wrappers"
+  url: item:FEAT-176
+- label: FTR-005 change
+  url: commit:e1f9964d60c54e74d5a280e44cfc787fefdd1fb5
+by: Claude
+origin: conversation
+at: 2026-11-24T04:55:32.498598351Z
+rev: e1f9964d60c54e74d5a280e44cfc787fefdd1fb5

@@ -1,0 +1,27 @@
+id: 20261124T035037Z-text-check
+kind: text-check
+subject:
+  item: DEF-034
+  target: item:FTR-006
+fields:
+  outcome: confirmed
+  why: "Compared the spec's mentions of the files DEF-034 touched (releases.rs, dispatch.rs, main.rs, ReleasesPage.tsx, types.ts, ci files, --reason) with the commits: they only add release undo, newest-first release order and ask-first labels that name the release, so the spec's own claims (its design at its date, or the pointers to DEF-034's order, AskFirst and undo_stage) still hold."
+  covers:
+    text_changed_at: 2026-11-17T19:31:07+05:30
+    text_hash: 5cf362befa3e188d
+    commits:
+    - 7d5815780d923f9afb47e7484fe996f92a9dec21
+    - 4d0438f1c0c4345ccae2cb28a83254ce4ffbd467
+    - e190ff311297a3d5676106f511b679bb6eb6aa53
+    - 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+    edits:
+    - 9de0b0e2781821806718d729491b3b4778adfb61
+sources:
+- label: A system design baseline, and design at several levels
+  url: item:FTR-006
+- label: DEF-034 change
+  url: commit:9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+by: Claude
+origin: conversation
+at: 2026-11-24T03:50:37.343994697Z
+rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8

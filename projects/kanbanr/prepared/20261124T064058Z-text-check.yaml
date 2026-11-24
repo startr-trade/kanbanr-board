@@ -1,0 +1,35 @@
+id: 20261124T064058Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: item:FTR-057
+fields:
+  outcome: confirmed
+  why: Re-read after the 24 Nov correction 59c2c9284, which replaced only the 'Other items' line with the three sections DEF-113 draws; ManualGroup rendered by GroupView for key manual and the heading action over FTR-038's selection are unchanged and hold
+  covers:
+    text_changed_at: 2026-11-24T12:04:18+05:30
+    text_hash: a2aff4c8fd4a9cc3
+    commits:
+    - 7ec343570ce9b7ec7b394ddc0cae639084eaa969
+    - 993a2a832ce1625947bd5f9f38584eaa3cf6e24f
+    - eee455ab73f504a17faf728d12c1daef33e36648
+    - bb3a9241ea13dbc9b966b3a169eaca3dbd9fdd65
+    - db171d7102df0e16fb9b8064d138fa42fc8d886f
+    - 6c5a05ebf5f6ac4de963ca4ff722a40e087b74b9
+    - 44f8ee2e48cc152521578c8cce99cfd1596c1c63
+    - ae861db632e819baeee04f5485a31a298d806ce0
+    - c1cd1b475e48c4cb07ed7fa5cb1905fe78ddb159
+    - ec8dc397f075605d7e15ce9a2fa294c61e7b488a
+    - db7c9ad845b08052c1587d1c24e5067ece018077
+    - a31f84144a77203bd343f2da39a5f114f27a4440
+    edits:
+    - 59c2c928435a6cb1ded373999754a33dcac8e81f
+sources:
+- label: The Review page groups manual checks by item and puts the release being shipped first
+  url: item:FTR-057
+- label: FTR-038 change
+  url: commit:a31f84144a77203bd343f2da39a5f114f27a4440
+by: Claude
+origin: conversation
+at: 2026-11-24T06:40:58.803066259Z
+rev: a31f84144a77203bd343f2da39a5f114f27a4440

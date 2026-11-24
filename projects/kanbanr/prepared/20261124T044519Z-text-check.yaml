@@ -1,0 +1,25 @@
+id: 20261124T044519Z-text-check
+kind: text-check
+subject:
+  item: DEF-080
+  target: item:FTR-030
+fields:
+  outcome: confirmed
+  why: FTR-030's '--global' is 'git config --global credential.helper' set in its sync container and its main.rs line describes kanbanr serve's flags; DEF-080's '--global' is advice in a safe.directory refusal message and its main.rs change is a decisions show line, so neither affects the other.
+  covers:
+    text_changed_at: 2026-11-17T01:43:01+05:30
+    text_hash: 79c3ac0262f581de
+    commits:
+    - 8ade773f4fbade85713a54550171be663242dced
+    - cce23abec8390499bce3ab8d53bc4be1f3585466
+    - 750ed67d32e02c54e35d6cdcc60897078f0d6583
+    edits: []
+sources:
+- label: Host a read-only monitor on Kubernetes, kept current from the board's git remote
+  url: item:FTR-030
+- label: DEF-080 change
+  url: commit:750ed67d32e02c54e35d6cdcc60897078f0d6583
+by: Claude
+origin: conversation
+at: 2026-11-24T04:45:19.89282265Z
+rev: 750ed67d32e02c54e35d6cdcc60897078f0d6583

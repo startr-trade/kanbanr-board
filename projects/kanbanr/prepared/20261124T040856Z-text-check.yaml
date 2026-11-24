@@ -1,0 +1,25 @@
+id: 20261124T040856Z-text-check
+kind: text-check
+subject:
+  item: FTR-057
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: FTR-046 names ci.yml/package.json steps and the --sp-*/--fs-* tokens plus styles.css layout; FTR-057 added a check step and six .manual-* CSS rules using var(--sp-1..3) and var(--fs-*), leaving the token definitions and values as FTR-046 states.
+  covers:
+    text_changed_at: 2026-11-17T19:29:53+05:30
+    text_hash: e4a533b72d12f0cf
+    commits:
+    - 72f05539759bc62c984a651357d8b81cb7466a00
+    - 80d2cda12ee4722a894dfc58c38d4bdef79ef637
+    edits:
+    - 25eda99138853088d85c978bfe6ffb92987f8431
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: FTR-057 change
+  url: commit:80d2cda12ee4722a894dfc58c38d4bdef79ef637
+by: Claude
+origin: conversation
+at: 2026-11-24T04:08:56.598191465Z
+rev: 80d2cda12ee4722a894dfc58c38d4bdef79ef637

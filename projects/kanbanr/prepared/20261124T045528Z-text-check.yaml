@@ -1,0 +1,28 @@
+id: 20261124T045528Z-text-check
+kind: text-check
+subject:
+  item: FTR-058
+  target: item:DEF-081
+fields:
+  outcome: confirmed
+  why: DEF-081 line 161 says FTR-058 adds a timings row and tag to watcher::tags_for, and FTR-058 built timings/ with its watcher tag; DEF-081's data-cache design is otherwise untouched.
+  covers:
+    text_changed_at: 2026-11-17T19:27:07+05:30
+    text_hash: bf0ad2241c715b32
+    commits:
+    - a2dcf176b5a714bac49bdc64a5e5aec0b128d5f8
+    - 3baf817b50dca282f7549db6fe2f5d644c7b6164
+    - 0cc082c536f2bbfb9e05ae7a0e45a0c52a4cb318
+    - 7280c525e33331e4b5830a46a8f4c2f60bdf90f3
+    - b46c751f504da6ced06724316635d844dc1ce82c
+    edits:
+    - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+sources:
+- label: Every monitor page fetches the whole 4 MB board two or three times, uncompressed and uncached
+  url: item:DEF-081
+- label: FTR-058 change
+  url: commit:b46c751f504da6ced06724316635d844dc1ce82c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:55:28.744902441Z
+rev: b46c751f504da6ced06724316635d844dc1ce82c

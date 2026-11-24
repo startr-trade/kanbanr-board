@@ -1,0 +1,29 @@
+id: 20261124T045646Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: item:FEAT-197
+fields:
+  outcome: confirmed
+  why: FEAT-197's coverage rules at lifecycle events and its affects_docs defaults are not changed by FTR-005; the catalog adds a separate derived status and doctor scan, and the flagged level/source/schema words are the catalog's own keys.
+  covers:
+    text_changed_at: 2026-10-21T18:29:27+05:30
+    text_hash: ac60ea8db54c0512
+    commits:
+    - 39d6c09e658be665fe7a5f136781a6fbacd83a39
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - 22add6ef2b9678e64cc66c34cf4a53a09e83a872
+    - e1f9964d60c54e74d5a280e44cfc787fefdd1fb5
+    - 6e998caa3b9195d413ca6aa3b1ffa109d2378ad7
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    - 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+    edits: []
+sources:
+- label: Architecture coverage rules checked at lifecycle events (item added, moved or edited; ADR accepted; sprint close), with default affects_docs per stage and skill guidance
+  url: item:FEAT-197
+- label: FTR-005 change
+  url: commit:4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+by: Claude
+origin: conversation
+at: 2026-11-24T04:56:46.547610285Z
+rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d

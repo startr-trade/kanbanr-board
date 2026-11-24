@@ -1,0 +1,25 @@
+id: 20261124T043127Z-text-check
+kind: text-check
+subject:
+  item: FTR-047
+  target: item:FTR-083
+fields:
+  outcome: confirmed
+  why: FTR-083 line 59 says FTR-047 T5 already widens the token lint to pages/**/*.css, and its counts (338 px literals, 9 aliases) are from the 18 Nov critique; 8f9e01f is that widening, and no token value changed.
+  covers:
+    text_changed_at: 2026-11-18T01:06:39+05:30
+    text_hash: 367fb7ba624fa8de
+    commits:
+    - 8f9e01f3fc05b47540e72a7be36a6ab71b3a390b
+    - 9832017ac912ab6bf54daa8454d2980ff4b8dc03
+    - e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+    edits: []
+sources:
+- label: "The monitor's design foundation: grid, rhythm, an AAA palette, icons and the enforced kit"
+  url: item:FTR-083
+- label: FTR-047 change
+  url: commit:e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+by: Claude
+origin: conversation
+at: 2026-11-24T04:31:27.518166244Z
+rev: e3d7f38f2814c7d93302fdc75be1da5d4afd6022

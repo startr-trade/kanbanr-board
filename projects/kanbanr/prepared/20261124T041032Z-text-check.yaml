@@ -1,0 +1,28 @@
+id: 20261124T041032Z-text-check
+kind: text-check
+subject:
+  item: FTR-057
+  target: item:FTR-056
+fields:
+  outcome: confirmed
+  why: FTR-056 names the recode group in reviewgroups.rs and GroupView.tsx and web/package.json check:aliases; FTR-057's reviewgroups.rs change (d232d66) only fills the manual slice with release and holds, and GroupView.tsx gained a render of ManualGroup for the manual key, with no change to the recode group.
+  covers:
+    text_changed_at: 2026-11-17T19:31:25+05:30
+    text_hash: 960b43dc7819a9c9
+    commits:
+    - 287e0a2187a2e7224003e521cba97225cda6ef37
+    - d232d66ee17ccaafa39c168b0536ededcac1d63e
+    - 7eef7ffd3b4b5c868a529ba5b0a6f6b6dfa21164
+    - 72f05539759bc62c984a651357d8b81cb7466a00
+    - 80d2cda12ee4722a894dfc58c38d4bdef79ef637
+    edits:
+    - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+sources:
+- label: Rename an item's code and keep the old code as an alias
+  url: item:FTR-056
+- label: FTR-057 change
+  url: commit:80d2cda12ee4722a894dfc58c38d4bdef79ef637
+by: Claude
+origin: conversation
+at: 2026-11-24T04:10:32.920245319Z
+rev: 80d2cda12ee4722a894dfc58c38d4bdef79ef637

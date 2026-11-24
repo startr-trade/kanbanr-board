@@ -88,3 +88,12 @@ main ([DEF-092](/p/kanbanr/feature/DEF-092)); and two SessionStart outputs compe
 - A test run read through a condensing wrapper records what it read and says how much, so missing
   green evidence is never silent.
 - katalogr follows the same rules on its side (its [FTR-001](/p/katalogr/feature/FTR-001)).
+
+## Compliance
+
+- `shellwrap::tests::known_wrappers_are_set_aside_by_whole_word`: a command wrapper such as `rtk` is set aside by whole word before a command is judged.
+- `tests::the_guard_judges_a_wrapped_command_as_the_bare_one`: the guard gives a wrapped command the same verdict as the bare command.
+- `local_mode::a_wrapped_commit_is_judged_by_the_guard_like_a_bare_one`: a wrapped `git commit` meets the same guard end to end.
+- `tests::kanbanr_guards_only_ever_deny_or_stay_silent`: no kanbanr guard rewrites a call or adds context, so it cannot collide with another hook's output.
+- `scm::tests::every_commit_rule_the_guard_applies_a_git_hook_applies_too`: every commit rule the guard applies is also applied by the git hook, so neither hook is the only enforcer.
+- `hooks::tests::install_and_uninstall_leave_other_tools_entries_in_place`: installing or removing kanbanr's hooks leaves other tools' entries untouched.

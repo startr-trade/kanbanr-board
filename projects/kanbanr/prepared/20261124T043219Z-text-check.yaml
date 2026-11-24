@@ -1,0 +1,27 @@
+id: 20261124T043219Z-text-check
+kind: text-check
+subject:
+  item: FTR-043
+  target: item:FTR-061
+fields:
+  outcome: confirmed
+  why: FTR-061's what-exists cites graph.rs:429 DependencyView::schedule; f65f565 inserted 37 lines (order_by_deps) above it, so it is now graph.rs:466 and unchanged in what it does; its Plan-page Flow panel plan builds on FTR-043's planview.rs as it states.
+  covers:
+    text_changed_at: 2026-11-17T03:45:19+05:30
+    text_hash: 99eabc026c9d4553
+    commits:
+    - f65f565a3001fa00fc27f2101b79a0c8eeb2b0e5
+    - 47309a33d26e34c13fbbf38f8ac7e3646219aac5
+    - 8d6e6e16eff68f9f48e590e4b98be233ff0531d2
+    - f87b9ed3e8bf86b759d7cb72663faebc6202d8c5
+    - d818e7f9f451e021159a5860459739833fa971ff
+    edits: []
+sources:
+- label: Plan agentic work by its critical path and agent capacity, not calendar days
+  url: item:FTR-061
+- label: FTR-043 change
+  url: commit:d818e7f9f451e021159a5860459739833fa971ff
+by: Claude
+origin: conversation
+at: 2026-11-24T04:32:19.427721437Z
+rev: d818e7f9f451e021159a5860459739833fa971ff

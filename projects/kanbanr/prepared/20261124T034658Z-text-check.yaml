@@ -1,0 +1,24 @@
+id: 20261124T034658Z-text-check
+kind: text-check
+subject:
+  item: MNT-012
+  target: item:FTR-030
+fields:
+  outcome: confirmed
+  why: FTR-030's ci.yml/ci_local.py lines (199-200, 225) describe the jobs and PLAN as a design baseline; 6948365 adds one LOCAL step to each, nothing it relies on changes. Its '--board' is 'kanbanr serve --board'; 645d1b8's --board/--format belong to the new scripts/privacy_scan.py (NAME=PATH, action=append), a different command.
+  covers:
+    text_changed_at: 2026-11-17T01:43:01+05:30
+    text_hash: 79c3ac0262f581de
+    commits:
+    - 645d1b859c5add9b7ff4c081668d56f87d68a0a9
+    - 6948365b664f0382e1db52095b4423261b23b094
+    edits: []
+sources:
+- label: Host a read-only monitor on Kubernetes, kept current from the board's git remote
+  url: item:FTR-030
+- label: MNT-012 change
+  url: commit:6948365b664f0382e1db52095b4423261b23b094
+by: Claude
+origin: conversation
+at: 2026-11-24T03:46:58.517469575Z
+rev: 6948365b664f0382e1db52095b4423261b23b094

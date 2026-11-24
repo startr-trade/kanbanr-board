@@ -1,0 +1,29 @@
+id: 20261124T041937Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:FTR-035
+fields:
+  outcome: confirmed
+  why: FTR-035 states its docs paths are in the layout after MNT-002 (docs/src -> docs/guide) and runs tools/docs/sync.sh, the script MNT-002 added; the paths it lists exist.
+  covers:
+    text_changed_at: 2026-11-17T19:31:26+05:30
+    text_hash: f8406f5b14b72933
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    - 7b6354e1fd41abea0d5e7194611e307ded768ec7
+    - 421229ebdcce61b6a9326ac70204f9d0daaed563
+    - 85c805b02ad704b21a056480b0850c0d07519ad3
+    - 43ebf640a84ce813b1a98cb08908fea2a9568777
+    edits:
+    - 75a076d4891c2e8f87dd28f6e373dea46d74cbfc
+sources:
+- label: Decisions taken in the conversation, through a one-time pass
+  url: item:FTR-035
+- label: MNT-002 change
+  url: commit:43ebf640a84ce813b1a98cb08908fea2a9568777
+by: Claude
+origin: conversation
+at: 2026-11-24T04:19:37.654478924Z
+rev: 43ebf640a84ce813b1a98cb08908fea2a9568777

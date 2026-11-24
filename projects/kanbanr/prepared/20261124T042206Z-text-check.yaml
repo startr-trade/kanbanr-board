@@ -1,0 +1,26 @@
+id: 20261124T042206Z-text-check
+kind: text-check
+subject:
+  item: FTR-043
+  target: item:FTR-040
+fields:
+  outcome: confirmed
+  why: FTR-040 names graph.rs for cross-project dependency resolution and /gantt among the global reads; f65f565 added graph::order_by_deps and the plan routes without changing qualified-code resolution or removing the gantt read.
+  covers:
+    text_changed_at: 2026-11-17T06:10:00+05:30
+    text_hash: 662177a0a4edadd7
+    commits:
+    - f65f565a3001fa00fc27f2101b79a0c8eeb2b0e5
+    - 47309a33d26e34c13fbbf38f8ac7e3646219aac5
+    - f87b9ed3e8bf86b759d7cb72663faebc6202d8c5
+    - c5b88b513bf5dbd8f516cf6ce41032238d49fb4a
+    edits: []
+sources:
+- label: One read-only server shows several boards' projects
+  url: item:FTR-040
+- label: FTR-043 change
+  url: commit:c5b88b513bf5dbd8f516cf6ce41032238d49fb4a
+by: Claude
+origin: conversation
+at: 2026-11-24T04:22:06.179998942Z
+rev: c5b88b513bf5dbd8f516cf6ce41032238d49fb4a

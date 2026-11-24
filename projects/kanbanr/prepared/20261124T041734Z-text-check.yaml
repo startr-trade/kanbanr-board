@@ -1,0 +1,31 @@
+id: 20261124T041734Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:FTR-033
+fields:
+  outcome: confirmed
+  why: FTR-033 line 201 says the book's source moves from docs/src to docs/guide (MNT-002 M1-M4) so every docs path is docs/guide/..., and its openapi.json and baseline.md paths use that layout.
+  covers:
+    text_changed_at: 2026-11-17T19:31:27+05:30
+    text_hash: cab67cf13b3babc9
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    - 15e5561579db1049939cc964df82f54cd2445b74
+    - 7b6354e1fd41abea0d5e7194611e307ded768ec7
+    - 421229ebdcce61b6a9326ac70204f9d0daaed563
+    - 85c805b02ad704b21a056480b0850c0d07519ad3
+    - 43ebf640a84ce813b1a98cb08908fea2a9568777
+    edits:
+    - b2dc55933c6343d283227afe50a404cf79d7afd1
+sources:
+- label: A project's engineering baseline, built from a practice profile asked at setup or when first needed
+  url: item:FTR-033
+- label: MNT-002 change
+  url: commit:43ebf640a84ce813b1a98cb08908fea2a9568777
+by: Claude
+origin: conversation
+at: 2026-11-24T04:17:34.215468967Z
+rev: 43ebf640a84ce813b1a98cb08908fea2a9568777

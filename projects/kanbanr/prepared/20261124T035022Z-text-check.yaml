@@ -1,0 +1,29 @@
+id: 20261124T035022Z-text-check
+kind: text-check
+subject:
+  item: DEF-093
+  target: item:FTR-033
+fields:
+  outcome: confirmed
+  why: "FTR-033 lines 215, 424 and 626 say the practice-profile notice is an optional section of DEF-093's kanbanr recover (core recover.rs) and that P6 does not edit the shell scripts; recover.rs exists as 8cc917f/e04d277 built it with optional sections under a budget, so the design holds. (Minor: todo T6's title still lists session-start.sh/.ps1.)"
+  covers:
+    text_changed_at: 2026-11-17T19:31:27+05:30
+    text_hash: cab67cf13b3babc9
+    commits:
+    - 8cc917ff261d6b5407e2d0eca29d7e2d4a63e1dd
+    - 8148797457392d1f1a98c153a0922614b3b265f0
+    - e04d277ce404ce8f322a2471f11adce368cd85ac
+    - 236f8b3ef3338f05cdb0bcac8696624627d53935
+    - d315a0187bb62f6582777edbf05eace1699ad4a0
+    - c6e6ca7ada30c8ecfec2559a31f42f251221c893
+    edits:
+    - b2dc55933c6343d283227afe50a404cf79d7afd1
+sources:
+- label: A project's engineering baseline, built from a practice profile asked at setup or when first needed
+  url: item:FTR-033
+- label: DEF-093 change
+  url: commit:c6e6ca7ada30c8ecfec2559a31f42f251221c893
+by: Claude
+origin: conversation
+at: 2026-11-24T03:50:22.141875399Z
+rev: c6e6ca7ada30c8ecfec2559a31f42f251221c893

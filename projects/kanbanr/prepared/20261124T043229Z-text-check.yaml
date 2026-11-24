@@ -1,0 +1,28 @@
+id: 20261124T043229Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:FTR-028
+fields:
+  outcome: confirmed
+  why: FTR-028's decision modes and delegations are unchanged; FTR-006's AcceptSystemBaseline is another verdict in is_person_only (no delegation covers it), which does not contradict FTR-028's text.
+  covers:
+    text_changed_at: 2026-11-17T19:30:22+05:30
+    text_hash: 07e3ee091085e8ac
+    commits:
+    - 92a23082cc902950712d885d3c92f4a8f0dbdc40
+    - af095d62cfc2c3657c10c119798d8c0b4762d357
+    - c250d7210b113e2025063805114a8c5c99eeee8f
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits:
+    - 77e5a37896d6e1f7912d948bbaf604c243305f42
+sources:
+- label: Decisions in one place, by the project's choice, with delegation
+  url: item:FTR-028
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-24T04:32:29.787594837Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

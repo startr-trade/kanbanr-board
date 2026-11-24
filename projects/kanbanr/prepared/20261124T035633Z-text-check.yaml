@@ -1,0 +1,27 @@
+id: 20261124T035633Z-text-check
+kind: text-check
+subject:
+  item: FTR-059
+  target: item:FTR-030
+fields:
+  outcome: confirmed
+  why: FTR-030 uses KANBANR_DATA_DIR only as the image's /data default overridden by --board (line 288) and refers to main.rs for the CLI's --board; FTR-059's 8b46e52 sets KANBANR_DATA_DIR only in a stop-check test and cd02674 reworks guard word-reading, with no change to env or serve semantics.
+  covers:
+    text_changed_at: 2026-11-17T01:43:01+05:30
+    text_hash: 79c3ac0262f581de
+    commits:
+    - 8b46e5280a0c91b10a0d898ae412f90af066cc8b
+    - cd02674c326b80274035462b3a92c1a54ae53265
+    - fa8b2552f0d01ce01d6f934ceb32cc02e6f03e8e
+    - ff37b1c2d3f82f15d8b49283b53aed949f944bed
+    - 7c8ae22403eebc399ce4268cae3c7683c415f3ba
+    edits: []
+sources:
+- label: Host a read-only monitor on Kubernetes, kept current from the board's git remote
+  url: item:FTR-030
+- label: FTR-059 change
+  url: commit:7c8ae22403eebc399ce4268cae3c7683c415f3ba
+by: Claude
+origin: conversation
+at: 2026-11-24T03:56:33.873455369Z
+rev: 7c8ae22403eebc399ce4268cae3c7683c415f3ba

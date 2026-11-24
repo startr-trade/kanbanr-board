@@ -1,0 +1,29 @@
+id: 20261124T202231Z-text-check
+kind: text-check
+subject:
+  item: FTR-049
+  target: adr:ADR-0026
+fields:
+  outcome: confirmed
+  why: ADR-0026 changed today only by its new Compliance section, which names FTR-049's own tests (planning::tests, origin::tests, local_mode and check-planning.mjs) as checked in the line worktree; its Decision (PD-n files, pending/carried/declined, refused to the agent) matches planning.rs as built
+  covers:
+    text_changed_at: 2026-11-25T01:47:06+05:30
+    text_hash: 1693676b1973a9a1
+    commits:
+    - 1cc395fb4c2871d21e44a3df9d56ee57b055f96e
+    - 6c8c1e4da83c1f9f5cc2dc85953227f382bff07c
+    - 685e457b1af3dda6efb1c00962123bd8fae1467c
+    - 8dc7bafb48bce3b0b521f5e6f7068ecbd28aca1e
+    - 9bad03db4d337fb9705fa10a20748ed35cf280ce
+    edits:
+    - 9c7685deaa334459b5394b6d5c9dcff0d2c6d79f
+    - a1cbcc7965da74c4e286025036fb89fb2ea53c8b
+sources:
+- label: A planning decision is the person's, recorded on the monitor; Claude carries it out
+  url: doc:decisions/0026-a-planning-decision-is-the-persons.md
+- label: FTR-049 change
+  url: commit:9bad03db4d337fb9705fa10a20748ed35cf280ce
+by: Claude
+origin: conversation
+at: 2026-11-24T20:22:31.973400488Z
+rev: 9bad03db4d337fb9705fa10a20748ed35cf280ce

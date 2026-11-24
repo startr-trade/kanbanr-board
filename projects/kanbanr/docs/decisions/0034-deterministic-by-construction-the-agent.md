@@ -1,7 +1,9 @@
 ---
 id: ADR-0034
-status: proposed
+status: accepted
 date: 2026-11-25
+deciders:
+- Venkatraman B
 affects:
 - FTR-113
 - FTR-110
@@ -14,6 +16,8 @@ zachman:
 - How
 - Why
 layer: conceptual
+decided: 2026-11-24
+decided_origin: monitor
 ---
 
 # Deterministic by construction: the agent proposes, data decides, and the person confirms

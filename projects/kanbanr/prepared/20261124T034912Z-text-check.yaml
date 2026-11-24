@@ -1,0 +1,24 @@
+id: 20261124T034912Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: item:DEF-072
+fields:
+  outcome: confirmed
+  why: DEF-072 cites readiness::tests::a_docs_folded_signoff_lapses_when_the_branch_moves_on and readiness.rs Context.code_repo/branch_facts; FTR-039's readiness.rs change (b2e8ee8) only exempts judgement tests in TestsGreen, so those facts and the test still hold.
+  covers:
+    text_changed_at: 2026-11-17T03:24:01+05:30
+    text_hash: 5759759bedff3b54
+    commits:
+    - d49555fd305fda8ba5b99d5d7d64997805a339df
+    - b2e8ee885f602201ed23878048d8f793cfa2e3cb
+    edits: []
+sources:
+- label: A docs-folded sign-off lapses on a commit that changes only tests
+  url: item:DEF-072
+- label: FTR-039 change
+  url: commit:b2e8ee885f602201ed23878048d8f793cfa2e3cb
+by: Claude
+origin: conversation
+at: 2026-11-24T03:49:12.361606047Z
+rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb

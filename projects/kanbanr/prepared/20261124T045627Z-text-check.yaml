@@ -1,0 +1,27 @@
+id: 20261124T045627Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: item:FEAT-183
+fields:
+  outcome: confirmed
+  why: FEAT-183's release stages (main.rs, dispatch.rs, types.ts) are unaffected by FTR-005's facts/catalog commands and routes; on/repo:/when are generic words.
+  covers:
+    text_changed_at: 2026-10-19T16:00:16+05:30
+    text_hash: 265f9dda572a51d2
+    commits:
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - e1f9964d60c54e74d5a280e44cfc787fefdd1fb5
+    - 6e998caa3b9195d413ca6aa3b1ffa109d2378ad7
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    - 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+    edits: []
+sources:
+- label: "Release stages: a release moves through environments (e.g. test, staging, production); production is the cut, with a tag and a merge to the main branch"
+  url: item:FEAT-183
+- label: FTR-005 change
+  url: commit:4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+by: Claude
+origin: conversation
+at: 2026-11-24T04:56:27.861193647Z
+rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d

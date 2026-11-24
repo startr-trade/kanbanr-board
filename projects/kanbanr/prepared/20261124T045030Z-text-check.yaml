@@ -1,0 +1,25 @@
+id: 20261124T045030Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: doc:notes/v080-design-decisions-2026-11-16.md
+fields:
+  outcome: confirmed
+  why: B-47 says FTR-005's T1 names the views.rs wiring and its test, the generator is katalogr:structure, and T4 updates the two count tests; 39d6c09 wires views.rs with a test, catalog.rs Source::generator is kanbanr:/katalogr:<op>, and 6e998ca updates setup_questions counts 6 -> 8.
+  covers:
+    text_changed_at: 2026-11-16T23:39:06+05:30
+    text_hash: 8e1c7347572c8555
+    commits:
+    - 39d6c09e658be665fe7a5f136781a6fbacd83a39
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    edits: []
+sources:
+- label: "v0.8.0 design wave: the decisions (16 Nov 2026)"
+  url: doc:notes/v080-design-decisions-2026-11-16.md
+- label: FTR-005 change
+  url: commit:0ebad249ea965f968a2966f85eacf2ba6c5c5131
+by: Claude
+origin: conversation
+at: 2026-11-24T04:50:30.671353467Z
+rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131

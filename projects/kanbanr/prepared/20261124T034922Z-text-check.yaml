@@ -1,0 +1,23 @@
+id: 20261124T034922Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: adr:ADR-0023
+fields:
+  outcome: confirmed
+  why: ADR-0023's kanbanr check rule (a judgement test never holds an item) concerns tests_green; FTR-033's new Baseline check does not touch it.
+  covers:
+    text_changed_at: 2026-11-17T00:02:28+05:30
+    text_hash: 9f2710f0c20a6590
+    commits:
+    - 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+    edits: []
+sources:
+- label: A manual test is a judgement and never holds an item
+  url: doc:decisions/0023-a-manual-test-is-a-judgement-and-ne.md
+- label: FTR-033 change
+  url: commit:7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+by: Claude
+origin: conversation
+at: 2026-11-24T03:49:22.561953701Z
+rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0

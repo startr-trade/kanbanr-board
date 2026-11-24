@@ -1,0 +1,25 @@
+id: 20261124T044619Z-text-check
+kind: text-check
+subject:
+  item: DEF-092
+  target: item:DEF-097
+fields:
+  outcome: confirmed
+  why: DEF-097's gitignore_covers/check_ignored in claude.rs and coderepo.rs are not changed by DEF-092, which added block-scan code and a block-refresh test there.
+  covers:
+    text_changed_at: 2026-11-17T04:26:05+05:30
+    text_hash: 02a1b195f7e51e44
+    commits:
+    - 1effefa6def4288873cf5caf87509c63b291504f
+    - 82cab20f1ae3f0ecbcaa804a607cd455ac8c62ea
+    - 6d2c09d7bef40066241c4dd6c8043eafa7c344f5
+    edits: []
+sources:
+- label: kanbanr claude permissions warns that .claude/settings.local.json is not ignored when a root-anchored line ignores it
+  url: item:DEF-097
+- label: DEF-092 change
+  url: commit:6d2c09d7bef40066241c4dd6c8043eafa7c344f5
+by: Claude
+origin: conversation
+at: 2026-11-24T04:46:19.783120698Z
+rev: 6d2c09d7bef40066241c4dd6c8043eafa7c344f5

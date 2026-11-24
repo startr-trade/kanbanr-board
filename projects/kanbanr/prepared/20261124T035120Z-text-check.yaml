@@ -1,0 +1,29 @@
+id: 20261124T035120Z-text-check
+kind: text-check
+subject:
+  item: DEF-093
+  target: item:FTR-059
+fields:
+  outcome: confirmed
+  why: "FTR-059 line 148 notes SessionStart 'Size: DEF-093' and lines 158-164, 198 say recover's Hooks section comes from DEF-093 and is filled here; core recover.rs (8cc917f) has the Hooks optional section dropped last, and the scripts now print kanbanr recover, so the design's premises hold."
+  covers:
+    text_changed_at: 2026-11-17T03:20:47+05:30
+    text_hash: 75abe033807d3d5a
+    commits:
+    - 8cc917ff261d6b5407e2d0eca29d7e2d4a63e1dd
+    - 8148797457392d1f1a98c153a0922614b3b265f0
+    - e04d277ce404ce8f322a2471f11adce368cd85ac
+    - 236f8b3ef3338f05cdb0bcac8696624627d53935
+    - d315a0187bb62f6582777edbf05eace1699ad4a0
+    - 9091d64ef2ab70ca4eb331f1c233d18244f64d64
+    - c6e6ca7ada30c8ecfec2559a31f42f251221c893
+    edits: []
+sources:
+- label: kanbanr keeps its guarantees when other tools register the same hooks
+  url: item:FTR-059
+- label: DEF-093 change
+  url: commit:c6e6ca7ada30c8ecfec2559a31f42f251221c893
+by: Claude
+origin: conversation
+at: 2026-11-24T03:51:20.30240227Z
+rev: c6e6ca7ada30c8ecfec2559a31f42f251221c893

@@ -1,0 +1,24 @@
+id: 20261124T035614Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: item:FEAT-170
+fields:
+  outcome: confirmed
+  why: FEAT-170's process diff, status and update are unchanged; FTR-033's profile diff/status/update are a parallel group for packs and do not alter the process commands.
+  covers:
+    text_changed_at: 2026-10-05T17:47:26+05:30
+    text_hash: 6eaa6e21113ba7fc
+    commits:
+    - 9667c8e3ce3811adc1f39609a466a6c2bb374cf9
+    - 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+    edits: []
+sources:
+- label: Projects told when their saved process changes, updated on request
+  url: item:FEAT-170
+- label: FTR-033 change
+  url: commit:7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+by: Claude
+origin: conversation
+at: 2026-11-24T03:56:14.240487763Z
+rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0

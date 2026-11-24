@@ -1,0 +1,28 @@
+id: 20261124T045521Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: item:FTR-043
+fields:
+  outcome: confirmed
+  why: FTR-043 plans the Plan page and its own check-whole-board entries for pages it deletes; FTR-038 added reviewgroups.rs (summary, slice, evidence, POST /review/decide as the person-only Verdict::GroupDecision), three group reads with warm-up, rebuilt ReviewPage.tsx as a shell over pages/review/* components (GroupView, ReviewRow, the Evidence files), removed BatchBar, and made nothing arrive selected; the earlier routes, prepared confirm and reject and the verdict rules are unchanged. FTR-038 removed only the Review entry.
+  covers:
+    text_changed_at: 2026-11-17T09:35:01+05:30
+    text_hash: 0984d05788f8ae7a
+    commits:
+    - 7ec343570ce9b7ec7b394ddc0cae639084eaa969
+    - 993a2a832ce1625947bd5f9f38584eaa3cf6e24f
+    - ec00eb0a90bc0f66f49e7939ba69b657485868e2
+    - bb3a9241ea13dbc9b966b3a169eaca3dbd9fdd65
+    - db171d7102df0e16fb9b8064d138fa42fc8d886f
+    - db7c9ad845b08052c1587d1c24e5067ece018077
+    edits: []
+sources:
+- label: One Plan page joins the Gantt and the Schedule, with Current, Planned and Past tabs and today in focus
+  url: item:FTR-043
+- label: FTR-038 change
+  url: commit:db7c9ad845b08052c1587d1c24e5067ece018077
+by: Claude
+origin: conversation
+at: 2026-11-24T04:55:21.492692253Z
+rev: db7c9ad845b08052c1587d1c24e5067ece018077

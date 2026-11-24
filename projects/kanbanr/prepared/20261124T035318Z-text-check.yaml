@@ -1,0 +1,26 @@
+id: 20261124T035318Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: item:FTR-041
+fields:
+  outcome: confirmed
+  why: FTR-041's 'scope' is the releases tab scope (current|planned|past, releases::slice(scope)), unrelated to ApprovalEvent.scope; its R-6 manual test already is a single 'manual:' judgement; releases.rs gained only a cut test and types.ts only tests_only fields.
+  covers:
+    text_changed_at: 2026-11-17T19:31:29+05:30
+    text_hash: b1a64ede7fd3c9f5
+    commits:
+    - c6933f0a9f434ae445b5d52460610e1e8199f51f
+    - d49555fd305fda8ba5b99d5d7d64997805a339df
+    - b2e8ee885f602201ed23878048d8f793cfa2e3cb
+    edits:
+    - a85739a621bc4414cce4d5002cad0a76c84d265f
+sources:
+- label: The Releases page groups releases into Current, Planned and Released tabs, each release an accordion with a table of its items
+  url: item:FTR-041
+- label: FTR-039 change
+  url: commit:b2e8ee885f602201ed23878048d8f793cfa2e3cb
+by: Claude
+origin: conversation
+at: 2026-11-24T03:53:18.958930927Z
+rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb

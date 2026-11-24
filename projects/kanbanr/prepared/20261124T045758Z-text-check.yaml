@@ -1,0 +1,26 @@
+id: 20261124T045758Z-text-check
+kind: text-check
+subject:
+  item: DEF-104
+  target: item:FTR-041
+fields:
+  outcome: confirmed
+  why: FTR-041 names urls.ts, styles.css and types.ts for the Releases page; DEF-104's changes add delegated types, a card link style and a Needs-you part, none of which alters the Releases tabs, accordions or tables it specifies.
+  covers:
+    text_changed_at: 2026-11-17T19:31:29+05:30
+    text_hash: b1a64ede7fd3c9f5
+    commits:
+    - 68cec39ec016c3f03f8573aff881332105437a37
+    - 7bff2be850c443d3c91abda4cbfc6610095e466c
+    - 421cf4e5ad11086047b33e85524fa976f7c8eb1b
+    edits:
+    - a85739a621bc4414cce4d5002cad0a76c84d265f
+sources:
+- label: The Releases page groups releases into Current, Planned and Released tabs, each release an accordion with a table of its items
+  url: item:FTR-041
+- label: DEF-104 change
+  url: commit:421cf4e5ad11086047b33e85524fa976f7c8eb1b
+by: Claude
+origin: conversation
+at: 2026-11-24T04:57:58.203306193Z
+rev: 421cf4e5ad11086047b33e85524fa976f7c8eb1b

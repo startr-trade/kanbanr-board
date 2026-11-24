@@ -1,0 +1,24 @@
+id: 20261124T050021Z-text-check
+kind: text-check
+subject:
+  item: MNT-009
+  target: item:SPK-001
+fields:
+  outcome: confirmed
+  why: SPK-001 names lib.rs for the position module and the proof of a view at a position; MNT-009 only added a pub mod vocab line to lib.rs, so what SPK-001 says is unaffected.
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    text_hash: 3c7c0bdd8928da76
+    commits:
+    - 7da0e5b31efa2b22898bf31f0d19cff61336a414
+    - 91b1f435170b95f6cf6f63554b48ccd04d332fa6
+    edits: []
+sources:
+- label: "Prove a view at a position: main, a branch and uncommitted"
+  url: item:SPK-001
+- label: MNT-009 change
+  url: commit:91b1f435170b95f6cf6f63554b48ccd04d332fa6
+by: Claude
+origin: conversation
+at: 2026-11-24T05:00:21.698047837Z
+rev: 91b1f435170b95f6cf6f63554b48ccd04d332fa6

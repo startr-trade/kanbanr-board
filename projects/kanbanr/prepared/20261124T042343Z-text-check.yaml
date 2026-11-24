@@ -1,0 +1,29 @@
+id: 20261124T042343Z-text-check
+kind: text-check
+subject:
+  item: FTR-043
+  target: item:FTR-041
+fields:
+  outcome: confirmed
+  why: FTR-041 uses --fs-1 for its stage stepper dates and the whole-board exempt list; FTR-043's changes add .plan-* rules and remove only the Schedule/Gantt exemptions, so its claims hold.
+  covers:
+    text_changed_at: 2026-11-17T19:31:29+05:30
+    text_hash: b1a64ede7fd3c9f5
+    commits:
+    - 47309a33d26e34c13fbbf38f8ac7e3646219aac5
+    - 8d6e6e16eff68f9f48e590e4b98be233ff0531d2
+    - f87b9ed3e8bf86b759d7cb72663faebc6202d8c5
+    - d818e7f9f451e021159a5860459739833fa971ff
+    - bb102e760ee1c64fac8a2b0712e7c296839380f4
+    - b378c047b8d9a94bedde40140e6a872130c91918
+    edits:
+    - a85739a621bc4414cce4d5002cad0a76c84d265f
+sources:
+- label: The Releases page groups releases into Current, Planned and Released tabs, each release an accordion with a table of its items
+  url: item:FTR-041
+- label: FTR-043 change
+  url: commit:b378c047b8d9a94bedde40140e6a872130c91918
+by: Claude
+origin: conversation
+at: 2026-11-24T04:23:43.347374513Z
+rev: b378c047b8d9a94bedde40140e6a872130c91918

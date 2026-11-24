@@ -1,0 +1,27 @@
+id: 20261124T035031Z-text-check
+kind: text-check
+subject:
+  item: DEF-093
+  target: item:FTR-035
+fields:
+  outcome: confirmed
+  why: FTR-035 uses hooks.rs and main.rs only to add a CLI_HOOKS row and decisions commands, ordering it after DEF-093 and FTR-059 (line 262); d315a01 adds only SessionStart script tests to hooks.rs and 8148797 refactors printers in main.rs, leaving CLI_HOOKS (3 rows) as the item describes.
+  covers:
+    text_changed_at: 2026-11-17T19:31:26+05:30
+    text_hash: f8406f5b14b72933
+    commits:
+    - 8148797457392d1f1a98c153a0922614b3b265f0
+    - e04d277ce404ce8f322a2471f11adce368cd85ac
+    - d315a0187bb62f6582777edbf05eace1699ad4a0
+    - 9091d64ef2ab70ca4eb331f1c233d18244f64d64
+    edits:
+    - 75a076d4891c2e8f87dd28f6e373dea46d74cbfc
+sources:
+- label: Decisions taken in the conversation, through a one-time pass
+  url: item:FTR-035
+- label: DEF-093 change
+  url: commit:9091d64ef2ab70ca4eb331f1c233d18244f64d64
+by: Claude
+origin: conversation
+at: 2026-11-24T03:50:31.617062749Z
+rev: 9091d64ef2ab70ca4eb331f1c233d18244f64d64

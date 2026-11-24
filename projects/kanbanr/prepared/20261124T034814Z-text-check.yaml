@@ -1,0 +1,26 @@
+id: 20261124T034814Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: item:DEF-043
+fields:
+  outcome: confirmed
+  why: DEF-043's file list records what it changed (TestRef.at, Transition.origin, TestsGreen skipping later tests, accept-untested on release promote/cut); FTR-039 only added the judgement exemption to TestsGreen and a note line, additive to those, and the item's design is a plan of its own moment.
+  covers:
+    text_changed_at: 2026-11-15T00:53:54+05:30
+    text_hash: 069cb589c1113efe
+    commits:
+    - d49555fd305fda8ba5b99d5d7d64997805a339df
+    - 27406e3e2e6de75638f574d86930bfbc15416401
+    - 1a70b19c5c69524772edd7b8b1b2c41581177ee4
+    - b2e8ee885f602201ed23878048d8f793cfa2e3cb
+    edits: []
+sources:
+- label: Checks that need a push block Promote to main, and the overrides past them are never ratified
+  url: item:DEF-043
+- label: FTR-039 change
+  url: commit:b2e8ee885f602201ed23878048d8f793cfa2e3cb
+by: Claude
+origin: conversation
+at: 2026-11-24T03:48:14.954108012Z
+rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb

@@ -1,0 +1,27 @@
+id: 20261124T050108Z-text-check
+kind: text-check
+subject:
+  item: DEF-105
+  target: doc:design/data-flow.md
+fields:
+  outcome: confirmed
+  why: "The doc's repository-docs rule (branch diff by changed_since_fork, or docsbuilt::refs_touched: one git log --all --no-merges over Refs commits since build_started_at) matches e299ee9 in docsbuilt.rs; its --since mention is kanbanr drift's own."
+  covers:
+    text_changed_at: 2026-11-17T19:22:48+05:30
+    text_hash: c86419373a4c4de4
+    commits:
+    - e299ee9fa5f28fa6c956209d2363db6fad17e18d
+    - e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b
+    edits:
+    - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+    - 5fdae2825327dd6ee27c092fb944919b4c52060e
+    - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+sources:
+- label: Data flow
+  url: doc:design/data-flow.md
+- label: DEF-105 change
+  url: commit:e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b
+by: Claude
+origin: conversation
+at: 2026-11-24T05:01:08.766230898Z
+rev: e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b

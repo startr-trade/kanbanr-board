@@ -1,0 +1,29 @@
+id: 20261124T040137Z-text-check
+kind: text-check
+subject:
+  item: DEF-106
+  target: item:DEF-105
+fields:
+  outcome: confirmed
+  why: DEF-105 (line 110, 134) says only docsbuilt.rs changes because DEF-106 writes coderepo.rs, docdrift.rs and git.rs in the same release; DEF-106's flags (--all, --grep, --no-merges, --no-ff, --format) live in its own coderepo fingerprint, shared log and path-history code and do not alter the git log forms DEF-105 specifies in docsbuilt.rs.
+  covers:
+    text_changed_at: 2026-11-17T19:31:23+05:30
+    text_hash: 452aea946dbce1a0
+    commits:
+    - 86c3055eaa50e4dec9f55b6efb83e40cba86e02b
+    - b860b26c554cb72409685f39ea7f4031d55a84bf
+    - 299a91bc4dca02f103b8495bceb5f09538d6591d
+    - 2ec2a55bb69c89886a4a52bf989ff05e2b3a9842
+    - e257f552c19634a69a6fe7090e67cf504608905e
+    - c162a2ca8fe8d2836a4043959d4114d64ab7cff0
+    edits:
+    - 0f9241259f3f96c99b02892eef98081e9357f6e0
+sources:
+- label: check reports an item's repository docs as unchanged once its branch is merged into the sprint
+  url: item:DEF-105
+- label: DEF-106 change
+  url: commit:c162a2ca8fe8d2836a4043959d4114d64ab7cff0
+by: Claude
+origin: conversation
+at: 2026-11-24T04:01:37.186019363Z
+rev: c162a2ca8fe8d2836a4043959d4114d64ab7cff0

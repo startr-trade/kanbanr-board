@@ -1,0 +1,30 @@
+id: 20261124T045705Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: item:FTR-003
+fields:
+  outcome: confirmed
+  why: FTR-003 line 307 is a dated 'As built (15 Nov)' note that project_facts passes '' until FTR-005 lands and wires facts::load(...).content_rev(); that was accurate at the time, and 39d6c09 did the one-line wiring it describes (lines 228, 311).
+  covers:
+    text_changed_at: 2026-11-17T19:27:59+05:30
+    text_hash: 5db25918d82417b5
+    commits:
+    - 39d6c09e658be665fe7a5f136781a6fbacd83a39
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - e1f9964d60c54e74d5a280e44cfc787fefdd1fb5
+    - 6e998caa3b9195d413ca6aa3b1ffa109d2378ad7
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    - 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+    - c2fb57ed217124f9517c55733beedc6c08d9108e
+    edits:
+    - 21f5ec683932fe928f60ee4ced05acd21b51bd10
+sources:
+- label: A shared position, and a view ID
+  url: item:FTR-003
+- label: FTR-005 change
+  url: commit:c2fb57ed217124f9517c55733beedc6c08d9108e
+by: Claude
+origin: conversation
+at: 2026-11-24T04:57:05.270553439Z
+rev: c2fb57ed217124f9517c55733beedc6c08d9108e

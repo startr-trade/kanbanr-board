@@ -1,0 +1,26 @@
+id: 20261124T044913Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: item:DEF-111
+fields:
+  outcome: confirmed
+  why: DEF-111 plans a tests-only pill, selectTestsOnly in reviewGroups.ts and a Select tests only button in GroupView.tsx beside Select all; FTR-038 added reviewgroups.rs (summary, slice, evidence, POST /review/decide as the person-only Verdict::GroupDecision), three group reads with warm-up, rebuilt ReviewPage.tsx as a shell over pages/review/* components (GroupView, ReviewRow, the Evidence files), removed BatchBar, and made nothing arrive selected; the earlier routes, prepared confirm and reject and the verdict rules are unchanged. Select all and selectBatch replace the selection as DEF-111's selection rule expects.
+  covers:
+    text_changed_at: 2026-11-17T19:55:26+05:30
+    text_hash: 2ac23d866bc486c0
+    commits:
+    - ec8dc397f075605d7e15ce9a2fa294c61e7b488a
+    - 901f67559c02c4a27359f40a5bed2c1b35b46723
+    - db7c9ad845b08052c1587d1c24e5067ece018077
+    - a31f84144a77203bd343f2da39a5f114f27a4440
+    edits: []
+sources:
+- label: The Review page draws no tests-only pill, though FTR-039 and MNT-011 rely on it
+  url: item:DEF-111
+- label: FTR-038 change
+  url: commit:a31f84144a77203bd343f2da39a5f114f27a4440
+by: Claude
+origin: conversation
+at: 2026-11-24T04:49:13.058759705Z
+rev: a31f84144a77203bd343f2da39a5f114f27a4440

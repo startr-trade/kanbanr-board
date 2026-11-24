@@ -1,0 +1,24 @@
+id: 20261124T044438Z-text-check
+kind: text-check
+subject:
+  item: DEF-096
+  target: item:FTR-003
+fields:
+  outcome: confirmed
+  why: FTR-003's main.rs mention is the Position/View commands and exit 6; DEF-096 edited the git tidy output in main.rs only.
+  covers:
+    text_changed_at: 2026-11-17T19:27:59+05:30
+    text_hash: 5db25918d82417b5
+    commits:
+    - a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+    edits:
+    - 21f5ec683932fe928f60ee4ced05acd21b51bd10
+sources:
+- label: A shared position, and a view ID
+  url: item:FTR-003
+- label: DEF-096 change
+  url: commit:a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+by: Claude
+origin: conversation
+at: 2026-11-24T04:44:38.399045351Z
+rev: a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8

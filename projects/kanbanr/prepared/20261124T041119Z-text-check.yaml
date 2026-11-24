@@ -1,0 +1,28 @@
+id: 20261124T041119Z-text-check
+kind: text-check
+subject:
+  item: MNT-007
+  target: doc:notes/design-review-2026-11-15-b.md
+fields:
+  outcome: confirmed
+  why: A dated review or build-plan note records its own moment (15-17 Nov 2026); it names scripts/ci_local.py as a file MNT-007 would edit, and a2dbd4e did add the build lock and memory cap there, as then planned.
+  covers:
+    text_changed_at: 2026-11-15T20:29:26+05:30
+    text_hash: 800c0114669388bd
+    commits:
+    - a2dbd4e0b3039b5b1e5ca6f66df52b59caff5ba5
+    - 1187585fa3377a2778b6ca821a2bd4273eb20d88
+    - b8575db7a77e10414610ac1c94597370b659a1e3
+    - e40d209ebebad6b8a53edcaaea2550e92f706564
+    - 64a318882cfd4bd380c09858048be9f74dc28dee
+    - 5c4d7dd20b7ccd98329be4ef47aca6ab8f8b2c19
+    edits: []
+sources:
+- label: Design review — the eight small v0.7.0 / SP-003 items (15 Nov 2026)
+  url: doc:notes/design-review-2026-11-15-b.md
+- label: MNT-007 change
+  url: commit:5c4d7dd20b7ccd98329be4ef47aca6ab8f8b2c19
+by: Claude
+origin: conversation
+at: 2026-11-24T04:11:19.946935732Z
+rev: 5c4d7dd20b7ccd98329be4ef47aca6ab8f8b2c19

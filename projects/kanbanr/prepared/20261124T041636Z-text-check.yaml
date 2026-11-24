@@ -1,0 +1,29 @@
+id: 20261124T041636Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:FTR-038
+fields:
+  outcome: confirmed
+  why: FTR-038 plans the Review page and the check-whole-board exempt entry for ReviewPage only, and the prepared record checks; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. Only ReleasesPage's own exempt entry was removed and check-prepared reads the moved files.
+  covers:
+    text_changed_at: 2026-11-17T19:27:21+05:30
+    text_hash: 2c12549f82d10c9f
+    commits:
+    - 1b6c3002136275eaf26081175e6ef0f8b53ef64d
+    - c9d0cd984d02dfd5838342d09fd656758d991966
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - 1db01f2f93ff1c9f9c8206b1c9683c0d1fab1870
+    - fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+    edits:
+    - 6c1b159dff898aff408d62c1b96e847389969b31
+sources:
+- label: The Review page groups waiting decisions by the decision, and the person selects within one group
+  url: item:FTR-038
+- label: FTR-041 change
+  url: commit:fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+by: Claude
+origin: conversation
+at: 2026-11-24T04:16:36.173011007Z
+rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5

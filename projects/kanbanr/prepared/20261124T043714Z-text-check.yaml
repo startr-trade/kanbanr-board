@@ -1,0 +1,23 @@
+id: 20261124T043714Z-text-check
+kind: text-check
+subject:
+  item: DEF-076
+  target: item:DEF-090
+fields:
+  outcome: confirmed
+  why: DEF-090 is about the rejected prepared manual result showing an outcome; DEF-076 adds a 'Not due yet' section and hides Passed/Failed for not-due checks without changing the reject form's outcome display.
+  covers:
+    text_changed_at: 2026-11-17T04:00:43+05:30
+    text_hash: a16b70bea38c4e9f
+    commits:
+    - 11ab9344ec08e193d083792181526ec87083b32d
+    edits: []
+sources:
+- label: Rejecting a prepared manual result on the Review page shows no outcome, so the form stays and invites a second click
+  url: item:DEF-090
+- label: DEF-076 change
+  url: commit:11ab9344ec08e193d083792181526ec87083b32d
+by: Claude
+origin: conversation
+at: 2026-11-24T04:37:14.136126517Z
+rev: 11ab9344ec08e193d083792181526ec87083b32d

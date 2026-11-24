@@ -1,0 +1,27 @@
+id: 20261124T035357Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: item:FTR-056
+fields:
+  outcome: confirmed
+  why: FTR-056's design (aliases on FeatureItem, recode group, prepare recode, a doctor check) names the shared files for its own additions; FTR-039 only added a judgement doctor warning, tests_only fields and a note line there, which do not contradict those lists.
+  covers:
+    text_changed_at: 2026-11-17T19:31:25+05:30
+    text_hash: 960b43dc7819a9c9
+    commits:
+    - d49555fd305fda8ba5b99d5d7d64997805a339df
+    - 27406e3e2e6de75638f574d86930bfbc15416401
+    - 1a70b19c5c69524772edd7b8b1b2c41581177ee4
+    - b2e8ee885f602201ed23878048d8f793cfa2e3cb
+    edits:
+    - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+sources:
+- label: Rename an item's code and keep the old code as an alias
+  url: item:FTR-056
+- label: FTR-039 change
+  url: commit:b2e8ee885f602201ed23878048d8f793cfa2e3cb
+by: Claude
+origin: conversation
+at: 2026-11-24T03:53:57.072431173Z
+rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb

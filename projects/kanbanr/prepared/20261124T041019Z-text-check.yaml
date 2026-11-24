@@ -1,0 +1,25 @@
+id: 20261124T041019Z-text-check
+kind: text-check
+subject:
+  item: FTR-057
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: MNT-002's mentions are the docs-layout test and step in ci.yml and ci_local.py plus package.json check:docs globs; FTR-057 added a web check step and plan line without touching docs paths.
+  covers:
+    text_changed_at: 2026-11-17T00:45:38+05:30
+    text_hash: cd6bb3bc758bfa15
+    commits:
+    - 287e0a2187a2e7224003e521cba97225cda6ef37
+    - d232d66ee17ccaafa39c168b0536ededcac1d63e
+    - 72f05539759bc62c984a651357d8b81cb7466a00
+    edits: []
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: FTR-057 change
+  url: commit:72f05539759bc62c984a651357d8b81cb7466a00
+by: Claude
+origin: conversation
+at: 2026-11-24T04:10:19.444452194Z
+rev: 72f05539759bc62c984a651357d8b81cb7466a00

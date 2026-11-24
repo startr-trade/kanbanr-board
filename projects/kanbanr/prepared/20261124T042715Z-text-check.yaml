@@ -1,0 +1,24 @@
+id: 20261124T042715Z-text-check
+kind: text-check
+subject:
+  item: FTR-047
+  target: item:FTR-005
+fields:
+  outcome: confirmed
+  why: FTR-005 adds its Catalog NavEntry to nav.ts (line 158) 'after FTR-047 lands'; ae594c6 created nav.ts as data with Records area, as FTR-005 expects, and its ci.yml/package.json mentions are lists it appends to.
+  covers:
+    text_changed_at: 2026-11-17T19:27:59+05:30
+    text_hash: ee1ae3a03b42c97a
+    commits:
+    - ae594c6c691309e712aadcb71828916381cf17b3
+    edits:
+    - 3ec351071a5a1e799fcb39de5b4f0ffe8141c6e4
+sources:
+- label: A content catalog and the project's facts
+  url: item:FTR-005
+- label: FTR-047 change
+  url: commit:ae594c6c691309e712aadcb71828916381cf17b3
+by: Claude
+origin: conversation
+at: 2026-11-24T04:27:15.635199425Z
+rev: ae594c6c691309e712aadcb71828916381cf17b3

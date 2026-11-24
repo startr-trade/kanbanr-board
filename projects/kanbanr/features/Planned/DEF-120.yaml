@@ -1,0 +1,38 @@
+code: DEF-120
+title: review --ui serves a checkout's stale web/dist instead of the monitor built into the binary
+status: Planned
+milestone: MS-004
+kind: defect
+priority: high
+start: null
+due: null
+estimate_days: null
+assignee: null
+team: null
+labels:
+- monitor
+- install
+depends_on: []
+todo_lists: []
+definition:
+  statement: review --ui serves the monitor built into the binary, for the person reviewing, so that what they review is the installed version's page
+  goals:
+  - G-6
+  - G-5
+  zachman:
+    what: The UI folder chosen by review --ui
+    how: Drop the current-directory and share/ fallbacks; keep $KANBANR_UI_DIR as the explicit override
+    where: kanbanr-cli main.rs ui_dir_for_review
+    when: Every review --ui
+    who: The person reviewing
+    why: A stale checkout build was served on 25 Nov 2026
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN kanbanr review --ui starts the monitor and $KANBANR_UI_DIR is unset, THE SYSTEM SHALL serve the monitor built into the binary, whatever web/dist the current folder holds.
+    tests:
+    - name: tests::review_ui_serves_the_embedded_monitor_not_a_checkouts_web_dist
+      kind: unit
+      state: planned
+created_at: 2026-11-24T19:53:13.10293394Z
+updated_at: 2026-11-24T19:53:13.10296927Z

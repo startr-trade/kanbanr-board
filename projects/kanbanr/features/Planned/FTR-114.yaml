@@ -26,7 +26,7 @@ definition:
     how: The local server runs the state machine; clients send events against a revision; the agent loops on session wait and answers with the commands each event allows
     where: kanbanr-core (flow engine, session store), kanbanr-server (session API, live events), kanbanr-cli (session wait/draft/reply/say/resume), the monitor (survey pages), the skill
     when: From kanbanr init, and later for manual checks, design questions and the cut
-    who: The person in the browser or chat; the agent as a client; walkthrough scripts
+    who: The person, only in the session's pages during setup and in the chat after it; the agent as a client of the session; walkthrough scripts
     why: Chat-driven flows lose their state and vary with every interruption
   requirements:
   - id: R-1
@@ -71,5 +71,33 @@ definition:
     - name: flowsession::tests::server_and_conversation_runs_give_the_same_log
       kind: unit
       state: planned
+  - id: R-7
+    kind: functional
+    text: WHEN an agent starts setup with kanbanr init --agent, THE SYSTEM SHALL connect that agent to the session and record the request that led to setup before offering the first step.
+    tests:
+    - name: flowsession::tests::init_from_an_agent_connects_it_and_keeps_the_request_before_the_first_step
+      kind: unit
+      state: planned
+  - id: R-8
+    kind: functional
+    text: WHEN an agent session starts in a folder with an open setup session and no agent connected, THE SYSTEM SHALL have the agent join it with nothing typed in the chat.
+    tests:
+    - name: hooks::tests::an_agent_starting_beside_an_open_setup_session_joins_it
+      kind: unit
+      state: planned
+  - id: R-9
+    kind: functional
+    text: WHILE a setup session is open in the browser, THE SYSTEM SHALL tell the agent to answer any chat message only with the session's address and its current step.
+    tests:
+    - name: hooks::tests::a_chat_message_during_setup_is_answered_with_the_session_address
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: functional
+    text: WHEN the person applies the setup, THE SYSTEM SHALL end the agent's wait with a completion event carrying what was set up, the confirmed agreements and the request that started setup.
+    tests:
+    - name: flowsession::tests::apply_hands_the_agent_a_summary_and_the_starting_request
+      kind: unit
+      state: planned
 created_at: 2026-11-24T19:42:47.622148822Z
-updated_at: 2026-11-24T19:42:47.622193709Z
+updated_at: 2026-11-24T19:44:06.708679377Z

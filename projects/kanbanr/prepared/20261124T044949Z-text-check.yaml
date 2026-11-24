@@ -1,0 +1,28 @@
+id: 20261124T044949Z-text-check
+kind: text-check
+subject:
+  item: DEF-077
+  target: item:FTR-033
+fields:
+  outcome: confirmed
+  why: FTR-033's main.rs and lib.rs mentions are its profile and baseline file lists; DEF-077's changes there (an '(implied)' stages label, a branch-integration test) do not touch them.
+  covers:
+    text_changed_at: 2026-11-17T19:31:27+05:30
+    text_hash: cab67cf13b3babc9
+    commits:
+    - b97bdccd6b74341fbd92b03bed2f3bd9654fa0fc
+    - f950b67c75db7c2fdac4668115686eda60360df8
+    - 09891d4ed3fc1374831a2e4100031e186fa74fac
+    - 57ee30d8cbfdc18a076f17d71243f06e07c8af39
+    - 1bef95424ee7346b7df1515a3e283c89026660a8
+    edits:
+    - b2dc55933c6343d283227afe50a404cf79d7afd1
+sources:
+- label: A project's engineering baseline, built from a practice profile asked at setup or when first needed
+  url: item:FTR-033
+- label: DEF-077 change
+  url: commit:1bef95424ee7346b7df1515a3e283c89026660a8
+by: Claude
+origin: conversation
+at: 2026-11-24T04:49:49.965481768Z
+rev: 1bef95424ee7346b7df1515a3e283c89026660a8

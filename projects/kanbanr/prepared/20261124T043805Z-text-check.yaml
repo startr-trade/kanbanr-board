@@ -1,0 +1,23 @@
+id: 20261124T043805Z-text-check
+kind: text-check
+subject:
+  item: DEF-082
+  target: item:DEF-075
+fields:
+  outcome: confirmed
+  why: "DEF-075 names FeaturePage.tsx only for the plain 'Changes no docs: <why>' line under Affects docs; DEF-082's 216a5ab changed that page's heading structure (the spec sits under its h1, one line), not that line."
+  covers:
+    text_changed_at: 2026-11-17T01:04:03+05:30
+    text_hash: 7daa496bd66455f1
+    commits:
+    - 216a5abf76ad40b13ccf009c9917875eefd84807
+    edits: []
+sources:
+- label: The 'declares no docs it affects' warning names no way to confirm a doc-free item, and fires only after the move
+  url: item:DEF-075
+- label: DEF-082 change
+  url: commit:216a5abf76ad40b13ccf009c9917875eefd84807
+by: Claude
+origin: conversation
+at: 2026-11-24T04:38:05.153909226Z
+rev: 216a5abf76ad40b13ccf009c9917875eefd84807

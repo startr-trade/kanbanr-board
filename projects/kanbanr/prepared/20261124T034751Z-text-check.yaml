@@ -1,0 +1,24 @@
+id: 20261124T034751Z-text-check
+kind: text-check
+subject:
+  item: DEF-090
+  target: item:FTR-049
+fields:
+  outcome: confirmed
+  why: FTR-049 names package.json, ci.yml and ci_local.py only to add its own check:planning script. DEF-090 added inFlight.ts, an Outcome and outcomeLine in manualTests.ts, an OutcomeChip and failure helper in ReviewPage.tsx, a one-request-per-press guard in PreparedPanel.tsx, a check:review-outcome script with its package.json and ci.yml and ci_local.py lines; no route, signature or read was removed. It appended separate lines to the same files, so FTR-049's statements about its own additions hold.
+  covers:
+    text_changed_at: 2026-11-17T19:31:16+05:30
+    text_hash: 3b97f239a9e0eb16
+    commits:
+    - 1a6c9376abc78717d88aaa4f5f105bc22f81d9c4
+    edits:
+    - 0b653f6aa2bb73d7910d7eb18db1b519971904de
+sources:
+- label: The person's planning decisions from the monitor pages, carried out by Claude
+  url: item:FTR-049
+- label: DEF-090 change
+  url: commit:1a6c9376abc78717d88aaa4f5f105bc22f81d9c4
+by: Claude
+origin: conversation
+at: 2026-11-24T03:47:51.16845663Z
+rev: 1a6c9376abc78717d88aaa4f5f105bc22f81d9c4

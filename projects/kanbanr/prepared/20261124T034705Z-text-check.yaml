@@ -1,0 +1,27 @@
+id: 20261124T034705Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: Dated plan (2026-11-17) naming the files FTR-039 touched (doctor.rs, judgement.rs, manual.rs, readiness.rs, releases.rs, store.rs, types.ts); it records the plan at its moment and FTR-039's commits are those the plan scheduled.
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    text_hash: d44c43513720e0cc
+    commits:
+    - c6933f0a9f434ae445b5d52460610e1e8199f51f
+    - d49555fd305fda8ba5b99d5d7d64997805a339df
+    - 27406e3e2e6de75638f574d86930bfbc15416401
+    - 1a70b19c5c69524772edd7b8b1b2c41581177ee4
+    - b2e8ee885f602201ed23878048d8f793cfa2e3cb
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: FTR-039 change
+  url: commit:b2e8ee885f602201ed23878048d8f793cfa2e3cb
+by: Claude
+origin: conversation
+at: 2026-11-24T03:47:05.474762923Z
+rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb

@@ -1,0 +1,25 @@
+id: 20261124T044030Z-text-check
+kind: text-check
+subject:
+  item: FTR-038
+  target: doc:design/components/monitor.md
+fields:
+  outcome: confirmed
+  why: The doc's Review sections (DEF-106 reads, review groups) and token lines (--fs-1 13 px, --sp-1, --text-muted, --border defined in tokens.css) do not describe Review row selection; FTR-038's CSS edits in styles.css and ui.css only use those tokens, so every sentence the doc makes about them holds.
+  covers:
+    text_changed_at: 2026-11-17T18:53:16+05:30
+    text_hash: 4fdb193b0ddd6933
+    commits:
+    - 901f67559c02c4a27359f40a5bed2c1b35b46723
+    - db7c9ad845b08052c1587d1c24e5067ece018077
+    - a31f84144a77203bd343f2da39a5f114f27a4440
+    edits: []
+sources:
+- label: The monitor
+  url: doc:design/components/monitor.md
+- label: FTR-038 change
+  url: commit:a31f84144a77203bd343f2da39a5f114f27a4440
+by: Claude
+origin: conversation
+at: 2026-11-24T04:40:30.238210238Z
+rev: a31f84144a77203bd343f2da39a5f114f27a4440

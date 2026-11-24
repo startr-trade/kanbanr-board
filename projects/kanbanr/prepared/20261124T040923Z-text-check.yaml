@@ -1,0 +1,24 @@
+id: 20261124T040923Z-text-check
+kind: text-check
+subject:
+  item: FTR-040
+  target: item:FTR-059
+fields:
+  outcome: confirmed
+  why: FTR-059 names KANBANR_DATA_DIR only in a hook test's environment (stale board via KANBANR_DATA_DIR); FTR-040 changed how serve treats it with --board, not how the CLI or the hooks resolve the board.
+  covers:
+    text_changed_at: 2026-11-17T03:20:47+05:30
+    text_hash: 75abe033807d3d5a
+    commits:
+    - a29464062b9c8929675951611c8c592c8623ea7c
+    - e1888672c83c7c967affcfc990065a5108ceebb0
+    edits: []
+sources:
+- label: kanbanr keeps its guarantees when other tools register the same hooks
+  url: item:FTR-059
+- label: FTR-040 change
+  url: commit:e1888672c83c7c967affcfc990065a5108ceebb0
+by: Claude
+origin: conversation
+at: 2026-11-24T04:09:23.017300089Z
+rev: e1888672c83c7c967affcfc990065a5108ceebb0

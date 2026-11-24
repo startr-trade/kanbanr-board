@@ -68,9 +68,9 @@ definition:
       state: planned
   - id: R-6
     kind: functional
-    text: WHEN kanbanr init runs with no answers file, THE SYSTEM SHALL start the setup survey, open it in the browser, and print its address.
+    text: WHEN kanbanr init runs with no answers file and without --conversation, THE SYSTEM SHALL say what will happen, print the survey's address, and open it in the browser when the person presses Enter.
     tests:
-    - name: cli_init_without_answers_starts_the_survey_and_prints_its_address
+    - name: cli_init_without_answers_prints_the_survey_address_and_waits_for_enter
       kind: e2e
       state: planned
   - id: R-7
@@ -87,5 +87,26 @@ definition:
     - name: setupquestions::tests::the_agent_may_write_only_agent_drafted_fields
       kind: unit
       state: planned
+  - id: R-9
+    kind: functional
+    text: WHEN the agent replies to a message from the survey, THE SYSTEM SHALL apply only the declared effects (show the reply, fill an agent-drafted field, open a follow-up question the set declares, add an agreement to confirm), SHALL refuse any other, and SHALL keep the message, reply and effect in the answers file's log.
+    tests:
+    - name: setupquestions::tests::a_reply_changes_the_survey_only_through_declared_effects
+      kind: unit
+      state: planned
+  - id: R-10
+    kind: functional
+    text: WHEN the person reaches Apply, THE SYSTEM SHALL list every agreement with its source and SHALL apply none the person has not confirmed.
+    tests:
+    - name: setupquestions::tests::apply_lists_each_agreement_with_its_source_and_skips_unconfirmed_ones
+      kind: unit
+      state: planned
+  - id: R-11
+    kind: functional
+    text: WHEN kanbanr init --conversation runs, THE SYSTEM SHALL offer the same questions in the same order as the survey, and SHALL write the same answers file for the same answers.
+    tests:
+    - name: setupquestions::tests::conversation_mode_asks_the_survey_questions_in_the_same_order
+      kind: unit
+      state: planned
 created_at: 2026-11-24T19:33:37.685479097Z
-updated_at: 2026-11-24T19:34:26.263271439Z
+updated_at: 2026-11-24T19:40:27.137287643Z

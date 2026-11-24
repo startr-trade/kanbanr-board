@@ -1,0 +1,23 @@
+id: 20261124T034936Z-text-check
+kind: text-check
+subject:
+  item: DEF-034
+  target: item:DEF-090
+fields:
+  outcome: confirmed
+  why: "Compared the spec's mentions of the files DEF-034 touched (releases.rs, dispatch.rs, main.rs, ReleasesPage.tsx, types.ts, ci files, --reason) with the commits: they only add release undo, newest-first release order and ask-first labels that name the release, so the spec's own claims (its design at its date, or the pointers to DEF-034's order, AskFirst and undo_stage) still hold."
+  covers:
+    text_changed_at: 2026-11-17T04:00:43+05:30
+    text_hash: a16b70bea38c4e9f
+    commits:
+    - 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+    edits: []
+sources:
+- label: Rejecting a prepared manual result on the Review page shows no outcome, so the form stays and invites a second click
+  url: item:DEF-090
+- label: DEF-034 change
+  url: commit:9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8
+by: Claude
+origin: conversation
+at: 2026-11-24T03:49:36.7618607Z
+rev: 9faea20fde4793ea1c32dfcb0cd2ac9a8f7c44a8

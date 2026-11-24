@@ -1,0 +1,28 @@
+id: 20261124T041442Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:DEF-095
+fields:
+  outcome: confirmed
+  why: DEF-095 plans the Prepared, not required panel and --commit/--passed gate results; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. 1b6c300 moved that panel into ReleaseBody.tsx unchanged and check-releases-prepared now reads that file.
+  covers:
+    text_changed_at: 2026-11-17T04:58:33+05:30
+    text_hash: 9c08f71c362af5c4
+    commits:
+    - 1b6c3002136275eaf26081175e6ef0f8b53ef64d
+    - 251e4dfb6b07103edf853f746da029cc8a1656b7
+    - c9d0cd984d02dfd5838342d09fd656758d991966
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - b762d726490649d160858d795ddb4debdccfb174
+    edits: []
+sources:
+- label: A prepared gate result is shown nowhere when no release stage asks for that gate
+  url: item:DEF-095
+- label: FTR-041 change
+  url: commit:b762d726490649d160858d795ddb4debdccfb174
+by: Claude
+origin: conversation
+at: 2026-11-24T04:14:42.574982435Z
+rev: b762d726490649d160858d795ddb4debdccfb174

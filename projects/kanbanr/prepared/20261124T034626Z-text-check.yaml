@@ -1,0 +1,23 @@
+id: 20261124T034626Z-text-check
+kind: text-check
+subject:
+  item: DEF-112
+  target: item:DEF-113
+fields:
+  outcome: confirmed
+  why: DEF-113 names ReviewRow.tsx and check-review-groups.mjs only in line 280 (T5 does not touch DEF-112's ReviewRow.tsx or the check); DEF-112's commit 6e1a8c3 adds rowWhat to those two files and changes nothing about DEF-113's scope, so the file-ownership statement holds.
+  covers:
+    text_changed_at: 2026-11-17T22:46:57+05:30
+    text_hash: b1213985dc8a6407
+    commits:
+    - 6e1a8c3d710c5c71abefe3ca8de1308c8977bb6e
+    edits: []
+sources:
+- label: The Manual checks group does not say what it is for, and mixes the release being cut with checks left on shipped, later and unplanned items
+  url: item:DEF-113
+- label: DEF-112 change
+  url: commit:6e1a8c3d710c5c71abefe3ca8de1308c8977bb6e
+by: Claude
+origin: conversation
+at: 2026-11-24T03:46:26.513407343Z
+rev: 6e1a8c3d710c5c71abefe3ca8de1308c8977bb6e

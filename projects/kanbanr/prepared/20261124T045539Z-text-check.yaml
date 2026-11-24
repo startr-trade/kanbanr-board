@@ -1,0 +1,25 @@
+id: 20261124T045539Z-text-check
+kind: text-check
+subject:
+  item: MNT-010
+  target: item:FTR-062
+fields:
+  outcome: confirmed
+  why: FTR-062 describes scripts/test.sh [--ignored] [cargo args] (nextest when installed, then doctests) and api/.config/nextest.toml as MNT-010's; a11cff5 and f97628b built exactly that, and its Makefile/ci_local.py references are consistent.
+  covers:
+    text_changed_at: 2026-11-17T04:51:21+05:30
+    text_hash: b7eb6115c876d41a
+    commits:
+    - a11cff59511bc9acf7139b34ca8f8ed2ae1ed740
+    - f97628bd4bb2bc11a92542213fc26f89da820406
+    - 83453b5c6dba12c7634c3c84e617a823b9794c7c
+    edits: []
+sources:
+- label: "Co-ordinate builds across agents: shared caches, build slots and only the tests a change needs"
+  url: item:FTR-062
+- label: MNT-010 change
+  url: commit:83453b5c6dba12c7634c3c84e617a823b9794c7c
+by: Claude
+origin: conversation
+at: 2026-11-24T04:55:39.65853108Z
+rev: 83453b5c6dba12c7634c3c84e617a823b9794c7c

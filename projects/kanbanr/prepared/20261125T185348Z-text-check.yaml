@@ -1,0 +1,28 @@
+id: 20261125T185348Z-text-check
+kind: text-check
+subject:
+  item: DEF-082
+  target: item:FTR-004
+fields:
+  outcome: confirmed
+  why: "FTR-004 says Markdown.tsx takes a prop at?: string with the relative docs/ rewrite, DocPage has a board banner, and DocsPage/RepoDocPage host the PositionPicker; DEF-082 added a separate heading-offset prop and separator aria-hidden in those files and kept the at prop and picker placement, so the plan's statements hold (it even lists DEF-082 as a predecessor for DocPage/DocsPage/Markdown.tsx)."
+  covers:
+    text_changed_at: 2026-11-17T01:47:39+05:30
+    text_hash: 514acae4cc6c3dcb
+    commits:
+    - 97bb0cfa048ff37329821a0e6d640f66b3e4eece
+    - 919b726536d9bd693f5ab8e623bc8c8d08214321
+    - 8b7861c4811daa1b33ad0bc370caae2020a0c6da
+    - 216a5abf76ad40b13ccf009c9917875eefd84807
+    - d0c1e47147c6e077523ba3f229d85c32b01f2677
+    - af63dd1d9be74dcc9864e389372057099779530b
+    edits: []
+sources:
+- label: Read docs at the position you pick
+  url: item:FTR-004
+- label: DEF-082 change
+  url: commit:af63dd1d9be74dcc9864e389372057099779530b
+by: Claude
+origin: conversation
+at: 2026-11-25T18:53:48.322704878Z
+rev: af63dd1d9be74dcc9864e389372057099779530b

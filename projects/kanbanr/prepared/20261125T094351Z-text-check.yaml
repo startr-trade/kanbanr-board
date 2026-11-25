@@ -1,0 +1,27 @@
+id: 20261125T094351Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:FTR-040
+fields:
+  outcome: confirmed
+  why: FTR-040 describes the read-only multi-board server (store per request, /api/boards, ProjectSummary.board, Serve.board, chips on FeaturePage); FTR-006's changes to routes.rs (one read route listed), store.rs (a warn-never-block message at gate check) and FeaturePage (a Views changed row) do not alter any of that.
+  covers:
+    text_changed_at: 2026-11-25T14:40:26+05:30
+    text_hash: 93c19eefb881a9be
+    commits:
+    - af095d62cfc2c3657c10c119798d8c0b4762d357
+    - c250d7210b113e2025063805114a8c5c99eeee8f
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits:
+    - eb744323705694e5bcab32b09cdc691d6af2e492
+sources:
+- label: One read-only server shows several boards' projects
+  url: item:FTR-040
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-25T09:43:51.441989029Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

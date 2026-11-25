@@ -161,6 +161,9 @@ definition:
     - name: "walkthrough: drift on a copy of this board is served within 50 ms with its age"
       kind: walkthrough
       state: planned
+    - name: routes::tests::drift_latest_loads_no_board
+      kind: unit
+      state: planned
   - id: R-10
     kind: functional
     text: THE SYSTEM SHALL keep background drift results in memory only, writing no cache file inside or outside the board, so that a restarted daemon answers computing until its first run finishes
@@ -590,4 +593,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.663147461Z
-updated_at: 2026-11-25T09:51:05.732888506Z
+updated_at: 2026-11-25T09:51:14.984132922Z

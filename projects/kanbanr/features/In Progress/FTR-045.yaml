@@ -37,6 +37,9 @@ todo_lists:
     text: "T5: tools/bench/monitor-reads.sh: add drift/latest?flags=false, after waiting for \"state\":\"fresh\" up to 120 s (R-9)."
     state: Completed
     changed_at: 2026-11-17T00:27:05.312179931Z
+  - key: T6
+    text: "T6 The latest drift read loads no board (found by the R-9 bench on this board, 25 Nov 2026: every drift/latest read took 135-170 ms because routes::drift_latest calls store.load_meta(&p), reading all ~500 item files, only to check that the project exists) — api/crates/kanbanr-server/src/routes.rs drift_latest: replace the load_meta call with a check that needs no item read (Store::project_exists, answering 404 ProjectNotFound as core_err does today; keep the response otherwise byte-identical). Test routes or memo unit test drift_latest_loads_no_board (R-9): a scratch state with one project, read /projects/<p>/drift/latest through the router, assert store.loads() is unchanged and an unknown project still answers 404; red first against the current code. Rerun kanbanr-server --lib, monitor_reads::drift_latest_answers_from_the_last_run_without_computing, fmt, clippy -p kanbanr-server. [opus] 1 agent-hour."
+    state: NotStarted
   created_at: 2026-11-16T18:30:37.242673359Z
 definition:
   statement: Docs drift computed by the monitor in the background after each board or code change and served at once with the revisions and time it was computed at, for the person reading the Overview and the pages built on it, so that a page can show what drifted without waiting 48.7 s
@@ -587,4 +590,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.663147461Z
-updated_at: 2026-11-24T20:01:20.747992229Z
+updated_at: 2026-11-25T09:51:05.732888506Z

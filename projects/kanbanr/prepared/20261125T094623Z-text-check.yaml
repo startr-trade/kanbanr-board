@@ -1,0 +1,24 @@
+id: 20261125T094623Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: doc:notes/monitor-ui-audit-2026-11-16.md
+fields:
+  outcome: confirmed
+  why: A dated audit of the Releases page on 16 Nov (11 requests, 6 plan reads, 230 px tiles, styles.css gaps); FTR-041 later rebuilt the page, but the note records its moment accurately and still names styles.css as it then was.
+  covers:
+    text_changed_at: 2026-11-16T13:26:21+05:30
+    text_hash: 53a742b8652e0015
+    commits:
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+    edits: []
+sources:
+- label: Web monitor audit, as it stands (16 Nov 2026)
+  url: doc:notes/monitor-ui-audit-2026-11-16.md
+- label: FTR-041 change
+  url: commit:fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+by: Claude
+origin: conversation
+at: 2026-11-25T09:46:23.754032265Z
+rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5

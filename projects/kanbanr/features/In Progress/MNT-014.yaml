@@ -285,6 +285,77 @@ definition:
     docs_read:
       CHANGELOG.md: 72370f5bbaeb9a8a53582f1f4bafafa11c04d5ed
       docs/guide/project/changelog.md: 72370f5bbaeb9a8a53582f1f4bafafa11c04d5ed
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T18:13:17.053569037Z
+    rev: da48414a88543e29
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 760ab06643ed9e44
+      "requirements/R-1/tests/git::tests::a_history_with_merges_falls_back_to_the_full_walk": fad4264a35080528
+      "requirements/R-1/tests/git::tests::a_new_commit_extends_the_walk": 4876c0e9948add14
+      "requirements/R-1/tests/git::tests::a_rewritten_head_walks_in_full": 92741563595924c8
+      "requirements/R-1/tests/git::tests::blob_at_gives_the_tree_state_at_a_commit": f8ab4f1624e282a7
+      "requirements/R-1/tests/git::tests::doc_history_from_the_shared_walk_matches_the_single_walk": 94b235cde775dc43
+      "requirements/R-1/tests/git::tests::one_read_walks_history_once": 5bb093444c5145a9
+      "requirements/R-1/tests/git::tests::path_history_versions_ignore_merge_records": 5f89f0e21f54acd1
+      "requirements/R-1/tests/git::tests::shared_walk_gives_the_answers_of_file_versions": 8c9ab1f2991c5a6b
+      "requirements/R-1/tests/git::tests::touches_list_exact_path_changes_newest_first": 8d908944237a1e76
+      requirements/R-2: c5a82f6614f67cae
+      "requirements/R-2/tests/git::tests::shared_walk_gives_the_answers_of_file_history": 1a97f407f0021266
+      requirements/R-3: 487f3706c3280f48
+      "requirements/R-3/tests/git::perf::board_read_on_ten_thousand_commits": b862879b72bc724b
+      statement: 23e1708e77da51dc
+      zachman/how: 6c790b74fc9aa754
+      zachman/what: c2d572af50cdd0fa
+      zachman/when: 5f50f248756d393a
+      zachman/where: fae3c0b13f9c9571
+      zachman/who: b090b298268c8bed
+      zachman/why: 4ae7d10eeb40999b
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: item:DEF-022
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T16:16:37.421031708Z
+      rev: 26bd18b40c81aae60bbf4b513d26ef67ffbcd2df
+      text_changed_at: 2026-11-17T19:27:37+05:30
+      why: "MNT-014 T7 (26bd18b4) changed only two #[ignore] perf benches' expectations (walks 0 under the walk-free history; the doctor's 200 questions under a 100 ms cap); this item's text about history reads and their costs still matches the code."
+      prepared: 20261125T161637Z-text-check
+      edits:
+      - cc59bca17d6b3006db107c31f4a7913a4f5d7884
+    - target: item:DEF-105
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T16:16:40.864655893Z
+      rev: c0dab82d007953eb256db937d7806ab3ddd6c809
+      text_changed_at: 2026-11-25T14:40:28+05:30
+      why: "MNT-014 T7 (26bd18b4) changed only two #[ignore] perf benches' expectations (walks 0 under the walk-free history; the doctor's 200 questions under a 100 ms cap); this item's text about history reads and their costs still matches the code."
+      prepared: 20261125T161640Z-text-check
+      edits:
+      - 0f9241259f3f96c99b02892eef98081e9357f6e0
+      - 673fbbc404e2f11880357e3d5b224f4917d73d0d
+    - target: item:DEF-106
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T16:16:44.360275578Z
+      rev: 26bd18b40c81aae60bbf4b513d26ef67ffbcd2df
+      text_changed_at: 2026-11-17T19:31:23+05:30
+      why: "MNT-014 T7 (26bd18b4) changed only two #[ignore] perf benches' expectations (walks 0 under the walk-free history; the doctor's 200 questions under a 100 ms cap); this item's text about history reads and their costs still matches the code."
+      prepared: 20261125T161644Z-text-check
+      edits:
+      - af1af53838e0a2cece643fbec1858bf46e5da2e3
+    branch_heads:
+      feat/MNT-014-each-history-read-walks-every-commit-so: 26bd18b40c81aae60bbf4b513d26ef67ffbcd2df
+    position: 26bd18b40c81aae60bbf4b513d26ef67ffbcd2df
+    docs_read:
+      CHANGELOG.md: e0e8b4c370fd5beb84c479ce9206d66ddca54d75
+      docs/guide/project/changelog.md: e0e8b4c370fd5beb84c479ce9206d66ddca54d75
   affects_docs:
   - design/data-flow.md
 history:
@@ -292,4 +363,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T06:59:51.99977916Z
-updated_at: 2026-11-25T16:16:31.39228041Z
+updated_at: 2026-11-25T18:13:17.054421588Z

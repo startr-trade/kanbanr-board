@@ -1,0 +1,25 @@
+id: 20261125T093922Z-text-check
+kind: text-check
+subject:
+  item: DEF-104
+  target: doc:design/overview.md
+fields:
+  outcome: confirmed
+  why: Overview names reviewgroups.rs as answering the Review page's counts, rows and evidence as memoised reads and turning a group decision into verdicts; DEF-104 7cc0a91 added Holds and summary_with_holds to that file without changing those reads, so the sentence is still accurate.
+  covers:
+    text_changed_at: 2026-11-25T14:40:10+05:30
+    text_hash: 7847de5b8d2090f1
+    commits:
+    - 7cc0a91bff708ed1079f7f8b248af367e4a9bd8f
+    edits:
+    - 4028a1dc09ab8a4df6243706e4cb5304516f54db
+    - 01deebb79d76b36efc4f9f4c9ae3101fbeab15b5
+sources:
+- label: Architecture overview
+  url: doc:design/overview.md
+- label: DEF-104 change
+  url: commit:7cc0a91bff708ed1079f7f8b248af367e4a9bd8f
+by: Claude
+origin: conversation
+at: 2026-11-25T09:39:22.488585364Z
+rev: 7cc0a91bff708ed1079f7f8b248af367e4a9bd8f

@@ -149,7 +149,8 @@ definition:
       checked_rev: fc50118
     - name: "manual: a release's accordion reads at a glance: its next step, its stage and its items without wrapping"
       kind: manual
-      state: planned
+      state: green
+      checked_rev: 981eec4faea492d7f5061ce9b813b71f09ea4417
   - id: R-7
     kind: nfr
     text: WHERE the board holds 12 releases and 400 items, THE SYSTEM SHALL answer the releases summary in under 50 ms and a tab's slice in under 150 ms once the board revision is warm
@@ -1134,4 +1135,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:07:38.862067635Z
-updated_at: 2026-11-25T12:04:42.652971571Z
+updated_at: 2026-11-25T18:17:08.557742238Z

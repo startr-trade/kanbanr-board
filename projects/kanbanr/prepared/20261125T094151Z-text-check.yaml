@@ -1,0 +1,29 @@
+id: 20261125T094151Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: item:FTR-037
+fields:
+  outcome: confirmed
+  why: FTR-037's flagged names (init, on, off, set, answers, source, repo:) are walkthrough runbook words, not FTR-005's facts/catalog commands. Its W4 test needs every write path in web/src/api.ts to have a row; FTR-005 added only GET getCatalog/getFacts, and dispatch.rs/openapi.rs/project.rs changes (facts and catalog routes, suggested_facts) leave its fence and batch claims intact.
+  covers:
+    text_changed_at: 2026-11-24T12:03:07+05:30
+    text_hash: a1c7fcd4cc6530ba
+    commits:
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - e1f9964d60c54e74d5a280e44cfc787fefdd1fb5
+    - 6e998caa3b9195d413ca6aa3b1ffa109d2378ad7
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    - 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+    edits:
+    - 60483c65081590f64b0960c754bf4a3063e00466
+    - ee54443f038b7e9f500149ce77faede90f810927
+sources:
+- label: "Walkthroughs that run themselves: the guide's runs driven headlessly, decisions taken on the scratch board by a scripted person, every question and board claim captured"
+  url: item:FTR-037
+- label: FTR-005 change
+  url: commit:4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+by: Claude
+origin: conversation
+at: 2026-11-25T09:41:51.235233223Z
+rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d

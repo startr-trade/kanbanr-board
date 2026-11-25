@@ -1,0 +1,27 @@
+id: 20261125T185510Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: item:MNT-010
+fields:
+  outcome: confirmed
+  why: MNT-010 names ci.yml's rust job, ci_local.py's PLAN, project.rs's one test (every_test_process_runs_inside_the_board_fence, still present) and the generic cargo flags --locked/--ignored; FTR-033's commits added a web-job check:baseline step and one PLAN entry, and changes in project.rs setup_questions and baseline.rs, none touching the rust Test step, the nextest flags or that test, so MNT-010's statements hold.
+  covers:
+    text_changed_at: 2026-11-25T21:40:09+05:30
+    text_hash: 3b80743cd7d13455
+    commits:
+    - 40a4b0034b42a7d56e513843215f4d37773f0c58
+    - 8bfb240d79365b57c5b81ac7e404f81d95907f78
+    - cef14659c8b2730e6a409d238cc00b14f2b2de2c
+    - 90b7e73d58fbc760b4f939f6023150a4f957c043
+    edits:
+    - 7c4ab77b86d2f21d91d6c7c5ae708f1c20e219fc
+sources:
+- label: Run the Rust tests with cargo-nextest, locally and in CI
+  url: item:MNT-010
+- label: FTR-033 change
+  url: commit:90b7e73d58fbc760b4f939f6023150a4f957c043
+by: Claude
+origin: conversation
+at: 2026-11-25T18:55:10.942616447Z
+rev: 90b7e73d58fbc760b4f939f6023150a4f957c043

@@ -53,6 +53,10 @@ todo_lists:
     text: "T9: classify the nine web CI steps in ci_local PLAN; trivy.yml fs timeout ≤ 30 and Timeouts covers trivy.yml; memory-cap default = 2 × the peak measured at the quiet make ci (after REL/CI)"
     state: Completed
     changed_at: 2026-11-25T12:30:29.057695207Z
+    writes:
+    - docs/guide/project/contributing.md
+    - scripts/ci_local.py
+    - scripts/tests/test_ci_local.py
   - key: T10
     text: "Gate fixes (v0.8.0 gate, 22 Nov): (a) supply chain: RUSTSEC-2026-0544 (libz-sys heap overflow, via libgit2-sys) — cargo update -p libz-sys to >=1.1.33 in api/Cargo.lock; rerun cargo deny and cargo audit (RUSTSEC-2026-0486 stays an allowed warning). (b) scripts/ci_local.py vars_are_variables (~651-668): a gh 403 adds a not_verified note naming the account and the permission needed (admin read of Actions variables/secrets) and returns without FAIL; other errors still fail; a scripts/tests case for both. The person chose this and will run the check once under an admin account. Details: gate diagnosis §6. [sonnet] 0.75h."
     state: Completed
@@ -283,4 +287,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-25T12:30:29.057695207Z
+updated_at: 2026-11-25T12:31:12.566444272Z

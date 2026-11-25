@@ -154,8 +154,8 @@ definition:
       state: planned
   approval:
     by: Claude
-    at: 2026-11-16T18:34:30.053382655Z
-    rev: 1e6d3509955c1ba3
+    at: 2026-11-25T09:14:10.623089641Z
+    rev: b3c11a3da3b6262e
     parts:
       goals/G-0: ca57efb09b834c03
       goals/G-2: ca5e7fb09b88ac61
@@ -179,7 +179,7 @@ definition:
       "requirements/R-7/tests/evidence::tests::write_returns_vanished_results_to_planned_and_names_their_revisions": 4c493ae4043b0140
       requirements/R-8: 68f97f1dd38ef02f
       "requirements/R-8/tests/local_mode::doctor_summarises_the_evidence_when_run_from_the_project_folder": fe84ed42e6808460
-      requirements/R-9: 3c0c2deced068eba
+      requirements/R-9: 10868b55a2857681
       "requirements/R-9/tests/manual: the person judges the renames and the pre-method decision recorded on the kanbanr board": 022952d2b51b2125
       "requirements/R-9/tests/walkthrough: on the kanbanr board, kanbanr tests lists no vanished and no misattributed result, and kanbanr doctor lists no merged item branch": 1b19c6cd05edcea2
       statement: adf255d3cef20b0a
@@ -203,6 +203,13 @@ definition:
     verdict: approved
     rev: 1e6d3509955c1ba3
     status: Planned
+    origin: delegated
+    delegation: DLG-001
+  - at: 2026-11-25T09:14:10.623089641Z
+    by: Claude
+    verdict: approved
+    rev: b3c11a3da3b6262e
+    status: In Progress
     origin: delegated
     delegation: DLG-001
   signoffs:
@@ -255,4 +262,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243177075Z
-updated_at: 2026-11-25T09:11:13.51935579Z
+updated_at: 2026-11-25T09:14:10.623089641Z

@@ -57,7 +57,8 @@ definition:
     tests:
     - name: tests::save_keeps_the_process_where_chosen_and_versions_changes
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-2
     kind: functional
     text: WHEN a process is named, THE SYSTEM SHALL find it on the board first, then in the personal folder, then among the built-in processes, and refuse to save one under a built-in name.
@@ -105,4 +106,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-05T03:13:20.896351338Z
-updated_at: 2026-11-25T12:41:28.842474006Z
+updated_at: 2026-11-25T12:43:36.134729524Z

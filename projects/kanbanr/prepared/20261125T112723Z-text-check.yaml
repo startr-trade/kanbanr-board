@@ -1,0 +1,33 @@
+id: 20261125T112723Z-text-check
+kind: text-check
+subject:
+  item: FTR-046
+  target: item:FTR-038
+fields:
+  outcome: confirmed
+  why: FTR-046 T10 (128c5a72) removed only the .markdown max-width and the --prose-max token and renamed the R-11 check; this item's text names none of them (checked by search for 80ch, prose-max and 80 characters), so it still holds.
+  covers:
+    text_changed_at: 2026-11-25T14:37:38+05:30
+    text_hash: 37666fb12fd03934
+    commits:
+    - 8e9d52366f56b02b95312152a64644c39c9bb4b7
+    - ac8e2528b686a3ca910bafb557c331cebc32fe20
+    - ad33a7d1f993337571d50f4b595f37ac211b2471
+    - 9b78cbb75402eb0e6d318b04d2fe497d8eea98ad
+    - 90f6e720eaada85dbf58ce651b23d83f80a40db0
+    - a71134862f7552cafec2b0176c9a662bd5b209e7
+    - 0a93f75aeb45a7db3c4ae2d10152e2539f923bd0
+    - 588b099c7c67dbbdea81bf73ae0607d1af9e74e7
+    - 128c5a72331d79bb8048107aeb948a7b13aad31d
+    edits:
+    - 6c1b159dff898aff408d62c1b96e847389969b31
+    - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+sources:
+- label: The Review page groups waiting decisions by the decision, and the person selects within one group
+  url: item:FTR-038
+- label: FTR-046 change
+  url: commit:128c5a72331d79bb8048107aeb948a7b13aad31d
+by: Claude
+origin: conversation
+at: 2026-11-25T11:27:23.898567535Z
+rev: 128c5a72331d79bb8048107aeb948a7b13aad31d

@@ -1,0 +1,28 @@
+id: 20261125T094653Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:DEF-081
+fields:
+  outcome: confirmed
+  why: DEF-081 says Review and Releases are moved off the whole-board fetch by FTR-038 and FTR-041 and are exempt until then; FTR-041 did that (ReleasesPage has no getProject, the exempt entry in check-whole-board.mjs is gone, EXEMPT is now empty), exactly as the item decided.
+  covers:
+    text_changed_at: 2026-11-17T19:27:07+05:30
+    text_hash: bf0ad2241c715b32
+    commits:
+    - 1b6c3002136275eaf26081175e6ef0f8b53ef64d
+    - c9d0cd984d02dfd5838342d09fd656758d991966
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - b762d726490649d160858d795ddb4debdccfb174
+    edits:
+    - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+sources:
+- label: Every monitor page fetches the whole 4 MB board two or three times, uncompressed and uncached
+  url: item:DEF-081
+- label: FTR-041 change
+  url: commit:b762d726490649d160858d795ddb4debdccfb174
+by: Claude
+origin: conversation
+at: 2026-11-25T09:46:53.764046559Z
+rev: b762d726490649d160858d795ddb4debdccfb174

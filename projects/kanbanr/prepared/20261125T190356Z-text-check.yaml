@@ -1,0 +1,27 @@
+id: 20261125T190356Z-text-check
+kind: text-check
+subject:
+  item: FTR-030
+  target: item:FTR-056
+fields:
+  outcome: confirmed
+  why: The 26 Nov edit to FTR-056 changed one line of its design (FeaturePage reads one item through useQuery(urls.feature) and the compact index, DEF-081); what this item relies on in FTR-056 is unchanged and still matches the code.
+  covers:
+    text_changed_at: 2026-11-26T00:29:39+05:30
+    text_hash: 800e99e696cdf0b6
+    commits:
+    - ddcea34a7566eb73c3c74f33645205a1852d78a9
+    - 29e6e47758329cc5cbb67eadef21cb3672735e5c
+    edits:
+    - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+    - d8dba2813f6e7e54b641d0d32c9e98eb52103aff
+    - d30d48887f76e1e62d759d8ccb42e5ba4f4e6b5e
+sources:
+- label: Rename an item's code and keep the old code as an alias
+  url: item:FTR-056
+- label: FTR-030 change
+  url: commit:29e6e47758329cc5cbb67eadef21cb3672735e5c
+by: Claude
+origin: conversation
+at: 2026-11-25T19:03:56.565983514Z
+rev: 29e6e47758329cc5cbb67eadef21cb3672735e5c

@@ -307,8 +307,81 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-11-03 13:19:04.567540+00:00
-    rev: 1e63accd856d29bb
+    at: 2026-11-25T14:30:20.514650357Z
+    rev: 13966d32d33c6612
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 935c9e0971e12177
+      "requirements/R-1/tests/dispatch::tests::write_reports_diagram_warnings": 6cbcc8fa9d1f83eb
+      "requirements/R-1/tests/mermaid_lint::tests::extracts_mermaid_blocks_with_file_lines": f988bbdb0bfa1042
+      "requirements/R-1/tests/mermaid_lint::tests::ignores_mermaid_inside_other_fences": e895a08117538127
+      requirements/R-10: 17b3dfc977db10f7
+      "requirements/R-10/tests/check:diagram-lint": 52379694f9d04a1e
+      "requirements/R-10/tests/mermaid_lint::tests::lint_cases_fixture": df2053c33b609370
+      requirements/R-10/tests/web/scripts/check-diagram-lint.mjs: 4c4a82e939f424e7
+      requirements/R-11: 69cfb5cc605609e2
+      "requirements/R-11/tests/doctor::tests::doctor_lists_diagram_findings": e3437b4a9fe01c47
+      requirements/R-12: 1c19a239ac6217e5
+      "requirements/R-12/tests/local_mode::cli_process_check_accepts_diagrams_valid": 659f725c014b5ac7
+      "requirements/R-12/tests/readiness::tests::diagrams_valid_in_vocabulary": 6d0a775899cf2fd4
+      "requirements/R-12/tests/readiness::tests::the_guides_check_table_matches_process_checks": fa4da53df164f54f
+      requirements/R-13: e0fd9c711d0c0dcb
+      "requirements/R-13/tests/readiness::tests::diagrams_valid_gate_blocks_and_names_findings": 61e25096504fd24a
+      requirements/R-14: 9de11c966e207192
+      requirements/R-14/tests/approveBlocker: d488756ea9af046c
+      "requirements/R-14/tests/check:api-types": e5a29073ec597efd
+      "requirements/R-14/tests/check:diagram-review": f1dde6c240c1040b
+      requirements/R-14/tests/checkBlocks: 4e6dcb35bd436471
+      requirements/R-14/tests/contract_matches_openapi: 37f7668d1aa928d6
+      requirements/R-14/tests/locateError: 94b2ccf87e6c5d13
+      "requirements/R-14/tests/manual: open Review with an item whose spec has a broken diagram, confirm Approve is disabled, the error is listed with a link, ": 7fd5a1301e26837d
+      requirements/R-14/tests/web/scripts/check-diagram-review.mjs: 344cd7995461d802
+      requirements/R-15: 35d16bad8363b290
+      "requirements/R-15/tests/check:diagram-review": f1dde6c240c1040b
+      "requirements/R-15/tests/check:markdown": e974c75896e6f2da
+      requirements/R-15/tests/locateError: 94b2ccf87e6c5d13
+      requirements/R-16: a2dd86a1415c9016
+      "requirements/R-16/tests/mermaid_lint::tests::lint_is_linear": b1d7c27a8caa75cf
+      requirements/R-17: fdaf429c8cc9285d
+      "requirements/R-17/tests/config::tests::diagrams_config_defaults_off_and_round_trips": c50b770f52fa1060
+      "requirements/R-17/tests/local_mode::cli_config_diagrams_strict_toggles": f8bfd9f26c1fed5c
+      requirements/R-18: ab1da4b20ab4bd68
+      "requirements/R-18/tests/skill::tests::skill_carries_diagram_guidance": e7d027c4b891d34d
+      requirements/R-2: 1893933f3565de3f
+      "requirements/R-2/tests/dispatch::tests::write_reports_diagram_warnings": 6cbcc8fa9d1f83eb
+      "requirements/R-2/tests/local_mode::cli_feature_add_prints_diagram_warning": d3d3a477c6ec0467
+      requirements/R-3: d7fe2ab2da29c316
+      "requirements/R-3/tests/store::tests::strict_diagrams_refuse_the_whole_batch": ce52eb5077e0dde1
+      "requirements/R-3/tests/store::tests::strict_diagrams_refuse_the_write": dc90a80abca0b856
+      requirements/R-4: 559b1e5e5e4fd4ed
+      "requirements/R-4/tests/mermaid_lint::tests::empty_and_unknown_type": 93c81cbaccb185c2
+      "requirements/R-4/tests/mermaid_lint::tests::lint_cases_fixture": df2053c33b609370
+      requirements/R-5: d7a22238447c647e
+      "requirements/R-5/tests/mermaid_lint::tests::lint_cases_fixture": df2053c33b609370
+      "requirements/R-5/tests/mermaid_lint::tests::semicolon_in_text": c6edff9524cc87da
+      requirements/R-6: 82d23d38feffa18b
+      "requirements/R-6/tests/mermaid_lint::tests::flowchart_label_punctuation": 84f261240fe1bd55
+      "requirements/R-6/tests/mermaid_lint::tests::lint_cases_fixture": df2053c33b609370
+      requirements/R-7: 2491403bbe2a29b0
+      "requirements/R-7/tests/mermaid_lint::tests::end_is_never_an_id": 480bb860ab583470
+      "requirements/R-7/tests/mermaid_lint::tests::lint_cases_fixture": df2053c33b609370
+      requirements/R-8: dbadb47910af4aa9
+      "requirements/R-8/tests/mermaid_lint::tests::blocks_are_balanced": 74a8a565f4a775db
+      "requirements/R-8/tests/mermaid_lint::tests::lint_cases_fixture": df2053c33b609370
+      requirements/R-9: 18061efbf8212a3d
+      "requirements/R-9/tests/mermaid_lint::tests::lint_cases_fixture": df2053c33b609370
+      "requirements/R-9/tests/mermaid_lint::tests::sequence_lines_are_statements": ecbef6df31b78e90
+      statement: 80b24337afa9d4b8
+      zachman/how: 7e4513d239944e11
+      zachman/what: 7c392a3dc7dddbe6
+      zachman/when: fe60546193ef1ad7
+      zachman/where: 76381c73c75cf0c9
+      zachman/who: 9af411a78bdc6166
+      zachman/why: 36ffdf371c63519f
+    origin: monitor
   approvals:
   - at: 2026-10-21 10:19:32.966856+00:00
     by: Venkatraman B
@@ -320,6 +393,12 @@ definition:
     verdict: approved
     rev: 1e63accd856d29bb
     status: Completed
+  - at: 2026-11-25T14:30:20.514650357Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 13966d32d33c6612
+    status: Completed
+    origin: monitor
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -355,4 +434,4 @@ history:
   from: Completed
   to: Completed
 created_at: 2026-10-20T08:37:04.774863548Z
-updated_at: 2026-11-25T13:10:54.223862457Z
+updated_at: 2026-11-25T14:30:20.514650357Z

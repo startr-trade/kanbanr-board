@@ -81,14 +81,38 @@ definition:
       checked_rev: 62f67a24a0f09813672ad6f2aa77a7b1423d8264
   approval:
     by: Venkatraman B
-    at: 2026-11-04T15:11:47.395506304Z
-    rev: fe627dcb289dd5ae
+    at: 2026-11-25T14:29:51.680897219Z
+    rev: cda4a6b09aa378fb
+    parts:
+      goals/G-0: ca57efb09b834c03
+      requirements/R-1: 7c18dca05ed4e2f0
+      requirements/R-1/tests/commits_for_work_past_build_are_not_errors_without_an_integrate_role: 39221339654be986
+      "requirements/R-1/tests/local_mode::git_doctor_no_integrate_role_status_past_build_is_clean": d86c619f38abfccb
+      requirements/R-2: e43c8b39284dd260
+      requirements/R-2/tests/commits_for_unintegrated_work_on_a_line_are_errors: ff1a45bc030fb224
+      requirements/R-2/tests/git_doctor_unfinished_commits_on_line: 8b7af04cb6f246ff
+      requirements/R-3: 2b148e6dbe97faf2
+      requirements/R-3/tests/a_declared_integrate_role_decides_what_is_integrated: a54527a3288e30ae
+      statement: 872a630e5085a673
+      zachman/how: 9b7b1d59bff753f6
+      zachman/what: d3aca16517872fbb
+      zachman/when: 066613056fefb8df
+      zachman/where: cec6585107178968
+      zachman/who: 6a6177b63d54aaeb
+      zachman/why: 944015997390b256
+    origin: monitor
   approvals:
   - at: 2026-11-04T15:11:47.395506304Z
     by: Venkatraman B
     verdict: approved
     rev: fe627dcb289dd5ae
     status: Planned
+  - at: 2026-11-25T14:29:51.680897219Z
+    by: Venkatraman B
+    verdict: approved
+    rev: cda4a6b09aa378fb
+    status: Completed
+    origin: monitor
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -108,4 +132,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T14:27:48.243132979Z
-updated_at: 2026-11-25T12:44:13.128576368Z
+updated_at: 2026-11-25T14:29:51.680897219Z

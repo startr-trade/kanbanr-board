@@ -92,14 +92,39 @@ definition:
       checked_rev: 1138833941f4
   approval:
     by: Venkatraman B
-    at: 2026-10-19T09:46:07.638987264Z
-    rev: 1c9543f45b4ce01e
+    at: 2026-11-25T14:30:17.586615942Z
+    rev: 3067339d8bb1ef68
+    parts:
+      goals/G-4: ca6587b09b8ed8a7
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 3db1052109847241
+      "requirements/R-1/tests/local_mode::integrate_merges_item_branch": b31adcebcd406310
+      requirements/R-2: 7dc79eb94dfcbd78
+      requirements/R-2/tests/integrate_merge_conflict_refused: 2acbd84cc6660be9
+      requirements/R-3: 43282ea71fa84ea1
+      "requirements/R-3/tests/local_mode::carry_over_catch_up_merge": 0bad460b119d20c7
+      requirements/R-4: c6be3c96e84fb422
+      requirements/R-4/tests/fixes_forward_merged: cfd44f5fad4d0b8f
+      statement: e3b8837071b1a7b7
+      zachman/how: ddf3658f1f256cd7
+      zachman/what: 9eba50d05ad515fe
+      zachman/when: 8e2da4b72d0953dc
+      zachman/where: f1c95e91d03e97a5
+      zachman/who: 4e83905ba17dbc27
+      zachman/why: ff72bf4ef54bfcd0
+    origin: monitor
   approvals:
   - at: 2026-10-19T09:46:07.638987264Z
     by: Venkatraman B
     verdict: approved
     rev: 1c9543f45b4ce01e
     status: Planned
+  - at: 2026-11-25T14:30:17.586615942Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 3067339d8bb1ef68
+    status: Completed
+    origin: monitor
 history:
 - at: 2026-10-19T14:47:42.151130911Z
   from: Planned
@@ -108,4 +133,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-19T04:40:11.081894319Z
-updated_at: 2026-11-25T12:44:33.067226297Z
+updated_at: 2026-11-25T14:30:17.586615942Z

@@ -94,14 +94,40 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-11-10T03:06:08.804191753Z
-    rev: 10a08cac4235ee5d
+    at: 2026-11-25T14:29:52.620058631Z
+    rev: 92e99d136cd3072c
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: fcc138307d80058c
+      "requirements/R-1/tests/local_mode::release_notes_survive_a_notes_path_change": c6712b283182ad29
+      "requirements/R-1/tests/releases::tests::notes_are_read_at_the_path_they_were_written_to_after_the_path_changes": f1cf90389cf9f279
+      requirements/R-2: 45ae07ee758d6143
+      "requirements/R-2/tests/releases::tests::a_shipped_release_is_read_at_its_tag_then_main": 3471ab74c1e6cfc5
+      requirements/R-3: 8d97b926f8c5048e
+      "requirements/R-3/tests/releases::tests::a_release_with_no_recorded_path_is_found_at_an_earlier_configured_path": f8d54701c50fe26d
+      requirements/R-4: dcf4db13f7efebf7
+      "requirements/R-4/tests/releases::tests::missing_notes_name_every_path_tried": 68abef8e8fdc21c1
+      statement: f523c3dc5678d139
+      zachman/how: 5464dd542a1dbc69
+      zachman/what: b7e47a95129be4f6
+      zachman/when: 63a29bbbc1bb6443
+      zachman/where: 158758ffc38cd98b
+      zachman/who: 30ab23352d1e4284
+      zachman/why: 729e3cdf494754b0
+    origin: monitor
   approvals:
   - at: 2026-11-10T03:06:08.804191753Z
     by: Venkatraman B
     verdict: approved
     rev: 10a08cac4235ee5d
     status: Planned
+  - at: 2026-11-25T14:29:52.620058631Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 92e99d136cd3072c
+    status: Completed
+    origin: monitor
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -121,4 +147,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-09T13:44:53.447586267Z
-updated_at: 2026-11-25T12:42:44.026388085Z
+updated_at: 2026-11-25T14:29:52.620058631Z

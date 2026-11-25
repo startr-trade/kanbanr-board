@@ -97,14 +97,39 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-10-19T09:46:07.498727047Z
-    rev: a8d51b4faaa99de5
+    at: 2026-11-25T14:30:16.210263337Z
+    rev: aac9d672cf03dd51
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 9443a6cffeea6cec
+      "requirements/R-1/tests/config::tests::roles_assigned_once": d69610b79a31db0a
+      requirements/R-2: d713d9ecfe90cbcf
+      "requirements/R-2/tests/config::tests::presets_declare_roles": acfa25c5125c026b
+      requirements/R-3: 1d46211e726ee55a
+      "requirements/R-3/tests/tests::role_addressed_gates_apply": 3a3cb5cb82b0bb78
+      requirements/R-4: 0279fd2956e6c0cf
+      "requirements/R-4/tests/config::tests::duplicate_role_refused": 0f8944c0cfb2bb61
+      statement: c4fea57259bfc75c
+      zachman/how: 56bfaae5ab3083f8
+      zachman/what: 9139c379161d570d
+      zachman/when: 74c04b6c74463ddf
+      zachman/where: 0b601cb0069133e2
+      zachman/who: 4e83905ba17dbc27
+      zachman/why: 58c4f5291590b554
+    origin: monitor
   approvals:
   - at: 2026-10-19T09:46:07.498727047Z
     by: Venkatraman B
     verdict: approved
     rev: a8d51b4faaa99de5
     status: Planned
+  - at: 2026-11-25T14:30:16.210263337Z
+    by: Venkatraman B
+    verdict: approved
+    rev: aac9d672cf03dd51
+    status: Completed
+    origin: monitor
 history:
 - at: 2026-10-19T09:55:57.501568602Z
   from: Planned
@@ -113,4 +138,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-19T04:40:11.079589826Z
-updated_at: 2026-11-25T12:44:02.344449062Z
+updated_at: 2026-11-25T14:30:16.210263337Z

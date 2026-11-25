@@ -56,14 +56,34 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-11-03T13:21:56.082794839Z
-    rev: 17e9dd014e75b3d2
+    at: 2026-11-25T14:29:48.670592113Z
+    rev: 0f2a14ba56863df6
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: f0d4047fbeb721af
+      "requirements/R-1/tests/local_mode::start_refused_by_its_gate_makes_no_branch": a0c3aba8e67492b7
+      requirements/R-2: 899c8e584007280d
+      "requirements/R-2/tests/local_mode::start_with_override_still_branches": 891ada1a41fae3b6
+      statement: 6f20edcd1a1b856a
+      zachman/how: 5a4a1d2c217bff46
+      zachman/what: f3fe0bfacfa4646c
+      zachman/when: 2cc943b3aff39c87
+      zachman/where: 799e65c357122f70
+      zachman/who: 17f03fbaf19d5796
+      zachman/why: 340f6d395d370ddd
+    origin: monitor
   approvals:
   - at: 2026-11-03T13:21:56.082794839Z
     by: Venkatraman B
     verdict: approved
     rev: 17e9dd014e75b3d2
     status: Planned
+  - at: 2026-11-25T14:29:48.670592113Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 0f2a14ba56863df6
+    status: Completed
+    origin: monitor
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -83,4 +103,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T13:16:01.975305345Z
-updated_at: 2026-11-25T12:42:38.310987106Z
+updated_at: 2026-11-25T14:29:48.670592113Z

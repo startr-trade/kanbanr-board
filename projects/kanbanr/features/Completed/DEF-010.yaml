@@ -60,14 +60,36 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-11-04T15:11:29.302744795Z
-    rev: 0db98f68aff101b5
+    at: 2026-11-25T14:29:50.143230417Z
+    rev: b87dfabc8d880a00
+    parts:
+      goals/G-0: ca57efb09b834c03
+      requirements/R-1: 414e8281e06c5941
+      requirements/R-1/tests/test_ci_local.CommandLine.test_help_prints_usage_and_runs_nothing: 209deef955134ebf
+      requirements/R-2: 938dce6968276eaa
+      requirements/R-2/tests/test_ci_local.CommandLine.test_unknown_argument_is_refused_and_runs_nothing: bb643a9d0e850a05
+      requirements/R-3: cdf6762b940b7179
+      requirements/R-3/tests/test_ci_local.CommandLine.test_ci_local_sh_passes_help_through: 1c7bf7fc10a1d5da
+      statement: bb63af16694d0195
+      zachman/how: 516a5861c490df03
+      zachman/what: 76a56c7ba3bcae0e
+      zachman/when: 5168ced38c013a11
+      zachman/where: 3a2b847d2079ee3b
+      zachman/who: 2667e6c5e5d4c95d
+      zachman/why: 2d46f9e8e4b44414
+    origin: monitor
   approvals:
   - at: 2026-11-04T15:11:29.302744795Z
     by: Venkatraman B
     verdict: approved
     rev: 0db98f68aff101b5
     status: Planned
+  - at: 2026-11-25T14:29:50.143230417Z
+    by: Venkatraman B
+    verdict: approved
+    rev: b87dfabc8d880a00
+    status: Completed
+    origin: monitor
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -87,4 +109,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T14:27:48.243089774Z
-updated_at: 2026-11-25T12:41:54.702933761Z
+updated_at: 2026-11-25T14:29:50.143230417Z

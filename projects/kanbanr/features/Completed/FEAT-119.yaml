@@ -73,13 +73,38 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-09-29T17:53:12.801149746Z
-    rev: 6df359d9222e6207
+    at: 2026-11-25T14:30:05.580345602Z
+    rev: 41f94f16f5bc7a6f
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 373acb2f64e5e0f9
+      "requirements/R-1/tests/tests::closing_a_sprint_carries_unfinished_work": 6bfbf8487de2f5c6
+      requirements/R-2: d58ee7fddee2baca
+      "requirements/R-2/tests/tests::burndown_is_derived_from_history": 88466bd6b74f2c84
+      requirements/R-3: 1cfae12c3ef343d1
+      "requirements/R-3/tests/tests::sprint_planning_warns_over_capacity": 7e4f832d57c49350
+      requirements/R-4: 74138f5dff33cb0e
+      "requirements/R-4/tests/tests::burn_rate_reports_only_where_sprints_are_on": 06548eca22c234a6
+      statement: f611370079d9fb0a
+      zachman/how: b926bf01b573c9d0
+      zachman/what: eb3f7a441e47fc1e
+      zachman/when: e742fb8d485419a7
+      zachman/where: 7bb5b363703fabe0
+      zachman/who: 48217385f50336db
+      zachman/why: f350c23df33227e5
+    origin: monitor
   approvals:
   - at: 2026-09-29T17:53:12.801149746Z
     by: Venkatraman B
     verdict: approved
     rev: 6df359d9222e6207
+  - at: 2026-11-25T14:30:05.580345602Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 41f94f16f5bc7a6f
+    status: Completed
+    origin: monitor
 history:
 - at: 2026-09-29T19:08:30.212893596Z
   from: Planned
@@ -88,4 +113,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T17:32:38.855494318Z
-updated_at: 2026-11-25T12:43:13.893871105Z
+updated_at: 2026-11-25T14:30:05.580345602Z

@@ -76,8 +76,24 @@ definition:
       state: green
   approval:
     by: Venkatraman B
-    at: 2026-10-19T04:42:43.021562443Z
-    rev: 69139b5870c866ea
+    at: 2026-11-25T14:30:15.515009362Z
+    rev: d63bdb29362e01cf
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 84ff7cd3148f227e
+      "requirements/R-1/tests/tests::review_queue_asks_release_for_ready_item": 273abbdae6df2f8f
+      requirements/R-2: 7ba6c0f4207b57f7
+      "requirements/R-2/tests/view_daemon::monitor_promote_matches_cli": f94f6b4bfe86eca5
+      requirements/R-3: 04b6303d0d64bd85
+      "requirements/R-3/tests/manual: skill release question present and matches the monitor": b0dd54a9c85b4413
+      statement: f59d83dea75db51c
+      zachman/how: 661e43fb47be20ee
+      zachman/what: eb5c5cb70339c107
+      zachman/when: 1181c31d22999659
+      zachman/where: 7d01cdd9bb3e12db
+      zachman/who: e539c0beeb8976e1
+      zachman/why: 2fcaf1b14c508bac
+    origin: monitor
   approvals:
   - at: 2026-10-19T04:20:13.286832965Z
     by: Venkatraman B
@@ -89,6 +105,12 @@ definition:
     verdict: approved
     rev: 69139b5870c866ea
     status: Planned
+  - at: 2026-11-25T14:30:15.515009362Z
+    by: Venkatraman B
+    verdict: approved
+    rev: d63bdb29362e01cf
+    status: Completed
+    origin: monitor
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -108,4 +130,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-17T08:15:34.298365398Z
-updated_at: 2026-11-25T12:44:31.82247003Z
+updated_at: 2026-11-25T14:30:15.515009362Z

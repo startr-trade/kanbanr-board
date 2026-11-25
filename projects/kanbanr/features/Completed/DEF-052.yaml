@@ -64,14 +64,37 @@ definition:
       checked_rev: cca172d
   approval:
     by: Venkatraman B
-    at: 2026-11-13T18:27:12.151616997Z
-    rev: c3d36c310165b3ed
+    at: 2026-11-25T14:29:53.311715989Z
+    rev: 9e7e9f075ca6a29f
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: 10ba7b213cdd6747
+      "requirements/R-1/tests/view_daemon::monitor_promote_matches_cli": f94f6b4bfe86eca5
+      "requirements/R-1/tests/view_daemon::release_notes_route_reads_and_saves_with_the_daemons_repository": 4a10f00f0b9d82bb
+      "requirements/R-1/tests/view_daemon::release_plan_route_matches_promote": 7261285108ea6af7
+      requirements/R-2: 0f46920ac2384525
+      "requirements/R-2/tests/ci_local: every step is classified and every vars value has a local stand-in": d5687964f5a2e254
+      statement: 85531958bbcea618
+      zachman/how: 8cb711e17bdaaf29
+      zachman/what: 7a092fd8a7ed8871
+      zachman/when: 2737bdda309be106
+      zachman/where: 5a5fe69c248ceffd
+      zachman/who: 7b18990b5ed653dc
+      zachman/why: 37252557ac0d025d
+    origin: monitor
   approvals:
   - at: 2026-11-13T18:27:12.151616997Z
     by: Venkatraman B
     verdict: approved
     rev: c3d36c310165b3ed
     status: Planned
+  - at: 2026-11-25T14:29:53.311715989Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 9e7e9f075ca6a29f
+    status: Completed
+    origin: monitor
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -91,4 +114,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-13T15:17:33.855419056Z
-updated_at: 2026-11-25T12:44:16.593308653Z
+updated_at: 2026-11-25T14:29:53.311715989Z

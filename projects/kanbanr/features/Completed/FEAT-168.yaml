@@ -74,14 +74,38 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-10-05T10:48:40.538549985Z
-    rev: 4669c9ca21f1ce58
+    at: 2026-11-25T14:30:10.503422382Z
+    rev: 55ddbd97b5f0b1af
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: f7e1bcf955a4fb86
+      requirements/R-1/tests/process_check_reports_problems_and_changes_nothing: 5ed38c4d7684c9d8
+      requirements/R-2: 1a4ca77fd0fb4c81
+      "requirements/R-2/tests/tests::one_validator_refuses_what_the_store_refused": 57ede167c3d57391
+      requirements/R-3: 4b80069f3c20a7f4
+      "requirements/R-3/tests/readiness::tests::every_check_is_listed_with_a_description": 758d2b31826d2a59
+      "requirements/R-3/tests/readiness::tests::the_guides_check_table_matches_process_checks": fa4da53df164f54f
+      statement: a461d582ca25e0ce
+      zachman/how: 993776208114618c
+      zachman/what: ed5958eb6ee83c6f
+      zachman/when: c1583ee669b17576
+      zachman/where: 5017f6d5db223cc8
+      zachman/who: 526d900d1e4fe8fe
+      zachman/why: 8056c992cb785f9a
+    origin: monitor
   approvals:
   - at: 2026-10-05T10:48:40.538549985Z
     by: Venkatraman B
     verdict: approved
     rev: 4669c9ca21f1ce58
     status: In Progress
+  - at: 2026-11-25T14:30:10.503422382Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 55ddbd97b5f0b1af
+    status: Completed
+    origin: monitor
 history:
 - at: 2026-10-05T10:41:56.133668326Z
   from: Planned
@@ -90,4 +114,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-05T03:13:20.7051329Z
-updated_at: 2026-11-25T12:43:34.33949501Z
+updated_at: 2026-11-25T14:30:10.503422382Z

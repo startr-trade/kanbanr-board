@@ -69,8 +69,24 @@ definition:
       checked_rev: 39c013b573becb23d56b0201057447ff03ff9e78
   approval:
     by: Venkatraman B
-    at: 2026-10-20T13:08:19.305531807Z
-    rev: 243385cb52509b2b
+    at: 2026-11-25T14:30:21.176921177Z
+    rev: 01575e9ddee5fd8b
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: b120d2b8dc782228
+      "requirements/R-1/tests/check:docs": 4f10672a7cd437b4
+      requirements/R-2: c81ce067b5bd6d94
+      requirements/R-2/tests/web/scripts/check-markdown.mjs: e8ac88042300519f
+      requirements/R-3: d64f3bf8f687d909
+      "requirements/R-3/tests/manual: diagrams follow each mdBook theme and the monitor's light and dark": b3926286ef0bd753
+      statement: c87c7a6d58b884f7
+      zachman/how: c952461bef68a5b9
+      zachman/what: 3953b8533952b7a8
+      zachman/when: ea124f11a7db087c
+      zachman/where: 9c0a540a42403cb1
+      zachman/who: 110f08c894406b5d
+      zachman/why: 7a8a836b1c27fce0
+    origin: monitor
   approvals:
   - at: 2026-10-20T13:07:59.457648921Z
     by: Venkatraman B
@@ -82,6 +98,12 @@ definition:
     verdict: approved
     rev: 243385cb52509b2b
     status: Planned
+  - at: 2026-11-25T14:30:21.176921177Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 01575e9ddee5fd8b
+    status: Completed
+    origin: monitor
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -107,4 +129,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-20T13:07:20.661640122Z
-updated_at: 2026-11-25T12:44:40.975435596Z
+updated_at: 2026-11-25T14:30:21.176921177Z

@@ -63,14 +63,35 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-11-11T10:03:33.783577303Z
-    rev: ff06e87688bea120
+    at: 2026-11-25T14:29:54.71908391Z
+    rev: 840d5abc3698744a
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: b54a291148ddf3c2
+      "requirements/R-1/tests/manual: on a sprint project's board, Unscheduled shows only items with no sprint, and All items still shows every item": a77b34c580169535
+      "requirements/R-1/tests/web::sprint_filter": 42601e2c7cc81c54
+      requirements/R-2: 796951326960d05a
+      "requirements/R-2/tests/web::sprint_filter": 42601e2c7cc81c54
+      statement: 1d7e138683e85a8e
+      zachman/how: 7910cb1412ca1c42
+      zachman/what: 6d35d278e14ccfa6
+      zachman/when: 64e9966e67ae8220
+      zachman/where: 5f6820f9c396f942
+      zachman/who: 3933228b09aad585
+      zachman/why: 7c4cb183f307adc8
+    origin: monitor
   approvals:
   - at: 2026-11-11T10:03:33.783577303Z
     by: Venkatraman B
     verdict: approved
     rev: ff06e87688bea120
     status: Planned
+  - at: 2026-11-25T14:29:54.71908391Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 840d5abc3698744a
+    status: Completed
+    origin: monitor
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -90,4 +111,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-11T10:03:01.500123867Z
-updated_at: 2026-11-25T12:42:09.125205408Z
+updated_at: 2026-11-25T14:29:54.71908391Z

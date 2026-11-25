@@ -99,14 +99,41 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-10-19T09:46:07.571081746Z
-    rev: e2938af3896b0578
+    at: 2026-11-25T14:30:16.907333574Z
+    rev: 7768b7f723bf8600
+    parts:
+      goals/G-4: ca6587b09b8ed8a7
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 534936f22a3136c8
+      "requirements/R-1/tests/gitmodel::tests::git_model_follows_cadence": 1a90a2c9692fdd34
+      requirements/R-2: cfd888401655411a
+      requirements/R-2/tests/start_branches_from_integration_line: 6c0e520864597e83
+      requirements/R-3: e6ec7defdc9df52b
+      requirements/R-3/tests/sprint_start_creates_branch: 5d420cab819e3d19
+      requirements/R-4: 9e2fc2105e5f4ded
+      requirements/R-4/tests/hook_guards_integration_lines: 2de035e682265ce0
+      requirements/R-5: 9391d9db857b6db8
+      "requirements/R-5/tests/gitmodel::tests::git_model_never_pushes": f3502c8efdae8d29
+      statement: 2d866bc6893f37b0
+      zachman/how: 36280d5741e44cec
+      zachman/what: b5ecbd03cf7ca1f8
+      zachman/when: 2dbae0114c2f8329
+      zachman/where: f5ad69e678261317
+      zachman/who: 4e83905ba17dbc27
+      zachman/why: d5379dcbd10b7a86
+    origin: monitor
   approvals:
   - at: 2026-10-19T09:46:07.571081746Z
     by: Venkatraman B
     verdict: approved
     rev: e2938af3896b0578
     status: Planned
+  - at: 2026-11-25T14:30:16.907333574Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 7768b7f723bf8600
+    status: Completed
+    origin: monitor
 history:
 - at: 2026-10-19T14:04:58.352562768Z
   from: Planned
@@ -115,4 +142,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-19T04:40:11.0810027Z
-updated_at: 2026-11-25T12:44:04.605976609Z
+updated_at: 2026-11-25T14:30:16.907333574Z

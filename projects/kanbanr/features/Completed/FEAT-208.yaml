@@ -45,14 +45,33 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-10-21T13:53:55.509292941Z
-    rev: 38ce897567c911ca
+    at: 2026-11-25T14:30:21.913762016Z
+    rev: 146691e79f6d34a0
+    parts:
+      goals/G-0: ca57efb09b834c03
+      requirements/R-1: 8e92a7e3dfdf1631
+      "requirements/R-1/tests/view_daemon::monitor_promote_matches_cli": f94f6b4bfe86eca5
+      "requirements/R-1/tests/view_daemon::promote_through_the_daemon_uses_the_repository_it_was_started_in": 97997878e1207afa
+      statement: 54fc300936c09c78
+      zachman/how: 4837c85341f741c6
+      zachman/what: de885a1bd1310afe
+      zachman/when: 3fe4525e98ee3ab4
+      zachman/where: a0cee019e32ccef5
+      zachman/who: 54d85bd4c79817f8
+      zachman/why: 349c4ec01a0f58dd
+    origin: monitor
   approvals:
   - at: 2026-10-21T13:53:55.509292941Z
     by: Venkatraman B
     verdict: approved
     rev: 38ce897567c911ca
     status: Planned
+  - at: 2026-11-25T14:30:21.913762016Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 146691e79f6d34a0
+    status: Completed
+    origin: monitor
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -73,4 +92,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-21T13:53:01.765060825Z
-updated_at: 2026-11-25T12:44:43.316749535Z
+updated_at: 2026-11-25T14:30:21.913762016Z

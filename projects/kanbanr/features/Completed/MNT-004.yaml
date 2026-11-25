@@ -175,14 +175,58 @@ definition:
       state: planned
   approval:
     by: Venkatraman B
-    at: 2026-11-08T03:16:01.496189593Z
-    rev: 6673b0135286a9e0
+    at: 2026-11-25T14:29:55.44335388Z
+    rev: e1b458e1b1470510
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: b2bd84002069be57
+      requirements/R-1/tests/test_check_supply_chain.RepoTests.test_this_repository_passes: 33113214c5b8cbb1
+      requirements/R-1/tests/test_check_supply_chain.UnlockedCargoTests.test_an_unlocked_cargo_build_is_reported: 32a164b4519c27d1
+      requirements/R-1/tests/test_check_supply_chain.UnlockedCargoTests.test_locked_and_exempt_commands_pass: f19219c7c420926e
+      requirements/R-2: 27a08dd56d3d3746
+      "requirements/R-2/tests/dockerfile::image_build_uses_npm_ci": d8e865b26dced2df
+      requirements/R-2/tests/test_check_supply_chain.NpmTests.test_npm_install_global_passes: 5292f0086cd360ec
+      requirements/R-2/tests/test_check_supply_chain.NpmTests.test_npm_install_is_reported: 2c9d8aa2653899e7
+      requirements/R-3: d7209c241e7b5ec3
+      "requirements/R-3/tests/release::sboms_listed_in_sha256sums": 6709443a49a58474
+      requirements/R-3/tests/test_check_supply_chain.SbomTests.test_a_valid_cyclonedx_file_passes: 418d58fa96a22832
+      requirements/R-3/tests/test_check_supply_chain.SbomTests.test_an_empty_or_wrong_format_sbom_is_rejected: 83c0273d43cc9d10
+      requirements/R-3/tests/test_check_supply_chain.WorkflowTests.test_release_workflow_builds_and_attaches_sboms: 4b60d951c3d5712d
+      requirements/R-4: df0001cbd7276c6e
+      "requirements/R-4/tests/release::assets_and_image_verify_against_their_attestation": 67ac0a0c892feedb
+      requirements/R-4/tests/test_check_supply_chain.WorkflowTests.test_attestation_steps_are_pinned_and_switchable: 0808cf2183a8bbc2
+      requirements/R-5: 912ca6b35652a0b3
+      requirements/R-5/tests/test_check_supply_chain.WorkflowTests.test_image_push_carries_sbom_and_provenance: fde4c9b5668cba7f
+      requirements/R-6: a024fe399c30a298
+      "requirements/R-6/tests/ci::supply-chain/The SBOMs build and are valid CycloneDX": e828a79bb17cfd5c
+      requirements/R-7: 0ba6fee460f418bc
+      "requirements/R-7/tests/ci::supply-chain/cargo deny (licences, bans, sources, advisories)": d5ccaa1daef21adb
+      "requirements/R-7/tests/integration::image_boots_and_serves_the_view": f0f4742516255729
+      "requirements/R-7/tests/integration::tests::an_unreadable_docker_port_line_is_an_error": e693772d4821cb6b
+      "requirements/R-7/tests/integration::tests::host_port_is_read_from_docker_port_output": e9a27abcc31961a8
+      requirements/R-8: 4abc9b8c390be740
+      "requirements/R-8/tests/docs::installation_explains_verification": 2490a4cb00f94693
+      statement: 6c97bddd81a2a8fd
+      zachman/how: fe294a465a0e73fd
+      zachman/what: 3ab85001d52e3a9a
+      zachman/when: 11ef06a9e2ccab00
+      zachman/where: 70137a9423bbf6f7
+      zachman/who: 4b7ed3fb3ec30cd5
+      zachman/why: 7d35a60c2fc5ac25
+    origin: monitor
   approvals:
   - at: 2026-11-08T03:16:01.496189593Z
     by: Venkatraman B
     verdict: approved
     rev: 6673b0135286a9e0
     status: Planned
+  - at: 2026-11-25T14:29:55.44335388Z
+    by: Venkatraman B
+    verdict: approved
+    rev: e1b458e1b1470510
+    status: Completed
+    origin: monitor
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -202,4 +246,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-06T03:08:49.489386799Z
-updated_at: 2026-11-25T12:42:21.375773761Z
+updated_at: 2026-11-25T14:29:55.44335388Z

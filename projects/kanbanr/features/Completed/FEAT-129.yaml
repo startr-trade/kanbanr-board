@@ -84,14 +84,37 @@ definition:
       state: green
   approval:
     by: Venkatraman B
-    at: 2026-09-30T17:30:42.960031903Z
-    rev: 5865412342258efe
+    at: 2026-11-25T14:30:08.423956085Z
+    rev: 1b62c489dfcbdec8
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 593d982faa69d03c
+      "requirements/R-1/tests/view_daemon::the_monitor_is_served_from_the_binary_with_no_ui_dir": 9ebe688d584cd53b
+      requirements/R-2: 82de378acd939490
+      "requirements/R-2/tests/claude::tests::the_docs_guard_follows_a_symlinked_folder": 8fae607f22df8ba6
+      requirements/R-3: 7614ff2b3427f86b
+      requirements/R-3/tests/CI rust (windows-latest) builds and runs cargo test --workspace: 6afcfff1e40c171a
+      statement: 1c7dc5604cd1bc59
+      zachman/how: 54ae19fd39d683c2
+      zachman/what: d9ff6a5a7e82ef48
+      zachman/when: a6452388dc2a511e
+      zachman/where: 2de66e6557ab6358
+      zachman/who: d0fe9514c97d243e
+      zachman/why: 66ce41e13428d4f1
+    origin: monitor
   approvals:
   - at: 2026-09-30T17:30:42.960031903Z
     by: Venkatraman B
     verdict: approved
     rev: 5865412342258efe
     status: Planned
+  - at: 2026-11-25T14:30:08.423956085Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 1b62c489dfcbdec8
+    status: Completed
+    origin: monitor
 defect:
   severity: high
   introduced_by: FEAT-111
@@ -109,4 +132,4 @@ history:
   from: Completed
   to: Completed
 created_at: 2026-09-30T17:29:55.798312698Z
-updated_at: 2026-11-25T12:44:26.757795682Z
+updated_at: 2026-11-25T14:30:08.423956085Z

@@ -73,14 +73,37 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-11-03T13:21:39.621613852Z
-    rev: 09fd6e50f9fdfa8a
+    at: 2026-11-25T14:29:47.951287444Z
+    rev: eb67883ce85f97b5
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: e81a08440f7643a5
+      "requirements/R-1/tests/releases::tests::move_main_redates_the_release": 672eccc6d9c9bfb0
+      requirements/R-2: fe13b4e161d09b86
+      "requirements/R-2/tests/releases::tests::cut_plan_warns_of_a_stale_date": 4bf4de10b88ddb77
+      requirements/R-3: 0cb52fb8df1fcb87
+      "requirements/R-3/tests/local_mode::cli_release_redate": ddc76a38262e3c9e
+      statement: 8d43c9c82974f983
+      zachman/how: d6d62cf9046e1054
+      zachman/what: 7f7a8ea0762b09b0
+      zachman/when: c7953436bdb7281e
+      zachman/where: 7bc69290d23e4182
+      zachman/who: e19ffffe256a6cfb
+      zachman/why: 92d11a58efc0fdd4
+    origin: monitor
   approvals:
   - at: 2026-11-03T13:21:39.621613852Z
     by: Venkatraman B
     verdict: approved
     rev: 09fd6e50f9fdfa8a
     status: Planned
+  - at: 2026-11-25T14:29:47.951287444Z
+    by: Venkatraman B
+    verdict: approved
+    rev: eb67883ce85f97b5
+    status: Completed
+    origin: monitor
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -100,4 +123,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T13:15:56.237214384Z
-updated_at: 2026-11-25T12:42:36.130626981Z
+updated_at: 2026-11-25T14:29:47.951287444Z

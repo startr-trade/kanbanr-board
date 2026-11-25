@@ -75,14 +75,37 @@ definition:
       state: green
   approval:
     by: Venkatraman B
-    at: 2026-10-19T11:37:51.70919137Z
-    rev: d54bca15cf2e8b03
+    at: 2026-11-25T14:30:19.192210374Z
+    rev: 0e756c744828ae18
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: 17181736dbe381c1
+      requirements/R-1/tests/board_outside_the_fence_is_refused: 9e5c7db445de79bd
+      requirements/R-2: 4789aa6ce0aae751
+      "requirements/R-2/tests/local_mode::tests_run_inside_the_fence": 5d8756e24be54c84
+      requirements/R-3: 197abca132706eb4
+      "requirements/R-3/tests/manual: make ci fails when the real board moves": 7f8cb76f1b889d07
+      statement: 6df6f1377fb6d00e
+      zachman/how: 8984cb334af2908a
+      zachman/what: 3fbf3e46c9048e6f
+      zachman/when: ace2b01462c6327b
+      zachman/where: d4d6d9a9a369e4f5
+      zachman/who: ff85af3546314fb3
+      zachman/why: bd7177d9fa69342b
+    origin: monitor
   approvals:
   - at: 2026-10-19T11:37:51.70919137Z
     by: Venkatraman B
     verdict: approved
     rev: d54bca15cf2e8b03
     status: Planned
+  - at: 2026-11-25T14:30:19.192210374Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 0e756c744828ae18
+    status: Completed
+    origin: monitor
 history:
 - at: 2026-10-19T11:38:27.163135521Z
   from: Planned
@@ -91,4 +114,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-19T11:33:53.206681562Z
-updated_at: 2026-11-25T12:44:08.414150404Z
+updated_at: 2026-11-25T14:30:19.192210374Z

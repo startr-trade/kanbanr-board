@@ -66,13 +66,36 @@ definition:
       state: green
   approval:
     by: Venkatraman B
-    at: 2026-09-29T17:36:24.05893304Z
-    rev: d70caff773e12a26
+    at: 2026-11-25T14:30:04.893034294Z
+    rev: 911fd4de8c681509
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 570a76d5d655feff
+      requirements/R-1/tests/check_names_what_the_next_stage_needs: 559b7fe7c08ca88a
+      requirements/R-2: c740d940dddd1fce
+      "requirements/R-2/tests/tests::doctor_warns_only_about_the_current_stage": 7f9f42c975798b4b
+      requirements/R-3: 0cecdcc4ecfe44d8
+      "requirements/R-3/tests/manual: sign off from the Review page": d6b869849442325b
+      statement: 22277e416c184377
+      zachman/how: 4a9068c060e11a41
+      zachman/what: 5bbabf9f1dafc710
+      zachman/when: bbc00e4da3cab351
+      zachman/where: c5f8b5c358443056
+      zachman/who: 55f6a8689b2fb796
+      zachman/why: bd1082249ead832a
+    origin: monitor
   approvals:
   - at: 2026-09-29T17:36:24.05893304Z
     by: Venkatraman B
     verdict: approved
     rev: d70caff773e12a26
+  - at: 2026-11-25T14:30:04.893034294Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 911fd4de8c681509
+    status: Completed
+    origin: monitor
 history:
 - at: 2026-09-29T18:53:31.853262815Z
   from: Planned
@@ -81,4 +104,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T17:32:38.85486231Z
-updated_at: 2026-11-25T12:42:03.562869705Z
+updated_at: 2026-11-25T14:30:04.893034294Z

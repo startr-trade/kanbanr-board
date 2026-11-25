@@ -50,8 +50,23 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-11-07T18:37:50.658260244Z
-    rev: 71ff3355715c9607
+    at: 2026-11-25T14:29:57.662674971Z
+    rev: 631ecfa1bbbc7055
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 83891f0cd439f701
+      "requirements/R-1/tests/local_mode::cli_reads_in_an_untracked_folder_create_nothing": 7088c74bbeb68e06
+      requirements/R-2: d38d4beb2ca4c7e3
+      "requirements/R-2/tests/local_mode::cli_reads_in_an_untracked_folder_create_nothing": 7088c74bbeb68e06
+      statement: 209393a4ba55cc0c
+      zachman/how: 86fb81a0afdf09a7
+      zachman/what: ae5de111fe2d5d28
+      zachman/when: e0e8ba408705aba4
+      zachman/where: f300617ce914518d
+      zachman/who: 774265d15879f650
+      zachman/why: a3278bba4483137a
+    origin: monitor
   approvals:
   - at: 2026-09-29T07:29:57.420470+00:00
     by: Venkatraman B
@@ -62,6 +77,12 @@ definition:
     verdict: approved
     rev: 71ff3355715c9607
     status: Completed
+  - at: 2026-11-25T14:29:57.662674971Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 631ecfa1bbbc7055
+    status: Completed
+    origin: monitor
 defect:
   severity: medium
   found_in: downstream project setup (FEAT-100 walk)
@@ -76,4 +97,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T07:27:39.47383183Z
-updated_at: 2026-11-25T12:42:46.891789276Z
+updated_at: 2026-11-25T14:29:57.662674971Z

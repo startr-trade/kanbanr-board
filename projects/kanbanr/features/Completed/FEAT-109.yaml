@@ -55,13 +55,34 @@ definition:
       state: green
   approval:
     by: Venkatraman B
-    at: 2026-09-29T09:06:08.393312044Z
-    rev: c001b709721bef1f
+    at: 2026-11-25T14:29:59.930805043Z
+    rev: e9028fd5dbc80dec
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 76923dd6bde1506e
+      "requirements/R-1/tests/tests::the_review_queue_lists_work_finished_without_agreement": 805240b1fd88f727
+      requirements/R-2: ec1e42bd1bc56652
+      "requirements/R-2/tests/manual: ratify an unratified item from the Review page and see doctor go quiet": 1a0a0afe2a5e13c6
+      statement: 5e1933ed51f594f1
+      zachman/how: bd2c3a6b60355df1
+      zachman/what: f31f5cff625d5d90
+      zachman/when: f6707e2721145457
+      zachman/where: ba39c44296790578
+      zachman/who: 54da70922342d671
+      zachman/why: 09eda46a4522c77d
+    origin: monitor
   approvals:
   - at: 2026-09-29T09:06:08.393312044Z
     by: Venkatraman B
     verdict: approved
     rev: c001b709721bef1f
+  - at: 2026-11-25T14:29:59.930805043Z
+    by: Venkatraman B
+    verdict: approved
+    rev: e9028fd5dbc80dec
+    status: Completed
+    origin: monitor
 history:
 - at: 2026-09-29T09:06:08.438240164Z
   from: Planned
@@ -70,4 +91,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T09:05:12.483092266Z
-updated_at: 2026-11-25T12:42:49.783729932Z
+updated_at: 2026-11-25T14:29:59.930805043Z

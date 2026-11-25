@@ -90,8 +90,28 @@ definition:
       checked_rev: 1138833941f4
   approval:
     by: Venkatraman B
-    at: 2026-10-19T15:42:00.498972163Z
-    rev: 7f0b58258d76b906
+    at: 2026-11-25T14:30:14.80744583Z
+    rev: 87090cbc86caab65
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: f0e7da8a49ed7791
+      requirements/R-1/tests/patch_release_branches_from_parent_tag: abcf5132fc6afd0d
+      requirements/R-2: b532242569cbb28c
+      "requirements/R-2/tests/releases::tests::patch_release_notes_show_parent_and_additions": d3cc8a44e40169c3
+      requirements/R-3: be4ca928d724f849
+      "requirements/R-3/tests/local_mode::patch_release_reports_forward_merge": 4885b73765d1f427
+      requirements/R-4: 42c70117f90f7039
+      "requirements/R-4/tests/local_mode::promote_without_branch_makes_it_first": 0046c8dc09dff11b
+      requirements/R-5: 46b145740a00e45d
+      requirements/R-5/tests/patch_production_tags_without_moving_main: 0affe278d5d18899
+      statement: 421bc015b8308474
+      zachman/how: c59db7a9295c7eaa
+      zachman/what: 0486cd93d6055dca
+      zachman/when: 5dae8ad295721701
+      zachman/where: 9246638ed8366986
+      zachman/who: e539c0beeb8976e1
+      zachman/why: 7f77c21a95a80ed0
+    origin: monitor
   approvals:
   - at: 2026-10-19T15:20:40.968618804Z
     by: Venkatraman B
@@ -103,6 +123,12 @@ definition:
     verdict: approved
     rev: 7f0b58258d76b906
     status: Planned
+  - at: 2026-11-25T14:30:14.80744583Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 87090cbc86caab65
+    status: Completed
+    origin: monitor
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -123,4 +149,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-17T08:15:34.298340055Z
-updated_at: 2026-11-25T12:44:30.410842005Z
+updated_at: 2026-11-25T14:30:14.80744583Z

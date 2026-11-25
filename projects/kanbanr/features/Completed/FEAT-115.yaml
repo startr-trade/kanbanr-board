@@ -65,13 +65,36 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-09-29T17:35:58.761509974Z
-    rev: fb4b0029894539bc
+    at: 2026-11-25T14:30:03.469290774Z
+    rev: 78e135dbe3573524
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: c3f0a1764ee9b1f2
+      requirements/R-1/tests/start_branches_where_the_gate_says: c75602668b5b8bbb
+      requirements/R-2: 015155320cbb3e46
+      "requirements/R-2/tests/local_mode::finish_reaches_a_terminal_through_an_allowed_edge": 6712f95865c6fd2f
+      requirements/R-3: 6fa24246e29eb820
+      "requirements/R-3/tests/tests::auto_advance_respects_the_gate": 966c9322abab35a4
+      statement: 83013ca7990f7535
+      zachman/how: 499d4e42fb2e02cd
+      zachman/what: 78d10c4bd1fa02e5
+      zachman/when: 368f170949d6808a
+      zachman/where: f88dbf7f70d5a3db
+      zachman/who: 30f92be341561a81
+      zachman/why: eaf9f9035f6de872
+    origin: monitor
   approvals:
   - at: 2026-09-29T17:35:58.761509974Z
     by: Venkatraman B
     verdict: approved
     rev: fb4b0029894539bc
+  - at: 2026-11-25T14:30:03.469290774Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 78e135dbe3573524
+    status: Completed
+    origin: monitor
 history:
 - at: 2026-09-29T18:40:57.562379349Z
   from: Planned
@@ -80,4 +103,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T17:32:38.854203312Z
-updated_at: 2026-11-25T12:43:07.003879932Z
+updated_at: 2026-11-25T14:30:03.469290774Z

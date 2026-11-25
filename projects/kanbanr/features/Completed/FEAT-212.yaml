@@ -258,8 +258,8 @@ definition:
       checked_rev: 7b361ee2b366388926f85d11eeabfcf29fd84611
   approval:
     by: Venkatraman B
-    at: 2026-11-15T15:15:30.347838493Z
-    rev: 8e915ef4f331a6d2
+    at: 2026-11-25T14:29:46.617239892Z
+    rev: 07a9753b08aaf1e7
     parts:
       goals/G-0: ca57efb09b834c03
       goals/G-4: ca6587b09b8ed8a7
@@ -274,7 +274,7 @@ definition:
       requirements/R-11/tests/failed_promotion_undoes_every_step: 6e1b266d9085df94
       requirements/R-12: 3abe07942ec6ef65
       "requirements/R-12/tests/manual: on kanbanr's board, v0.3.0 goes Promote to candidate, Promote to main, then Cut v0.3.0 disabled until main is pushed, then one click cuts it, in light and dark": 7a7e9dbe8923ed45
-      requirements/R-12/tests/release_plan_route_matches_promote: 4310846cfec78d97
+      "requirements/R-12/tests/view_daemon::release_plan_route_matches_promote": 7261285108ea6af7
       "requirements/R-12/tests/web::release_button_says_what_it_does": 50348067d99acf8f
       requirements/R-13: 79560b0fe0377ab3
       requirements/R-13/tests/promote_plan_changes_nothing: ec8abf780252dceb
@@ -291,7 +291,7 @@ definition:
       requirements/R-2/tests/release_gates_validated: 6831d3dcea6ba2a4
       requirements/R-3: c70091913c145d30
       requirements/R-3/tests/default_release_gates_reproduce_today: 645d0e319087b269
-      requirements/R-3/tests/promote_production_cuts_tags_merges: fb76f5b30cd5902d
+      "requirements/R-3/tests/local_mode::promote_production_cuts_tags_merges": ede92666aa5f9898
       requirements/R-4: d5b9a503f0f503b9
       requirements/R-4/tests/condition_met_by_same_promotion_counts: 4a439581cfbcb407
       requirements/R-4/tests/promotion_refused_lists_every_missing_condition: cbc4cb7ba4df1e86
@@ -331,6 +331,13 @@ definition:
     rev: 8e915ef4f331a6d2
     status: Completed
     origin: monitor
+  - at: 2026-11-25T14:29:46.617239892Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 07a9753b08aaf1e7
+    status: Completed
+    origin: monitor
+    scope: tests
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -351,4 +358,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-21T15:00:18.951679311Z
-updated_at: 2026-11-25T12:44:45.82922087Z
+updated_at: 2026-11-25T14:29:46.617239892Z

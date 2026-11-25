@@ -84,14 +84,39 @@ definition:
       state: green
   approval:
     by: Venkatraman B
-    at: 2026-10-05T10:41:55.979282839Z
-    rev: c873e44b2b5f4c8f
+    at: 2026-11-25T14:30:11.979426953Z
+    rev: 8b7dfb5b63779c96
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 6b23aa0a262aebf2
+      "requirements/R-1/tests/tests::doctor_reports_a_newer_or_edited_process": bb94936a1a5cc6c5
+      requirements/R-2: d76cffa6d71b12b8
+      "requirements/R-2/tests/local_mode::process_diff_names_what_changed": 45c71fa4c2f42344
+      requirements/R-3: 70f9033b7dabb21c
+      "requirements/R-3/tests/local_mode::update_applies_on_request_and_keeps_occupied_statuses": b76201f490c2c139
+      requirements/R-4: 8fb8c5dabaab94ba
+      requirements/R-4/tests/the Workflow page shows the process and its drift (headless screenshot): bc44328f20e8f948
+      statement: df2d9168a382d8e4
+      zachman/how: ad319b2cca9f8132
+      zachman/what: adb1cd2c6af316cf
+      zachman/when: 81b330dbce773984
+      zachman/where: e8421b643d9e2d8e
+      zachman/who: 763c99cb676fded6
+      zachman/why: 6f1c5a790682492c
+    origin: monitor
   approvals:
   - at: 2026-10-05T10:41:55.979282839Z
     by: Venkatraman B
     verdict: approved
     rev: c873e44b2b5f4c8f
     status: Planned
+  - at: 2026-11-25T14:30:11.979426953Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 8b7dfb5b63779c96
+    status: Completed
+    origin: monitor
 history:
 - at: 2026-10-05T11:24:16.118563621Z
   from: Planned
@@ -100,4 +125,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-05T03:13:21.044106841Z
-updated_at: 2026-11-25T12:43:43.487628131Z
+updated_at: 2026-11-25T14:30:11.979426953Z

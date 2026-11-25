@@ -66,13 +66,36 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-09-29T17:36:04.520141275Z
-    rev: a7385fec7f8540c9
+    at: 2026-11-25T14:30:04.157452485Z
+    rev: 62bf32a0ebe82266
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 76c3ea7f203d84c0
+      "requirements/R-1/tests/tests::presets_apply_with_their_gates": 5329f6b39158948a
+      requirements/R-2: 493053cfaa850c49
+      "requirements/R-2/tests/tests::an_unknown_preset_is_refused": a0256747645a8f50
+      requirements/R-3: 8326f09bb77d0173
+      "requirements/R-3/tests/tests::workflow_files_round_trip": 303722f254033416
+      statement: 114ca4ce6e2a9606
+      zachman/how: 98ab36a5e9f88e73
+      zachman/what: 2a7fa0d97438de02
+      zachman/when: 6abe6a29bdd835d3
+      zachman/where: 1a5a66ac956114ba
+      zachman/who: a7f992f39bd672a8
+      zachman/why: ff96ccec4f9d3851
+    origin: monitor
   approvals:
   - at: 2026-09-29T17:36:04.520141275Z
     by: Venkatraman B
     verdict: approved
     rev: a7385fec7f8540c9
+  - at: 2026-11-25T14:30:04.157452485Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 62bf32a0ebe82266
+    status: Completed
+    origin: monitor
 history:
 - at: 2026-09-29T18:45:11.961128382Z
   from: Planned
@@ -84,4 +107,4 @@ history:
   from: Completed
   to: Completed
 created_at: 2026-09-29T17:32:38.854576938Z
-updated_at: 2026-11-25T12:43:10.058737221Z
+updated_at: 2026-11-25T14:30:04.157452485Z

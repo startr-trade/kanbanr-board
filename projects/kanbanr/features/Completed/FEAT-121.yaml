@@ -56,13 +56,33 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-09-29T17:53:14.999716616Z
-    rev: f462bdb5340bb5c9
+    at: 2026-11-25T14:30:06.979258028Z
+    rev: 17f39a2ba4d89a17
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 3496e4c7677ed190
+      "requirements/R-1/tests/tests::the_estimate_unit_drives_capacity_and_checks": 86df059228749aa0
+      requirements/R-2: af2803158adaf61c
+      "requirements/R-2/tests/tests::cadence_capabilities_are_off_unless_switched_on": 2c42d411ca88371e
+      statement: c5244dadd952c7d8
+      zachman/how: 39b1fa52653382e8
+      zachman/what: fcea7c40a8aee465
+      zachman/when: b21af4a7617aa340
+      zachman/where: c735fefec2a3ccc0
+      zachman/who: 48217385f50336db
+      zachman/why: 2a6e93c5d1c63c36
+    origin: monitor
   approvals:
   - at: 2026-09-29T17:53:14.999716616Z
     by: Venkatraman B
     verdict: approved
     rev: f462bdb5340bb5c9
+  - at: 2026-11-25T14:30:06.979258028Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 17f39a2ba4d89a17
+    status: Completed
+    origin: monitor
 history:
 - at: 2026-09-29T19:03:47.959591076Z
   from: Planned
@@ -71,4 +91,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T17:32:38.856084488Z
-updated_at: 2026-11-25T12:43:23.770814701Z
+updated_at: 2026-11-25T14:30:06.979258028Z

@@ -103,8 +103,28 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-10-19T04:29:32.51444655Z
-    rev: db1c00475509ba7a
+    at: 2026-11-25T14:30:13.333923238Z
+    rev: 3309f911e8999d25
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      requirements/R-1: 2a681577ec6d44fa
+      "requirements/R-1/tests/tests::signoff_withdraw_stops_counting": 3be1ab6055987113
+      requirements/R-2: dd1fa8ec3bce5b58
+      "requirements/R-2/tests/tests::signoff_withdraw_requires_reason": 2b3e71acae701fc5
+      requirements/R-3: e04b76c7d2f6b3a0
+      "requirements/R-3/tests/tests::review_offers_only_next_stage_signoffs": 1968107d69cb66b2
+      requirements/R-4: 68d035d9fe5dba0a
+      "requirements/R-4/tests/tests::review_offers_signoff_only_when_requires_met": 66c01d750b8aff43
+      requirements/R-5: 50e94cdab4f0e034
+      "requirements/R-5/tests/tests::unapprove_requires_reason": cca8e0ac81e037e8
+      statement: a7769c71c1bfc1ff
+      zachman/how: 30461635bd5af9eb
+      zachman/what: ac7ca242dd79d443
+      zachman/when: 76cd8ca412049a9a
+      zachman/where: 516629cb7797bbd3
+      zachman/who: f1d1d4a83c363dc3
+      zachman/why: 32cb643d8e449245
+    origin: monitor
   approvals:
   - at: 2026-10-19T04:20:06.106863992Z
     by: Venkatraman B
@@ -116,6 +136,12 @@ definition:
     verdict: approved
     rev: db1c00475509ba7a
     status: Planned
+  - at: 2026-11-25T14:30:13.333923238Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 3309f911e8999d25
+    status: Completed
+    origin: monitor
 history:
 - at: 2026-10-19T04:44:17.967636228Z
   from: Planned
@@ -124,4 +150,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-16T15:12:32.560560984Z
-updated_at: 2026-11-25T12:43:50.850703419Z
+updated_at: 2026-11-25T14:30:13.333923238Z

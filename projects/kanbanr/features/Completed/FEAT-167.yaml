@@ -44,14 +44,32 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-10-05T02:45:21.674060317Z
-    rev: 47a2d80924e37012
+    at: 2026-11-25T14:30:09.806514449Z
+    rev: f88285984a3db8e0
+    parts:
+      goals/G-0: ca57efb09b834c03
+      requirements/R-1: 9d17859eed654271
+      "requirements/R-1/tests/editor::tests::concurrent_installs_do_not_share_a_download_folder": 8dd19e2f30c3ebc7
+      statement: 2a0b51d7036e281f
+      zachman/how: 96f72849572e9c23
+      zachman/what: fc0f08578bc7bcc2
+      zachman/when: 60f4eb492d42f5e5
+      zachman/where: fc66deaf98b9e2bf
+      zachman/who: 7b18990b5ed653dc
+      zachman/why: ce376351192d7347
+    origin: monitor
   approvals:
   - at: 2026-10-05T02:45:21.674060317Z
     by: Venkatraman B
     verdict: approved
     rev: 47a2d80924e37012
     status: Planned
+  - at: 2026-11-25T14:30:09.806514449Z
+    by: Venkatraman B
+    verdict: approved
+    rev: f88285984a3db8e0
+    status: Completed
+    origin: monitor
 defect:
   found_in: v0.1.6
   escaped: false
@@ -63,4 +81,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-05T02:43:34.02974961Z
-updated_at: 2026-11-25T12:43:30.355901369Z
+updated_at: 2026-11-25T14:30:09.806514449Z

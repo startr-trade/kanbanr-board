@@ -62,13 +62,36 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-09-29T17:35:54.593330173Z
-    rev: 8afba1e25a6b7e2d
+    at: 2026-11-25T14:30:02.754946369Z
+    rev: f2184dc2060c80a4
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-3: ca5b55b09b862f2c
+      requirements/R-1: a62962a949f07030
+      "requirements/R-1/tests/tests::signoffs_are_recorded_with_identity_and_revision": 9a0f82477f3728a5
+      requirements/R-2: cb2955651bf9087d
+      "requirements/R-2/tests/tests::a_signoff_lapses_when_the_definition_changes": c19fdfe1b28edac6
+      requirements/R-3: f271c36581eef9ea
+      "requirements/R-3/tests/tests::a_signoff_needs_an_identity": 7e76f903ff92bd03
+      statement: b44042901e4d94d2
+      zachman/how: fda06169c38cdff9
+      zachman/what: 561c50eb9db1f104
+      zachman/when: 20b65f3d240c0dc5
+      zachman/where: 794aaf87c935cdb7
+      zachman/who: 80c765d00ee48285
+      zachman/why: 6afa46897605f615
+    origin: monitor
   approvals:
   - at: 2026-09-29T17:35:54.593330173Z
     by: Venkatraman B
     verdict: approved
     rev: 8afba1e25a6b7e2d
+  - at: 2026-11-25T14:30:02.754946369Z
+    by: Venkatraman B
+    verdict: approved
+    rev: f2184dc2060c80a4
+    status: Completed
+    origin: monitor
 history:
 - at: 2026-09-29T18:37:06.03396755Z
   from: Planned
@@ -77,4 +100,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T17:32:38.85391093Z
-updated_at: 2026-11-25T12:43:04.950365042Z
+updated_at: 2026-11-25T14:30:02.754946369Z

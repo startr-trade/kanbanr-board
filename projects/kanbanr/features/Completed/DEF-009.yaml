@@ -85,14 +85,40 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-11-04T15:11:13.76551089Z
-    rev: 997885b5bf323950
+    at: 2026-11-25T14:29:49.445410992Z
+    rev: d52b01dc2fc58d52
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 250310706016ca07
+      requirements/R-1/tests/feature_show_json_is_the_item: 10049531a760d743
+      requirements/R-2: 122574bd917f0098
+      "requirements/R-2/tests/local_mode::why_json_names_the_requirement_and_goal": ac31492416255050
+      requirements/R-2/tests/why_json_without_a_reference_is_empty_not_text: 018612dcfb5c9b44
+      requirements/R-3: 1220720ef6502203
+      requirements/R-3/tests/board_json_lists_states_and_items: 4158f893fc4f9fae
+      requirements/R-4: fad03bec5a33f911
+      "requirements/R-4/tests/local_mode::every_read_command_prints_json_with_the_flag": 5f809c99b41d61b4
+      statement: a60258313241608e
+      zachman/how: 7bb078dee47d9300
+      zachman/what: bd85c63a9d873b86
+      zachman/when: fb229eb53aba551d
+      zachman/where: 10e24ead0c48289e
+      zachman/who: 505307eb4b4baa6d
+      zachman/why: 02d4bbf37ca9f266
+    origin: monitor
   approvals:
   - at: 2026-11-04T15:11:13.76551089Z
     by: Venkatraman B
     verdict: approved
     rev: 997885b5bf323950
     status: Planned
+  - at: 2026-11-25T14:29:49.445410992Z
+    by: Venkatraman B
+    verdict: approved
+    rev: d52b01dc2fc58d52
+    status: Completed
+    origin: monitor
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -112,4 +138,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T14:27:48.243064648Z
-updated_at: 2026-11-25T12:42:40.248191255Z
+updated_at: 2026-11-25T14:29:49.445410992Z

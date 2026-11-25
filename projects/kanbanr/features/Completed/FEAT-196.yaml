@@ -51,8 +51,21 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-10-19T15:42:00.560380757Z
-    rev: 836c3e840ce09f92
+    at: 2026-11-25T14:30:19.84504944Z
+    rev: 7eed0f671eae7e1f
+    parts:
+      goals/G-0: ca57efb09b834c03
+      requirements/R-1: 0cd6fd5e381caab4
+      "requirements/R-1/tests/daylog::tests::append_never_recreates_a_project": 78d90b7f36565de8
+      "requirements/R-1/tests/local_mode::project_delete_leaves_no_folder": c14f4424dcc30d93
+      statement: 5cced6d4c72fb895
+      zachman/how: 9f00fc2fc0e45294
+      zachman/what: 1ee29b21b4dac787
+      zachman/when: 1341da0a2b081146
+      zachman/where: 6167628dbaa99008
+      zachman/who: e45fb1709308c3ef
+      zachman/why: 713a43eb41b0f13d
+    origin: monitor
   approvals:
   - at: 2026-10-19T15:20:48.045302974Z
     by: Venkatraman B
@@ -64,6 +77,12 @@ definition:
     verdict: approved
     rev: 836c3e840ce09f92
     status: Planned
+  - at: 2026-11-25T14:30:19.84504944Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 7eed0f671eae7e1f
+    status: Completed
+    origin: monitor
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -84,4 +103,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-19T15:13:27.76530199Z
-updated_at: 2026-11-25T12:44:09.521132971Z
+updated_at: 2026-11-25T14:30:19.84504944Z

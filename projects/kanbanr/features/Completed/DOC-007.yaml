@@ -124,14 +124,47 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-11-08T03:15:59.031672023Z
-    rev: fee3a75aa459295c
+    at: 2026-11-25T14:29:54.003757697Z
+    rev: 9f461d392c2410c0
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: db2c03b109fa7568
+      requirements/R-1/tests/test_guides.PipelineTests.every_guide_with_releases_links_the_pipeline_page: eaa1a9a0ca172559
+      requirements/R-2: 6739b614c714ccd4
+      requirements/R-2/tests/test_guides.PipelineTests.the_pipeline_page_covers_each_topic: 8131029a3a76caf7
+      requirements/R-3: c1612e9c62417ea6
+      requirements/R-3/tests/test_guides.WordingTests.no_guide_names_a_host: ed139f1d9d2752de
+      requirements/R-4: dfbca3afb8218852
+      requirements/R-4/tests/test_guides.ExampleTests.every_with_claude_guide_explains_the_interface_question: 0102612563c0708c
+      requirements/R-4/tests/test_guides.ExampleTests.first_item_prompts_describe_a_person: 08803e40424b21b2
+      requirements/R-5: 4805a7b13caf66c1
+      requirements/R-5/tests/test_guides.SkillTests.the_skill_asks_the_interface_question: ef1e0b5eefce1c76
+      requirements/R-6: c6f89b951a1a48ce
+      requirements/R-6/tests/test_guides.SkillTests.the_skill_designs_a_pipeline_in_the_guides_order: 52786fd431729ab8
+      requirements/R-7: 3844002779d5e62b
+      "requirements/R-7/tests/ci::workflows/Every page is in the table of contents": 41002a2f567efbc5
+      requirements/R-7/tests/test_guides.PipelineTests.the_index_and_summary_list_the_pipeline_page: 6d6de41a08824c19
+      statement: e246611f5e707a93
+      zachman/how: 4b26baa31e1e002a
+      zachman/what: 5a2f3f652e889b39
+      zachman/when: f83c67000e8cb3ae
+      zachman/where: e096be68d799552a
+      zachman/who: ca1ff32efe0f7992
+      zachman/why: c74d01d7a539bf07
+    origin: monitor
   approvals:
   - at: 2026-11-08T03:15:59.031672023Z
     by: Venkatraman B
     verdict: approved
     rev: fee3a75aa459295c
     status: Planned
+  - at: 2026-11-25T14:29:54.003757697Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 9f461d392c2410c0
+    status: Completed
+    origin: monitor
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -151,4 +184,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-07T12:52:59.056154689Z
-updated_at: 2026-11-25T12:42:01.872789395Z
+updated_at: 2026-11-25T14:29:54.003757697Z

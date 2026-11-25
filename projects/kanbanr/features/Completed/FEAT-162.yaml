@@ -35,14 +35,33 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-10-04T18:20:52.160651789Z
-    rev: d1bd0492e2adda60
+    at: 2026-11-25T14:30:09.135228906Z
+    rev: 09c14b5e46c8f9e7
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-3: ca5b55b09b862f2c
+      requirements/R-1: 83582caabb72e6a2
+      "requirements/R-1/tests/tests::timestamps_with_different_fraction_lengths_order_by_instant": 6fb8af92b55793fa
+      statement: a14589c7a526f034
+      zachman/how: 2ad7f26dc659243e
+      zachman/what: 850d7c784fdd71ba
+      zachman/when: 0bbd1862565e229b
+      zachman/where: b22ae226e5acb857
+      zachman/who: d1c2722bff952f3d
+      zachman/why: 654d58e2cdc7eba2
+    origin: monitor
   approvals:
   - at: 2026-10-04T18:20:52.160651789Z
     by: Venkatraman B
     verdict: approved
     rev: d1bd0492e2adda60
     status: Planned
+  - at: 2026-11-25T14:30:09.135228906Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 09c14b5e46c8f9e7
+    status: Completed
+    origin: monitor
 defect:
   severity: medium
   found_in: CI (macOS)
@@ -57,4 +76,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-04T18:20:07.594691804Z
-updated_at: 2026-11-25T12:43:29.254062653Z
+updated_at: 2026-11-25T14:30:09.135228906Z

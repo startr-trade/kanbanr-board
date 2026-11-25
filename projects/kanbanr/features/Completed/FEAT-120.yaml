@@ -73,13 +73,38 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-09-29T17:53:13.937313596Z
-    rev: 02e8a0dca457af1f
+    at: 2026-11-25T14:30:06.265242593Z
+    rev: 58f3ac79253358f7
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-4: ca6587b09b8ed8a7
+      requirements/R-1: 112675952b0d1fd8
+      "requirements/R-1/tests/tests::a_cut_ships_only_what_is_done": 13f0a2fd48e71dd6
+      requirements/R-2: be17c896d7d5a9ba
+      "requirements/R-2/tests/tests::a_cut_writes_release_notes": 315a3c6b37cfc93f
+      requirements/R-3: 036a4b37340641ed
+      "requirements/R-3/tests/tests::a_cut_carries_unfinished_items": e5c9f4ebff3998a9
+      requirements/R-4: 9eed8d6c3fd1095e
+      "requirements/R-4/tests/tests::releases_only_where_switched_on": b1e106f29d1012bb
+      statement: fa321e1ab46ddb78
+      zachman/how: 9462c516a59598ef
+      zachman/what: 22b7d7f47a24902c
+      zachman/when: 255c29b61b5566d3
+      zachman/where: d6ee51cc54cd6a50
+      zachman/who: 787b2de78f98b8c4
+      zachman/why: 2f70dc5b05b611a5
+    origin: monitor
   approvals:
   - at: 2026-09-29T17:53:13.937313596Z
     by: Venkatraman B
     verdict: approved
     rev: 02e8a0dca457af1f
+  - at: 2026-11-25T14:30:06.265242593Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 58f3ac79253358f7
+    status: Completed
+    origin: monitor
 history:
 - at: 2026-09-29T19:19:17.900530598Z
   from: Planned
@@ -88,4 +113,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T17:32:38.855786965Z
-updated_at: 2026-11-25T12:43:20.262727083Z
+updated_at: 2026-11-25T14:30:06.265242593Z

@@ -93,14 +93,41 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-10-05T10:41:55.920211039Z
-    rev: cb800d2534817828
+    at: 2026-11-25T14:30:11.260436683Z
+    rev: a45297eca7f5480c
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 21d7b548e30338d7
+      "requirements/R-1/tests/tests::save_keeps_the_process_where_chosen_and_versions_changes": 32abe8626f8de0a9
+      requirements/R-2: 9ff6f5103f957281
+      "requirements/R-2/tests/tests::a_name_resolves_board_then_personal_then_builtin": fe34edea46665327
+      requirements/R-3: 65f2b9b3f9d49a9c
+      requirements/R-3/tests/a_teammate_clone_applies_the_boards_process: b62318337310e1fa
+      requirements/R-4: b74e72cb35d9d582
+      "requirements/R-4/tests/tests::applying_a_named_process_records_where_it_came_from": 9c187deba96a58e1
+      requirements/R-5: f01489086801d546
+      "requirements/R-5/tests/local_mode::the_personal_folder_is_never_a_marker": 0207e840d9ef7c3c
+      statement: 88e2aa0c22d88e7b
+      zachman/how: 65fdb7651f9b68a6
+      zachman/what: e4da9929382439b1
+      zachman/when: 813304487813f158
+      zachman/where: 82741fab60af3b65
+      zachman/who: 105afd1d885fdc27
+      zachman/why: d74ace77f20d1d20
+    origin: monitor
   approvals:
   - at: 2026-10-05T10:41:55.920211039Z
     by: Venkatraman B
     verdict: approved
     rev: cb800d2534817828
     status: Planned
+  - at: 2026-11-25T14:30:11.260436683Z
+    by: Venkatraman B
+    verdict: approved
+    rev: a45297eca7f5480c
+    status: Completed
+    origin: monitor
 history:
 - at: 2026-10-05T10:56:22.350037852Z
   from: Planned
@@ -109,4 +136,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-05T03:13:20.896351338Z
-updated_at: 2026-11-25T12:43:40.247212103Z
+updated_at: 2026-11-25T14:30:11.260436683Z

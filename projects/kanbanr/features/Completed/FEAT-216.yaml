@@ -97,8 +97,30 @@ definition:
       state: planned
   approval:
     by: Venkatraman B
-    at: 2026-11-03 13:19:05.024806+00:00
-    rev: 8f7014dc844b38ae
+    at: 2026-11-25T14:29:47.231762558Z
+    rev: 9f5d43a16b2d7927
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: 059f651894715229
+      requirements/R-1/tests/release_notes_read_from_the_release_branch: 4b9c2640388e6271
+      requirements/R-2: 19f5a2c753700fa6
+      "requirements/R-2/tests/releases::tests::saving_notes_moves_main_that_holds_the_release": 57c06ea6d652fa92
+      requirements/R-2/tests/set_release_notes_commits_onto_the_release_branch: 9b6e3abe39d72a76
+      requirements/R-3: ea8484cddb028722
+      requirements/R-3/tests/cli_release_notes_shows_and_saves: 51856ac4cd8cf9bb
+      requirements/R-4: 64f6bec3973b002f
+      "requirements/R-4/tests/manual: a candidate's notes edited and saved from the Releases page in light and dark": 3fcb1c28e79110ef
+      "requirements/R-4/tests/web::release_notes_section": c99399fd80084dc0
+      statement: c3a36fea67ba503b
+      zachman/how: b632f15629c3de0f
+      zachman/what: 68c516b3b090ef6c
+      zachman/when: 5766137d1dae384d
+      zachman/where: adb5959de61d59a6
+      zachman/who: af2f0bf797a7f45b
+      zachman/why: 568d59d8d991a2c0
+    origin: monitor
   approvals:
   - at: 2026-10-21 20:03:13.523154+00:00
     by: Venkatraman B
@@ -115,6 +137,12 @@ definition:
     verdict: approved
     rev: 8f7014dc844b38ae
     status: Completed
+  - at: 2026-11-25T14:29:47.231762558Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 9f5d43a16b2d7927
+    status: Completed
+    origin: monitor
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -150,4 +178,4 @@ history:
   from: Completed
   to: Completed
 created_at: 2026-10-21T20:02:31.534402216Z
-updated_at: 2026-11-25T12:44:10.659047781Z
+updated_at: 2026-11-25T14:29:47.231762558Z

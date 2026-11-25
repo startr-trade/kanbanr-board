@@ -50,8 +50,23 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-09-29T17:37:14.841003166Z
-    rev: e4b39e260c83d2bb
+    at: 2026-11-25T14:30:00.601795547Z
+    rev: 3b97b7bd9911ddb3
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 2e9a9c1dfca2fbb8
+      "requirements/R-1/tests/claude::tests::the_docs_guard_ignores_paths_outside_the_repo": 9da70df290c55c47
+      requirements/R-2: 074cbaeddea46e6e
+      "requirements/R-2/tests/claude::tests::the_docs_guard_suggests_a_usable_board_path": 93de7bf76c665c3d
+      statement: fcb5d5ab8a3f1b08
+      zachman/how: 8dd2f96e6fdcedef
+      zachman/what: 02c7af69fcbe5011
+      zachman/when: 76b9efc563f38007
+      zachman/where: 55bb9179bc6c5d50
+      zachman/who: 2822aeefea097fa8
+      zachman/why: debe9a43f0afe4d7
+    origin: monitor
   approvals:
   - at: 2026-09-29T17:35:35.919249081Z
     by: Venkatraman B
@@ -61,6 +76,12 @@ definition:
     by: Venkatraman B
     verdict: approved
     rev: e4b39e260c83d2bb
+  - at: 2026-11-25T14:30:00.601795547Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 3b97b7bd9911ddb3
+    status: Completed
+    origin: monitor
 defect:
   severity: medium
   introduced_by: FEAT-065
@@ -76,4 +97,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T17:32:38.853476088Z
-updated_at: 2026-11-25T12:42:52.166131119Z
+updated_at: 2026-11-25T14:30:00.601795547Z

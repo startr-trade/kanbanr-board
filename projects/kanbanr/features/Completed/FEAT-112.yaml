@@ -56,8 +56,23 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-09-29T17:37:14.864483402Z
-    rev: ccc3310b789c1f73
+    at: 2026-11-25T14:30:01.279243723Z
+    rev: 9e34ea7098a3670b
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-2: ca5e7fb09b88ac61
+      requirements/R-1: 76ef585c11e8eda6
+      "requirements/R-1/tests/tests::readiness_is_one_answer_across_surfaces": 63aa19c4b7a697de
+      requirements/R-2: 364699bc53c95720
+      "requirements/R-2/tests/readiness::tests::readiness_golden_matches_legacy_reports": ae8187ace10cec9c
+      statement: 218bc542e0094359
+      zachman/how: b1a7b5f5f615ea98
+      zachman/what: 600c8b03a50b25e2
+      zachman/when: 7dfcd3e232cc26b3
+      zachman/where: 00ec914dd5dd897a
+      zachman/who: b533f6f3dbe24add
+      zachman/why: 907f8e772441f230
+    origin: monitor
   approvals:
   - at: 2026-09-29T17:35:45.823874467Z
     by: Venkatraman B
@@ -67,6 +82,12 @@ definition:
     by: Venkatraman B
     verdict: approved
     rev: ccc3310b789c1f73
+  - at: 2026-11-25T14:30:01.279243723Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 9e34ea7098a3670b
+    status: Completed
+    origin: monitor
 history:
 - at: 2026-09-29T17:39:05.553855279Z
   from: Planned
@@ -75,4 +96,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T17:32:38.853494381Z
-updated_at: 2026-11-25T12:42:54.80263712Z
+updated_at: 2026-11-25T14:30:01.279243723Z

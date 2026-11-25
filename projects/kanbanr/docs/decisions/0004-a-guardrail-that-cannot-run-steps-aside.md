@@ -63,6 +63,12 @@ rather than assuming the hooks caught everything.
 its `command -v kanbanr >/dev/null 2>&1 || exit 0` guard; `cli_git_guardrails_in_a_scratch_repo`
 exercises what does refuse and what does not.
 
+Provenance of a delegation is not a guardrail: when the board's history cannot be read it fails
+closed and says why ([DEF-080](/p/kanbanr/feature/DEF-080), applied 26 Nov 2026).
+`decisions::grant_provenance` answers `Unverifiable` with the reason, naming the repository, and
+the write path refuses an agent's verdict under that delegation, "could not be checked: <why>",
+rather than stepping aside.
+
 
 ## Amended by DEF-027 (2026-11-08)
 
@@ -105,3 +111,4 @@ real board. An agent may not assign `TMPDIR`, since the guard reads the temporar
 
 Compliance: `agentscope::tests` for `is_temporary_board`, and the guard tests in `kanbanr-cli` for a
 temporary board by literal path and by `$TMPDIR`.
+

@@ -1,0 +1,24 @@
+id: 20261125T094657Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:DEF-088
+fields:
+  outcome: confirmed
+  why: DEF-088 is about release notes --changelog section headings (releaseprep fill_section, set_release_notes); FTR-041 added reads to releases.rs only and its main.rs change is a test; the notes write is untouched.
+  covers:
+    text_changed_at: 2026-11-17T06:00:10+05:30
+    text_hash: 44efa471b889af03
+    commits:
+    - 251e4dfb6b07103edf853f746da029cc8a1656b7
+    - c1a9640c303929b9d72a55c70a180570a2fcb32e
+    edits: []
+sources:
+- label: release notes --changelog keeps a section's own heading, so the changelog gets the version twice and no command can remove the copy
+  url: item:DEF-088
+- label: FTR-041 change
+  url: commit:c1a9640c303929b9d72a55c70a180570a2fcb32e
+by: Claude
+origin: conversation
+at: 2026-11-25T09:46:57.555458239Z
+rev: c1a9640c303929b9d72a55c70a180570a2fcb32e

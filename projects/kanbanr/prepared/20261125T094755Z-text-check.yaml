@@ -1,0 +1,25 @@
+id: 20261125T094755Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:FTR-047
+fields:
+  outcome: confirmed
+  why: FTR-047 plans the grouped nav and its CSS/CI wiring (ci.yml, package.json, render.mjs, styles.css); FTR-041's additions to those files are its own Releases checks and rules, with no change to the nav behaviour the item states.
+  covers:
+    text_changed_at: 2026-11-17T19:30:08+05:30
+    text_hash: 2c791bfb037d746b
+    commits:
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+    edits:
+    - 6de2cffe88c03184dd8ce6745a4e6daedb14dcc4
+sources:
+- label: Grouped navigation, and a mobile menu, for the monitor
+  url: item:FTR-047
+- label: FTR-041 change
+  url: commit:fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+by: Claude
+origin: conversation
+at: 2026-11-25T09:47:55.252286482Z
+rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5

@@ -404,6 +404,48 @@ definition:
     position: d7eb2e83c68a18aa58ea71637506a31ecf9a2055
     docs_read:
       CHANGELOG.md: fc1b7ffe3abaa19c101d8e0702e9cceb78f020e4
+  - id: design-review
+    by: Claude
+    at: 2026-11-25T09:14:21.735513278Z
+    rev: c03dda3c50a4794b
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 9fc705472016b0af
+      "requirements/R-1/tests/web::check_contrast_pairs": 0ca18defb07a2370
+      requirements/R-2: 2852b22587ced34f
+      "requirements/R-2/tests/web::check_min_font_size": 16301f1c326c82c4
+      requirements/R-3: 069125c8a6e2ed1f
+      "requirements/R-3/tests/web::check_focus_visible": d3c78e65593256ad
+      requirements/R-4: be8cf6992f6d9f20
+      "requirements/R-4/tests/web::check_markdown_demotes_headings_below_the_page_title": 9a6948657580e4f8
+      "requirements/R-4/tests/web::check_one_h1_per_page": c28dcada7a52d560
+      requirements/R-5: e8ca5261b3f4c364
+      "requirements/R-5/tests/web::check_cards_and_rows_have_headings": f47f7514cbfd46e8
+      requirements/R-6: 90726c6154866e88
+      "requirements/R-6/tests/web::check_text_alternatives_for_dot_icons_and_inputs": 887347208ddc121d
+      requirements/R-7: 8c3b57a332ad9afc
+      "requirements/R-7/tests/manual: the corrected colours and sizes still read as intended in both themes": 84a7e65c3231750e
+      "requirements/R-7/tests/walkthrough: every monitor page has one h1, no text under 13 px, no failing contrast and a visible focus ring, in both themes": c07b70e06dfa0749
+      requirements/R-8: fd38cfd76b91c1ac
+      "requirements/R-8/tests/web::check_contrast_fixes_are_the_chosen_values": 28afea72f2707565
+      requirements/R-9: 8cb2d948c476d470
+      "requirements/R-9/tests/web::check_live_dot_says_live_or_reconnecting": 653c8720dd1ca508
+      statement: 07fff6ed373170b7
+      zachman/how: 7d7d920b0839b292
+      zachman/what: 5e1058049782cb55
+      zachman/when: 7f5e32f9ee124938
+      zachman/where: 0b634a171760a552
+      zachman/who: 764fe2d599d282f3
+      zachman/why: 99bd4346bcc815dd
+    spec_rev: 4c206794cd642203
+    note: "re-signed after the 25 Nov definition edits: EARS wording, doc lists, judgement-test wording; same sense"
+    status: In Progress
+    origin: delegated
+    delegation: DLG-001
+    position: d7eb2e83c68a18aa58ea71637506a31ecf9a2055
+    docs_read:
+      CHANGELOG.md: fc1b7ffe3abaa19c101d8e0702e9cceb78f020e4
   affects_docs:
   - design/components/monitor.md
 history:
@@ -411,4 +453,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.396205337Z
-updated_at: 2026-11-25T09:13:55.713409258Z
+updated_at: 2026-11-25T09:14:21.736489183Z

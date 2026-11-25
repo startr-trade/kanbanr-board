@@ -1,0 +1,30 @@
+id: 20261125T094808Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:FTR-049
+fields:
+  outcome: confirmed
+  why: FTR-049 plans the item table's selection and 'Move to...' in releases/ReleaseBody.tsx (T7, FTR-041) and a --decision hook in releases.rs; FTR-041 created ReleaseBody.tsx and its item table as that plan expects, and did not change release planning (--reason is the same flag).
+  covers:
+    text_changed_at: 2026-11-17T19:31:16+05:30
+    text_hash: 3b97f239a9e0eb16
+    commits:
+    - 1b6c3002136275eaf26081175e6ef0f8b53ef64d
+    - 251e4dfb6b07103edf853f746da029cc8a1656b7
+    - c1a9640c303929b9d72a55c70a180570a2fcb32e
+    - c9d0cd984d02dfd5838342d09fd656758d991966
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - 1db01f2f93ff1c9f9c8206b1c9683c0d1fab1870
+    edits:
+    - 0b653f6aa2bb73d7910d7eb18db1b519971904de
+sources:
+- label: The person's planning decisions from the monitor pages, carried out by Claude
+  url: item:FTR-049
+- label: FTR-041 change
+  url: commit:1db01f2f93ff1c9f9c8206b1c9683c0d1fab1870
+by: Claude
+origin: conversation
+at: 2026-11-25T09:48:08.09014961Z
+rev: 1db01f2f93ff1c9f9c8206b1c9683c0d1fab1870

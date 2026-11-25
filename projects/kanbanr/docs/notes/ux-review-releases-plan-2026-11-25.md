@@ -80,6 +80,10 @@ Owner marked **OWN**; a dot means it consumes or shows it; blank means not in sc
 | Sprint strip / running sprint band | . | OWN | | built | | | | |
 | Planned vs delivered (past) | | | | built | OWN (Past tiles) | | | |
 | Milestone rows | . | | | built | | | | |
+| Milestone tiles and pills (Current, Planned, Done) | | | | built as list (FTR-031) | OWN | | | |
+| Milestone page with items by lane | | | | | OWN | | | |
+| Milestone dependency DAG drawn | | | | | OWN (small, on milestone page) | | . | |
+| Milestone as band or marker on the graph | . | OWN | | built | | | | |
 
 Real overlaps: 089 and 117 both specify the Plan page's main chart and both open on the work graph in agent-hours; 117 and 068 both lead with the bound; 043 and 116 both list releases; 061's Flow panel is the first half of 117's view. Items 088 and 090 are data-model and table work with no page conflict.
 
@@ -92,7 +96,35 @@ Requirements by theme (FTR-089 has no numbered R-ids yet, so by bullet):
 - Goes elsewhere: "and dashboards" on both axes goes to [FTR-068](/p/kanbanr/feature/FTR-068) and [FTR-074](/p/kanbanr/feature/FTR-074) (Now and Home stay in hours, no switch needed); task and item rollups of effort to [FTR-090](/p/kanbanr/feature/FTR-090).
 - Dropped: a separate Gantt page ("its own page, or both" open question): the answer is the Plan page only; drawing every task on expand is kept as an open detail inside 117.
 
-## 6. Open questions for the person (four)
+## 5b. Milestones page (the person: "milestones can have similar treatment of releases")
+
+**Today.** MilestonesPage is one long list of cards, newest first, each with name, a "depends on" line and a bare list of its items with raw status chips. MilestonePage shows a Depends on list and the items as tiles. No state, no progress, no lanes. [FTR-116](/p/kanbanr/feature/FTR-116) already names the Milestones page in its scope.
+
+**Pills: Current, Planned, Done.** Same pattern and URL param as Releases, so the two pages feel alike. Current: a milestone with at least one item past Planned and not all finished (work is going on). Planned: no item started, including milestones blocked by an unfinished dependency. Done: every item finished or carried out. Use "Done", not "Past", because a milestone is closed by outcome, not by time. Open on Current, else Planned.
+
+**Tile, in order** (minimal tile = 1 to 3):
+1. Code and name (goal-level wording, one line).
+2. Progress: items finished of total and the same lane strip as a release tile (Finished, Building, Ready to move, Blocked or stalled, Waiting on you, Needs definition).
+3. State pill with the single reason that matters ("Blocked by MS-007", "3 items Waiting on you", "Ready: 4 items Ready to move").
+4. Agent-hours left on its critical path (from [FTR-061](/p/kanbanr/feature/FTR-061)), never a date; a date only if a release target is set on one of its releases, shown as "ships in v0.9.0".
+5. Dependencies in one line: "after MS-007, MS-009" and "unlocks MS-011", each a link.
+Done tiles keep 1, 2 and "finished in v0.8.0, v0.8.1" (the releases that carried its items).
+
+**Milestone page** (`/p/kanbanr/milestone/<CODE>`), top to bottom:
+1. Header: code, name, goal text, state, progress.
+2. What binds it: the first unfinished dependency or blocked item, one sentence, links.
+3. Dependencies: a small DAG, direct upstream and downstream milestones only, each node with its state pill; the full graph stays on the Plan page (milestone bands) and [FTR-088](/p/kanbanr/feature/FTR-088) owns link semantics.
+4. Items by Board lane, the same component as the release page (same groups, order and pills).
+5. Releases: which releases carry its items and how many each, linking to the Releases tiles. This is the milestone's version of the release page's "milestones" view and the only place the two cross.
+Actions: few, because the CLI writes. Widgets only for "plan these Ready items into a release" and "open the blocking item"; no promote or cut.
+
+**How it differs from a release tile.** A release is what ships: it has stages, gates, notes, a tag and a next-step button, and its items are a snapshot to cut. A milestone is a goal-level grouping: it has dependencies on other milestones, no stages and no tag, and its items may ship across several releases. So the release tile's stepper, next-step button and CI panel have no milestone counterpart; the milestone tile's dependency line and "ships in" line have no release counterpart.
+
+**Shared component: yes, for the parts that are the same.** One `PillTabs` (pills with counts and URL param), one `ScopeTile` shell (title line, state pill, lane strip, one reason line, one footer slot), and one `ItemsByLane` section serve both pages. The footer slot holds the next step for a release and the dependency line for a milestone; the release page adds Gates and Notes sections, the milestone page adds the DAG and Releases sections. Do not share the page bodies. This also is where the lane strip is written once, from the Board's rollup ([FTR-078](/p/kanbanr/feature/FTR-078)).
+
+**Fifth question for the person (added by this scope).** Is "Done" for a milestone computed (all items finished) or set by the person? Recommended: computed, with a person's "close with carried items" only if items were deliberately carried out; a goal-level marker that needs a manual click will drift.
+
+## 6. Open questions for the person (four on the pages, one on milestones in section 5b)
 
 1. **Does the Plan page lose its Current, Planned and Past tabs?** Recommended: yes. Its scope switch (Sprint, Release, Whole plan) replaces them, and Past moves to the Releases page and sprint reports. Otherwise the two pages keep repeating each other.
 2. **Is the Plan page's first view the work graph in agent-hours, with the bound that binds on top?** Recommended: yes; the release roadmap is the Releases page, and the burn is the strip above the graph.

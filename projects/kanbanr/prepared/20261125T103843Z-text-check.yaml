@@ -1,0 +1,27 @@
+id: 20261125T103843Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: adr:ADR-0022
+fields:
+  outcome: confirmed
+  why: The 25 Nov MNT-009 T5 commit changed only this ADR's front-matter Zachman column spelling to the canonical capitalised form (and nothing in its prose); this item's claims in the ADR are untouched and still hold.
+  covers:
+    text_changed_at: 2026-11-25T16:04:20+05:30
+    text_hash: 303ba12fd0dc550a
+    commits:
+    - 39d6c09e658be665fe7a5f136781a6fbacd83a39
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - 6e998caa3b9195d413ca6aa3b1ffa109d2378ad7
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    edits:
+    - 15a88bdf0570d24278b354bc2e7a0fb9cb8d0485
+sources:
+- label: What a project documents is a catalog by question and perspective; notations and sources follow it
+  url: doc:decisions/0022-what-a-project-documents-is-a-catal.md
+- label: FTR-005 change
+  url: commit:0ebad249ea965f968a2966f85eacf2ba6c5c5131
+by: Claude
+origin: conversation
+at: 2026-11-25T10:38:43.056224006Z
+rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131

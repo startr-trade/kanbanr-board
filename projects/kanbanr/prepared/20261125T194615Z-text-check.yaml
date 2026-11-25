@@ -1,0 +1,46 @@
+id: 20261125T194615Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: doc:design/data-flow.md
+fields:
+  outcome: confirmed
+  why: "The FTR-016 section (query blocks and release views) is unchanged by the DEF-113 edit; compared with the line: katalogr/mod.rs settings and defaults (7878, timeout, snapshot 120 s) and katalogr/snapshot.rs store_snapshot and snapshot_at_tag hold"
+  covers:
+    text_changed_at: 2026-11-26T01:10:01+05:30
+    text_hash: 8083d17c7291e747
+    commits:
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    - a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+    edits:
+    - 28feb974a17879c16bba05ce4335bc080ca1a8fd
+    - 81ce0e427a4668ae959d26b689298c4148cfe350
+    - 344fa138861768d137cecd9236feb5378a405dc6
+    - cbe762dce8cb3f3f6f50aeb3b0ffe5c3e729edf5
+    - fd5e22ddb5bc83243af59eeb17e2a25f782339ca
+    - f10a9ae9bc26cc9950a9469a07e4d663f410bf4c
+    - d4c84fcb3cc42c0111df6eb6d13587444fce10b3
+    - 152fdfaf542228a053ae56f9dd010d439443a13c
+    - 54f6dcf578af0810c389a9db207dc18da27c1201
+    - 3fde543b6acc3a4c9d0c5707d978b1457300428c
+    - e167c637a947846ee2cb420dc7d7fc3fe44d9080
+    - b496945fb45efa25a6c9d4bf87a2de5b07a17152
+    - 297f6df496ecd6ab75e50c42b11979bd18939a80
+    - feb2834372e70efc83122ec32544abb23c5fec9e
+    - a0163d072269950982870aadc737c1af3aa53879
+    - b37c06543f51d278217b4470655e2f3c0e8faceb
+    - 8668bacc73567ec0be01b936632a5ad0066429e4
+    - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+    - 5fdae2825327dd6ee27c092fb944919b4c52060e
+    - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+    - 92bd1e5f2a5da30c6f4b39759278b6dd40db1ca9
+sources:
+- label: Data flow
+  url: doc:design/data-flow.md
+- label: FTR-016 change
+  url: commit:a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+by: Claude
+origin: conversation
+at: 2026-11-25T19:46:15.215365127Z
+rev: a1398ec28c8879fc1b62eff876a02d6c4fa522b4

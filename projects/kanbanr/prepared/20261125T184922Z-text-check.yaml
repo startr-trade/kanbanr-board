@@ -1,0 +1,24 @@
+id: 20261125T184922Z-text-check
+kind: text-check
+subject:
+  item: DEF-079
+  target: item:MNT-010
+fields:
+  outcome: confirmed
+  why: MNT-010 names release.yml (taiki-e pin, upload-artifact pin) and ci_local.py as a snapshot 'at main (981eec4)'; DEF-079 only added one release.yml step at line 575 and one PLAN entry plus one health call in ci_local.py, so the pins cited at 247/345 are unchanged in meaning and the snapshot stays accurate for its stated commit.
+  covers:
+    text_changed_at: 2026-11-25T21:40:09+05:30
+    text_hash: 3b80743cd7d13455
+    commits:
+    - 0493fe72ea9d9cb3f1bbfdd2096abccc25fcc1ac
+    edits:
+    - 7c4ab77b86d2f21d91d6c7c5ae708f1c20e219fc
+sources:
+- label: Run the Rust tests with cargo-nextest, locally and in CI
+  url: item:MNT-010
+- label: DEF-079 change
+  url: commit:0493fe72ea9d9cb3f1bbfdd2096abccc25fcc1ac
+by: Claude
+origin: conversation
+at: 2026-11-25T18:49:22.839426599Z
+rev: 0493fe72ea9d9cb3f1bbfdd2096abccc25fcc1ac

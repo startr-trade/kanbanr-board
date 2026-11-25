@@ -48,7 +48,8 @@ definition:
     tests:
     - name: web::sprint_filter
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     - name: "manual: on a sprint project's board, Unscheduled shows only items with no sprint, and All items still shows every item"
       kind: manual
       state: red
@@ -88,4 +89,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-11T10:03:01.500123867Z
-updated_at: 2026-11-25T12:41:39.508543114Z
+updated_at: 2026-11-25T12:42:08.281243689Z

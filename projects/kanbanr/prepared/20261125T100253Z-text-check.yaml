@@ -1,0 +1,30 @@
+id: 20261125T100253Z-text-check
+kind: text-check
+subject:
+  item: FTR-045
+  target: item:FTR-038
+fields:
+  outcome: confirmed
+  why: FTR-045 T6 (23081d1f) changed only routes::drift_latest to check project_exists instead of load_meta; the response, the 404 for an unknown project and the states (fresh, stale, computing) are unchanged, so this text's description of drift/latest still holds.
+  covers:
+    text_changed_at: 2026-11-25T14:37:38+05:30
+    text_hash: 37666fb12fd03934
+    commits:
+    - 3eb21f8e62b6d9908b64fedb97fbea93d1be9608
+    - 4d0598238de8a2fb7cde94bb6a21845112bba18c
+    - 60d8dbd38bcd48d85a75d29e93926eb19ac636af
+    - d066b9665cadab8dfc2adcd8c524f9f4567f3907
+    - f173ce7d5b61d71452cc7ce2fdfb5ca87c16092b
+    - 14814890ee743d974e3d93ebb0cd719196d4dfe7
+    edits:
+    - 6c1b159dff898aff408d62c1b96e847389969b31
+    - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+sources:
+- label: The Review page groups waiting decisions by the decision, and the person selects within one group
+  url: item:FTR-038
+- label: FTR-045 change
+  url: commit:14814890ee743d974e3d93ebb0cd719196d4dfe7
+by: Claude
+origin: conversation
+at: 2026-11-25T10:02:53.82292626Z
+rev: 14814890ee743d974e3d93ebb0cd719196d4dfe7

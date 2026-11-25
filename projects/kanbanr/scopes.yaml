@@ -7466,3 +7466,18 @@
   revoked_at: 2026-11-25T11:22:02.281601094Z
   revoked_by: Venkatraman B
   revoked_reason: FTR-046 T10 merged
+- id: SC-424
+  role: build
+  item: MNT-007
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/MNT-007-bring-kanbanr-s-pipeline-in-line-with-th
+  base: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
+  issued_by: Venkatraman B
+  issued_at: 2026-11-25T12:29:25.316696669Z
+  expires_at: 2026-11-26T12:29:25.316696669Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/mnt-007
+  claimed_at: 2026-11-25T12:29:25.316696669Z

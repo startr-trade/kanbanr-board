@@ -1,0 +1,23 @@
+id: 20261125T185340Z-text-check
+kind: text-check
+subject:
+  item: DEF-082
+  target: item:DEF-075
+fields:
+  outcome: confirmed
+  why: "DEF-075 says FeaturePage.tsx renders the plain line 'Changes no docs: <why>' under the Affects docs list; 216a5ab only shifted the spec's markdown heading level and the h1 count in FeaturePage.tsx and left that line untouched (still present in the page)."
+  covers:
+    text_changed_at: 2026-11-17T01:04:03+05:30
+    text_hash: 7daa496bd66455f1
+    commits:
+    - 216a5abf76ad40b13ccf009c9917875eefd84807
+    edits: []
+sources:
+- label: The 'declares no docs it affects' warning names no way to confirm a doc-free item, and fires only after the move
+  url: item:DEF-075
+- label: DEF-082 change
+  url: commit:216a5abf76ad40b13ccf009c9917875eefd84807
+by: Claude
+origin: conversation
+at: 2026-11-25T18:53:40.418167657Z
+rev: 216a5abf76ad40b13ccf009c9917875eefd84807

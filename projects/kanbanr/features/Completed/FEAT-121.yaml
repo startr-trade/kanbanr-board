@@ -42,16 +42,16 @@ definition:
     kind: functional
     text: WHERE a project's estimate unit is points, THE SYSTEM SHALL use points for the estimated check, capacity and velocity.
     tests:
-    - name: the_estimate_unit_drives_capacity_and_checks
+    - name: tests::the_estimate_unit_drives_capacity_and_checks
       kind: unit
-      state: green
+      state: planned
   - id: R-2
     kind: functional
     text: WHERE a project has not switched sprints or releases on, THE SYSTEM SHALL create no sprint or release data and refuse those commands with how to switch them on.
     tests:
-    - name: cadence_capabilities_are_off_unless_switched_on
+    - name: tests::cadence_capabilities_are_off_unless_switched_on
       kind: unit
-      state: green
+      state: planned
   approval:
     by: Venkatraman B
     at: 2026-09-29T17:53:14.999716616Z
@@ -69,4 +69,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T17:32:38.856084488Z
-updated_at: 2026-09-29T19:08:30.126826286Z
+updated_at: 2026-11-25T12:41:25.201422252Z

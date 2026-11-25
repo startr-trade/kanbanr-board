@@ -1,0 +1,28 @@
+id: 20261125T095047Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: item:FTR-037
+fields:
+  outcome: confirmed
+  why: FTR-037 quotes 'manual:' test names and says the harness prepares them as manual-test records and the skill limits manual tests to a person's judgement; FTR-039 now enforces that limit and changed manual.rs/prepared.rs/person.rs only in tests and fixtures, so the design still stands.
+  covers:
+    text_changed_at: 2026-11-24T12:03:07+05:30
+    text_hash: a1c7fcd4cc6530ba
+    commits:
+    - c6933f0a9f434ae445b5d52460610e1e8199f51f
+    - d49555fd305fda8ba5b99d5d7d64997805a339df
+    - 27406e3e2e6de75638f574d86930bfbc15416401
+    - b2e8ee885f602201ed23878048d8f793cfa2e3cb
+    edits:
+    - 60483c65081590f64b0960c754bf4a3063e00466
+    - ee54443f038b7e9f500149ce77faede90f810927
+sources:
+- label: "Walkthroughs that run themselves: the guide's runs driven headlessly, decisions taken on the scratch board by a scripted person, every question and board claim captured"
+  url: item:FTR-037
+- label: FTR-039 change
+  url: commit:b2e8ee885f602201ed23878048d8f793cfa2e3cb
+by: Claude
+origin: conversation
+at: 2026-11-25T09:50:47.46396126Z
+rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb

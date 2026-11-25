@@ -70,7 +70,8 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     - name: local_mode::cli_git_guardrails_in_a_scratch_repo
       kind: e2e
-      state: planned
+      state: green
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-3
     kind: functional
     text: WHEN git writes a commit on the author's behalf, THE SYSTEM SHALL let it through without a reference.
@@ -152,4 +153,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-09-24T18:45:46.410870932Z
-updated_at: 2026-11-25T12:44:18.031516037Z
+updated_at: 2026-11-25T12:44:19.398278177Z

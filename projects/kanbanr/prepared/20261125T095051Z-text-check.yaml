@@ -1,0 +1,27 @@
+id: 20261125T095051Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: item:FTR-038
+fields:
+  outcome: confirmed
+  why: FTR-038 says Manual checks hold judgement tests only after FTR-039, that FTR-039 T4 (tests_only on the review entry) lands before its T5 and an approval without parts shows no pill; d49555f added ReviewEntry.tests_only and ApprovalEvent.scope exactly so, and reviewgroups.rs changed by one line.
+  covers:
+    text_changed_at: 2026-11-25T14:37:38+05:30
+    text_hash: 37666fb12fd03934
+    commits:
+    - c6933f0a9f434ae445b5d52460610e1e8199f51f
+    - d49555fd305fda8ba5b99d5d7d64997805a339df
+    - 27406e3e2e6de75638f574d86930bfbc15416401
+    edits:
+    - 6c1b159dff898aff408d62c1b96e847389969b31
+    - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+sources:
+- label: The Review page groups waiting decisions by the decision, and the person selects within one group
+  url: item:FTR-038
+- label: FTR-039 change
+  url: commit:27406e3e2e6de75638f574d86930bfbc15416401
+by: Claude
+origin: conversation
+at: 2026-11-25T09:50:51.028094428Z
+rev: 27406e3e2e6de75638f574d86930bfbc15416401

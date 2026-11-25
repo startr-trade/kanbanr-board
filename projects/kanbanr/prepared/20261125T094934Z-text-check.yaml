@@ -1,0 +1,28 @@
+id: 20261125T094934Z-text-check
+kind: text-check
+subject:
+  item: FTR-043
+  target: item:FTR-049
+fields:
+  outcome: confirmed
+  why: FTR-049 says planview.rs (FTR-043) gains PlacedItem.pending and that RowItems.tsx and PlanRow.tsx (FTR-043) host the selection and PlanningAction; FTR-043 created planview.rs, pages/plan/RowItems.tsx and PlanRow.tsx as the plan expects.
+  covers:
+    text_changed_at: 2026-11-17T19:31:16+05:30
+    text_hash: 3b97f239a9e0eb16
+    commits:
+    - f65f565a3001fa00fc27f2101b79a0c8eeb2b0e5
+    - 47309a33d26e34c13fbbf38f8ac7e3646219aac5
+    - 8d6e6e16eff68f9f48e590e4b98be233ff0531d2
+    - f87b9ed3e8bf86b759d7cb72663faebc6202d8c5
+    - d818e7f9f451e021159a5860459739833fa971ff
+    edits:
+    - 0b653f6aa2bb73d7910d7eb18db1b519971904de
+sources:
+- label: The person's planning decisions from the monitor pages, carried out by Claude
+  url: item:FTR-049
+- label: FTR-043 change
+  url: commit:d818e7f9f451e021159a5860459739833fa971ff
+by: Claude
+origin: conversation
+at: 2026-11-25T09:49:34.413385763Z
+rev: d818e7f9f451e021159a5860459739833fa971ff

@@ -1,0 +1,25 @@
+id: 20261125T100143Z-text-check
+kind: text-check
+subject:
+  item: DEF-113
+  target: doc:design/data-model.md
+fields:
+  outcome: confirmed
+  why: The 25 Nov edit to design/data-model.md only added the four newer prepared-record kinds (text-check, manual-test, system-baseline, recode) to the kinds table and changed 'Four kinds' to 'Eight kinds', matching prepared::KINDS; this item's claims in the doc are untouched and still match the code.
+  covers:
+    text_changed_at: 2026-11-25T15:26:54+05:30
+    text_hash: 126300668fa844b2
+    commits:
+    - ed3c17b60ebb7da4c48fd9259718ffd06d8e07f0
+    edits:
+    - cbb03923b40127ceef1cb4fbc16868797c339085
+    - 39c2779a40750f6544671a8ad2e2f13e8da404ac
+sources:
+- label: Data model
+  url: doc:design/data-model.md
+- label: DEF-113 change
+  url: commit:ed3c17b60ebb7da4c48fd9259718ffd06d8e07f0
+by: Claude
+origin: conversation
+at: 2026-11-25T10:01:43.120909945Z
+rev: ed3c17b60ebb7da4c48fd9259718ffd06d8e07f0

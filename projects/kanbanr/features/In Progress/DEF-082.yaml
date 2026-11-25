@@ -61,7 +61,7 @@ definition:
   requirements:
   - id: R-1
     kind: nfr
-    text: THE monitor SHALL give every declared text and background token pair a contrast ratio of at least 4.5:1, and every control boundary and focus ring at least 3:1, in both the light and the dark theme
+    text: THE SYSTEM SHALL give every declared text and background token pair a contrast ratio of at least 4.5:1, and every control boundary and focus ring at least 3:1, in both the light and the dark theme
     iso25010:
     - Interaction capability
     scenario:
@@ -76,7 +76,7 @@ definition:
       checked_rev: b2c75d5
   - id: R-2
     kind: functional
-    text: THE monitor SHALL draw no text smaller than 13 px, and SHALL size text only with the type-scale tokens
+    text: THE SYSTEM SHALL draw no text smaller than 13 px, and THE SYSTEM SHALL size text only with the type-scale tokens
     tests:
     - name: web::check_min_font_size
       kind: unit
@@ -84,7 +84,7 @@ definition:
       checked_rev: 919b726
   - id: R-3
     kind: functional
-    text: WHEN an interactive element (link, button, input, select, textarea, summary, tab or any element with a tabindex) receives keyboard focus, THE monitor SHALL show a visible focus ring
+    text: WHEN an interactive element (link, button, input, select, textarea, summary, tab or any element with a tabindex) receives keyboard focus, THE SYSTEM SHALL show a visible focus ring
     tests:
     - name: web::check_focus_visible
       kind: unit
@@ -92,7 +92,7 @@ definition:
       checked_rev: 8b7861c
   - id: R-4
     kind: functional
-    text: THE monitor SHALL give every page exactly one h1, and SHALL render headings inside a rendered spec, doc or charter text one level below the page's own
+    text: THE SYSTEM SHALL give every page exactly one h1, and THE SYSTEM SHALL render headings inside a rendered spec, doc or charter text one level below the page's own
     tests:
     - name: web::check_markdown_demotes_headings_below_the_page_title
       kind: unit
@@ -104,7 +104,7 @@ definition:
       checked_rev: 216a5ab
   - id: R-5
     kind: functional
-    text: THE monitor SHALL give every card, board column and row header a heading, so a page can be navigated by heading
+    text: THE SYSTEM SHALL give every card, board column and row header a heading, so a page can be navigated by heading
     tests:
     - name: web::check_cards_and_rows_have_headings
       kind: unit
@@ -112,7 +112,7 @@ definition:
       checked_rev: 216a5ab
   - id: R-6
     kind: functional
-    text: THE monitor SHALL state in text what the live dot, icon glyphs and every form input mean, and SHALL hide decorative emoji from screen readers
+    text: THE SYSTEM SHALL state in text what the live dot, icon glyphs and every form input mean, and THE SYSTEM SHALL hide decorative emoji from screen readers
     tests:
     - name: web::check_text_alternatives_for_dot_icons_and_inputs
       kind: unit
@@ -120,7 +120,7 @@ definition:
       checked_rev: d0c1e47
   - id: R-7
     kind: functional
-    text: WHEN a page of the monitor is opened in either theme, THE monitor SHALL have one h1, no text under 13 px, no text pair under 4.5:1 and a visible focus ring on the first control, as measured in the browser
+    text: WHEN a page of the monitor is opened in either theme, THE SYSTEM SHALL have one h1, no text under 13 px, no text pair under 4.5:1 and a visible focus ring on the first control, as measured in the browser
     tests:
     - name: "walkthrough: every monitor page has one h1, no text under 13 px, no failing contrast and a visible focus ring, in both themes"
       kind: walkthrough
@@ -130,7 +130,7 @@ definition:
       state: planned
   - id: R-8
     kind: nfr
-    text: "THE monitor SHALL draw subtle text in #616b78 (light) and #959daa (dark), dark-theme filled accent controls as #0f1115 text on #5b8cff, and light warnings and successes in #875f00 and #177233, because the person chose the computed values that pass 4.5:1 on every surface while keeping the third grey step and one dark accent colour (decided 16 Nov 2026)"
+    text: "THE SYSTEM SHALL draw subtle text in #616b78 (light) and #959daa (dark), dark-theme filled accent controls as #0f1115 text on #5b8cff, and light warnings and successes in #875f00 and #177233, because the person chose the computed values that pass 4.5:1 on every surface while keeping the third grey step and one dark accent colour (decided 16 Nov 2026)"
     iso25010:
     - Interaction capability
     scenario:
@@ -145,7 +145,7 @@ definition:
       checked_rev: b2c75d5
   - id: R-9
     kind: functional
-    text: WHILE the monitor's live event stream is connected, THE monitor SHALL write 'Live' beside the live dot, and WHILE it is reconnecting, SHALL write 'Reconnecting…' with the dot greyed
+    text: WHILE the monitor's live event stream is connected, THE SYSTEM SHALL write 'Live' beside the live dot, and WHILE it is reconnecting, THE SYSTEM SHALL write 'Reconnecting…' with the dot greyed
     tests:
     - name: web::check_live_dot_says_live_or_reconnecting
       kind: unit
@@ -404,4 +404,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.396205337Z
-updated_at: 2026-11-25T06:16:18.514445565Z
+updated_at: 2026-11-25T09:10:48.999139396Z

@@ -1,0 +1,25 @@
+id: 20261125T185457Z-text-check
+kind: text-check
+subject:
+  item: FTR-030
+  target: item:MNT-010
+fields:
+  outcome: confirmed
+  why: MNT-010 names scripts/ci_local.py (its PLAN, keep_run, run_workflow_steps/say line refs 'at main 981eec4') and 'cargo nextest --version'; FTR-030's 29e6e47 only added a deploy.yml PLAN block, a HEAVY pattern and a lock-held env var to ci_local.py, and c0d7d57's --version is in an unrelated OpenTofu module, so MNT-010's statements about the runner choice and PLAN mapping still hold and its line numbers are labelled snapshots.
+  covers:
+    text_changed_at: 2026-11-25T21:40:09+05:30
+    text_hash: 3b80743cd7d13455
+    commits:
+    - c0d7d57d1dcb2a4d17b3d45b235294390bb04d29
+    - 29e6e47758329cc5cbb67eadef21cb3672735e5c
+    edits:
+    - 7c4ab77b86d2f21d91d6c7c5ae708f1c20e219fc
+sources:
+- label: Run the Rust tests with cargo-nextest, locally and in CI
+  url: item:MNT-010
+- label: FTR-030 change
+  url: commit:29e6e47758329cc5cbb67eadef21cb3672735e5c
+by: Claude
+origin: conversation
+at: 2026-11-25T18:54:57.742060077Z
+rev: 29e6e47758329cc5cbb67eadef21cb3672735e5c

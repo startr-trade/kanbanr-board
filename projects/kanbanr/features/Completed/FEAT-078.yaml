@@ -42,7 +42,7 @@ definition:
     - name: tests::the_review_queue_asks_only_where_agreement_still_matters
       kind: unit
       state: green
-      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
+      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
   - id: R-2
     kind: functional
     text: WHEN the review queue holds items in different statuses, THE SYSTEM SHALL order work already in progress before work that has not started.
@@ -50,7 +50,7 @@ definition:
     - name: tests::the_review_queue_asks_only_where_agreement_still_matters
       kind: unit
       state: green
-      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
+      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
   - id: R-3
     kind: nfr
     text: THE SYSTEM SHALL decide the review queue's scope and the doctor's scope from one shared rule, so that the two surfaces cannot report different answers to the same question.
@@ -65,7 +65,7 @@ definition:
     - name: tests::the_review_queue_asks_only_where_agreement_still_matters
       kind: unit
       state: green
-      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
+      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
   approval:
     by: Venkatraman B
     at: 2026-09-28T12:39:10.315989723Z
@@ -90,4 +90,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-28T12:13:27.655123026Z
-updated_at: 2026-11-25T12:04:42.696541743Z
+updated_at: 2026-11-25T19:34:32.346052367Z

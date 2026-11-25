@@ -50,7 +50,7 @@ definition:
     - name: origin::the_image_health_check_request_passes_the_host_check
       kind: integration
       state: green
-      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
+      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
     - name: "image: a serving monitor reports healthy"
       kind: integration
       state: green
@@ -62,11 +62,11 @@ definition:
     - name: origin::a_request_for_another_host_is_refused
       kind: integration
       state: green
-      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
+      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
     - name: origin::the_image_health_check_request_passes_the_host_check
       kind: integration
       state: green
-      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
+      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
   approval:
     by: Claude
     at: 2026-11-16T18:33:07.295911796Z
@@ -128,4 +128,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:04:09.599835188Z
-updated_at: 2026-11-25T12:44:11.863822232Z
+updated_at: 2026-11-25T19:34:32.28020305Z

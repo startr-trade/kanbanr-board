@@ -47,7 +47,7 @@ definition:
     - name: tests::presets_apply_with_their_gates
       kind: unit
       state: green
-      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
+      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
   - id: R-2
     kind: functional
     text: IF an unknown preset name is given, THEN THE SYSTEM SHALL refuse it and list the known presets.
@@ -55,7 +55,7 @@ definition:
     - name: tests::an_unknown_preset_is_refused
       kind: unit
       state: green
-      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
+      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
   - id: R-3
     kind: functional
     text: WHEN a workflow file is imported and exported, THE SYSTEM SHALL round-trip statuses, transitions and gates.
@@ -63,7 +63,7 @@ definition:
     - name: tests::workflow_files_round_trip
       kind: unit
       state: green
-      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
+      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
   approval:
     by: Venkatraman B
     at: 2026-11-25T14:30:04.157452485Z
@@ -107,4 +107,4 @@ history:
   from: Completed
   to: Completed
 created_at: 2026-09-29T17:32:38.854576938Z
-updated_at: 2026-11-25T14:30:04.157452485Z
+updated_at: 2026-11-25T19:34:32.346822536Z

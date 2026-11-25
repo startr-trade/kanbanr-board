@@ -50,7 +50,7 @@ definition:
     - name: local_mode::every_prepare_command_takes_a_batch
       kind: integration
       state: green
-      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
+      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
   - id: R-2
     kind: functional
     text: WHEN the person confirms a batch holding ratifications, THE SYSTEM SHALL ratify each item in that one confirmation, as the single ratification verdict would
@@ -58,7 +58,7 @@ definition:
     - name: prepared::tests::a_batch_of_ratifications_is_confirmed_in_one_action
       kind: unit
       state: green
-      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
+      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
     - name: "manual: the person judges that two ratifications prepared with --batch read as one batch on the Review page, that the page asks first, and that its one confirmation ratifies both"
       kind: manual
       state: green
@@ -70,7 +70,7 @@ definition:
     - name: local_mode::every_prepare_command_takes_a_batch
       kind: integration
       state: green
-      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
+      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
   approval:
     by: Claude
     at: 2026-11-17T13:03:20.270387238Z
@@ -353,4 +353,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T12:51:00.308584065Z
-updated_at: 2026-11-25T18:25:06.31926571Z
+updated_at: 2026-11-25T19:34:32.314902241Z

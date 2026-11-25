@@ -40,7 +40,8 @@ definition:
     tests:
     - name: test_ci_local.CommandLine.test_help_prints_usage_and_runs_nothing
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-2
     kind: functional
     text: IF the script is given any argument other than -h or --help, THEN THE SYSTEM SHALL name the argument, print the usage, exit 2 and run no check
@@ -84,4 +85,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T14:27:48.243089774Z
-updated_at: 2026-11-25T12:41:04.168079237Z
+updated_at: 2026-11-25T12:41:52.962123107Z

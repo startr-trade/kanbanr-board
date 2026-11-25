@@ -1,0 +1,26 @@
+id: 20261125T161640Z-text-check
+kind: text-check
+subject:
+  item: MNT-014
+  target: item:DEF-105
+fields:
+  outcome: confirmed
+  why: "MNT-014 T7 (26bd18b4) changed only two #[ignore] perf benches' expectations (walks 0 under the walk-free history; the doctor's 200 questions under a 100 ms cap); this item's text about history reads and their costs still matches the code."
+  covers:
+    text_changed_at: 2026-11-25T14:40:28+05:30
+    text_hash: 000328011daf23b7
+    commits:
+    - b200febac77ee94e354c2720fc24ac4ca2e6ac1f
+    - c0dab82d007953eb256db937d7806ab3ddd6c809
+    edits:
+    - 0f9241259f3f96c99b02892eef98081e9357f6e0
+    - 673fbbc404e2f11880357e3d5b224f4917d73d0d
+sources:
+- label: check reports an item's repository docs as unchanged once its branch is merged into the sprint
+  url: item:DEF-105
+- label: MNT-014 change
+  url: commit:c0dab82d007953eb256db937d7806ab3ddd6c809
+by: Claude
+origin: conversation
+at: 2026-11-25T16:16:40.864655893Z
+rev: c0dab82d007953eb256db937d7806ab3ddd6c809

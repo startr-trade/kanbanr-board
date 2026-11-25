@@ -45,7 +45,8 @@ definition:
     tests:
     - name: walkthrough::person::tests::a_runbook_names_a_release_button_without_the_version
       kind: unit
-      state: planned
+      state: green
+      checked_rev: ad4dc73e
   - id: R-2
     kind: functional
     text: WHEN a runbook offer names a release button exactly as served, or names the again button, THE SYSTEM SHALL match it as before, an exact label winning over a prefix
@@ -112,4 +113,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-24T06:33:05.707469983Z
-updated_at: 2026-11-25T09:09:07.081235239Z
+updated_at: 2026-11-25T09:09:08.527712273Z

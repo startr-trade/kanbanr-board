@@ -1,0 +1,29 @@
+id: 20261125T094638Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:DEF-057
+fields:
+  outcome: confirmed
+  why: DEF-057 says ReleasesPage's ReleaseButton shows Promote to candidate again under the primary button (T3 file list is its own moment); FTR-041's ReleaseActions.tsx keeps the release-again block (action.again in header and body variants), so the behaviour holds. FTR-041 only moved ReleaseButton, TagPanel and RecordResult unchanged into releases/ReleaseActions.tsx and made the page tabbed (additive ?scope, /releases/summary and /releases/{v}/items routes; the unscoped list is as before), and its main.rs edit is one test reading the moved file; flagged flags (--passed, --commit, --patch-of, --reason) are unchanged CLI flags.
+  covers:
+    text_changed_at: 2026-11-16T19:55:11+05:30
+    text_hash: de1460d5f66a3d4c
+    commits:
+    - 1b6c3002136275eaf26081175e6ef0f8b53ef64d
+    - 251e4dfb6b07103edf853f746da029cc8a1656b7
+    - c1a9640c303929b9d72a55c70a180570a2fcb32e
+    - c9d0cd984d02dfd5838342d09fd656758d991966
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - b762d726490649d160858d795ddb4debdccfb174
+    edits: []
+sources:
+- label: The Releases page can't promote a release to candidate again
+  url: item:DEF-057
+- label: FTR-041 change
+  url: commit:b762d726490649d160858d795ddb4debdccfb174
+by: Claude
+origin: conversation
+at: 2026-11-25T09:46:38.672795409Z
+rev: b762d726490649d160858d795ddb4debdccfb174

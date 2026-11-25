@@ -41,6 +41,31 @@ The user wants:
 - **One resolver**, used by `config workflow --preset`, `project init --workflow` and every
   `process` command, extending `config::preset(name)` (`api/crates/kanbanr-core/src/config.rs`).
 
+### 1a. Practice packs: the libraries' second content ([FTR-033](/p/kanbanr/feature/FTR-033))
+
+The same three libraries also hold practice packs, the data a project's engineering baseline is
+asked from. A pack is one YAML file (`profile:` header with `name`, `description`, `version`,
+`requires`; then `areas`), and nothing in it needs code.
+
+| Library | Location |
+|---|---|
+| Board | `<board>/profiles/<name>.yaml`, beside `processes/` |
+| Personal | `~/.kanbanr/profiles/` (`KANBANR_PROFILES_DIR` overrides) |
+| Built-in | ten starter packs embedded in the binary (`core`, `observability`, `pipeline`, `devsecops`, `web`, `api`, `data`, `containers`, `kubernetes`, `infra`), from `api/crates/kanbanr-core/profiles/starter/` |
+
+- **Lookup** is the processes' order: board, then personal, then built-in (`profile::resolve`), and
+  a saved pack may not take a built-in name. `kanbanr profile save <name> --from-file F
+  [--personal]` imports a pack after `profile check`.
+- **A project follows a set of packs.** `baseline.yaml` records each (`packs: [{name, library,
+  version, rev, adopted, removed?}]`), and the applied copy is kept at
+  `projects/<id>/packs/<name>.yaml`. `kanbanr profile add`, `remove` and `update` change the set
+  (`POST` and `DELETE /projects/{p}/baseline/packs`); `profile list` shows each pack with the
+  projects that follow it, and `profile status` reports drift per pack, as `process diff` does for
+  a process.
+- **An area belongs to one pack.** Adding a pack that defines an area another followed pack defines
+  is refused, naming both packs. Removing a pack discards nothing: its answered entries stay in the
+  baseline, marked removed, and come back if the pack is added again.
+
 ### 2. The process file
 
 Today's `WorkflowFile` (config.rs) plus an optional header, so the file stays loadable by
@@ -248,5 +273,6 @@ Built in the order A → B → C → D, each on its own branch.
 - Applying a process change to projects automatically.
 - Editing processes in the monitor (it stays a viewer).
 - Merging two diverged versions of a process; `process diff` shows them, a person decides.
+
 
 

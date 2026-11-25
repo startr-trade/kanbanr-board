@@ -60,24 +60,23 @@ definition:
     kind: functional
     text: THE SYSTEM SHALL show in a patch release's notes its parent release and the items it adds.
     tests:
-    - name: patch_release_notes_show_parent_and_additions
+    - name: releases::tests::patch_release_notes_show_parent_and_additions
       kind: unit
-      state: green
+      state: planned
   - id: R-3
     kind: functional
     text: WHEN a patch release is cut, THE SYSTEM SHALL list the commits that are not yet in the integration branch, so they can be merged forward.
     tests:
-    - name: patch_release_reports_forward_merge
+    - name: local_mode::patch_release_reports_forward_merge
       kind: integration
-      state: red
-      checked_rev: 1138833941f4
+      state: planned
   - id: R-4
     kind: functional
     text: WHEN a release is promoted to any stage and has no release branch, THE SYSTEM SHALL first create `release/<VERSION>` from the release's base, so a single-stage process and a skipped first stage both work.
     tests:
-    - name: promote_without_branch_makes_it_first
+    - name: local_mode::promote_without_branch_makes_it_first
       kind: integration
-      state: green
+      state: planned
   - id: R-5
     kind: functional
     text: WHEN a patch of an older release reaches production and main has commits the patch lacks, THE SYSTEM SHALL tag the patch without moving main.
@@ -121,4 +120,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-17T08:15:34.298340055Z
-updated_at: 2026-11-24T06:38:22.495171442Z
+updated_at: 2026-11-25T12:41:31.613060145Z

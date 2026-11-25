@@ -62,9 +62,9 @@ definition:
     kind: functional
     text: THE SYSTEM SHALL run every test with the board fence set to the system temporary directory, and every test scratch folder inside it.
     tests:
-    - name: tests_run_inside_the_fence
+    - name: local_mode::tests_run_inside_the_fence
       kind: integration
-      state: green
+      state: planned
   - id: R-3
     kind: functional
     text: WHEN make ci runs on a machine with a board, THE SYSTEM SHALL fail the run if that board's commits or working tree changed during it.
@@ -90,4 +90,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-19T11:33:53.206681562Z
-updated_at: 2026-11-08T03:50:43.665485301Z
+updated_at: 2026-11-25T12:41:35.326492009Z

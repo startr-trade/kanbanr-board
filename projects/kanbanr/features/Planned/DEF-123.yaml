@@ -43,10 +43,35 @@ definition:
       state: planned
     quality:
     - Security
+  approval:
+    by: Venkatraman B
+    at: 2026-11-25T10:50:38.436310006Z
+    rev: 559caaf292523735
+    parts:
+      extra/no_docs: 9376d5fb4312c88a
+      goals/G-0: ca57efb09b834c03
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: 0e55ac243f8c78ed
+      "requirements/R-1/tests/walkthrough: make ci's supply-chain steps (cargo deny advisories, cargo audit) pass at the candidate tip": 872e704e9f9ca247
+      statement: 222c937218bd2c6e
+      zachman/how: 8ad8359f18966030
+      zachman/what: 3fbbef53f32d536d
+      zachman/when: f38701e9534289de
+      zachman/where: 496066b48aff7161
+      zachman/who: 13590393bdbc203c
+      zachman/why: 2bb043cce51ca164
+    origin: monitor
+  approvals:
+  - at: 2026-11-25T10:50:38.436310006Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 559caaf292523735
+    status: Planned
+    origin: monitor
   no_docs: "A lockfile bump: no behaviour, command or doc changes"
 defect:
   severity: high
   found_in: v0.8.0 release gate
   escaped: false
 created_at: 2026-11-25T10:48:22.076683233Z
-updated_at: 2026-11-25T10:48:38.193066379Z
+updated_at: 2026-11-25T10:50:38.436310006Z

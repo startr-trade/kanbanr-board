@@ -53,7 +53,8 @@ definition:
     tests:
     - name: tests::gates_warn_and_move
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-3
     kind: functional
     text: WHEN a blocked move carries an override reason, THE SYSTEM SHALL allow it and record the reason in the item's history.
@@ -92,4 +93,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T17:32:38.853503153Z
-updated_at: 2026-11-25T12:42:56.343483348Z
+updated_at: 2026-11-25T12:42:57.697293348Z

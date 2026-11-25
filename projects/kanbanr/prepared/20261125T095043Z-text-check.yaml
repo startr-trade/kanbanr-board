@@ -1,0 +1,25 @@
+id: 20261125T095043Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: adr:ADR-0023
+fields:
+  outcome: confirmed
+  why: "ADR-0023 says a board has at most one manual test per item named 'manual: …' with a refusal at every definition write, an item gate that never waits for a judgement test, and 'kanbanr check' naming an open one as asked at the cut or in a walkthrough; judgement.rs c6933f0, 27406e3 (check_write) and b2e8ee8 (note 'asked at the release's cut, or in a walkthrough') implement exactly that."
+  covers:
+    text_changed_at: 2026-11-25T11:47:20+05:30
+    text_hash: 669e29f39f6a86f1
+    commits:
+    - c6933f0a9f434ae445b5d52460610e1e8199f51f
+    edits:
+    - 72cc4c98ed6056b51ab4b5d4b591d2a522dd812e
+    - 035385269866b4831ac8554f822ada074a847123
+sources:
+- label: A manual test is a judgement and never holds an item
+  url: doc:decisions/0023-a-manual-test-is-a-judgement-and-ne.md
+- label: FTR-039 change
+  url: commit:c6933f0a9f434ae445b5d52460610e1e8199f51f
+by: Claude
+origin: conversation
+at: 2026-11-25T09:50:43.462590036Z
+rev: c6933f0a9f434ae445b5d52460610e1e8199f51f

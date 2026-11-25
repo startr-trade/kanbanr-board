@@ -164,7 +164,8 @@ definition:
       state: planned
     - name: routes::tests::drift_latest_loads_no_board
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 23081d1f986ec0d2b22445b96421a843573a133b
   - id: R-10
     kind: functional
     text: THE SYSTEM SHALL keep background drift results in memory only, writing no cache file inside or outside the board, so that a restarted daemon answers computing until its first run finishes
@@ -658,4 +659,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.663147461Z
-updated_at: 2026-11-25T09:52:13.608509769Z
+updated_at: 2026-11-25T09:58:40.084171624Z

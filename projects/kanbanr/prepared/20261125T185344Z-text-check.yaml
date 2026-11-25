@@ -1,0 +1,29 @@
+id: 20261125T185344Z-text-check
+kind: text-check
+subject:
+  item: DEF-082
+  target: item:DEF-081
+fields:
+  outcome: confirmed
+  why: DEF-081 names App.tsx, bits.tsx (FeatureCard takes a CardItem), BoardPage.tsx and FeaturePage.tsx as the shell and pages read through the compact index/useQuery; DEF-082's changes (aria-hidden breadcrumb separators in App.tsx, h3.card-title in FeatureCard/h2.col-title in BoardPage, heading offset in FeaturePage) altered markup and styling only, not the data reads or the CardItem signature the text describes.
+  covers:
+    text_changed_at: 2026-11-17T19:27:07+05:30
+    text_hash: bf0ad2241c715b32
+    commits:
+    - 97bb0cfa048ff37329821a0e6d640f66b3e4eece
+    - 919b726536d9bd693f5ab8e623bc8c8d08214321
+    - 8b7861c4811daa1b33ad0bc370caae2020a0c6da
+    - 216a5abf76ad40b13ccf009c9917875eefd84807
+    - d0c1e47147c6e077523ba3f229d85c32b01f2677
+    - af63dd1d9be74dcc9864e389372057099779530b
+    edits:
+    - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+sources:
+- label: Every monitor page fetches the whole 4 MB board two or three times, uncompressed and uncached
+  url: item:DEF-081
+- label: DEF-082 change
+  url: commit:af63dd1d9be74dcc9864e389372057099779530b
+by: Claude
+origin: conversation
+at: 2026-11-25T18:53:44.362426854Z
+rev: af63dd1d9be74dcc9864e389372057099779530b

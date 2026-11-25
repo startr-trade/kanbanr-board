@@ -53,7 +53,8 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     - name: "image: a serving monitor reports healthy"
       kind: integration
-      state: red
+      state: green
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL keep /healthz behind the host check (DEF-024) with no exemption, so that a health probe is answered only when it names an allowed host such as localhost
@@ -127,4 +128,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:04:09.599835188Z
-updated_at: 2026-11-25T12:04:42.620797297Z
+updated_at: 2026-11-25T12:44:11.863822232Z

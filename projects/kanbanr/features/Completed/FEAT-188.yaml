@@ -67,30 +67,30 @@ definition:
     kind: functional
     text: THE SYSTEM SHALL let a workflow assign each of the roles design, build, integrate and release to at most one status.
     tests:
-    - name: roles_assigned_once
+    - name: config::tests::roles_assigned_once
       kind: unit
-      state: green
+      state: planned
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL declare roles in every built-in preset.
     tests:
-    - name: presets_declare_roles
+    - name: config::tests::presets_declare_roles
       kind: unit
-      state: green
+      state: planned
   - id: R-3
     kind: functional
     text: WHERE a gate or action names a role, THE SYSTEM SHALL apply it to the status that holds that role.
     tests:
-    - name: role_addressed_gates_apply
+    - name: tests::role_addressed_gates_apply
       kind: unit
-      state: green
+      state: planned
   - id: R-4
     kind: functional
     text: IF a workflow assigns one role to two statuses, THE SYSTEM SHALL refuse it on save, naming both.
     tests:
-    - name: duplicate_role_refused
+    - name: config::tests::duplicate_role_refused
       kind: unit
-      state: green
+      state: planned
   approval:
     by: Venkatraman B
     at: 2026-10-19T09:46:07.498727047Z
@@ -109,4 +109,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-19T04:40:11.079589826Z
-updated_at: 2026-11-03T13:17:18.670502078Z
+updated_at: 2026-11-25T12:41:32.805505821Z

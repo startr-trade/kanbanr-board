@@ -215,8 +215,8 @@ definition:
     scenario:
       stimulus: A page with a table, rows and prose
       environment: A 1,440 px or wider window
-      response: Tables take the width, prose stays readable, rows stay on one line
-      measure: --page-max none, --prose-max 80ch, --row-h 36px, no 1200px max-width in styles.css; checked by web::check_pages_are_uncapped_with_prose_at_80ch_and_rows_at_36px
+      response: Tables, prose and rows take the content width; rows stay on one line
+      measure: --page-max none, .markdown has no max-width cap, --row-h 36px, no 1200px max-width in styles.css; checked by web::check_pages_and_markdown_are_uncapped_and_rows_at_36px
     tests:
     - name: web::check_pages_and_markdown_are_uncapped_and_rows_at_36px
       kind: unit
@@ -784,4 +784,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.035079768Z
-updated_at: 2026-11-25T11:22:01.47821423Z
+updated_at: 2026-11-25T11:26:11.252378444Z

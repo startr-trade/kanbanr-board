@@ -1,0 +1,28 @@
+id: 20261125T094221Z-text-check
+kind: text-check
+subject:
+  item: FTR-030
+  target: adr:ADR-0025
+fields:
+  outcome: confirmed
+  why: ADR-0025 says each board is updated in place by git fetch and merge --ff-only, a non-fast-forward never touches the checkout, and serving is kanbanr serve --board /boards/<name> once per board; FTR-030's sync.sh (e44ad44) and kanbanr-site module (c0d7d57) do exactly that.
+  covers:
+    text_changed_at: 2026-11-25T11:47:20+05:30
+    text_hash: 4e373cbb7a9ed3e6
+    commits:
+    - e44ad4463a89f81498eb90ee9e78504a71cac1e0
+    - c0d7d57d1dcb2a4d17b3d45b235294390bb04d29
+    - 29ade53813eb0d4345f163e7f0e830fcf6d16daf
+    - f782f5af0004e1be79f8e071691e2bb9de2eeb1a
+    edits:
+    - 9bd4d8a1e08caf2f98304d70ab8e930ae8114987
+    - 035385269866b4831ac8554f822ada074a847123
+sources:
+- label: A hosted site follows each board by fast-forward pulls in place
+  url: doc:decisions/0025-a-hosted-site-follows-each-board-by.md
+- label: FTR-030 change
+  url: commit:f782f5af0004e1be79f8e071691e2bb9de2eeb1a
+by: Claude
+origin: conversation
+at: 2026-11-25T09:42:21.407036749Z
+rev: f782f5af0004e1be79f8e071691e2bb9de2eeb1a

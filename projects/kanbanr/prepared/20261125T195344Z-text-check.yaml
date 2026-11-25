@@ -1,0 +1,27 @@
+id: 20261125T195344Z-text-check
+kind: text-check
+subject:
+  item: MNT-012
+  target: item:FTR-030
+fields:
+  outcome: confirmed
+  why: The 26 Nov edit to FTR-030 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in FTR-030 is unchanged and still matches the code.
+  covers:
+    text_changed_at: 2026-11-26T01:11:47+05:30
+    text_hash: 75d9467521885b56
+    commits:
+    - 645d1b859c5add9b7ff4c081668d56f87d68a0a9
+    - 6948365b664f0382e1db52095b4423261b23b094
+    edits:
+    - bbf2e7d95b05eb4d3d88261de0f8420efcd07ed1
+    - 0e758012751c9402eef268f1d04e1f228ced816d
+    - f0d1a099bb1521c8c0c38aa67d70c08fa9f85eda
+sources:
+- label: Host a read-only monitor on Kubernetes, kept current from the board's git remote
+  url: item:FTR-030
+- label: MNT-012 change
+  url: commit:6948365b664f0382e1db52095b4423261b23b094
+by: Claude
+origin: conversation
+at: 2026-11-25T19:53:44.067184347Z
+rev: 6948365b664f0382e1db52095b4423261b23b094

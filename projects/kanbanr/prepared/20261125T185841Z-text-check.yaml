@@ -1,0 +1,24 @@
+id: 20261125T185841Z-text-check
+kind: text-check
+subject:
+  item: MNT-010
+  target: item:MNT-001
+fields:
+  outcome: confirmed
+  why: MNT-001 names the Makefile only in a test fixture example ('cargo deny check in a Makefile line is not a definition') and a 'checked against main at v0.7.0' snapshot; MNT-010's 83453b5 changed the Makefile's test/itest recipes to call scripts/test.sh, which does not affect either use.
+  covers:
+    text_changed_at: 2026-11-25T19:31:19+05:30
+    text_hash: 919cadc9277fbd0d
+    commits:
+    - 83453b5c6dba12c7634c3c84e617a823b9794c7c
+    edits:
+    - ac903f29f7f4258420760040d402078274a60bb6
+sources:
+- label: Reconcile kanbanr's evidence against its code
+  url: item:MNT-001
+- label: MNT-010 change
+  url: commit:83453b5c6dba12c7634c3c84e617a823b9794c7c
+by: Claude
+origin: conversation
+at: 2026-11-25T18:58:41.742174773Z
+rev: 83453b5c6dba12c7634c3c84e617a823b9794c7c

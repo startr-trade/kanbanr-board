@@ -109,3 +109,21 @@ Use ArchiMate-inspired notation: keep it to 1–2 diagrams max.
   in EARS, it is not ready — tell me what's missing.
 - Never produce a requirement that cannot be mapped to a test case.
 - Keep the total output under 2000 words unless I ask for more detail.   
+
+## As built: which kind of test verifies a requirement ([FTR-039](/p/kanbanr/feature/FTR-039))
+
+A later addition, not part of the source text above. "Mapped to a test case" now has a rule
+kanbanr enforces on every definition write (`judgement::check_write`):
+
+- Anything a run can observe is a unit, integration or walkthrough test. A manual test that names
+  something a run can check (a command passing, a page showing, a push) is refused, with the kind
+  it should be.
+- A manual test is a judgement test: at most one per item, named `manual: …`, saying what the
+  person judges (whether it reads clearly, is usable, answers its question). The stored kind stays
+  `manual`.
+- A judgement test never holds an item: `tests_green` waits only for tests a run can turn green.
+  The person is asked it at the release's cut, among the requirements accepted untested, or in a
+  walkthrough.
+- Tests already on the board are left until they are touched; `kanbanr doctor` and `kanbanr check`
+  name the ones that break the rule.
+

@@ -59,10 +59,9 @@ definition:
     kind: functional
     text: WHEN why runs with --json, THE SYSTEM SHALL print one JSON document with the target, where the reference came from, and for each reference its requirements, goal, purpose, decisions and documents; a target with no reference prints the same document with an empty references list
     tests:
-    - name: why_json_names_the_requirement_and_goal
+    - name: local_mode::why_json_names_the_requirement_and_goal
       kind: integration
-      state: green
-      checked_rev: 1138833941f4
+      state: planned
     - name: why_json_without_a_reference_is_empty_not_text
       kind: integration
       state: green
@@ -79,10 +78,9 @@ definition:
     kind: functional
     text: THE SYSTEM SHALL parse as JSON the output with --json of every read command that takes the flag, except those whose payload is a named format or a document body
     tests:
-    - name: every_read_command_prints_json_with_the_flag
+    - name: local_mode::every_read_command_prints_json_with_the_flag
       kind: integration
-      state: green
-      checked_rev: 1138833941f4
+      state: planned
   approval:
     by: Venkatraman B
     at: 2026-11-04T15:11:13.76551089Z
@@ -112,4 +110,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T14:27:48.243064648Z
-updated_at: 2026-11-15T07:41:40.163321683Z
+updated_at: 2026-11-25T12:41:11.731659814Z

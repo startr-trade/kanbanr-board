@@ -41,5 +41,31 @@ definition:
     - name: build::tests::an_unprepared_check_is_not_run_rather_than_failed
       kind: unit
       state: planned
+  approval:
+    by: Venkatraman B
+    at: 2026-11-25T06:15:29.363465521Z
+    rev: feb97d2f97bc74c3
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 1091f8f9edbfdafa
+      "requirements/R-1/tests/build::tests::the_task_tier_base_is_the_merge_base_with_the_line": 3609ce95d2ee0b94
+      requirements/R-2: df7b2c55c1ceb619
+      "requirements/R-2/tests/build::tests::an_unprepared_check_is_not_run_rather_than_failed": aca9870fe9fb59bf
+      statement: b920847eca86786f
+      zachman/how: 5ffe56bca7d935fc
+      zachman/what: 0dadd96eaa91266b
+      zachman/when: 7882d1f89776a40e
+      zachman/where: 5a17cb87adca5f56
+      zachman/who: 885b02b8e762f37b
+      zachman/why: 201008e49eb6ffe3
+    origin: monitor
+  approvals:
+  - at: 2026-11-25T06:15:29.363465521Z
+    by: Venkatraman B
+    verdict: approved
+    rev: feb97d2f97bc74c3
+    status: Planned
+    origin: monitor
 created_at: 2026-11-24T20:34:46.244575713Z
-updated_at: 2026-11-24T20:34:46.263713372Z
+updated_at: 2026-11-25T06:15:29.363465521Z

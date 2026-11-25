@@ -198,7 +198,7 @@ definition:
       checked_rev: 8e9d523
   - id: R-11
     kind: nfr
-    text: THE SYSTEM SHALL use the monitor's full window width with no page-width cap, hold prose to 80 characters, and draw list rows as single lines 36 px high with properties as pills, because the person chose width and density over the 1,200 px cap and two-line cards that the audit measured at 17,200 px on Review (decided 16 Nov 2026)
+    text: THE SYSTEM SHALL use the monitor's full window width with no page-width cap, let markdown (specs, docs, notes) fill the content width, and draw list rows as single lines 36 px high with properties as pills, because the person chose width and density over the 1,200 px cap and two-line cards that the audit measured at 17,200 px on Review (decided 16 Nov 2026), and markdown at full width over the 80-character measure (decided 25 Nov 2026)
     iso25010:
     - Interaction capability
     scenario:
@@ -207,10 +207,9 @@ definition:
       response: Tables take the width, prose stays readable, rows stay on one line
       measure: --page-max none, --prose-max 80ch, --row-h 36px, no 1200px max-width in styles.css; checked by web::check_pages_are_uncapped_with_prose_at_80ch_and_rows_at_36px
     tests:
-    - name: web::check_pages_are_uncapped_with_prose_at_80ch_and_rows_at_36px
+    - name: web::check_pages_and_markdown_are_uncapped_and_rows_at_36px
       kind: unit
-      state: green
-      checked_rev: 588b099
+      state: planned
   - id: R-12
     kind: nfr
     text: THE SYSTEM SHALL mark the monitor's selected in-page tab with a 2 px accent bar under its text and never with a filled accent background, because the person chose the underline so that tabs never depend on text over the accent colour (decided 16 Nov 2026)
@@ -711,4 +710,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.035079768Z
-updated_at: 2026-11-25T06:16:45.08313915Z
+updated_at: 2026-11-25T11:18:39.36108745Z

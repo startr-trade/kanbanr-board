@@ -1,0 +1,28 @@
+id: 20261125T095132Z-text-check
+kind: text-check
+subject:
+  item: FTR-040
+  target: adr:ADR-0025
+fields:
+  outcome: confirmed
+  why: ADR-0025 decides one server run as 'kanbanr serve --board /boards/<name>' once per board over read-only checkouts, and says a wrong owner or shallow clone shows as 'history can't be read' in /api/boards; FTR-040 e188867/f8fd209/a294640 built the repeatable --board flag and GET /api/boards with history_unreadable, and HomePage.tsx:43 prints that exact phrase.
+  covers:
+    text_changed_at: 2026-11-25T11:47:20+05:30
+    text_hash: 4e373cbb7a9ed3e6
+    commits:
+    - a29464062b9c8929675951611c8c592c8623ea7c
+    - eb5abe0bc2915d5f1414e481af214b747b3705f6
+    - f8fd209702b4109efebb26547883a389ea45b7d7
+    - e1888672c83c7c967affcfc990065a5108ceebb0
+    edits:
+    - 9bd4d8a1e08caf2f98304d70ab8e930ae8114987
+    - 035385269866b4831ac8554f822ada074a847123
+sources:
+- label: A hosted site follows each board by fast-forward pulls in place
+  url: doc:decisions/0025-a-hosted-site-follows-each-board-by.md
+- label: FTR-040 change
+  url: commit:e1888672c83c7c967affcfc990065a5108ceebb0
+by: Claude
+origin: conversation
+at: 2026-11-25T09:51:32.510162985Z
+rev: e1888672c83c7c967affcfc990065a5108ceebb0

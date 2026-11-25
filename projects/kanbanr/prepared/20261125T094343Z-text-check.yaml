@@ -1,0 +1,28 @@
+id: 20261125T094343Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:FTR-037
+fields:
+  outcome: confirmed
+  why: FTR-037's plan names walkthrough person.rs/runbook.rs/truth.rs and a route table with a row for every api.ts write path; FTR-006 c69f7ea only added a SystemBaselineAccepted board claim and one route row (POST catalog/baseline/accept), plus a prepared system-baseline kind that rides the existing batch; nothing the item says is contradicted.
+  covers:
+    text_changed_at: 2026-11-24T12:03:07+05:30
+    text_hash: a1c7fcd4cc6530ba
+    commits:
+    - af095d62cfc2c3657c10c119798d8c0b4762d357
+    - c250d7210b113e2025063805114a8c5c99eeee8f
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits:
+    - 60483c65081590f64b0960c754bf4a3063e00466
+    - ee54443f038b7e9f500149ce77faede90f810927
+sources:
+- label: "Walkthroughs that run themselves: the guide's runs driven headlessly, decisions taken on the scratch board by a scripted person, every question and board claim captured"
+  url: item:FTR-037
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-25T09:43:43.013533751Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

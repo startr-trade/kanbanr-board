@@ -1,0 +1,30 @@
+id: 20261125T161637Z-text-check
+kind: text-check
+subject:
+  item: MNT-014
+  target: item:DEF-022
+fields:
+  outcome: confirmed
+  why: "MNT-014 T7 (26bd18b4) changed only two #[ignore] perf benches' expectations (walks 0 under the walk-free history; the doctor's 200 questions under a 100 ms cap); this item's text about history reads and their costs still matches the code."
+  covers:
+    text_changed_at: 2026-11-17T19:27:37+05:30
+    text_hash: 32882a72862c61d1
+    commits:
+    - b200febac77ee94e354c2720fc24ac4ca2e6ac1f
+    - 262a32c28a76876145c2d477bdd5041fbbcf0aa3
+    - c0dab82d007953eb256db937d7806ab3ddd6c809
+    - c3b0c9bb4b3f86a04380847b2dd97e17b495411b
+    - 58cac1b4fd0f209e69ddcad1426fa5355022fbb2
+    - 50d50d7e43c69940101adcdacae3c5edba188914
+    - 26bd18b40c81aae60bbf4b513d26ef67ffbcd2df
+    edits:
+    - cc59bca17d6b3006db107c31f4a7913a4f5d7884
+sources:
+- label: The Review page slows down as a board grows
+  url: item:DEF-022
+- label: MNT-014 change
+  url: commit:26bd18b40c81aae60bbf4b513d26ef67ffbcd2df
+by: Claude
+origin: conversation
+at: 2026-11-25T16:16:37.421031708Z
+rev: 26bd18b40c81aae60bbf4b513d26ef67ffbcd2df

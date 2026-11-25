@@ -1,0 +1,26 @@
+id: 20261125T094918Z-text-check
+kind: text-check
+subject:
+  item: FTR-043
+  target: item:FTR-045
+fields:
+  outcome: confirmed
+  why: FTR-045 plans the background drift computation with api.ts, urls.ts, types.ts and routes edits; FTR-043's plan reads are separate additive routes, and the drift route and cache FTR-045 describes are untouched.
+  covers:
+    text_changed_at: 2026-11-24T12:07:02+05:30
+    text_hash: ea7efa4e7abb31bd
+    commits:
+    - 47309a33d26e34c13fbbf38f8ac7e3646219aac5
+    - f87b9ed3e8bf86b759d7cb72663faebc6202d8c5
+    edits:
+    - cc7da6ba2eb6c9169919261a7d65f4470f9e57c5
+    - 249a7a1525645577099304bb5d565bc32ec7cc4b
+sources:
+- label: Docs drift is computed in the background, not on request
+  url: item:FTR-045
+- label: FTR-043 change
+  url: commit:f87b9ed3e8bf86b759d7cb72663faebc6202d8c5
+by: Claude
+origin: conversation
+at: 2026-11-25T09:49:18.472806423Z
+rev: f87b9ed3e8bf86b759d7cb72663faebc6202d8c5

@@ -318,9 +318,38 @@ definition:
       CHANGELOG.md: c9eb4097ced4f1a602262598920a47784cb8205a
       docs/guide/reference/cli.md: 5d749f0816d5708284fc3a5d504306bcf64b2b9b
       skill/kanbanr/SKILL.md: 4ea7332c715c7080f83bbf4a129dc53d8fc83bba
+  - id: design-review
+    by: Venkatraman B
+    at: 2026-11-25T06:17:32.337014127Z
+    rev: 0441ea2d65c8fe55
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: e7fd75ad2a40e9fb
+      "requirements/R-1/tests/local_mode::every_prepare_command_takes_a_batch": ea5b7660113090d7
+      requirements/R-2: fc331129cef3838e
+      "requirements/R-2/tests/manual: the person judges that two ratifications prepared with --batch read as one batch on the Review page, that the page asks first, and that its one confirmation ratifies both": 43cb65f715ae98e4
+      "requirements/R-2/tests/prepared::tests::a_batch_of_ratifications_is_confirmed_in_one_action": ef7c7056cb941c63
+      requirements/R-3: ddb0f3219266d00d
+      "requirements/R-3/tests/local_mode::every_prepare_command_takes_a_batch": ea5b7660113090d7
+      statement: 06fa9baf89532eda
+      zachman/how: 6abed189a801b1d5
+      zachman/what: fe01261207b4f8b1
+      zachman/when: 0cb961a265ab60e3
+      zachman/where: ad1bce13039a118e
+      zachman/who: c02d71713a159693
+      zachman/why: a678e8ef4e40917c
+    spec_rev: 2d6f6d790495cf28
+    status: In Progress
+    origin: monitor
+    position: 47e2cd42412cc170f0a59c679f9c4a1faea29288
+    docs_read:
+      CHANGELOG.md: c9eb4097ced4f1a602262598920a47784cb8205a
+      docs/guide/reference/cli.md: 5d749f0816d5708284fc3a5d504306bcf64b2b9b
+      skill/kanbanr/SKILL.md: 4ea7332c715c7080f83bbf4a129dc53d8fc83bba
 history:
 - at: 2026-11-16T22:36:47.21306013Z
   from: Planned
   to: In Progress
 created_at: 2026-11-16T12:51:00.308584065Z
-updated_at: 2026-11-25T06:16:56.003042526Z
+updated_at: 2026-11-25T06:17:32.337822432Z

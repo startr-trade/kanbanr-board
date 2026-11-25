@@ -1,0 +1,27 @@
+id: 20261125T095136Z-text-check
+kind: text-check
+subject:
+  item: FTR-040
+  target: item:FTR-056
+fields:
+  outcome: confirmed
+  why: FTR-056 rewrites depends_on '<project>:<code>' within the board's other projects and plans FeaturePage.tsx to rebase after FTR-040 T6; FTR-040 treats '<project>:<code>' of another board as external and unresolved (boards.ts externalBoard, FeaturePage chip), which does not alter within-board rewriting, and its dispatch.rs/main.rs changes (ProjectSummary.board, serve flags) are not on FTR-056's paths.
+  covers:
+    text_changed_at: 2026-11-25T14:40:27+05:30
+    text_hash: 77bf13b08a935d06
+    commits:
+    - ba905e7c17410fd28404c8abc2a1d6f9124c66f0
+    - e1888672c83c7c967affcfc990065a5108ceebb0
+    - aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+    edits:
+    - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+    - d8dba2813f6e7e54b641d0d32c9e98eb52103aff
+sources:
+- label: Rename an item's code and keep the old code as an alias
+  url: item:FTR-056
+- label: FTR-040 change
+  url: commit:aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+by: Claude
+origin: conversation
+at: 2026-11-25T09:51:36.878031747Z
+rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3

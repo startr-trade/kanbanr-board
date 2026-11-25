@@ -12,5 +12,28 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A release whose dependencies carry no open RustSec advisory, for everyone who installs kanbanr, so that a URL the tool parses cannot crash it through url's Url::origin()
+  goals:
+  - G-6
+  - G-0
+  zachman:
+    what: The url crate's version in api/Cargo.lock
+    how: cargo update -p url --precise 2.5.9; no source change
+    where: api/Cargo.lock
+    when: Before the v0.8.0 candidate
+    who: Everyone who installs kanbanr; the person cutting the release
+    why: RUSTSEC-2026-0592 (20 Nov 2026) lists url 2.5.8; the v0.8.0 gate's cargo deny and cargo audit failed on it (25 Nov 2026)
+  requirements:
+  - id: R-1
+    kind: nfr
+    text: THE SYSTEM SHALL build from a lockfile in which cargo deny and cargo audit find no open advisory
+    tests:
+    - name: "walkthrough: make ci's supply-chain steps (cargo deny advisories, cargo audit) pass at the candidate tip"
+      kind: walkthrough
+      state: planned
+    quality:
+    - Security
+  no_docs: "A lockfile bump: no behaviour, command or doc changes"
 created_at: 2026-11-25T10:48:22.076683233Z
-updated_at: 2026-11-25T10:48:22.318860861Z
+updated_at: 2026-11-25T10:48:34.654159618Z

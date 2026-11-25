@@ -1,0 +1,27 @@
+id: 20261125T093839Z-text-check
+kind: text-check
+subject:
+  item: DEF-113
+  target: item:FTR-038
+fields:
+  outcome: confirmed
+  why: FTR-038 already says a manual row in 'Shipped without a judgement' selects for Retire only (DEF-113) and names origin.rs, reviewgroups.rs, GroupView.tsx and ManualEvidence.tsx as plan files; DEF-113's retire route, Retire decision and shipped section match that, nothing in the text is contradicted.
+  covers:
+    text_changed_at: 2026-11-25T14:37:38+05:30
+    text_hash: 37666fb12fd03934
+    commits:
+    - d0f53612fc471e9cf73a94298adb3bac438e33b2
+    - a8413a31df8bc28c36eef57c525be80b6046ca6d
+    - 3bcd619a58b98d22d3b1a9c8bbdba6f8718f2fcb
+    - d4b845452f35b18bd56bb3ac8acd258fc8845e53
+    edits:
+    - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+sources:
+- label: The Review page groups waiting decisions by the decision, and the person selects within one group
+  url: item:FTR-038
+- label: DEF-113 change
+  url: commit:d4b845452f35b18bd56bb3ac8acd258fc8845e53
+by: Claude
+origin: conversation
+at: 2026-11-25T09:38:39.378925271Z
+rev: d4b845452f35b18bd56bb3ac8acd258fc8845e53

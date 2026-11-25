@@ -1,0 +1,25 @@
+id: 20261125T094747Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: FTR-046 says DataTable, tokens (--sp-1, --text-muted) and render.mjs are built by it and that FTR-038, FTR-041 and others adopt them; FTR-041 used the kit and only changed DataTable's useNarrow to read the width on first draw and added CSS using those tokens, leaving the contract the text states.
+  covers:
+    text_changed_at: 2026-11-17T19:29:53+05:30
+    text_hash: e4a533b72d12f0cf
+    commits:
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+    edits:
+    - 25eda99138853088d85c978bfe6ffb92987f8431
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: FTR-041 change
+  url: commit:fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+by: Claude
+origin: conversation
+at: 2026-11-25T09:47:47.225127973Z
+rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5

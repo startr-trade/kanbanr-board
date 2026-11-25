@@ -7484,3 +7484,18 @@
   revoked_at: 2026-11-25T12:31:13.735530181Z
   revoked_by: Venkatraman B
   revoked_reason: MNT-007 T9 merged
+- id: SC-425
+  role: build
+  item: MNT-010
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/MNT-010-run-the-rust-tests-with-cargo-nextest-lo
+  base: f68fb1428666e8b1a24026d88ca7241f92ef25f6
+  issued_by: Venkatraman B
+  issued_at: 2026-11-25T12:59:51.559872971Z
+  expires_at: 2026-11-26T12:59:51.559872971Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/mnt-010
+  claimed_at: 2026-11-25T12:59:51.559872971Z

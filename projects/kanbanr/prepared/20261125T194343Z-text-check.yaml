@@ -1,0 +1,24 @@
+id: 20261125T194343Z-text-check
+kind: text-check
+subject:
+  item: FTR-030
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+  covers:
+    text_changed_at: 2026-11-26T01:10:27+05:30
+    text_hash: 6a09d3cb9ae6cede
+    commits:
+    - 29e6e47758329cc5cbb67eadef21cb3672735e5c
+    edits:
+    - 7579eaf5a27b2fbde70b1cb8b356912cea82b3ae
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: FTR-030 change
+  url: commit:29e6e47758329cc5cbb67eadef21cb3672735e5c
+by: Claude
+origin: conversation
+at: 2026-11-25T19:43:43.025626552Z
+rev: 29e6e47758329cc5cbb67eadef21cb3672735e5c

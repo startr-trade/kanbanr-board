@@ -1,0 +1,28 @@
+id: 20261125T094612Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: item:FTR-038
+fields:
+  outcome: confirmed
+  why: FTR-038's X14 orders origin.rs verdicts as GroupDecision then FTR-033 P4 AcceptBaseline and says tests assert through Verdict::ALL.len(); 9667c8e added AcceptBaseline (ALL 18 to 19), person-only, waiting on the Baseline page not a Review group, so the group keys and decide route are unchanged.
+  covers:
+    text_changed_at: 2026-11-25T14:37:38+05:30
+    text_hash: 37666fb12fd03934
+    commits:
+    - 9667c8e3ce3811adc1f39609a466a6c2bb374cf9
+    - 90b7e73d58fbc760b4f939f6023150a4f957c043
+    - 3d862f1c4769f4362dfd8fe393289772a8f2d547
+    - 76c8ce785e488609a782ee60296d5f772c7ddcc4
+    edits:
+    - 6c1b159dff898aff408d62c1b96e847389969b31
+    - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+sources:
+- label: The Review page groups waiting decisions by the decision, and the person selects within one group
+  url: item:FTR-038
+- label: FTR-033 change
+  url: commit:76c8ce785e488609a782ee60296d5f772c7ddcc4
+by: Claude
+origin: conversation
+at: 2026-11-25T09:46:12.110386307Z
+rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4

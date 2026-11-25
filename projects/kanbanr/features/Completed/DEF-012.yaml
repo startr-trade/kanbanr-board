@@ -56,7 +56,8 @@ definition:
       checked_rev: 35c6b66dfbc1fb96d43dca0a9b87066eb03f585f
     - name: local_mode::git_doctor_no_integrate_role_status_past_build_is_clean
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     violates: FEAT-191/R-2
   - id: R-2
     kind: functional
@@ -107,4 +108,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T14:27:48.243132979Z
-updated_at: 2026-11-25T12:41:12.860615504Z
+updated_at: 2026-11-25T12:44:13.128576368Z

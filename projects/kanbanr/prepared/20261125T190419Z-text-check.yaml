@@ -1,0 +1,25 @@
+id: 20261125T190419Z-text-check
+kind: text-check
+subject:
+  item: MNT-007
+  target: doc:design/pipeline.md
+fields:
+  outcome: confirmed
+  why: design/pipeline.md's heavy-step list now names deploy/tests/e2e-kind.sh and compose-smoke.sh, as scripts/ci_local.py HEAVY does, and the memory cap reads 7 GiB, as memory_cap() does since T9.
+  covers:
+    text_changed_at: 2026-11-26T00:30:01+05:30
+    text_hash: 68e068a3b5abdb0b
+    commits:
+    - 87a8e166351b0e14c43a66f0b6ee22688defaf6f
+    edits:
+    - 39f029be711e1aacb48f58980af780bebc32033e
+    - 3007ec75da87a07bf21a64d107ce05baa462f46d
+sources:
+- label: The pipeline
+  url: doc:design/pipeline.md
+- label: MNT-007 change
+  url: commit:87a8e166351b0e14c43a66f0b6ee22688defaf6f
+by: Claude
+origin: conversation
+at: 2026-11-25T19:04:19.845917828Z
+rev: 87a8e166351b0e14c43a66f0b6ee22688defaf6f

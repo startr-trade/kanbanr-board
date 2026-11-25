@@ -61,9 +61,9 @@ definition:
     kind: functional
     text: THE SYSTEM SHALL derive the branch model from whether sprints and releases are on, and show it with `kanbanr git model`.
     tests:
-    - name: git_model_follows_cadence
+    - name: gitmodel::tests::git_model_follows_cadence
       kind: unit
-      state: green
+      state: planned
   - id: R-2
     kind: functional
     text: WHEN `kanbanr start` creates an item branch, THE SYSTEM SHALL branch from the current line of integration.
@@ -92,9 +92,9 @@ definition:
     kind: functional
     text: THE SYSTEM SHALL never push to a remote as part of the git model.
     tests:
-    - name: git_model_never_pushes
+    - name: gitmodel::tests::git_model_never_pushes
       kind: unit
-      state: green
+      state: planned
   approval:
     by: Venkatraman B
     at: 2026-10-19T09:46:07.571081746Z
@@ -113,4 +113,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-19T04:40:11.0810027Z
-updated_at: 2026-11-17T08:50:41.699764126Z
+updated_at: 2026-11-25T12:41:33.402001442Z

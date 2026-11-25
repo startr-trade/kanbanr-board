@@ -7376,3 +7376,18 @@
   revoked_at: 2026-11-22T03:38:35.119085295Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-419
+  role: build
+  item: DEF-118
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: fix/DEF-118-the-release-image-s-package-layer-can-co
+  base: 3f062d48b22725cb8145f6388c1d7ba1ccccc816
+  issued_by: Venkatraman B
+  issued_at: 2026-11-25T09:00:11.417608741Z
+  expires_at: 2026-11-26T09:00:11.417608741Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/def-118
+  claimed_at: 2026-11-25T09:00:11.417608741Z

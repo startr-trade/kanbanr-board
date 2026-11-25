@@ -70,14 +70,37 @@ definition:
       state: green
   approval:
     by: Venkatraman B
-    at: 2026-09-30T14:57:51.788092152Z
-    rev: 22d43530b77d46fa
+    at: 2026-11-25T18:38:12.012368297Z
+    rev: 44828e874adec092
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: d6bb89ef7c5e6ed3
+      "requirements/R-1/tests/manual: the person judges whether git log in kanbanr-public shows one commit by someone@example.com": 08f33de587fb21c7
+      requirements/R-2: f1773e9fdbb50375
+      "requirements/R-2/tests/walkthrough: identifier sweep over kanbanr-public is empty": 0dd2ebf68457964a
+      requirements/R-3: c53f0e4561c7d298
+      "requirements/R-3/tests/walkthrough: build, tests, board, hooks status and skill link from kanbanr-public": 16e2c03f66e7d88b
+      statement: cf9229448f9cdb67
+      zachman/how: 4f155ead43de2801
+      zachman/what: 8205c345cfb47bac
+      zachman/when: fa0383b0c1ecfbef
+      zachman/where: 8c9e27ce8bc2ab75
+      zachman/who: 1099aff15faaf773
+      zachman/why: 3b2c1f33f29f5b60
+    origin: monitor
   approvals:
   - at: 2026-09-30T14:57:51.788092152Z
     by: Venkatraman B
     verdict: approved
     rev: 22d43530b77d46fa
     status: In Progress
+  - at: 2026-11-25T18:38:12.012368297Z
+    by: Venkatraman B
+    verdict: ratified
+    rev: 44828e874adec092
+    status: Completed
+    origin: monitor
   started_unapproved: the user chose each option in this session (fresh folder, startr-trade/kanbanr on main, sibling-project names removed)
 history:
 - at: 2026-09-30T14:57:29.2101197Z
@@ -97,4 +120,4 @@ history:
   from: Completed
   to: Completed
 created_at: 2026-09-30T14:57:29.145971474Z
-updated_at: 2026-11-25T18:36:25.782767644Z
+updated_at: 2026-11-25T18:38:12.012368297Z

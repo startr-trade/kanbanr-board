@@ -1,0 +1,27 @@
+id: 20261125T194247Z-text-check
+kind: text-check
+subject:
+  item: DEF-079
+  target: item:FTR-030
+fields:
+  outcome: confirmed
+  why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+  covers:
+    text_changed_at: 2026-11-26T01:11:47+05:30
+    text_hash: 75d9467521885b56
+    commits:
+    - 483743bc9a9b42f4fd685ba935d176fde6d01b4e
+    - 0493fe72ea9d9cb3f1bbfdd2096abccc25fcc1ac
+    edits:
+    - bbf2e7d95b05eb4d3d88261de0f8420efcd07ed1
+    - 0e758012751c9402eef268f1d04e1f228ced816d
+    - f0d1a099bb1521c8c0c38aa67d70c08fa9f85eda
+sources:
+- label: Host a read-only monitor on Kubernetes, kept current from the board's git remote
+  url: item:FTR-030
+- label: DEF-079 change
+  url: commit:0493fe72ea9d9cb3f1bbfdd2096abccc25fcc1ac
+by: Claude
+origin: conversation
+at: 2026-11-25T19:42:47.729403724Z
+rev: 0493fe72ea9d9cb3f1bbfdd2096abccc25fcc1ac

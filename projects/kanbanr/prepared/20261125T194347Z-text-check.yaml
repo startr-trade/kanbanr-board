@@ -1,0 +1,25 @@
+id: 20261125T194347Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:DEF-079
+fields:
+  outcome: confirmed
+  why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+  covers:
+    text_changed_at: 2026-11-26T01:10:24+05:30
+    text_hash: 8b24545549f32542
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    edits:
+    - c5791fcc357a0fdea6926b22fe2b20a111f0df8f
+sources:
+- label: The image's HEALTHCHECK is refused by the monitor's host check, so Docker reports it unhealthy
+  url: item:DEF-079
+- label: MNT-002 change
+  url: commit:3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+by: Claude
+origin: conversation
+at: 2026-11-25T19:43:47.100546245Z
+rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef

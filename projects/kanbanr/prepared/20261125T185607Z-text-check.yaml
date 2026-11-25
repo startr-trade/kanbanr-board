@@ -1,0 +1,25 @@
+id: 20261125T185607Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:MNT-001
+fields:
+  outcome: confirmed
+  why: MNT-001 already writes its doc paths as docs/guide/… and says MNT-002 renames docs/src before any other branch is cut (line 120); MNT-002's 1f4623d/89fc67c only repointed docs/src to docs/guide in docs.yml, Makefile, sync.sh and doc comments/include_str! in main.rs, models.rs, so its statements about main.rs run_tests, dispatch.rs, routes.rs and models.rs are unaffected and its 'docs.yml build' mention is a test-name description.
+  covers:
+    text_changed_at: 2026-11-25T19:31:19+05:30
+    text_hash: 919cadc9277fbd0d
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    edits:
+    - ac903f29f7f4258420760040d402078274a60bb6
+sources:
+- label: Reconcile kanbanr's evidence against its code
+  url: item:MNT-001
+- label: MNT-002 change
+  url: commit:89fc67cbb9feec4d43e159171f51a8913c22be02
+by: Claude
+origin: conversation
+at: 2026-11-25T18:56:07.048919726Z
+rev: 89fc67cbb9feec4d43e159171f51a8913c22be02

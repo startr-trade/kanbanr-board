@@ -1,0 +1,29 @@
+id: 20261125T095228Z-text-check
+kind: text-check
+subject:
+  item: FTR-056
+  target: item:FTR-038
+fields:
+  outcome: confirmed
+  why: FTR-038 puts 'recode' last in the fixed group order as built and expects review/* and reviewgroups.rs to host further groups; FTR-056 804b082/6752136 added the recode group, RecodeEvidence and an item-code resolution in reviewgroups.rs without changing FTR-038's other keys, routes or the GroupDecision refusal.
+  covers:
+    text_changed_at: 2026-11-25T14:37:38+05:30
+    text_hash: 37666fb12fd03934
+    commits:
+    - 7e65e41c4517073e3a4d0301259ac81c987c612d
+    - 1cbbe12f1caf21d9f06023b18736aa2ec29f3793
+    - 6752136f5cb1289059c9c6f4803972d6c95e2daf
+    - 5cfd799c619ac8ac16633bfa4db2138afe1c3b6b
+    - 804b082b063dc22c5f1a528ecce536a7d97a5696
+    edits:
+    - 6c1b159dff898aff408d62c1b96e847389969b31
+    - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+sources:
+- label: The Review page groups waiting decisions by the decision, and the person selects within one group
+  url: item:FTR-038
+- label: FTR-056 change
+  url: commit:804b082b063dc22c5f1a528ecce536a7d97a5696
+by: Claude
+origin: conversation
+at: 2026-11-25T09:52:28.042599104Z
+rev: 804b082b063dc22c5f1a528ecce536a7d97a5696

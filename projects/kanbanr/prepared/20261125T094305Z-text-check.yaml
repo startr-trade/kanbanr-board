@@ -1,0 +1,27 @@
+id: 20261125T094305Z-text-check
+kind: text-check
+subject:
+  item: MNT-009
+  target: item:FTR-056
+fields:
+  outcome: confirmed
+  why: FTR-056 says an approval's revision is content_rev() over the definition's canonical JSON, which holds no code, so a rename leaves approvals intact; MNT-009 only canonicalises newly written ISO tag spellings (vocab::canonicalise_iso, keeping unchanged ones so approvals don't lapse), changed the doctor's quality count and one adr-new help line, none touching rename or code allocation.
+  covers:
+    text_changed_at: 2026-11-25T14:40:27+05:30
+    text_hash: 77bf13b08a935d06
+    commits:
+    - d25a3ff2a0112b7b5d941bda33812f0c60384ee3
+    - 43bbddd339b6297b3e55389e489a936ade4a14e6
+    - 40ba70ed1775a2a05ad05f8f69502bd85fdf7b19
+    edits:
+    - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+    - d8dba2813f6e7e54b641d0d32c9e98eb52103aff
+sources:
+- label: Rename an item's code and keep the old code as an alias
+  url: item:FTR-056
+- label: MNT-009 change
+  url: commit:40ba70ed1775a2a05ad05f8f69502bd85fdf7b19
+by: Claude
+origin: conversation
+at: 2026-11-25T09:43:05.898772426Z
+rev: 40ba70ed1775a2a05ad05f8f69502bd85fdf7b19

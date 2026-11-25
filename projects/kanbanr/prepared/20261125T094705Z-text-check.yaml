@@ -1,0 +1,30 @@
+id: 20261125T094705Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:FTR-016
+fields:
+  outcome: confirmed
+  why: FTR-016 plans the snapshot status in releases/ReleaseBody.tsx and a releases.rs Release.snapshot field; FTR-041 created ReleaseBody.tsx and only added read functions to releases.rs, so the plan's targets exist as it names them and nothing is contradicted.
+  covers:
+    text_changed_at: 2026-11-17T12:37:32+05:30
+    text_hash: 51bfcec23311cbe9
+    commits:
+    - 1b6c3002136275eaf26081175e6ef0f8b53ef64d
+    - 251e4dfb6b07103edf853f746da029cc8a1656b7
+    - c1a9640c303929b9d72a55c70a180570a2fcb32e
+    - c9d0cd984d02dfd5838342d09fd656758d991966
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+    - b762d726490649d160858d795ddb4debdccfb174
+    edits: []
+sources:
+- label: An optional link to katalogr
+  url: item:FTR-016
+- label: FTR-041 change
+  url: commit:b762d726490649d160858d795ddb4debdccfb174
+by: Claude
+origin: conversation
+at: 2026-11-25T09:47:05.308089591Z
+rev: b762d726490649d160858d795ddb4debdccfb174

@@ -1,0 +1,30 @@
+id: 20261125T094716Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:FTR-038
+fields:
+  outcome: confirmed
+  why: FTR-038 names ci.yml, package.json, check-whole-board.mjs, render.mjs, urls.ts, styles.css and types.ts as files it edits and says Releases moves off the whole-board fetch in FTR-041; FTR-041 added its own urls, types, check steps and CSS beside FTR-038's with no overlap in what FTR-038 states.
+  covers:
+    text_changed_at: 2026-11-25T14:37:38+05:30
+    text_hash: 37666fb12fd03934
+    commits:
+    - 1b6c3002136275eaf26081175e6ef0f8b53ef64d
+    - c9d0cd984d02dfd5838342d09fd656758d991966
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - 1db01f2f93ff1c9f9c8206b1c9683c0d1fab1870
+    - fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+    edits:
+    - 6c1b159dff898aff408d62c1b96e847389969b31
+    - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+sources:
+- label: The Review page groups waiting decisions by the decision, and the person selects within one group
+  url: item:FTR-038
+- label: FTR-041 change
+  url: commit:fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+by: Claude
+origin: conversation
+at: 2026-11-25T09:47:16.769418682Z
+rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5

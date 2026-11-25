@@ -53,7 +53,8 @@ definition:
     tests:
     - name: tests::burndown_is_derived_from_history
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-3
     kind: functional
     text: IF items planned into a sprint exceed its capacity, THEN THE SYSTEM SHALL warn.
@@ -85,4 +86,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T17:32:38.855494318Z
-updated_at: 2026-11-25T12:43:11.087400232Z
+updated_at: 2026-11-25T12:43:11.959854333Z

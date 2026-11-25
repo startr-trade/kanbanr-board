@@ -1,0 +1,25 @@
+id: 20261125T095219Z-text-check
+kind: text-check
+subject:
+  item: FTR-056
+  target: adr:ADR-0027
+fields:
+  outcome: confirmed
+  why: ADR-0027 (accepted 25 Nov) says a rename keeps the old code as an 'aliases:' list in the item's file after code, with lookups and the counter resolving through it, and names tests such as aliases::tests::an_alias_resolves_to_the_item_that_carries_it; 8b09b42 added exactly FeatureItem.aliases/answers_to/codes and those tests exist.
+  covers:
+    text_changed_at: 2026-11-25T11:47:20+05:30
+    text_hash: 0ed0f7510112f44f
+    commits:
+    - 8b09b420d67161e89af8945b5e4c0382200110c2
+    edits:
+    - 68c3c33c5f6c8ba59ed42f28d894496492d801b8
+    - 035385269866b4831ac8554f822ada074a847123
+sources:
+- label: A code names one item for ever
+  url: doc:decisions/0027-a-code-names-one-item-for-ever.md
+- label: FTR-056 change
+  url: commit:8b09b420d67161e89af8945b5e4c0382200110c2
+by: Claude
+origin: conversation
+at: 2026-11-25T09:52:19.865479208Z
+rev: 8b09b420d67161e89af8945b5e4c0382200110c2

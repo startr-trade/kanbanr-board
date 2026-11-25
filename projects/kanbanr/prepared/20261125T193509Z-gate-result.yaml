@@ -1,0 +1,14 @@
+id: 20261125T193509Z-gate-result
+kind: gate-result
+subject:
+  gate: local
+  commit: 96137504802a91efd49efa12ee25b8c4110fc264
+fields:
+  passed: true
+  note: 148 of 149 checks ok; the one failing check is the Rust Test step, where 1899 of 1900 tests passed and the one failure is review_groups::a_rows_evidence_is_read_alone (FTR-038 R-7), the known slowness filed as DEF-124 for v0.9.0, which the person chose on 25 Nov 2026 to ship recorded red. The board guard passed. Confirm only if that one known red is acceptable for the release gate.
+sources:
+- label: make ci at 96137504802a91efd49efa12ee25b8c4110fc264, 26 Nov 2026 00:30-01:04, local run log kept with the coordinator
+by: Claude
+origin: conversation
+at: 2026-11-25T19:35:09.879331751Z
+rev: 96137504802a91efd49efa12ee25b8c4110fc264

@@ -1,0 +1,25 @@
+id: 20261125T095501Z-text-check
+kind: text-check
+subject:
+  item: MNT-019
+  target: doc:design/overview.md
+fields:
+  outcome: confirmed
+  why: Overview names the api/Cargo.toml workspace of five crates and reviewgroups.rs; MNT-019 2c818af changed only api/Cargo.toml's description string and 76fe2a3 only comments and message strings (Claude to the agent) in reviewgroups.rs, and the doc quotes none of those strings.
+  covers:
+    text_changed_at: 2026-11-25T14:40:10+05:30
+    text_hash: 7847de5b8d2090f1
+    commits:
+    - 2c818af5f3db50cdcd609e1298ff2f9eae00186e
+    - 76fe2a3166365bf196fdf8785e5bda5f11bbde88
+    edits:
+    - 01deebb79d76b36efc4f9f4c9ae3101fbeab15b5
+sources:
+- label: Architecture overview
+  url: doc:design/overview.md
+- label: MNT-019 change
+  url: commit:76fe2a3166365bf196fdf8785e5bda5f11bbde88
+by: Claude
+origin: conversation
+at: 2026-11-25T09:55:01.054660381Z
+rev: 76fe2a3166365bf196fdf8785e5bda5f11bbde88

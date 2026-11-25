@@ -1,0 +1,28 @@
+id: 20261125T190408Z-text-check
+kind: text-check
+subject:
+  item: FTR-040
+  target: item:FTR-030
+fields:
+  outcome: confirmed
+  why: "The 26 Nov edit to FTR-030 changed one line of its design (ci.yml's jobs: the supply-chain job now in deps.yml, MNT-007); what this item relies on in FTR-030 is unchanged and still matches the code."
+  covers:
+    text_changed_at: 2026-11-26T00:29:40+05:30
+    text_hash: f721636b54e451ca
+    commits:
+    - a29464062b9c8929675951611c8c592c8623ea7c
+    - eb5abe0bc2915d5f1414e481af214b747b3705f6
+    - f8fd209702b4109efebb26547883a389ea45b7d7
+    - e1888672c83c7c967affcfc990065a5108ceebb0
+    - aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+    edits:
+    - bbf2e7d95b05eb4d3d88261de0f8420efcd07ed1
+sources:
+- label: Host a read-only monitor on Kubernetes, kept current from the board's git remote
+  url: item:FTR-030
+- label: FTR-040 change
+  url: commit:aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+by: Claude
+origin: conversation
+at: 2026-11-25T19:04:08.33378708Z
+rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3

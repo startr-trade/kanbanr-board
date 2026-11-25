@@ -1,0 +1,24 @@
+id: 20261125T185740Z-text-check
+kind: text-check
+subject:
+  item: MNT-007
+  target: item:MNT-001
+fields:
+  outcome: confirmed
+  why: MNT-001 names the Makefile only as an example ('cargo deny check in a Makefile line is not a definition' test fixture) and 'checked against main at v0.7.0'; MNT-007's e3862fc only edited a Makefile comment to name deps.yml, so the fixture example and the dated snapshot are unaffected.
+  covers:
+    text_changed_at: 2026-11-25T19:31:19+05:30
+    text_hash: 919cadc9277fbd0d
+    commits:
+    - e3862fcf155b8a1efe9d48cb22713d136470ff85
+    edits:
+    - ac903f29f7f4258420760040d402078274a60bb6
+sources:
+- label: Reconcile kanbanr's evidence against its code
+  url: item:MNT-001
+- label: MNT-007 change
+  url: commit:e3862fcf155b8a1efe9d48cb22713d136470ff85
+by: Claude
+origin: conversation
+at: 2026-11-25T18:57:40.556191607Z
+rev: e3862fcf155b8a1efe9d48cb22713d136470ff85

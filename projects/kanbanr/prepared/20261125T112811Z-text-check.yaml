@@ -1,0 +1,23 @@
+id: 20261125T112811Z-text-check
+kind: text-check
+subject:
+  item: FTR-046
+  target: item:FTR-083
+fields:
+  outcome: confirmed
+  why: FTR-046 T10 (128c5a72) removed only the .markdown max-width and the --prose-max token and renamed the R-11 check; this item's text names none of them (checked by search for 80ch, prose-max and 80 characters), so it still holds.
+  covers:
+    text_changed_at: 2026-11-18T01:06:39+05:30
+    text_hash: 367fb7ba624fa8de
+    commits:
+    - 128c5a72331d79bb8048107aeb948a7b13aad31d
+    edits: []
+sources:
+- label: "The monitor's design foundation: grid, rhythm, an AAA palette, icons and the enforced kit"
+  url: item:FTR-083
+- label: FTR-046 change
+  url: commit:128c5a72331d79bb8048107aeb948a7b13aad31d
+by: Claude
+origin: conversation
+at: 2026-11-25T11:28:11.837190196Z
+rev: 128c5a72331d79bb8048107aeb948a7b13aad31d

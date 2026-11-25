@@ -190,8 +190,8 @@ definition:
       checked_rev: 4a6428b8
   approval:
     by: Venkatraman B
-    at: 2026-11-17T17:16:23.742568523Z
-    rev: d222a12ae0ea2bac
+    at: 2026-11-25T09:29:42.462445362Z
+    rev: f2a2c6b175c96220
     parts:
       goals/G-5: ca61e5b09b8b8f8a
       goals/G-6: ca6c57b09b94a5c5
@@ -214,6 +214,7 @@ definition:
       "requirements/R-6/tests/prepared::tests::a_retirement_is_prepared_with_its_reason_and_confirmed_by_the_person": dbe6aa045757c944
       requirements/R-7: 1369dc5c6870e7d6
       "requirements/R-7/tests/reviewgroups::tests::retire_over_a_selection_keeps_one_reason_for_each": ae4e6b2dc2fa4198
+      "requirements/R-7/tests/web::check_manual_a_shipped_row_selects_for_retire": 745a7c5f2b8bd5cf
       "requirements/R-7/tests/web::check_manual_shipped_checks_retire_together": 4a57142666bd618b
       statement: cd2506892b811e48
       zachman/how: 06f593d9ba34f98a
@@ -222,7 +223,7 @@ definition:
       zachman/where: cddad92259e0886c
       zachman/who: b26bf0c9b1b01769
       zachman/why: 55c5a9426995d75b
-    origin: terminal
+    origin: monitor
   approvals:
   - at: 2026-11-17T17:16:23.742568523Z
     by: Venkatraman B
@@ -230,6 +231,13 @@ definition:
     rev: d222a12ae0ea2bac
     status: Planned
     origin: terminal
+  - at: 2026-11-25T09:29:42.462445362Z
+    by: Venkatraman B
+    verdict: approved
+    rev: f2a2c6b175c96220
+    status: In Progress
+    origin: monitor
+    scope: tests
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -277,4 +285,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T16:00:14.37660951Z
-updated_at: 2026-11-25T09:06:46.188609601Z
+updated_at: 2026-11-25T09:29:42.462445362Z

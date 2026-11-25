@@ -225,8 +225,8 @@ definition:
     tests:
     - name: review_groups::a_rows_evidence_is_read_alone
       kind: integration
-      state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      state: red
+      checked_rev: 981eec4faea4
   - id: R-8
     kind: nfr
     text: WHERE the board holds 400 items, THE SYSTEM SHALL answer the Review summary in under 50 ms and a group's rows in under 150 ms once the board revision is warm
@@ -1129,4 +1129,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T15:14:07.757743325Z
-updated_at: 2026-11-25T11:08:20.011738429Z
+updated_at: 2026-11-25T11:43:33.096585817Z

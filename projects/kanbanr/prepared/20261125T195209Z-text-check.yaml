@@ -1,0 +1,29 @@
+id: 20261125T195209Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: item:FTR-016
+fields:
+  outcome: confirmed
+  why: The 26 Nov edit to FTR-016 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in FTR-016 is unchanged and still matches the code.
+  covers:
+    text_changed_at: 2026-11-26T01:10:26+05:30
+    text_hash: 15b2dcab6712d97a
+    commits:
+    - 79e00a9f431394444e062e9128caff8741aa7057
+    - 22add6ef2b9678e64cc66c34cf4a53a09e83a872
+    - e1f9964d60c54e74d5a280e44cfc787fefdd1fb5
+    - 6e998caa3b9195d413ca6aa3b1ffa109d2378ad7
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    - 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+    edits:
+    - 1155d9ed1b9077e2673917aad7ca626108d99ac1
+sources:
+- label: An optional link to katalogr
+  url: item:FTR-016
+- label: FTR-005 change
+  url: commit:4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+by: Claude
+origin: conversation
+at: 2026-11-25T19:52:09.224924457Z
+rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d

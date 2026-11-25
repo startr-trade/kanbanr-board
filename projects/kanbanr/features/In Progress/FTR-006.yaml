@@ -187,7 +187,8 @@ definition:
       checked_rev: c69f7ea
     - name: "manual: the Review page's acceptance card tells the person what accepting the system baseline commits them to, and the person judges that a new project's first build waits until that acceptance and then proceeds"
       kind: manual
-      state: planned
+      state: green
+      checked_rev: 981eec4faea492d7f5061ce9b813b71f09ea4417
     - name: walkthrough::person::tests::every_monitor_write_path_has_a_row
       kind: unit
       state: green
@@ -472,4 +473,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243367992Z
-updated_at: 2026-11-25T12:04:42.64132494Z
+updated_at: 2026-11-25T18:19:27.818719597Z

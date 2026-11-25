@@ -1,0 +1,32 @@
+id: 20261125T194311Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: item:FTR-005
+fields:
+  outcome: confirmed
+  why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+  covers:
+    text_changed_at: 2026-11-26T01:11:11+05:30
+    text_hash: c422d2f1f6a936f0
+    commits:
+    - 92a23082cc902950712d885d3c92f4a8f0dbdc40
+    - b3c1010223bfd0f00a99a1998e6a7415fe3acba9
+    - af095d62cfc2c3657c10c119798d8c0b4762d357
+    - c11e19ea42bfa40c4c328fc976244efbf48ac352
+    - c250d7210b113e2025063805114a8c5c99eeee8f
+    - 657a7d9f36747222dde5dd14487b2fcf2ae5b982
+    - c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits:
+    - 3ec351071a5a1e799fcb39de5b4f0ffe8141c6e4
+    - 4494444ed73af6068abaadf1518d1416c84acfc5
+sources:
+- label: A content catalog and the project's facts
+  url: item:FTR-005
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-25T19:43:11.427726953Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

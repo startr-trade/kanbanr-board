@@ -19,8 +19,8 @@ todo_lists:
   tasks:
   - key: T1
     text: T1 cargo update -p url --precise 2.5.9 in api/; only Cargo.lock's url entry changes; cargo deny check advisories and cargo audit pass (R-1)
-    state: InProgress
-    changed_at: 2026-11-25T10:51:17.327099862Z
+    state: Completed
+    changed_at: 2026-11-25T11:00:43.032043047Z
     writes:
     - api/Cargo.lock
   created_at: 2026-11-25T10:48:37.741356479Z
@@ -102,4 +102,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-25T10:48:22.076683233Z
-updated_at: 2026-11-25T11:00:42.64682165Z
+updated_at: 2026-11-25T11:00:43.032863989Z

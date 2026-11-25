@@ -1,0 +1,26 @@
+id: 20261125T093835Z-text-check
+kind: text-check
+subject:
+  item: DEF-080
+  target: item:FTR-040
+fields:
+  outcome: confirmed
+  why: FTR-040 lists git.rs head_time as built on DEF-080's open_history, reason_text and warn_once, and names main.rs, ci.yml, ci_local.py, package.json, types.ts as files it edits; DEF-080 did add exactly open_history/reason_text/warn_once in git.rs and only added a grant_unverifiable line in CLI decisions show, so the text still holds.
+  covers:
+    text_changed_at: 2026-11-25T14:40:26+05:30
+    text_hash: 93c19eefb881a9be
+    commits:
+    - 8ade773f4fbade85713a54550171be663242dced
+    - cce23abec8390499bce3ab8d53bc4be1f3585466
+    - 750ed67d32e02c54e35d6cdcc60897078f0d6583
+    edits:
+    - eb744323705694e5bcab32b09cdc691d6af2e492
+sources:
+- label: One read-only server shows several boards' projects
+  url: item:FTR-040
+- label: DEF-080 change
+  url: commit:750ed67d32e02c54e35d6cdcc60897078f0d6583
+by: Claude
+origin: conversation
+at: 2026-11-25T09:38:35.801506694Z
+rev: 750ed67d32e02c54e35d6cdcc60897078f0d6583

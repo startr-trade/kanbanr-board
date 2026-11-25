@@ -63,54 +63,47 @@ definition:
     kind: functional
     text: WHEN a person reads a process guide that has releases (TOGAF, Scrum, Agile; with Claude and command line), THE SYSTEM SHALL point them, before the Releasing table, to a page on designing CI and the release workflow before the first release
     tests:
-    - name: test_guides::PipelineTests::every_guide_with_releases_links_the_pipeline_page
+    - name: test_guides.PipelineTests.every_guide_with_releases_links_the_pipeline_page
       kind: integration
-      state: green
-      checked_rev: e9fd65d367106e4e0df8a7517407f6de7922ee68
+      state: planned
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL provide a guide page that covers starting small, checking what the account's plan allows, taking the release description from kanbanr's notes, running the release workflow without a tag, running each check once per commit, running the product as a person will, and checking CI before the cut, and an example prompt asking Claude to design it
     tests:
-    - name: test_guides::PipelineTests::the_pipeline_page_covers_each_topic
+    - name: test_guides.PipelineTests.the_pipeline_page_covers_each_topic
       kind: integration
-      state: green
-      checked_rev: e9fd65d367106e4e0df8a7517407f6de7922ee68
+      state: planned
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL name no remote server, CI service, registry or hosting product in the process guides and the pipeline page, and say 'remote server' where a place to push is meant
     tests:
-    - name: test_guides::WordingTests::no_guide_names_a_host
+    - name: test_guides.WordingTests.no_guide_names_a_host
       kind: integration
-      state: green
-      checked_rev: e9fd65d367106e4e0df8a7517407f6de7922ee68
+      state: planned
   - id: R-4
     kind: functional
     text: WHEN a with-Claude guide shows its first item, THE SYSTEM SHALL describe what a person does, not a capability, and say that Claude asks whether the product has a user interface when the technology is chosen
     tests:
-    - name: test_guides::ExampleTests::first_item_prompts_describe_a_person
+    - name: test_guides.ExampleTests.first_item_prompts_describe_a_person
       kind: integration
-      state: green
-      checked_rev: e9fd65d367106e4e0df8a7517407f6de7922ee68
-    - name: test_guides::ExampleTests::every_with_claude_guide_explains_the_interface_question
+      state: planned
+    - name: test_guides.ExampleTests.every_with_claude_guide_explains_the_interface_question
       kind: integration
-      state: green
-      checked_rev: e9fd65d367106e4e0df8a7517407f6de7922ee68
+      state: planned
   - id: R-5
     kind: functional
     text: WHEN the technology or stack of a project is first chosen, THE SYSTEM SHALL have Claude ask the user as a question whether the product has a user interface, record the answer in the design, and ask for the screens as items of their own when it does
     tests:
-    - name: test_guides::SkillTests::the_skill_asks_the_interface_question
+    - name: test_guides.SkillTests.the_skill_asks_the_interface_question
       kind: integration
-      state: green
-      checked_rev: e9fd65d367106e4e0df8a7517407f6de7922ee68
+      state: planned
   - id: R-6
     kind: functional
     text: "WHEN the user asks Claude for CI or a release workflow, THE SYSTEM SHALL have Claude follow the pipeline page's order: small first, the account's limits asked, the release description from kanbanr's notes, and a run without a tag before the cut"
     tests:
-    - name: test_guides::SkillTests::the_skill_designs_a_pipeline_in_the_guides_order
+    - name: test_guides.SkillTests.the_skill_designs_a_pipeline_in_the_guides_order
       kind: integration
-      state: green
-      checked_rev: e9fd65d367106e4e0df8a7517407f6de7922ee68
+      state: planned
   - id: R-7
     kind: functional
     text: THE SYSTEM SHALL list the pipeline page in the book's table of contents and the guides index
@@ -118,10 +111,9 @@ definition:
     - name: ci::workflows/Every page is in the table of contents
       kind: integration
       state: planned
-    - name: test_guides::PipelineTests::the_index_and_summary_list_the_pipeline_page
+    - name: test_guides.PipelineTests.the_index_and_summary_list_the_pipeline_page
       kind: integration
-      state: green
-      checked_rev: e9fd65d367106e4e0df8a7517407f6de7922ee68
+      state: planned
   approval:
     by: Venkatraman B
     at: 2026-11-08T03:15:59.031672023Z
@@ -151,4 +143,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-07T12:52:59.056154689Z
-updated_at: 2026-11-13T14:59:59.366074555Z
+updated_at: 2026-11-25T12:41:14.650838177Z

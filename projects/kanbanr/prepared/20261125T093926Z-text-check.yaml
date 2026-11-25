@@ -1,0 +1,23 @@
+id: 20261125T093926Z-text-check
+kind: text-check
+subject:
+  item: DEF-118
+  target: item:MNT-006
+fields:
+  outcome: confirmed
+  why: MNT-006 requires the local release gate to pass a per-run KANBANR_APT_REFRESH and records (l.95) that release.yml passes it per run via DEF-118; DEF-118 3125322 added KANBANR_APT_REFRESH=${{ github.run_id }}-${{ github.run_attempt }} to both release.yml builds, matching that text.
+  covers:
+    text_changed_at: 2026-11-24T12:07:23+05:30
+    text_hash: b9825bdd42100921
+    commits:
+    - 312532215ec241f8bea293e5564c841570ea261c
+    edits: []
+sources:
+- label: The release gate is fooled by a cached image layer and by unmarked capture records
+  url: item:MNT-006
+- label: DEF-118 change
+  url: commit:312532215ec241f8bea293e5564c841570ea261c
+by: Claude
+origin: conversation
+at: 2026-11-25T09:39:26.058739355Z
+rev: 312532215ec241f8bea293e5564c841570ea261c

@@ -1,0 +1,23 @@
+id: 20261125T093801Z-text-check
+kind: text-check
+subject:
+  item: DEF-082
+  target: item:DEF-075
+fields:
+  outcome: confirmed
+  why: DEF-075 names web/src/pages/FeaturePage.tsx as a file to edit (the Changes no docs line, l.295); DEF-082 216a5ab only changed the spec's heading level there, so the plan still holds.
+  covers:
+    text_changed_at: 2026-11-17T01:04:03+05:30
+    text_hash: 7daa496bd66455f1
+    commits:
+    - 216a5abf76ad40b13ccf009c9917875eefd84807
+    edits: []
+sources:
+- label: The 'declares no docs it affects' warning names no way to confirm a doc-free item, and fires only after the move
+  url: item:DEF-075
+- label: DEF-082 change
+  url: commit:216a5abf76ad40b13ccf009c9917875eefd84807
+by: Claude
+origin: conversation
+at: 2026-11-25T09:38:01.661788931Z
+rev: 216a5abf76ad40b13ccf009c9917875eefd84807

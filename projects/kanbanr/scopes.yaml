@@ -7520,3 +7520,18 @@
   revoked_at: 2026-11-25T16:16:32.076885167Z
   revoked_by: Venkatraman B
   revoked_reason: MNT-014 T7 merged
+- id: SC-427
+  role: build
+  item: DEF-082
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: fix/DEF-082-the-monitor-fails-contrast-uses-11-12-px
+  base: 0845b89e13121306c77c66882650150040dab9a8
+  issued_by: Venkatraman B
+  issued_at: 2026-11-25T18:12:34.783913287Z
+  expires_at: 2026-11-26T18:12:34.783913287Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/def-082
+  claimed_at: 2026-11-25T18:12:34.783913287Z

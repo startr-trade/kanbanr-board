@@ -89,7 +89,7 @@ definition:
     kind: functional
     text: WHEN a project is set up, THE SYSTEM SHALL ask each setup area the packs it follows list that the folder does not already answer, at most four questions a dialog with the detected option, or else the recommended one, first and a decide-later option, and SHALL show every answer and where it will be recorded in the setup plan
     tests:
-    - name: "manual: a walkthrough's setup asks the open setup areas once and its plan shows where each answer is recorded"
+    - name: "manual: the person judges whether a walkthrough's setup asks the open setup areas once and its plan shows where each answer is recorded"
       kind: manual
       state: green
       checked_rev: 981eec4faea492d7f5061ce9b813b71f09ea4417
@@ -504,4 +504,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-11T12:41:49.064067778Z
-updated_at: 2026-11-25T19:34:32.302450962Z
+updated_at: 2026-11-25T19:40:48.423160934Z

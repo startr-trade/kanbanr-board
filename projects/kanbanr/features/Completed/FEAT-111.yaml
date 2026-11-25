@@ -36,16 +36,16 @@ definition:
     kind: functional
     text: IF a Write or Edit targets a path outside the tracked repository, THEN THE SYSTEM SHALL allow it without comment.
     tests:
-    - name: tests::the_docs_guard_ignores_paths_outside_the_repo
+    - name: claude::tests::the_docs_guard_ignores_paths_outside_the_repo
       kind: unit
-      state: green
+      state: planned
   - id: R-2
     kind: functional
     text: WHEN the guard refuses an in-repo file, THE SYSTEM SHALL suggest a board path built from the repo-relative path.
     tests:
-    - name: tests::the_docs_guard_suggests_a_usable_board_path
+    - name: claude::tests::the_docs_guard_suggests_a_usable_board_path
       kind: unit
-      state: green
+      state: planned
   approval:
     by: Venkatraman B
     at: 2026-09-29T17:37:14.841003166Z
@@ -74,4 +74,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T17:32:38.853476088Z
-updated_at: 2026-09-29T17:38:32.340061291Z
+updated_at: 2026-11-25T12:41:19.921461347Z

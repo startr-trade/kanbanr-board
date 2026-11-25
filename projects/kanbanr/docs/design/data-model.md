@@ -265,7 +265,7 @@ no gate, no readiness and no verdict record. Why it is built this way:
   stamped by the front end, as for every verdict ([DEF-028](/p/kanbanr/feature/DEF-028)). `rev` is what it
   was prepared against: the definition's revision, the release branch's tip, or the commit.
 - **The kind decides the rest.** `kind` is kept as a string, so a kind a newer kanbanr adds is listed
-  by an older one as an unknown kind, not a parse error. Four kinds exist:
+  by an older one as an unknown kind, not a parse error. Eight kinds exist (`prepared::KINDS`):
 
   | Kind | Subject | Fields (all editable) | `rev` |
   |------|---------|----------------------|-------|
@@ -273,6 +273,10 @@ no gate, no readiness and no verdict record. Why it is built this way:
   | `promotion` | `release`, `stage` | `checked` (required) | the release branch's tip |
   | `gate-result` | `gate`, `commit` | `passed` (required), `url`, `note` | the commit |
   | `ratification` | `item` | `reason` (required) | the definition's |
+  | `text-check` | `item`, `target` | `outcome` (required), `why`, `correction` (fixed) | the commit |
+  | `manual-test` | `item`, `requirement`, `test` | `state`, `note`, `checked_rev`, `check` | the commit the person checked |
+  | `system-baseline` | `target` | `note` | the system baseline's pins ([FTR-006](/p/kanbanr/feature/FTR-006)) |
+  | `recode` | none | `plan` (required, fixed) | the recode plan's hash ([FTR-056](/p/kanbanr/feature/FTR-056)) |
 
 - **Sources.** One to twenty entries of `{label, url}`. A `url` is empty, `http(s)://` with no user
   info, or a board reference: `doc:<path>`, `item:<CODE>` or `commit:<sha>`. Anything else, such as
@@ -412,6 +416,7 @@ A rename keeps the old code in the item's own file as `aliases`, a top-level lis
 ## What the index and the readiness read carry ([FTR-078](/p/kanbanr/feature/FTR-078), [DEF-104](/p/kanbanr/feature/DEF-104))
 
 Derived, never stored. `IndexItem.entered_on` is the day (`YYYY-MM-DD`) the item entered its current status, absent when no time is known. The index's `flow` is one `LaneFlow {status, days: [{day, entered, left}]}` per displayed lane for the last days (counted when the index is built; only days on which something moved). `NextStage` gained `checks`, a `CheckTally {family, asked, missing}` for each of the five families (`definition`, `approval`, `signoffs`, `tests`, `docs`), and `delegated`, the sign-off and approval gaps a delegation in force holds for Claude (`DelegatedGap {check, name, delegation, until}`); those gaps count in `missing` and stay out of `for_you`. Both are omitted when empty and additive.
+
 
 
 

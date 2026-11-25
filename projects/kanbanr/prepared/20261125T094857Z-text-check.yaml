@@ -1,0 +1,24 @@
+id: 20261125T094857Z-text-check
+kind: text-check
+subject:
+  item: FTR-043
+  target: item:DEF-034
+fields:
+  outcome: confirmed
+  why: DEF-034 (Releases list order and button texts) names dispatch.rs, ci.yml, ci_local.py, package.json and types.ts only as shared files; FTR-043's plan routes and types are additive and leave the releases list route and its newest-first order alone.
+  covers:
+    text_changed_at: 2026-11-17T01:03:50+05:30
+    text_hash: 2cbf97c51b34db11
+    commits:
+    - 47309a33d26e34c13fbbf38f8ac7e3646219aac5
+    - f87b9ed3e8bf86b759d7cb72663faebc6202d8c5
+    edits: []
+sources:
+- label: The Releases page lists releases in the order they were added, and a stage button has no confirmation
+  url: item:DEF-034
+- label: FTR-043 change
+  url: commit:f87b9ed3e8bf86b759d7cb72663faebc6202d8c5
+by: Claude
+origin: conversation
+at: 2026-11-25T09:48:57.247807714Z
+rev: f87b9ed3e8bf86b759d7cb72663faebc6202d8c5

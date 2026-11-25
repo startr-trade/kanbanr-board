@@ -1,0 +1,32 @@
+id: 20261125T185812Z-text-check
+kind: text-check
+subject:
+  item: MNT-007
+  target: item:MNT-006
+fields:
+  outcome: confirmed
+  why: "MNT-006 says release.yml gained cache-from: type=gha,scope=image in MNT-007 so both image builds pass KANBANR_APT_REFRESH with a per-run value; release.yml has cache-from type=gha,scope=image at lines 611 and 648 with KANBANR_APT_REFRESH=${{ github.run_id }}-${{ github.run_attempt }} at 616 and 653, and MNT-007's one-line Dockerfile change does not touch the ARG/package layer MNT-006 specifies."
+  covers:
+    text_changed_at: 2026-11-24T12:07:23+05:30
+    text_hash: b9825bdd42100921
+    commits:
+    - a2dbd4e0b3039b5b1e5ca6f66df52b59caff5ba5
+    - 56f77d0f12fc8d42bb3141deae4d978cd46e18eb
+    - 1187585fa3377a2778b6ca821a2bd4273eb20d88
+    - b8575db7a77e10414610ac1c94597370b659a1e3
+    - e3862fcf155b8a1efe9d48cb22713d136470ff85
+    - e40d209ebebad6b8a53edcaaea2550e92f706564
+    - 64a318882cfd4bd380c09858048be9f74dc28dee
+    - 5c4d7dd20b7ccd98329be4ef47aca6ab8f8b2c19
+    - 87a8e166351b0e14c43a66f0b6ee22688defaf6f
+    edits:
+    - 41e119c9da7fc040521bad4102b8503d20dab606
+sources:
+- label: The release gate is fooled by a cached image layer and by unmarked capture records
+  url: item:MNT-006
+- label: MNT-007 change
+  url: commit:87a8e166351b0e14c43a66f0b6ee22688defaf6f
+by: Claude
+origin: conversation
+at: 2026-11-25T18:58:12.679793702Z
+rev: 87a8e166351b0e14c43a66f0b6ee22688defaf6f

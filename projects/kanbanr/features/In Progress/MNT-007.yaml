@@ -115,7 +115,7 @@ definition:
     - name: test_pipeline_practices.Cache.test_rust_cache_saves_only_from_main_under_a_shared_key
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-5
     kind: functional
     text: WHEN `make ci` runs a step that builds or tests Rust, builds the monitor or builds the image, THE SYSTEM SHALL run it under `flock ~/.cache/heavy-build.lock` and `systemd-run --user --scope -p MemoryMax=<cap>` when those tools exist, with `CARGO_BUILD_JOBS` defaulting to the machine's CPUs minus two, and SHALL run it plainly when they do not
@@ -287,4 +287,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-25T12:42:28.564034481Z
+updated_at: 2026-11-25T12:42:29.517080532Z

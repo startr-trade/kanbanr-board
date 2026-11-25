@@ -1,0 +1,28 @@
+id: 20261125T094642Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:DEF-071
+fields:
+  outcome: confirmed
+  why: DEF-071 says the disabled button's own reason sits beside the button (disabledWhy, ReleasesPage.tsx:374 as it was); FTR-041's header variant of ReleaseButton still shows disabledWhy (ReleaseActions.tsx lines ~119), so the requirement holds and the file cite is plan-time. FTR-041 only moved ReleaseButton, TagPanel and RecordResult unchanged into releases/ReleaseActions.tsx and made the page tabbed (additive ?scope, /releases/summary and /releases/{v}/items routes; the unscoped list is as before), and its main.rs edit is one test reading the moved file; flagged flags (--passed, --commit, --patch-of, --reason) are unchanged CLI flags.
+  covers:
+    text_changed_at: 2026-11-17T19:31:08+05:30
+    text_hash: 9a42cacb657d7117
+    commits:
+    - 1b6c3002136275eaf26081175e6ef0f8b53ef64d
+    - 251e4dfb6b07103edf853f746da029cc8a1656b7
+    - c1a9640c303929b9d72a55c70a180570a2fcb32e
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - b762d726490649d160858d795ddb4debdccfb174
+    edits:
+    - da9644c71e95c55ca69344715db18d1ecfaf4327
+sources:
+- label: The Releases page disables a promotion blocked by an existing release branch and does not say why
+  url: item:DEF-071
+- label: FTR-041 change
+  url: commit:b762d726490649d160858d795ddb4debdccfb174
+by: Claude
+origin: conversation
+at: 2026-11-25T09:46:42.586345318Z
+rev: b762d726490649d160858d795ddb4debdccfb174

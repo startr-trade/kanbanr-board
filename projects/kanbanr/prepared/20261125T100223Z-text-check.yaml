@@ -1,0 +1,36 @@
+id: 20261125T100223Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: doc:design/data-model.md
+fields:
+  outcome: confirmed
+  why: The 25 Nov edit to design/data-model.md only added the four newer prepared-record kinds (text-check, manual-test, system-baseline, recode) to the kinds table and changed 'Four kinds' to 'Eight kinds', matching prepared::KINDS; this item's claims in the doc are untouched and still match the code.
+  covers:
+    text_changed_at: 2026-11-25T15:26:54+05:30
+    text_hash: 126300668fa844b2
+    commits:
+    - d49555fd305fda8ba5b99d5d7d64997805a339df
+    - 27406e3e2e6de75638f574d86930bfbc15416401
+    edits:
+    - a6cdd365b560d9af71631d692f7bf34a6dc52854
+    - e3738bb02bdad92d3f472d02074ed29baf045222
+    - 40d0c3f9e935a09d24a9fe7d764f235c90bc8b0e
+    - 0a9bbbed3662c4aaed7cd2d08fced303a8a28e13
+    - d4b4c1269d96c72c1671725693f1243e37bfb2c0
+    - cc35d156f9d248f8a0ecb7315ad8499188942d3c
+    - 5ab9f6226d75be4dda4798ac561520de5963dc13
+    - c7e23de2d5dfaf824e550f514adaebf0c22ae010
+    - 023153bf2c2ff6aea122a179dd78472390c4725c
+    - f52db2e1323909d403379ede57776ba4d9d43011
+    - cbb03923b40127ceef1cb4fbc16868797c339085
+    - 39c2779a40750f6544671a8ad2e2f13e8da404ac
+sources:
+- label: Data model
+  url: doc:design/data-model.md
+- label: FTR-039 change
+  url: commit:27406e3e2e6de75638f574d86930bfbc15416401
+by: Claude
+origin: conversation
+at: 2026-11-25T10:02:23.719860562Z
+rev: 27406e3e2e6de75638f574d86930bfbc15416401

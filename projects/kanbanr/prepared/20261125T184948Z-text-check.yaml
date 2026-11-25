@@ -1,0 +1,30 @@
+id: 20261125T184948Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: Dated 17 Nov build plan names ci.yml, dispatch.rs, monitorindex.rs, openapi.rs, store.rs, routes.rs, ci_local.py, package.json, FeaturePage.tsx and types.ts as contention/lane scheduling facts and lists DEF-081 T1/T2/T5/T7 as the writers of exactly those files; DEF-081's commits did write them as planned, so the record of that moment is accurate.
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    text_hash: d44c43513720e0cc
+    commits:
+    - f9c0dee51141b7249eb1638ab929ecf5bab608d0
+    - 6ab98441553d1b4d0ab5e81dcf0da51b0725b64c
+    - 21fdc54a596eae211d7b45f5e5965580ac7b4eb9
+    - 657049443a03ac1d87053f89bd001bc387143421
+    - d5728e17849301803bcf7538fe7346fedae8e381
+    - f811b5805e71737d524e76adec8645b69cb6aa2a
+    - c7a8e21e57c8226364b1f0fa9dbe8356565bb1bb
+    - 1f16506acc06e36f19a6817c7a36571cfacb72a1
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: DEF-081 change
+  url: commit:1f16506acc06e36f19a6817c7a36571cfacb72a1
+by: Claude
+origin: conversation
+at: 2026-11-25T18:49:48.349929529Z
+rev: 1f16506acc06e36f19a6817c7a36571cfacb72a1

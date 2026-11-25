@@ -1,0 +1,28 @@
+id: 20261125T094224Z-text-check
+kind: text-check
+subject:
+  item: FTR-030
+  target: item:FTR-040
+fields:
+  outcome: confirmed
+  why: FTR-040 says kanbanr serve --board is repeatable, sets no new env var, KANBANR_BIND/ALLOWED_HOSTS apply as before and KANBANR_DATA_DIR is ignored with --board; FTR-030's module passes one --board per board, sets only KANBANR_BIND/ALLOWED_HOSTS and no KANBANR_DATA_DIR, and its ci_local.py edit only adds deploy.yml steps, so FTR-040's plan stands. Its store.rs line cites are plan-time references.
+  covers:
+    text_changed_at: 2026-11-25T14:40:26+05:30
+    text_hash: 93c19eefb881a9be
+    commits:
+    - c0d7d57d1dcb2a4d17b3d45b235294390bb04d29
+    - 29ade53813eb0d4345f163e7f0e830fcf6d16daf
+    - f782f5af0004e1be79f8e071691e2bb9de2eeb1a
+    - ddcea34a7566eb73c3c74f33645205a1852d78a9
+    - 29e6e47758329cc5cbb67eadef21cb3672735e5c
+    edits:
+    - eb744323705694e5bcab32b09cdc691d6af2e492
+sources:
+- label: One read-only server shows several boards' projects
+  url: item:FTR-040
+- label: FTR-030 change
+  url: commit:29e6e47758329cc5cbb67eadef21cb3672735e5c
+by: Claude
+origin: conversation
+at: 2026-11-25T09:42:24.895541534Z
+rev: 29e6e47758329cc5cbb67eadef21cb3672735e5c

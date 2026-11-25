@@ -1,0 +1,27 @@
+id: 20261125T185019Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: item:DEF-082
+fields:
+  outcome: confirmed
+  why: DEF-082 names ci.yml, web/package.json, App.tsx, bits.tsx, data/live.ts, BoardPage/DocPage/DocsPage/FeaturePage.tsx as files its own tasks T1-T8 add checks to or edit (and lists DEF-081 T5/T7 as predecessors for the shared pages); DEF-081 only rewired their data reads and added data/live.ts, so those statements and its dated audit lines (FeaturePage.tsx:45 h1, DocsPage emoji) record their moment accurately.
+  covers:
+    text_changed_at: 2026-11-17T05:07:54+05:30
+    text_hash: bf320ad90125d54b
+    commits:
+    - 21fdc54a596eae211d7b45f5e5965580ac7b4eb9
+    - d5728e17849301803bcf7538fe7346fedae8e381
+    - f811b5805e71737d524e76adec8645b69cb6aa2a
+    - c7a8e21e57c8226364b1f0fa9dbe8356565bb1bb
+    - 066e4ed46977a5d7ba7af1060720ecd1b8702245
+    edits: []
+sources:
+- label: The monitor fails contrast, uses 11-12 px text, hides keyboard focus and lacks headings
+  url: item:DEF-082
+- label: DEF-081 change
+  url: commit:066e4ed46977a5d7ba7af1060720ecd1b8702245
+by: Claude
+origin: conversation
+at: 2026-11-25T18:50:19.068325507Z
+rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245

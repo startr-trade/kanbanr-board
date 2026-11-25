@@ -89,8 +89,8 @@ todo_lists:
     estimate_h: 0.75
   - key: T7
     text: "T7 Shipped rows select for Retire (person's decision 25 Nov 2026) — web/src/pages/review/ManualGroup.tsx (the shipped section's row disabled: reasonFor(r) blocks the row's own checkbox): in the 'Shipped without a judgement' section a not-prepared row's checkbox selects it for Retire, while Passed/Failed stay in the row and Confirm still refuses it; web/scripts/check-manual-groups.mjs: web::check_manual_a_shipped_row_selects_for_retire (R-7), red first; register the test under R-7 and re-approve under DLG-001; then correct FTR-038's line ('The row keeps its own Passed/Failed and is not selectable') with prepare text DEF-113 item:FTR-038 --correction DEF-113. Rerun check:manual-groups, check:review-groups, check:ui, tsc. [sonnet] 1.5 agent-hours."
-    state: InProgress
-    changed_at: 2026-11-25T09:02:33.004487524Z
+    state: Completed
+    changed_at: 2026-11-25T09:02:36.536115153Z
   created_at: 2026-11-17T16:00:17.283401558Z
 definition:
   statement: A Manual checks group on the Review page that says in one line what a manual check is, shows the release being cut first and alone open with the rest collapsed by where each check stands, and lets the person retire, with one reason, the checks left unjudged on releases already shipped, for the person working through manual checks, so that the group's purpose is plain, what to judge first is in front of them, and old checks no one will judge are closed honestly instead of recorded passed
@@ -273,4 +273,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T16:00:14.37660951Z
-updated_at: 2026-11-25T09:02:33.004487524Z
+updated_at: 2026-11-25T09:02:36.536115153Z

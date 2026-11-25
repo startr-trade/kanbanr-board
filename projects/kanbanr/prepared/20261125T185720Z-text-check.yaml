@@ -1,0 +1,30 @@
+id: 20261125T185720Z-text-check
+kind: text-check
+subject:
+  item: MNT-007
+  target: item:DEF-058
+fields:
+  outcome: confirmed
+  why: DEF-058 (completed 16 Nov) says its build-stamp step sits in ci.yml's rust job after Test with a ci_local.py PLAN entry, and that MNT-007 re-tiers ci.yml afterwards and rebases; the step is still in the rust job (ci.yml:168) with its PLAN entry, and MNT-007's changes (deps.yml move, build env, timeouts, lock/cap in ci_local.py) are the re-tiering the text anticipates; the exact command line is a dated design now run through scripts/test.sh by MNT-010, not by MNT-007.
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    text_hash: 1fc3828f5b881056
+    commits:
+    - a2dbd4e0b3039b5b1e5ca6f66df52b59caff5ba5
+    - 56f77d0f12fc8d42bb3141deae4d978cd46e18eb
+    - 1187585fa3377a2778b6ca821a2bd4273eb20d88
+    - b8575db7a77e10414610ac1c94597370b659a1e3
+    - e40d209ebebad6b8a53edcaaea2550e92f706564
+    - 64a318882cfd4bd380c09858048be9f74dc28dee
+    - 5c4d7dd20b7ccd98329be4ef47aca6ab8f8b2c19
+    - 87a8e166351b0e14c43a66f0b6ee22688defaf6f
+    edits: []
+sources:
+- label: A build in a git worktree keeps the commit of its first build
+  url: item:DEF-058
+- label: MNT-007 change
+  url: commit:87a8e166351b0e14c43a66f0b6ee22688defaf6f
+by: Claude
+origin: conversation
+at: 2026-11-25T18:57:20.91425729Z
+rev: 87a8e166351b0e14c43a66f0b6ee22688defaf6f

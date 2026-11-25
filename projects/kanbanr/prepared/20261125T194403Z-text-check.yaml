@@ -1,0 +1,30 @@
+id: 20261125T194403Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:FTR-016
+fields:
+  outcome: confirmed
+  why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+  covers:
+    text_changed_at: 2026-11-26T01:10:26+05:30
+    text_hash: 15b2dcab6712d97a
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    - 7b6354e1fd41abea0d5e7194611e307ded768ec7
+    - 421229ebdcce61b6a9326ac70204f9d0daaed563
+    - 85c805b02ad704b21a056480b0850c0d07519ad3
+    - 43ebf640a84ce813b1a98cb08908fea2a9568777
+    edits:
+    - 1155d9ed1b9077e2673917aad7ca626108d99ac1
+sources:
+- label: An optional link to katalogr
+  url: item:FTR-016
+- label: MNT-002 change
+  url: commit:43ebf640a84ce813b1a98cb08908fea2a9568777
+by: Claude
+origin: conversation
+at: 2026-11-25T19:44:03.706212425Z
+rev: 43ebf640a84ce813b1a98cb08908fea2a9568777

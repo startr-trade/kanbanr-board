@@ -245,7 +245,8 @@ definition:
     tests:
     - name: memo::tests::a_code_read_is_kept_while_the_code_repository_is_unchanged
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     - name: memo::tests::an_uncommitted_code_edit_changes_the_stamp_at_the_next_recheck
       kind: unit
       state: planned
@@ -767,4 +768,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-25T13:10:53.663778032Z
+updated_at: 2026-11-25T13:10:55.329751646Z

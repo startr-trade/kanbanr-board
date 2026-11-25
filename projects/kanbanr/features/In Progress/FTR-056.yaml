@@ -254,7 +254,7 @@ definition:
       checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   - id: R-9
     kind: functional
-    text: IF a board's aliases break the rule that a code names one item (an alias that is another item's code, an alias on two items, or an alias not shaped as a code), THEN `kanbanr doctor` SHALL report each, naming the items
+    text: IF a board's aliases break the rule that a code names one item (an alias that is another item's code, an alias on two items, or an alias not shaped as a code), THEN THE SYSTEM SHALL have `kanbanr doctor` report each, naming the items
     tests:
     - name: doctor::tests::an_alias_that_breaks_one_code_one_item_is_reported
       kind: unit
@@ -639,4 +639,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T14:22:10.573701353Z
-updated_at: 2026-11-25T09:10:27.445881534Z
+updated_at: 2026-11-25T09:11:07.655511194Z

@@ -1,0 +1,29 @@
+id: 20261125T195157Z-text-check
+kind: text-check
+subject:
+  item: DEF-113
+  target: item:DEF-076
+fields:
+  outcome: confirmed
+  why: The 26 Nov edit to DEF-076 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in DEF-076 is unchanged and still matches the code.
+  covers:
+    text_changed_at: 2026-11-26T01:11:46+05:30
+    text_hash: 5bc236e9f73d4b60
+    commits:
+    - d0f53612fc471e9cf73a94298adb3bac438e33b2
+    - a8413a31df8bc28c36eef57c525be80b6046ca6d
+    - ed3c17b60ebb7da4c48fd9259718ffd06d8e07f0
+    - 3bcd619a58b98d22d3b1a9c8bbdba6f8718f2fcb
+    - d4b845452f35b18bd56bb3ac8acd258fc8845e53
+    edits:
+    - 690c3bbc50307562c26fa019576792899d8d22ea
+    - 133bc300675a43cbb6e336dcc5069851f67f0116
+sources:
+- label: The Review page offers Passed on a manual check for an item whose code isn't built
+  url: item:DEF-076
+- label: DEF-113 change
+  url: commit:d4b845452f35b18bd56bb3ac8acd258fc8845e53
+by: Claude
+origin: conversation
+at: 2026-11-25T19:51:57.299997493Z
+rev: d4b845452f35b18bd56bb3ac8acd258fc8845e53

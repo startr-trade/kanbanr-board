@@ -46,10 +46,9 @@ definition:
     kind: functional
     text: WHEN the person chooses Unscheduled in the board's Sprint filter on a project that uses sprints, THE SYSTEM SHALL show only the items that are in no sprint, in their status columns, with the column counts and paging taken from those items
     tests:
-    - name: "web check: the Unscheduled filter keeps only items with no sprint"
+    - name: web::sprint_filter
       kind: unit
-      state: green
-      checked_rev: f2b4061
+      state: planned
     - name: "manual: on a sprint project's board, Unscheduled shows only items with no sprint, and All items still shows every item"
       kind: manual
       state: red
@@ -57,10 +56,9 @@ definition:
     kind: functional
     text: WHILE a project does not use sprints, THE SYSTEM SHALL show the board without a Sprint filter, as before
     tests:
-    - name: "web check: a project without sprints shows no Sprint filter"
+    - name: web::sprint_filter
       kind: unit
-      state: green
-      checked_rev: f2b4061
+      state: planned
   approval:
     by: Venkatraman B
     at: 2026-11-11T10:03:33.783577303Z
@@ -90,4 +88,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-11T10:03:01.500123867Z
-updated_at: 2026-11-12T10:28:11.893350155Z
+updated_at: 2026-11-25T12:41:39.508543114Z

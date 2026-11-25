@@ -1,0 +1,23 @@
+id: 20261125T093930Z-text-check
+kind: text-check
+subject:
+  item: DEF-118
+  target: item:MNT-007
+fields:
+  outcome: confirmed
+  why: MNT-007 says release.yml builds use a gha BuildKit cache while MNT-006's package-layer refresh still applies; DEF-118 3125322 only added the per-run KANBANR_APT_REFRESH build arg to both builds beside cache-from/cache-to, which makes that statement true rather than false.
+  covers:
+    text_changed_at: 2026-11-17T03:22:28+05:30
+    text_hash: 4c9f559653d50e01
+    commits:
+    - 312532215ec241f8bea293e5564c841570ea261c
+    edits: []
+sources:
+- label: Bring kanbanr's pipeline in line with the shared Rust CI practices
+  url: item:MNT-007
+- label: DEF-118 change
+  url: commit:312532215ec241f8bea293e5564c841570ea261c
+by: Claude
+origin: conversation
+at: 2026-11-25T09:39:30.050746498Z
+rev: 312532215ec241f8bea293e5564c841570ea261c

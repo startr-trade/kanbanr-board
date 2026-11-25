@@ -79,6 +79,13 @@ One consequence is worth stating plainly because it is expensive: separating a b
 publishing means rewriting history in a repository other people have cloned. Co-locating projects
 of differing visibility "for now" is therefore not a reversible convenience.
 
+**Applied by [FTR-040](/p/kanbanr/feature/FTR-040) (26 Nov 2026).** The decision stands. One
+read-only server may present several data folders side by side (`kanbanr serve --board <path>`,
+repeated); nothing resolves across folders. Each project is read from, and resolved within, its
+own folder, global reads take `?board=<name>` and default to the first board, and a dependency on a
+project in another folder is shown as external, "(board <name>, not resolved here)". A view that
+resolves across folders remains FEAT-074, not built.
+
 ## Compliance
 
 `kanbanr remote add` operates on the data folder, so the boundary is enforced by where a project
@@ -95,3 +102,4 @@ recording one is refused by default — `doctor::tests::a_reference_outside_the_
 - Employees become project-scoped, so someone may write one project's board and not another's.
 
 Any of these makes FEAT-074 concrete rather than speculative, and it is defined and waiting.
+

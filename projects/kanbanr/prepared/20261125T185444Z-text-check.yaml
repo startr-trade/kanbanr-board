@@ -1,0 +1,26 @@
+id: 20261125T185444Z-text-check
+kind: text-check
+subject:
+  item: DEF-082
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: MNT-002 names ci.yml, ci_local.py and web/package.json only as files its docs/guide move and its test_docs_layout.py step touch; DEF-082 added a11y check steps and a PLAN entry to them without changing what the item says about the layout move.
+  covers:
+    text_changed_at: 2026-11-17T00:45:38+05:30
+    text_hash: cd6bb3bc758bfa15
+    commits:
+    - 97bb0cfa048ff37329821a0e6d640f66b3e4eece
+    - 919b726536d9bd693f5ab8e623bc8c8d08214321
+    - 8b7861c4811daa1b33ad0bc370caae2020a0c6da
+    - 216a5abf76ad40b13ccf009c9917875eefd84807
+    edits: []
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: DEF-082 change
+  url: commit:216a5abf76ad40b13ccf009c9917875eefd84807
+by: Claude
+origin: conversation
+at: 2026-11-25T18:54:44.940423278Z
+rev: 216a5abf76ad40b13ccf009c9917875eefd84807

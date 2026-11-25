@@ -1,0 +1,31 @@
+id: 20261125T195141Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: item:FTR-005
+fields:
+  outcome: confirmed
+  why: The 26 Nov edit to FTR-005's spec only corrected the ADR-0022 link path in four places; what this item relies on in FTR-005 is unchanged and still matches the code.
+  covers:
+    text_changed_at: 2026-11-26T01:11:11+05:30
+    text_hash: c422d2f1f6a936f0
+    commits:
+    - f9c0dee51141b7249eb1638ab929ecf5bab608d0
+    - 6ab98441553d1b4d0ab5e81dcf0da51b0725b64c
+    - 21fdc54a596eae211d7b45f5e5965580ac7b4eb9
+    - 657049443a03ac1d87053f89bd001bc387143421
+    - d5728e17849301803bcf7538fe7346fedae8e381
+    - f811b5805e71737d524e76adec8645b69cb6aa2a
+    - 1f16506acc06e36f19a6817c7a36571cfacb72a1
+    edits:
+    - 3ec351071a5a1e799fcb39de5b4f0ffe8141c6e4
+    - 4494444ed73af6068abaadf1518d1416c84acfc5
+sources:
+- label: A content catalog and the project's facts
+  url: item:FTR-005
+- label: DEF-081 change
+  url: commit:1f16506acc06e36f19a6817c7a36571cfacb72a1
+by: Claude
+origin: conversation
+at: 2026-11-25T19:51:41.666072816Z
+rev: 1f16506acc06e36f19a6817c7a36571cfacb72a1

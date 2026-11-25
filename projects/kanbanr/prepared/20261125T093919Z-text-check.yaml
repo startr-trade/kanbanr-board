@@ -1,0 +1,28 @@
+id: 20261125T093919Z-text-check
+kind: text-check
+subject:
+  item: DEF-104
+  target: doc:design/components/monitor.md
+fields:
+  outcome: confirmed
+  why: The doc (edited 24 Nov) already describes DEF-104's results (Agent holds step word, three-part Needs you, Review group held rows); its /attention bullet 'every non-empty Review group from reviewgroups::summary' still holds, since attention.rs:243 reads summary_with_holds_shared, which wraps the same summary_of and keeps the count>0 filter. --accent underline tabs and boardModel/overviewLinks/styles.css descriptions are unchanged in sense.
+  covers:
+    text_changed_at: 2026-11-24T12:02:12+05:30
+    text_hash: 2db07143ee2d75ee
+    commits:
+    - 7cc0a91bff708ed1079f7f8b248af367e4a9bd8f
+    - 7bff2be850c443d3c91abda4cbfc6610095e466c
+    - 421cf4e5ad11086047b33e85524fa976f7c8eb1b
+    - e3284e8feb1d6a3ec07138cadee6c5be40f3e1fb
+    edits:
+    - 59c431aae37cc2b73701b42cf839c78923268d26
+    - c369d13d8c2cfc8e3c790ecc696abe2f7f0df2c7
+sources:
+- label: The monitor
+  url: doc:design/components/monitor.md
+- label: DEF-104 change
+  url: commit:e3284e8feb1d6a3ec07138cadee6c5be40f3e1fb
+by: Claude
+origin: conversation
+at: 2026-11-25T09:39:19.031689032Z
+rev: e3284e8feb1d6a3ec07138cadee6c5be40f3e1fb

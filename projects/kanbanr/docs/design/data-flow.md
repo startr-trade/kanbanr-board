@@ -385,6 +385,13 @@ guard, not a second entry point).
   each approval in it is judged as a direct one.
 - **The manual test refusal** (DEF-040) is a case in the guard: never Claude's, in any mode, and no
   delegation covers it.
+  It covers the retire route too ([DEF-113](/p/kanbanr/feature/DEF-113)):
+  `POST /projects/{p}/features/{code}/tests/{requirement}/{test}/retire` on a manual test is
+  `Verdict::ManualTest` in `origin::guarded_verdict`, so an agent's retirement is refused in every
+  mode and under every delegation, and the person's goes through. The route is in
+  `origin::stamps_origin`'s list, so its result says where it was made; it is not in
+  `verdict_of_route`. An agent prepares a retirement instead (`kanbanr prepare test … --retired
+  --note …`), and the person confirms it.
 - **Verdict routes.** `origin::is_verdict_route` names the verdict routes, the two prepared answer
   routes, `POST /projects/{p}/gate-results` and the person-only decisions routes;
   `origin::stamps_origin` adds `POST .../prepared`, whose body is stamped but is not a verdict.
@@ -714,6 +721,17 @@ selection that is exactly one prepared batch, wholly in the open group, goes to 
 instead, keeping its one batch commit. Every action asks first; the button reads "Approve 5",
 "Confirm all N (checks …)" for a batch. The diagram check stays in the browser: an approve or
 ratify row is selectable only once its diagrams have drawn clean.
+
+**Manual checks, by release** ([DEF-113](/p/kanbanr/feature/DEF-113)). The manual slice also carries
+`shipped`, the releases that have shipped (`manual::shipped`); other groups' slices carry none. The
+page splits the rows into the holding release, "Shipped without a judgement", "Later releases" and
+"Not planned", then "Not due yet". A check of a shipped release that no one will judge is closed by
+the group's Retire action: `reviewgroups::ops` with action `retire` and one reason turns each
+selected row into a POST retire op, refusing a blank reason, a row of the holding release, a row not
+due and a row with a prepared record. `manual::retire` keeps one result file per check, with
+`state: retired`, the reason as its note, `by`, `at` and `origin`. The test's own state stays
+`planned` or `red`, so readiness and the evidence report still count it as not proven, while
+`manual::waiting_in` no longer lists it, until a newer red result lists it again.
 
 ## How the Overview is read ([FTR-048](/p/kanbanr/feature/FTR-048))
 
@@ -1183,6 +1201,7 @@ the position picker, reached from Docs. A relative `docs/` link in a spec is a `
 board doc: the monitor links it at the item's position, and doctor's `scan_repository_links`
 reports one that is not in the code repository at the item's position (at main for an item with no
 branch yet).
+
 
 
 

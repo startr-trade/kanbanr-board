@@ -1,0 +1,27 @@
+id: 20261125T095235Z-text-check
+kind: text-check
+subject:
+  item: FTR-056
+  target: item:FTR-057
+fields:
+  outcome: confirmed
+  why: FTR-057's tests_due/button_text, manual::waiting rows and GroupView manual plan are unchanged by FTR-056; 7e65e41 only makes manual.rs and releases.rs match an item through answers_to, and 804b082 adds a recode group beside, not inside, the Manual group.
+  covers:
+    text_changed_at: 2026-11-24T12:04:18+05:30
+    text_hash: a2aff4c8fd4a9cc3
+    commits:
+    - 7e65e41c4517073e3a4d0301259ac81c987c612d
+    - 6752136f5cb1289059c9c6f4803972d6c95e2daf
+    - 5cfd799c619ac8ac16633bfa4db2138afe1c3b6b
+    - 804b082b063dc22c5f1a528ecce536a7d97a5696
+    edits:
+    - 59c2c928435a6cb1ded373999754a33dcac8e81f
+sources:
+- label: The Review page groups manual checks by item and puts the release being shipped first
+  url: item:FTR-057
+- label: FTR-056 change
+  url: commit:804b082b063dc22c5f1a528ecce536a7d97a5696
+by: Claude
+origin: conversation
+at: 2026-11-25T09:52:35.756219769Z
+rev: 804b082b063dc22c5f1a528ecce536a7d97a5696

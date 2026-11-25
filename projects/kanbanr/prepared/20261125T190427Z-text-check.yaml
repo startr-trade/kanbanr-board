@@ -1,0 +1,25 @@
+id: 20261125T190427Z-text-check
+kind: text-check
+subject:
+  item: MNT-010
+  target: item:FTR-030
+fields:
+  outcome: confirmed
+  why: "The 26 Nov edit to FTR-030 changed one line of its design (ci.yml's jobs: the supply-chain job now in deps.yml, MNT-007); what this item relies on in FTR-030 is unchanged and still matches the code."
+  covers:
+    text_changed_at: 2026-11-26T00:29:40+05:30
+    text_hash: f721636b54e451ca
+    commits:
+    - a11cff59511bc9acf7139b34ca8f8ed2ae1ed740
+    - 83453b5c6dba12c7634c3c84e617a823b9794c7c
+    edits:
+    - bbf2e7d95b05eb4d3d88261de0f8420efcd07ed1
+sources:
+- label: Host a read-only monitor on Kubernetes, kept current from the board's git remote
+  url: item:FTR-030
+- label: MNT-010 change
+  url: commit:83453b5c6dba12c7634c3c84e617a823b9794c7c
+by: Claude
+origin: conversation
+at: 2026-11-25T19:04:27.180923193Z
+rev: 83453b5c6dba12c7634c3c84e617a823b9794c7c

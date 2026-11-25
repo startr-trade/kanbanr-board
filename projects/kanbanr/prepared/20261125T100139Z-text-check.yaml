@@ -1,0 +1,26 @@
+id: 20261125T100139Z-text-check
+kind: text-check
+subject:
+  item: DEF-104
+  target: doc:design/overview.md
+fields:
+  outcome: confirmed
+  why: The 25 Nov edit to design/overview.md only dropped 'proposed' after the ADR-0027 link (it is accepted); this item's lines in the overview are untouched and still match the code.
+  covers:
+    text_changed_at: 2026-11-25T15:26:55+05:30
+    text_hash: 63e26d71251f4e43
+    commits:
+    - 7cc0a91bff708ed1079f7f8b248af367e4a9bd8f
+    edits:
+    - 4028a1dc09ab8a4df6243706e4cb5304516f54db
+    - 01deebb79d76b36efc4f9f4c9ae3101fbeab15b5
+    - facd050bbdfd9a796a0237c0118d38a71af52c25
+sources:
+- label: Architecture overview
+  url: doc:design/overview.md
+- label: DEF-104 change
+  url: commit:7cc0a91bff708ed1079f7f8b248af367e4a9bd8f
+by: Claude
+origin: conversation
+at: 2026-11-25T10:01:39.692987062Z
+rev: 7cc0a91bff708ed1079f7f8b248af367e4a9bd8f

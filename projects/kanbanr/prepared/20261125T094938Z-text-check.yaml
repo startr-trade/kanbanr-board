@@ -1,0 +1,25 @@
+id: 20261125T094938Z-text-check
+kind: text-check
+subject:
+  item: FTR-043
+  target: item:FTR-058
+fields:
+  outcome: confirmed
+  why: FTR-058 plans two GET timings routes in dispatch.rs, openapi entries and a FeaturePage timings fetch via urls.ts; FTR-043's plan routes, urls and types are additive and do not touch the timings routes or the item page read.
+  covers:
+    text_changed_at: 2026-11-17T01:03:59+05:30
+    text_hash: 31dc6fcc2b0fd4ab
+    commits:
+    - 47309a33d26e34c13fbbf38f8ac7e3646219aac5
+    - 8d6e6e16eff68f9f48e590e4b98be233ff0531d2
+    - f87b9ed3e8bf86b759d7cb72663faebc6202d8c5
+    edits: []
+sources:
+- label: kanbanr capture keeps each test's duration, and the board shows slow and slowing tests
+  url: item:FTR-058
+- label: FTR-043 change
+  url: commit:f87b9ed3e8bf86b759d7cb72663faebc6202d8c5
+by: Claude
+origin: conversation
+at: 2026-11-25T09:49:38.771240434Z
+rev: f87b9ed3e8bf86b759d7cb72663faebc6202d8c5

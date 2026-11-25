@@ -56,19 +56,19 @@ definition:
     kind: functional
     text: THE SYSTEM SHALL apply a workflow only through the same validator that process check uses.
     tests:
-    - name: one_validator_refuses_what_the_store_refused
+    - name: tests::one_validator_refuses_what_the_store_refused
       kind: unit
-      state: green
+      state: planned
   - id: R-3
     kind: functional
     text: WHEN the checks are listed, THE SYSTEM SHALL name every check a gate accepts, with what it means and its parameters.
     tests:
-    - name: every_check_is_listed_with_a_description
+    - name: readiness::tests::every_check_is_listed_with_a_description
       kind: unit
-      state: green
-    - name: the_guides_check_table_matches_process_checks
+      state: planned
+    - name: readiness::tests::the_guides_check_table_matches_process_checks
       kind: unit
-      state: green
+      state: planned
   approval:
     by: Venkatraman B
     at: 2026-10-05T10:48:40.538549985Z
@@ -87,4 +87,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-05T03:13:20.7051329Z
-updated_at: 2026-11-08T15:42:52.197764701Z
+updated_at: 2026-11-25T12:41:28.258605567Z

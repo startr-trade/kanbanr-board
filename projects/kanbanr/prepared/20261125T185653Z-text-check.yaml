@@ -1,0 +1,31 @@
+id: 20261125T185653Z-text-check
+kind: text-check
+subject:
+  item: MNT-007
+  target: doc:notes/v080-build-plan-2026-11-17.md
+fields:
+  outcome: confirmed
+  why: The dated build plan names ci.yml, Makefile, Dockerfile, ci_local.py and the --locked/--all-targets cargo flags as shared files MNT-007 tasks write (append-style, rebase); b8575db/56f77d0/e3862fc/a2dbd4e changed exactly those, so the plan's lane facts for that moment stand.
+  covers:
+    text_changed_at: 2026-11-17T00:43:15+05:30
+    text_hash: d44c43513720e0cc
+    commits:
+    - a2dbd4e0b3039b5b1e5ca6f66df52b59caff5ba5
+    - 56f77d0f12fc8d42bb3141deae4d978cd46e18eb
+    - 1187585fa3377a2778b6ca821a2bd4273eb20d88
+    - b8575db7a77e10414610ac1c94597370b659a1e3
+    - e3862fcf155b8a1efe9d48cb22713d136470ff85
+    - e40d209ebebad6b8a53edcaaea2550e92f706564
+    - 64a318882cfd4bd380c09858048be9f74dc28dee
+    - 5c4d7dd20b7ccd98329be4ef47aca6ab8f8b2c19
+    - 87a8e166351b0e14c43a66f0b6ee22688defaf6f
+    edits: []
+sources:
+- label: "v0.8.0 (SP-004): the task graph in numbers"
+  url: doc:notes/v080-build-plan-2026-11-17.md
+- label: MNT-007 change
+  url: commit:87a8e166351b0e14c43a66f0b6ee22688defaf6f
+by: Claude
+origin: conversation
+at: 2026-11-25T18:56:53.921384551Z
+rev: 87a8e166351b0e14c43a66f0b6ee22688defaf6f

@@ -1,0 +1,28 @@
+id: 20261125T194607Z-text-check
+kind: text-check
+subject:
+  item: DEF-104
+  target: doc:design/data-flow.md
+fields:
+  outcome: confirmed
+  why: "The DEF-104 section (Who holds a decision) is unchanged by the DEF-113 edit, which added lines only to the guard and Review-groups sections; compared with the line: decisions::holder, attention ENDING_SOON_HOURS = 72 and DECIDED_MAX = 50 hold"
+  covers:
+    text_changed_at: 2026-11-26T01:10:01+05:30
+    text_hash: 8083d17c7291e747
+    commits:
+    - 421d898d0ea6e5af2f24a41bbb23013780487f36
+    - e3284e8feb1d6a3ec07138cadee6c5be40f3e1fb
+    edits:
+    - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+    - 5fdae2825327dd6ee27c092fb944919b4c52060e
+    - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+    - 92bd1e5f2a5da30c6f4b39759278b6dd40db1ca9
+sources:
+- label: Data flow
+  url: doc:design/data-flow.md
+- label: DEF-104 change
+  url: commit:e3284e8feb1d6a3ec07138cadee6c5be40f3e1fb
+by: Claude
+origin: conversation
+at: 2026-11-25T19:46:07.296243522Z
+rev: e3284e8feb1d6a3ec07138cadee6c5be40f3e1fb

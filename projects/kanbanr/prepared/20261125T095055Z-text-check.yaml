@@ -1,0 +1,28 @@
+id: 20261125T095055Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: item:FTR-056
+fields:
+  outcome: confirmed
+  why: FTR-056's alias rules for manual records and releases name manual.rs, releases.rs, store.rs, models.rs, doctor.rs; FTR-039's changes there are the judgement rule, tests_only scope and a doctor warning plus test fixtures, none of which match a record's item code against an item.
+  covers:
+    text_changed_at: 2026-11-25T14:40:27+05:30
+    text_hash: 77bf13b08a935d06
+    commits:
+    - d49555fd305fda8ba5b99d5d7d64997805a339df
+    - 27406e3e2e6de75638f574d86930bfbc15416401
+    - 1a70b19c5c69524772edd7b8b1b2c41581177ee4
+    - b2e8ee885f602201ed23878048d8f793cfa2e3cb
+    edits:
+    - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+    - d8dba2813f6e7e54b641d0d32c9e98eb52103aff
+sources:
+- label: Rename an item's code and keep the old code as an alias
+  url: item:FTR-056
+- label: FTR-039 change
+  url: commit:b2e8ee885f602201ed23878048d8f793cfa2e3cb
+by: Claude
+origin: conversation
+at: 2026-11-25T09:50:55.00547415Z
+rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb

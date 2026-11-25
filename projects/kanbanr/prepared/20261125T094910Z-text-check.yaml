@@ -1,0 +1,27 @@
+id: 20261125T094910Z-text-check
+kind: text-check
+subject:
+  item: FTR-043
+  target: item:FTR-040
+fields:
+  outcome: confirmed
+  why: FTR-040 names graph.rs (cross-project dependencies resolved only within one data folder) and PortfolioPage.tsx calling /api/portfolio*; FTR-043 moved order_by_deps into graph.rs and added a Now section to PortfolioPage reading GET /portfolio/plan, neither changing how a qualified dependency resolves, and the page still reads /portfolio routes (now with board param per FTR-040's plan).
+  covers:
+    text_changed_at: 2026-11-25T14:40:26+05:30
+    text_hash: 93c19eefb881a9be
+    commits:
+    - f65f565a3001fa00fc27f2101b79a0c8eeb2b0e5
+    - 47309a33d26e34c13fbbf38f8ac7e3646219aac5
+    - f87b9ed3e8bf86b759d7cb72663faebc6202d8c5
+    - c5b88b513bf5dbd8f516cf6ce41032238d49fb4a
+    edits:
+    - eb744323705694e5bcab32b09cdc691d6af2e492
+sources:
+- label: One read-only server shows several boards' projects
+  url: item:FTR-040
+- label: FTR-043 change
+  url: commit:c5b88b513bf5dbd8f516cf6ce41032238d49fb4a
+by: Claude
+origin: conversation
+at: 2026-11-25T09:49:10.101440794Z
+rev: c5b88b513bf5dbd8f516cf6ce41032238d49fb4a

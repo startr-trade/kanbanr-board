@@ -1,0 +1,23 @@
+id: 20261125T100231Z-text-check
+kind: text-check
+subject:
+  item: FTR-045
+  target: doc:design/components/monitor.md
+fields:
+  outcome: confirmed
+  why: FTR-045 T6 (23081d1f) changed only routes::drift_latest to check project_exists instead of load_meta; the response, the 404 for an unknown project and the states (fresh, stale, computing) are unchanged, so this text's description of drift/latest still holds.
+  covers:
+    text_changed_at: 2026-11-24T12:02:12+05:30
+    text_hash: 2db07143ee2d75ee
+    commits:
+    - 23081d1f986ec0d2b22445b96421a843573a133b
+    edits: []
+sources:
+- label: The monitor
+  url: doc:design/components/monitor.md
+- label: FTR-045 change
+  url: commit:23081d1f986ec0d2b22445b96421a843573a133b
+by: Claude
+origin: conversation
+at: 2026-11-25T10:02:31.343696301Z
+rev: 23081d1f986ec0d2b22445b96421a843573a133b

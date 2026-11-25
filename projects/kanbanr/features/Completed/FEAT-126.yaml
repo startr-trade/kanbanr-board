@@ -1,5 +1,5 @@
 code: FEAT-126
-title: "Publish from a fresh repository: one first commit as vb@startr.trade, history kept as a private archive"
+title: "Publish from a fresh repository: one first commit as someone@example.com, history kept as a private archive"
 status: Completed
 milestone: MS-004
 kind: chore
@@ -19,16 +19,16 @@ todo_lists:
     text: "In the archive: untrack .kanbanr, generic test path, startr-trade owner in the plugin, sibling-project names removed from comments"
     state: Completed
   - key: T2
-    text: "New folder kanbanr-public: one commit on main by Venkatraman B <vb@startr.trade> (rebuilt once so CLAUDE.md is current); sweep clean"
+    text: "New folder kanbanr-public: one commit on main by Venkatraman B <someone@example.com> (rebuilt once so CLAUDE.md is current); sweep clean"
     state: Completed
   - key: T3
     text: "Working setup moved: marker, git hooks, Claude Code hooks, skill link, binary and monitor; 239 tests pass there"
     state: Completed
   - key: T4
-    text: Board folder renamed to kanbanr-board (backup in archive/), markers repointed, board commit identity set to vb@startr.trade; rewriting past board commits is left to the user
+    text: Board folder renamed to kanbanr-board (backup in archive/), markers repointed, board commit identity set to someone@example.com; rewriting past board commits is left to the user
     state: Completed
   - key: T5
-    text: Code history rewritten for publishing (identity vb@startr.trade, local paths, private mentions, Claude co-author trailers removed); kanbanr-public main now carries the 188-commit history with an identical tree; board commit ids remapped
+    text: Code history rewritten for publishing (identity someone@example.com, local paths, private mentions, Claude co-author trailers removed); kanbanr-public main now carries the 188-commit history with an identical tree; board commit ids remapped
     state: Completed
   - key: T6
     text: The working repo (kanbanr) adopted the cleaned history on main; original history kept only as archive/kanbanr.original-history-2026-09-30.bundle; kanbanr-public and kanbanr-history deleted
@@ -97,4 +97,4 @@ history:
   from: Completed
   to: Completed
 created_at: 2026-09-30T14:57:29.145971474Z
-updated_at: 2026-09-30T16:07:20.273450065Z
+updated_at: 2026-11-25T16:25:24.702991742Z

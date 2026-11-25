@@ -1,0 +1,29 @@
+id: 20261125T185051Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: item:FTR-033
+fields:
+  outcome: confirmed
+  why: "FTR-033 names person.rs's every_monitor_write_path_has_a_row table (still present at person.rs:1946; 390d262 only adds a commit to one test's setup), watcher.rs tags_for with a baseline row (now present: baseline.yaml and packs map to the baseline tag in the table DEF-081 added) and ci.yml/package.json/types.ts/api.ts as files its Baseline page and check:baseline extend; the 'check:prepared at :250' line number is a dated snapshot (now :300) but the claim that it sits in ci.yml holds."
+  covers:
+    text_changed_at: 2026-11-17T19:31:27+05:30
+    text_hash: cab67cf13b3babc9
+    commits:
+    - 390d2621f0e4ae294d30c82bd234d7a3d76cdfe8
+    - 6ab98441553d1b4d0ab5e81dcf0da51b0725b64c
+    - 21fdc54a596eae211d7b45f5e5965580ac7b4eb9
+    - 657049443a03ac1d87053f89bd001bc387143421
+    - d5728e17849301803bcf7538fe7346fedae8e381
+    - f811b5805e71737d524e76adec8645b69cb6aa2a
+    edits:
+    - b2dc55933c6343d283227afe50a404cf79d7afd1
+sources:
+- label: A project's engineering baseline, built from a practice profile asked at setup or when first needed
+  url: item:FTR-033
+- label: DEF-081 change
+  url: commit:f811b5805e71737d524e76adec8645b69cb6aa2a
+by: Claude
+origin: conversation
+at: 2026-11-25T18:50:51.636826292Z
+rev: f811b5805e71737d524e76adec8645b69cb6aa2a

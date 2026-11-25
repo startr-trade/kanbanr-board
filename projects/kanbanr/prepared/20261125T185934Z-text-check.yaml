@@ -1,0 +1,29 @@
+id: 20261125T185934Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: item:FTR-056
+fields:
+  outcome: corrected
+  correction: DEF-081
+  covers:
+    text_changed_at: 2026-11-25T14:40:27+05:30
+    text_hash: 77bf13b08a935d06
+    commits:
+    - 21fdc54a596eae211d7b45f5e5965580ac7b4eb9
+    - 657049443a03ac1d87053f89bd001bc387143421
+    - d5728e17849301803bcf7538fe7346fedae8e381
+    - f811b5805e71737d524e76adec8645b69cb6aa2a
+    - c7a8e21e57c8226364b1f0fa9dbe8356565bb1bb
+    edits:
+    - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+    - d8dba2813f6e7e54b641d0d32c9e98eb52103aff
+sources:
+- label: Rename an item's code and keep the old code as an alias
+  url: item:FTR-056
+- label: DEF-081 change
+  url: commit:c7a8e21e57c8226364b1f0fa9dbe8356565bb1bb
+by: Claude
+origin: conversation
+at: 2026-11-25T18:59:34.715634479Z
+rev: c7a8e21e57c8226364b1f0fa9dbe8356565bb1bb

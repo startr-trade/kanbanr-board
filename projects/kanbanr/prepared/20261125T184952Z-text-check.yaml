@@ -1,0 +1,24 @@
+id: 20261125T184952Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: item:DEF-022
+fields:
+  outcome: confirmed
+  why: DEF-022 line 111 says live.ts keeps useLiveTick(sseUrl) unchanged and the Review page reads through the shared cache; DEF-081's 066e4ed only added a doc comment to useLiveTick (root-stream pages only), so the claim holds.
+  covers:
+    text_changed_at: 2026-11-17T19:27:37+05:30
+    text_hash: 32882a72862c61d1
+    commits:
+    - 066e4ed46977a5d7ba7af1060720ecd1b8702245
+    edits:
+    - cc59bca17d6b3006db107c31f4a7913a4f5d7884
+sources:
+- label: The Review page slows down as a board grows
+  url: item:DEF-022
+- label: DEF-081 change
+  url: commit:066e4ed46977a5d7ba7af1060720ecd1b8702245
+by: Claude
+origin: conversation
+at: 2026-11-25T18:49:52.391696118Z
+rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245

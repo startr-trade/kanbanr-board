@@ -98,7 +98,8 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     - name: local_mode::cli_git_guardrails_in_a_scratch_repo
       kind: e2e
-      state: planned
+      state: green
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-6
     kind: functional
     text: WHERE a branch is a spike, THE SYSTEM SHALL allow commits on it and refuse to finish it.
@@ -154,4 +155,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-09-24T18:45:46.410870932Z
-updated_at: 2026-11-25T12:44:20.641965509Z
+updated_at: 2026-11-25T12:44:21.935941277Z

@@ -1,0 +1,27 @@
+id: 20261125T094820Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: MNT-002 (docs layout) names releases.rs work_prepare/set_release_notes lines, ci.yml, ci_local.py and package.json and says the docs paths read docs/guide/...; FTR-041 left release notes and docs paths alone and added only its own steps and read functions, and its --patch-of mention is unchanged.
+  covers:
+    text_changed_at: 2026-11-17T00:45:38+05:30
+    text_hash: cd6bb3bc758bfa15
+    commits:
+    - 1b6c3002136275eaf26081175e6ef0f8b53ef64d
+    - 251e4dfb6b07103edf853f746da029cc8a1656b7
+    - c1a9640c303929b9d72a55c70a180570a2fcb32e
+    - c9d0cd984d02dfd5838342d09fd656758d991966
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    edits: []
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: FTR-041 change
+  url: commit:ef8a810bba50ab6d1f3454588c3c41a3272404bb
+by: Claude
+origin: conversation
+at: 2026-11-25T09:48:20.965655105Z
+rev: ef8a810bba50ab6d1f3454588c3c41a3272404bb

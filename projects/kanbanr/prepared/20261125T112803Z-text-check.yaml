@@ -1,0 +1,23 @@
+id: 20261125T112803Z-text-check
+kind: text-check
+subject:
+  item: FTR-046
+  target: item:FTR-076
+fields:
+  outcome: confirmed
+  why: FTR-046 T10 (128c5a72) removed only the .markdown max-width and the --prose-max token and renamed the R-11 check; this item's text names none of them (checked by search for 80ch, prose-max and 80 characters), so it still holds.
+  covers:
+    text_changed_at: 2026-11-17T19:31:24+05:30
+    text_hash: 1bd6ad91ca398dac
+    commits:
+    - 128c5a72331d79bb8048107aeb948a7b13aad31d
+    edits: []
+sources:
+- label: "The Charter page is compact and visual: goals, non-goals and constraints as tables, the way travelled toward each goal, and lessons drawn as growth"
+  url: item:FTR-076
+- label: FTR-046 change
+  url: commit:128c5a72331d79bb8048107aeb948a7b13aad31d
+by: Claude
+origin: conversation
+at: 2026-11-25T11:28:03.79216609Z
+rev: 128c5a72331d79bb8048107aeb948a7b13aad31d

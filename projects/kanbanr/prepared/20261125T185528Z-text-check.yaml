@@ -1,0 +1,28 @@
+id: 20261125T185528Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: item:MNT-001
+fields:
+  outcome: confirmed
+  why: "MNT-001 names the 'manual:' prefix (classify: kind manual or a name starting manual: is Manual, R-9's one manual test 'manual: the person judges the renames…'), main.rs run_tests/doctor, doctor.rs and models.rs; FTR-039 added a judgement rule (at most one manual: test per item, naming only what a person judges) and a separate doctor note, but left classification, run_tests and the one evidence warning untouched, and MNT-001's R-9 manual test and the R-8 fixture 'manual: the cart reads clearly' already satisfy the rule."
+  covers:
+    text_changed_at: 2026-11-25T19:31:19+05:30
+    text_hash: 919cadc9277fbd0d
+    commits:
+    - c6933f0a9f434ae445b5d52460610e1e8199f51f
+    - d49555fd305fda8ba5b99d5d7d64997805a339df
+    - 27406e3e2e6de75638f574d86930bfbc15416401
+    - 1a70b19c5c69524772edd7b8b1b2c41581177ee4
+    - b2e8ee885f602201ed23878048d8f793cfa2e3cb
+    edits:
+    - ac903f29f7f4258420760040d402078274a60bb6
+sources:
+- label: Reconcile kanbanr's evidence against its code
+  url: item:MNT-001
+- label: FTR-039 change
+  url: commit:b2e8ee885f602201ed23878048d8f793cfa2e3cb
+by: Claude
+origin: conversation
+at: 2026-11-25T18:55:28.545616889Z
+rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb

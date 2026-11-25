@@ -1,0 +1,30 @@
+id: 20261125T185027Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: item:FTR-005
+fields:
+  outcome: confirmed
+  why: FTR-005 says watcher.rs tags_for maps facts.yaml to facts and catalog.yaml to catalog and routes.rs reads_code_repo adds GET catalog; watcher.rs now has [facts.yaml] => one("facts") and [catalog.yaml] => one("catalog") (and table test rows), and DEF-081 only added the slice tagging that these rows plug into, so the claim holds; its other names are files it extends.
+  covers:
+    text_changed_at: 2026-11-17T19:27:59+05:30
+    text_hash: ee1ae3a03b42c97a
+    commits:
+    - f9c0dee51141b7249eb1638ab929ecf5bab608d0
+    - 6ab98441553d1b4d0ab5e81dcf0da51b0725b64c
+    - 21fdc54a596eae211d7b45f5e5965580ac7b4eb9
+    - 657049443a03ac1d87053f89bd001bc387143421
+    - d5728e17849301803bcf7538fe7346fedae8e381
+    - f811b5805e71737d524e76adec8645b69cb6aa2a
+    - 1f16506acc06e36f19a6817c7a36571cfacb72a1
+    edits:
+    - 3ec351071a5a1e799fcb39de5b4f0ffe8141c6e4
+sources:
+- label: A content catalog and the project's facts
+  url: item:FTR-005
+- label: DEF-081 change
+  url: commit:1f16506acc06e36f19a6817c7a36571cfacb72a1
+by: Claude
+origin: conversation
+at: 2026-11-25T18:50:27.3234743Z
+rev: 1f16506acc06e36f19a6817c7a36571cfacb72a1

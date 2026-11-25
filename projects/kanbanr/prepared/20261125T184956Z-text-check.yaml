@@ -1,0 +1,23 @@
+id: 20261125T184956Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: item:DEF-025
+fields:
+  outcome: confirmed
+  why: DEF-025 (released v0.6.0) names store.rs write_yaml/persist_feature/restore_docs with line numbers as its own design at that time; DEF-081's 6570494 only added a new read-only load_feature to store.rs and left those writers alone, so the atomic-write plan is still accurate for its moment.
+  covers:
+    text_changed_at: 2026-11-08T20:22:08+05:30
+    text_hash: d22cfce2b1cd3100
+    commits:
+    - 657049443a03ac1d87053f89bd001bc387143421
+    edits: []
+sources:
+- label: A crash while kanbanr writes can leave a board file half-written
+  url: item:DEF-025
+- label: DEF-081 change
+  url: commit:657049443a03ac1d87053f89bd001bc387143421
+by: Claude
+origin: conversation
+at: 2026-11-25T18:49:56.656575766Z
+rev: 657049443a03ac1d87053f89bd001bc387143421

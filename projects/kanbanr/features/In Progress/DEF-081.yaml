@@ -243,7 +243,10 @@ definition:
       response: The read is recomputed under a new stamp
       measure: New code HEAD changes the stamp at once; the same HEAD keeps it for under 30 s (CODE_BUCKET_SECS); checked by memo::tests::a_code_repository_read_is_restamped_by_its_head_and_every_thirty_seconds
     tests:
-    - name: memo::tests::a_code_repository_read_is_restamped_by_its_head_and_every_thirty_seconds
+    - name: memo::tests::a_code_read_is_kept_while_the_code_repository_is_unchanged
+      kind: unit
+      state: planned
+    - name: memo::tests::an_uncommitted_code_edit_changes_the_stamp_at_the_next_recheck
       kind: unit
       state: planned
   approval:
@@ -764,4 +767,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-25T13:09:46.397177494Z
+updated_at: 2026-11-25T13:10:53.663778032Z

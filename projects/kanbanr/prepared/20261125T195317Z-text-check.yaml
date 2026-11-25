@@ -1,0 +1,31 @@
+id: 20261125T195317Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:FTR-039
+fields:
+  outcome: confirmed
+  why: The 26 Nov edit to FTR-039's spec only dropped docs/guide/using/with-claude.md from its Affects docs (the guide needed no change); what this item relies on in FTR-039 is unchanged and still matches the code.
+  covers:
+    text_changed_at: 2026-11-26T01:14:29+05:30
+    text_hash: 44a841334463460f
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    - 7b6354e1fd41abea0d5e7194611e307ded768ec7
+    - 421229ebdcce61b6a9326ac70204f9d0daaed563
+    - 85c805b02ad704b21a056480b0850c0d07519ad3
+    - 43ebf640a84ce813b1a98cb08908fea2a9568777
+    edits:
+    - 21172a87bc63e19505ef32a88ae7c3206536c262
+    - 793c0da604bfcd343ce6d4e8e29a77d449215355
+    - 942705a697d53f7907e3b0ce64843f47a2259354
+sources:
+- label: "A manual check is only for a person's judgement: a rule kanbanr enforces, and one pass that clears the backlog"
+  url: item:FTR-039
+- label: MNT-002 change
+  url: commit:43ebf640a84ce813b1a98cb08908fea2a9568777
+by: Claude
+origin: conversation
+at: 2026-11-25T19:53:17.317868831Z
+rev: 43ebf640a84ce813b1a98cb08908fea2a9568777

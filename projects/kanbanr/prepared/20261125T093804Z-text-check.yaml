@@ -1,0 +1,28 @@
+id: 20261125T093804Z-text-check
+kind: text-check
+subject:
+  item: DEF-082
+  target: item:DEF-081
+fields:
+  outcome: confirmed
+  why: DEF-081 names ci.yml/package.json for a check:data-cache step, bits.tsx FeatureCard/CardItem and Board/Feature pages; DEF-082 added separate a11y steps and scripts and only changed FeatureCard's title to h3.card-title and heading levels, so CardItem/toCard and the page migration are unaffected.
+  covers:
+    text_changed_at: 2026-11-17T19:27:07+05:30
+    text_hash: bf0ad2241c715b32
+    commits:
+    - 97bb0cfa048ff37329821a0e6d640f66b3e4eece
+    - 919b726536d9bd693f5ab8e623bc8c8d08214321
+    - 8b7861c4811daa1b33ad0bc370caae2020a0c6da
+    - 216a5abf76ad40b13ccf009c9917875eefd84807
+    - d0c1e47147c6e077523ba3f229d85c32b01f2677
+    edits:
+    - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+sources:
+- label: Every monitor page fetches the whole 4 MB board two or three times, uncompressed and uncached
+  url: item:DEF-081
+- label: DEF-082 change
+  url: commit:d0c1e47147c6e077523ba3f229d85c32b01f2677
+by: Claude
+origin: conversation
+at: 2026-11-25T09:38:04.933234525Z
+rev: d0c1e47147c6e077523ba3f229d85c32b01f2677

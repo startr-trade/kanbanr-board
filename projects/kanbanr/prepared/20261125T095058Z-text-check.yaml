@@ -1,0 +1,27 @@
+id: 20261125T095058Z-text-check
+kind: text-check
+subject:
+  item: FTR-039
+  target: item:FTR-057
+fields:
+  outcome: confirmed
+  why: "FTR-057's description of what holds a release (later_tests_green in work_out) and of manual::waiting is unchanged by FTR-039: b2e8ee8's releases.rs diff adds only a test that an open judgement test is asked at the cut, and manual.rs changes are test fixtures."
+  covers:
+    text_changed_at: 2026-11-24T12:04:18+05:30
+    text_hash: a2aff4c8fd4a9cc3
+    commits:
+    - c6933f0a9f434ae445b5d52460610e1e8199f51f
+    - d49555fd305fda8ba5b99d5d7d64997805a339df
+    - 27406e3e2e6de75638f574d86930bfbc15416401
+    - b2e8ee885f602201ed23878048d8f793cfa2e3cb
+    edits:
+    - 59c2c928435a6cb1ded373999754a33dcac8e81f
+sources:
+- label: The Review page groups manual checks by item and puts the release being shipped first
+  url: item:FTR-057
+- label: FTR-039 change
+  url: commit:b2e8ee885f602201ed23878048d8f793cfa2e3cb
+by: Claude
+origin: conversation
+at: 2026-11-25T09:50:58.757792315Z
+rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb

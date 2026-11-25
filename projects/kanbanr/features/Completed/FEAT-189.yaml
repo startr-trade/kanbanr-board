@@ -63,7 +63,8 @@ definition:
     tests:
     - name: gitmodel::tests::git_model_follows_cadence
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-2
     kind: functional
     text: WHEN `kanbanr start` creates an item branch, THE SYSTEM SHALL branch from the current line of integration.
@@ -113,4 +114,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-19T04:40:11.0810027Z
-updated_at: 2026-11-25T12:41:33.402001442Z
+updated_at: 2026-11-25T12:44:03.47327324Z

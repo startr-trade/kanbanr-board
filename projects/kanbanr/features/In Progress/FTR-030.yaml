@@ -271,7 +271,8 @@ definition:
     tests:
     - name: "manual: the person follows \"Hosting a read-only monitor\" for their site on their own cluster and reads its boards through their ingress"
       kind: manual
-      state: planned
+      state: green
+      checked_rev: 981eec4faea492d7f5061ce9b813b71f09ea4417
   - id: R-12
     kind: nfr
     text: WHILE the remote is reachable, THE SYSTEM SHALL show a change pushed to the board's remote within the pull interval plus 15 seconds.
@@ -467,4 +468,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-25T12:06:44.757947281Z
+updated_at: 2026-11-25T18:31:41.884717204Z

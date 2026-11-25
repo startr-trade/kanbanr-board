@@ -1,0 +1,31 @@
+id: 20261125T185744Z-text-check
+kind: text-check
+subject:
+  item: MNT-007
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: MNT-002 lists ci.yml, release.yml, Makefile, Dockerfile and ci_local.py as files its docs/src to docs/guide move updates and its test_docs_layout.py step joins; MNT-007's later commits (deps tier, build env, timeouts, toolchain pin, lock/cap) edit the same files in other places but do not change what MNT-002 says it moves or adds, and its '--help' mention is the release-prepare flag text, not systemd-run's.
+  covers:
+    text_changed_at: 2026-11-17T00:45:38+05:30
+    text_hash: cd6bb3bc758bfa15
+    commits:
+    - a2dbd4e0b3039b5b1e5ca6f66df52b59caff5ba5
+    - 56f77d0f12fc8d42bb3141deae4d978cd46e18eb
+    - 1187585fa3377a2778b6ca821a2bd4273eb20d88
+    - b8575db7a77e10414610ac1c94597370b659a1e3
+    - e3862fcf155b8a1efe9d48cb22713d136470ff85
+    - e40d209ebebad6b8a53edcaaea2550e92f706564
+    - 64a318882cfd4bd380c09858048be9f74dc28dee
+    - 5c4d7dd20b7ccd98329be4ef47aca6ab8f8b2c19
+    - 87a8e166351b0e14c43a66f0b6ee22688defaf6f
+    edits: []
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: MNT-007 change
+  url: commit:87a8e166351b0e14c43a66f0b6ee22688defaf6f
+by: Claude
+origin: conversation
+at: 2026-11-25T18:57:44.738753992Z
+rev: 87a8e166351b0e14c43a66f0b6ee22688defaf6f

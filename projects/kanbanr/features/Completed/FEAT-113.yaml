@@ -69,7 +69,8 @@ definition:
     tests:
     - name: tests::effective_gates_reproduce_the_legacy_gate
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-5
     kind: functional
     text: IF a gate names an unknown check or status, THEN THE SYSTEM SHALL reject the workflow.
@@ -94,4 +95,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T17:32:38.853503153Z
-updated_at: 2026-11-25T12:42:58.948114926Z
+updated_at: 2026-11-25T12:43:00.191289167Z

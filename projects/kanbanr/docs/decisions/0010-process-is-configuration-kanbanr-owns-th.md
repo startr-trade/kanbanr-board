@@ -84,6 +84,8 @@ A workflow that declares no gates gets today's rule, synthesised, so no existing
 
 - An override exists for a blocking gate. Since [DEF-056](/p/kanbanr/feature/DEF-056) (15 Nov 2026) a reason given where no gate blocked is not recorded as an override, so the record of overrides is a record of gates actually bypassed, and the Review page never asks a ratification for a gate that was met.
 
+- Applied by [FTR-006](/p/kanbanr/feature/FTR-006) (26 Nov 2026): kanbanr gained two checks, `system_baseline_accepted` and `design_sections`, and the method's sixth part, `system-baseline`, on the build role. Whether a stage's gate asks for them stays the project's: a new project's `@build` gate requires `system_baseline_accepted`, and an existing one is untouched until `kanbanr catalog baseline init` or `config method --on system-baseline` turns it on.
+
 ## Compliance
 
 - `effective_gates_reproduce_the_legacy_gate`: with no gates, the synthesised rule makes exactly
@@ -95,4 +97,5 @@ A workflow that declares no gates gets today's rule, synthesised, so no existing
   workflow.
 - Doctor warns when a board's schema is older than its content needs, and a reader refuses a
   schema newer than it understands.
+
 

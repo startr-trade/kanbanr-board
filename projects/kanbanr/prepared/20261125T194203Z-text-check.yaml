@@ -1,0 +1,24 @@
+id: 20261125T194203Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: adr:ADR-0010
+fields:
+  outcome: corrected
+  correction: FTR-006
+  covers:
+    text_changed_at: 2026-11-26T01:11:50+05:30
+    text_hash: 349f84753a368592
+    commits:
+    - af095d62cfc2c3657c10c119798d8c0b4762d357
+    edits:
+    - 41cdb13e559a663e20edfbbcab476016f39bdd1b
+sources:
+- label: "Process is configuration: kanbanr owns the checks, the project owns the process"
+  url: doc:decisions/0010-process-is-configuration-kanbanr-owns-th.md
+- label: FTR-006 change
+  url: commit:af095d62cfc2c3657c10c119798d8c0b4762d357
+by: Claude
+origin: conversation
+at: 2026-11-25T19:42:03.827239431Z
+rev: af095d62cfc2c3657c10c119798d8c0b4762d357

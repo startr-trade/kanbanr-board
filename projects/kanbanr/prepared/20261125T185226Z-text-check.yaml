@@ -1,0 +1,30 @@
+id: 20261125T185226Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: item:FTR-049
+fields:
+  outcome: confirmed
+  why: FTR-049 names dispatch.rs/openapi.rs for its planning routes, watcher.rs for a planning/* -> planning tags_for row plus its tags test, and urls.ts/types.ts/ci_local.py/package.json for its check; DEF-081 added the slice-tag table in watcher.rs and the urls/types modules those rows and entries extend, so the plan's wording about them is accurate.
+  covers:
+    text_changed_at: 2026-11-17T19:31:16+05:30
+    text_hash: 3b97f239a9e0eb16
+    commits:
+    - 6ab98441553d1b4d0ab5e81dcf0da51b0725b64c
+    - 21fdc54a596eae211d7b45f5e5965580ac7b4eb9
+    - 657049443a03ac1d87053f89bd001bc387143421
+    - d5728e17849301803bcf7538fe7346fedae8e381
+    - f811b5805e71737d524e76adec8645b69cb6aa2a
+    - c7a8e21e57c8226364b1f0fa9dbe8356565bb1bb
+    - 066e4ed46977a5d7ba7af1060720ecd1b8702245
+    edits:
+    - 0b653f6aa2bb73d7910d7eb18db1b519971904de
+sources:
+- label: The person's planning decisions from the monitor pages, carried out by Claude
+  url: item:FTR-049
+- label: DEF-081 change
+  url: commit:066e4ed46977a5d7ba7af1060720ecd1b8702245
+by: Claude
+origin: conversation
+at: 2026-11-25T18:52:26.326065623Z
+rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245

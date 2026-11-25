@@ -1,0 +1,24 @@
+id: 20261125T185642Z-text-check
+kind: text-check
+subject:
+  item: MNT-007
+  target: doc:design/pipeline.md
+fields:
+  outcome: confirmed
+  why: pipeline.md line 80 says make ci's heavy steps run under systemd-run MemoryMax=<cap> with the cap KANBANR_CI_MEMORY_MAX, else 7 GiB (MEMORY_CAP_DEFAULT, twice the 3.13 GiB peak, MNT-007 T9); ci_local.py now has MEMORY_CAP_DEFAULT = "7G" and returns KANBANR_CI_MEMORY_MAX or that default (87a8e16 removed the 60%-of-MemTotal rule), so the doc matches the change.
+  covers:
+    text_changed_at: 2026-11-25T18:01:41+05:30
+    text_hash: fe9e98f29f4a80a2
+    commits:
+    - 87a8e166351b0e14c43a66f0b6ee22688defaf6f
+    edits:
+    - 39f029be711e1aacb48f58980af780bebc32033e
+sources:
+- label: The pipeline
+  url: doc:design/pipeline.md
+- label: MNT-007 change
+  url: commit:87a8e166351b0e14c43a66f0b6ee22688defaf6f
+by: Claude
+origin: conversation
+at: 2026-11-25T18:56:42.661834873Z
+rev: 87a8e166351b0e14c43a66f0b6ee22688defaf6f

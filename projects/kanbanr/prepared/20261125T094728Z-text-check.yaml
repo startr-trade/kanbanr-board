@@ -1,0 +1,30 @@
+id: 20261125T094728Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: doc:design/overview.md
+fields:
+  outcome: confirmed
+  why: Overview line 45 says in conversation mode the answer to a tagged question becomes a one-time pass made by the PostToolUse hook under the git dir (passes.rs, 15 min, once) and the verdict records heard; this is what 6d1e3bc/83f918d/26d9f33 built.
+  covers:
+    text_changed_at: 2026-11-25T14:40:10+05:30
+    text_hash: 7847de5b8d2090f1
+    commits:
+    - 34c47ce1f07454f1f03fa2268735353959e05517
+    - 601381902e53a1011556e9746b8c22d4b5069baa
+    edits:
+    - 2f6abf323a102693e55000795eab76ec88174afa
+    - 9c1b7449b967ee3dbbd5607492efa202c1f30678
+    - 5d262f80bc3f6e167f0c2cf3d51bb2e27eb4f703
+    - 48bc48ea07abce74cff38f560ab2ec2390700414
+    - 4028a1dc09ab8a4df6243706e4cb5304516f54db
+    - 01deebb79d76b36efc4f9f4c9ae3101fbeab15b5
+sources:
+- label: Architecture overview
+  url: doc:design/overview.md
+- label: FTR-035 change
+  url: commit:601381902e53a1011556e9746b8c22d4b5069baa
+by: Claude
+origin: conversation
+at: 2026-11-25T09:47:28.183359684Z
+rev: 601381902e53a1011556e9746b8c22d4b5069baa

@@ -54,11 +54,11 @@ definition:
     - name: models::tests::milestones_list_newest_first_by_code
       kind: unit
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     - name: local_mode::milestone_list_is_newest_first_in_text_and_json
       kind: integration
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-2
     kind: functional
     text: WHERE `--oldest-first` is given, THE SYSTEM SHALL list the milestones in the order they were created, lowest code first, as before
@@ -66,7 +66,7 @@ definition:
     - name: local_mode::milestone_list_oldest_first_gives_the_old_order
       kind: integration
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-3
     kind: functional
     text: WHEN the monitor shows the Milestones page, THE SYSTEM SHALL list the milestones newest first, while the Schedule view and a milestone's dependency list keep their dependency order
@@ -195,4 +195,4 @@ history:
   from: Completed
   to: Completed
 created_at: 2026-11-08T03:52:28.226857667Z
-updated_at: 2026-11-25T11:08:20.06050032Z
+updated_at: 2026-11-25T12:04:42.709541891Z

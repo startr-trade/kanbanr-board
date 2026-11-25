@@ -70,11 +70,11 @@ definition:
     - name: local_mode::the_session_summary_of_a_400_item_board_stays_under_budget
       kind: integration
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     - name: recover::tests::sections_are_dropped_lowest_first_to_fit_the_budget
       kind: unit
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-2
     kind: functional
     text: WHEN the full summary does not fit the budget, THE SYSTEM SHALL lead with every in-progress item by code (with its title while it fits), the count and codes of what waits for the person, the active sprint and the open release with its next stage, the count of items in each other status, and the commands to read more (`kanbanr board`, `kanbanr ready`, `kanbanr review --pending`), and SHALL list no planned or finished item
@@ -82,11 +82,11 @@ definition:
     - name: recover::tests::every_in_progress_item_is_named_even_when_titles_are_cut
       kind: unit
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     - name: local_mode::the_session_summary_of_a_400_item_board_stays_under_budget
       kind: integration
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-3
     kind: functional
     text: WHEN the full summary fits the budget, THE SYSTEM SHALL print it in the form and section order the 0.7.0 hook printed (board, recent activity, lessons, waiting, agents, process, the closing paragraph), so a small or empty board's session start is unchanged
@@ -94,7 +94,7 @@ definition:
     - name: local_mode::an_empty_boards_session_summary_keeps_its_full_form
       kind: integration
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-4
     kind: functional
     text: WHEN the SessionStart hook runs with a kanbanr that has `recover`, THE SYSTEM SHALL print only that command's output after the install check, and IF the command fails, THEN it SHALL print the 0.7.0 sequence cut to the budget and still exit 0
@@ -102,7 +102,7 @@ definition:
     - name: hooks::tests::the_session_start_scripts_print_the_budgeted_summary
       kind: unit
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-5
     kind: functional
     text: THE SYSTEM SHALL offer the session-start summary as the command `kanbanr recover`, which the hook calls and Claude or the person can run by hand after a compaction (the person's choice of name, 16 Nov 2026, matching the skill's Recover & resume)
@@ -110,11 +110,11 @@ definition:
     - name: local_mode::the_session_summary_of_a_400_item_board_stays_under_budget
       kind: integration
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     - name: hooks::tests::the_session_start_scripts_print_the_budgeted_summary
       kind: unit
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Claude
     at: 2026-11-16T18:33:29.004836349Z
@@ -316,4 +316,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:21:06.552318381Z
-updated_at: 2026-11-25T11:08:19.992070122Z
+updated_at: 2026-11-25T12:04:42.625840482Z

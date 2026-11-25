@@ -151,15 +151,15 @@ definition:
     - name: atomic::tests::a_symlinked_target_is_resolved_without_a_verbatim_prefix
       kind: unit
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     - name: git::tests::a_path_inside_the_workdir_is_relative_and_slash_joined_without_a_verbatim_prefix
       kind: unit
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     - name: yaml::tests::a_path_with_backslashes_round_trips
       kind: unit
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     - name: test_pipeline_practices.Portability.test_unix_only_apis_are_behind_cfg_unix
       kind: unit
       state: green
@@ -283,4 +283,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-25T11:08:20.03909509Z
+updated_at: 2026-11-25T12:04:42.683143512Z

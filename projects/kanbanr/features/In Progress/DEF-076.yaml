@@ -59,7 +59,7 @@ definition:
     - name: manual::tests::a_manual_check_is_not_due_before_its_item_reaches_its_build_stage
       kind: unit
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-2
     kind: functional
     text: IF a manual test's result (green or red) is recorded, or a manual-test record prepared or confirmed, for an item before its build stage, THEN THE SYSTEM SHALL refuse it, change nothing, and say which stage the check opens at, whoever sends it and on every surface (the monitor, kanbanr test, a batch, prepare and confirm)
@@ -67,11 +67,11 @@ definition:
     - name: local_mode::a_manual_result_for_an_item_before_its_build_stage_is_refused
       kind: integration
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     - name: prepared::tests::a_manual_test_record_is_not_prepared_for_an_item_before_its_build_stage
       kind: unit
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-3
     kind: functional
     text: WHILE a manual check is not yet due, THE SYSTEM SHALL offer no Passed or Failed for it on the Review page and SHALL show instead one sentence saying the item's status and the stage its check opens at
@@ -83,7 +83,7 @@ definition:
     - name: walkthrough::runbook::tests::an_absent_offer_claim_passes_only_when_the_subject_has_no_such_button
       kind: unit
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Claude
     at: 2026-11-17T12:55:25.712821922Z
@@ -214,4 +214,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T02:29:27.60629966Z
-updated_at: 2026-11-25T11:08:19.986937139Z
+updated_at: 2026-11-25T12:04:42.61968426Z

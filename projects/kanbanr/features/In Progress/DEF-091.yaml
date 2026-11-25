@@ -51,11 +51,11 @@ definition:
     - name: coderepo::tests::changed_since_fork_reads_a_merged_branch_from_its_fork_point
       kind: unit
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     - name: docsbuilt::tests::a_branch_merged_into_its_release_still_reads_its_changed_docs_as_built
       kind: unit
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     violates: DEF-033/R-2
   - id: R-2
     kind: functional
@@ -64,11 +64,11 @@ definition:
     - name: docsbuilt::tests::a_merged_branch_that_changed_nothing_still_reads_as_not_built
       kind: unit
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     - name: coderepo::tests::changed_files_lists_what_a_branch_changed_since_the_merge_base
       kind: unit
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Claude
     at: 2026-11-16T18:33:24.826659028Z
@@ -218,4 +218,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T13:09:24.98666713Z
-updated_at: 2026-11-25T11:08:19.991498036Z
+updated_at: 2026-11-25T12:04:42.625203754Z

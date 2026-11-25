@@ -53,7 +53,7 @@ definition:
     - name: walkthrough::guard::tests::a_board_outside_the_fence_refuses_to_start
       kind: unit
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-2
     kind: functional
     text: WHEN CI runs the workspace tests on Linux, macOS or Windows THE SYSTEM SHALL pass every test that can run on that file system
@@ -145,4 +145,4 @@ history:
   override: CI fix found after Promote to main; merged as DEF-062 was in v0.6.0
   origin: terminal
 created_at: 2026-11-16T15:30:43.703033017Z
-updated_at: 2026-11-25T11:08:20.049033151Z
+updated_at: 2026-11-25T12:04:42.695559205Z

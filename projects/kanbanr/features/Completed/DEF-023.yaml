@@ -50,11 +50,11 @@ definition:
     - name: agentscope::tests::a_bound_scopes_brief_has_no_claim_step
       kind: unit
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     - name: local_mode::scope_issued_with_a_worktree_prints_no_claim_step
       kind: integration
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     violates: FEAT-214/R-1
   - id: R-2
     kind: functional
@@ -63,11 +63,11 @@ definition:
     - name: agentscope::tests::brief_names_item_branch_and_claim
       kind: unit
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     - name: local_mode::scope_issue_records_and_prints_the_brief
       kind: integration
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-3
     kind: functional
     text: WHEN a build scope is already bound, THE SYSTEM SHALL name the branch the worktree is on in the brief, so the agent does not switch it
@@ -75,7 +75,7 @@ definition:
     - name: agentscope::tests::a_bound_scopes_brief_has_no_claim_step
       kind: unit
       state: green
-      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
     at: 2026-11-08T03:49:40.357365851Z
@@ -105,4 +105,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-06T02:19:35.988854599Z
-updated_at: 2026-11-25T11:08:20.04150799Z
+updated_at: 2026-11-25T12:04:42.686148242Z

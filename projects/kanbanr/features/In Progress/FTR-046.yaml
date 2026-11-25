@@ -53,6 +53,9 @@ todo_lists:
     text: "T9: Docs and changelog."
     state: Completed
     changed_at: 2026-11-17T01:30:03.525059281Z
+  - key: T10
+    text: "T Markdown at full width (the person's decision, 25 Nov 2026) — web/src/styles.css: .markdown no longer max-width: var(--prose-max) (drop the rule and the --prose-max token in web/src/ui/tokens.css, and the comments naming 80ch there and at styles.css:142); web/scripts/check-ui-gallery.mjs: rename the R-11 check to web::check_pages_and_markdown_are_uncapped_and_rows_at_36px, asserting --page-max none, --row-h 36px and that .markdown has no max-width cap, red first; update any page check that pins the old name (grep check-ui-gallery and package.json). Docs: docs/guide/using/the-monitor.md and CHANGELOG.md Changed line ('Specs, docs and notes use the page's full width; the 80-character measure is gone (FTR-046)'), then tools/docs/sync.sh. Rerun check:ui-gallery, check:ui, tsc, npm run build. [sonnet] 0.75 agent-hour."
+    state: NotStarted
   created_at: 2026-11-16T18:30:39.721025604Z
 definition:
   statement: One set of shared monitor components on one set of design tokens, for the person reading and deciding on the monitor and the items that build its pages, so that every page looks and behaves alike and no page invents its own tabs, tables or pills
@@ -772,4 +775,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.035079768Z
-updated_at: 2026-11-25T11:18:47.981638148Z
+updated_at: 2026-11-25T11:18:48.940885006Z

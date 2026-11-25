@@ -107,7 +107,7 @@ definition:
     - name: test_pipeline_practices.Timeouts.test_every_job_has_a_timeout_and_compiling_jobs_get_sixty_minutes
       kind: unit
       state: green
-      checked_rev: 981eec4faea4
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-3
     kind: functional
     text: "THE SYSTEM SHALL save the rust-cache only from main (`save-if: ${{ github.ref == 'refs/heads/main' }}`) under a `shared-key` per runner image in ci.yml, and the release SHALL use a `shared-key` of its own per target, so a pull request restores main's cache and never saves its own"
@@ -287,4 +287,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-25T12:42:27.374565777Z
+updated_at: 2026-11-25T12:42:28.564034481Z

@@ -61,7 +61,8 @@ definition:
     tests:
     - name: local_mode::why_json_names_the_requirement_and_goal
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     - name: why_json_without_a_reference_is_empty_not_text
       kind: integration
       state: green
@@ -110,4 +111,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T14:27:48.243064648Z
-updated_at: 2026-11-25T12:41:11.731659814Z
+updated_at: 2026-11-25T12:42:39.279306049Z

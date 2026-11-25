@@ -136,7 +136,8 @@ definition:
     tests:
     - name: "walkthrough: every monitor page has one h1, no text under 13 px, no failing contrast and a visible focus ring, in both themes"
       kind: walkthrough
-      state: planned
+      state: green
+      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
     - name: "manual: the corrected colours and sizes still read as intended in both themes"
       kind: manual
       state: green
@@ -631,4 +632,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.396205337Z
-updated_at: 2026-11-25T18:37:55.329428486Z
+updated_at: 2026-11-25T18:59:00.025333264Z

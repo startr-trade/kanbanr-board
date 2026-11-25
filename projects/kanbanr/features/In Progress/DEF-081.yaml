@@ -222,7 +222,8 @@ definition:
     tests:
     - name: "walkthrough: monitor reads on a copy of this board stay within their time budgets"
       kind: walkthrough
-      state: planned
+      state: green
+      checked_rev: 14173248cdf91328c8484cc00f975d976b31110c
   - id: R-12
     kind: functional
     text: THE SYSTEM SHALL describe GET /projects/{p}/config, with the full project configuration, and the other monitor read routes in the public OpenAPI document, so that the configuration's shape falls under the API v1 stability promise (ADR-0012)
@@ -764,4 +765,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-25T06:16:15.918200325Z
+updated_at: 2026-11-25T09:51:54.453788793Z

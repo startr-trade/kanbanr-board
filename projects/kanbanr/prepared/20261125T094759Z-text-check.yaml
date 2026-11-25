@@ -1,0 +1,30 @@
+id: 20261125T094759Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: item:FTR-055
+fields:
+  outcome: confirmed
+  why: "FTR-055's batch confirm (write.rs, expand then judge then dispatch, Claude refused by verdict_refusal) and prepare --batch flags are unaffected: FTR-035 83f918d adds Under::Pass and a stripped 'heard' to apply_as but leaves confirm_batch and the prepare commands as described."
+  covers:
+    text_changed_at: 2026-11-24T12:02:46+05:30
+    text_hash: ca2626a2ca8ef6c6
+    commits:
+    - 6d1e3bc9e75b37773af12dc4fc5675e92a8a5aa8
+    - 26d9f33f3f5e5a9362599073a7921ed7280001ac
+    - 83f918db98ee99439f0bc5f627d6e4902c91b49e
+    - 34c47ce1f07454f1f03fa2268735353959e05517
+    - 73628de691ce83c086ab94b3deb401e77049ccf9
+    - 601381902e53a1011556e9746b8c22d4b5069baa
+    edits:
+    - a8aea4d119b84f01cb29942adb765a8d9a3bd5d9
+    - 150d684717134c5b85812aab10dd52f0c8c1418c
+sources:
+- label: kanbanr prepare ratify and the other prepare commands take --batch
+  url: item:FTR-055
+- label: FTR-035 change
+  url: commit:601381902e53a1011556e9746b8c22d4b5069baa
+by: Claude
+origin: conversation
+at: 2026-11-25T09:47:59.219870362Z
+rev: 601381902e53a1011556e9746b8c22d4b5069baa

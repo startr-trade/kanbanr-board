@@ -1,0 +1,27 @@
+id: 20261125T195313Z-text-check
+kind: text-check
+subject:
+  item: MNT-001
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: The 26 Nov edit to MNT-002 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in MNT-002 is unchanged and still matches the code.
+  covers:
+    text_changed_at: 2026-11-26T01:10:27+05:30
+    text_hash: 6a09d3cb9ae6cede
+    commits:
+    - 760a913168e33d91b76abbe756a7a1fbf19ead3b
+    - 27a019d429c65548edf265e9738f75176cef7d93
+    - b394d6556217779e71b86f25ace890023b943d17
+    - debfce3558a22369d885d2659147ff96dcf83e05
+    edits:
+    - 7579eaf5a27b2fbde70b1cb8b356912cea82b3ae
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: MNT-001 change
+  url: commit:debfce3558a22369d885d2659147ff96dcf83e05
+by: Claude
+origin: conversation
+at: 2026-11-25T19:53:13.115117671Z
+rev: debfce3558a22369d885d2659147ff96dcf83e05

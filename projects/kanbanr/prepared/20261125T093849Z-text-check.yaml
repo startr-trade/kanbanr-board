@@ -1,0 +1,23 @@
+id: 20261125T093849Z-text-check
+kind: text-check
+subject:
+  item: DEF-113
+  target: item:FTR-080
+fields:
+  outcome: confirmed
+  why: FTR-080 plans ManualGroup.tsx with Passed/Failed and Confirm on the row and Retire in the bar and reruns check-manual-groups.mjs; DEF-113's 25 Nov commit only keeps a shipped row ticked into Retire even when Confirm refuses it, which fits that plan.
+  covers:
+    text_changed_at: 2026-11-21T11:10:02+05:30
+    text_hash: cd5aa9107d2200f7
+    commits:
+    - 4a6428b82121ccdd53baa1a10e02f2ec9703faa5
+    edits: []
+sources:
+- label: "The Review page works as an inbox: rows by item, pill filters, inline verdicts, a selection bar and undo"
+  url: item:FTR-080
+- label: DEF-113 change
+  url: commit:4a6428b82121ccdd53baa1a10e02f2ec9703faa5
+by: Claude
+origin: conversation
+at: 2026-11-25T09:38:49.967912307Z
+rev: 4a6428b82121ccdd53baa1a10e02f2ec9703faa5

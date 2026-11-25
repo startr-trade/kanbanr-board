@@ -1,0 +1,24 @@
+id: 20261125T185139Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: item:FTR-042
+fields:
+  outcome: confirmed
+  why: FTR-042 says WorkflowPage.tsx draws one diagram (the item stages from config workflow --to-mermaid) then text sections; f811b58 changed only how the page reads its data (useQuery on the config alone instead of getProject), not what it draws, so the description stands.
+  covers:
+    text_changed_at: 2026-11-16T11:52:13+05:30
+    text_hash: 7dc2d33b77e1dd6a
+    commits:
+    - f811b5805e71737d524e76adec8645b69cb6aa2a
+    - c7a8e21e57c8226364b1f0fa9dbe8356565bb1bb
+    edits: []
+sources:
+- label: "The Workflow page shows how the project runs: generated diagrams of the item flow, the sprint cycle, the release pipeline, the git model and the guard rails"
+  url: item:FTR-042
+- label: DEF-081 change
+  url: commit:c7a8e21e57c8226364b1f0fa9dbe8356565bb1bb
+by: Claude
+origin: conversation
+at: 2026-11-25T18:51:39.800814255Z
+rev: c7a8e21e57c8226364b1f0fa9dbe8356565bb1bb

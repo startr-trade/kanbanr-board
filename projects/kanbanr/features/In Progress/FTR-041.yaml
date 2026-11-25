@@ -167,7 +167,7 @@ definition:
       checked_rev: 15a967c07e19
   - id: R-8
     kind: nfr
-    text: THE Releases page SHALL draw a release's header on two lines, its chips and a stage stepper of dots joined by a line with the date and person under each stage reached on the first, and its next-step button with its one-line effect on the second, because the person chose to keep the button and its line, which are read first, from being squeezed (decided 16 Nov 2026)
+    text: THE SYSTEM SHALL draw the Releases page's release header on two lines, its chips and a stage stepper of dots joined by a line with the date and person under each stage reached on the first, and its next-step button with its one-line effect on the second, because the person chose to keep the button and its line, which are read first, from being squeezed (decided 16 Nov 2026)
     iso25010:
     - Interaction capability
     scenario:
@@ -182,7 +182,7 @@ definition:
       checked_rev: ef8a810
   - id: R-9
     kind: functional
-    text: THE Releases page SHALL read a release's plan only for each release in Current and each release whose accordion is open, and SHALL show a closed Planned release's next step as text without reading its plan
+    text: THE SYSTEM SHALL read a release's plan on the Releases page only for each release in Current and each release whose accordion is open, and SHALL show a closed Planned release's next step as text without reading its plan
     tests:
     - name: web::check_releases_read_plans_only_for_current_and_open_releases
       kind: unit
@@ -190,7 +190,7 @@ definition:
       checked_rev: fc50118
   - id: R-10
     kind: functional
-    text: WHEN the person types in the Releases filter, THE page SHALL filter the tables of open releases and hide closed releases whose version or name does not match, and SHALL read no closed release's items to search them
+    text: WHEN the person types in the Releases filter, THE SYSTEM SHALL filter the tables of open releases and hide closed releases whose version or name does not match, and SHALL read no closed release's items to search them
     tests:
     - name: web::check_releases_filter_reads_no_closed_table
       kind: unit
@@ -738,4 +738,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:07:38.862067635Z
-updated_at: 2026-11-25T06:16:39.673741056Z
+updated_at: 2026-11-25T09:10:57.579228745Z

@@ -1,0 +1,30 @@
+id: 20261125T185724Z-text-check
+kind: text-check
+subject:
+  item: MNT-007
+  target: item:DEF-079
+fields:
+  outcome: confirmed
+  why: DEF-079 names docker/Dockerfile's HEALTHCHECK printf (the :101-102 snapshot), release.yml job image step placement and ci_local.py uses_equivalents/PLAN entries; MNT-007's 56f77d0 changed one Dockerfile line (the toolchain version) and added env/timeouts/concurrency to release.yml, none touching the HEALTHCHECK or the image-health step DEF-079 adds.
+  covers:
+    text_changed_at: 2026-11-17T01:04:01+05:30
+    text_hash: f8cb3bce9e5e8cdc
+    commits:
+    - a2dbd4e0b3039b5b1e5ca6f66df52b59caff5ba5
+    - 56f77d0f12fc8d42bb3141deae4d978cd46e18eb
+    - 1187585fa3377a2778b6ca821a2bd4273eb20d88
+    - b8575db7a77e10414610ac1c94597370b659a1e3
+    - e40d209ebebad6b8a53edcaaea2550e92f706564
+    - 64a318882cfd4bd380c09858048be9f74dc28dee
+    - 5c4d7dd20b7ccd98329be4ef47aca6ab8f8b2c19
+    - 87a8e166351b0e14c43a66f0b6ee22688defaf6f
+    edits: []
+sources:
+- label: The image's HEALTHCHECK is refused by the monitor's host check, so Docker reports it unhealthy
+  url: item:DEF-079
+- label: MNT-007 change
+  url: commit:87a8e166351b0e14c43a66f0b6ee22688defaf6f
+by: Claude
+origin: conversation
+at: 2026-11-25T18:57:24.498496187Z
+rev: 87a8e166351b0e14c43a66f0b6ee22688defaf6f

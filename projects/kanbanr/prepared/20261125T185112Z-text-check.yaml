@@ -1,0 +1,33 @@
+id: 20261125T185112Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: item:FTR-040
+fields:
+  outcome: confirmed
+  why: FTR-040 names --data-dir (3c45db3 only added tests/bench using it, flag unchanged), store_for(st,p) as 'DEF-081's existing helper' (it exists at server memo.rs:310 as pub(crate) fn store_for), the depends_on chips in FeaturePage.tsx (still rendered, f811b58 kept them), and ci.yml/package.json/api.ts/types.ts as files it extends; all claims hold.
+  covers:
+    text_changed_at: 2026-11-25T14:40:26+05:30
+    text_hash: 93c19eefb881a9be
+    commits:
+    - f9c0dee51141b7249eb1638ab929ecf5bab608d0
+    - 6ab98441553d1b4d0ab5e81dcf0da51b0725b64c
+    - 21fdc54a596eae211d7b45f5e5965580ac7b4eb9
+    - 657049443a03ac1d87053f89bd001bc387143421
+    - b6ed713bc03c65b5a608cb7d547a5b0b98d68634
+    - d5728e17849301803bcf7538fe7346fedae8e381
+    - 3c45db3935905c794319c56c0bb433fc8d4cded7
+    - f811b5805e71737d524e76adec8645b69cb6aa2a
+    - c7a8e21e57c8226364b1f0fa9dbe8356565bb1bb
+    - 1f16506acc06e36f19a6817c7a36571cfacb72a1
+    edits:
+    - eb744323705694e5bcab32b09cdc691d6af2e492
+sources:
+- label: One read-only server shows several boards' projects
+  url: item:FTR-040
+- label: DEF-081 change
+  url: commit:1f16506acc06e36f19a6817c7a36571cfacb72a1
+by: Claude
+origin: conversation
+at: 2026-11-25T18:51:12.524581312Z
+rev: 1f16506acc06e36f19a6817c7a36571cfacb72a1

@@ -61,7 +61,8 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     - name: "manual: the person judges that two ratifications prepared with --batch read as one batch on the Review page, that the page asks first, and that its one confirmation ratifies both"
       kind: manual
-      state: planned
+      state: green
+      checked_rev: 981eec4faea492d7f5061ce9b813b71f09ea4417
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL take --batch on prepare signoff, promotion, gate and ratify, and SHALL not offer it on prepare text, which is not a decision the person confirms (the person's choice, 16 Nov 2026)
@@ -352,4 +353,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T12:51:00.308584065Z
-updated_at: 2026-11-25T12:04:42.661103293Z
+updated_at: 2026-11-25T18:25:06.31926571Z

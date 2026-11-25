@@ -51,8 +51,14 @@ decisions and its documents — and it is a cost we can afford only because a bo
 items rather than millions. If that ever stops being true, this decision is the one to overturn,
 and a cache would be the way to do it.
 
+**Applied by [FTR-005](/p/kanbanr/feature/FTR-005) (26 Nov 2026).** The content catalog's status
+follows this decision: `catalog::status` derives each row's source state, protection and the cells
+no row answers from the catalog, facts and source files on every read, writes nothing, and stores
+no status in `catalog.yaml`.
+
 ## Compliance
 
 `trace::tests::tracing_downward_reports_the_chain_and_its_gaps` builds a trace with no stored
 index and asserts the chain and its gaps; the module carries no write path at all, so storing one
 would require adding it deliberately rather than by drift.
+

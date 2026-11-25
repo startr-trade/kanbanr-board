@@ -1,0 +1,31 @@
+id: 20261125T185048Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: item:FTR-030
+fields:
+  outcome: confirmed
+  why: FTR-030's 'what exists' says kanbanr serve takes --data-dir/--bind (3c45db3 only added a daemon test and a bench script using them, CLI untouched), that run_with starts a recursive notify watcher broadcasting changed project ids to the SSE routes (6ab9844/f9c0dee kept that and added slices beside changed plus a memo layer), and that load_index writes a missing index (DEF-081's new load_feature explicitly writes nothing, leaving load_index as described); its lib.rs/routes.rs line numbers are dated snapshots.
+  covers:
+    text_changed_at: 2026-11-17T01:43:01+05:30
+    text_hash: 79c3ac0262f581de
+    commits:
+    - f9c0dee51141b7249eb1638ab929ecf5bab608d0
+    - 6ab98441553d1b4d0ab5e81dcf0da51b0725b64c
+    - 21fdc54a596eae211d7b45f5e5965580ac7b4eb9
+    - 657049443a03ac1d87053f89bd001bc387143421
+    - b6ed713bc03c65b5a608cb7d547a5b0b98d68634
+    - d5728e17849301803bcf7538fe7346fedae8e381
+    - 3c45db3935905c794319c56c0bb433fc8d4cded7
+    - f811b5805e71737d524e76adec8645b69cb6aa2a
+    - 1f16506acc06e36f19a6817c7a36571cfacb72a1
+    edits: []
+sources:
+- label: Host a read-only monitor on Kubernetes, kept current from the board's git remote
+  url: item:FTR-030
+- label: DEF-081 change
+  url: commit:1f16506acc06e36f19a6817c7a36571cfacb72a1
+by: Claude
+origin: conversation
+at: 2026-11-25T18:50:48.006339198Z
+rev: 1f16506acc06e36f19a6817c7a36571cfacb72a1

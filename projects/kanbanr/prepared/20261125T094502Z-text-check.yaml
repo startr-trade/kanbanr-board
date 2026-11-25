@@ -1,0 +1,26 @@
+id: 20261125T094502Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:FTR-057
+fields:
+  outcome: confirmed
+  why: FTR-057 names releases.rs (tests_due, button_text), ci.yml, ci_local.py, package.json, styles.css, types.ts and lists FTR-016 T6 last in the releases.rs order; FTR-016 001a1ac added snapshot saving at the cut in releases.rs and 6b24a02 added its own check step and katalogr styles, neither touching the manual-groups plan.
+  covers:
+    text_changed_at: 2026-11-24T12:04:18+05:30
+    text_hash: a2aff4c8fd4a9cc3
+    commits:
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    - 6b24a0262e5ae5b540afffcb565021685c6ab67c
+    - 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+    edits:
+    - 59c2c928435a6cb1ded373999754a33dcac8e81f
+sources:
+- label: The Review page groups manual checks by item and puts the release being shipped first
+  url: item:FTR-057
+- label: FTR-016 change
+  url: commit:5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+by: Claude
+origin: conversation
+at: 2026-11-25T09:45:02.48871729Z
+rev: 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c

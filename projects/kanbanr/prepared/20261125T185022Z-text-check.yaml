@@ -1,0 +1,30 @@
+id: 20261125T185022Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: item:FTR-004
+fields:
+  outcome: confirmed
+  why: FTR-004 names dispatch.rs, openapi.rs, store.rs, routes.rs, DocPage/DocsPage.tsx, types.ts and ci.yml as files it adds position routes and a check to; 'What exists' says the monitor reads board docs via GET /docs, /docs/content, /docs/raw rendered by DocsPage/DocPage, which still holds (066e4ed only moved them onto the shared cache, same routes) and the T8 text already says it goes through DEF-081's useQuery.
+  covers:
+    text_changed_at: 2026-11-17T01:47:39+05:30
+    text_hash: 514acae4cc6c3dcb
+    commits:
+    - f9c0dee51141b7249eb1638ab929ecf5bab608d0
+    - 6ab98441553d1b4d0ab5e81dcf0da51b0725b64c
+    - 21fdc54a596eae211d7b45f5e5965580ac7b4eb9
+    - 657049443a03ac1d87053f89bd001bc387143421
+    - d5728e17849301803bcf7538fe7346fedae8e381
+    - f811b5805e71737d524e76adec8645b69cb6aa2a
+    - 1f16506acc06e36f19a6817c7a36571cfacb72a1
+    - 066e4ed46977a5d7ba7af1060720ecd1b8702245
+    edits: []
+sources:
+- label: Read docs at the position you pick
+  url: item:FTR-004
+- label: DEF-081 change
+  url: commit:066e4ed46977a5d7ba7af1060720ecd1b8702245
+by: Claude
+origin: conversation
+at: 2026-11-25T18:50:22.988646183Z
+rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245

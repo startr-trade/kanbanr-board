@@ -1,0 +1,31 @@
+id: 20261125T185410Z-text-check
+kind: text-check
+subject:
+  item: DEF-082
+  target: item:FTR-038
+fields:
+  outcome: confirmed
+  why: FTR-038 says the review group header is sticky on var(--surface), the records line sits in --fs-1 muted text, and DecisionsHere.tsx moves into review/; styles.css still has .review-group-head sticky on --surface, --fs-1 still exists (0.8125rem), and af63dd1 only added .btn styling to two text buttons in DecisionsHere.tsx, so these statements hold.
+  covers:
+    text_changed_at: 2026-11-25T14:37:38+05:30
+    text_hash: 37666fb12fd03934
+    commits:
+    - 97bb0cfa048ff37329821a0e6d640f66b3e4eece
+    - 919b726536d9bd693f5ab8e623bc8c8d08214321
+    - b2c75d5f4e2138853f985066dc64b50f11431d64
+    - 8b7861c4811daa1b33ad0bc370caae2020a0c6da
+    - 216a5abf76ad40b13ccf009c9917875eefd84807
+    - d0c1e47147c6e077523ba3f229d85c32b01f2677
+    - af63dd1d9be74dcc9864e389372057099779530b
+    edits:
+    - 6c1b159dff898aff408d62c1b96e847389969b31
+    - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+sources:
+- label: The Review page groups waiting decisions by the decision, and the person selects within one group
+  url: item:FTR-038
+- label: DEF-082 change
+  url: commit:af63dd1d9be74dcc9864e389372057099779530b
+by: Claude
+origin: conversation
+at: 2026-11-25T18:54:10.403857508Z
+rev: af63dd1d9be74dcc9864e389372057099779530b

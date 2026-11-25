@@ -1,0 +1,27 @@
+id: 20261125T094724Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:FTR-039
+fields:
+  outcome: confirmed
+  why: FTR-039 says releases::untested lists requirements with no green test (releases.rs) and plans types.ts changes; FTR-041's releases.rs additions (Scope, summary, slice, items_table) do not touch untested or the cut, so its claim holds.
+  covers:
+    text_changed_at: 2026-11-17T19:29:44+05:30
+    text_hash: dc979f51a035d223
+    commits:
+    - 251e4dfb6b07103edf853f746da029cc8a1656b7
+    - c1a9640c303929b9d72a55c70a180570a2fcb32e
+    - c9d0cd984d02dfd5838342d09fd656758d991966
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    edits:
+    - 21172a87bc63e19505ef32a88ae7c3206536c262
+sources:
+- label: "A manual check is only for a person's judgement: a rule kanbanr enforces, and one pass that clears the backlog"
+  url: item:FTR-039
+- label: FTR-041 change
+  url: commit:f10fa95d7f316fae0c781ef221f00b75cb50e343
+by: Claude
+origin: conversation
+at: 2026-11-25T09:47:24.297458937Z
+rev: f10fa95d7f316fae0c781ef221f00b75cb50e343

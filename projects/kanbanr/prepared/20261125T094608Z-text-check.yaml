@@ -1,0 +1,25 @@
+id: 20261125T094608Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: adr:ADR-0023
+fields:
+  outcome: confirmed
+  why: ADR-0023 decision 3 says the item gate never waits for a judgement test and 'kanbanr check' names an open one as asked at the cut; FTR-033 0c84e1f only added a Check::Baseline gateable check and open-areas notes to check output, leaving the manual-test rule in readiness untouched.
+  covers:
+    text_changed_at: 2026-11-25T11:47:20+05:30
+    text_hash: 669e29f39f6a86f1
+    commits:
+    - 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+    edits:
+    - 72cc4c98ed6056b51ab4b5d4b591d2a522dd812e
+    - 035385269866b4831ac8554f822ada074a847123
+sources:
+- label: A manual test is a judgement and never holds an item
+  url: doc:decisions/0023-a-manual-test-is-a-judgement-and-ne.md
+- label: FTR-033 change
+  url: commit:7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+by: Claude
+origin: conversation
+at: 2026-11-25T09:46:08.08251622Z
+rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0

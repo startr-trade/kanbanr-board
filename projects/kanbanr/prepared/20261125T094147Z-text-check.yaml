@@ -1,0 +1,30 @@
+id: 20261125T094147Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: doc:design/overview.md
+fields:
+  outcome: confirmed
+  why: The overview says the view's facts revision is '' until FTR-005's record exists; views.rs now reads facts::load(...).content_rev() and yields '' for a project with no facts.yaml, so the sentence is still true. The names --json, on and facts do not appear in a claim that FTR-005's commits changed.
+  covers:
+    text_changed_at: 2026-11-25T14:40:10+05:30
+    text_hash: 7847de5b8d2090f1
+    commits:
+    - 39d6c09e658be665fe7a5f136781a6fbacd83a39
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    edits:
+    - 2f6abf323a102693e55000795eab76ec88174afa
+    - 9c1b7449b967ee3dbbd5607492efa202c1f30678
+    - 5d262f80bc3f6e167f0c2cf3d51bb2e27eb4f703
+    - 48bc48ea07abce74cff38f560ab2ec2390700414
+    - 4028a1dc09ab8a4df6243706e4cb5304516f54db
+    - 01deebb79d76b36efc4f9f4c9ae3101fbeab15b5
+sources:
+- label: Architecture overview
+  url: doc:design/overview.md
+- label: FTR-005 change
+  url: commit:0ebad249ea965f968a2966f85eacf2ba6c5c5131
+by: Claude
+origin: conversation
+at: 2026-11-25T09:41:47.231446591Z
+rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131

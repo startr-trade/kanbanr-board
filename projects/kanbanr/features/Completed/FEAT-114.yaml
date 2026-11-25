@@ -42,7 +42,8 @@ definition:
     tests:
     - name: tests::signoffs_are_recorded_with_identity_and_revision
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-2
     kind: functional
     text: WHEN the definition changes after a sign-off, THE SYSTEM SHALL treat that sign-off as lapsed.
@@ -74,4 +75,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T17:32:38.85391093Z
-updated_at: 2026-11-25T12:41:21.802895931Z
+updated_at: 2026-11-25T12:43:02.981539361Z

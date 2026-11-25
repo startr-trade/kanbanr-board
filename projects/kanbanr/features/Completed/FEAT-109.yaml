@@ -42,9 +42,9 @@ definition:
     kind: functional
     text: WHILE an item carries a recorded bypass and is neither approved nor ratified, THE SYSTEM SHALL list it in the review queue as unratified, whatever its status.
     tests:
-    - name: the_review_queue_lists_work_finished_without_agreement
+    - name: tests::the_review_queue_lists_work_finished_without_agreement
       kind: unit
-      state: green
+      state: planned
   - id: R-2
     kind: functional
     text: WHEN the user clicks Ratify on a writable monitor, THE SYSTEM SHALL record the ratification as the board's commit identity and drop the item from the queue.
@@ -69,4 +69,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T09:05:12.483092266Z
-updated_at: 2026-09-29T09:09:27.430839454Z
+updated_at: 2026-11-25T12:41:19.353708052Z

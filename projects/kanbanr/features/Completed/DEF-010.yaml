@@ -38,26 +38,23 @@ definition:
     kind: functional
     text: WHEN the script is given -h or --help, THE SYSTEM SHALL print its usage and exit 0 without running any check, building a tree or reading the board
     tests:
-    - name: help_prints_usage_and_runs_nothing
+    - name: test_ci_local.CommandLine.test_help_prints_usage_and_runs_nothing
       kind: unit
-      state: green
-      checked_rev: c11e05afafce287ff13c68080b1b7dd1e71004bb
+      state: planned
   - id: R-2
     kind: functional
     text: IF the script is given any argument other than -h or --help, THEN THE SYSTEM SHALL name the argument, print the usage, exit 2 and run no check
     tests:
-    - name: unknown_argument_is_refused_and_runs_nothing
+    - name: test_ci_local.CommandLine.test_unknown_argument_is_refused_and_runs_nothing
       kind: unit
-      state: green
-      checked_rev: c11e05afafce287ff13c68080b1b7dd1e71004bb
+      state: planned
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL pass the arguments given to scripts/ci-local.sh through to the script unchanged
     tests:
-    - name: ci_local_sh_passes_help_through
+    - name: test_ci_local.CommandLine.test_ci_local_sh_passes_help_through
       kind: unit
-      state: green
-      checked_rev: c11e05afafce287ff13c68080b1b7dd1e71004bb
+      state: planned
   approval:
     by: Venkatraman B
     at: 2026-11-04T15:11:29.302744795Z
@@ -87,4 +84,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T14:27:48.243089774Z
-updated_at: 2026-11-04T15:33:20.61628961Z
+updated_at: 2026-11-25T12:41:04.168079237Z

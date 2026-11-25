@@ -1,0 +1,28 @@
+id: 20261125T103857Z-text-check
+kind: text-check
+subject:
+  item: FTR-006
+  target: adr:ADR-0028
+fields:
+  outcome: confirmed
+  why: The 25 Nov MNT-009 T5 commit changed only this ADR's front-matter Zachman column spelling to the canonical capitalised form (and nothing in its prose); this item's claims in the ADR are untouched and still hold.
+  covers:
+    text_changed_at: 2026-11-25T16:04:20+05:30
+    text_hash: 22f063bfa5ec6fb4
+    commits:
+    - 92a23082cc902950712d885d3c92f4a8f0dbdc40
+    - b3c1010223bfd0f00a99a1998e6a7415fe3acba9
+    - af095d62cfc2c3657c10c119798d8c0b4762d357
+    - 657a7d9f36747222dde5dd14487b2fcf2ae5b982
+    - b7e2628b04dead9f7178563e74a3ee1e32d0e139
+    edits:
+    - 15a88bdf0570d24278b354bc2e7a0fb9cb8d0485
+sources:
+- label: Design is kept at three levels, and the system level is accepted once before the first build
+  url: doc:decisions/0028-design-is-kept-at-three-levels-and.md
+- label: FTR-006 change
+  url: commit:b7e2628b04dead9f7178563e74a3ee1e32d0e139
+by: Claude
+origin: conversation
+at: 2026-11-25T10:38:57.045931636Z
+rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139

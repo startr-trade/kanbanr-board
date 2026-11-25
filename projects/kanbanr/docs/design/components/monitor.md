@@ -250,8 +250,9 @@ models directly and render the components through `web/scripts/lib/render.mjs`: 
 any `[data-theme]` element, so a nested wrapper can show the other theme.
 - Type: `--fs-1` to `--fs-5` are 13 / 14 / 16 / 18 / 22 px (R-9).
 - Space: `--sp-1` to `--sp-6` are 0.25 to 2 rem. Radius: `--r-1` is 4 px and `--r-2` is 8 px.
-- Layout: `--page-max: none`, `--page-pad: 24px`, `--prose-max: 80ch` (on `.markdown`) and
-  `--row-h: 36px` (R-11).
+- Layout: `--page-max: none`, `--page-pad: 24px` and `--row-h: 36px` (R-11). Markdown (specs, docs,
+  notes) fills the content width: the 80-character measure was removed on 25 Nov 2026 by the person's
+  decision (FTR-046 T10).
 - Colour: `--bg --surface --surface-2 --border --border-strong --text --text-muted --text-subtle
   --accent --accent-strong --on-accent --on-accent-strong`.
 - Severity: `--ok --warn --error`, with `--info` = `--accent`. Each `--<tone>-fg` comes with a
@@ -570,5 +571,6 @@ shared scale; Lessons, a growth chart of cycles and one accordion per theme; Rec
 non-goals, stakeholders and constraints. `GrowthChart` (`ui/growth.ts`, `ui/GrowthChart.tsx`) joined
 the kit, with a "Show as table" view; data marks are `--accent` only. Read budget: the progress read
 4.3 KB gzipped against 24 KB, warm median 5.9 ms against 50 ms.
+
 
 

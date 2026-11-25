@@ -213,7 +213,8 @@ definition:
     tests:
     - name: web::check_pages_and_markdown_are_uncapped_and_rows_at_36px
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 128c5a72
   - id: R-12
     kind: nfr
     text: THE SYSTEM SHALL mark the monitor's selected in-page tab with a 2 px accent bar under its text and never with a filled accent background, because the person chose the underline so that tabs never depend on text over the accent colour (decided 16 Nov 2026)
@@ -776,4 +777,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.035079768Z
-updated_at: 2026-11-25T11:21:34.149341957Z
+updated_at: 2026-11-25T11:21:35.154948908Z

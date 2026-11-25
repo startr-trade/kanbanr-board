@@ -1,0 +1,27 @@
+id: 20261125T194359Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:FTR-006
+fields:
+  outcome: confirmed
+  why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+  covers:
+    text_changed_at: 2026-11-26T01:10:26+05:30
+    text_hash: eb570bd8b17aff14
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    edits:
+    - 9de0b0e2781821806718d729491b3b4778adfb61
+    - 9bff4706d173163cc0a10b782f5f571076343654
+sources:
+- label: A system design baseline, and design at several levels
+  url: item:FTR-006
+- label: MNT-002 change
+  url: commit:3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+by: Claude
+origin: conversation
+at: 2026-11-25T19:43:59.331627044Z
+rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef

@@ -1,0 +1,27 @@
+id: 20261125T194335Z-text-check
+kind: text-check
+subject:
+  item: FTR-030
+  target: item:DEF-079
+fields:
+  outcome: confirmed
+  why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+  covers:
+    text_changed_at: 2026-11-26T01:10:24+05:30
+    text_hash: 8b24545549f32542
+    commits:
+    - c0d7d57d1dcb2a4d17b3d45b235294390bb04d29
+    - 29ade53813eb0d4345f163e7f0e830fcf6d16daf
+    - f782f5af0004e1be79f8e071691e2bb9de2eeb1a
+    - 29e6e47758329cc5cbb67eadef21cb3672735e5c
+    edits:
+    - c5791fcc357a0fdea6926b22fe2b20a111f0df8f
+sources:
+- label: The image's HEALTHCHECK is refused by the monitor's host check, so Docker reports it unhealthy
+  url: item:DEF-079
+- label: FTR-030 change
+  url: commit:29e6e47758329cc5cbb67eadef21cb3672735e5c
+by: Claude
+origin: conversation
+at: 2026-11-25T19:43:35.669388275Z
+rev: 29e6e47758329cc5cbb67eadef21cb3672735e5c

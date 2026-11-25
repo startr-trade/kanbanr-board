@@ -102,7 +102,8 @@ definition:
       checked_rev: 7b361ee2b366388926f85d11eeabfcf29fd84611
     - name: local_mode::promote_production_cuts_tags_merges
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-4
     kind: functional
     text: WHEN a release is promoted, THE SYSTEM SHALL work out every condition and step of the stages entered or passed before changing anything, and refuse with every missing condition and its fix if any fails
@@ -349,4 +350,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-21T15:00:18.951679311Z
-updated_at: 2026-11-25T12:41:38.294316152Z
+updated_at: 2026-11-25T12:44:44.607190974Z

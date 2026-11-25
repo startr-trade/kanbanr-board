@@ -12,8 +12,8 @@ driven_by:
 - FTR-062/R-3
 - FTR-062/R-8
 zachman:
-- where
-- how
+- Where
+- How
 layer: physical
 decided: 2026-11-16
 decided_origin: monitor

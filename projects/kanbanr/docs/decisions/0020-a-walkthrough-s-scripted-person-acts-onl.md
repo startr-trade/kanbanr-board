@@ -13,8 +13,8 @@ driven_by:
 - FTR-037/R-3
 - FTR-037/R-10
 zachman:
-- who
-- where
+- Who
+- Where
 layer: logical
 decided: 2026-11-16
 decided_origin: monitor

@@ -15,9 +15,9 @@ driven_by:
 - FTR-006/R-4
 - FTR-006/R-7
 zachman:
-- how
-- when
-- who
+- How
+- When
+- Who
 layer: logical
 decided: 2026-11-16
 decided_origin: monitor

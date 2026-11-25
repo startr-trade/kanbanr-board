@@ -13,8 +13,8 @@ driven_by:
 - FTR-026/R-1
 - FTR-002/R-8
 zachman:
-- what
-- when
+- What
+- When
 layer: logical
 decided: 2026-11-06
 ---

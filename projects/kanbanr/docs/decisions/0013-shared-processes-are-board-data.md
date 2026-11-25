@@ -11,8 +11,8 @@ affects:
 driven_by:
 - FEAT-169/R-3
 zachman:
-- where
-- who
+- Where
+- Who
 layer: logical
 decided: 2026-10-05
 ---

@@ -14,9 +14,9 @@ quality:
 - Performance efficiency
 - Reliability
 zachman:
-- what
-- how
-- where
+- What
+- How
+- Where
 layer: logical
 decided: 2026-11-17
 decided_origin: terminal

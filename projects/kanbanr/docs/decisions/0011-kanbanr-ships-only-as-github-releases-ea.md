@@ -10,8 +10,8 @@ affects:
 driven_by:
 - FEAT-024/R-5
 zachman:
-- where
-- how
+- Where
+- How
 layer: physical
 ---
 

@@ -15,8 +15,8 @@ driven_by:
 - FTR-028/R-2
 - FTR-028/R-3
 zachman:
-- who
-- how
+- Who
+- How
 layer: logical
 decided: 2026-11-13
 ---

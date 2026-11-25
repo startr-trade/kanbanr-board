@@ -12,8 +12,8 @@ driven_by:
 - FTR-035/R-1
 - FTR-035/R-2
 zachman:
-- who
-- how
+- Who
+- How
 layer: logical
 decided: 2026-11-16
 decided_origin: monitor

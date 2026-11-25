@@ -13,8 +13,8 @@ driven_by:
 - FTR-061/R-2
 - FTR-061/R-7
 zachman:
-- how
-- when
+- How
+- When
 layer: logical
 decided: 2026-11-16
 decided_origin: monitor

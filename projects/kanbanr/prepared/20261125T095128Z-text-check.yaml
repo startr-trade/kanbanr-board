@@ -1,0 +1,29 @@
+id: 20261125T095128Z-text-check
+kind: text-check
+subject:
+  item: FTR-040
+  target: doc:design/overview.md
+fields:
+  outcome: confirmed
+  why: Overview says the monitor is read-only unless started with --allow-writes over the one data folder; FTR-040 e188867 adds serve --board (repeatable), which refuses --allow-writes and --data-dir before binding, so the default single-folder statement stays true and the --board mode is an extra read-only form the sentence does not contradict.
+  covers:
+    text_changed_at: 2026-11-25T14:40:10+05:30
+    text_hash: 7847de5b8d2090f1
+    commits:
+    - e1888672c83c7c967affcfc990065a5108ceebb0
+    edits:
+    - 2f6abf323a102693e55000795eab76ec88174afa
+    - 9c1b7449b967ee3dbbd5607492efa202c1f30678
+    - 5d262f80bc3f6e167f0c2cf3d51bb2e27eb4f703
+    - 48bc48ea07abce74cff38f560ab2ec2390700414
+    - 4028a1dc09ab8a4df6243706e4cb5304516f54db
+    - 01deebb79d76b36efc4f9f4c9ae3101fbeab15b5
+sources:
+- label: Architecture overview
+  url: doc:design/overview.md
+- label: FTR-040 change
+  url: commit:e1888672c83c7c967affcfc990065a5108ceebb0
+by: Claude
+origin: conversation
+at: 2026-11-25T09:51:28.590033329Z
+rev: e1888672c83c7c967affcfc990065a5108ceebb0

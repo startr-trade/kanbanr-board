@@ -206,7 +206,8 @@ definition:
       checked_rev: 7b361ee2b366388926f85d11eeabfcf29fd84611
     - name: view_daemon::release_plan_route_matches_promote
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     - name: "manual: on kanbanr's board, v0.3.0 goes Promote to candidate, Promote to main, then Cut v0.3.0 disabled until main is pushed, then one click cuts it, in light and dark"
       kind: manual
       state: green
@@ -350,4 +351,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-21T15:00:18.951679311Z
-updated_at: 2026-11-25T12:44:44.607190974Z
+updated_at: 2026-11-25T12:44:45.82922087Z

@@ -77,7 +77,8 @@ definition:
     tests:
     - name: test_check_supply_chain.UnlockedCargoTests.test_an_unlocked_cargo_build_is_reported
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     - name: test_check_supply_chain.UnlockedCargoTests.test_locked_and_exempt_commands_pass
       kind: integration
       state: planned
@@ -192,4 +193,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-06T03:08:49.489386799Z
-updated_at: 2026-11-25T12:41:40.059491513Z
+updated_at: 2026-11-25T12:42:10.021170253Z

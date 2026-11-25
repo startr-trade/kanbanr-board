@@ -1,0 +1,27 @@
+id: 20261125T185251Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: item:MNT-001
+fields:
+  outcome: confirmed
+  why: MNT-001 says reads_code_repo in server routes.rs gains [projects,_,tests,reconcile] (now present at routes.rs:476) and dispatch.rs gets the reconcile route and doctor summary; its 'what exists' is explicitly 'checked against main at v0.7.0, 981eec4', and DEF-081 only added unrelated read routes and the memo layer, so the dated check and the plan stay accurate.
+  covers:
+    text_changed_at: 2026-11-25T19:31:19+05:30
+    text_hash: 919cadc9277fbd0d
+    commits:
+    - f9c0dee51141b7249eb1638ab929ecf5bab608d0
+    - 6ab98441553d1b4d0ab5e81dcf0da51b0725b64c
+    - 657049443a03ac1d87053f89bd001bc387143421
+    - 1f16506acc06e36f19a6817c7a36571cfacb72a1
+    edits:
+    - ac903f29f7f4258420760040d402078274a60bb6
+sources:
+- label: Reconcile kanbanr's evidence against its code
+  url: item:MNT-001
+- label: DEF-081 change
+  url: commit:1f16506acc06e36f19a6817c7a36571cfacb72a1
+by: Claude
+origin: conversation
+at: 2026-11-25T18:52:51.074001734Z
+rev: 1f16506acc06e36f19a6817c7a36571cfacb72a1

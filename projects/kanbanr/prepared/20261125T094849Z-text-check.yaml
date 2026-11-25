@@ -1,0 +1,24 @@
+id: 20261125T094849Z-text-check
+kind: text-check
+subject:
+  item: FTR-043
+  target: doc:notes/monitor-ui-audit-2026-11-16.md
+fields:
+  outcome: confirmed
+  why: A dated audit of 16 Nov that records the Gantt and Schedule as they were (393 rows, sprints and releases last, 'as FTR-043 records'); FTR-043 later replaced them with the Plan page, but the note accurately records its moment, and its styles.css gaps are the state it audited.
+  covers:
+    text_changed_at: 2026-11-16T13:26:21+05:30
+    text_hash: 53a742b8652e0015
+    commits:
+    - d818e7f9f451e021159a5860459739833fa971ff
+    - b378c047b8d9a94bedde40140e6a872130c91918
+    edits: []
+sources:
+- label: Web monitor audit, as it stands (16 Nov 2026)
+  url: doc:notes/monitor-ui-audit-2026-11-16.md
+- label: FTR-043 change
+  url: commit:b378c047b8d9a94bedde40140e6a872130c91918
+by: Claude
+origin: conversation
+at: 2026-11-25T09:48:49.742703473Z
+rev: b378c047b8d9a94bedde40140e6a872130c91918

@@ -839,6 +839,314 @@ definition:
     position: 128c5a72331d79bb8048107aeb948a7b13aad31d
     docs_read:
       CHANGELOG.md: e0e8b4c370fd5beb84c479ce9206d66ddca54d75
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T12:27:28.931169273Z
+    rev: 8076a5b9c12d1d33
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: a4222929869ef19f
+      "requirements/R-1/tests/web::check_tabs_markup_is_a_tablist_with_counts": 4eb144513e3d395c
+      "requirements/R-1/tests/web::check_tabs_pick_requested_then_preferred_then_largest": 8d7ac807d42eea5a
+      requirements/R-10: 123d181b3840c8c6
+      "requirements/R-10/tests/web::check_severity_palette_is_the_chosen_values": cb941f73c78f35be
+      requirements/R-11: 63601ec661ae892d
+      "requirements/R-11/tests/web::check_pages_and_markdown_are_uncapped_and_rows_at_36px": f19af122617deda4
+      requirements/R-12: 0efc90dd4e9eefdb
+      "requirements/R-12/tests/web::check_tabs_are_underlined_with_an_accent_bar": 7b338bc3539da324
+      requirements/R-2: 1dd12e57fbcfcd37
+      "requirements/R-2/tests/web::check_accordion_body_renders_only_when_open": 4cf23514af0103ce
+      "requirements/R-2/tests/web::check_accordion_header_is_a_heading_with_aria_expanded": 0a29a1b3af382b33
+      requirements/R-3: 0c727412e5e153c3
+      "requirements/R-3/tests/web::check_table_csv_quotes_and_neutralises_formulas": c01ba41bce1b098b
+      "requirements/R-3/tests/web::check_table_filter_matches_every_token": de3e8df8cde9bd5f
+      "requirements/R-3/tests/web::check_table_markup_has_caption_and_sort_state": 72cbc1e9705ceb2c
+      "requirements/R-3/tests/web::check_table_sorts_stably_with_nulls_last": f2928b998b4e8b29
+      requirements/R-4: 64d70cdbdce5d4e0
+      "requirements/R-4/tests/web::check_pills_and_tiles_carry_text_not_colour_alone": 43b3e2c52e1a8785
+      "requirements/R-4/tests/web::check_progress_percentages_sum_to_100": 157703e95806fa23
+      requirements/R-5: 3e3ba68955596c87
+      "requirements/R-5/tests/web::check_matrix_cells_link_to_their_lists": 5706ff09060c166d
+      "requirements/R-5/tests/web::check_stepper_marks_done_current_and_next": 554051779519f77b
+      "requirements/R-5/tests/web::check_timeline_scales_and_clamps_to_its_window": d31f2199bb7d69f8
+      requirements/R-6: ccfbadc1c42e449d
+      "requirements/R-6/tests/web::check_states_are_distinct_and_empty_offers_a_sentence": a42cfb087c8b19ee
+      requirements/R-7: 50850556692184fc
+      "requirements/R-7/tests/web::check_ui_uses_tokens_only": 197aab187ad55d8d
+      requirements/R-8: 27b6d3b0ea948a24
+      "requirements/R-8/tests/manual: the gallery reads as one system in light and dark, and each component is clear at a glance": 6641ff018a981c60
+      "requirements/R-8/tests/web::check_gallery_shows_every_exported_component": baff4241b4440b8b
+      requirements/R-9: 4b84f89b7d6d6ea8
+      "requirements/R-9/tests/web::check_type_scale_is_the_chosen_five_steps": 2d660540c7ce5cba
+      statement: c8019dd107848a93
+      zachman/how: d434bf83953852fd
+      zachman/what: 9485a1b11b62891d
+      zachman/when: f1a9ed42c1809681
+      zachman/where: 71a021228da28073
+      zachman/who: 949e652f81e39405
+      zachman/why: f9a7c9bcfd9285fe
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/components/monitor.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:26:41.56650429Z
+      rev: 128c5a72331d79bb8048107aeb948a7b13aad31d
+      text_changed_at: 2026-11-25T16:52:08+05:30
+      why: design/components/monitor.md's Layout line now says markdown fills the content width with --page-max none, --page-pad 24px and --row-h 36px, which is what T10 (128c5a72) left in tokens.css and styles.css.
+      prepared: 20261125T112641Z-text-check
+      edits:
+      - 1265e06f33ca1e4de4d0b8d1a95960c20f51ebd3
+    - target: doc:notes/ux-critique-2026-11-18.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:26:45.180863776Z
+      rev: 128c5a72331d79bb8048107aeb948a7b13aad31d
+      text_changed_at: 2026-11-18T00:31:15+05:30
+      why: "A dated note: it records the 80ch prose measure as it stood on its date, accurately; the 25 Nov full-width decision (FTR-046 T10) is recorded on FTR-046 and does not make this record wrong."
+      prepared: 20261125T112645Z-text-check
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:26:48.966932646Z
+      rev: 128c5a72331d79bb8048107aeb948a7b13aad31d
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: "A dated note: it records the 80ch prose measure as it stood on its date, accurately; the 25 Nov full-width decision (FTR-046 T10) is recorded on FTR-046 and does not make this record wrong."
+      prepared: 20261125T112648Z-text-check
+    - target: doc:notes/v080-design-decisions-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:26:52.723068225Z
+      rev: 8e9d52366f56b02b95312152a64644c39c9bb4b7
+      text_changed_at: 2026-11-16T23:39:06+05:30
+      why: "A dated note: it records the 80ch prose measure as it stood on its date, accurately; the 25 Nov full-width decision (FTR-046 T10) is recorded on FTR-046 and does not make this record wrong."
+      prepared: 20261125T112652Z-text-check
+    - target: item:DEF-081
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:26:56.637889695Z
+      rev: 588b099c7c67dbbdea81bf73ae0607d1af9e74e7
+      text_changed_at: 2026-11-17T19:27:07+05:30
+      why: FTR-046 T10 (128c5a72) removed only the .markdown max-width and the --prose-max token and renamed the R-11 check; this item's text names none of them (checked by search for 80ch, prose-max and 80 characters), so it still holds.
+      prepared: 20261125T112656Z-text-check
+      edits:
+      - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+    - target: item:DEF-082
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:27:00.608237468Z
+      rev: 128c5a72331d79bb8048107aeb948a7b13aad31d
+      text_changed_at: 2026-11-17T05:07:54+05:30
+      why: FTR-046 T10 (128c5a72) removed only the .markdown max-width and the --prose-max token and renamed the R-11 check; this item's text names none of them (checked by search for 80ch, prose-max and 80 characters), so it still holds.
+      prepared: 20261125T112700Z-text-check
+    - target: item:FTR-004
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:27:04.385180985Z
+      rev: 588b099c7c67dbbdea81bf73ae0607d1af9e74e7
+      text_changed_at: 2026-11-17T01:47:39+05:30
+      why: FTR-046 T10 (128c5a72) removed only the .markdown max-width and the --prose-max token and renamed the R-11 check; this item's text names none of them (checked by search for 80ch, prose-max and 80 characters), so it still holds.
+      prepared: 20261125T112704Z-text-check
+    - target: item:FTR-005
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:27:08.331677593Z
+      rev: 588b099c7c67dbbdea81bf73ae0607d1af9e74e7
+      text_changed_at: 2026-11-17T19:27:59+05:30
+      why: FTR-046 T10 (128c5a72) removed only the .markdown max-width and the --prose-max token and renamed the R-11 check; this item's text names none of them (checked by search for 80ch, prose-max and 80 characters), so it still holds.
+      prepared: 20261125T112708Z-text-check
+      edits:
+      - 3ec351071a5a1e799fcb39de5b4f0ffe8141c6e4
+    - target: item:FTR-006
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:27:12.200374406Z
+      rev: 588b099c7c67dbbdea81bf73ae0607d1af9e74e7
+      text_changed_at: 2026-11-17T19:31:07+05:30
+      why: FTR-046 T10 (128c5a72) removed only the .markdown max-width and the --prose-max token and renamed the R-11 check; this item's text names none of them (checked by search for 80ch, prose-max and 80 characters), so it still holds.
+      prepared: 20261125T112712Z-text-check
+      edits:
+      - 9de0b0e2781821806718d729491b3b4778adfb61
+    - target: item:FTR-016
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:27:16.021739969Z
+      rev: 128c5a72331d79bb8048107aeb948a7b13aad31d
+      text_changed_at: 2026-11-17T12:37:32+05:30
+      why: FTR-046 T10 (128c5a72) removed only the .markdown max-width and the --prose-max token and renamed the R-11 check; this item's text names none of them (checked by search for 80ch, prose-max and 80 characters), so it still holds.
+      prepared: 20261125T112716Z-text-check
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:27:20.067366718Z
+      rev: 588b099c7c67dbbdea81bf73ae0607d1af9e74e7
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: FTR-046 T10 (128c5a72) removed only the .markdown max-width and the --prose-max token and renamed the R-11 check; this item's text names none of them (checked by search for 80ch, prose-max and 80 characters), so it still holds.
+      prepared: 20261125T112720Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:27:23.898567535Z
+      rev: 128c5a72331d79bb8048107aeb948a7b13aad31d
+      text_changed_at: 2026-11-25T14:37:38+05:30
+      why: FTR-046 T10 (128c5a72) removed only the .markdown max-width and the --prose-max token and renamed the R-11 check; this item's text names none of them (checked by search for 80ch, prose-max and 80 characters), so it still holds.
+      prepared: 20261125T112723Z-text-check
+      edits:
+      - 6c1b159dff898aff408d62c1b96e847389969b31
+      - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+    - target: item:FTR-040
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:27:27.886948003Z
+      rev: 588b099c7c67dbbdea81bf73ae0607d1af9e74e7
+      text_changed_at: 2026-11-25T14:40:26+05:30
+      why: FTR-046 T10 (128c5a72) removed only the .markdown max-width and the --prose-max token and renamed the R-11 check; this item's text names none of them (checked by search for 80ch, prose-max and 80 characters), so it still holds.
+      prepared: 20261125T112727Z-text-check
+      edits:
+      - eb744323705694e5bcab32b09cdc691d6af2e492
+    - target: item:FTR-041
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:27:31.89232677Z
+      rev: 128c5a72331d79bb8048107aeb948a7b13aad31d
+      text_changed_at: 2026-11-17T19:31:29+05:30
+      why: FTR-046 T10 (128c5a72) removed only the .markdown max-width and the --prose-max token and renamed the R-11 check; this item's text names none of them (checked by search for 80ch, prose-max and 80 characters), so it still holds.
+      prepared: 20261125T112731Z-text-check
+      edits:
+      - a85739a621bc4414cce4d5002cad0a76c84d265f
+    - target: item:FTR-043
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:27:35.743613438Z
+      rev: 128c5a72331d79bb8048107aeb948a7b13aad31d
+      text_changed_at: 2026-11-17T09:35:01+05:30
+      why: FTR-046 T10 (128c5a72) removed only the .markdown max-width and the --prose-max token and renamed the R-11 check; this item's text names none of them (checked by search for 80ch, prose-max and 80 characters), so it still holds.
+      prepared: 20261125T112735Z-text-check
+    - target: item:FTR-047
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:27:39.882960569Z
+      rev: 128c5a72331d79bb8048107aeb948a7b13aad31d
+      text_changed_at: 2026-11-17T19:30:08+05:30
+      why: FTR-046 T10 (128c5a72) removed only the .markdown max-width and the --prose-max token and renamed the R-11 check; this item's text names none of them (checked by search for 80ch, prose-max and 80 characters), so it still holds.
+      prepared: 20261125T112739Z-text-check
+      edits:
+      - 6de2cffe88c03184dd8ce6745a4e6daedb14dcc4
+    - target: item:FTR-048
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:27:43.829499233Z
+      rev: 128c5a72331d79bb8048107aeb948a7b13aad31d
+      text_changed_at: 2026-11-17T19:31:15+05:30
+      why: FTR-046 T10 (128c5a72) removed only the .markdown max-width and the --prose-max token and renamed the R-11 check; this item's text names none of them (checked by search for 80ch, prose-max and 80 characters), so it still holds.
+      prepared: 20261125T112743Z-text-check
+      edits:
+      - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+    - target: item:FTR-049
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:27:47.788627224Z
+      rev: 588b099c7c67dbbdea81bf73ae0607d1af9e74e7
+      text_changed_at: 2026-11-17T19:31:16+05:30
+      why: FTR-046 T10 (128c5a72) removed only the .markdown max-width and the --prose-max token and renamed the R-11 check; this item's text names none of them (checked by search for 80ch, prose-max and 80 characters), so it still holds.
+      prepared: 20261125T112747Z-text-check
+      edits:
+      - 0b653f6aa2bb73d7910d7eb18db1b519971904de
+    - target: item:FTR-056
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:27:51.87942672Z
+      rev: 588b099c7c67dbbdea81bf73ae0607d1af9e74e7
+      text_changed_at: 2026-11-25T14:40:27+05:30
+      why: FTR-046 T10 (128c5a72) removed only the .markdown max-width and the --prose-max token and renamed the R-11 check; this item's text names none of them (checked by search for 80ch, prose-max and 80 characters), so it still holds.
+      prepared: 20261125T112751Z-text-check
+      edits:
+      - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+      - d8dba2813f6e7e54b641d0d32c9e98eb52103aff
+    - target: item:FTR-057
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:27:55.741540934Z
+      rev: 128c5a72331d79bb8048107aeb948a7b13aad31d
+      text_changed_at: 2026-11-24T12:04:18+05:30
+      why: FTR-046 T10 (128c5a72) removed only the .markdown max-width and the --prose-max token and renamed the R-11 check; this item's text names none of them (checked by search for 80ch, prose-max and 80 characters), so it still holds.
+      prepared: 20261125T112755Z-text-check
+      edits:
+      - 59c2c928435a6cb1ded373999754a33dcac8e81f
+    - target: item:FTR-061
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:27:59.831961293Z
+      rev: 588b099c7c67dbbdea81bf73ae0607d1af9e74e7
+      text_changed_at: 2026-11-17T03:45:19+05:30
+      why: FTR-046 T10 (128c5a72) removed only the .markdown max-width and the --prose-max token and renamed the R-11 check; this item's text names none of them (checked by search for 80ch, prose-max and 80 characters), so it still holds.
+      prepared: 20261125T112759Z-text-check
+    - target: item:FTR-076
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:28:03.79216609Z
+      rev: 128c5a72331d79bb8048107aeb948a7b13aad31d
+      text_changed_at: 2026-11-17T19:31:24+05:30
+      why: FTR-046 T10 (128c5a72) removed only the .markdown max-width and the --prose-max token and renamed the R-11 check; this item's text names none of them (checked by search for 80ch, prose-max and 80 characters), so it still holds.
+      prepared: 20261125T112803Z-text-check
+    - target: item:FTR-078
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:28:07.793417906Z
+      rev: 128c5a72331d79bb8048107aeb948a7b13aad31d
+      text_changed_at: 2026-11-17T19:29:08+05:30
+      why: FTR-046 T10 (128c5a72) removed only the .markdown max-width and the --prose-max token and renamed the R-11 check; this item's text names none of them (checked by search for 80ch, prose-max and 80 characters), so it still holds.
+      prepared: 20261125T112807Z-text-check
+    - target: item:FTR-083
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:28:11.837190196Z
+      rev: 128c5a72331d79bb8048107aeb948a7b13aad31d
+      text_changed_at: 2026-11-18T01:06:39+05:30
+      why: FTR-046 T10 (128c5a72) removed only the .markdown max-width and the --prose-max token and renamed the R-11 check; this item's text names none of them (checked by search for 80ch, prose-max and 80 characters), so it still holds.
+      prepared: 20261125T112811Z-text-check
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:28:16.009285516Z
+      rev: 588b099c7c67dbbdea81bf73ae0607d1af9e74e7
+      text_changed_at: 2026-11-17T00:45:38+05:30
+      why: FTR-046 T10 (128c5a72) removed only the .markdown max-width and the --prose-max token and renamed the R-11 check; this item's text names none of them (checked by search for 80ch, prose-max and 80 characters), so it still holds.
+      prepared: 20261125T112816Z-text-check
+    branch_heads:
+      feat/FTR-046-the-monitor-s-shared-components-and-desi: 128c5a72331d79bb8048107aeb948a7b13aad31d
+    position: 128c5a72331d79bb8048107aeb948a7b13aad31d
+    docs_read:
+      CHANGELOG.md: e0e8b4c370fd5beb84c479ce9206d66ddca54d75
   affects_docs:
   - design/components/monitor.md
 history:
@@ -846,4 +1154,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.035079768Z
-updated_at: 2026-11-25T11:26:19.289189697Z
+updated_at: 2026-11-25T12:27:28.932322469Z

@@ -131,7 +131,8 @@ definition:
       state: planned
     - name: "manual: the corrected colours and sizes still read as intended in both themes"
       kind: manual
-      state: planned
+      state: green
+      checked_rev: 981eec4faea492d7f5061ce9b813b71f09ea4417
   - id: R-8
     kind: nfr
     text: "THE SYSTEM SHALL draw subtle text in #616b78 (light) and #959daa (dark), dark-theme filled accent controls as #0f1115 text on #5b8cff, and light warnings and successes in #875f00 and #177233, because the person chose the computed values that pass 4.5:1 on every surface while keeping the third grey step and one dark accent colour (decided 16 Nov 2026)"
@@ -622,4 +623,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.396205337Z
-updated_at: 2026-11-25T18:14:33.014374901Z
+updated_at: 2026-11-25T18:31:04.503418669Z

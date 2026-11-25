@@ -1,0 +1,31 @@
+id: 20261125T185108Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: item:FTR-038
+fields:
+  outcome: confirmed
+  why: FTR-038 says DEF-081 leaves ReviewPage.tsx on getProject exempt in check-whole-board.mjs (B-3) for T5 to remove, and that its new routes are plain core routes so DEF-081's memo applies and warm_routes in background.rs gains review/summary; f811b58 created that exempt map with Review/Releases and 6ab9844/f9c0dee added the memo layer as described (EXEMPT is empty now only because T5 removed it as planned), and its other names are files it extends.
+  covers:
+    text_changed_at: 2026-11-25T14:37:38+05:30
+    text_hash: 37666fb12fd03934
+    commits:
+    - 6ab98441553d1b4d0ab5e81dcf0da51b0725b64c
+    - 21fdc54a596eae211d7b45f5e5965580ac7b4eb9
+    - 657049443a03ac1d87053f89bd001bc387143421
+    - d5728e17849301803bcf7538fe7346fedae8e381
+    - f811b5805e71737d524e76adec8645b69cb6aa2a
+    - c7a8e21e57c8226364b1f0fa9dbe8356565bb1bb
+    - 066e4ed46977a5d7ba7af1060720ecd1b8702245
+    edits:
+    - 6c1b159dff898aff408d62c1b96e847389969b31
+    - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+sources:
+- label: The Review page groups waiting decisions by the decision, and the person selects within one group
+  url: item:FTR-038
+- label: DEF-081 change
+  url: commit:066e4ed46977a5d7ba7af1060720ecd1b8702245
+by: Claude
+origin: conversation
+at: 2026-11-25T18:51:08.608802368Z
+rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245

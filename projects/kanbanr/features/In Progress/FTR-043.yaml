@@ -189,8 +189,8 @@ definition:
       checked_rev: d818e7f
   approval:
     by: Claude
-    at: 2026-11-17T13:01:48.324550353Z
-    rev: a42978c45c9d9d3f
+    at: 2026-11-25T09:14:04.759293973Z
+    rev: 3c5849ad8d854a27
     parts:
       goals/G-1: ca544db09b8002e6
       goals/G-4: ca6587b09b8ed8a7
@@ -199,7 +199,7 @@ definition:
       "requirements/R-1/tests/planview::tests::rows_fall_into_current_planned_and_past": 54a15b1cf82b8eb0
       "requirements/R-1/tests/view_daemon::the_plan_summary_counts_each_tab": d3c50c9cbc37ac52
       "requirements/R-1/tests/web::check_plan_tabs_carry_counts_and_open_current_when_work_runs": 431937447d845374
-      requirements/R-10: ea3fc701d18b1bb5
+      requirements/R-10: 96f0d1006acba91c
       "requirements/R-10/tests/web::check_plan_timeline_draws_tall_bands_with_progress_a_release_lane_and_a_today_line": 7a90de56803e4ec1
       requirements/R-2: df3b14e169607475
       "requirements/R-2/tests/planview::tests::the_current_window_centres_on_today_and_covers_the_running_sprint": e7de412ba18f7aed
@@ -217,7 +217,7 @@ definition:
       "requirements/R-7/tests/planview::tests::the_portfolio_timeline_has_one_row_per_project": a0d5927449b498c7
       "requirements/R-7/tests/web::check_portfolio_timeline_has_one_row_per_project": fae3a9d122a1f3b7
       requirements/R-8: 7972fd708c6bcbc6
-      "requirements/R-8/tests/manual: the Plan page's Current tab shows what is happening now at a glance": 4a6036e6b0362e18
+      "requirements/R-8/tests/manual: the person judges whether the Plan page's Current tab shows what is happening now at a glance": bc2d4ff552ef344d
       "requirements/R-8/tests/web::check_plan_page_reads_only_what_is_open": 974bc5b225b77cd5
       requirements/R-9: 3711d5658f46ae23
       "requirements/R-9/tests/view_daemon::the_plan_summary_and_a_tab_slice_meet_their_budgets": 03ad4276c6a2d89a
@@ -242,6 +242,13 @@ definition:
     by: Claude
     verdict: approved
     rev: a42978c45c9d9d3f
+    status: In Progress
+    origin: delegated
+    delegation: DLG-001
+  - at: 2026-11-25T09:14:04.759293973Z
+    by: Claude
+    verdict: approved
+    rev: 3c5849ad8d854a27
     status: In Progress
     origin: delegated
     delegation: DLG-001
@@ -537,4 +544,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:21:45.218479505Z
-updated_at: 2026-11-25T09:11:02.476844914Z
+updated_at: 2026-11-25T09:14:04.759293973Z

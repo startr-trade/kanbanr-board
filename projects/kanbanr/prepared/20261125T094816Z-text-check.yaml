@@ -1,0 +1,25 @@
+id: 20261125T094816Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:FTR-060
+fields:
+  outcome: confirmed
+  why: FTR-060 plans task dependency fields (models, dispatch.rs, openapi.rs, types.ts, main.rs); FTR-041's additive release routes and one test edit in main.rs do not touch task fields or their routes.
+  covers:
+    text_changed_at: 2026-11-17T04:33:53+05:30
+    text_hash: 9c57bc1d293f15d6
+    commits:
+    - 251e4dfb6b07103edf853f746da029cc8a1656b7
+    - c9d0cd984d02dfd5838342d09fd656758d991966
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    edits: []
+sources:
+- label: Tasks carry their dependencies and file footprint, so agents can take every task that is free to run
+  url: item:FTR-060
+- label: FTR-041 change
+  url: commit:f10fa95d7f316fae0c781ef221f00b75cb50e343
+by: Claude
+origin: conversation
+at: 2026-11-25T09:48:16.574345676Z
+rev: f10fa95d7f316fae0c781ef221f00b75cb50e343

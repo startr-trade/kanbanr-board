@@ -1,0 +1,27 @@
+id: 20261125T093846Z-text-check
+kind: text-check
+subject:
+  item: DEF-113
+  target: item:FTR-057
+fields:
+  outcome: confirmed
+  why: FTR-057 lists the collapsed sections 'Shipped without a judgement', 'Later releases', 'Not planned' then 'Not due yet (N)', and ManualGroup/manualGroups/styles; DEF-113's manualTests.ts and ManualGroup.tsx build exactly those sections (shipped/later/unplanned/notDue).
+  covers:
+    text_changed_at: 2026-11-24T12:04:18+05:30
+    text_hash: a2aff4c8fd4a9cc3
+    commits:
+    - d0f53612fc471e9cf73a94298adb3bac438e33b2
+    - 3bcd619a58b98d22d3b1a9c8bbdba6f8718f2fcb
+    - d4b845452f35b18bd56bb3ac8acd258fc8845e53
+    - 4a6428b82121ccdd53baa1a10e02f2ec9703faa5
+    edits:
+    - 59c2c928435a6cb1ded373999754a33dcac8e81f
+sources:
+- label: The Review page groups manual checks by item and puts the release being shipped first
+  url: item:FTR-057
+- label: DEF-113 change
+  url: commit:4a6428b82121ccdd53baa1a10e02f2ec9703faa5
+by: Claude
+origin: conversation
+at: 2026-11-25T09:38:46.55005515Z
+rev: 4a6428b82121ccdd53baa1a10e02f2ec9703faa5

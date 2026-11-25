@@ -1,0 +1,29 @@
+id: 20261125T094634Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:DEF-049
+fields:
+  outcome: confirmed
+  why: DEF-049 says the Releases page tag panel names the patch path (release add --patch-of <V> ...) when the tag run failed; FTR-041 moved TagPanel unchanged into ReleaseActions.tsx and kept it in the body. FTR-041 only moved ReleaseButton, TagPanel and RecordResult unchanged into releases/ReleaseActions.tsx and made the page tabbed (additive ?scope, /releases/summary and /releases/{v}/items routes; the unscoped list is as before), and its main.rs edit is one test reading the moved file; flagged flags (--passed, --commit, --patch-of, --reason) are unchanged CLI flags.
+  covers:
+    text_changed_at: 2026-11-16T22:14:31+05:30
+    text_hash: a2d101f6d009055a
+    commits:
+    - 1b6c3002136275eaf26081175e6ef0f8b53ef64d
+    - 251e4dfb6b07103edf853f746da029cc8a1656b7
+    - c1a9640c303929b9d72a55c70a180570a2fcb32e
+    - c9d0cd984d02dfd5838342d09fd656758d991966
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - b762d726490649d160858d795ddb4debdccfb174
+    edits: []
+sources:
+- label: A release reads as shipped before its tag's workflow has passed
+  url: item:DEF-049
+- label: FTR-041 change
+  url: commit:b762d726490649d160858d795ddb4debdccfb174
+by: Claude
+origin: conversation
+at: 2026-11-25T09:46:34.922730237Z
+rev: b762d726490649d160858d795ddb4debdccfb174

@@ -1,0 +1,31 @@
+id: 20261125T095445Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: doc:design/overview.md
+fields:
+  outcome: confirmed
+  why: Overview says the monitor is read-only unless started with --allow-writes; MNT-002 89fc67c only renamed docs/src to docs/guide in include_str!, help text, fixtures and tests, with no change to serve's write flags, and the doc's own repository-layout line already records the docs/guide move.
+  covers:
+    text_changed_at: 2026-11-25T14:40:10+05:30
+    text_hash: 7847de5b8d2090f1
+    commits:
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    - 15e5561579db1049939cc964df82f54cd2445b74
+    edits:
+    - d01d62d57b5414472f6057616900b1f76dad8797
+    - 2f6abf323a102693e55000795eab76ec88174afa
+    - 9c1b7449b967ee3dbbd5607492efa202c1f30678
+    - 5d262f80bc3f6e167f0c2cf3d51bb2e27eb4f703
+    - 48bc48ea07abce74cff38f560ab2ec2390700414
+    - 4028a1dc09ab8a4df6243706e4cb5304516f54db
+    - 01deebb79d76b36efc4f9f4c9ae3101fbeab15b5
+sources:
+- label: Architecture overview
+  url: doc:design/overview.md
+- label: MNT-002 change
+  url: commit:15e5561579db1049939cc964df82f54cd2445b74
+by: Claude
+origin: conversation
+at: 2026-11-25T09:54:45.092835483Z
+rev: 15e5561579db1049939cc964df82f54cd2445b74

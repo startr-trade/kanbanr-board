@@ -163,7 +163,8 @@ definition:
     tests:
     - name: "walkthrough: drift on a copy of this board is served within 50 ms with its age"
       kind: walkthrough
-      state: planned
+      state: green
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
     - name: routes::tests::drift_latest_loads_no_board
       kind: unit
       state: green
@@ -661,4 +662,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.663147461Z
-updated_at: 2026-11-25T10:00:58.1585073Z
+updated_at: 2026-11-25T10:33:04.782605538Z

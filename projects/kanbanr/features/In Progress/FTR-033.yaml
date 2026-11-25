@@ -91,7 +91,8 @@ definition:
     tests:
     - name: "manual: a walkthrough's setup asks the open setup areas once and its plan shows where each answer is recorded"
       kind: manual
-      state: planned
+      state: green
+      checked_rev: 981eec4faea492d7f5061ce9b813b71f09ea4417
     - name: profile::tests::ask_lists_the_setup_areas_the_folder_does_not_answer_recommended_first_in_dialogs_of_four
       kind: unit
       state: green
@@ -503,4 +504,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-11T12:41:49.064067778Z
-updated_at: 2026-11-25T12:04:42.646609067Z
+updated_at: 2026-11-25T18:18:53.796426087Z

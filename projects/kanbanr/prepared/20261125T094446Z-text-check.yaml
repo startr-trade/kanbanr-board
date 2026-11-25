@@ -1,0 +1,33 @@
+id: 20261125T094446Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: doc:design/overview.md
+fields:
+  outcome: confirmed
+  why: Overview line 55 describes katalogr/ (query, client, docviews, snapshot, fake), the katalogr-query block, GET docs/views and /katalogr routes, serve --katalogr-url, kanbanr katalogr status and Release.snapshot under docs/releases/<V>/views; each matches 3945bc3/001a1ac/f087a24 (routes.rs:467-468, snapshot.rs:331, main.rs KatalogrCmd).
+  covers:
+    text_changed_at: 2026-11-25T14:40:10+05:30
+    text_hash: 7847de5b8d2090f1
+    commits:
+    - f087a243436d3224246ddd5d5700889b35b33cd8
+    - cc8ac841df5a919f5d52b006b528f1e49f264975
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    - a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+    edits:
+    - 2f6abf323a102693e55000795eab76ec88174afa
+    - 9c1b7449b967ee3dbbd5607492efa202c1f30678
+    - 5d262f80bc3f6e167f0c2cf3d51bb2e27eb4f703
+    - 48bc48ea07abce74cff38f560ab2ec2390700414
+    - 4028a1dc09ab8a4df6243706e4cb5304516f54db
+    - 01deebb79d76b36efc4f9f4c9ae3101fbeab15b5
+sources:
+- label: Architecture overview
+  url: doc:design/overview.md
+- label: FTR-016 change
+  url: commit:a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+by: Claude
+origin: conversation
+at: 2026-11-25T09:44:46.593764108Z
+rev: a1398ec28c8879fc1b62eff876a02d6c4fa522b4

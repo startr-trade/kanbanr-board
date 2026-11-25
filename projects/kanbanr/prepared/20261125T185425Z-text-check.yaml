@@ -1,0 +1,30 @@
+id: 20261125T185425Z-text-check
+kind: text-check
+subject:
+  item: DEF-082
+  target: item:FTR-057
+fields:
+  outcome: confirmed
+  why: FTR-057 names styles.css as a file its ManualGroup task edits and the review/GroupView; 919b726 only replaced raw font sizes with --fs-N steps in styles.css, which does not alter the plan's statement of what it will add there.
+  covers:
+    text_changed_at: 2026-11-24T12:04:18+05:30
+    text_hash: a2aff4c8fd4a9cc3
+    commits:
+    - 97bb0cfa048ff37329821a0e6d640f66b3e4eece
+    - 919b726536d9bd693f5ab8e623bc8c8d08214321
+    - b2c75d5f4e2138853f985066dc64b50f11431d64
+    - 8b7861c4811daa1b33ad0bc370caae2020a0c6da
+    - 216a5abf76ad40b13ccf009c9917875eefd84807
+    - d0c1e47147c6e077523ba3f229d85c32b01f2677
+    - af63dd1d9be74dcc9864e389372057099779530b
+    edits:
+    - 59c2c928435a6cb1ded373999754a33dcac8e81f
+sources:
+- label: The Review page groups manual checks by item and puts the release being shipped first
+  url: item:FTR-057
+- label: DEF-082 change
+  url: commit:af63dd1d9be74dcc9864e389372057099779530b
+by: Claude
+origin: conversation
+at: 2026-11-25T18:54:25.775315648Z
+rev: af63dd1d9be74dcc9864e389372057099779530b

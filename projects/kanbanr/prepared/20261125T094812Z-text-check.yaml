@@ -1,0 +1,27 @@
+id: 20261125T094812Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:FTR-057
+fields:
+  outcome: confirmed
+  why: FTR-057 says a 'Not due yet' and other sections follow the Manual group and that it edits releases.rs (tests_due) and shared CSS/CI files; FTR-041's releases.rs additions are separate functions, and FTR-057's Holding v<V> ordering reads releases from the same list, so nothing it says changed.
+  covers:
+    text_changed_at: 2026-11-24T12:04:18+05:30
+    text_hash: a2aff4c8fd4a9cc3
+    commits:
+    - c1a9640c303929b9d72a55c70a180570a2fcb32e
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+    edits:
+    - 59c2c928435a6cb1ded373999754a33dcac8e81f
+sources:
+- label: The Review page groups manual checks by item and puts the release being shipped first
+  url: item:FTR-057
+- label: FTR-041 change
+  url: commit:fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+by: Claude
+origin: conversation
+at: 2026-11-25T09:48:12.696913268Z
+rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5

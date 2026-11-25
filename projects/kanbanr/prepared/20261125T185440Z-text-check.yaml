@@ -1,0 +1,31 @@
+id: 20261125T185440Z-text-check
+kind: text-check
+subject:
+  item: DEF-082
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: "FTR-046's palette table (error #b3262f/#ff7b72, warn #875f00/#d29922, ok #177233/#3fb950, info = --accent, tone-bg = 12% over --surface, --text-subtle/--on-accent/--accent-strong 'DEF-082's values') matches web/src/ui/tokens.css after DEF-082 exactly, the --fs-1..5 steps are 0.8125..1.375rem, the old names (--panel, --muted, --todo, --accent-2) remain aliases, and the in-page tab rule (.ui-tab underline, no accent fill) is unchanged; DEF-082 changed only the shell's .tab.active to --accent-strong/--on-accent-strong and values it had said DEF-082 would set."
+  covers:
+    text_changed_at: 2026-11-25T16:56:12+05:30
+    text_hash: cc8791850307ede2
+    commits:
+    - 97bb0cfa048ff37329821a0e6d640f66b3e4eece
+    - 919b726536d9bd693f5ab8e623bc8c8d08214321
+    - b2c75d5f4e2138853f985066dc64b50f11431d64
+    - 8b7861c4811daa1b33ad0bc370caae2020a0c6da
+    - 216a5abf76ad40b13ccf009c9917875eefd84807
+    - d0c1e47147c6e077523ba3f229d85c32b01f2677
+    - af63dd1d9be74dcc9864e389372057099779530b
+    edits:
+    - 25eda99138853088d85c978bfe6ffb92987f8431
+    - f687232f0f74a1dc6465bbb5fc35be822bcef1a2
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: DEF-082 change
+  url: commit:af63dd1d9be74dcc9864e389372057099779530b
+by: Claude
+origin: conversation
+at: 2026-11-25T18:54:40.892475954Z
+rev: af63dd1d9be74dcc9864e389372057099779530b

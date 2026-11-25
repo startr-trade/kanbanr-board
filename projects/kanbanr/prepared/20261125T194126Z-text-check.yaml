@@ -1,0 +1,24 @@
+id: 20261125T194126Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: adr:ADR-0002
+fields:
+  outcome: corrected
+  correction: FTR-005
+  covers:
+    text_changed_at: 2026-11-26T01:10:58+05:30
+    text_hash: 792b39450378bb0e
+    commits:
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    edits:
+    - c22cf6c673c0f3983f850c04864b4c005a72de56
+sources:
+- label: The traceability view is derived, never stored
+  url: doc:decisions/0002-the-traceability-view-is-derived-never-s.md
+- label: FTR-005 change
+  url: commit:0ebad249ea965f968a2966f85eacf2ba6c5c5131
+by: Claude
+origin: conversation
+at: 2026-11-25T19:41:26.890283815Z
+rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131

@@ -44,7 +44,8 @@ definition:
     tests:
     - name: tests::the_review_queue_lists_work_finished_without_agreement
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-2
     kind: functional
     text: WHEN the user clicks Ratify on a writable monitor, THE SYSTEM SHALL record the ratification as the board's commit identity and drop the item from the queue.
@@ -69,4 +70,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T09:05:12.483092266Z
-updated_at: 2026-11-25T12:41:19.353708052Z
+updated_at: 2026-11-25T12:42:49.783729932Z

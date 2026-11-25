@@ -1,0 +1,29 @@
+id: 20261125T094735Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: item:FTR-037
+fields:
+  outcome: confirmed
+  why: FTR-037 has a run-only PreToolUse AskUserQuestion hook 'kanbanr walkthrough answer' in the run project's settings; FTR-035 registers a separate PostToolUse hook and its hooks status names the walkthrough's own PreToolUse hook without warning (hooks.rs WALKTHROUGH_ANSWER), so FTR-037's design and the --yes/question/session_id names it quotes are untouched.
+  covers:
+    text_changed_at: 2026-11-24T12:03:07+05:30
+    text_hash: a1c7fcd4cc6530ba
+    commits:
+    - 6d1e3bc9e75b37773af12dc4fc5675e92a8a5aa8
+    - 26d9f33f3f5e5a9362599073a7921ed7280001ac
+    - 34c47ce1f07454f1f03fa2268735353959e05517
+    - 73628de691ce83c086ab94b3deb401e77049ccf9
+    - 601381902e53a1011556e9746b8c22d4b5069baa
+    edits:
+    - 60483c65081590f64b0960c754bf4a3063e00466
+    - ee54443f038b7e9f500149ce77faede90f810927
+sources:
+- label: "Walkthroughs that run themselves: the guide's runs driven headlessly, decisions taken on the scratch board by a scripted person, every question and board claim captured"
+  url: item:FTR-037
+- label: FTR-035 change
+  url: commit:601381902e53a1011556e9746b8c22d4b5069baa
+by: Claude
+origin: conversation
+at: 2026-11-25T09:47:35.86698273Z
+rev: 601381902e53a1011556e9746b8c22d4b5069baa

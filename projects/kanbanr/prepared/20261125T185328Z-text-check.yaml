@@ -1,0 +1,23 @@
+id: 20261125T185328Z-text-check
+kind: text-check
+subject:
+  item: DEF-082
+  target: doc:design/components/monitor.md
+fields:
+  outcome: confirmed
+  why: "monitor.md lists the colour tokens --bg --surface --surface-2 --border --border-strong --text --text-muted --text-subtle --accent --accent-strong --on-accent --on-accent-strong and says type is --fs-1..5 at 13/14/16/18/22 px; web/src/ui/tokens.css has exactly these names (--border-strong #62666e dark/#8c8f94 light, --on-accent-strong added by b2c75d5, --fs-1 0.8125rem), and the doc states no hex values the DEF-082 changes altered."
+  covers:
+    text_changed_at: 2026-11-25T16:52:08+05:30
+    text_hash: 1ae3b7fb8257ebdb
+    commits:
+    - af63dd1d9be74dcc9864e389372057099779530b
+    edits: []
+sources:
+- label: The monitor
+  url: doc:design/components/monitor.md
+- label: DEF-082 change
+  url: commit:af63dd1d9be74dcc9864e389372057099779530b
+by: Claude
+origin: conversation
+at: 2026-11-25T18:53:28.118523976Z
+rev: af63dd1d9be74dcc9864e389372057099779530b

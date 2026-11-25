@@ -1,0 +1,27 @@
+id: 20261125T195153Z-text-check
+kind: text-check
+subject:
+  item: DEF-082
+  target: item:MNT-002
+fields:
+  outcome: confirmed
+  why: The 26 Nov edit to MNT-002 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in MNT-002 is unchanged and still matches the code.
+  covers:
+    text_changed_at: 2026-11-26T01:10:27+05:30
+    text_hash: 6a09d3cb9ae6cede
+    commits:
+    - 97bb0cfa048ff37329821a0e6d640f66b3e4eece
+    - 919b726536d9bd693f5ab8e623bc8c8d08214321
+    - 8b7861c4811daa1b33ad0bc370caae2020a0c6da
+    - 216a5abf76ad40b13ccf009c9917875eefd84807
+    edits:
+    - 7579eaf5a27b2fbde70b1cb8b356912cea82b3ae
+sources:
+- label: Lay out docs/guide and docs/system
+  url: item:MNT-002
+- label: DEF-082 change
+  url: commit:216a5abf76ad40b13ccf009c9917875eefd84807
+by: Claude
+origin: conversation
+at: 2026-11-25T19:51:53.490438043Z
+rev: 216a5abf76ad40b13ccf009c9917875eefd84807

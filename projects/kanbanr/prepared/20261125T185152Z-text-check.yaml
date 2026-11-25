@@ -1,0 +1,27 @@
+id: 20261125T185152Z-text-check
+kind: text-check
+subject:
+  item: DEF-081
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: FTR-046 lists bits.tsx's shared components as Loading, ErrorBox, LiveDot, ThemeToggle, TaskBadge, FeatureBadges and FeatureCard; f811b58 changed FeatureCard to take a CardItem but all seven are still exported from bits.tsx, so the inventory is accurate.
+  covers:
+    text_changed_at: 2026-11-25T16:56:12+05:30
+    text_hash: cc8791850307ede2
+    commits:
+    - 21fdc54a596eae211d7b45f5e5965580ac7b4eb9
+    - d5728e17849301803bcf7538fe7346fedae8e381
+    - f811b5805e71737d524e76adec8645b69cb6aa2a
+    edits:
+    - 25eda99138853088d85c978bfe6ffb92987f8431
+    - f687232f0f74a1dc6465bbb5fc35be822bcef1a2
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: DEF-081 change
+  url: commit:f811b5805e71737d524e76adec8645b69cb6aa2a
+by: Claude
+origin: conversation
+at: 2026-11-25T18:51:52.153263555Z
+rev: f811b5805e71737d524e76adec8645b69cb6aa2a

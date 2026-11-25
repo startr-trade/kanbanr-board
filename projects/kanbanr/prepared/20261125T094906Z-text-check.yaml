@@ -1,0 +1,30 @@
+id: 20261125T094906Z-text-check
+kind: text-check
+subject:
+  item: FTR-043
+  target: item:FTR-038
+fields:
+  outcome: confirmed
+  why: FTR-038 lists the shared files it edits (ci.yml, background.rs, urls.ts, styles.css, types.ts, check-whole-board.mjs) and says Schedule and Gantt are removed by FTR-043; FTR-043 only added Plan entries to those files and removed the Schedule/Gantt exemptions, so nothing FTR-038 states changed.
+  covers:
+    text_changed_at: 2026-11-25T14:37:38+05:30
+    text_hash: 37666fb12fd03934
+    commits:
+    - 47309a33d26e34c13fbbf38f8ac7e3646219aac5
+    - 8d6e6e16eff68f9f48e590e4b98be233ff0531d2
+    - f87b9ed3e8bf86b759d7cb72663faebc6202d8c5
+    - d818e7f9f451e021159a5860459739833fa971ff
+    - bb102e760ee1c64fac8a2b0712e7c296839380f4
+    - b378c047b8d9a94bedde40140e6a872130c91918
+    edits:
+    - 6c1b159dff898aff408d62c1b96e847389969b31
+    - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+sources:
+- label: The Review page groups waiting decisions by the decision, and the person selects within one group
+  url: item:FTR-038
+- label: FTR-043 change
+  url: commit:b378c047b8d9a94bedde40140e6a872130c91918
+by: Claude
+origin: conversation
+at: 2026-11-25T09:49:06.004091223Z
+rev: b378c047b8d9a94bedde40140e6a872130c91918

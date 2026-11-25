@@ -45,6 +45,9 @@ todo_lists:
     text: "T7: The walkthrough step and docs."
     state: Completed
     changed_at: 2026-11-21T10:30:28.441134536Z
+  - key: T8
+    text: "T Contrast offenders the R-7 browser pass found (the person's decision 25 Nov 2026: fix in v0.8.0). Report: /tmp/claude-1001/-home-dev-Documents-Phiaura-Code-kanbanr/56c919b8-0510-4a2b-b516-687c77e2b387/scratchpad/v08/def082/report.md, raw results.json, the audit script audit.mjs beside it. Fix in web/src (styles.css, ui/*.css, tokens.css, the components named): (1) breadcrumb separators span.sep (DocPage.tsx, RepoDocPage.tsx and the shared nav.crumbs component): aria-hidden=\"true\" and a colour at least 3:1 on both themes; (2) the Review page's text buttons Change and Revoke (p > button, about 2:1): at least 4.5:1 in both themes; (3) the Board lane pager arrow (2.4:1 light, 3.3:1 dark): at least 3:1 as a control, 4.5:1 if it is text; (4) the light 'high' priority badge (2.23:1): at least 4.5:1; (5) the light .btn accent buttons at 4.39:1 (Confirm N, Move to <release>, Go): at least 4.5:1, through the token, not per button. A disabled control is exempt: if Confirm 0 or Move to is disabled, say so and leave it. Extend web/scripts/check-a11y-contrast.mjs so it covers each fixed colour pair (red first), keep check:a11y-contrast, check:a11y-structure, check:ui-tokens, check:ui, tsc and npm run build green, then rerun audit.mjs against a monitor serving your worktree's build (kanbanr serve from your worktree's built binary is not needed: build web/dist and run node /tmp/claude-1001/-home-dev-Documents-Phiaura-Code-kanbanr/56c919b8-0510-4a2b-b516-687c77e2b387/scratchpad/v08/def082/audit.mjs with its BASE pointed at a static server of web/dist if the script supports it; otherwise report that the coordinator reruns it after install). [sonnet] 1.5 agent-hours."
+    state: NotStarted
   created_at: 2026-11-16T18:29:42.779984111Z
 definition:
   statement: A monitor that meets WCAG 2.1 AA for contrast, text size, keyboard focus, headings and text alternatives, for the person and every reader of a shared or hosted board, so that the pages can be read, navigated by keyboard and screen reader, and recommended without an accessibility caveat
@@ -618,4 +621,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.396205337Z
-updated_at: 2026-11-25T10:45:50.771958409Z
+updated_at: 2026-11-25T18:12:24.162934294Z

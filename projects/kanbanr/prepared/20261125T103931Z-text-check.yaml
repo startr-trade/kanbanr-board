@@ -1,0 +1,30 @@
+id: 20261125T103931Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: adr:ADR-0029
+fields:
+  outcome: confirmed
+  why: The 25 Nov MNT-009 T5 commit changed only this ADR's front-matter Zachman column spelling to the canonical capitalised form (and nothing in its prose); this item's claims in the ADR are untouched and still hold.
+  covers:
+    text_changed_at: 2026-11-25T16:04:20+05:30
+    text_hash: 098069175e466a82
+    commits:
+    - d54985574d2a98ba6b1d3ffce80163173269bd99
+    - 6d1e3bc9e75b37773af12dc4fc5675e92a8a5aa8
+    - 26d9f33f3f5e5a9362599073a7921ed7280001ac
+    - 83f918db98ee99439f0bc5f627d6e4902c91b49e
+    - 34c47ce1f07454f1f03fa2268735353959e05517
+    - 73628de691ce83c086ab94b3deb401e77049ccf9
+    - 601381902e53a1011556e9746b8c22d4b5069baa
+    edits:
+    - 15a88bdf0570d24278b354bc2e7a0fb9cb8d0485
+sources:
+- label: A decision taken in the conversation is the person's answer, carried by a one-time pass the hook makes
+  url: doc:decisions/0029-a-decision-taken-in-the-conversatio.md
+- label: FTR-035 change
+  url: commit:601381902e53a1011556e9746b8c22d4b5069baa
+by: Claude
+origin: conversation
+at: 2026-11-25T10:39:31.696802433Z
+rev: 601381902e53a1011556e9746b8c22d4b5069baa

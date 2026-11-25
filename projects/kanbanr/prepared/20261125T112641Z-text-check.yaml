@@ -1,0 +1,24 @@
+id: 20261125T112641Z-text-check
+kind: text-check
+subject:
+  item: FTR-046
+  target: doc:design/components/monitor.md
+fields:
+  outcome: confirmed
+  why: design/components/monitor.md's Layout line now says markdown fills the content width with --page-max none, --page-pad 24px and --row-h 36px, which is what T10 (128c5a72) left in tokens.css and styles.css.
+  covers:
+    text_changed_at: 2026-11-25T16:52:08+05:30
+    text_hash: 1ae3b7fb8257ebdb
+    commits:
+    - 128c5a72331d79bb8048107aeb948a7b13aad31d
+    edits:
+    - 1265e06f33ca1e4de4d0b8d1a95960c20f51ebd3
+sources:
+- label: The monitor
+  url: doc:design/components/monitor.md
+- label: FTR-046 change
+  url: commit:128c5a72331d79bb8048107aeb948a7b13aad31d
+by: Claude
+origin: conversation
+at: 2026-11-25T11:26:41.56650429Z
+rev: 128c5a72331d79bb8048107aeb948a7b13aad31d

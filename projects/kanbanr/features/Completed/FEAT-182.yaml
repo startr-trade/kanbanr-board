@@ -83,7 +83,8 @@ definition:
     tests:
     - name: tests::review_offers_only_next_stage_signoffs
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-4
     kind: functional
     text: WHEN the review queue is built, THE SYSTEM SHALL offer a stage's sign-offs only once that stage's other requirements are met.
@@ -121,4 +122,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-16T15:12:32.560560984Z
-updated_at: 2026-11-25T12:43:47.701806933Z
+updated_at: 2026-11-25T12:43:48.760161712Z

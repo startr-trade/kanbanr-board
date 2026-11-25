@@ -202,8 +202,8 @@ definition:
       checked_rev: b762d72
   approval:
     by: Claude
-    at: 2026-11-17T13:01:30.012094595Z
-    rev: 4e07a6b46dd86572
+    at: 2026-11-25T09:14:01.70070653Z
+    rev: 0d8a909358dbf64b
     parts:
       goals/G-1: ca544db09b8002e6
       goals/G-5: ca61e5b09b8b8f8a
@@ -211,12 +211,14 @@ definition:
       "requirements/R-1/tests/releases::tests::releases_fall_into_current_planned_and_past": 6f2c700de8d088f9
       "requirements/R-1/tests/view_daemon::the_releases_summary_counts_each_tab": bb5cf18c8de44b6f
       "requirements/R-1/tests/web::check_releases_tabs_carry_counts_and_open_current_first": 05cb1308a257f48c
-      requirements/R-10: c08d587a9f9b906e
+      requirements/R-10: 27e989399929c1a8
       "requirements/R-10/tests/web::check_releases_filter_reads_no_closed_table": d5126698237f741b
+      "requirements/R-10/tests/web::check_releases_filter_wears_the_kit_search_style": a0c15fb69da0663c
       requirements/R-2: f0687d0a2e4f383a
       "requirements/R-2/tests/view_daemon::a_releases_tab_lists_only_its_releases_newest_first": 3709dbd6e550e44a
       "requirements/R-2/tests/web::check_releases_first_release_is_open_unless_the_url_names_others": 23b96479ae16823f
       requirements/R-3: 0e33431619c8d4e6
+      "requirements/R-3/tests/web::check_release_blocking_reason_is_shown_once": a387baba2ef5715f
       "requirements/R-3/tests/web::check_release_header_carries_chips_stepper_and_next_step": baffbc32284fd944
       requirements/R-4: d31c3570022ede33
       "requirements/R-4/tests/releases::tests::a_release_item_table_lists_its_items_with_tests_and_signoffs": c18a874ae9285b13
@@ -229,9 +231,9 @@ definition:
       "requirements/R-6/tests/web::check_releases_page_reads_only_what_is_open": b0ac3905551562f2
       requirements/R-7: dbc3fdb23aab3481
       "requirements/R-7/tests/view_daemon::the_releases_summary_and_a_tab_slice_meet_their_budgets": 2dc594b6f5fb5425
-      requirements/R-8: 4df46de6261e2e8c
+      requirements/R-8: 442d99ac9f77ca61
       "requirements/R-8/tests/web::check_release_header_is_two_lines_with_a_dot_stepper": cb9d6b268fe427e4
-      requirements/R-9: 7fdea4966c4845c6
+      requirements/R-9: ec413ac7f008c389
       "requirements/R-9/tests/web::check_releases_read_plans_only_for_current_and_open_releases": 22b2ed155b6f9abb
       statement: 68158c68c7a5288f
       zachman/how: 7b2f27580c45e32d
@@ -254,6 +256,13 @@ definition:
     by: Claude
     verdict: approved
     rev: 4e07a6b46dd86572
+    status: In Progress
+    origin: delegated
+    delegation: DLG-001
+  - at: 2026-11-25T09:14:01.70070653Z
+    by: Claude
+    verdict: approved
+    rev: 0d8a909358dbf64b
     status: In Progress
     origin: delegated
     delegation: DLG-001
@@ -738,4 +747,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:07:38.862067635Z
-updated_at: 2026-11-25T09:10:57.579228745Z
+updated_at: 2026-11-25T09:14:01.70070653Z

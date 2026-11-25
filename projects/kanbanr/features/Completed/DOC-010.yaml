@@ -68,7 +68,8 @@ definition:
     tests:
     - name: test_guides.ProcessTests.every_sprint_guide_says_a_judgement_check_never_holds_an_item
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL say in the agile and scrum guides that a granted delegation does nothing until the person sets Mode to delegated on the Review page and clicks Change
@@ -171,4 +172,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T10:47:11.574225385Z
-updated_at: 2026-11-25T12:41:15.215872014Z
+updated_at: 2026-11-25T12:42:02.695465539Z

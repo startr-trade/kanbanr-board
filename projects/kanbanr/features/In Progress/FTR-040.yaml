@@ -182,7 +182,8 @@ definition:
       checked_rev: aa7ef9f
     - name: "manual: the person judges whether, on a two-board site's home page, they can tell without help which board each project comes from and how recent each board is"
       kind: manual
-      state: planned
+      state: green
+      checked_rev: 981eec4faea492d7f5061ce9b813b71f09ea4417
   - id: R-10
     kind: functional
     text: WHERE one board is given, by `--board` or as the data folder, THE SYSTEM SHALL serve it as `kanbanr serve` serves a data folder today, with writes only as `--data-dir` allows them
@@ -389,4 +390,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:53:06.779654382Z
-updated_at: 2026-11-25T12:04:42.651893698Z
+updated_at: 2026-11-25T18:17:26.993599737Z

@@ -1,0 +1,28 @@
+id: 20261125T094646Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:DEF-077
+fields:
+  outcome: confirmed
+  why: DEF-077's cited files (releases.rs, ReleasesPage.tsx, check-release-action.mjs) record its own change; FTR-041 added scope/summary/slice reads to releases.rs without touching work_out's patch planning, and the page edits are unchanged moves. FTR-041 only moved ReleaseButton, TagPanel and RecordResult unchanged into releases/ReleaseActions.tsx and made the page tabbed (additive ?scope, /releases/summary and /releases/{v}/items routes; the unscoped list is as before), and its main.rs edit is one test reading the moved file; flagged flags (--passed, --commit, --patch-of, --reason) are unchanged CLI flags.
+  covers:
+    text_changed_at: 2026-11-17T03:31:25+05:30
+    text_hash: 43ef21a3f991496e
+    commits:
+    - 1b6c3002136275eaf26081175e6ef0f8b53ef64d
+    - 251e4dfb6b07103edf853f746da029cc8a1656b7
+    - c1a9640c303929b9d72a55c70a180570a2fcb32e
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - b762d726490649d160858d795ddb4debdccfb174
+    edits: []
+sources:
+- label: A patch release plans ready for Promote to main while its fix is not yet merged into the release branch
+  url: item:DEF-077
+- label: FTR-041 change
+  url: commit:b762d726490649d160858d795ddb4debdccfb174
+by: Claude
+origin: conversation
+at: 2026-11-25T09:46:46.275205812Z
+rev: b762d726490649d160858d795ddb4debdccfb174

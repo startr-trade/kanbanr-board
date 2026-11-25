@@ -174,8 +174,8 @@ definition:
       checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
   approval:
     by: Claude
-    at: 2026-11-17T13:02:00.410347102Z
-    rev: 4b6961ffdb181d25
+    at: 2026-11-25T09:51:18.476858291Z
+    rev: 6f2217b99c759228
     parts:
       goals/G-0: ca57efb09b834c03
       goals/G-4: ca6587b09b8ed8a7
@@ -206,6 +206,7 @@ definition:
       requirements/R-8: 3bd5e12bc0042d2f
       "requirements/R-8/tests/web::check_drift_age_label": 8ef0ecfeac61913e
       requirements/R-9: 860e9e926a7b5ed1
+      "requirements/R-9/tests/routes::tests::drift_latest_loads_no_board": 65d43a45bd063d2e
       "requirements/R-9/tests/walkthrough: drift on a copy of this board is served within 50 ms with its age": a02248b692ea5a0e
       statement: 0906805b07366c68
       zachman/how: ff9a60c60239a0fb
@@ -231,6 +232,14 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - at: 2026-11-25T09:51:18.476858291Z
+    by: Claude
+    verdict: approved
+    rev: 6f2217b99c759228
+    status: In Progress
+    origin: delegated
+    delegation: DLG-001
+    scope: tests
   signoffs:
   - id: design-review
     by: Claude
@@ -593,4 +602,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.663147461Z
-updated_at: 2026-11-25T09:51:14.984132922Z
+updated_at: 2026-11-25T09:51:18.476858291Z

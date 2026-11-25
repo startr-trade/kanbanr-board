@@ -1,0 +1,27 @@
+id: 20261125T093818Z-text-check
+kind: text-check
+subject:
+  item: DEF-076
+  target: item:FTR-038
+fields:
+  outcome: confirmed
+  why: FTR-038's spec names manual.rs, dispatch.rs, write.rs, ReviewPage.tsx and types.ts as files it changes and orders DEF-076 before itself in X4; DEF-076 only added opens_at/not-due refusal and a Not due yet section, which FTR-038 and FTR-057 already account for; no claim is contradicted.
+  covers:
+    text_changed_at: 2026-11-25T14:37:38+05:30
+    text_hash: 37666fb12fd03934
+    commits:
+    - a959afa993f2b013ba7319aa2b8c29d3b4793d08
+    - d0af9a7b7034ef8cab5d680ba57f0ff69aa0c434
+    - 11ab9344ec08e193d083792181526ec87083b32d
+    edits:
+    - 6c1b159dff898aff408d62c1b96e847389969b31
+    - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+sources:
+- label: The Review page groups waiting decisions by the decision, and the person selects within one group
+  url: item:FTR-038
+- label: DEF-076 change
+  url: commit:11ab9344ec08e193d083792181526ec87083b32d
+by: Claude
+origin: conversation
+at: 2026-11-25T09:38:18.930885085Z
+rev: 11ab9344ec08e193d083792181526ec87083b32d

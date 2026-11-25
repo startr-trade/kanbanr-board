@@ -52,7 +52,7 @@ definition:
     - name: skill::tests::install_writes_the_embedded_skill_and_status_matches
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
   - id: R-2
     kind: functional
     text: IF the skills folder already holds a kanbanr skill that kanbanr did not write, THEN THE SYSTEM SHALL leave it in place and say so.
@@ -60,7 +60,7 @@ definition:
     - name: skill::tests::a_linked_skill_is_left_alone
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
   - id: R-3
     kind: functional
     text: WHEN the installer runs where the claude command is available, THE SYSTEM SHALL install the matching skill unless told not to.
@@ -75,7 +75,7 @@ definition:
     - name: self_update::tests::the_skill_follows_the_program
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
   - id: R-5
     kind: functional
     text: IF a session starts in a tracked project and the kanbanr program is not installed, THEN THE SYSTEM SHALL say how to install it.
@@ -101,4 +101,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-01T07:52:12.269454347Z
-updated_at: 2026-11-22T07:30:04.859011082Z
+updated_at: 2026-11-25T11:08:20.050383167Z

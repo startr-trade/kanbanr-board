@@ -45,7 +45,7 @@ definition:
     - name: tests::the_guard_reads_only_a_real_message_flag
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
   - id: R-2
     kind: functional
     text: IF a commit supplies its message by file or editor rather than inline, THEN THE SYSTEM SHALL extract nothing and allow the command, leaving the check to the commit-msg hook.
@@ -53,7 +53,7 @@ definition:
     - name: tests::the_guard_reads_only_a_real_message_flag
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
   - id: R-3
     kind: functional
     text: WHERE a message is given inline in the attached forms -m"…" or --message=…, THE SYSTEM SHALL read it, so that the check is not skipped by a spelling of the same flag.
@@ -61,7 +61,7 @@ definition:
     - name: tests::the_guard_reads_only_a_real_message_flag
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
   approval:
     by: Venkatraman B
     at: 2026-09-28T17:57:54.600767541Z
@@ -97,4 +97,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-28T16:09:18.208110922Z
-updated_at: 2026-11-22T07:30:04.858042026Z
+updated_at: 2026-11-25T11:08:20.04992514Z

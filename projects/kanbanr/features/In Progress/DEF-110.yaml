@@ -57,7 +57,7 @@ definition:
     - name: passes::tests::a_payload_that_approves_one_and_declines_one_gives_both
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
     - name: decisions_heard_reports_a_declined_question_beside_an_approved_one
       kind: integration
       state: green
@@ -69,7 +69,7 @@ definition:
     - name: passes::tests::an_approving_answer_makes_a_matching_one_time_pass
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
     - name: decisions_heard_makes_a_pass_and_the_verdict_uses_it_once
       kind: integration
       state: green
@@ -166,4 +166,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T13:23:56.444782256Z
-updated_at: 2026-11-24T19:57:30.296203614Z
+updated_at: 2026-11-25T11:08:19.998180354Z

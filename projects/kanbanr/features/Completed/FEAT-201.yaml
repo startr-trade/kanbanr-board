@@ -45,7 +45,7 @@ definition:
     - name: boardreadme::tests::readme_walks_a_reader_to_the_board
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
   - id: R-2
     kind: functional
     text: WHEN the README is refreshed, THE SYSTEM SHALL change only the text between its markers and keep everything the board's owner wrote outside them.
@@ -53,7 +53,7 @@ definition:
     - name: boardreadme::tests::owner_text_is_kept
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
   - id: R-3
     kind: functional
     text: WHEN a board is created or its projects change, THE SYSTEM SHALL write the README in the same commit; and an existing board without one SHALL be told how to get it.
@@ -92,4 +92,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-20T11:25:59.786876255Z
-updated_at: 2026-11-22T07:30:04.86222192Z
+updated_at: 2026-11-25T11:08:20.051859875Z

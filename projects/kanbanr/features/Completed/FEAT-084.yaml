@@ -59,16 +59,16 @@ definition:
     tests:
     - name: view_daemon::the_monitor_is_served_from_the_binary_with_no_ui_dir
       kind: integration
-      state: red
-      checked_rev: 15a967c07e19
+      state: green
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
   - id: R-2
     kind: functional
     text: WHERE a UI directory is given explicitly, THE SYSTEM SHALL serve from it rather than from the embedded assets, so that developing against a live build is unchanged.
     tests:
     - name: view_daemon::the_monitor_is_served_from_the_binary_with_no_ui_dir
       kind: integration
-      state: red
-      checked_rev: 15a967c07e19
+      state: green
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
   - id: R-3
     kind: functional
     text: WHEN a build cannot include the web assets, THE SYSTEM SHALL say so at startup rather than serving an API that silently has no monitor.
@@ -115,4 +115,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-28T16:17:15.357031677Z
-updated_at: 2026-11-24T20:31:13.010525385Z
+updated_at: 2026-11-25T11:08:20.049948162Z

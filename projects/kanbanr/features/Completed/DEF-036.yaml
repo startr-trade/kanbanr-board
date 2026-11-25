@@ -62,7 +62,7 @@ definition:
     - name: releases::tests::notes_are_read_at_the_path_they_were_written_to_after_the_path_changes
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
     - name: release_notes_survive_a_notes_path_change
       kind: integration
       state: green
@@ -75,7 +75,7 @@ definition:
     - name: releases::tests::a_shipped_release_is_read_at_its_tag_then_main
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
   - id: R-3
     kind: functional
     text: WHEN a release recorded before notes paths were recorded is read, THE SYSTEM SHALL find its notes at any path the notes setting has named in the board's history
@@ -83,7 +83,7 @@ definition:
     - name: releases::tests::a_release_with_no_recorded_path_is_found_at_an_earlier_configured_path
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
   - id: R-4
     kind: functional
     text: WHEN no notes are found for a release, THE SYSTEM SHALL name every path and ref it looked at, and SHALL NOT say nothing has written them while a notes file for that version exists at one of them
@@ -91,7 +91,7 @@ definition:
     - name: releases::tests::missing_notes_name_every_path_tried
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
   approval:
     by: Venkatraman B
     at: 2026-11-10T03:06:08.804191753Z
@@ -121,4 +121,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-09T13:44:53.447586267Z
-updated_at: 2026-11-22T07:30:04.844468915Z
+updated_at: 2026-11-25T11:08:20.04364655Z

@@ -48,7 +48,7 @@ definition:
     - name: tests::status_change_moves_the_files
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
   - id: R-2
     kind: functional
     text: WHERE a board still keeps status folders at its root, THE SYSTEM SHALL read it unchanged and SHALL move those folders under features/ on the next write.
@@ -56,7 +56,7 @@ definition:
     - name: tests::a_board_with_status_folders_at_the_root_is_migrated_on_the_next_write
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
   - id: R-3
     kind: nfr
     text: THE SYSTEM SHALL never leave an item file in neither location while migrating.
@@ -71,7 +71,7 @@ definition:
     - name: tests::a_board_with_status_folders_at_the_root_is_migrated_on_the_next_write
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
   approval:
     by: reviewed in the monitor
     at: 2026-09-28T08:20:52.806211395Z
@@ -90,4 +90,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-28T06:47:33.271111269Z
-updated_at: 2026-11-22T07:30:04.857546732Z
+updated_at: 2026-11-25T11:08:20.049715804Z

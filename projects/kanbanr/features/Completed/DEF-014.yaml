@@ -42,11 +42,11 @@ definition:
     - name: library::tests::drift_ignores_a_cadence_the_process_leaves_to_the_project
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
     - name: library::tests::drift_ignores_a_cadence_chosen_on_the_default_process
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
   - id: R-2
     kind: functional
     text: WHEN a project's stages, moves or gates differ from the process it was applied from, THE SYSTEM SHALL report its workflow as edited whatever its cadence
@@ -54,11 +54,11 @@ definition:
     - name: library::tests::drift_still_reports_a_gate_edit_when_cadence_is_on
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
     - name: library::tests::drift_of_a_process_with_its_own_cadence_is_unchanged
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
   approval:
     by: Venkatraman B
     at: 2026-11-08T03:48:05.630159979Z
@@ -88,4 +88,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-04T11:50:58.694018313Z
-updated_at: 2026-11-22T07:30:04.838701019Z
+updated_at: 2026-11-25T11:08:20.040837573Z

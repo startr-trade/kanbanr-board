@@ -58,11 +58,11 @@ definition:
     - name: releaseprep::tests::a_body_with_its_own_heading_leaves_one_heading
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
     - name: releaseprep::tests::a_body_without_a_heading_is_filled_as_before
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
     violates: DEF-044/R-1
   - id: R-2
     kind: functional
@@ -71,15 +71,15 @@ definition:
     - name: releaseprep::tests::one_write_removes_later_copies_of_the_section
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
     - name: releases::tests::a_changelog_write_repairs_a_tripled_section_and_says_so
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
     - name: local_mode::release_notes_changelog_says_it_removed_duplicate_sections
       kind: integration
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
   approval:
     by: Claude
     at: 2026-11-16T18:32:40.566483155Z
@@ -275,4 +275,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T12:06:49.117716136Z
-updated_at: 2026-11-24T19:57:16.30474712Z
+updated_at: 2026-11-25T11:08:19.990531017Z

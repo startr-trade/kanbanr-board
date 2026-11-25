@@ -46,11 +46,11 @@ definition:
     - name: origin::tests::loopback_names_are_answered_on_any_port
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
     - name: origin::a_published_port_serves_the_page
       kind: integration
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
     violates: DEF-024/R-1
   - id: R-2
     kind: functional
@@ -59,7 +59,7 @@ definition:
     - name: origin::tests::a_foreign_name_is_still_refused_on_the_bound_port
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
   approval:
     by: Venkatraman B
     at: 2026-11-08T04:06:08.123097239Z
@@ -89,4 +89,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-08T03:59:07.757819974Z
-updated_at: 2026-11-22T07:30:04.843992857Z
+updated_at: 2026-11-25T11:08:20.043419051Z

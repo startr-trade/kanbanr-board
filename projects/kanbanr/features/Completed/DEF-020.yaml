@@ -58,7 +58,7 @@ definition:
     - name: readiness::tests::card_next_stage_counts_match_check
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
     - name: web::card_counts_match_check
       kind: unit
       state: green
@@ -71,7 +71,7 @@ definition:
     - name: readiness::tests::card_marks_the_immediate_next_stage
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
     - name: web::card_names_only_the_immediate_stage
       kind: unit
       state: green
@@ -83,7 +83,7 @@ definition:
     - name: readiness::tests::card_counts_what_is_the_users
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
     - name: web::card_says_who_it_waits_on
       kind: unit
       state: green
@@ -95,7 +95,7 @@ definition:
     - name: readiness::tests::next_stage_names_signoffs_and_open_tasks
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
   - id: R-5
     kind: functional
     text: WHEN the user opens the board for an item at Implementation with unmet requirements and a sign-off due at Migration, THE SYSTEM SHALL show the same count as `kanbanr check` for Migration and nothing for Operations
@@ -132,4 +132,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-05T16:29:53.88727197Z
-updated_at: 2026-11-22T07:30:04.839771879Z
+updated_at: 2026-11-25T11:08:20.041339278Z

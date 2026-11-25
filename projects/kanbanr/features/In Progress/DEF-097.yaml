@@ -46,7 +46,7 @@ definition:
     - name: claude::tests::gitignore_covers_asks_git_for_every_pattern_form
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
     violates: DEF-060/R-1
   - id: R-2
     kind: functional
@@ -55,7 +55,7 @@ definition:
     - name: claude::tests::a_rule_is_added_to_settings_local_without_touching_the_rest
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
   - id: R-3
     kind: functional
     text: WHERE the path is tracked by git, THE SYSTEM SHALL read it as not ignored and keep the warning, because a committed copy of a machine's own settings file deserves it (the person's choice, 16 Nov 2026)
@@ -63,7 +63,7 @@ definition:
     - name: claude::tests::gitignore_covers_asks_git_for_every_pattern_form
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
   approval:
     by: Venkatraman B
     at: 2026-11-16T19:21:11.764659118Z
@@ -210,4 +210,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T17:22:22.255882059Z
-updated_at: 2026-11-22T07:30:04.769401187Z
+updated_at: 2026-11-25T11:08:19.99283905Z

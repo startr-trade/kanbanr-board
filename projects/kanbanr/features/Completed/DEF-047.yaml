@@ -62,23 +62,23 @@ definition:
     - name: readiness::tests::docs_updated_reads_board_docs_linked_under_affects_docs
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
     - name: docsbuilt::tests::docs_to_change_drops_read_only_links
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
     - name: readiness::tests::a_linked_doc_not_on_the_board_is_an_error
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
     - name: doctor::tests::an_item_that_links_docs_is_not_told_it_names_none
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
     - name: readiness::tests::docs_updated_gate
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
   approval:
     by: Venkatraman B
     at: 2026-11-13T13:40:53.814843875Z
@@ -142,4 +142,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-13T09:06:33.558144581Z
-updated_at: 2026-11-22T07:30:04.846276455Z
+updated_at: 2026-11-25T11:08:20.044523041Z

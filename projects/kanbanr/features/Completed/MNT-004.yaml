@@ -154,11 +154,11 @@ definition:
     - name: integration::tests::host_port_is_read_from_docker_port_output
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
     - name: integration::tests::an_unreadable_docker_port_line_is_an_error
       kind: unit
       state: green
-      checked_rev: aa287e13c9bf01081d728fa409e5f5b5bd0f7233
+      checked_rev: 4d67ae41ee2a93a338fc3968dbec49b0ea6dde49
     - name: integration::image_boots_and_serves_the_view
       kind: manual
       state: green
@@ -202,4 +202,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-06T03:08:49.489386799Z
-updated_at: 2026-11-22T07:30:04.888759773Z
+updated_at: 2026-11-25T11:08:20.063330603Z

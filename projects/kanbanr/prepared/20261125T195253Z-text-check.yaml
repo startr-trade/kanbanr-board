@@ -1,0 +1,28 @@
+id: 20261125T195253Z-text-check
+kind: text-check
+subject:
+  item: FTR-040
+  target: item:DEF-080
+fields:
+  outcome: confirmed
+  why: The 26 Nov edit to DEF-080 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in DEF-080 is unchanged and still matches the code.
+  covers:
+    text_changed_at: 2026-11-26T01:10:24+05:30
+    text_hash: 62b3e5044782190a
+    commits:
+    - a29464062b9c8929675951611c8c592c8623ea7c
+    - f8fd209702b4109efebb26547883a389ea45b7d7
+    - e1888672c83c7c967affcfc990065a5108ceebb0
+    - aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+    edits:
+    - 952802daea05ae7b89edf3f012598f7d5f970000
+    - de2b8074cc4bfc7ec2ac69d18f4e876d660e0471
+sources:
+- label: git history reads return nothing when libgit2 cannot open a repository, so delegation checks read as not granted
+  url: item:DEF-080
+- label: FTR-040 change
+  url: commit:aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+by: Claude
+origin: conversation
+at: 2026-11-25T19:52:53.527032381Z
+rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3

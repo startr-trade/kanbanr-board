@@ -1,0 +1,26 @@
+id: 20261125T113212Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:FTR-046
+fields:
+  outcome: confirmed
+  why: The 25 Nov edits to FTR-046 changed only R-11 (markdown at full width, the person's decision) and the spec lines naming the old 80ch measure and the renamed check; what this item relies on in FTR-046 (the shared components and tokens) is unchanged.
+  covers:
+    text_changed_at: 2026-11-25T16:56:12+05:30
+    text_hash: cc8791850307ede2
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    edits:
+    - 25eda99138853088d85c978bfe6ffb92987f8431
+    - f687232f0f74a1dc6465bbb5fc35be822bcef1a2
+sources:
+- label: The monitor's shared components and design tokens
+  url: item:FTR-046
+- label: MNT-002 change
+  url: commit:3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+by: Claude
+origin: conversation
+at: 2026-11-25T11:32:12.374008198Z
+rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef

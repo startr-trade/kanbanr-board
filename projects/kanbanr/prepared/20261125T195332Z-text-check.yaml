@@ -1,0 +1,24 @@
+id: 20261125T195332Z-text-check
+kind: text-check
+subject:
+  item: MNT-010
+  target: item:DEF-079
+fields:
+  outcome: confirmed
+  why: The 26 Nov edit to DEF-079 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in DEF-079 is unchanged and still matches the code.
+  covers:
+    text_changed_at: 2026-11-26T01:10:24+05:30
+    text_hash: 8b24545549f32542
+    commits:
+    - 83453b5c6dba12c7634c3c84e617a823b9794c7c
+    edits:
+    - c5791fcc357a0fdea6926b22fe2b20a111f0df8f
+sources:
+- label: The image's HEALTHCHECK is refused by the monitor's host check, so Docker reports it unhealthy
+  url: item:DEF-079
+- label: MNT-010 change
+  url: commit:83453b5c6dba12c7634c3c84e617a823b9794c7c
+by: Claude
+origin: conversation
+at: 2026-11-25T19:53:32.48564787Z
+rev: 83453b5c6dba12c7634c3c84e617a823b9794c7c

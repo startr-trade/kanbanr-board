@@ -1,0 +1,26 @@
+id: 20261125T094229Z-text-check
+kind: text-check
+subject:
+  item: FTR-030
+  target: item:FTR-056
+fields:
+  outcome: confirmed
+  why: FTR-056 cites store.rs (rename, allocation, pins) and a ci_local.py PLAN entry for check:aliases; FTR-030 changed only load_index (in-memory index for a read-only board) in store.rs and added deploy.yml steps to ci_local.py, neither touching rename, allocation or the PLAN entry mechanism, so the plan holds.
+  covers:
+    text_changed_at: 2026-11-25T14:40:27+05:30
+    text_hash: 77bf13b08a935d06
+    commits:
+    - ddcea34a7566eb73c3c74f33645205a1852d78a9
+    - 29e6e47758329cc5cbb67eadef21cb3672735e5c
+    edits:
+    - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+    - d8dba2813f6e7e54b641d0d32c9e98eb52103aff
+sources:
+- label: Rename an item's code and keep the old code as an alias
+  url: item:FTR-056
+- label: FTR-030 change
+  url: commit:29e6e47758329cc5cbb67eadef21cb3672735e5c
+by: Claude
+origin: conversation
+at: 2026-11-25T09:42:29.171754941Z
+rev: 29e6e47758329cc5cbb67eadef21cb3672735e5c

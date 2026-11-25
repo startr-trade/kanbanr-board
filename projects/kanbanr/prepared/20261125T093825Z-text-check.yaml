@@ -1,0 +1,26 @@
+id: 20261125T093825Z-text-check
+kind: text-check
+subject:
+  item: DEF-076
+  target: item:FTR-057
+fields:
+  outcome: confirmed
+  why: FTR-057 names manual.rs, manualTests.ts, ReviewPage.tsx and types.ts and says DEF-076 adds opens_at and a collapsed 'Not due yet (N)' section after the others; that is exactly what DEF-076's commits did (manual::waiting opens_at, notDue in manualTests.ts).
+  covers:
+    text_changed_at: 2026-11-24T12:04:18+05:30
+    text_hash: a2aff4c8fd4a9cc3
+    commits:
+    - a959afa993f2b013ba7319aa2b8c29d3b4793d08
+    - d0af9a7b7034ef8cab5d680ba57f0ff69aa0c434
+    - 11ab9344ec08e193d083792181526ec87083b32d
+    edits:
+    - 59c2c928435a6cb1ded373999754a33dcac8e81f
+sources:
+- label: The Review page groups manual checks by item and puts the release being shipped first
+  url: item:FTR-057
+- label: DEF-076 change
+  url: commit:11ab9344ec08e193d083792181526ec87083b32d
+by: Claude
+origin: conversation
+at: 2026-11-25T09:38:25.738186014Z
+rev: 11ab9344ec08e193d083792181526ec87083b32d

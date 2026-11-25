@@ -1,0 +1,26 @@
+id: 20261125T185838Z-text-check
+kind: text-check
+subject:
+  item: MNT-010
+  target: item:FTR-062
+fields:
+  outcome: confirmed
+  why: FTR-062 says MNT-010 provides scripts/test.sh [--ignored] [cargo args…] (nextest when installed, then doctests), that the Line/merge checks run scripts/test.sh -p a -p b and that api/.config/nextest.toml forces a full check; scripts/test.sh has exactly that usage header and passes extra args through, nextest.toml exists, and 48b33b3 only added a test in buildrun.rs (the new file FTR-062 describes), so every named statement holds.
+  covers:
+    text_changed_at: 2026-11-17T04:51:21+05:30
+    text_hash: b7eb6115c876d41a
+    commits:
+    - a11cff59511bc9acf7139b34ca8f8ed2ae1ed740
+    - f97628bd4bb2bc11a92542213fc26f89da820406
+    - 83453b5c6dba12c7634c3c84e617a823b9794c7c
+    - 48b33b3a363cd2dacf50ca58f978d84d408995d2
+    edits: []
+sources:
+- label: "Co-ordinate builds across agents: shared caches, build slots and only the tests a change needs"
+  url: item:FTR-062
+- label: MNT-010 change
+  url: commit:48b33b3a363cd2dacf50ca58f978d84d408995d2
+by: Claude
+origin: conversation
+at: 2026-11-25T18:58:38.133543268Z
+rev: 48b33b3a363cd2dacf50ca58f978d84d408995d2

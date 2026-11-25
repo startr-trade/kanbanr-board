@@ -446,6 +446,171 @@ definition:
     position: d7eb2e83c68a18aa58ea71637506a31ecf9a2055
     docs_read:
       CHANGELOG.md: fc1b7ffe3abaa19c101d8e0702e9cceb78f020e4
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T10:45:50.770875996Z
+    rev: c03dda3c50a4794b
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 9fc705472016b0af
+      "requirements/R-1/tests/web::check_contrast_pairs": 0ca18defb07a2370
+      requirements/R-2: 2852b22587ced34f
+      "requirements/R-2/tests/web::check_min_font_size": 16301f1c326c82c4
+      requirements/R-3: 069125c8a6e2ed1f
+      "requirements/R-3/tests/web::check_focus_visible": d3c78e65593256ad
+      requirements/R-4: be8cf6992f6d9f20
+      "requirements/R-4/tests/web::check_markdown_demotes_headings_below_the_page_title": 9a6948657580e4f8
+      "requirements/R-4/tests/web::check_one_h1_per_page": c28dcada7a52d560
+      requirements/R-5: e8ca5261b3f4c364
+      "requirements/R-5/tests/web::check_cards_and_rows_have_headings": f47f7514cbfd46e8
+      requirements/R-6: 90726c6154866e88
+      "requirements/R-6/tests/web::check_text_alternatives_for_dot_icons_and_inputs": 887347208ddc121d
+      requirements/R-7: 8c3b57a332ad9afc
+      "requirements/R-7/tests/manual: the corrected colours and sizes still read as intended in both themes": 84a7e65c3231750e
+      "requirements/R-7/tests/walkthrough: every monitor page has one h1, no text under 13 px, no failing contrast and a visible focus ring, in both themes": c07b70e06dfa0749
+      requirements/R-8: fd38cfd76b91c1ac
+      "requirements/R-8/tests/web::check_contrast_fixes_are_the_chosen_values": 28afea72f2707565
+      requirements/R-9: 8cb2d948c476d470
+      "requirements/R-9/tests/web::check_live_dot_says_live_or_reconnecting": 653c8720dd1ca508
+      statement: 07fff6ed373170b7
+      zachman/how: 7d7d920b0839b292
+      zachman/what: 5e1058049782cb55
+      zachman/when: 7f5e32f9ee124938
+      zachman/where: 0b634a171760a552
+      zachman/who: 764fe2d599d282f3
+      zachman/why: 99bd4346bcc815dd
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:37:38.14491284Z
+      rev: d0c1e47147c6e077523ba3f229d85c32b01f2677
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: Dated plan (17 Nov) naming ci.yml, ci_local.py, package.json, FeaturePage.tsx, HomePage.tsx and styles.css for DEF-082's tasks; the commits 97bb0cf, 216a5ab, 919b726, b2c75d5 and d0c1e47 are those tasks, so it records its moment accurately.
+      prepared: 20261124T043738Z-text-check
+    - target: doc:notes/v080-design-decisions-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:37:58.493591272Z
+      rev: 8b7861c4811daa1b33ad0bc370caae2020a0c6da
+      text_changed_at: 2026-11-16T23:39:06+05:30
+      why: "A dated decision note of 16 Nov: its options (reuse --muted, a filled pill needing --on-accent at 4.5:1) record the choices at that moment, and DEF-082's commits only set the chosen token values (b2c75d5) and use var(--muted); the note stays accurate as a record."
+      prepared: 20261125T093758Z-text-check
+    - target: item:DEF-075
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:38:01.661788931Z
+      rev: 216a5abf76ad40b13ccf009c9917875eefd84807
+      text_changed_at: 2026-11-17T01:04:03+05:30
+      why: DEF-075 names web/src/pages/FeaturePage.tsx as a file to edit (the Changes no docs line, l.295); DEF-082 216a5ab only changed the spec's heading level there, so the plan still holds.
+      prepared: 20261125T093801Z-text-check
+    - target: item:DEF-081
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:38:04.933234525Z
+      rev: d0c1e47147c6e077523ba3f229d85c32b01f2677
+      text_changed_at: 2026-11-17T19:27:07+05:30
+      why: DEF-081 names ci.yml/package.json for a check:data-cache step, bits.tsx FeatureCard/CardItem and Board/Feature pages; DEF-082 added separate a11y steps and scripts and only changed FeatureCard's title to h3.card-title and heading levels, so CardItem/toCard and the page migration are unaffected.
+      prepared: 20261125T093804Z-text-check
+      edits:
+      - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+    - target: item:FTR-004
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:38:08.4823368Z
+      rev: d0c1e47147c6e077523ba3f229d85c32b01f2677
+      text_changed_at: 2026-11-17T01:47:39+05:30
+      why: FTR-004 plans edits to ci.yml, ci_local.py, Markdown.tsx, DocPage.tsx, DocsPage.tsx and says DEF-082's DocPage/DocsPage edits land first; DEF-082 added headingOffset to Markdown (default 1), a DocPage h1 and aria-hidden emoji, none touching the planned at prop, banner or picker.
+      prepared: 20261125T093808Z-text-check
+    - target: item:FTR-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:38:12.037777344Z
+      rev: d0c1e47147c6e077523ba3f229d85c32b01f2677
+      text_changed_at: 2026-11-25T14:37:38+05:30
+      why: "FTR-038's sticky .review-group-head on var(--surface) and --fs-1 muted records line, plus its ci.yml/ci_local.py/package.json steps, are untouched: DEF-082 changed only token values for greys and accent (not --surface or the step lists) and put font sizes onto the --fs-N scale."
+      prepared: 20261125T093812Z-text-check
+      edits:
+      - 6c1b159dff898aff408d62c1b96e847389969b31
+      - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+    - target: item:FTR-040
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:38:15.551722563Z
+      rev: d0c1e47147c6e077523ba3f229d85c32b01f2677
+      text_changed_at: 2026-11-25T14:40:26+05:30
+      why: FTR-040 uses --muted for the last-changed line, adds a check:boards step to ci.yml/package.json/ci_local.py and edits HomePage/FeaturePage; DEF-082 only made --muted users use the type scale, added separate a11y steps and aria-hidden/h-level edits, so nothing in the plan is contradicted.
+      prepared: 20261125T093815Z-text-check
+      edits:
+      - eb744323705694e5bcab32b09cdc691d6af2e492
+    - target: item:FTR-046
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:39:25.425716852Z
+      rev: d0c1e47147c6e077523ba3f229d85c32b01f2677
+      text_changed_at: 2026-11-17T19:29:53+05:30
+      why: "FTR-046's decided type scale (--fs-1..--fs-5 = 0.8125/0.875/1/1.125/1.375rem) and severity palette (error #b3262f/#ff7b72, warn #875f00/#d29922, ok #177233/#3fb950, info = --accent) are intact in tokens.css after DEF-082; FTR-046 itself says --text-subtle, --on-accent and --accent-strong take 'DEF-082's values' and that the greys and filled accent are DEF-082's rows, which b2c75d5 set, and the underlined .ui-tab (R-12) is separate from the shell's .tab.active that DEF-082 colours."
+      prepared: 20261124T043925Z-text-check
+      edits:
+      - 25eda99138853088d85c978bfe6ffb92987f8431
+    - target: item:FTR-047
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:38:22.356727825Z
+      rev: d0c1e47147c6e077523ba3f229d85c32b01f2677
+      text_changed_at: 2026-11-17T19:30:08+05:30
+      why: FTR-047 plans check:nav in package.json/ci.yml and the 720 px .tabs block in styles.css; DEF-082 919b726/b2c75d5 only swapped font-size px for --fs-N and .tab.active colours, leaving the 720 px media block and the nav plan as described.
+      prepared: 20261125T093822Z-text-check
+      edits:
+      - 6de2cffe88c03184dd8ce6745a4e6daedb14dcc4
+    - target: item:FTR-048
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:38:29.185250066Z
+      rev: d0c1e47147c6e077523ba3f229d85c32b01f2677
+      text_changed_at: 2026-11-17T19:31:15+05:30
+      why: FTR-048 names ci.yml/package.json steps, HomePage.tsx (one-project redirect, link updates) and styles.css .overview-* rules; DEF-082 d0c1e47 only aria-hides emoji and labels in HomePage and 919b726 rescales font sizes, so the redirect and routes are unaffected.
+      prepared: 20261125T093829Z-text-check
+      edits:
+      - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+    - target: item:FTR-057
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:38:43.106115219Z
+      rev: d0c1e47147c6e077523ba3f229d85c32b01f2677
+      text_changed_at: 2026-11-24T12:04:18+05:30
+      why: FTR-057 names ci.yml, ci_local.py, package.json and styles.css for check:manual-groups and ManualGroup styles; DEF-082 added its own a11y steps and token-based font sizes in those files, which the plan says nothing against.
+      prepared: 20261125T093843Z-text-check
+      edits:
+      - 59c2c928435a6cb1ded373999754a33dcac8e81f
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:40:33.626828556Z
+      rev: 216a5abf76ad40b13ccf009c9917875eefd84807
+      text_changed_at: 2026-11-17T00:45:38+05:30
+      why: MNT-002 names ci.yml, ci_local.py and package.json for its docs layout test and check:docs globs; DEF-082 only added three a11y check steps and scripts to those files.
+      prepared: 20261124T044033Z-text-check
+    branch_heads:
+      fix/DEF-082-the-monitor-fails-contrast-uses-11-12-px: d7eb2e83c68a18aa58ea71637506a31ecf9a2055
+    position: d7eb2e83c68a18aa58ea71637506a31ecf9a2055
+    docs_read:
+      CHANGELOG.md: fc1b7ffe3abaa19c101d8e0702e9cceb78f020e4
   affects_docs:
   - design/components/monitor.md
 history:
@@ -453,4 +618,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.396205337Z
-updated_at: 2026-11-25T09:14:21.736489183Z
+updated_at: 2026-11-25T10:45:50.771958409Z

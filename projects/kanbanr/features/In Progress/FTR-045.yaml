@@ -654,6 +654,201 @@ definition:
       docs/guide/reference/openapi.json: 6e5aa8dd2e20a2475208a9145fd6f164470605ba
       docs/guide/using/living-docs.md: c00b88aee64cb4263b707becada192c9fd2b151a
       skill/kanbanr/SKILL.md: 3b49897aa694e29c80137a74d8f245946f7c5d8f
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T10:46:08.193670345Z
+    rev: 6f2217b99c759228
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-4: ca6587b09b8ed8a7
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: fb7a64959f02cd0c
+      "requirements/R-1/tests/background::tests::a_burst_of_triggers_runs_drift_once_more_after_the_current_run": 8353d3e7c39d55b6
+      "requirements/R-1/tests/background::tests::a_code_head_change_triggers_a_run": 6261cb4ac56c559b
+      "requirements/R-1/tests/background::tests::a_pass_triggers_no_second_pass_through_its_own_drift_event": bbddbc7e73ae21b9
+      "requirements/R-1/tests/background::tests::a_slices_event_for_the_project_triggers_a_run": e994c81d706fdab6
+      requirements/R-10: 1521b80255643575
+      "requirements/R-10/tests/background::tests::a_new_worker_starts_computing_and_reads_no_earlier_result": 5a1a46eb676de147
+      requirements/R-2: 42534472c218e91d
+      "requirements/R-2/tests/background::tests::a_finished_run_sends_a_drift_slices_event": 2e73503d83e5c6bb
+      "requirements/R-2/tests/background::tests::the_latest_result_carries_its_revisions_and_time": b613c0cfa0b0ece7
+      "requirements/R-2/tests/memo::tests::drift_latest_is_never_memoised": 734ecd1a43b08c81
+      "requirements/R-2/tests/monitor_reads::drift_latest_answers_from_the_last_run_without_computing": 29df47705930ada2
+      requirements/R-3: 546b595c4afd3665
+      "requirements/R-3/tests/background::tests::a_run_in_progress_is_reported_beside_the_last_result": 9bf7f30f2253995e
+      "requirements/R-3/tests/background::tests::before_the_first_run_finishes_the_state_is_computing": 4cbae42b924f01fe
+      requirements/R-4: 5749e02a45b0eb97
+      "requirements/R-4/tests/background::tests::without_a_code_repository_drift_is_unavailable_and_never_runs": f6838ab7501a1735
+      requirements/R-5: 3657e5f4b6317285
+      "requirements/R-5/tests/background::tests::a_failed_run_keeps_the_last_result_and_names_the_error": feb5d77d037fc99f
+      requirements/R-6: d87521783b8168c4
+      "requirements/R-6/tests/background::tests::a_run_writes_nothing_to_the_board": dfdca0e07c0d79e9
+      requirements/R-7: 6984ca3d6bc74ee1
+      "requirements/R-7/tests/background::tests::a_pass_warms_the_summary_routes_before_drift": c034c46ffa15cbd2
+      requirements/R-8: 3bd5e12bc0042d2f
+      "requirements/R-8/tests/web::check_drift_age_label": 8ef0ecfeac61913e
+      requirements/R-9: 860e9e926a7b5ed1
+      "requirements/R-9/tests/routes::tests::drift_latest_loads_no_board": 65d43a45bd063d2e
+      "requirements/R-9/tests/walkthrough: drift on a copy of this board is served within 50 ms with its age": a02248b692ea5a0e
+      statement: 0906805b07366c68
+      zachman/how: ff9a60c60239a0fb
+      zachman/what: f742fb97e5fbc444
+      zachman/when: 13cb709511fc211e
+      zachman/where: 8dbf847d3724b2d9
+      zachman/who: 78a8c19931a2fd92
+      zachman/why: 937ea64abecd3320
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/components/monitor.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:02:31.343696301Z
+      rev: 23081d1f986ec0d2b22445b96421a843573a133b
+      text_changed_at: 2026-11-24T12:02:12+05:30
+      why: FTR-045 T6 (23081d1f) changed only routes::drift_latest to check project_exists instead of load_meta; the response, the 404 for an unknown project and the states (fresh, stale, computing) are unchanged, so this text's description of drift/latest still holds.
+      prepared: 20261125T100231Z-text-check
+    - target: doc:design/data-flow.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:02:35.076214314Z
+      rev: f173ce7d5b61d71452cc7ce2fdfb5ca87c16092b
+      text_changed_at: 2026-11-17T19:22:48+05:30
+      why: FTR-045 T6 (23081d1f) changed only routes::drift_latest to check project_exists instead of load_meta; the response, the 404 for an unknown project and the states (fresh, stale, computing) are unchanged, so this text's description of drift/latest still holds.
+      prepared: 20261125T100235Z-text-check
+      edits:
+      - 28feb974a17879c16bba05ce4335bc080ca1a8fd
+      - 81ce0e427a4668ae959d26b689298c4148cfe350
+      - 344fa138861768d137cecd9236feb5378a405dc6
+      - cbe762dce8cb3f3f6f50aeb3b0ffe5c3e729edf5
+      - fd5e22ddb5bc83243af59eeb17e2a25f782339ca
+      - f10a9ae9bc26cc9950a9469a07e4d663f410bf4c
+      - d4c84fcb3cc42c0111df6eb6d13587444fce10b3
+      - 152fdfaf542228a053ae56f9dd010d439443a13c
+      - 54f6dcf578af0810c389a9db207dc18da27c1201
+      - 3fde543b6acc3a4c9d0c5707d978b1457300428c
+      - e167c637a947846ee2cb420dc7d7fc3fe44d9080
+      - b496945fb45efa25a6c9d4bf87a2de5b07a17152
+      - 297f6df496ecd6ab75e50c42b11979bd18939a80
+      - feb2834372e70efc83122ec32544abb23c5fec9e
+      - a0163d072269950982870aadc737c1af3aa53879
+      - b37c06543f51d278217b4470655e2f3c0e8faceb
+      - 8668bacc73567ec0be01b936632a5ad0066429e4
+      - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+      - 5fdae2825327dd6ee27c092fb944919b4c52060e
+      - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:02:38.765345607Z
+      rev: 23081d1f986ec0d2b22445b96421a843573a133b
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: FTR-045 T6 (23081d1f) changed only routes::drift_latest to check project_exists instead of load_meta; the response, the 404 for an unknown project and the states (fresh, stale, computing) are unchanged, so this text's description of drift/latest still holds.
+      prepared: 20261125T100238Z-text-check
+    - target: item:DEF-081
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:02:42.47763744Z
+      rev: 23081d1f986ec0d2b22445b96421a843573a133b
+      text_changed_at: 2026-11-17T19:27:07+05:30
+      why: FTR-045 T6 (23081d1f) changed only routes::drift_latest to check project_exists instead of load_meta; the response, the 404 for an unknown project and the states (fresh, stale, computing) are unchanged, so this text's description of drift/latest still holds.
+      prepared: 20261125T100242Z-text-check
+      edits:
+      - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+    - target: item:DEF-106
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:02:46.140330986Z
+      rev: 23081d1f986ec0d2b22445b96421a843573a133b
+      text_changed_at: 2026-11-17T19:31:23+05:30
+      why: FTR-045 T6 (23081d1f) changed only routes::drift_latest to check project_exists instead of load_meta; the response, the 404 for an unknown project and the states (fresh, stale, computing) are unchanged, so this text's description of drift/latest still holds.
+      prepared: 20261125T100246Z-text-check
+    - target: item:FTR-030
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:02:49.972571709Z
+      rev: 23081d1f986ec0d2b22445b96421a843573a133b
+      text_changed_at: 2026-11-17T01:43:01+05:30
+      why: FTR-045 T6 (23081d1f) changed only routes::drift_latest to check project_exists instead of load_meta; the response, the 404 for an unknown project and the states (fresh, stale, computing) are unchanged, so this text's description of drift/latest still holds.
+      prepared: 20261125T100249Z-text-check
+    - target: item:FTR-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:02:53.82292626Z
+      rev: 14814890ee743d974e3d93ebb0cd719196d4dfe7
+      text_changed_at: 2026-11-25T14:37:38+05:30
+      why: FTR-045 T6 (23081d1f) changed only routes::drift_latest to check project_exists instead of load_meta; the response, the 404 for an unknown project and the states (fresh, stale, computing) are unchanged, so this text's description of drift/latest still holds.
+      prepared: 20261125T100253Z-text-check
+      edits:
+      - 6c1b159dff898aff408d62c1b96e847389969b31
+      - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+    - target: item:FTR-040
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:02:57.610060836Z
+      rev: 23081d1f986ec0d2b22445b96421a843573a133b
+      text_changed_at: 2026-11-25T14:40:26+05:30
+      why: FTR-045 T6 (23081d1f) changed only routes::drift_latest to check project_exists instead of load_meta; the response, the 404 for an unknown project and the states (fresh, stale, computing) are unchanged, so this text's description of drift/latest still holds.
+      prepared: 20261125T100257Z-text-check
+      edits:
+      - eb744323705694e5bcab32b09cdc691d6af2e492
+    - target: item:FTR-041
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:03:01.282540718Z
+      rev: 14814890ee743d974e3d93ebb0cd719196d4dfe7
+      text_changed_at: 2026-11-17T19:31:29+05:30
+      why: FTR-045 T6 (23081d1f) changed only routes::drift_latest to check project_exists instead of load_meta; the response, the 404 for an unknown project and the states (fresh, stale, computing) are unchanged, so this text's description of drift/latest still holds.
+      prepared: 20261125T100301Z-text-check
+      edits:
+      - a85739a621bc4414cce4d5002cad0a76c84d265f
+    - target: item:FTR-043
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:03:04.975120489Z
+      rev: 14814890ee743d974e3d93ebb0cd719196d4dfe7
+      text_changed_at: 2026-11-17T09:35:01+05:30
+      why: FTR-045 T6 (23081d1f) changed only routes::drift_latest to check project_exists instead of load_meta; the response, the 404 for an unknown project and the states (fresh, stale, computing) are unchanged, so this text's description of drift/latest still holds.
+      prepared: 20261125T100304Z-text-check
+    - target: item:FTR-048
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:03:08.873691241Z
+      rev: 23081d1f986ec0d2b22445b96421a843573a133b
+      text_changed_at: 2026-11-17T19:31:15+05:30
+      why: FTR-045 T6 (23081d1f) changed only routes::drift_latest to check project_exists instead of load_meta; the response, the 404 for an unknown project and the states (fresh, stale, computing) are unchanged, so this text's description of drift/latest still holds.
+      prepared: 20261125T100308Z-text-check
+      edits:
+      - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+    - target: item:FTR-072
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:03:12.598182565Z
+      rev: 23081d1f986ec0d2b22445b96421a843573a133b
+      text_changed_at: 2026-11-21T11:09:51+05:30
+      why: FTR-045 T6 (23081d1f) changed only routes::drift_latest to check project_exists instead of load_meta; the response, the 404 for an unknown project and the states (fresh, stale, computing) are unchanged, so this text's description of drift/latest still holds.
+      prepared: 20261125T100312Z-text-check
+    branch_heads:
+      feat/FTR-045-docs-drift-is-computed-in-the-background: 23081d1f986ec0d2b22445b96421a843573a133b
+    position: 23081d1f986ec0d2b22445b96421a843573a133b
+    docs_read:
+      CHANGELOG.md: e12f97a816e36020221654b43ba1fd22e6ed36e7
+      docs/guide/reference/http-api.md: 6bdf1423456d524cb2c1c439c2d7b4d73ecc8229
+      docs/guide/reference/openapi.json: 6ad60dd01a53932e2dc99b5b568fdc5f93c85acb
+      docs/guide/using/living-docs.md: 028057bcbccb2cb8719721997315fd51cfa1d255
+      skill/kanbanr/SKILL.md: ebd0549fc40e169aba9b4c86d2110c28ee9fda1c
   affects_docs:
   - design/components/monitor.md
   - design/data-flow.md
@@ -662,4 +857,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.663147461Z
-updated_at: 2026-11-25T10:33:04.782605538Z
+updated_at: 2026-11-25T10:46:08.19476552Z

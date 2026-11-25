@@ -107,6 +107,29 @@ definition:
     spec_rev: 15fe23916b925d60
     status: Planned
     origin: monitor
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T10:45:58.668364903Z
+    rev: f14a7342a4963ccc
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 9186dc72b64da07f
+      "requirements/R-1/tests/walkthrough::person::tests::a_runbook_names_a_release_button_without_the_version": b2d8f98e099f263f
+      requirements/R-2: 672459e7f3d67419
+      "requirements/R-2/tests/walkthrough::person::tests::a_runbook_names_a_release_button_without_the_version": b2d8f98e099f263f
+      statement: 7c2f7c0b8db2fba2
+      zachman/how: 64c7575c1e81cd0e
+      zachman/what: 4c4362ac36c008a8
+      zachman/when: 1a01a00a05a21eee
+      zachman/where: cdd8786ef25108b3
+      zachman/who: 58e468eee90ad2cb
+      zachman/why: 480edb2c6fe17543
+    status: In Progress
+    origin: monitor
+    branch_heads:
+      fix/DEF-119-a-walkthrough-s-release-step-cannot-find: ad4dc73e62fead56e26962941a0604dcffae40c0
+    position: ad4dc73e62fead56e26962941a0604dcffae40c0
   affects_no_docs: The runbooks keep the wording a guide uses; the finder adapts to it
 defect:
   severity: medium
@@ -118,4 +141,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-24T06:33:05.707469983Z
-updated_at: 2026-11-25T09:09:53.981972244Z
+updated_at: 2026-11-25T10:45:58.669275408Z

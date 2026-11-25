@@ -718,9 +718,364 @@ definition:
       docs/guide/using/everyday.md: 0b658240a257f0de4f54120282f6060647e3d0a1
       docs/guide/using/the-monitor.md: 07367b495bd1a966649395a5ef395ece1e68a7a4
       docs/guide/using/traceability.md: 0706919928ec27484b0c9e044240dc8f8d2f5324
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T10:46:11.671770276Z
+    rev: fcde1049741e0605
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-1: ca544db09b8002e6
+      goals/G-4: ca6587b09b8ed8a7
+      requirements/R-1: 5c31356beef0cd8a
+      "requirements/R-1/tests/store::tests::a_rename_rewrites_dependencies_on_the_old_code_across_the_board": 3fa1d9993273ad22
+      "requirements/R-1/tests/store::tests::a_renamed_item_keeps_its_old_code_as_an_alias": ab5de3c90f0571c1
+      "requirements/R-1/tests/store::tests::renaming_back_to_an_earlier_code_keeps_every_code": 4366fab7c53ce916
+      requirements/R-10: 8b6ad0ff720d3c81
+      "requirements/R-10/tests/aliases::tests::an_aliased_board_needs_no_new_schema_version": 62d482bcbd6c6a28
+      requirements/R-11: 7e80a8145e2e0f40
+      "requirements/R-11/tests/web::check_review_page_shows_a_recode_plan_to_confirm": 36532d8a6596bc5d
+      requirements/R-2: ca4fc2c48b728f58
+      "requirements/R-2/tests/agentscope::tests::commit_verdict_accepts_an_earlier_code_of_the_scoped_item": f34e2311c8e30b5e
+      "requirements/R-2/tests/aliases::tests::an_alias_resolves_to_the_item_that_carries_it": fb79b9367a9fb786
+      "requirements/R-2/tests/coderepo::tests::merge_commit_for_finds_a_merge_under_an_earlier_code": 6c56fba91ddc2fdf
+      "requirements/R-2/tests/docdrift::tests::item_changes_finds_commits_that_name_an_earlier_code": c73bd8082ade3b87
+      "requirements/R-2/tests/local_mode::feature_show_answers_an_old_code_with_the_renamed_item": 86b21f783e4e7306
+      "requirements/R-2/tests/local_mode::why_traces_a_commit_trailer_naming_an_old_code": 35b3d85ab38a99b6
+      "requirements/R-2/tests/refs::tests::a_link_to_an_old_code_resolves_and_points_at_the_new_code": 4a20e8a3edef0caf
+      "requirements/R-2/tests/retro::tests::a_sprint_retro_finds_a_carried_item_under_its_earlier_code": b09987702c5882d6
+      "requirements/R-2/tests/reviewgroups::tests::a_manual_row_keyed_by_an_earlier_code_still_finds_its_evidence": b9c435ec7dfd1316
+      "requirements/R-2/tests/scm::tests::a_branch_under_an_earlier_code_names_the_item": e0de1bf79db92564
+      "requirements/R-2/tests/sprints::tests::an_earlier_code_still_finds_an_item_outside_the_running_sprint": bb0b13bca7bd71ec
+      "requirements/R-2/tests/sprints::tests::an_earlier_code_still_finds_the_item_a_sprint_carried_out": db40110e8e033f32
+      "requirements/R-2/tests/tests::an_earlier_code_in_the_scope_still_records_the_items_tests": 170c2222cc7abbf6
+      "requirements/R-2/tests/timings::tests::an_earlier_code_still_finds_the_run_rows_of_the_item": d314d80885655dbb
+      "requirements/R-2/tests/trace::tests::a_doc_naming_an_earlier_code_traces_to_the_item": 8d110de7bc7e233c
+      requirements/R-3: 2450a4243026f85c
+      "requirements/R-3/tests/web::check_feature_page_redirects_an_earlier_code": 53c5c6d3bcbb859d
+      requirements/R-4: 66a6f9bffa127c2f
+      "requirements/R-4/tests/aliases::tests::records_naming_an_earlier_code_count_for_the_item": f268a9907515ee2e
+      "requirements/R-4/tests/store::tests::a_rename_keeps_the_items_approval_and_sign_offs_current": 779cccd47f0a802c
+      "requirements/R-4/tests/store::tests::a_sign_off_pin_kept_under_an_earlier_code_is_found": cba4a1b10b4dd6cf
+      requirements/R-5: d7a58f93ff5fb79e
+      "requirements/R-5/tests/store::tests::an_earlier_code_is_never_given_to_a_new_item": b5f1a4cf5aac4edc
+      "requirements/R-5/tests/store::tests::renaming_to_another_items_earlier_code_is_refused": 14f934f37bb02194
+      "requirements/R-5/tests/store::tests::the_counter_skips_numbers_held_as_aliases": 1d421cc80e477453
+      requirements/R-6: 512947668343e3b9
+      "requirements/R-6/tests/aliases::tests::the_recode_plan_gives_each_mismatched_item_its_kinds_next_code": 13d844130e0f6a96
+      "requirements/R-6/tests/aliases::tests::the_recode_plan_is_empty_when_every_code_fits": fae11c1615cede4b
+      "requirements/R-6/tests/local_mode::feature_recode_prints_the_plan_and_writes_nothing": af45f910b5b2c4ed
+      requirements/R-7: 8726d81ccc2d8142
+      "requirements/R-7/tests/local_mode::feature_recode_apply_makes_one_board_commit": 07529b1d87b67276
+      "requirements/R-7/tests/prepared::tests::confirming_a_recode_plan_applies_it_as_the_person": d933e1dbc3b61282
+      "requirements/R-7/tests/reviewgroups::tests::a_prepared_recode_plan_is_its_own_group": 034aeca8e0dfba01
+      "requirements/R-7/tests/store::tests::a_stale_recode_plan_is_refused_and_changes_nothing": 8195d4825b808253
+      "requirements/R-7/tests/store::tests::applying_a_recode_plan_renames_every_item_in_one_write": cc684ef5621cff45
+      "requirements/R-7/tests/web::check_review_page_shows_a_recode_plan_to_confirm": 36532d8a6596bc5d
+      "requirements/R-7/tests/write::tests::claude_cannot_apply_a_recode_plan": ec21f99cb453f1c5
+      requirements/R-8: f505f5e0c7efd5ed
+      "requirements/R-8/tests/aliases::tests::the_contract_example_resolves_as_documented": 67a5e7c4cc230f1f
+      requirements/R-9: b89208c5d5becb3f
+      "requirements/R-9/tests/doctor::tests::an_alias_that_breaks_one_code_one_item_is_reported": 00fbed34fae6bbd7
+      statement: b6f5b96545bb13d0
+      zachman/how: 892a682f77890175
+      zachman/what: a8dfd09014b7e55a
+      zachman/when: 39c7ae55d64639f5
+      zachman/where: 35af1b549316b2ed
+      zachman/who: 81b0da7852981d9d
+      zachman/why: 87cc2871831fe898
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/data-flow.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:53:06.256977211Z
+      rev: 1cbbe12f1caf21d9f06023b18736aa2ec29f3793
+      text_changed_at: 2026-11-17T19:22:48+05:30
+      why: Compared the earlier-codes section (aliases in the item file and index rows, Project::feature and feature_mut falling back to aliases, aliases::find/current/taken, CodeTaken as HTTP 409, the Refs grep over every code in docdrift items_changes, IndexItem.aliases, GET and POST /projects/{p}/recode as Verdict::Recode refused to Claude) with store.rs, aliases.rs, refs.rs, origin.rs and dispatch.rs; each is as built
+      prepared: 20261117T135306Z-text-check
+      edits:
+      - 28feb974a17879c16bba05ce4335bc080ca1a8fd
+      - 81ce0e427a4668ae959d26b689298c4148cfe350
+      - 344fa138861768d137cecd9236feb5378a405dc6
+      - cbe762dce8cb3f3f6f50aeb3b0ffe5c3e729edf5
+      - fd5e22ddb5bc83243af59eeb17e2a25f782339ca
+      - f10a9ae9bc26cc9950a9469a07e4d663f410bf4c
+      - d4c84fcb3cc42c0111df6eb6d13587444fce10b3
+      - 152fdfaf542228a053ae56f9dd010d439443a13c
+      - 54f6dcf578af0810c389a9db207dc18da27c1201
+      - 3fde543b6acc3a4c9d0c5707d978b1457300428c
+      - e167c637a947846ee2cb420dc7d7fc3fe44d9080
+      - b496945fb45efa25a6c9d4bf87a2de5b07a17152
+      - 297f6df496ecd6ab75e50c42b11979bd18939a80
+      - feb2834372e70efc83122ec32544abb23c5fec9e
+      - a0163d072269950982870aadc737c1af3aa53879
+      - b37c06543f51d278217b4470655e2f3c0e8faceb
+      - 8668bacc73567ec0be01b936632a5ad0066429e4
+      - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+      - 5fdae2825327dd6ee27c092fb944919b4c52060e
+      - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+    - target: doc:design/data-model.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:03:16.717105266Z
+      rev: 804b082b063dc22c5f1a528ecce536a7d97a5696
+      text_changed_at: 2026-11-25T15:26:54+05:30
+      why: The 25 Nov edit to design/data-model.md only added the four newer prepared-record kinds (text-check, manual-test, system-baseline, recode) to the kinds table and changed 'Four kinds' to 'Eight kinds', matching prepared::KINDS; this item's claims in the doc are untouched and still match the code.
+      prepared: 20261125T100316Z-text-check
+      edits:
+      - a6cdd365b560d9af71631d692f7bf34a6dc52854
+      - e3738bb02bdad92d3f472d02074ed29baf045222
+      - 40d0c3f9e935a09d24a9fe7d764f235c90bc8b0e
+      - 0a9bbbed3662c4aaed7cd2d08fced303a8a28e13
+      - d4b4c1269d96c72c1671725693f1243e37bfb2c0
+      - cc35d156f9d248f8a0ecb7315ad8499188942d3c
+      - 5ab9f6226d75be4dda4798ac561520de5963dc13
+      - c7e23de2d5dfaf824e550f514adaebf0c22ae010
+      - 023153bf2c2ff6aea122a179dd78472390c4725c
+      - f52db2e1323909d403379ede57776ba4d9d43011
+      - cbb03923b40127ceef1cb4fbc16868797c339085
+      - 39c2779a40750f6544671a8ad2e2f13e8da404ac
+    - target: doc:design/overview.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:03:20.902063976Z
+      rev: e92d2a83d61afe6493a5684b2b3ec889b21ac409
+      text_changed_at: 2026-11-25T15:26:55+05:30
+      why: The 25 Nov edit to design/overview.md only dropped 'proposed' after the ADR-0027 link (it is accepted); this item's lines in the overview are untouched and still match the code.
+      prepared: 20261125T100320Z-text-check
+      edits:
+      - 01deebb79d76b36efc4f9f4c9ae3101fbeab15b5
+      - facd050bbdfd9a796a0237c0118d38a71af52c25
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:32:52.052617425Z
+      rev: 804b082b063dc22c5f1a528ecce536a7d97a5696
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: Compared the plan's FTR-056 lines (T6/T8 on FeaturePage and ReviewPage after FTR-006 T7, T1/T2 on store.rs and models.rs, T5/T6/T7 order, T4 doctor) with FTR-056's ten todo tasks, all completed; the single-writer file chains still name the tasks that were built
+      prepared: 20261117T133252Z-text-check
+    - target: doc:notes/v080-design-decisions-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:32:55.228090571Z
+      rev: 804b082b063dc22c5f1a528ecce536a7d97a5696
+      text_changed_at: 2026-11-16T23:39:06+05:30
+      why: Compared A-C2 (aliases on each item, no schema bump, katalogr contract), Q5 recode card, Q7 code names one item for ever and B-56 (numbering continues per prefix, never Claude applies) with ADR-0027 and the built FeatureItem.aliases field and prepare recode route; they agree
+      prepared: 20261117T133255Z-text-check
+    - target: adr:ADR-0027
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:52:19.865479208Z
+      rev: 8b09b420d67161e89af8945b5e4c0382200110c2
+      text_changed_at: 2026-11-25T11:47:20+05:30
+      why: ADR-0027 (accepted 25 Nov) says a rename keeps the old code as an 'aliases:' list in the item's file after code, with lookups and the counter resolving through it, and names tests such as aliases::tests::an_alias_resolves_to_the_item_that_carries_it; 8b09b42 added exactly FeatureItem.aliases/answers_to/codes and those tests exist.
+      prepared: 20261125T095219Z-text-check
+      edits:
+      - 68c3c33c5f6c8ba59ed42f28d894496492d801b8
+      - 035385269866b4831ac8554f822ada074a847123
+    - target: item:DEF-001
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:34:08.470739269Z
+      rev: 7e65e41c4517073e3a4d0301259ac81c987c612d
+      text_changed_at: 2026-11-04T20:44:18+05:30
+      why: DEF-001 (a release's date) says nothing about item codes or renames; no sentence of it depends on a code being unique-for-ever or on aliases
+      prepared: 20261117T133408Z-text-check
+    - target: item:DEF-081
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:57:29.062264983Z
+      rev: 804b082b063dc22c5f1a528ecce536a7d97a5696
+      text_changed_at: 2026-11-17T19:27:07+05:30
+      why: "DEF-081 plans monitorindex.rs, store.rs, dispatch.rs, watcher tags and the page conversions; FTR-056 added aliases (an item keeps earlier codes, readers resolve them), made coderepo::merge_commit_for take a list of codes, added a Recode verdict and review group, and a doctor check; no flag or route the text describes was removed: aliases added a field to the index and a lookup path, which that plan did not rule out and which leaves its design as written for its moment."
+      prepared: 20261124T035729Z-text-check
+      edits:
+      - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+    - target: item:DEF-105
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:52:23.989172444Z
+      rev: e92d2a83d61afe6493a5684b2b3ec889b21ac409
+      text_changed_at: 2026-11-25T14:40:28+05:30
+      why: DEF-105 says coderepo.rs is only called (its fix is in docsbuilt.rs) and cites FeatureItem::codes() from FTR-056 as an existing helper; e92d2a8 changed coderepo::merge_commit_for to take codes, which DEF-105's changed_since_fork path does not use, so the plan holds.
+      prepared: 20261125T095223Z-text-check
+      edits:
+      - 0f9241259f3f96c99b02892eef98081e9357f6e0
+      - 673fbbc404e2f11880357e3d5b224f4917d73d0d
+    - target: item:FEAT-217
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:59:18.301058197Z
+      rev: 804b082b063dc22c5f1a528ecce536a7d97a5696
+      text_changed_at: 2026-11-17T19:30:32+05:30
+      why: FEAT-217 line 140 already says an explicit --code renames the item and keeps the old code as an alias, linking ADR-0027 and FTR-056; that is what main.rs, store.rs and dispatch now do, and its kind-change-never-renames claim is untouched.
+      prepared: 20261124T035918Z-text-check
+      edits:
+      - e22542f5a447390c1d59ba27677903df4127d34d
+    - target: item:FTR-004
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:59:32.402124033Z
+      rev: e92d2a83d61afe6493a5684b2b3ec889b21ac409
+      text_changed_at: 2026-11-17T01:47:39+05:30
+      why: "FTR-004's design gives merge_commit_for(root, line, code: &str) and an Item pick calling it with one code. FTR-056 (e92d2a8) changed it to take a list of codes so an earlier code's merge is found; the design is written as a plan for its moment and its behaviour for the current code is unchanged."
+      prepared: 20261124T035932Z-text-check
+    - target: item:FTR-016
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:34:16.550494359Z
+      rev: 804b082b063dc22c5f1a528ecce536a7d97a5696
+      text_changed_at: 2026-11-17T12:37:32+05:30
+      why: FTR-016 lists FTR-056's alias format (aliases top-level key after code, testdata/aliases-v1) in the katalogr contract and says it builds nothing for it; aliases sit after code in FeatureItem and testdata/aliases-v1 exists
+      prepared: 20261117T133416Z-text-check
+    - target: item:FTR-023
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:34:19.900815412Z
+      rev: 804b082b063dc22c5f1a528ecce536a7d97a5696
+      text_changed_at: 2026-11-08T09:29:58+05:30
+      why: FTR-023 names no item code lookup, rename or alias behaviour; nothing in its text is made false by a code keeping earlier codes
+      prepared: 20261117T133419Z-text-check
+    - target: item:FTR-030
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:34:21.590834348Z
+      rev: 804b082b063dc22c5f1a528ecce536a7d97a5696
+      text_changed_at: 2026-11-17T01:43:01+05:30
+      why: FTR-030's only 'rename' is the clone's directory mv of the board folder, unrelated to item codes; it names no code lookup or alias behaviour
+      prepared: 20261117T133421Z-text-check
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:59:44.792602248Z
+      rev: 804b082b063dc22c5f1a528ecce536a7d97a5696
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: FTR-033 plans Verdict::AcceptBaseline (ALL grows by one, tests through ALL.len()), decisions.rs person_stamp, docdrift name_on_line pub(crate) and the profile commands. FTR-056 added aliases (an item keeps earlier codes, readers resolve them), made coderepo::merge_commit_for take a list of codes, added a Recode verdict and review group, and a doctor check; no flag or route the text describes was removed; ALL is counted relatively and name_on_line still exists in docdrift.rs.
+      prepared: 20261124T035944Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-034
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:34:48.31220759Z
+      rev: 804b082b063dc22c5f1a528ecce536a7d97a5696
+      text_changed_at: 2026-11-16T02:02:52+05:30
+      why: FTR-034's prepared-record requirements key a record by item code but state nothing about renames; FTR-056 keeps such records as written and counts them through the alias, so no FTR-034 sentence became false
+      prepared: 20261117T133448Z-text-check
+    - target: item:FTR-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:52:28.042599104Z
+      rev: 804b082b063dc22c5f1a528ecce536a7d97a5696
+      text_changed_at: 2026-11-25T14:37:38+05:30
+      why: FTR-038 puts 'recode' last in the fixed group order as built and expects review/* and reviewgroups.rs to host further groups; FTR-056 804b082/6752136 added the recode group, RecodeEvidence and an item-code resolution in reviewgroups.rs without changing FTR-038's other keys, routes or the GroupDecision refusal.
+      prepared: 20261125T095228Z-text-check
+      edits:
+      - 6c1b159dff898aff408d62c1b96e847389969b31
+      - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+    - target: item:FTR-039
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:00:53.410355061Z
+      rev: 804b082b063dc22c5f1a528ecce536a7d97a5696
+      text_changed_at: 2026-11-17T19:29:44+05:30
+      why: "FTR-039 plans judgement.rs, manual.rs, releases::untested and models; FTR-056 added aliases (an item keeps earlier codes, readers resolve them), made coderepo::merge_commit_for take a list of codes, added a Recode verdict and review group, and a doctor check; no flag or route the text describes was removed: manual.rs and releases.rs only gained alias resolution of stored codes, and MNT-009's canonicalise_iso ordering it names is unchanged."
+      prepared: 20261124T040053Z-text-check
+      edits:
+      - 21172a87bc63e19505ef32a88ae7c3206536c262
+    - target: item:FTR-040
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:52:31.812849115Z
+      rev: 804b082b063dc22c5f1a528ecce536a7d97a5696
+      text_changed_at: 2026-11-25T14:40:26+05:30
+      why: FTR-040 describes serve --board, per-board stores, ProjectSummary.board and external depends_on chips; FTR-056 added alias resolution (store.rs, dispatch.rs recode routes), a FeaturePage redirect for earlier codes and a check step, none of which changes board resolution or read-only serving.
+      prepared: 20261125T095231Z-text-check
+      edits:
+      - eb744323705694e5bcab32b09cdc691d6af2e492
+    - target: item:FTR-046
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:01:08.675925756Z
+      rev: 5cfd799c619ac8ac16633bfa4db2138afe1c3b6b
+      text_changed_at: 2026-11-17T19:29:53+05:30
+      why: FTR-046 names ci.yml and package.json only to add its check scripts; FTR-056 added a separate check:aliases line to the same files, which does not alter FTR-046's own entries.
+      prepared: 20261124T040108Z-text-check
+      edits:
+      - 25eda99138853088d85c978bfe6ffb92987f8431
+    - target: item:FTR-057
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:52:35.756219769Z
+      rev: 804b082b063dc22c5f1a528ecce536a7d97a5696
+      text_changed_at: 2026-11-24T12:04:18+05:30
+      why: FTR-057's tests_due/button_text, manual::waiting rows and GroupView manual plan are unchanged by FTR-056; 7e65e41 only makes manual.rs and releases.rs match an item through answers_to, and 804b082 adds a recode group beside, not inside, the Manual group.
+      prepared: 20261125T095235Z-text-check
+      edits:
+      - 59c2c928435a6cb1ded373999754a33dcac8e81f
+    - target: item:FTR-058
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:35:01.635543538Z
+      rev: 804b082b063dc22c5f1a528ecce536a7d97a5696
+      text_changed_at: 2026-11-17T01:03:59+05:30
+      why: FTR-058 keys timing rows by item code; FTR-056 T10 added timings::tests::an_earlier_code_still_finds_the_run_rows_of_the_item, which is in timings.rs, so a run row under an earlier code still counts for the item and no FTR-058 sentence became false
+      prepared: 20261117T133501Z-text-check
+    - target: item:FTR-077
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:35:03.393318228Z
+      rev: 1cbbe12f1caf21d9f06023b18736aa2ec29f3793
+      text_changed_at: 2026-11-17T12:52:21+05:30
+      why: FTR-077's scope list of reads v0.8.0 adds (including test durations FTR-058) names no item-code behaviour that aliases change; its reads are by position and not by item code lookup
+      prepared: 20261117T133503Z-text-check
+    - target: item:MNT-009
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:39:39.921315103Z
+      rev: 804b082b063dc22c5f1a528ecce536a7d97a5696
+      text_changed_at: 2026-11-25T16:04:47+05:30
+      why: The 25 Nov edit to MNT-009's spec only replaced its Affects-docs line naming docs/guide/reference/cli.md with a note that the hand-written command reference is unchanged; this item's claims in MNT-009 are untouched and still hold.
+      prepared: 20261125T103939Z-text-check
+      edits:
+      - 7d5c50d3ee74e60b19cdd703a40109aaa958656f
+    branch_heads:
+      feat/FTR-056-rename-an-item-s-code-and-keep-the-old-c: e92d2a83d61afe6493a5684b2b3ec889b21ac409
+    position: e92d2a83d61afe6493a5684b2b3ec889b21ac409
+    docs_read:
+      docs/guide/reference/cli.md: e6aa0f50de604de4504a0719903c2b1ef881302a
+      docs/guide/reference/data-layout.md: 155d9436fdca4e91c0794bf06a7446e27203626b
+      docs/guide/using/everyday.md: 0b658240a257f0de4f54120282f6060647e3d0a1
+      docs/guide/using/the-monitor.md: 07367b495bd1a966649395a5ef395ece1e68a7a4
+      docs/guide/using/traceability.md: 0706919928ec27484b0c9e044240dc8f8d2f5324
 history:
 - at: 2026-11-17T06:42:51.578153648Z
   from: Planned
   to: In Progress
 created_at: 2026-11-16T14:22:10.573701353Z
-updated_at: 2026-11-25T09:14:36.267562526Z
+updated_at: 2026-11-25T10:46:11.673201825Z

@@ -255,6 +255,153 @@ definition:
     note: spec wording corrected to as built, 17 Nov; no requirement changed
     status: In Progress
     origin: terminal
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T10:45:53.584159202Z
+    rev: 7f099fa3a11175ce
+    parts:
+      goals/G-4: ca6587b09b8ed8a7
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 55247d8a1dd0a96f
+      "requirements/R-1/tests/docsbuilt::tests::a_commit_under_an_earlier_code_counts_for_the_item": ae4a7546b63991ad
+      "requirements/R-1/tests/docsbuilt::tests::a_doc_touched_by_a_refs_commit_on_another_branch_reads_as_built": b80a87360e41d74e
+      "requirements/R-1/tests/docsbuilt::tests::a_doc_written_in_an_earlier_merged_wave_reads_as_built": 71bea1313a9132c9
+      requirements/R-2: 9cc4a2b6d0271f71
+      "requirements/R-2/tests/docsbuilt::tests::a_branch_merged_into_its_release_still_reads_its_changed_docs_as_built": 7a4638ec0159b12d
+      "requirements/R-2/tests/docsbuilt::tests::an_unmerged_commit_without_a_trailer_on_the_branch_still_counts": d12267d349a31762
+      requirements/R-3: e71f6197765652d2
+      "requirements/R-3/tests/docsbuilt::tests::a_merged_branch_that_changed_nothing_still_reads_as_not_built": 52dd0207e83ae9d6
+      "requirements/R-3/tests/docsbuilt::tests::a_refs_commit_before_the_build_stage_does_not_count": b68b9c39f045d7cd
+      "requirements/R-3/tests/docsbuilt::tests::another_items_commit_through_a_catch_up_merge_does_not_count": 8d1efca78e06ad76
+      requirements/R-4: a621714da9e07f54
+      "requirements/R-4/tests/docsbuilt::tests::a_chain_of_renames_is_followed_to_the_path_today": 4ad2458edbaf9f4e
+      "requirements/R-4/tests/docsbuilt::tests::a_doc_listed_under_its_old_path_is_judged_at_its_new_path": 226aded0deacf99e
+      "requirements/R-4/tests/docsbuilt::tests::a_signoff_pins_and_lapses_on_the_moved_path": fb4d360553fb53cb
+      requirements/R-5: 2ee915fa8e98abb0
+      "requirements/R-5/tests/docsbuilt::tests::a_name_that_is_no_file_says_so": b26370f4a38bd60c
+      requirements/R-6: d4a932ed763dd06c
+      "requirements/R-6/tests/docsbuilt::tests::the_repository_docs_cost_one_log_and_at_most_one_rename_log": 2ff8904ab2a3a136
+      requirements/R-7: 34639a47fc63f531
+      "requirements/R-7/tests/walkthrough: kanbanr check FTR-033, FTR-048, FTR-049, FTR-058 and FTR-076 on a copy of this board from this repository list no repository doc their Refs commits wrote, and name docs by their docs/guide paths": c5032c4dea90a241
+      statement: 2dd409a59455b160
+      zachman/how: bc0fcf1ba7313065
+      zachman/what: e6307d8546be1110
+      zachman/when: ad9c5bc7376f5b16
+      zachman/where: df441fb34d7468a1
+      zachman/who: 6dbaecf312cbb1e8
+      zachman/why: e612802511825ae8
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/data-flow.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:01:08.766230898Z
+      rev: e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b
+      text_changed_at: 2026-11-17T19:22:48+05:30
+      why: "The doc's repository-docs rule (branch diff by changed_since_fork, or docsbuilt::refs_touched: one git log --all --no-merges over Refs commits since build_started_at) matches e299ee9 in docsbuilt.rs; its --since mention is kanbanr drift's own."
+      prepared: 20261124T050108Z-text-check
+      edits:
+      - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+      - 5fdae2825327dd6ee27c092fb944919b4c52060e
+      - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+    - target: doc:design/process-as-configuration.md
+      outcome: corrected
+      correction: DEF-105
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:32:05.970365873Z
+      rev: 23946dcba8bb5bca338852729a2159a02752cf1a
+      text_changed_at: 2026-11-17T19:02:04+05:30
+      prepared: 20261117T133205Z-text-check
+      edits:
+      - 007ac34d375ef58a1038dff3bb71046dfc12c40f
+      - bb3ffc3fd21d57cfba9f41a4a85d90a5b50e7c6c
+    - target: item:DEF-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:01:20.309273569Z
+      rev: 23946dcba8bb5bca338852729a2159a02752cf1a
+      text_changed_at: 2026-11-17T19:27:06+05:30
+      why: DEF-033's behaviour lines (87 and 110) already say a repository doc counts as written when changed on the item's branch or touched since the build stage by a non-merge Refs commit (DEF-105), which is what docsbuilt.rs now does; its Design for changed_files is the plan of its own date.
+      prepared: 20261124T050120Z-text-check
+      edits:
+      - 65e6035d01849e0bd7b4485334dd6c9d13e32ae7
+    - target: item:DEF-091
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:32:30.870146939Z
+      rev: 23946dcba8bb5bca338852729a2159a02752cf1a
+      text_changed_at: 2026-11-17T01:42:57+05:30
+      why: DEF-091's changed_since_fork rule (a merged branch is read from its fork point) is kept by DEF-105 as source (b) and unchanged in coderepo.rs; its R-3 still holds because a doc touched by neither source still reads as not built.
+      prepared: 20261117T133230Z-text-check
+    - target: item:DEF-106
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:01:31.589357821Z
+      rev: e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b
+      text_changed_at: 2026-11-17T19:31:23+05:30
+      why: DEF-106 designs path_history (git log --no-merges --raw) and items_changes (git log --no-merges --all --grep) as its own history reads; DEF-105 added a separate git log call in docsbuilt::refs_touched and changed neither of those or their parity tests.
+      prepared: 20261124T050131Z-text-check
+      edits:
+      - af1af53838e0a2cece643fbec1858bf46e5da2e3
+    - target: item:FTR-060
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:32:44.971965691Z
+      rev: e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b
+      text_changed_at: 2026-11-17T04:33:53+05:30
+      why: FTR-060 already writes its docs under docs/guide (it says MNT-002 renames docs/src first) and lists them under Affects docs, so DEF-105's rename resolution leaves its text true.
+      prepared: 20261117T133244Z-text-check
+    - target: item:FTR-062
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:32:56.686036116Z
+      rev: e299ee9fa5f28fa6c956209d2363db6fad17e18d
+      text_changed_at: 2026-11-17T04:51:21+05:30
+      why: FTR-062 lists its repository docs under docs/guide already (noting MNT-002's rename) and says nothing on how docs-folded judges them, so DEF-105's resolution leaves it true.
+      prepared: 20261117T133256Z-text-check
+    - target: item:FTR-076
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:01:39.041275112Z
+      rev: e299ee9fa5f28fa6c956209d2363db6fad17e18d
+      text_changed_at: 2026-11-17T19:31:24+05:30
+      why: FTR-076 names --all only in the lesson counts rule (kanbanr lessons --all), unrelated to the git log --all DEF-105 added in docsbuilt.
+      prepared: 20261124T050139Z-text-check
+      edits:
+      - 17711ae446e046c2910579fe736252a8d0b8088c
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:33:10.940661566Z
+      rev: 23946dcba8bb5bca338852729a2159a02752cf1a
+      text_changed_at: 2026-11-17T00:45:38+05:30
+      why: MNT-002 records the docs/src to docs/guide move and its URL, config and fixture effects; DEF-105 only resolves old names after that move and MNT-002 states nothing about how check judges an item's listed paths.
+      prepared: 20261117T133310Z-text-check
+    - target: item:MNT-014
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:33:27.282653627Z
+      rev: e33c9a1c0ec6ea4bc6983b024f3463d0d46ec38b
+      text_changed_at: 2026-11-17T16:12:23+05:30
+      why: MNT-014 moves board-history questions onto DEF-106's PathHistory and names no repository-docs judgement; DEF-105's one Refs log and one rename log run on the code repository in docsbuilt.rs and touch none of what MNT-014 describes.
+      prepared: 20261117T133327Z-text-check
+    branch_heads:
+      fix/DEF-105-check-reports-an-item-s-repository-docs: 23946dcba8bb5bca338852729a2159a02752cf1a
+    position: 23946dcba8bb5bca338852729a2159a02752cf1a
+    docs_read:
+      CHANGELOG.md: 3e6fadc82169ded34a174c264bbced0e81cb45ef
+      docs/guide/project/changelog.md: 3e6fadc82169ded34a174c264bbced0e81cb45ef
   affects_docs:
   - design/data-flow.md
 history:
@@ -262,4 +409,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T08:28:45.281157488Z
-updated_at: 2026-11-25T09:16:37.69933692Z
+updated_at: 2026-11-25T10:45:53.585346732Z

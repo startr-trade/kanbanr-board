@@ -198,6 +198,191 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T10:46:15.039032737Z
+    rev: 52e5069adc3669fa
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-4: ca6587b09b8ed8a7
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: b456e519694a2128
+      "requirements/R-1/tests/local_mode::feature_define_stores_the_canonical_iso_spelling": 328fbfbb6df11e61
+      "requirements/R-1/tests/vocab::tests::a_tag_carried_unchanged_is_kept_as_stored": 7f86e81102245387
+      "requirements/R-1/tests/vocab::tests::iso_tags_are_stored_in_their_canonical_spelling": 225a93cfc2077470
+      requirements/R-2: 6b53040bce9cbf3b
+      "requirements/R-2/tests/vocab::tests::an_unknown_iso_tag_is_refused_with_the_nine_and_portability_names_flexibility": fa51b5e76d4969cf
+      requirements/R-3: b5309bea47e18c14
+      "requirements/R-3/tests/adr::tests::adr_new_writes_one_spelling_and_refuses_an_unknown_value": f192283487cc2475
+      "requirements/R-3/tests/local_mode::adr_new_refuses_an_unknown_zachman_column": 32de9c72635de3d5
+      requirements/R-4: b4b6f3caac155dd7
+      "requirements/R-4/tests/adr::tests::an_adr_is_read_in_canonical_form_whatever_its_case": a9966bc479237575
+      requirements/R-5: 0260f7d801d984d8
+      "requirements/R-5/tests/doctor::tests::a_quality_spelled_two_ways_counts_as_one": 1d896df1de75adab
+      "requirements/R-5/tests/vocab::tests::the_tallies_count_each_value_once_whatever_its_spelling": 855812f8a7010322
+      requirements/R-6: 6f2dc201b44402d1
+      "requirements/R-6/tests/doctor::tests::doctor_warns_of_an_adr_naming_an_unknown_zachman_column": 3c550a811fecc64a
+      statement: 72784a6672982ecb
+      zachman/how: 24c7e0d30cd0a283
+      zachman/what: 934f7178f16ac74f
+      zachman/when: 8b2b2aee83a26600
+      zachman/where: 05867ad4c20bd98a
+      zachman/who: 250fc8b01abebd48
+      zachman/why: 654ed269b1b71b22
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:50:16.872810833Z
+      rev: 43bbddd339b6297b3e55389e489a936ade4a14e6
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: "The plan lists MNT-009 T1 as vocab.rs, T4 as the doctor.rs step (X22: MNT-009 T4 then DEF-070 then DEF-075 T4) and T2 on store.rs; MNT-009 added a vocab module (canonical ISO 25010 tags and Zachman columns), made the definition write store new tags canonical in store.rs, made adr new/create_with_body refuse unknown values, made doctor count a quality once and warn on an unknown Zachman column, and reworded one adr new help line in main.rs, matching those tasks, so the dated plan records its moment accurately."
+      prepared: 20261124T035016Z-text-check
+    - target: item:DEF-066
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:50:27.399148232Z
+      rev: 91b1f435170b95f6cf6f63554b48ccd04d332fa6
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: DEF-066 names lib.rs only for its position work; MNT-009 added a vocab module (canonical ISO 25010 tags and Zachman columns), made the definition write store new tags canonical in store.rs, made adr new/create_with_body refuse unknown values, made doctor count a quality once and warn on an unknown Zachman column, and reworded one adr new help line in main.rs and lib.rs gained only a pub mod vocab line, so nothing DEF-066 says about positions is affected.
+      prepared: 20261124T035027Z-text-check
+    - target: item:DEF-070
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:50:42.385791284Z
+      rev: 43bbddd339b6297b3e55389e489a936ade4a14e6
+      text_changed_at: 2026-11-17T03:21:43+05:30
+      why: DEF-070 plans the docs-declared check in doctor.rs and the shared rule in store.rs; MNT-009 added a vocab module (canonical ISO 25010 tags and Zachman columns), made the definition write store new tags canonical in store.rs, made adr new/create_with_body refuse unknown values, made doctor count a quality once and warn on an unknown Zachman column, and reworded one adr new help line in main.rs Those changes sit in other functions, and the plan orders itself after MNT-009 T4 on doctor.rs.
+      prepared: 20261124T035042Z-text-check
+    - target: item:DEF-075
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:50:57.854789036Z
+      rev: 43bbddd339b6297b3e55389e489a936ade4a14e6
+      text_changed_at: 2026-11-17T01:04:03+05:30
+      why: DEF-075 plans undeclared_docs_warning, doctor's scan_declared_docs and Store::check_gate; MNT-009 added a vocab module (canonical ISO 25010 tags and Zachman columns), made the definition write store new tags canonical in store.rs, made adr new/create_with_body refuse unknown values, made doctor count a quality once and warn on an unknown Zachman column, and reworded one adr new help line in main.rs None of those functions changed, and the plan puts DEF-075 T4 after MNT-009 T4 on doctor.rs.
+      prepared: 20261124T035057Z-text-check
+    - target: item:FTR-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:51:16.342810896Z
+      rev: 40ba70ed1775a2a05ad05f8f69502bd85fdf7b19
+      text_changed_at: 2026-11-08T10:31:20+05:30
+      why: FTR-002 names main.rs for the gate-requirement commands; MNT-009 changed only one adr new help string there, which FTR-002 does not describe.
+      prepared: 20261124T035116Z-text-check
+    - target: item:FTR-003
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:51:29.994540168Z
+      rev: 40ba70ed1775a2a05ad05f8f69502bd85fdf7b19
+      text_changed_at: 2026-11-17T19:27:59+05:30
+      why: FTR-003 names main.rs for the position and view commands; MNT-009 changed only an adr new help string there, so its design of those commands holds.
+      prepared: 20261124T035129Z-text-check
+      edits:
+      - 21f5ec683932fe928f60ee4ced05acd21b51bd10
+    - target: item:FTR-005
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:52:21.344189716Z
+      rev: 91b1f435170b95f6cf6f63554b48ccd04d332fa6
+      text_changed_at: 2026-11-17T19:27:59+05:30
+      why: FTR-005 names main.rs, doctor.rs and lib.rs for the catalog and facts (facts.rs, its own vocabulary). MNT-009 added a vocab module (canonical ISO 25010 tags and Zachman columns), made the definition write store new tags canonical in store.rs, made adr new/create_with_body refuse unknown values, made doctor count a quality once and warn on an unknown Zachman column, and reworded one adr new help line in main.rs; the facts vocabulary is separate and untouched.
+      prepared: 20261124T035221Z-text-check
+      edits:
+      - 3ec351071a5a1e799fcb39de5b4f0ffe8141c6e4
+    - target: item:FTR-016
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:52:28.785341578Z
+      rev: 40ba70ed1775a2a05ad05f8f69502bd85fdf7b19
+      text_changed_at: 2026-11-17T12:37:32+05:30
+      why: FTR-016 names main.rs and doctor.rs for the katalogr link and its doctor line; MNT-009 added a vocab module (canonical ISO 25010 tags and Zachman columns), made the definition write store new tags canonical in store.rs, made adr new/create_with_body refuse unknown values, made doctor count a quality once and warn on an unknown Zachman column, and reworded one adr new help line in main.rs Neither the link commands nor its doctor finding changed.
+      prepared: 20261124T035228Z-text-check
+    - target: item:FTR-026
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:52:45.654703185Z
+      rev: 40ba70ed1775a2a05ad05f8f69502bd85fdf7b19
+      text_changed_at: 2026-11-08T10:31:20+05:30
+      why: FTR-026 names main.rs for the post-tag release stages; MNT-009 changed only an adr new help string there.
+      prepared: 20261124T035245Z-text-check
+    - target: item:FTR-030
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:53:00.21542574Z
+      rev: 40ba70ed1775a2a05ad05f8f69502bd85fdf7b19
+      text_changed_at: 2026-11-17T01:43:01+05:30
+      why: FTR-030 names main.rs for the hosting commands and store.rs for sync reads; MNT-009 added a vocab module (canonical ISO 25010 tags and Zachman columns), made the definition write store new tags canonical in store.rs, made adr new/create_with_body refuse unknown values, made doctor count a quality once and warn on an unknown Zachman column, and reworded one adr new help line in main.rs The store.rs edit is confined to the definition write, which FTR-030 does not plan to change.
+      prepared: 20261124T035300Z-text-check
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:53:16.114287269Z
+      rev: 91b1f435170b95f6cf6f63554b48ccd04d332fa6
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: "FTR-033's plan uses adr::create_with_body for a baseline constraint's ADR with quality: entry.iso25010 and plans main.rs commands and doctor lines; MNT-009 added a vocab module (canonical ISO 25010 tags and Zachman columns), made the definition write store new tags canonical in store.rs, made adr new/create_with_body refuse unknown values, made doctor count a quality once and warn on an unknown Zachman column, and reworded one adr new help line in main.rs create_with_body now canonicalises strictly, but pack values are ISO 25010 names, so the plan holds."
+      prepared: 20261124T035316Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-039
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:53:21.651177494Z
+      rev: 40ba70ed1775a2a05ad05f8f69502bd85fdf7b19
+      text_changed_at: 2026-11-17T19:29:44+05:30
+      why: FTR-039 line 173 already says the judgement check runs after MNT-009's canonicalise_iso in set_feature_definition_on, which is what store.rs now does; its main.rs and doctor.rs plans are unaffected by MNT-009.
+      prepared: 20261124T035321Z-text-check
+      edits:
+      - 21172a87bc63e19505ef32a88ae7c3206536c262
+    - target: item:FTR-056
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:43:05.898772426Z
+      rev: 40ba70ed1775a2a05ad05f8f69502bd85fdf7b19
+      text_changed_at: 2026-11-25T14:40:27+05:30
+      why: FTR-056 says an approval's revision is content_rev() over the definition's canonical JSON, which holds no code, so a rename leaves approvals intact; MNT-009 only canonicalises newly written ISO tag spellings (vocab::canonicalise_iso, keeping unchanged ones so approvals don't lapse), changed the doctor's quality count and one adr-new help line, none touching rename or code allocation.
+      prepared: 20261125T094305Z-text-check
+      edits:
+      - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+      - d8dba2813f6e7e54b641d0d32c9e98eb52103aff
+    - target: item:FTR-058
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:54:20.459893776Z
+      rev: 40ba70ed1775a2a05ad05f8f69502bd85fdf7b19
+      text_changed_at: 2026-11-17T01:03:59+05:30
+      why: FTR-058 plans test durations through capture (main.rs), store.rs and a doctor.rs finding; MNT-009 added a vocab module (canonical ISO 25010 tags and Zachman columns), made the definition write store new tags canonical in store.rs, made adr new/create_with_body refuse unknown values, made doctor count a quality once and warn on an unknown Zachman column, and reworded one adr new help line in main.rs Its Quality lines are requirement tags in its own definition, not the changed functions.
+      prepared: 20261124T035420Z-text-check
+    - target: item:SPK-001
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:00:21.698047837Z
+      rev: 91b1f435170b95f6cf6f63554b48ccd04d332fa6
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: SPK-001 names lib.rs for the position module and the proof of a view at a position; MNT-009 only added a pub mod vocab line to lib.rs, so what SPK-001 says is unaffected.
+      prepared: 20261124T050021Z-text-check
+    branch_heads:
+      feat/MNT-009-normalise-the-iso-25010-tags-on-requirem: 91b1f435170b95f6cf6f63554b48ccd04d332fa6
+    position: 91b1f435170b95f6cf6f63554b48ccd04d332fa6
+    docs_read:
+      CHANGELOG.md: d9aaeb0dc708f2b35232ddc5190048fe3ca2ea8f
   affects_docs:
   - design/data-model.md
 history:
@@ -205,4 +390,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:10.320667042Z
-updated_at: 2026-11-25T10:34:47.341456117Z
+updated_at: 2026-11-25T10:46:15.040052344Z

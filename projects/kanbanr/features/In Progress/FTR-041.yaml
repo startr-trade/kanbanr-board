@@ -787,6 +787,346 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T10:46:01.28033104Z
+    rev: 0d8a909358dbf64b
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 437417aa3235cb49
+      "requirements/R-1/tests/releases::tests::releases_fall_into_current_planned_and_past": 6f2c700de8d088f9
+      "requirements/R-1/tests/view_daemon::the_releases_summary_counts_each_tab": bb5cf18c8de44b6f
+      "requirements/R-1/tests/web::check_releases_tabs_carry_counts_and_open_current_first": 05cb1308a257f48c
+      requirements/R-10: 27e989399929c1a8
+      "requirements/R-10/tests/web::check_releases_filter_reads_no_closed_table": d5126698237f741b
+      "requirements/R-10/tests/web::check_releases_filter_wears_the_kit_search_style": a0c15fb69da0663c
+      requirements/R-2: f0687d0a2e4f383a
+      "requirements/R-2/tests/view_daemon::a_releases_tab_lists_only_its_releases_newest_first": 3709dbd6e550e44a
+      "requirements/R-2/tests/web::check_releases_first_release_is_open_unless_the_url_names_others": 23b96479ae16823f
+      requirements/R-3: 0e33431619c8d4e6
+      "requirements/R-3/tests/web::check_release_blocking_reason_is_shown_once": a387baba2ef5715f
+      "requirements/R-3/tests/web::check_release_header_carries_chips_stepper_and_next_step": baffbc32284fd944
+      requirements/R-4: d31c3570022ede33
+      "requirements/R-4/tests/releases::tests::a_release_item_table_lists_its_items_with_tests_and_signoffs": c18a874ae9285b13
+      "requirements/R-4/tests/view_daemon::a_release_items_route_returns_only_that_release": 0bfa36df4f6b76d0
+      "requirements/R-4/tests/web::check_release_item_table_sorts_filters_and_narrows": c3d0e750164a1be1
+      requirements/R-5: b7b35b97d4966c94
+      "requirements/R-5/tests/web::check_releases_url_names_the_tab_and_open_releases": 9f22b80bf7253b0d
+      requirements/R-6: d016e83fbe459993
+      "requirements/R-6/tests/manual: a release's accordion reads at a glance: its next step, its stage and its items without wrapping": 736c686761481bde
+      "requirements/R-6/tests/web::check_releases_page_reads_only_what_is_open": b0ac3905551562f2
+      requirements/R-7: dbc3fdb23aab3481
+      "requirements/R-7/tests/view_daemon::the_releases_summary_and_a_tab_slice_meet_their_budgets": 2dc594b6f5fb5425
+      requirements/R-8: 442d99ac9f77ca61
+      "requirements/R-8/tests/web::check_release_header_is_two_lines_with_a_dot_stepper": cb9d6b268fe427e4
+      requirements/R-9: ec413ac7f008c389
+      "requirements/R-9/tests/web::check_releases_read_plans_only_for_current_and_open_releases": 22b2ed155b6f9abb
+      statement: 68158c68c7a5288f
+      zachman/how: 7b2f27580c45e32d
+      zachman/what: 26c35546dcc90eb1
+      zachman/when: 7566f5c3ee5818e0
+      zachman/where: 77ab432a6e0d35b4
+      zachman/who: 95c3d3f24d568493
+      zachman/why: a8b965af0a57f219
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/data-flow.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:46:16.023789641Z
+      rev: 1b6c3002136275eaf26081175e6ef0f8b53ef64d
+      text_changed_at: 2026-11-17T19:22:48+05:30
+      why: "The doc's claims (release add --patch-of --from-failed-tag, Promote to candidate again under the primary button, the panel in place of the plain form, notes beside the section) still hold: FTR-041 only moved ReleaseButton, TagPanel and RecordResult unchanged into releases/ReleaseActions.tsx and made the page tabbed (additive ?scope, /releases/summary and /releases/{v}/items routes; the unscoped list is as before), and its main.rs edit is one test reading the moved file; flagged flags (--passed, --commit, --patch-of, --reason) are unchanged CLI flags. The flag names were flagged only because the moved source text contains them."
+      prepared: 20261125T094616Z-text-check
+      edits:
+      - 28feb974a17879c16bba05ce4335bc080ca1a8fd
+      - 81ce0e427a4668ae959d26b689298c4148cfe350
+      - 344fa138861768d137cecd9236feb5378a405dc6
+      - cbe762dce8cb3f3f6f50aeb3b0ffe5c3e729edf5
+      - fd5e22ddb5bc83243af59eeb17e2a25f782339ca
+      - f10a9ae9bc26cc9950a9469a07e4d663f410bf4c
+      - d4c84fcb3cc42c0111df6eb6d13587444fce10b3
+      - 152fdfaf542228a053ae56f9dd010d439443a13c
+      - 54f6dcf578af0810c389a9db207dc18da27c1201
+      - 3fde543b6acc3a4c9d0c5707d978b1457300428c
+      - e167c637a947846ee2cb420dc7d7fc3fe44d9080
+      - b496945fb45efa25a6c9d4bf87a2de5b07a17152
+      - 297f6df496ecd6ab75e50c42b11979bd18939a80
+      - feb2834372e70efc83122ec32544abb23c5fec9e
+      - a0163d072269950982870aadc737c1af3aa53879
+      - b37c06543f51d278217b4470655e2f3c0e8faceb
+      - 8668bacc73567ec0be01b936632a5ad0066429e4
+      - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+      - 5fdae2825327dd6ee27c092fb944919b4c52060e
+      - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+    - target: doc:notes/monitor-ui-audit-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:46:23.754032265Z
+      rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+      text_changed_at: 2026-11-16T13:26:21+05:30
+      why: A dated audit of the Releases page on 16 Nov (11 requests, 6 plan reads, 230 px tiles, styles.css gaps); FTR-041 later rebuilt the page, but the note records its moment accurately and still names styles.css as it then was.
+      prepared: 20261125T094623Z-text-check
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:46:27.608273315Z
+      rev: b762d726490649d160858d795ddb4debdccfb174
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: "A dated build plan: its X2/X3 chains (releases.rs, ReleasesPage.tsx -> pages/releases/*, ci.yml, types.ts) record the order agreed on 17 Nov, and FTR-041 did build T1..T4 into releases.rs, dispatch routes and pages/releases/* in that order."
+      prepared: 20261125T094627Z-text-check
+    - target: item:DEF-034
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:46:31.254898687Z
+      rev: b762d726490649d160858d795ddb4debdccfb174
+      text_changed_at: 2026-11-17T01:03:50+05:30
+      why: DEF-034's spec records the Releases page printing the list as served and T4 putting AskFirst on ReleasesPage's buttons at its own moment; its requirement (newest first by version, button text, undo) is intact, and FTR-041 keeps the unscoped list order and moves the buttons unchanged into ReleaseActions.tsx. FTR-041 only moved ReleaseButton, TagPanel and RecordResult unchanged into releases/ReleaseActions.tsx and made the page tabbed (additive ?scope, /releases/summary and /releases/{v}/items routes; the unscoped list is as before), and its main.rs edit is one test reading the moved file; flagged flags (--passed, --commit, --patch-of, --reason) are unchanged CLI flags.
+      prepared: 20261125T094631Z-text-check
+    - target: item:DEF-049
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:46:34.922730237Z
+      rev: b762d726490649d160858d795ddb4debdccfb174
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: DEF-049 says the Releases page tag panel names the patch path (release add --patch-of <V> ...) when the tag run failed; FTR-041 moved TagPanel unchanged into ReleaseActions.tsx and kept it in the body. FTR-041 only moved ReleaseButton, TagPanel and RecordResult unchanged into releases/ReleaseActions.tsx and made the page tabbed (additive ?scope, /releases/summary and /releases/{v}/items routes; the unscoped list is as before), and its main.rs edit is one test reading the moved file; flagged flags (--passed, --commit, --patch-of, --reason) are unchanged CLI flags.
+      prepared: 20261125T094634Z-text-check
+    - target: item:DEF-057
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:46:38.672795409Z
+      rev: b762d726490649d160858d795ddb4debdccfb174
+      text_changed_at: 2026-11-16T19:55:11+05:30
+      why: DEF-057 says ReleasesPage's ReleaseButton shows Promote to candidate again under the primary button (T3 file list is its own moment); FTR-041's ReleaseActions.tsx keeps the release-again block (action.again in header and body variants), so the behaviour holds. FTR-041 only moved ReleaseButton, TagPanel and RecordResult unchanged into releases/ReleaseActions.tsx and made the page tabbed (additive ?scope, /releases/summary and /releases/{v}/items routes; the unscoped list is as before), and its main.rs edit is one test reading the moved file; flagged flags (--passed, --commit, --patch-of, --reason) are unchanged CLI flags.
+      prepared: 20261125T094638Z-text-check
+    - target: item:DEF-071
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:46:42.586345318Z
+      rev: b762d726490649d160858d795ddb4debdccfb174
+      text_changed_at: 2026-11-17T19:31:08+05:30
+      why: DEF-071 says the disabled button's own reason sits beside the button (disabledWhy, ReleasesPage.tsx:374 as it was); FTR-041's header variant of ReleaseButton still shows disabledWhy (ReleaseActions.tsx lines ~119), so the requirement holds and the file cite is plan-time. FTR-041 only moved ReleaseButton, TagPanel and RecordResult unchanged into releases/ReleaseActions.tsx and made the page tabbed (additive ?scope, /releases/summary and /releases/{v}/items routes; the unscoped list is as before), and its main.rs edit is one test reading the moved file; flagged flags (--passed, --commit, --patch-of, --reason) are unchanged CLI flags.
+      prepared: 20261125T094642Z-text-check
+      edits:
+      - da9644c71e95c55ca69344715db18d1ecfaf4327
+    - target: item:DEF-077
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:46:46.275205812Z
+      rev: b762d726490649d160858d795ddb4debdccfb174
+      text_changed_at: 2026-11-17T03:31:25+05:30
+      why: DEF-077's cited files (releases.rs, ReleasesPage.tsx, check-release-action.mjs) record its own change; FTR-041 added scope/summary/slice reads to releases.rs without touching work_out's patch planning, and the page edits are unchanged moves. FTR-041 only moved ReleaseButton, TagPanel and RecordResult unchanged into releases/ReleaseActions.tsx and made the page tabbed (additive ?scope, /releases/summary and /releases/{v}/items routes; the unscoped list is as before), and its main.rs edit is one test reading the moved file; flagged flags (--passed, --commit, --patch-of, --reason) are unchanged CLI flags.
+      prepared: 20261125T094646Z-text-check
+    - target: item:DEF-078
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:46:50.020212492Z
+      rev: c1a9640c303929b9d72a55c70a180570a2fcb32e
+      text_changed_at: 2026-11-17T19:27:46+05:30
+      why: DEF-078 is about patch notes (releases::notes, release add --patch-of); FTR-041's releases.rs commit only adds Scope, summary, slice and items_table, leaving notes and work_prepare alone, and the --patch-of flag is unchanged.
+      prepared: 20261125T094650Z-text-check
+      edits:
+      - 70dbde7b36031bcaf532835eaa3d6fb4cfb43622
+    - target: item:DEF-081
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:46:53.764046559Z
+      rev: b762d726490649d160858d795ddb4debdccfb174
+      text_changed_at: 2026-11-17T19:27:07+05:30
+      why: DEF-081 says Review and Releases are moved off the whole-board fetch by FTR-038 and FTR-041 and are exempt until then; FTR-041 did that (ReleasesPage has no getProject, the exempt entry in check-whole-board.mjs is gone, EXEMPT is now empty), exactly as the item decided.
+      prepared: 20261125T094653Z-text-check
+      edits:
+      - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+    - target: item:DEF-088
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:46:57.555458239Z
+      rev: c1a9640c303929b9d72a55c70a180570a2fcb32e
+      text_changed_at: 2026-11-17T06:00:10+05:30
+      why: DEF-088 is about release notes --changelog section headings (releaseprep fill_section, set_release_notes); FTR-041 added reads to releases.rs only and its main.rs change is a test; the notes write is untouched.
+      prepared: 20261125T094657Z-text-check
+    - target: item:DEF-095
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:47:01.463152004Z
+      rev: b762d726490649d160858d795ddb4debdccfb174
+      text_changed_at: 2026-11-17T04:58:33+05:30
+      why: DEF-095 says the Prepared, not required panel lists open gate-result views no form shows, and its X3 line says FTR-041 T4 carries the panel into releases/ReleaseBody.tsx and moves its check path; ReleaseBody.tsx now holds PreparedNotRequired and check-releases-prepared.mjs reads it, as written.
+      prepared: 20261125T094701Z-text-check
+    - target: item:FTR-016
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:47:05.308089591Z
+      rev: b762d726490649d160858d795ddb4debdccfb174
+      text_changed_at: 2026-11-17T12:37:32+05:30
+      why: FTR-016 plans the snapshot status in releases/ReleaseBody.tsx and a releases.rs Release.snapshot field; FTR-041 created ReleaseBody.tsx and only added read functions to releases.rs, so the plan's targets exist as it names them and nothing is contradicted.
+      prepared: 20261125T094705Z-text-check
+    - target: item:FTR-022
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:47:09.183569282Z
+      rev: b762d726490649d160858d795ddb4debdccfb174
+      text_changed_at: 2026-11-08T11:29:24+05:30
+      why: FTR-022 says a Remove button shows on a planned release row without stage, branch or children (ReleasesPage.tsx, api.removeRelease) and names kanbanr config cadence --releases on; ReleasesPage.tsx still calls api.removeRelease and the page still shows that --releases command, so both hold.
+      prepared: 20261125T094709Z-text-check
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:47:13.001816877Z
+      rev: ef8a810bba50ab6d1f3454588c3c41a3272404bb
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: "FTR-033 says kanbanr release stages and the Releases page show 'requires sast (baseline B-007)'; FTR-041's page keeps that through releases/BaselineStageGates.tsx ('main: requires `ci` (baseline B-001)') and its releases.rs additions leave plan_promotion's gate judging alone."
+      prepared: 20261125T094713Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:47:16.769418682Z
+      rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+      text_changed_at: 2026-11-25T14:37:38+05:30
+      why: FTR-038 names ci.yml, package.json, check-whole-board.mjs, render.mjs, urls.ts, styles.css and types.ts as files it edits and says Releases moves off the whole-board fetch in FTR-041; FTR-041 added its own urls, types, check steps and CSS beside FTR-038's with no overlap in what FTR-038 states.
+      prepared: 20261125T094716Z-text-check
+      edits:
+      - 6c1b159dff898aff408d62c1b96e847389969b31
+      - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+    - target: item:FTR-039
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:47:24.297458937Z
+      rev: f10fa95d7f316fae0c781ef221f00b75cb50e343
+      text_changed_at: 2026-11-17T19:29:44+05:30
+      why: FTR-039 says releases::untested lists requirements with no green test (releases.rs) and plans types.ts changes; FTR-041's releases.rs additions (Scope, summary, slice, items_table) do not touch untested or the cut, so its claim holds.
+      prepared: 20261125T094724Z-text-check
+      edits:
+      - 21172a87bc63e19505ef32a88ae7c3206536c262
+    - target: item:FTR-040
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:47:32.046979615Z
+      rev: ef8a810bba50ab6d1f3454588c3c41a3272404bb
+      text_changed_at: 2026-11-25T14:40:26+05:30
+      why: FTR-040 plans routes, ci.yml, package.json, api.ts, types.ts for the multi-board read-only server; FTR-041's additive release routes and api getters are served per board with the same store_for path, and nothing FTR-040 states about --board or read-only routes is changed.
+      prepared: 20261125T094732Z-text-check
+      edits:
+      - eb744323705694e5bcab32b09cdc691d6af2e492
+    - target: item:FTR-043
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:47:39.636489685Z
+      rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+      text_changed_at: 2026-11-17T09:35:01+05:30
+      why: FTR-043 names the shared ci.yml, package.json, urls.ts, render.mjs, styles.css, types.ts and background.rs it edits and sits after FTR-041 in the build plan's styles.css and background.rs chains; FTR-041 built its own entries without altering any FTR-043 statement.
+      prepared: 20261125T094739Z-text-check
+    - target: item:FTR-045
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:47:43.515957093Z
+      rev: 1db01f2f93ff1c9f9c8206b1c9683c0d1fab1870
+      text_changed_at: 2026-11-24T12:07:02+05:30
+      why: FTR-045 plans the background drift computation plus api.ts/urls.ts/types.ts and routes.rs edits; FTR-041 added the warmed /releases/summary beside it in background.rs and routes.rs without changing the drift route or its cache, so FTR-045's statements stand.
+      prepared: 20261125T094743Z-text-check
+      edits:
+      - cc7da6ba2eb6c9169919261a7d65f4470f9e57c5
+      - 249a7a1525645577099304bb5d565bc32ec7cc4b
+    - target: item:FTR-046
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:47:47.225127973Z
+      rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+      text_changed_at: 2026-11-17T19:29:53+05:30
+      why: FTR-046 says DataTable, tokens (--sp-1, --text-muted) and render.mjs are built by it and that FTR-038, FTR-041 and others adopt them; FTR-041 used the kit and only changed DataTable's useNarrow to read the width on first draw and added CSS using those tokens, leaving the contract the text states.
+      prepared: 20261125T094747Z-text-check
+      edits:
+      - 25eda99138853088d85c978bfe6ffb92987f8431
+    - target: item:FTR-047
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:47:55.252286482Z
+      rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+      text_changed_at: 2026-11-17T19:30:08+05:30
+      why: FTR-047 plans the grouped nav and its CSS/CI wiring (ci.yml, package.json, render.mjs, styles.css); FTR-041's additions to those files are its own Releases checks and rules, with no change to the nav behaviour the item states.
+      prepared: 20261125T094755Z-text-check
+      edits:
+      - 6de2cffe88c03184dd8ce6745a4e6daedb14dcc4
+    - target: item:FTR-048
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:48:03.506158014Z
+      rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+      text_changed_at: 2026-11-17T19:31:15+05:30
+      why: FTR-048 describes the Overview's reads over releases.rs types (StageChange) and a DataTable of goals, plus urls/api additions; FTR-041 only added Scope, ReleasesSummary and slice to releases.rs and left StageChange and DataTable's contract untouched.
+      prepared: 20261125T094803Z-text-check
+      edits:
+      - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+    - target: item:FTR-049
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:48:08.09014961Z
+      rev: 1db01f2f93ff1c9f9c8206b1c9683c0d1fab1870
+      text_changed_at: 2026-11-17T19:31:16+05:30
+      why: FTR-049 plans the item table's selection and 'Move to...' in releases/ReleaseBody.tsx (T7, FTR-041) and a --decision hook in releases.rs; FTR-041 created ReleaseBody.tsx and its item table as that plan expects, and did not change release planning (--reason is the same flag).
+      prepared: 20261125T094808Z-text-check
+      edits:
+      - 0b653f6aa2bb73d7910d7eb18db1b519971904de
+    - target: item:FTR-057
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:48:12.696913268Z
+      rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+      text_changed_at: 2026-11-24T12:04:18+05:30
+      why: FTR-057 says a 'Not due yet' and other sections follow the Manual group and that it edits releases.rs (tests_due) and shared CSS/CI files; FTR-041's releases.rs additions are separate functions, and FTR-057's Holding v<V> ordering reads releases from the same list, so nothing it says changed.
+      prepared: 20261125T094812Z-text-check
+      edits:
+      - 59c2c928435a6cb1ded373999754a33dcac8e81f
+    - target: item:FTR-060
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:48:16.574345676Z
+      rev: f10fa95d7f316fae0c781ef221f00b75cb50e343
+      text_changed_at: 2026-11-17T04:33:53+05:30
+      why: FTR-060 plans task dependency fields (models, dispatch.rs, openapi.rs, types.ts, main.rs); FTR-041's additive release routes and one test edit in main.rs do not touch task fields or their routes.
+      prepared: 20261125T094816Z-text-check
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:48:20.965655105Z
+      rev: ef8a810bba50ab6d1f3454588c3c41a3272404bb
+      text_changed_at: 2026-11-17T00:45:38+05:30
+      why: MNT-002 (docs layout) names releases.rs work_prepare/set_release_notes lines, ci.yml, ci_local.py and package.json and says the docs paths read docs/guide/...; FTR-041 left release notes and docs paths alone and added only its own steps and read functions, and its --patch-of mention is unchanged.
+      prepared: 20261125T094820Z-text-check
+    branch_heads:
+      feat/FTR-041-the-releases-page-groups-releases-into-c: b762d726490649d160858d795ddb4debdccfb174
+      fix/FTR-041-gate-text-test-reads-release-actions: 251e4dfb6b07103edf853f746da029cc8a1656b7
   affects_docs:
   - design/data-flow.md
 history:
@@ -794,4 +1134,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:07:38.862067635Z
-updated_at: 2026-11-25T09:14:28.915574153Z
+updated_at: 2026-11-25T10:46:01.28151279Z

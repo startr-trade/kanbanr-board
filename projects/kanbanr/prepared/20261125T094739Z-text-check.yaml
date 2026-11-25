@@ -1,0 +1,27 @@
+id: 20261125T094739Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:FTR-043
+fields:
+  outcome: confirmed
+  why: FTR-043 names the shared ci.yml, package.json, urls.ts, render.mjs, styles.css, types.ts and background.rs it edits and sits after FTR-041 in the build plan's styles.css and background.rs chains; FTR-041 built its own entries without altering any FTR-043 statement.
+  covers:
+    text_changed_at: 2026-11-17T09:35:01+05:30
+    text_hash: 0984d05788f8ae7a
+    commits:
+    - c9d0cd984d02dfd5838342d09fd656758d991966
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - 1db01f2f93ff1c9f9c8206b1c9683c0d1fab1870
+    - fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+    edits: []
+sources:
+- label: One Plan page joins the Gantt and the Schedule, with Current, Planned and Past tabs and today in focus
+  url: item:FTR-043
+- label: FTR-041 change
+  url: commit:fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+by: Claude
+origin: conversation
+at: 2026-11-25T09:47:39.636489685Z
+rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5

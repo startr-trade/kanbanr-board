@@ -1,0 +1,28 @@
+id: 20261125T094701Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:DEF-095
+fields:
+  outcome: confirmed
+  why: DEF-095 says the Prepared, not required panel lists open gate-result views no form shows, and its X3 line says FTR-041 T4 carries the panel into releases/ReleaseBody.tsx and moves its check path; ReleaseBody.tsx now holds PreparedNotRequired and check-releases-prepared.mjs reads it, as written.
+  covers:
+    text_changed_at: 2026-11-17T04:58:33+05:30
+    text_hash: 9c08f71c362af5c4
+    commits:
+    - 1b6c3002136275eaf26081175e6ef0f8b53ef64d
+    - 251e4dfb6b07103edf853f746da029cc8a1656b7
+    - c9d0cd984d02dfd5838342d09fd656758d991966
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - b762d726490649d160858d795ddb4debdccfb174
+    edits: []
+sources:
+- label: A prepared gate result is shown nowhere when no release stage asks for that gate
+  url: item:DEF-095
+- label: FTR-041 change
+  url: commit:b762d726490649d160858d795ddb4debdccfb174
+by: Claude
+origin: conversation
+at: 2026-11-25T09:47:01.463152004Z
+rev: b762d726490649d160858d795ddb4debdccfb174

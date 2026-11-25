@@ -232,7 +232,8 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     - name: "manual: read cold, the Overview tells the person what needs them and where the work stands, and the person judges that every tile opens the list it counts"
       kind: manual
-      state: planned
+      state: green
+      checked_rev: 981eec4faea492d7f5061ce9b813b71f09ea4417
   - id: R-12
     kind: functional
     text: WHEN the monitor's home page is opened and it serves exactly one project on one board, THE SYSTEM SHALL open that project's Overview instead of the project list
@@ -746,4 +747,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.127420259Z
-updated_at: 2026-11-25T12:04:42.659041241Z
+updated_at: 2026-11-25T18:16:27.663368026Z

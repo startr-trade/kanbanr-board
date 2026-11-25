@@ -1,0 +1,29 @@
+id: 20261125T094803Z-text-check
+kind: text-check
+subject:
+  item: FTR-041
+  target: item:FTR-048
+fields:
+  outcome: confirmed
+  why: FTR-048 describes the Overview's reads over releases.rs types (StageChange) and a DataTable of goals, plus urls/api additions; FTR-041 only added Scope, ReleasesSummary and slice to releases.rs and left StageChange and DataTable's contract untouched.
+  covers:
+    text_changed_at: 2026-11-17T19:31:15+05:30
+    text_hash: d9b0b21a33698294
+    commits:
+    - c1a9640c303929b9d72a55c70a180570a2fcb32e
+    - c9d0cd984d02dfd5838342d09fd656758d991966
+    - f10fa95d7f316fae0c781ef221f00b75cb50e343
+    - ef8a810bba50ab6d1f3454588c3c41a3272404bb
+    - 1db01f2f93ff1c9f9c8206b1c9683c0d1fab1870
+    - fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+    edits:
+    - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+sources:
+- label: A Project Overview as the landing page, led by what needs the person and what is happening now
+  url: item:FTR-048
+- label: FTR-041 change
+  url: commit:fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+by: Claude
+origin: conversation
+at: 2026-11-25T09:48:03.506158014Z
+rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5

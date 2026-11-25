@@ -45,7 +45,8 @@ definition:
     tests:
     - name: tests::gates_block_and_list_what_is_missing
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-2
     kind: functional
     text: WHERE a gate enforces warn, THE SYSTEM SHALL allow the move and report the failing checks.
@@ -91,4 +92,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T17:32:38.853503153Z
-updated_at: 2026-11-25T12:41:21.13954374Z
+updated_at: 2026-11-25T12:42:56.343483348Z

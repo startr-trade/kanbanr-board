@@ -1,0 +1,34 @@
+id: 20261125T100207Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: doc:design/overview.md
+fields:
+  outcome: confirmed
+  why: The 25 Nov edit to design/overview.md only dropped 'proposed' after the ADR-0027 link (it is accepted); this item's lines in the overview are untouched and still match the code.
+  covers:
+    text_changed_at: 2026-11-25T15:26:55+05:30
+    text_hash: 63e26d71251f4e43
+    commits:
+    - f087a243436d3224246ddd5d5700889b35b33cd8
+    - cc8ac841df5a919f5d52b006b528f1e49f264975
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    - a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+    edits:
+    - 2f6abf323a102693e55000795eab76ec88174afa
+    - 9c1b7449b967ee3dbbd5607492efa202c1f30678
+    - 5d262f80bc3f6e167f0c2cf3d51bb2e27eb4f703
+    - 48bc48ea07abce74cff38f560ab2ec2390700414
+    - 4028a1dc09ab8a4df6243706e4cb5304516f54db
+    - 01deebb79d76b36efc4f9f4c9ae3101fbeab15b5
+    - facd050bbdfd9a796a0237c0118d38a71af52c25
+sources:
+- label: Architecture overview
+  url: doc:design/overview.md
+- label: FTR-016 change
+  url: commit:a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+by: Claude
+origin: conversation
+at: 2026-11-25T10:02:07.712248292Z
+rev: a1398ec28c8879fc1b62eff876a02d6c4fa522b4

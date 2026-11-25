@@ -1,0 +1,35 @@
+id: 20261125T195221Z-text-check
+kind: text-check
+subject:
+  item: FTR-033
+  target: item:FTR-039
+fields:
+  outcome: confirmed
+  why: The 26 Nov edit to FTR-039's spec only dropped docs/guide/using/with-claude.md from its Affects docs (the guide needed no change); what this item relies on in FTR-039 is unchanged and still matches the code.
+  covers:
+    text_changed_at: 2026-11-26T01:14:29+05:30
+    text_hash: 44a841334463460f
+    commits:
+    - 40a4b0034b42a7d56e513843215f4d37773f0c58
+    - 8bfb240d79365b57c5b81ac7e404f81d95907f78
+    - 9667c8e3ce3811adc1f39609a466a6c2bb374cf9
+    - 63f242e4fc3a45ac02e56bb8850a313be0374e1e
+    - 0c84e1fd9f43060240e2687255c8e8f3d7be663a
+    - cef14659c8b2730e6a409d238cc00b14f2b2de2c
+    - 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+    - 90b7e73d58fbc760b4f939f6023150a4f957c043
+    - 3d862f1c4769f4362dfd8fe393289772a8f2d547
+    - 76c8ce785e488609a782ee60296d5f772c7ddcc4
+    edits:
+    - 21172a87bc63e19505ef32a88ae7c3206536c262
+    - 793c0da604bfcd343ce6d4e8e29a77d449215355
+    - 942705a697d53f7907e3b0ce64843f47a2259354
+sources:
+- label: "A manual check is only for a person's judgement: a rule kanbanr enforces, and one pass that clears the backlog"
+  url: item:FTR-039
+- label: FTR-033 change
+  url: commit:76c8ce785e488609a782ee60296d5f772c7ddcc4
+by: Claude
+origin: conversation
+at: 2026-11-25T19:52:21.641933388Z
+rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4

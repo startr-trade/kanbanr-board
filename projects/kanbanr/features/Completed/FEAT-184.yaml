@@ -62,7 +62,8 @@ definition:
     tests:
     - name: releases::tests::patch_release_notes_show_parent_and_additions
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-3
     kind: functional
     text: WHEN a patch release is cut, THE SYSTEM SHALL list the commits that are not yet in the integration branch, so they can be merged forward.
@@ -120,4 +121,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-17T08:15:34.298340055Z
-updated_at: 2026-11-25T12:41:31.613060145Z
+updated_at: 2026-11-25T12:43:55.300073818Z

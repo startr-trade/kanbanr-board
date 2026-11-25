@@ -64,9 +64,9 @@ definition:
     kind: functional
     text: "THE SYSTEM SHALL include, in every built-in preset, `spec_sections: [Design]` and a `design-review` sign-off at the build role, and `docs_updated` and a `docs-folded` sign-off at the integrate role."
     tests:
-    - name: presets_include_method_gates
+    - name: config::tests::presets_include_method_gates
       kind: unit
-      state: green
+      state: planned
   - id: R-2
     kind: functional
     text: WHEN `kanbanr config method --off` runs, THE SYSTEM SHALL remove those gates from the project's workflow and record the choice.
@@ -93,4 +93,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-19T04:40:11.084338886Z
-updated_at: 2026-11-17T08:28:47.025924951Z
+updated_at: 2026-11-25T12:41:34.658663382Z

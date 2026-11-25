@@ -44,13 +44,31 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Venkatraman B
-    at: 2026-09-28T18:14:19.641044217Z
-    rev: 9bc65d5668f87243
+    at: 2026-11-25T14:30:40.655207068Z
+    rev: 36d18446f163f5cd
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: ff29852de5e05132
+      "requirements/R-1/tests/coderepo::tests::the_guard_lets_a_merge_be_completed": 6bc96807d9fcb268
+      statement: fc3ad5a978b7cdeb
+      zachman/how: 4d0c4b499f96802a
+      zachman/what: 3cae44436fe07b76
+      zachman/when: 5bfcfd609340ef1c
+      zachman/where: fa23559a0947acf4
+      zachman/who: 58fb6039608004e2
+      zachman/why: d1bf5f6b2df67920
+    origin: monitor
   approvals:
   - at: 2026-09-28T18:14:19.641044217Z
     by: Venkatraman B
     verdict: approved
     rev: 9bc65d5668f87243
+  - at: 2026-11-25T14:30:40.655207068Z
+    by: Venkatraman B
+    verdict: ratified
+    rev: 36d18446f163f5cd
+    status: Completed
+    origin: monitor
   started_unapproved: approval lapsed only because the test name was corrected to the path cargo prints; the approved behaviour is unchanged
 defect:
   severity: medium
@@ -66,4 +84,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-28T18:04:25.294479275Z
-updated_at: 2026-11-25T12:42:44.883765319Z
+updated_at: 2026-11-25T14:30:40.655207068Z

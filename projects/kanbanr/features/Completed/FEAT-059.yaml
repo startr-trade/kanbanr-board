@@ -64,14 +64,35 @@ definition:
       state: green
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
-    by: reviewed in the monitor
-    at: 2026-09-28T06:43:50.180672321Z
-    rev: 506d0f8ed4a5e2f6
+    by: Venkatraman B
+    at: 2026-11-25T14:30:40.018230393Z
+    rev: a4f9fb9d6278866e
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-2: ca5e7fb09b88ac61
+      requirements/R-1: 36ca6f84c4c9d7ad
+      "requirements/R-1/tests/local_mode::cli_event_log_is_committed_with_the_change": ae9079e422568fa8
+      requirements/R-2: 2c0aa7c07db06250
+      "requirements/R-2/tests/local_mode::cli_event_log_is_committed_with_the_change": ae9079e422568fa8
+      statement: bc495622fb51b2f5
+      zachman/how: 9365492a6ceddbb1
+      zachman/what: 47b66ddcf0b07f95
+      zachman/when: 66f364e489bc37fc
+      zachman/where: 501b7418172c4102
+      zachman/who: af10b172f3fc8b48
+      zachman/why: cb638db5266cc188
+    origin: monitor
   approvals:
   - at: 2026-09-28T06:43:50.180672321Z
     by: reviewed in the monitor
     verdict: approved
     rev: 506d0f8ed4a5e2f6
+  - at: 2026-11-25T14:30:40.018230393Z
+    by: Venkatraman B
+    verdict: ratified
+    rev: a4f9fb9d6278866e
+    status: Completed
+    origin: monitor
   started_unapproved: "auto-pilot: small pre-existing defect on the way to the log restructure"
 defect:
   severity: low
@@ -94,4 +115,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-24T19:30:20.215044326Z
-updated_at: 2026-11-25T12:44:25.489101398Z
+updated_at: 2026-11-25T14:30:40.018230393Z

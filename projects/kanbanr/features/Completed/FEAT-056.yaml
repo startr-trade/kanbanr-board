@@ -147,13 +147,52 @@ definition:
       state: green
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
-    by: reviewed in the monitor
-    at: 2026-09-28T06:02:28.489014314Z
-    rev: 2cb99ec083ac7def
+    by: Venkatraman B
+    at: 2026-11-25T14:30:39.308589774Z
+    rev: ddb9fcd33bc25c44
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-4: ca6587b09b8ed8a7
+      requirements/R-1: 9fad9bc40a3f710f
+      "requirements/R-1/tests/local_mode::cli_git_guardrails_in_a_scratch_repo": 4c8ac24ac6030bb6
+      "requirements/R-1/tests/scm::tests::references_are_read_at_whatever_level_the_author_wrote": 5f6e0bdbe0fe6bcd
+      requirements/R-2: 0c4e20662c4f3308
+      "requirements/R-2/tests/local_mode::cli_git_guardrails_in_a_scratch_repo": 4c8ac24ac6030bb6
+      "requirements/R-2/tests/scm::tests::the_escape_has_to_say_why": e7990d0eed2c8d4c
+      requirements/R-3: e25a5d2fb48c7b4e
+      "requirements/R-3/tests/scm::tests::commits_git_writes_itself_carry_no_reference": 2a3a9aa19a4a91a7
+      requirements/R-4: a23ae4f9727625fd
+      "requirements/R-4/tests/local_mode::cli_git_guardrails_in_a_scratch_repo": 4c8ac24ac6030bb6
+      requirements/R-5: 48faa060d2b5d78e
+      "requirements/R-5/tests/local_mode::cli_git_guardrails_in_a_scratch_repo": 4c8ac24ac6030bb6
+      "requirements/R-5/tests/scm::tests::branch_names_round_trip_to_the_item_they_belong_to": 6fdabbdaf9e943a2
+      requirements/R-6: 8a2464099519c559
+      "requirements/R-6/tests/local_mode::cli_git_guardrails_in_a_scratch_repo": 4c8ac24ac6030bb6
+      requirements/R-7: a3993393c9a7481d
+      "requirements/R-7/tests/tests::the_commit_guard_recognizes_a_commit_and_reads_its_message": e4f7b64d49301a30
+      requirements/R-8: 07e5b2cc0c9c9099
+      "requirements/R-8/tests/scm::tests::hooks_install_without_clobbering_what_was_there": 6d09062d554f54f6
+      requirements/R-9: 35fca20aa399368e
+      "requirements/R-9/tests/scm::tests::hooks_install_without_clobbering_what_was_there": 6d09062d554f54f6
+      statement: f023c33ec5d00592
+      zachman/how: 302ab093fbd62a01
+      zachman/what: e79cd24f6dd72b3e
+      zachman/when: a0195c224bcb5a1d
+      zachman/where: 87b24c840561fd01
+      zachman/who: 91b9fbe5ebb0d09b
+      zachman/why: 3bf89ed4defab4b8
+    origin: monitor
+  approvals:
+  - at: 2026-11-25T14:30:39.308589774Z
+    by: Venkatraman B
+    verdict: ratified
+    rev: ddb9fcd33bc25c44
+    status: Completed
+    origin: monitor
   started_unapproved: user asked for the planned milestone items to be completed on auto-pilot; the definition is written up front and left for review
 history:
 - at: 2026-09-25T01:28:33.988992057Z
   from: Planned
   to: In Progress
 created_at: 2026-09-24T18:45:46.410870932Z
-updated_at: 2026-11-25T12:44:23.067722961Z
+updated_at: 2026-11-25T14:30:39.308589774Z

@@ -1,0 +1,30 @@
+id: 20261125T095451Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:FTR-057
+fields:
+  outcome: confirmed
+  why: FTR-057 names docs/src/reference/openapi.json, tools/docs/sync.sh and the-monitor.md and says in its wave note 'Read docs/src/… as docs/guide/… (X7)'; MNT-002 1f4623d/89fc67c did exactly that move (sync.sh still exists), so the text plus its own note is accurate.
+  covers:
+    text_changed_at: 2026-11-24T12:04:18+05:30
+    text_hash: a2aff4c8fd4a9cc3
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 89fc67cbb9feec4d43e159171f51a8913c22be02
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    - 7b6354e1fd41abea0d5e7194611e307ded768ec7
+    - 421229ebdcce61b6a9326ac70204f9d0daaed563
+    - 85c805b02ad704b21a056480b0850c0d07519ad3
+    - 43ebf640a84ce813b1a98cb08908fea2a9568777
+    edits:
+    - 59c2c928435a6cb1ded373999754a33dcac8e81f
+sources:
+- label: The Review page groups manual checks by item and puts the release being shipped first
+  url: item:FTR-057
+- label: MNT-002 change
+  url: commit:43ebf640a84ce813b1a98cb08908fea2a9568777
+by: Claude
+origin: conversation
+at: 2026-11-25T09:54:51.530852823Z
+rev: 43ebf640a84ce813b1a98cb08908fea2a9568777

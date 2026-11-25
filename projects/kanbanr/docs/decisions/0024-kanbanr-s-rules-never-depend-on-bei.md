@@ -1,7 +1,9 @@
 ---
 id: ADR-0024
-status: proposed
+status: accepted
 date: 2026-11-16
+deciders:
+- Venkatraman B
 affects:
 - FTR-059
 - DEF-092
@@ -14,9 +16,11 @@ driven_by:
 - FTR-059/R-5
 - FTR-059/R-7
 zachman:
-- how
-- where
+- How
+- Where
 layer: logical
+decided: 2026-11-25
+decided_origin: monitor
 ---
 
 # kanbanr's rules never depend on being the only hook

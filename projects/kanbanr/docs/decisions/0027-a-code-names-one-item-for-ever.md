@@ -1,7 +1,9 @@
 ---
 id: ADR-0027
-status: proposed
+status: accepted
 date: 2026-11-16
+deciders:
+- Venkatraman B
 affects:
 - FTR-056
 - FEAT-217
@@ -11,9 +13,11 @@ driven_by:
 - FTR-056/R-5
 - FTR-056/R-8
 zachman:
-- what
-- how
+- What
+- How
 layer: logical
+decided: 2026-11-25
+decided_origin: monitor
 ---
 
 # A code names one item for ever

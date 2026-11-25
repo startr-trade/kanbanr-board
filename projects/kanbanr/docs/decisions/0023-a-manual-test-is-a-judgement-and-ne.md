@@ -1,7 +1,9 @@
 ---
 id: ADR-0023
-status: proposed
+status: accepted
 date: 2026-11-16
+deciders:
+- Venkatraman B
 affects:
 - FTR-039
 - DEF-043
@@ -13,9 +15,11 @@ driven_by:
 - FTR-039/R-3
 - FTR-039/R-4
 zachman:
-- how
-- who
+- How
+- Who
 layer: logical
+decided: 2026-11-25
+decided_origin: monitor
 ---
 
 # A manual test is a judgement and never holds an item

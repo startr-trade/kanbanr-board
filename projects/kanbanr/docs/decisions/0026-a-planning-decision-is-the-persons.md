@@ -1,7 +1,9 @@
 ---
 id: ADR-0026
-status: proposed
+status: accepted
 date: 2026-11-16
+deciders:
+- Venkatraman B
 affects:
 - FTR-049
 - FTR-043
@@ -13,9 +15,11 @@ driven_by:
 - FTR-049/R-4
 - FTR-049/R-9
 zachman:
-- who
-- how
+- Who
+- How
 layer: logical
+decided: 2026-11-25
+decided_origin: monitor
 ---
 
 # A planning decision is the person's, recorded on the monitor; Claude carries it out

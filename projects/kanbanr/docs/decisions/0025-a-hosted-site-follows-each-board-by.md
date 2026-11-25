@@ -1,7 +1,9 @@
 ---
 id: ADR-0025
-status: proposed
+status: accepted
 date: 2026-11-16
+deciders:
+- Venkatraman B
 affects:
 - FTR-030
 - FTR-040
@@ -12,9 +14,11 @@ driven_by:
 - FTR-030/R-4
 - FTR-030/R-5
 zachman:
-- where
-- when
+- Where
+- When
 layer: physical
+decided: 2026-11-25
+decided_origin: monitor
 ---
 
 # A hosted site follows each board by fast-forward pulls in place

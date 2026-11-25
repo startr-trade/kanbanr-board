@@ -46,7 +46,8 @@ definition:
     tests:
     - name: local_mode::cli_event_log_is_committed_with_the_change
       kind: e2e
-      state: planned
+      state: green
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-2
     kind: nfr
     text: THE SYSTEM SHALL keep webhook delivery after the commit, so no network call can delay or fail a durable write.
@@ -92,4 +93,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-24T19:30:20.215044326Z
-updated_at: 2026-11-25T12:41:16.355443463Z
+updated_at: 2026-11-25T12:44:24.201835327Z

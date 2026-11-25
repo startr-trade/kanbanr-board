@@ -1,0 +1,29 @@
+id: 20261125T094458Z-text-check
+kind: text-check
+subject:
+  item: FTR-016
+  target: item:FTR-056
+fields:
+  outcome: confirmed
+  why: FTR-056's recode and aliases plan names store.rs, doctor.rs, releases.rs, dispatch.rs, main.rs; FTR-016 added a katalogr status command, a doctor listing of bad katalogr-query blocks and Release.snapshot (a docs folder, no item codes), so alias resolution and the recode plan are unaffected.
+  covers:
+    text_changed_at: 2026-11-25T14:40:27+05:30
+    text_hash: 77bf13b08a935d06
+    commits:
+    - 3945bc36b4f4fa221f64512cf7f70431835e6ea8
+    - 001a1ac79d50c11029892a86a9b2485c153e7a07
+    - a1398ec28c8879fc1b62eff876a02d6c4fa522b4
+    - 6b24a0262e5ae5b540afffcb565021685c6ab67c
+    - 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+    edits:
+    - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+    - d8dba2813f6e7e54b641d0d32c9e98eb52103aff
+sources:
+- label: Rename an item's code and keep the old code as an alias
+  url: item:FTR-056
+- label: FTR-016 change
+  url: commit:5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c
+by: Claude
+origin: conversation
+at: 2026-11-25T09:44:58.336008658Z
+rev: 5e0629ab0d18e59ec36927a5d3a7b9e17f15f79c

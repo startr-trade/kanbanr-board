@@ -1,0 +1,25 @@
+id: 20261125T185610Z-text-check
+kind: text-check
+subject:
+  item: MNT-002
+  target: item:MNT-010
+fields:
+  outcome: confirmed
+  why: MNT-010 names ci.yml's rust job, release.yml, Makefile:41-42 (test/itest), ci_local.py and sync.sh; MNT-002's commits only rewrote docs/src paths to docs/guide in ci.yml/release.yml/Makefile (the changelog diff check, same line count) and added a 'docs layout holds' step and PLAN entry, so the Makefile test/itest lines, the rust job and its 'at main (981eec4)' snapshot are still accurate.
+  covers:
+    text_changed_at: 2026-11-25T21:40:09+05:30
+    text_hash: 3b80743cd7d13455
+    commits:
+    - 1f4623df3ca76892962e59da6137b48878065b8e
+    - 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+    edits:
+    - 7c4ab77b86d2f21d91d6c7c5ae708f1c20e219fc
+sources:
+- label: Run the Rust tests with cargo-nextest, locally and in CI
+  url: item:MNT-010
+- label: MNT-002 change
+  url: commit:3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+by: Claude
+origin: conversation
+at: 2026-11-25T18:56:10.930293554Z
+rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef

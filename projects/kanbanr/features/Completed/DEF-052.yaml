@@ -52,7 +52,8 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
     - name: view_daemon::release_notes_route_reads_and_saves_with_the_daemons_repository
       kind: integration
-      state: planned
+      state: green
+      checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL classify every workflow step and evaluate every vars value the local release gate meets
@@ -90,4 +91,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-13T15:17:33.855419056Z
-updated_at: 2026-11-25T12:44:15.307756769Z
+updated_at: 2026-11-25T12:44:16.593308653Z

@@ -1,0 +1,27 @@
+id: 20261125T103852Z-text-check
+kind: text-check
+subject:
+  item: FTR-005
+  target: item:MNT-009
+fields:
+  outcome: confirmed
+  why: The 25 Nov edit to MNT-009's spec only replaced its Affects-docs line naming docs/guide/reference/cli.md with a note that the hand-written command reference is unchanged; this item's claims in MNT-009 are untouched and still hold.
+  covers:
+    text_changed_at: 2026-11-25T16:04:47+05:30
+    text_hash: 8fc5ea1adcac349d
+    commits:
+    - 22add6ef2b9678e64cc66c34cf4a53a09e83a872
+    - e1f9964d60c54e74d5a280e44cfc787fefdd1fb5
+    - 6e998caa3b9195d413ca6aa3b1ffa109d2378ad7
+    - 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+    edits:
+    - 7d5c50d3ee74e60b19cdd703a40109aaa958656f
+sources:
+- label: Normalise the ISO 25010 tags on requirements and the Zachman tags on ADRs
+  url: item:MNT-009
+- label: FTR-005 change
+  url: commit:0ebad249ea965f968a2966f85eacf2ba6c5c5131
+by: Claude
+origin: conversation
+at: 2026-11-25T10:38:52.64485553Z
+rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131

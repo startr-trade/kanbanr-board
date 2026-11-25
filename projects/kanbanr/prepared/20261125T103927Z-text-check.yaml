@@ -1,0 +1,25 @@
+id: 20261125T103927Z-text-check
+kind: text-check
+subject:
+  item: FTR-035
+  target: adr:ADR-0019
+fields:
+  outcome: confirmed
+  why: The 25 Nov MNT-009 T5 commit changed only this ADR's front-matter Zachman column spelling to the canonical capitalised form (and nothing in its prose); this item's claims in the ADR are untouched and still hold.
+  covers:
+    text_changed_at: 2026-11-25T16:04:20+05:30
+    text_hash: 4a2e6962e5f9e244
+    commits:
+    - 73628de691ce83c086ab94b3deb401e77049ccf9
+    edits:
+    - c2ce8c8a343024cdadc2945369a19be40b721c57
+    - 15a88bdf0570d24278b354bc2e7a0fb9cb8d0485
+sources:
+- label: Decisions are taken where the project chooses, and Claude decides only under a delegation a person granted
+  url: doc:decisions/0019-decisions-are-taken-where-the-project-ch.md
+- label: FTR-035 change
+  url: commit:73628de691ce83c086ab94b3deb401e77049ccf9
+by: Claude
+origin: conversation
+at: 2026-11-25T10:39:27.736588306Z
+rev: 73628de691ce83c086ab94b3deb401e77049ccf9

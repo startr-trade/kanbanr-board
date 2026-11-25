@@ -55,16 +55,16 @@ definition:
     kind: functional
     text: WHEN a process is saved, THE SYSTEM SHALL keep it where the user chose, on the board or in the personal folder, and bump its version only when its content changed.
     tests:
-    - name: save_keeps_the_process_where_chosen_and_versions_changes
+    - name: tests::save_keeps_the_process_where_chosen_and_versions_changes
       kind: unit
-      state: green
+      state: planned
   - id: R-2
     kind: functional
     text: WHEN a process is named, THE SYSTEM SHALL find it on the board first, then in the personal folder, then among the built-in processes, and refuse to save one under a built-in name.
     tests:
-    - name: a_name_resolves_board_then_personal_then_builtin
+    - name: tests::a_name_resolves_board_then_personal_then_builtin
       kind: unit
-      state: green
+      state: planned
   - id: R-3
     kind: functional
     text: WHEN a board with saved processes is cloned, THE SYSTEM SHALL list and apply those processes in the clone.
@@ -77,16 +77,16 @@ definition:
     kind: functional
     text: WHEN a named process is applied to a project, THE SYSTEM SHALL record its name, library, version and content rev on the project, and an older reader SHALL keep that record unchanged.
     tests:
-    - name: applying_a_named_process_records_where_it_came_from
+    - name: tests::applying_a_named_process_records_where_it_came_from
       kind: unit
-      state: green
+      state: planned
   - id: R-5
     kind: functional
     text: WHILE a personal processes folder exists under the home folder, THE SYSTEM SHALL never treat it as a project marker.
     tests:
-    - name: the_personal_folder_is_never_a_marker
+    - name: local_mode::the_personal_folder_is_never_a_marker
       kind: integration
-      state: green
+      state: planned
   approval:
     by: Venkatraman B
     at: 2026-10-05T10:41:55.920211039Z
@@ -105,4 +105,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-05T03:13:20.896351338Z
-updated_at: 2026-11-13T06:58:27.942047741Z
+updated_at: 2026-11-25T12:41:28.842474006Z

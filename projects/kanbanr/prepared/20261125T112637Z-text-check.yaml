@@ -1,0 +1,26 @@
+id: 20261125T112637Z-text-check
+kind: text-check
+subject:
+  item: DEF-113
+  target: doc:design/components/monitor.md
+fields:
+  outcome: confirmed
+  why: The 25 Nov edit to design/components/monitor.md changed only its Layout line (the 80-character markdown measure removed by FTR-046 T10); this item's lines in the doc are untouched and still match the code.
+  covers:
+    text_changed_at: 2026-11-25T16:52:08+05:30
+    text_hash: 1ae3b7fb8257ebdb
+    commits:
+    - a8413a31df8bc28c36eef57c525be80b6046ca6d
+    - d4b845452f35b18bd56bb3ac8acd258fc8845e53
+    edits:
+    - c369d13d8c2cfc8e3c790ecc696abe2f7f0df2c7
+    - 1265e06f33ca1e4de4d0b8d1a95960c20f51ebd3
+sources:
+- label: The monitor
+  url: doc:design/components/monitor.md
+- label: DEF-113 change
+  url: commit:d4b845452f35b18bd56bb3ac8acd258fc8845e53
+by: Claude
+origin: conversation
+at: 2026-11-25T11:26:37.866108648Z
+rev: d4b845452f35b18bd56bb3ac8acd258fc8845e53

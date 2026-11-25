@@ -253,8 +253,8 @@ definition:
       checked_rev: 87eebaf229f8d9b20bef5f5b898c71e74e9872cc
   approval:
     by: Claude
-    at: 2026-11-17T12:56:41.592574636Z
-    rev: 998af8a38f6e3c18
+    at: 2026-11-25T13:10:59.535797893Z
+    rev: 1e085aa53d679cfe
     parts:
       goals/G-0: ca57efb09b834c03
       goals/G-5: ca61e5b09b8b8f8a
@@ -268,7 +268,8 @@ definition:
       requirements/R-12: 3cda32e04b1f19b2
       "requirements/R-12/tests/openapi::tests::the_monitor_read_routes_are_public_and_described": 3b516af2dc38da4b
       requirements/R-13: 5a3069b13c10bb8e
-      "requirements/R-13/tests/memo::tests::a_code_repository_read_is_restamped_by_its_head_and_every_thirty_seconds": 30c787e7f43616ff
+      "requirements/R-13/tests/memo::tests::a_code_read_is_kept_while_the_code_repository_is_unchanged": 1119a2d80edcf6d2
+      "requirements/R-13/tests/memo::tests::an_uncommitted_code_edit_changes_the_stamp_at_the_next_recheck": 53997af457c4e748
       requirements/R-2: d1b07291acea21d7
       "requirements/R-2/tests/monitorindex::tests::a_time_is_cut_to_the_second": e9b11e8e3f391d08
       "requirements/R-2/tests/monitorindex::tests::an_empty_board_has_an_empty_index": a78382c0f32928f0
@@ -318,6 +319,14 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - at: 2026-11-25T13:10:59.535797893Z
+    by: Claude
+    verdict: approved
+    rev: 1e085aa53d679cfe
+    status: In Progress
+    origin: delegated
+    delegation: DLG-001
+    scope: tests
   signoffs:
   - id: design-review
     by: Claude
@@ -769,4 +778,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-25T13:10:56.227611922Z
+updated_at: 2026-11-25T13:10:59.535797893Z

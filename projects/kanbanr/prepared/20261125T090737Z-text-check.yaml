@@ -1,0 +1,26 @@
+id: 20261125T090737Z-text-check
+kind: text-check
+subject:
+  item: DEF-113
+  target: item:FTR-038
+fields:
+  outcome: corrected
+  correction: DEF-113
+  covers:
+    text_changed_at: 2026-11-17T19:27:21+05:30
+    text_hash: 2c12549f82d10c9f
+    commits:
+    - d0f53612fc471e9cf73a94298adb3bac438e33b2
+    - a8413a31df8bc28c36eef57c525be80b6046ca6d
+    - 3bcd619a58b98d22d3b1a9c8bbdba6f8718f2fcb
+    - d4b845452f35b18bd56bb3ac8acd258fc8845e53
+    edits: []
+sources:
+- label: The Review page groups waiting decisions by the decision, and the person selects within one group
+  url: item:FTR-038
+- label: DEF-113 change
+  url: commit:d4b845452f35b18bd56bb3ac8acd258fc8845e53
+by: Claude
+origin: conversation
+at: 2026-11-25T09:07:37.071466966Z
+rev: d4b845452f35b18bd56bb3ac8acd258fc8845e53

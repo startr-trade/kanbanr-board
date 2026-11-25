@@ -487,6 +487,257 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T06:16:50.597870198Z
+    rev: 7c5389ae16bf2cb3
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-4: ca6587b09b8ed8a7
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 4527e183c9ab21ab
+      "requirements/R-1/tests/attention::tests::an_empty_board_needs_nothing": 9d22cd386a503154
+      "requirements/R-1/tests/attention::tests::lines_cover_every_waiting_kind_with_counts_and_links": 3bfdecad12c61f9a
+      requirements/R-10: a8fdd653d661e371
+      "requirements/R-10/tests/web::check_overview_empty_states_ask_claude": 51dbff71696e6da9
+      requirements/R-11: 6121130a9cdf90c4
+      "requirements/R-11/tests/manual: read cold, the Overview tells the person what needs them and where the work stands, and the person judges that every tile opens the list it counts": 9e4f5bdada9892bd
+      "requirements/R-11/tests/monitor_reads::overview_and_attention_stay_small": 78fb835935561331
+      requirements/R-12: fb7cb92ab282c624
+      "requirements/R-12/tests/web::check_home_redirects_to_the_only_project": 8d488da57f43e814
+      requirements/R-13: 957a5040f610ee6c
+      "requirements/R-13/tests/web::check_flow_tiles_offer_the_flow_report_sentence": ca309095ae3b7e41
+      requirements/R-2: 11fc0540e9e72581
+      "requirements/R-2/tests/attention::tests::the_badge_counts_only_the_persons_decisions": 80067b7bd79882c8
+      "requirements/R-2/tests/monitor_reads::attention_counts_match_the_review_groups": 140373fe65572d3c
+      requirements/R-3: f997480f54ed5281
+      "requirements/R-3/tests/web::check_needs_you_badge_and_drawer": fc67fff9d8c49c25
+      requirements/R-4: 70625e811d2563d2
+      "requirements/R-4/tests/web::check_project_root_is_the_overview_and_the_board_moved": 6337500757429a7a
+      requirements/R-5: 679cbec5ad1f8619
+      "requirements/R-5/tests/overview::tests::now_shows_the_running_sprint_the_release_in_flight_and_open_milestones": 1339f0e736217995
+      "requirements/R-5/tests/overview::tests::with_no_sprint_or_release_now_is_empty_not_an_error": 6a76bb00d6352139
+      "requirements/R-5/tests/web::check_overview_milestones_are_named": de201d3d61ccb74c
+      requirements/R-6: 8bd3b85005135ab3
+      "requirements/R-6/tests/overview::tests::items_by_kind_count_untyped_apart": 61dcf8e54462471d
+      "requirements/R-6/tests/overview::tests::the_board_holds_counts_match_the_report": 38e52154ac1a29be
+      requirements/R-7: 6b9e60d8610d7358
+      "requirements/R-7/tests/overview::tests::goals_count_items_done_open_and_requirements_proven": f8105fd7dbf45ad0
+      requirements/R-8: 8ab33fd7fd7ef746
+      "requirements/R-8/tests/activity::tests::a_message_reads_as_the_item_and_what_happened": 3adf01544bfbe790
+      "requirements/R-8/tests/overview::tests::recent_lists_adrs_verdicts_and_releases_newest_first_in_words": da8980933703f69b
+      "requirements/R-8/tests/web::check_timeline_marks_on_one_day_draw_as_one_mark": fd06f4ed93397fc5
+      requirements/R-9: c8cf70f359510739
+      "requirements/R-9/tests/items::tests::evidence_uses_the_reports_rule": 78b8329ee1fc1aad
+      "requirements/R-9/tests/items::tests::filters_by_kind_status_goal_and_evidence": fcfe635fdb9b33bb
+      "requirements/R-9/tests/web::check_items_codes_do_not_wrap": dc52e1e53bd3016e
+      "requirements/R-9/tests/web::check_items_page_reads_its_filters_from_the_url": f35914357feaf9c4
+      "requirements/R-9/tests/web::check_overview_numbers_all_link": ef609e68c427c2d3
+      statement: 8d5bcc1f3805b1e9
+      zachman/how: e3e7266d46163a33
+      zachman/what: 7ec985cde630bf14
+      zachman/when: 498e60c51beb67fa
+      zachman/where: 357850d3342685a4
+      zachman/who: 175db08c0d322f1b
+      zachman/why: 8b4e86f1f820a37a
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/components/monitor.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T20:20:42.017331519Z
+      rev: c1ff3c936e947adfeaeb535042490b53cb061d97
+      text_changed_at: 2026-11-24T12:02:12+05:30
+      why: The "Overview and Needs you (FTR-048)" section describes the attention, overview and items routes, the Work area and the warm pass, all matching the code
+      prepared: 20261124T202042Z-text-check
+      edits:
+      - c369d13d8c2cfc8e3c790ecc696abe2f7f0df2c7
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:55:28.450280599Z
+      rev: 2c17f56227dadc9514f7ae4082d64b615b51f6d5
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: "a dated plan: FTR-048's lane order and place in the file chains are a record of the plan, not a claim about the built Overview"
+      prepared: 20261117T095528Z-text-check
+    - target: doc:notes/v080-design-decisions-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:55:45.820196357Z
+      rev: 36b3326431e5dc4c35caa36d89817d06281aca48
+      text_changed_at: 2026-11-16T23:39:06+05:30
+      why: a dated record of the person's decisions on FTR-048 (landing page, Needs you); the build followed them
+      prepared: 20261117T095545Z-text-check
+    - target: item:DEF-066
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:56:01.955957941Z
+      rev: 868c1d7a5e255f1f36145d6a30c093f9c70f46ac
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: nothing in it names the Overview, Needs you or the Items read; FTR-048's changes do not touch what it states
+      prepared: 20261117T095601Z-text-check
+    - target: item:DEF-081
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:31:01.25714791Z
+      rev: 2c17f56227dadc9514f7ae4082d64b615b51f6d5
+      text_changed_at: 2026-11-17T19:27:07+05:30
+      why: DEF-081 plans the compact index and says its check-whole-board exempt list and watcher tags are extended by later items; FTR-048 added attention.rs, overview.rs and items.rs with GET attention, overview and items routes, the Overview and Items pages, the Needs-you badge and drawer, moved the Board to /p/<project>/board under a new Overview at the project root, warmed two more routes, and gave Timeline one mark per day. The new routes read the board through core and the server's reads_code_repo list, as its plan allows.
+      prepared: 20261124T043101Z-text-check
+      edits:
+      - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+    - target: item:DEF-082
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:31:08.983945661Z
+      rev: c1ff3c936e947adfeaeb535042490b53cb061d97
+      text_changed_at: 2026-11-17T05:07:54+05:30
+      why: DEF-082 plans the contrast tokens (--accent-strong, --panel, --text), 14 px type and focus rings in styles.css and names HomePage/CharterPage changes; FTR-048 added attention.rs, overview.rs and items.rs with GET attention, overview and items routes, the Overview and Items pages, the Needs-you badge and drawer, moved the Board to /p/<project>/board under a new Overview at the project root, warmed two more routes, and gave Timeline one mark per day. FTR-048's new styles.css rules use those tokens, and HomePage/CharterPage gained only a redirect and an id.
+      prepared: 20261124T043108Z-text-check
+    - target: item:DEF-104
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:32:54.169780891Z
+      rev: c1ff3c936e947adfeaeb535042490b53cb061d97
+      text_changed_at: 2026-11-17T19:28:50+05:30
+      why: DEF-104 plans the card hint with --text-muted and the Overview Needs-you lines; FTR-048 added attention.rs, overview.rs and items.rs with GET attention, overview and items routes, the Overview and Items pages, the Needs-you badge and drawer, moved the Board to /p/<project>/board under a new Overview at the project root, warmed two more routes, and gave Timeline one mark per day. c1ff3c9 only changed the Overview's milestone rows and Items code wrapping, so the delegated hint plan is untouched.
+      prepared: 20261124T043254Z-text-check
+    - target: item:FTR-006
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:33:43.658075737Z
+      rev: 2c17f56227dadc9514f7ae4082d64b615b51f6d5
+      text_changed_at: 2026-11-17T19:31:07+05:30
+      why: FTR-006 plans routes in dispatch.rs and openapi.rs and web types for the baseline reads; FTR-048 added attention.rs, overview.rs and items.rs with GET attention, overview and items routes, the Overview and Items pages, the Needs-you badge and drawer, moved the Board to /p/<project>/board under a new Overview at the project root, warmed two more routes, and gave Timeline one mark per day. They added three GET arms and their OpenAPI entries beside those, without renaming any.
+      prepared: 20261124T043343Z-text-check
+      edits:
+      - 9de0b0e2781821806718d729491b3b4778adfb61
+    - target: item:FTR-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:34:04.710868769Z
+      rev: c1ff3c936e947adfeaeb535042490b53cb061d97
+      text_changed_at: 2026-11-17T19:27:21+05:30
+      why: FTR-038 plans the Review summary route, its warm-up in background.rs and the page; FTR-048 added attention.rs, overview.rs and items.rs with GET attention, overview and items routes, the Overview and Items pages, the Needs-you badge and drawer, moved the Board to /p/<project>/board under a new Overview at the project root, warmed two more routes, and gave Timeline one mark per day. warm_routes gained /overview and /attention and its review summary entry is unchanged; attention maps every review group by key as FTR-038 expects.
+      prepared: 20261124T043404Z-text-check
+      edits:
+      - 6c1b159dff898aff408d62c1b96e847389969b31
+    - target: item:FTR-040
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:57:39.345315832Z
+      rev: 2c17f56227dadc9514f7ae4082d64b615b51f6d5
+      text_changed_at: 2026-11-17T06:10:00+05:30
+      why: FTR-048's one-project redirect applies to HomePage only with one group, as FTR-040 says; HomePage keeps its role
+      prepared: 20261117T095739Z-text-check
+    - target: item:FTR-041
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:34:22.834615812Z
+      rev: c1ff3c936e947adfeaeb535042490b53cb061d97
+      text_changed_at: 2026-11-17T19:31:29+05:30
+      why: FTR-041 plans the Releases routes and warm-up in background.rs, dispatch.rs and openapi.rs; FTR-048 added attention.rs, overview.rs and items.rs with GET attention, overview and items routes, the Overview and Items pages, the Needs-you badge and drawer, moved the Board to /p/<project>/board under a new Overview at the project root, warmed two more routes, and gave Timeline one mark per day. Those files only gained arms for other routes, so the Releases plan holds.
+      prepared: 20261124T043422Z-text-check
+      edits:
+      - a85739a621bc4414cce4d5002cad0a76c84d265f
+    - target: item:FTR-043
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:35:32.481764554Z
+      rev: c1ff3c936e947adfeaeb535042490b53cb061d97
+      text_changed_at: 2026-11-17T09:35:01+05:30
+      why: FTR-043 plans the Plan page route and nav entry and a main.tsx edit that makes schedule and gantt redirect; FTR-048 added attention.rs, overview.rs and items.rs with GET attention, overview and items routes, the Overview and Items pages, the Needs-you badge and drawer, moved the Board to /p/<project>/board under a new Overview at the project root, warmed two more routes, and gave Timeline one mark per day. nav.ts and main.tsx gained the Overview entry and /board without touching the plan entry or the redirects.
+      prepared: 20261124T043532Z-text-check
+    - target: item:FTR-045
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T20:20:46.127030353Z
+      rev: 2c17f56227dadc9514f7ae4082d64b615b51f6d5
+      text_changed_at: 2026-11-24T12:07:02+05:30
+      why: FTR-048 added /overview and /attention to warm_routes; FTR-045's T2 says exactly this
+      prepared: 20261124T202046Z-text-check
+      edits:
+      - cc7da6ba2eb6c9169919261a7d65f4470f9e57c5
+      - 249a7a1525645577099304bb5d565bc32ec7cc4b
+    - target: item:FTR-046
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:37:07.287742259Z
+      rev: c1ff3c936e947adfeaeb535042490b53cb061d97
+      text_changed_at: 2026-11-17T19:29:53+05:30
+      why: FTR-046 plans the kit and tokens (--accent, --fs-1, --panel aliases, info and warn tones, Timeline). FTR-048 only used those tokens and changed Timeline so marks on one day draw as one mark; the timeline scaling and clamping FTR-046 specifies is unchanged.
+      prepared: 20261124T043707Z-text-check
+      edits:
+      - 25eda99138853088d85c978bfe6ffb92987f8431
+    - target: item:FTR-047
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:38:47.91019422Z
+      rev: 2c17f56227dadc9514f7ae4082d64b615b51f6d5
+      text_changed_at: 2026-11-17T19:30:08+05:30
+      why: FTR-047 plans nav.ts as data, an empty NeedsYou slot FTR-048 fills and check-nav.mjs; nav.ts now has the Overview area and Board at /board, NeedsYou.tsx holds the badge and drawer, exactly as FTR-047's plan reserved; Review is still Work's second entry.
+      prepared: 20261124T043847Z-text-check
+      edits:
+      - 6de2cffe88c03184dd8ce6745a4e6daedb14dcc4
+    - target: item:FTR-049
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:39:00.597460171Z
+      rev: 2c17f56227dadc9514f7ae4082d64b615b51f6d5
+      text_changed_at: 2026-11-17T19:31:16+05:30
+      why: FTR-049 plans a planning line in attention.rs (info tone, Decisions, not counted) and routes in dispatch.rs; FTR-048 added attention.rs, overview.rs and items.rs with GET attention, overview and items routes, the Overview and Items pages, the Needs-you badge and drawer, moved the Board to /p/<project>/board under a new Overview at the project root, warmed two more routes, and gave Timeline one mark per day. attention.rs now carries that line, and the FTR-049 plan builds on the shapes FTR-048 added.
+      prepared: 20261124T043900Z-text-check
+      edits:
+      - 0b653f6aa2bb73d7910d7eb18db1b519971904de
+    - target: item:FTR-057
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T20:20:50.284962379Z
+      rev: 2c17f56227dadc9514f7ae4082d64b615b51f6d5
+      text_changed_at: 2026-11-24T12:04:18+05:30
+      why: FTR-057 names FTR-048 only as a successor reading the Manual group through summary; FTR-048 did not change the Review page, manual.rs or releases.rs
+      prepared: 20261124T202050Z-text-check
+      edits:
+      - 59c2c928435a6cb1ded373999754a33dcac8e81f
+    - target: item:FTR-076
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:39:41.96498305Z
+      rev: c1ff3c936e947adfeaeb535042490b53cb061d97
+      text_changed_at: 2026-11-17T19:31:24+05:30
+      why: FTR-076 plans the Charter page rewrite and says the Overview links to its lessons section; FTR-048 added attention.rs, overview.rs and items.rs with GET attention, overview and items routes, the Overview and Items pages, the Needs-you badge and drawer, moved the Board to /p/<project>/board under a new Overview at the project root, warmed two more routes, and gave Timeline one mark per day. FTR-048 changed CharterPage.tsx by one line (id=lessons), which the rewritten page keeps.
+      prepared: 20261124T043941Z-text-check
+      edits:
+      - 17711ae446e046c2910579fe736252a8d0b8088c
+    branch_heads:
+      feat/FTR-048-a-project-overview-as-the-landing-page-l: c1ff3c936e947adfeaeb535042490b53cb061d97
+    position: c1ff3c936e947adfeaeb535042490b53cb061d97
+    docs_read:
+      CHANGELOG.md: 2ff6f788b9c7ca978455cc93abd916c22b50620c
+      docs/guide/reference/http-api.md: 09d75da801f2e7f4dac2a37b650163246a3b7664
+      docs/guide/reference/openapi.json: 7633d31b29f7a2b7d5bf48dd204dbc8739481d92
+      docs/guide/using/the-monitor.md: e387dd57c747942a4f3314a1360b2bcaf0fa3396
+      skill/kanbanr/SKILL.md: eebb53ca250877351e94dfd9f453971e0eea7433
   affects_docs:
   - design/components/monitor.md
   - design/data-flow.md
@@ -495,4 +746,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.127420259Z
-updated_at: 2026-11-22T07:30:04.810254569Z
+updated_at: 2026-11-25T06:16:50.598881846Z

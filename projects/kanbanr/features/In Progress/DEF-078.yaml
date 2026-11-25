@@ -211,9 +211,194 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T06:16:13.508107079Z
+    rev: e9553ea0be0f1150
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: 118a9e3fa8ffaa18
+      "requirements/R-1/tests/releaseprep::tests::a_relative_link_reaches_the_parents_notes": 84e7bc7a54420f7b
+      "requirements/R-1/tests/releases::tests::patch_release_notes_show_parent_and_additions": d3cc8a44e40169c3
+      requirements/R-2: bc3c9787f7878a79
+      "requirements/R-2/tests/releases::tests::a_merge_into_the_release_drafts_untouched_notes_again": 20df5d35dc9f9137
+      "requirements/R-2/tests/releases::tests::notes_written_by_hand_are_never_drafted_again": 84a7c53bfd251763
+      requirements/R-3: 353d3fbca282ec6b
+      "requirements/R-3/tests/releases::tests::preparing_again_replaces_a_stale_untouched_draft": 453415689345a673
+      requirements/R-4: 5e20791f53f22636
+      "requirements/R-4/tests/releases::tests::the_plan_warns_when_the_draft_notes_are_stale": 8ee33c83ab4d81f3
+      requirements/R-5: 08a73c3a073ab630
+      "requirements/R-5/tests/releases::tests::patch_release_notes_show_parent_and_additions": d3cc8a44e40169c3
+      statement: 91de7dd3d3214ca0
+      zachman/how: fa12f96978a8f3be
+      zachman/what: 2bd2125c459ef4b2
+      zachman/when: 2e91a596e5c5b5e0
+      zachman/where: 80aeeb767f108471
+      zachman/who: bfbd692c3b1168d3
+      zachman/why: cdfc5d323d3b954d
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:45:03.099734467Z
+      rev: 0069aa4fa4a32c34a4470db24f542666d8ed471f
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: names a file DEF-078 changed (releases.rs, releaseprep.rs, gitmodel.rs or main.rs) but states nothing about a patch's notes, the parent line, draft_codes, redraft_notes or the stale-draft warning; compared with the merged code
+      prepared: 20261117T084503Z-text-check
+    - target: doc:notes/v080-design-decisions-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:45:16.274182925Z
+      rev: 22310829c0f8316637420427e3c67084fe58309a
+      text_changed_at: 2026-11-16T23:39:06+05:30
+      why: B-26 parent line matches releases.rs notes() literally; A-P4 redraft on merge and prepare matches gitmodel::move_item and work_prepare as merged
+      prepared: 20261117T084516Z-text-check
+    - target: item:DEF-031
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:49:44.767807089Z
+      rev: 0069aa4fa4a32c34a4470db24f542666d8ed471f
+      text_changed_at: 2026-11-08T11:43:32+05:30
+      why: DEF-031 describes send_back and the release returning to its first stage after a merge; DEF-078 calls redraft_notes after send_back and leaves send_back unchanged
+      prepared: 20261117T084944Z-text-check
+    - target: item:DEF-034
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:45:42.261866095Z
+      rev: 0069aa4fa4a32c34a4470db24f542666d8ed471f
+      text_changed_at: 2026-11-17T01:03:50+05:30
+      why: names a file DEF-078 changed (releases.rs, releaseprep.rs, gitmodel.rs or main.rs) but states nothing about a patch's notes, the parent line, draft_codes, redraft_notes or the stale-draft warning; compared with the merged code
+      prepared: 20261117T084542Z-text-check
+    - target: item:DEF-049
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:45:52.993100878Z
+      rev: 0069aa4fa4a32c34a4470db24f542666d8ed471f
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: names a file DEF-078 changed (releases.rs, releaseprep.rs, gitmodel.rs or main.rs) but states nothing about a patch's notes, the parent line, draft_codes, redraft_notes or the stale-draft warning; compared with the merged code
+      prepared: 20261117T084552Z-text-check
+    - target: item:DEF-071
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:59:24.836153752Z
+      rev: 0069aa4fa4a32c34a4470db24f542666d8ed471f
+      text_changed_at: 2026-11-17T19:31:08+05:30
+      why: DEF-071 plans work_out, promote_with's Branch step and undo_stage keep conditions in releases.rs and the move text in main.rs; DEF-078 changed the patch notes (notes(), ship_release, work_prepare, redraft_notes) and the move's message, neither of which touches branch adoption.
+      prepared: 20261124T045924Z-text-check
+      edits:
+      - da9644c71e95c55ca69344715db18d1ecfaf4327
+    - target: item:DEF-077
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:46:23.922708404Z
+      rev: 0069aa4fa4a32c34a4470db24f542666d8ed471f
+      text_changed_at: 2026-11-17T03:31:25+05:30
+      why: names a file DEF-078 changed (releases.rs, releaseprep.rs, gitmodel.rs or main.rs) but states nothing about a patch's notes, the parent line, draft_codes, redraft_notes or the stale-draft warning; compared with the merged code
+      prepared: 20261117T084623Z-text-check
+    - target: item:DEF-088
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:46:38.955635749Z
+      rev: 0069aa4fa4a32c34a4470db24f542666d8ed471f
+      text_changed_at: 2026-11-17T06:00:10+05:30
+      why: names a file DEF-078 changed (releases.rs, releaseprep.rs, gitmodel.rs or main.rs) but states nothing about a patch's notes, the parent line, draft_codes, redraft_notes or the stale-draft warning; compared with the merged code
+      prepared: 20261117T084638Z-text-check
+    - target: item:FEAT-184
+      outcome: corrected
+      correction: DEF-078
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T06:38:28.590850228Z
+      rev: 0069aa4fa4a32c34a4470db24f542666d8ed471f
+      text_changed_at: 2026-11-24T12:08:22+05:30
+      prepared: 20261124T063828Z-text-check
+      edits:
+      - 8041c5f4a7cd3367ccd3591de4f1b5876a31b605
+      - b421cbc17e2cd1d41c7c96461659fbc9dae01573
+    - target: item:FTR-016
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:46:54.424124623Z
+      rev: 0069aa4fa4a32c34a4470db24f542666d8ed471f
+      text_changed_at: 2026-11-17T12:37:32+05:30
+      why: names a file DEF-078 changed (releases.rs, releaseprep.rs, gitmodel.rs or main.rs) but states nothing about a patch's notes, the parent line, draft_codes, redraft_notes or the stale-draft warning; compared with the merged code
+      prepared: 20261117T084654Z-text-check
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:59:32.450661266Z
+      rev: 0069aa4fa4a32c34a4470db24f542666d8ed471f
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: FTR-033's releases.rs claim is the gate refusal text for entered stages' gates; DEF-078 changes how patch notes are drafted and the stale-draft plan warning, not gate judgement.
+      prepared: 20261124T045932Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-039
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:59:39.851687904Z
+      rev: 0069aa4fa4a32c34a4470db24f542666d8ed471f
+      text_changed_at: 2026-11-17T19:29:44+05:30
+      why: FTR-039 names releases.rs only for TestsGreen/manual-test handling on release checks, and main.rs for check; DEF-078 changed notes drafting and the move's message, not these.
+      prepared: 20261124T045939Z-text-check
+      edits:
+      - 21172a87bc63e19505ef32a88ae7c3206536c262
+    - target: item:FTR-041
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:59:51.325843903Z
+      rev: 0069aa4fa4a32c34a4470db24f542666d8ed471f
+      text_changed_at: 2026-11-17T19:31:29+05:30
+      why: FTR-041 names dispatch.rs and releases.rs for its releases summary and plan reads; DEF-078 added only a notes_redrafted field on the move reply and a stale-draft plan warning, leaving the releases routes it plans unchanged.
+      prepared: 20261124T045951Z-text-check
+      edits:
+      - a85739a621bc4414cce4d5002cad0a76c84d265f
+    - target: item:FTR-057
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T20:19:29.816766374Z
+      rev: 22310829c0f8316637420427e3c67084fe58309a
+      text_changed_at: 2026-11-24T12:04:18+05:30
+      why: DEF-078 changed patch release notes and their redraft in releases.rs; FTR-057 names none of that and lists DEF-078 only as part of the releases.rs chain
+      prepared: 20261124T201929Z-text-check
+      edits:
+      - 59c2c928435a6cb1ded373999754a33dcac8e81f
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:47:49.207772857Z
+      rev: 0069aa4fa4a32c34a4470db24f542666d8ed471f
+      text_changed_at: 2026-11-17T00:45:38+05:30
+      why: names a file DEF-078 changed (releases.rs, releaseprep.rs, gitmodel.rs or main.rs) but states nothing about a patch's notes, the parent line, draft_codes, redraft_notes or the stale-draft warning; compared with the merged code
+      prepared: 20261117T084749Z-text-check
+    branch_heads:
+      fix/DEF-078-a-patch-release-s-notes-list-every-item: 80862752197f4b572772ca18eaddb5b0f62999db
+    position: 80862752197f4b572772ca18eaddb5b0f62999db
+    docs_read:
+      CHANGELOG.md: 63d5dd1f2fa333cf1ee1c6db78462456a4ebddb1
+      docs/guide/using/processes.md: c12069971837ece8d8282830e7cb934841bd1c4c
+      skill/kanbanr/SKILL.md: 6a0472aee6ad09a4bb9fa1b581edf67b6a2dac53
 history:
 - at: 2026-11-17T01:15:56.843666338Z
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:54:56.381247291Z
-updated_at: 2026-11-22T07:30:04.761912593Z
+updated_at: 2026-11-25T06:16:13.508980958Z

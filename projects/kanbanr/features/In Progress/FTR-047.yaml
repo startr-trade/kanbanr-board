@@ -326,6 +326,191 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T06:16:47.875723537Z
+    rev: c412316962176165
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 7efbfdb7873d6a03
+      "requirements/R-1/tests/web::check_nav_hides_releases_without_cadence_and_empty_areas": 767221b1044c8208
+      "requirements/R-1/tests/web::check_nav_lists_every_page_route_once": ff5abbf397d8d7d7
+      requirements/R-2: a6fa36e8b7006c95
+      "requirements/R-2/tests/web::check_nav_marks_the_active_area": 5ccf4f11b1db46ed
+      requirements/R-3: 022720a2dc2ddd12
+      "requirements/R-3/tests/web::check_nav_menus_are_disclosure_buttons": e24ca56084584f17
+      "requirements/R-3/tests/web::check_nav_menus_open_one_at_a_time_and_close_on_escape": 3c4ffa10479b4acb
+      requirements/R-4: f128b43a63ffa5e8
+      "requirements/R-4/tests/web::check_narrow_pages_keep_wide_content_in_its_own_frame": e2ad071670cdc18e
+      "requirements/R-4/tests/web::check_narrow_top_bar_keeps_its_controls_on_one_row": c04eae178ba56fe8
+      "requirements/R-4/tests/web::check_nav_collapses_behind_one_button_at_the_narrow_breakpoint": fe8cd8c816651daf
+      requirements/R-5: 415c4260262d8dae
+      "requirements/R-5/tests/manual: the six areas and their pages are where the person expects to find them, and at 390 px wide in a browser's device toolbar the person judges that the nav areas fold behind one ≡ menu control, the Needs-you badge and the theme toggle stay outside it, and nothing scrolls sideways": b8fd93fef6b55724
+      "requirements/R-5/tests/web::check_shell_links_are_not_duplicated": 733b04f6a7e62dcb
+      requirements/R-6: 2775bdadc64e0de9
+      "requirements/R-6/tests/web::check_nav_areas_with_several_pages_are_menu_buttons": 915ff9e8aa21261c
+      requirements/R-7: fd5e338fe061f842
+      "requirements/R-7/tests/web::check_nav_puts_review_second_under_work": 691c584a9c9feed9
+      requirements/R-8: fe90ed8a10d4e78f
+      "requirements/R-8/tests/web::check_nav_renders_a_one_page_area_as_a_link_named_for_the_area": 50b76a99c6a61ac6
+      statement: 7cad55eec6ed3fa0
+      zachman/how: 0fe43072c80438fd
+      zachman/what: 8a818bf3299b52e3
+      zachman/when: f8939c05a3984e49
+      zachman/where: dc46dcfe22e24224
+      zachman/who: 2c1fabbab5da84c5
+      zachman/why: 75b75cc8bbc7bf7e
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/components/monitor.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T20:20:38.08123808Z
+      rev: e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+      text_changed_at: 2026-11-24T12:02:12+05:30
+      why: The "Shell and navigation" section's table of areas and entries, Evidence hidden and Review second match web/src/nav.ts on sprint/SP-004
+      prepared: 20261124T202038Z-text-check
+      edits:
+      - c369d13d8c2cfc8e3c790ecc696abe2f7f0df2c7
+    - target: doc:notes/ux-critique-2026-11-18.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:21:18.599692823Z
+      rev: e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+      text_changed_at: 2026-11-18T00:31:15+05:30
+      why: "A dated critique (18 Nov): it counts 338 px literals in styles.css and 9 legacy aliases, and proposes extending check-ui-tokens.mjs; it records the state it read in the line worktree that morning, and FTR-047's later commits (8f9e01f widening the lint to page stylesheets) are the follow-up it asks for, so it remains accurate as a record of its moment."
+      prepared: 20261124T042118Z-text-check
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:01:12.615199156Z
+      rev: e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: The plan names ci.yml, package.json, nav.ts and styles.css as shared append-style files; ae594c6 and 4719737 add the nav step, nav.ts and nav CSS, which is the FTR-047 position in those chains.
+      prepared: 20261124T050112Z-text-check
+    - target: doc:notes/v080-design-decisions-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:23:54.677807379Z
+      rev: 8f9e01f3fc05b47540e72a7be36a6ab71b3a390b
+      text_changed_at: 2026-11-16T23:39:06+05:30
+      why: It names --muted in the dated 16 Nov decisions; FTR-047 did not change the --muted value (only styles.css rules and one new layout token), so the decision record stays accurate.
+      prepared: 20261124T042354Z-text-check
+    - target: item:DEF-081
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:24:07.50512391Z
+      rev: 8f9e01f3fc05b47540e72a7be36a6ab71b3a390b
+      text_changed_at: 2026-11-17T19:27:07+05:30
+      why: DEF-081 names ci.yml, package.json and App.tsx for its own step, script and compact-index read; FTR-047 (4719737) builds the nav in App.tsx on that compact-index read (visibility rules from the index) and adds its own step beside DEF-081's.
+      prepared: 20261124T042407Z-text-check
+      edits:
+      - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+    - target: item:DEF-082
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:01:16.626255944Z
+      rev: e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+      text_changed_at: 2026-11-17T05:07:54+05:30
+      why: DEF-082's token names (--accent, --bg, --border, --fs-*, --panel, --surface, --text...) are listed as the values it sets (line 80) and a baseline (line 117); FTR-047 changed no token value, only used them in nav CSS, plus one new --review-reason-w.
+      prepared: 20261124T050116Z-text-check
+    - target: item:FTR-005
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:27:15.635199425Z
+      rev: ae594c6c691309e712aadcb71828916381cf17b3
+      text_changed_at: 2026-11-17T19:27:59+05:30
+      why: FTR-005 adds its Catalog NavEntry to nav.ts (line 158) 'after FTR-047 lands'; ae594c6 created nav.ts as data with Records area, as FTR-005 expects, and its ci.yml/package.json mentions are lists it appends to.
+      prepared: 20261124T042715Z-text-check
+      edits:
+      - 3ec351071a5a1e799fcb39de5b4f0ffe8141c6e4
+    - target: item:FTR-006
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:27:42.770101874Z
+      rev: ae594c6c691309e712aadcb71828916381cf17b3
+      text_changed_at: 2026-11-17T19:31:07+05:30
+      why: FTR-006 names ci.yml for its own check step only; ae594c6 adds one check:nav step beside it without altering FTR-006's.
+      prepared: 20261124T042742Z-text-check
+      edits:
+      - 9de0b0e2781821806718d729491b3b4778adfb61
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:01:24.220351487Z
+      rev: ae594c6c691309e712aadcb71828916381cf17b3
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: FTR-033 adds one NavEntry 'Baseline' to nav.ts's Architecture area after FTR-047 (lines 220, 448) and does not edit App.tsx; ae594c6/4719737 built nav.ts and App.tsx that way.
+      prepared: 20261124T050124Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-041
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:29:52.720453819Z
+      rev: e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+      text_changed_at: 2026-11-17T19:31:29+05:30
+      why: FTR-041 uses --fs-1 for the stepper's dates and lists ci.yml/package.json/styles.css; 4719737 and 8f9e01f only add nav and narrow-layout rules to styles.css and leave --fs-1 (0.8125rem) unchanged.
+      prepared: 20261124T042952Z-text-check
+      edits:
+      - a85739a621bc4414cce4d5002cad0a76c84d265f
+    - target: item:FTR-043
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:30:43.295605012Z
+      rev: e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+      text_changed_at: 2026-11-17T09:35:01+05:30
+      why: FTR-043 names --accent, nav.ts, styles.css, ci.yml and package.json (its Plan route and tokens-only CSS); FTR-047 leaves --accent as is and nav.ts holds the Plan entry as data, as FTR-043 expects.
+      prepared: 20261124T043043Z-text-check
+    - target: item:FTR-046
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:31:12.244669849Z
+      rev: e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+      text_changed_at: 2026-11-17T19:29:53+05:30
+      why: FTR-046's token tables (lines 90, 99, 108, 144-145) describe values at its own build; FTR-047 changed none of them (one new layout token only), and 8f9e01f's check-ui-tokens.mjs/ui.css and 9832017's DataTable.tsx edits extend rather than contradict the kit.
+      prepared: 20261124T043112Z-text-check
+      edits:
+      - 25eda99138853088d85c978bfe6ffb92987f8431
+    - target: item:FTR-048
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:31:19.857110116Z
+      rev: e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+      text_changed_at: 2026-11-17T19:31:15+05:30
+      why: FTR-048 lines 164 and 182 say nav.ts and an empty NeedsYouBadge slot exist and NeedsYou.tsx is filled by FTR-048; 4719737 created NeedsYou.tsx returning null, exactly the slot.
+      prepared: 20261124T043119Z-text-check
+      edits:
+      - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+    - target: item:FTR-083
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:31:27.518166244Z
+      rev: e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+      text_changed_at: 2026-11-18T01:06:39+05:30
+      why: FTR-083 line 59 says FTR-047 T5 already widens the token lint to pages/**/*.css, and its counts (338 px literals, 9 aliases) are from the 18 Nov critique; 8f9e01f is that widening, and no token value changed.
+      prepared: 20261124T043127Z-text-check
+    branch_heads:
+      feat/FTR-047-grouped-navigation-and-a-mobile-menu-for: e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+    position: e3d7f38f2814c7d93302fdc75be1da5d4afd6022
+    docs_read:
+      CHANGELOG.md: e55f1240d8601a604dd6674225c759481edab2f9
+      docs/guide/using/the-monitor.md: 979d19d2db0deee9f4a2d5ac31655480346cbe5e
   affects_docs:
   - design/components/monitor.md
 history:
@@ -333,4 +518,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.758615243Z
-updated_at: 2026-11-17T20:34:59.306883469Z
+updated_at: 2026-11-25T06:16:47.876678812Z

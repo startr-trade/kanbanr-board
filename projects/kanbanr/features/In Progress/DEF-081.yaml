@@ -478,6 +478,283 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T06:16:15.917076731Z
+    rev: 998af8a38f6e3c18
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: a3e5a4595598384d
+      "requirements/R-1/tests/monitor_reads::the_shell_and_link_index_read_only_the_compact_index": 07181f19300fd31c
+      "requirements/R-1/tests/web::check_pages_never_fetch_the_whole_board": 0602597db1492505
+      requirements/R-10: cfdedbc016d01673
+      "requirements/R-10/tests/monitor_reads::reads_on_a_board_this_size_stay_within_the_byte_budget": 9dda5be56ea808d3
+      requirements/R-11: 2d69c4cd542f5749
+      "requirements/R-11/tests/walkthrough: monitor reads on a copy of this board stay within their time budgets": fe5f9ae72203bc35
+      requirements/R-12: 3cda32e04b1f19b2
+      "requirements/R-12/tests/openapi::tests::the_monitor_read_routes_are_public_and_described": 3b516af2dc38da4b
+      requirements/R-13: 5a3069b13c10bb8e
+      "requirements/R-13/tests/memo::tests::a_code_repository_read_is_restamped_by_its_head_and_every_thirty_seconds": 30c787e7f43616ff
+      requirements/R-2: d1b07291acea21d7
+      "requirements/R-2/tests/monitorindex::tests::a_time_is_cut_to_the_second": e9b11e8e3f391d08
+      "requirements/R-2/tests/monitorindex::tests::an_empty_board_has_an_empty_index": a78382c0f32928f0
+      "requirements/R-2/tests/monitorindex::tests::one_item_reads_with_its_spec_and_a_status_slice_without_specs": 07ca6ba6d64ee356
+      "requirements/R-2/tests/monitorindex::tests::the_index_carries_card_fields_and_no_bodies": a1dd0f6ea46062a8
+      requirements/R-3: c53e008dce02fcbb
+      "requirements/R-3/tests/monitor_reads::json_reads_are_gzipped_when_asked_and_the_event_stream_is_not": b4e722fe412520cb
+      requirements/R-4: d7a90dfdf219b38a
+      "requirements/R-4/tests/memo::tests::a_stamp_changes_with_a_board_event_a_commit_or_the_day": db4ed7d3e8bd429f
+      "requirements/R-4/tests/monitor_reads::an_unchanged_read_revalidates_as_not_modified": 85f880044411165f
+      requirements/R-5: f873090ff4781c12
+      "requirements/R-5/tests/memo::tests::a_body_computed_before_a_change_is_never_served_after_it": 81f20fee5f6c762c
+      "requirements/R-5/tests/monitor_reads::a_board_write_changes_the_etag_of_its_project_only": 91ab4db0618b5d23
+      requirements/R-6: c5911afc6e5e5221
+      "requirements/R-6/tests/memo::tests::the_memo_evicts_the_least_recently_used_beyond_its_byte_cap": 2dedd74f2e0da075
+      "requirements/R-6/tests/memo::tests::two_requests_at_one_stamp_compute_once": d5239cfd80553376
+      requirements/R-7: 6de4b3c3c67ccf8d
+      "requirements/R-7/tests/monitor_reads::the_event_stream_still_sends_changed_and_adds_slices": 8625fea395967753
+      "requirements/R-7/tests/watcher::tests::a_burst_of_changes_sends_one_slices_event": cf529edf2b926524
+      "requirements/R-7/tests/watcher::tests::a_changed_path_maps_to_its_slice_tags": f818fe202ef4cda8
+      requirements/R-8: 20c604c2eb21261a
+      "requirements/R-8/tests/web::check_cache_rereads_only_matching_slices": 92a809e785fb244e
+      "requirements/R-8/tests/web::check_cache_shares_one_request_per_url": 56f96e7a6070b0ec
+      requirements/R-9: a97bf4116177a8ba
+      "requirements/R-9/tests/web::check_query_keeps_loading_apart_from_empty": a0c16e031db5c312
+      statement: 8262060c52eb2dc6
+      zachman/how: 06c15f396c6d2808
+      zachman/what: c1803bccab38de12
+      zachman/when: 4f0ae40edfc719ec
+      zachman/where: 8ef53777ae1ffc33
+      zachman/who: 78e4c7501cda7114
+      zachman/why: e8965bddecdd798b
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:15:47.897089337Z
+      rev: 1f16506acc06e36f19a6817c7a36571cfacb72a1
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: "names a file DEF-081 changed (dispatch.rs, store.rs, server lib.rs/routes.rs/watcher.rs, api.ts, the pages) or the memo/useQuery, and what it says matches the merged code: core read routes memoised per board revision, useQuery with urls/TAGS, the compact /index"
+      prepared: 20261117T091547Z-text-check
+    - target: item:DEF-022
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:12:58.918261808Z
+      rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245
+      text_changed_at: 2026-11-17T19:27:37+05:30
+      why: "DEF-022 line 111 already records 'As built: no useLiveTick settle'; 066e4ed only adds a doc comment to web/src/live.ts that it is for root-stream pages, leaving useLiveTick(sseUrl) as DEF-022 says (todo T4's title is the plan's wording)."
+      prepared: 20261124T041258Z-text-check
+      edits:
+      - cc59bca17d6b3006db107c31f4a7913a4f5d7884
+    - target: item:DEF-025
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:16:01.466167746Z
+      rev: 657049443a03ac1d87053f89bd001bc387143421
+      text_changed_at: 2026-11-08T20:22:08+05:30
+      why: "names a file DEF-081 changed (dispatch.rs, store.rs, server lib.rs/routes.rs/watcher.rs, api.ts, the pages) or the memo/useQuery, and what it says matches the merged code: core read routes memoised per board revision, useQuery with urls/TAGS, the compact /index"
+      prepared: 20261117T091601Z-text-check
+    - target: item:DEF-082
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:16:16.090830976Z
+      rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245
+      text_changed_at: 2026-11-17T05:07:54+05:30
+      why: "names a file DEF-081 changed (dispatch.rs, store.rs, server lib.rs/routes.rs/watcher.rs, api.ts, the pages) or the memo/useQuery, and what it says matches the merged code: core read routes memoised per board revision, useQuery with urls/TAGS, the compact /index"
+      prepared: 20261117T091616Z-text-check
+    - target: item:FTR-004
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:16:34.385211915Z
+      rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245
+      text_changed_at: 2026-11-17T01:47:39+05:30
+      why: "names a file DEF-081 changed (dispatch.rs, store.rs, server lib.rs/routes.rs/watcher.rs, api.ts, the pages) or the memo/useQuery, and what it says matches the merged code: core read routes memoised per board revision, useQuery with urls/TAGS, the compact /index"
+      prepared: 20261117T091634Z-text-check
+    - target: item:FTR-005
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:13:19.533951795Z
+      rev: 1f16506acc06e36f19a6817c7a36571cfacb72a1
+      text_changed_at: 2026-11-17T19:27:59+05:30
+      why: "FTR-005 plans its catalog routes, types and api functions beside the files DEF-081 (6570494 routes/index, 21fdc54 cache/types/urls and one ci step + script, d5728e1 App.tsx/PLAN, f811b58 pages on the compact index, 066e4ed doc pages, 3c45db3 bench, 6ab9844 slices channel) touched (additively: new GET routes, a compact index, a check step); FTR-005's own claims (catalog route, check-catalog step, types) are not contradicted."
+      prepared: 20261124T041319Z-text-check
+      edits:
+      - 3ec351071a5a1e799fcb39de5b4f0ffe8141c6e4
+    - target: item:FTR-030
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:17:04.352425274Z
+      rev: 1f16506acc06e36f19a6817c7a36571cfacb72a1
+      text_changed_at: 2026-11-17T01:43:01+05:30
+      why: "names a file DEF-081 changed (dispatch.rs, store.rs, server lib.rs/routes.rs/watcher.rs, api.ts, the pages) or the memo/useQuery, and what it says matches the merged code: core read routes memoised per board revision, useQuery with urls/TAGS, the compact /index"
+      prepared: 20261117T091704Z-text-check
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:13:30.50165492Z
+      rev: f811b5805e71737d524e76adec8645b69cb6aa2a
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: FTR-033's references to dispatch.rs, openapi.rs, store.rs, watcher.rs, api.ts, types.ts, ci.yml and walkthrough/person.rs are lists of files it adds baseline/profile routes, checks and walkthrough rows to; 390d262 only adds a commit to a lapsed-approval walkthrough test, and the others are DEF-081's separate additions.
+      prepared: 20261124T041330Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:14:17.072229339Z
+      rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245
+      text_changed_at: 2026-11-17T19:27:21+05:30
+      why: FTR-038 says its summary/slice routes are memoised per board revision by DEF-081 (line 20), uses urls.ts/api.ts/types.ts and the exemption in check-whole-board.mjs that DEF-081's f811b58 created (ReviewPage is exempt until T5); both hold as DEF-081 built them.
+      prepared: 20261124T041417Z-text-check
+      edits:
+      - 6c1b159dff898aff408d62c1b96e847389969b31
+    - target: item:FTR-040
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:17:37.675176686Z
+      rev: 1f16506acc06e36f19a6817c7a36571cfacb72a1
+      text_changed_at: 2026-11-17T06:10:00+05:30
+      why: "names a file DEF-081 changed (dispatch.rs, store.rs, server lib.rs/routes.rs/watcher.rs, api.ts, the pages) or the memo/useQuery, and what it says matches the merged code: core read routes memoised per board revision, useQuery with urls/TAGS, the compact /index"
+      prepared: 20261117T091737Z-text-check
+    - target: item:FTR-041
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:15:25.566185432Z
+      rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245
+      text_changed_at: 2026-11-17T19:31:29+05:30
+      why: FTR-041 depends on DEF-081's memo, urls.ts, api.ts, types.ts and the check-whole-board exemption for the Releases page (rebuilt by FTR-041 on that layer); f811b58 created check-whole-board.mjs with Review/Releases exempt exactly as the item expects.
+      prepared: 20261124T041525Z-text-check
+      edits:
+      - a85739a621bc4414cce4d5002cad0a76c84d265f
+    - target: item:FTR-042
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:18:11.976810311Z
+      rev: c7a8e21e57c8226364b1f0fa9dbe8356565bb1bb
+      text_changed_at: 2026-11-16T11:52:13+05:30
+      why: "names a file DEF-081 changed (dispatch.rs, store.rs, server lib.rs/routes.rs/watcher.rs, api.ts, the pages) or the memo/useQuery, and what it says matches the merged code: core read routes memoised per board revision, useQuery with urls/TAGS, the compact /index"
+      prepared: 20261117T091811Z-text-check
+    - target: item:FTR-043
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:18:31.696369981Z
+      rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245
+      text_changed_at: 2026-11-17T09:35:01+05:30
+      why: "names a file DEF-081 changed (dispatch.rs, store.rs, server lib.rs/routes.rs/watcher.rs, api.ts, the pages) or the memo/useQuery, and what it says matches the merged code: core read routes memoised per board revision, useQuery with urls/TAGS, the compact /index"
+      prepared: 20261117T091831Z-text-check
+    - target: item:FTR-045
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T20:19:34.26843038Z
+      rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245
+      text_changed_at: 2026-11-24T12:07:02+05:30
+      why: DEF-081 added the memo, gzip, slices and compact reads; FTR-045 depends on its memo and slices and says so (T2 on DEF-081 T2 and T4), and memo::canonical, stamp_for, get and put exist as the spec uses them
+      prepared: 20261124T201934Z-text-check
+      edits:
+      - cc7da6ba2eb6c9169919261a7d65f4470f9e57c5
+      - 249a7a1525645577099304bb5d565bc32ec7cc4b
+    - target: item:FTR-046
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:00:49.443745641Z
+      rev: f811b5805e71737d524e76adec8645b69cb6aa2a
+      text_changed_at: 2026-11-17T19:29:53+05:30
+      why: FTR-046 line 148 lists bits.tsx's shared components (Loading, ErrorBox, FeatureCard...); f811b58 changes FeatureCard to take a CardItem and keeps those exports, and ci.yml/package.json mentions are step and script lists DEF-081 appended to.
+      prepared: 20261124T050049Z-text-check
+      edits:
+      - 25eda99138853088d85c978bfe6ffb92987f8431
+    - target: item:FTR-047
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:18:59.69079109Z
+      rev: f811b5805e71737d524e76adec8645b69cb6aa2a
+      text_changed_at: 2026-11-17T19:30:08+05:30
+      why: FTR-047 says App.tsx renders one nav from nav.ts and reads visibility from the compact index (lines 20, 103); d5728e1 makes App.tsx read the compact index through useQuery instead of getProject, which is the premise FTR-047 is built on.
+      prepared: 20261124T041859Z-text-check
+      edits:
+      - 6de2cffe88c03184dd8ce6745a4e6daedb14dcc4
+    - target: item:FTR-048
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:19:10.573069505Z
+      rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245
+      text_changed_at: 2026-11-17T19:31:15+05:30
+      why: FTR-048 names CharterPage.tsx for an id=lessons anchor and background.rs/routes.rs/urls.ts/api.ts as places to add overview and attention reads and warm routes; f811b58 moves the charter page to the compact index and 6ab9844 adds a slices channel, none of which conflicts with FTR-048's design.
+      prepared: 20261124T041910Z-text-check
+      edits:
+      - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+    - target: item:FTR-049
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:19:26.625278087Z
+      rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245
+      text_changed_at: 2026-11-17T19:31:16+05:30
+      why: FTR-049 names dispatch.rs, openapi.rs, watcher.rs, urls.ts, types.ts, ci.yml and PLAN as places it adds planning routes and checks, on the layer DEF-081 built (6570494, 21fdc54); its design does not restate what DEF-081 changed.
+      prepared: 20261124T041926Z-text-check
+      edits:
+      - 0b653f6aa2bb73d7910d7eb18db1b519971904de
+    - target: item:FTR-056
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:19:52.637097298Z
+      rev: c7a8e21e57c8226364b1f0fa9dbe8356565bb1bb
+      text_changed_at: 2026-11-17T19:31:25+05:30
+      why: FTR-056 line 199 describes FeaturePage.tsx:35 (data.features.find) as it was when the plan was written, before DEF-081 (f811b58) moved the page to the compact index; the item states it builds after DEF-081 and adds IndexItem.aliases to that index (lines 221-231, 437), so the text is accurate for its moment.
+      prepared: 20261124T041952Z-text-check
+      edits:
+      - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+    - target: item:FTR-058
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:19:36.77041711Z
+      rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245
+      text_changed_at: 2026-11-17T01:03:59+05:30
+      why: "names a file DEF-081 changed (dispatch.rs, store.rs, server lib.rs/routes.rs/watcher.rs, api.ts, the pages) or the memo/useQuery, and what it says matches the merged code: core read routes memoised per board revision, useQuery with urls/TAGS, the compact /index"
+      prepared: 20261117T091936Z-text-check
+    - target: item:FTR-061
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:19:55.373042203Z
+      rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245
+      text_changed_at: 2026-11-17T03:45:19+05:30
+      why: "names a file DEF-081 changed (dispatch.rs, store.rs, server lib.rs/routes.rs/watcher.rs, api.ts, the pages) or the memo/useQuery, and what it says matches the merged code: core read routes memoised per board revision, useQuery with urls/TAGS, the compact /index"
+      prepared: 20261117T091955Z-text-check
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:20:12.439624392Z
+      rev: 1f16506acc06e36f19a6817c7a36571cfacb72a1
+      text_changed_at: 2026-11-17T00:45:38+05:30
+      why: "names a file DEF-081 changed (dispatch.rs, store.rs, server lib.rs/routes.rs/watcher.rs, api.ts, the pages) or the memo/useQuery, and what it says matches the merged code: core read routes memoised per board revision, useQuery with urls/TAGS, the compact /index"
+      prepared: 20261117T092012Z-text-check
+    branch_heads:
+      fix/DEF-081-every-monitor-page-fetches-the-whole-4-m: f833128d75fee32fdaa9836128d13fc3b3fec770
+      fix/DEF-081-scope-drift-reads-the-code-repo: 1f16506acc06e36f19a6817c7a36571cfacb72a1
   affects_docs:
   - design/components/monitor.md
   - design/data-flow.md
@@ -487,4 +764,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-22T07:30:04.765049967Z
+updated_at: 2026-11-25T06:16:15.918200325Z

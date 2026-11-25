@@ -349,6 +349,170 @@ definition:
     note: spec wording corrected to as built, 17 Nov; no requirement changed
     status: In Progress
     origin: terminal
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T06:16:28.005936696Z
+    rev: 47df9bf4cbb1d726
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 132d6e55c44a33a3
+      "requirements/R-1/tests/git::tests::commit_write_retries_when_head_moved_under_it": f74bb6ccb614742f
+      "requirements/R-1/tests/git::tests::commit_write_waits_out_a_held_index_lock": 2b33ccff03ed8e42
+      "requirements/R-1/tests/write::tests::a_write_whose_commit_meets_a_locked_index_waits_and_commits": b3ac45f3d8e9a2fc
+      requirements/R-2: 17b1e05a714de392
+      "requirements/R-2/tests/git::tests::commit_write_gives_up_after_its_wait_and_names_the_lock": fe4bd39c35b057d9
+      "requirements/R-2/tests/git::tests::restore_to_head_puts_back_changed_and_removes_new_files": 7f69a80ab1a750a4
+      "requirements/R-2/tests/local_mode::a_write_that_cannot_commit_exits_non_zero_and_changes_nothing": 26a3837cd2b7c8ec
+      "requirements/R-2/tests/write::tests::a_dispatch_that_fails_halfway_leaves_the_board_as_it_was": 7613edaf12b920cb
+      "requirements/R-2/tests/write::tests::a_write_whose_commit_cannot_be_made_leaves_the_board_as_it_was": 1c15ec3358b63328
+      requirements/R-3: 09466bda35794756
+      "requirements/R-3/tests/coderepo::tests::a_read_never_rewrites_the_index": 072a790ec6585dc7
+      requirements/R-4: 0ea15d22a6d071f0
+      "requirements/R-4/tests/write::tests::a_write_waits_for_the_lock_at_most_its_bound_and_names_the_holder": e4ce34fd5dd4e533
+      requirements/R-5: ba3ef93cc6cc9399
+      "requirements/R-5/tests/local_mode::a_write_killed_at_each_step_is_committed_once_or_not_at_all": efac1369ad6b14a4
+      "requirements/R-5/tests/write::tests::a_write_after_a_dead_one_reports_what_was_put_back": 358be3d58e18daf0
+      "requirements/R-5/tests/writejournal::tests::recover_after_a_commit_only_clears_the_journal": 0649a0c14a89f871
+      "requirements/R-5/tests/writejournal::tests::recover_restores_only_what_the_dead_write_changed": 86f95763be0f9938
+      "requirements/R-5/tests/writejournal::tests::the_journal_lives_in_the_git_dir_and_is_never_tracked": a21614d96fc48d13
+      requirements/R-6: 3358aa555a4a72fc
+      "requirements/R-6/tests/local_mode::concurrent_writers_and_readers_commit_every_write_exactly_once": 4d5c9807d59413ac
+      requirements/R-7: 80e2838a7c63910a
+      "requirements/R-7/tests/write::tests::changes_made_outside_kanbanr_are_named_in_the_commit_that_takes_them": d522c6b6cf3a0c05
+      requirements/R-8: 93b7f1880a306a1b
+      "requirements/R-8/tests/prepared::tests::a_text_check_lapses_when_its_target_text_changes": 257ba92e19305da8
+      "requirements/R-8/tests/prepared::tests::a_text_check_still_settles_after_a_task_or_test_write_on_its_target": 3054a549e9d45cbc
+      "requirements/R-8/tests/prepared::tests::a_text_check_still_settles_after_its_target_item_moves": f011e5ea6e9d0074
+      requirements/R-9: c71154bbab8f4c28
+      "requirements/R-9/tests/prepared::tests::a_record_made_before_text_hashes_settles_while_the_text_is_unchanged": 0f8887b6439a1d81
+      "requirements/R-9/tests/prepared::tests::a_settlement_made_before_this_version_covers_a_flag_with_no_edits": 8e2a7765bd6d4b95
+      statement: 30033623a85739a4
+      zachman/how: d259863efae610bb
+      zachman/what: 187e32807b771d80
+      zachman/when: 649057385d36a1ab
+      zachman/where: 313d8b7cafa191b3
+      zachman/who: e6a9e3bfd8271bc7
+      zachman/why: b370a6760c81e0f4
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/data-flow.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:53:37.149458028Z
+      rev: 96241f02008158c3a635f607fbf5230929e5f923
+      text_changed_at: 2026-11-17T19:22:48+05:30
+      why: The doc already describes DEF-102's bounded lock, write journal, recovery and commit_or_restore (lines ~498-535) and says drift's changed_at reads an item's spec file alone when it exists (line ~306), which is what the DEF-102 commits built.
+      prepared: 20261124T045337Z-text-check
+      edits:
+      - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+      - 5fdae2825327dd6ee27c092fb944919b4c52060e
+      - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+    - target: doc:design/data-model.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T20:19:57.02149169Z
+      rev: 96241f02008158c3a635f607fbf5230929e5f923
+      text_changed_at: 2026-11-24T12:03:47+05:30
+      why: The "Text checks last as long as their text" and "The write journal" sections were written for DEF-102 and match it (covers.text_hash, kanbanr-write.json under the git dir)
+      prepared: 20261124T201957Z-text-check
+      edits:
+      - 023153bf2c2ff6aea122a179dd78472390c4725c
+      - f52db2e1323909d403379ede57776ba4d9d43011
+      - cbb03923b40127ceef1cb4fbc16868797c339085
+    - target: item:DEF-050
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:54:11.089087448Z
+      rev: f3c8e32b4dc589377ae486094c8b31b6df5eac55
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: DEF-050's rule (a covering text check; edits recorded and reopening the flag) still holds in prepared::settles; DEF-102 added text_hash to flag_for and covers beside it, so its four/five-argument signature note records DEF-050's moment.
+      prepared: 20261124T045411Z-text-check
+    - target: item:DEF-072
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:30:14.650235991Z
+      rev: 96241f02008158c3a635f607fbf5230929e5f923
+      text_changed_at: 2026-11-17T03:24:01+05:30
+      why: "Compared DEF-072's lapse rule (test-only commits keep docs-folded, names_in_diff skips tests) with DEF-102's changes: DEF-102 only changes how a text check decides it saw the same text (hash) and does not touch which commits lapse a sign-off."
+      prepared: 20261117T133014Z-text-check
+    - target: item:DEF-076
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:54:31.149701845Z
+      rev: 8c2fd11f97b3a7294e2eebb4aaa9c4440fc27049
+      text_changed_at: 2026-11-17T19:31:13+05:30
+      why: DEF-076 concerns refusing manual results before the build stage in prepared.rs; DEF-102's prepared.rs change (text checks cover the text hash) touches text-check records only.
+      prepared: 20261124T045431Z-text-check
+      edits:
+      - 8151d66898483e33410a252eead4a35adc773ea6
+    - target: item:FEAT-029
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:30:32.568742028Z
+      rev: 596a770793efa573a22ca6a23e3e0fb97a2ca4ef
+      text_changed_at: 2026-09-28T12:28:07+05:30
+      why: FEAT-029 asks for an OS advisory lock around mutate-then-commit; DEF-102 keeps that flock (with_lock_for, same .kanbanr.lock) and only bounds the wait, so the text still describes what exists.
+      prepared: 20261117T133032Z-text-check
+    - target: item:FEAT-183
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:30:43.371832565Z
+      rev: 192ab1af900b137c5b24ed155f0b4579c89ea165
+      text_changed_at: 2026-10-19T16:00:16+05:30
+      why: Read FEAT-183's promotion design (tag, fast-forward main, roll git steps back on board failure) and found no statement about board commits, the write lock or git reads; DEF-102 leaves code-repository promotion outside its journal.
+      prepared: 20261117T133043Z-text-check
+    - target: item:FEAT-212
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:30:50.516403737Z
+      rev: 192ab1af900b137c5b24ed155f0b4579c89ea165
+      text_changed_at: 2026-11-15T18:55:37+05:30
+      why: "Compared FEAT-212's release-gate stages (move main, prepare commit via git plumbing, tag) and its note that coderepo run() refuses push with DEF-102's coderepo.rs change: only GIT_OPTIONAL_LOCKS=0 was added to run_with, so nothing it states changed."
+      prepared: 20261117T133050Z-text-check
+    - target: item:FEAT-214
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:54:59.584013912Z
+      rev: f3c8e32b4dc589377ae486094c8b31b6df5eac55
+      text_changed_at: 2026-11-17T19:26:46+05:30
+      why: FEAT-214's scope checks run inside apply_as under the lock as it says (line ~364); DEF-102 made the lock bounded and journalled but kept that ordering, and git/coderepo reads simply take no git lock.
+      prepared: 20261124T045459Z-text-check
+      edits:
+      - 86bb00dda2f5694158ff7bba15383d05cc15b562
+    - target: item:FTR-067
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:55:06.604286033Z
+      rev: f3c8e32b4dc589377ae486094c8b31b6df5eac55
+      text_changed_at: 2026-11-21T11:09:25+05:30
+      why: FTR-067 says pending step files take no write lock, journal or commit and stay out of the journal's recovery, which is consistent with DEF-102's journal (writejournal recovers only the write's own paths).
+      prepared: 20261124T045506Z-text-check
+    - target: item:MNT-012
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:55:17.156999299Z
+      rev: 596a770793efa573a22ca6a23e3e0fb97a2ca4ef
+      text_changed_at: 2026-11-21T09:28:09+05:30
+      why: MNT-012's git status --porcelain and git archive/log read-only uses are unaffected by DEF-102, which changed write locking and recovery, not those commands.
+      prepared: 20261124T045517Z-text-check
+      edits:
+      - 56e2262997fd835bdf24ddf04629e289675f9957
+    branch_heads:
+      fix/DEF-102-a-board-write-can-land-without-its-commi: f3c8e32b4dc589377ae486094c8b31b6df5eac55
+      fix/DEF-102-shared-drift-uses-the-text-rule: a3b6573aec8e0ba534ba0403e53d6e015996282d
   affects_docs:
   - design/data-flow.md
   - decisions/0005-reading-a-board-never-rewrites-it.md
@@ -358,4 +522,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T23:19:40.449979573Z
-updated_at: 2026-11-22T07:30:04.771974392Z
+updated_at: 2026-11-25T06:16:28.006918389Z

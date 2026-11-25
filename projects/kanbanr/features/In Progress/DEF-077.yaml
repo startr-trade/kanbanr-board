@@ -194,9 +194,258 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T06:16:10.915000288Z
+    rev: 61566105d6673bc2
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: 91851d262195372c
+      "requirements/R-1/tests/releasegates::tests::the_stage_that_moves_main_implies_items_merged": 847dff6e4cc7f37a
+      "requirements/R-1/tests/releases::tests::a_patch_with_its_fix_merged_is_ready_for_main": 85c1a92d616fd5dc
+      "requirements/R-1/tests/releases::tests::promote_to_main_is_not_ready_while_a_finished_fix_is_unmerged": 386c22c023f2b191
+      requirements/R-2: ace803face5bca77
+      "requirements/R-2/tests/releases::tests::the_unmerged_fix_names_the_move_that_integrates_it": fdcb296e58ae0fbb
+      requirements/R-3: b10101c4a983bc2d
+      "requirements/R-3/tests/tests::a_planned_item_with_no_branch_still_needs_a_reason_to_end": d9ea6a72d20a49d2
+      "requirements/R-3/tests/tests::integrating_a_planned_item_into_its_open_release_needs_no_reason": 55b615b503cf8f13
+      requirements/R-4: 395270e30f118464
+      "requirements/R-4/tests/local_mode::release_stages_show_the_implied_items_merged": 6457e7bda77ccbe2
+      requirements/R-5: 0182ff95f95ef804
+      "requirements/R-5/tests/local_mode::release_stages_show_the_implied_items_merged": 6457e7bda77ccbe2
+      "requirements/R-5/tests/releases::tests::an_implied_condition_is_marked_implied_on_the_plan": 3c0d8cd1d6dc47d5
+      "requirements/R-5/tests/web::check_release_action_marks_an_implied_check": 5f91e12243c5c115
+      statement: 7f66a677d6902ae8
+      zachman/how: 9f9b432f6fbb506d
+      zachman/what: 7dccfad0bdba78af
+      zachman/when: 506a3fdef39c3ae5
+      zachman/where: de142481c25f5a74
+      zachman/who: 11db0a161e5b50a9
+      zachman/why: 0d386e4d5d3214fb
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/data-flow.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:49:00.964429429Z
+      rev: b97bdccd6b74341fbd92b03bed2f3bd9654fa0fc
+      text_changed_at: 2026-11-17T19:22:48+05:30
+      why: The doc's '--override' lines say a move past a gate with --override is Claude's to make, the person ratifies it, and the release waits until then; DEF-077's b97bdcc only lets integrating a planned item into its own open release's branch skip the DEF-019 cut-wait reason, which does not change what --override means.
+      prepared: 20261124T044900Z-text-check
+      edits:
+      - 28feb974a17879c16bba05ce4335bc080ca1a8fd
+      - 81ce0e427a4668ae959d26b689298c4148cfe350
+      - 344fa138861768d137cecd9236feb5378a405dc6
+      - cbe762dce8cb3f3f6f50aeb3b0ffe5c3e729edf5
+      - fd5e22ddb5bc83243af59eeb17e2a25f782339ca
+      - f10a9ae9bc26cc9950a9469a07e4d663f410bf4c
+      - d4c84fcb3cc42c0111df6eb6d13587444fce10b3
+      - 152fdfaf542228a053ae56f9dd010d439443a13c
+      - 54f6dcf578af0810c389a9db207dc18da27c1201
+      - 3fde543b6acc3a4c9d0c5707d978b1457300428c
+      - e167c637a947846ee2cb420dc7d7fc3fe44d9080
+      - b496945fb45efa25a6c9d4bf87a2de5b07a17152
+      - 297f6df496ecd6ab75e50c42b11979bd18939a80
+      - feb2834372e70efc83122ec32544abb23c5fec9e
+      - a0163d072269950982870aadc737c1af3aa53879
+      - b37c06543f51d278217b4470655e2f3c0e8faceb
+      - 8668bacc73567ec0be01b936632a5ad0066429e4
+      - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+      - 5fdae2825327dd6ee27c092fb944919b4c52060e
+      - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+    - target: doc:design/process-as-configuration.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:48:57.367111469Z
+      rev: 1bef95424ee7346b7df1515a3e283c89026660a8
+      text_changed_at: 2026-11-17T19:02:04+05:30
+      why: The doc says '--override "<reason>"' lets a blocked move through and records the reason; DEF-077 (b97bdcc) removes only the cut-wait reason for integrating into the item's own release branch, and its releasegates.rs/releases.rs/main.rs/types.ts changes add an implied items_merged condition without changing how gates and overrides are defined here.
+      prepared: 20261124T044857Z-text-check
+      edits:
+      - be5310368855d364602c8f798408fce1bf3ebd99
+      - b9523beb9085f4ae8814cf3c03a4776619f85ae6
+      - 8339d3fc6f11ac4dde29eeb7a899557845f56539
+      - 7781701ba1bc47550550b072988948e4c789a059
+      - 007ac34d375ef58a1038dff3bb71046dfc12c40f
+      - bb3ffc3fd21d57cfba9f41a4a85d90a5b50e7c6c
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:40:32.968148132Z
+      rev: 1bef95424ee7346b7df1515a3e283c89026660a8
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: names a file DEF-077 changed (releases.rs, releasegates.rs, store.rs, gitmodel.rs, main.rs or releaseAction.ts) but states nothing about items_merged, merged_fix's text, the implied checks or the cut-wait reason; compared with the merged code
+      prepared: 20261117T084032Z-text-check
+    - target: doc:notes/v080-design-decisions-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:40:42.52619901Z
+      rev: b97bdccd6b74341fbd92b03bed2f3bd9654fa0fc
+      text_changed_at: 2026-11-16T23:39:06+05:30
+      why: A-L6 '(implied)', A-P2 option A and B-21 (paragraph, no ADR) match the merged releaseAction.ts label, gated_move_on's integrates_into_release exemption and the folded process-as-configuration paragraph
+      prepared: 20261117T084042Z-text-check
+    - target: item:DEF-019
+      outcome: corrected
+      correction: DEF-077
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:40:52.011358513Z
+      rev: 09891d4ed3fc1374831a2e4100031e186fa74fac
+      text_changed_at: 2026-11-08T09:00:35+05:30
+      prepared: 20261117T084052Z-text-check
+    - target: item:DEF-031
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:41:04.641294043Z
+      rev: 1bef95424ee7346b7df1515a3e283c89026660a8
+      text_changed_at: 2026-11-08T11:43:32+05:30
+      why: names a file DEF-077 changed (releases.rs, releasegates.rs, store.rs, gitmodel.rs, main.rs or releaseAction.ts) but states nothing about items_merged, merged_fix's text, the implied checks or the cut-wait reason; compared with the merged code
+      prepared: 20261117T084104Z-text-check
+    - target: item:DEF-034
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:41:20.901448988Z
+      rev: 1bef95424ee7346b7df1515a3e283c89026660a8
+      text_changed_at: 2026-11-17T01:03:50+05:30
+      why: names a file DEF-077 changed (releases.rs, releasegates.rs, store.rs, gitmodel.rs, main.rs or releaseAction.ts) but states nothing about items_merged, merged_fix's text, the implied checks or the cut-wait reason; compared with the merged code
+      prepared: 20261117T084120Z-text-check
+    - target: item:DEF-056
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:43:11.271518088Z
+      rev: 57ee30d8cbfdc18a076f17d71243f06e07c8af39
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: DEF-056 says gated_move_on records an override only when a gate needed one; DEF-077 removes the cut-wait need for an integrating move, so no override is asked or recorded there, which keeps DEF-056's rule true
+      prepared: 20261117T084311Z-text-check
+    - target: item:DEF-067
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:41:30.366575843Z
+      rev: 57ee30d8cbfdc18a076f17d71243f06e07c8af39
+      text_changed_at: 2026-11-16T17:15:54+05:30
+      why: names a file DEF-077 changed (releases.rs, releasegates.rs, store.rs, gitmodel.rs, main.rs or releaseAction.ts) but states nothing about items_merged, merged_fix's text, the implied checks or the cut-wait reason; compared with the merged code
+      prepared: 20261117T084130Z-text-check
+    - target: item:DEF-071
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:49:20.648642305Z
+      rev: 1bef95424ee7346b7df1515a3e283c89026660a8
+      text_changed_at: 2026-11-17T19:31:08+05:30
+      why: DEF-071 describes work_out pushing a branch reason to blocks, disabledWhy and the promote output; DEF-077 (09891d4) adds an implied items_merged check to work_out for the stage that moves main and does not touch the branch step.
+      prepared: 20261124T044920Z-text-check
+      edits:
+      - da9644c71e95c55ca69344715db18d1ecfaf4327
+    - target: item:DEF-075
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:41:49.341268057Z
+      rev: 1bef95424ee7346b7df1515a3e283c89026660a8
+      text_changed_at: 2026-11-17T01:04:03+05:30
+      why: names a file DEF-077 changed (releases.rs, releasegates.rs, store.rs, gitmodel.rs, main.rs or releaseAction.ts) but states nothing about items_merged, merged_fix's text, the implied checks or the cut-wait reason; compared with the merged code
+      prepared: 20261117T084149Z-text-check
+    - target: item:DEF-078
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:50:08.009246617Z
+      rev: 57ee30d8cbfdc18a076f17d71243f06e07c8af39
+      text_changed_at: 2026-11-17T19:27:46+05:30
+      why: DEF-078 names releases.rs, gitmodel.rs and main.rs for patch notes and redrafting on merge; DEF-077's 09891d4/b97bdcc add an implied condition and integrates_into_release without changing notes() or the redraft, and the A-P2 note says the redraft happens on the same merge.
+      prepared: 20261124T045008Z-text-check
+      edits:
+      - 70dbde7b36031bcaf532835eaa3d6fb4cfb43622
+    - target: item:DEF-088
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:42:09.397826733Z
+      rev: 57ee30d8cbfdc18a076f17d71243f06e07c8af39
+      text_changed_at: 2026-11-17T06:00:10+05:30
+      why: names a file DEF-077 changed (releases.rs, releasegates.rs, store.rs, gitmodel.rs, main.rs or releaseAction.ts) but states nothing about items_merged, merged_fix's text, the implied checks or the cut-wait reason; compared with the merged code
+      prepared: 20261117T084209Z-text-check
+    - target: item:DEF-095
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:42:21.589976262Z
+      rev: 1bef95424ee7346b7df1515a3e283c89026660a8
+      text_changed_at: 2026-11-17T04:58:33+05:30
+      why: names a file DEF-077 changed (releases.rs, releasegates.rs, store.rs, gitmodel.rs, main.rs or releaseAction.ts) but states nothing about items_merged, merged_fix's text, the implied checks or the cut-wait reason; compared with the merged code
+      prepared: 20261117T084221Z-text-check
+    - target: item:FTR-021
+      outcome: corrected
+      correction: DEF-077
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:43:23.623755927Z
+      rev: 1bef95424ee7346b7df1515a3e283c89026660a8
+      text_changed_at: 2026-11-08T09:00:34+05:30
+      prepared: 20261117T084323Z-text-check
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:49:49.965481768Z
+      rev: 1bef95424ee7346b7df1515a3e283c89026660a8
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: FTR-033's main.rs and lib.rs mentions are its profile and baseline file lists; DEF-077's changes there (an '(implied)' stages label, a branch-integration test) do not touch them.
+      prepared: 20261124T044949Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-041
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:49:57.578690165Z
+      rev: 1bef95424ee7346b7df1515a3e283c89026660a8
+      text_changed_at: 2026-11-17T19:31:29+05:30
+      why: FTR-041 names releases.rs and types.ts for the Releases summary, slices and rows; DEF-077 added an implied flag on the plan condition and stage view, which does not alter those.
+      prepared: 20261124T044957Z-text-check
+      edits:
+      - a85739a621bc4414cce4d5002cad0a76c84d265f
+    - target: item:FTR-057
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T20:19:25.973671519Z
+      rev: 1bef95424ee7346b7df1515a3e283c89026660a8
+      text_changed_at: 2026-11-24T12:04:18+05:30
+      why: DEF-077 added the implied items_merged on the stage that moves main; FTR-057 says its T1 keeps DEF-077's implied requires unchanged, and the later_tests_green loop it describes is untouched
+      prepared: 20261124T201925Z-text-check
+      edits:
+      - 59c2c928435a6cb1ded373999754a33dcac8e81f
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:42:59.641363198Z
+      rev: 57ee30d8cbfdc18a076f17d71243f06e07c8af39
+      text_changed_at: 2026-11-17T00:45:38+05:30
+      why: names a file DEF-077 changed (releases.rs, releasegates.rs, store.rs, gitmodel.rs, main.rs or releaseAction.ts) but states nothing about items_merged, merged_fix's text, the implied checks or the cut-wait reason; compared with the merged code
+      prepared: 20261117T084259Z-text-check
+    branch_heads:
+      fix/DEF-077-a-patch-release-plans-ready-for-promote: 4c9152d6d18e04b5779f5d055275e33a0d878fdd
+    position: 4c9152d6d18e04b5779f5d055275e33a0d878fdd
+    docs_read:
+      CHANGELOG.md: 25a5b7f5f43df9193fbee1951b6b795d820a06ba
+      docs/guide/using/processes.md: c73b51d00048f1957867a5bf337101341c498b60
+      skill/kanbanr/SKILL.md: 60261a5a72c156cea43e5dff4bbf2f182a37f7d0
 history:
 - at: 2026-11-16T22:01:24.666049349Z
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:37:30.711200742Z
-updated_at: 2026-11-22T07:30:04.761518773Z
+updated_at: 2026-11-25T06:16:10.915905921Z

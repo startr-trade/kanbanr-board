@@ -206,6 +206,84 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-002
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T06:17:01.151263266Z
+    rev: 40bb5645b81fa729
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 2429f369c2fccf19
+      "requirements/R-1/tests/walkthrough::runbook::tests::a_press_list_is_read_as_presses_on_one_page": 6efa2f066e547b68
+      requirements/R-2: 6b1c8ecfefb1afd2
+      "requirements/R-2/tests/walkthrough::runbook::tests::a_press_list_that_leaves_its_page_is_refused": 5563c355f68cf064
+      requirements/R-3: c95a1e30ca03f944
+      "requirements/R-3/tests/walkthrough::person::tests::two_presses_on_one_page_confirm_what_the_first_asked": d152f128cc903766
+      requirements/R-4: 17d0e212ce298364
+      "requirements/R-4/tests/walkthrough::person::tests::cancel_after_the_first_press_changes_nothing": f2db59c60cae028f
+      requirements/R-5: 8422410767bf68cf
+      "requirements/R-5/tests/walkthrough::person::tests::a_later_press_the_page_does_not_offer_names_its_place": ccb935c09c2b8472
+      requirements/R-6: c37e0e501340a21b
+      "requirements/R-6/tests/walkthrough::a_press_list_without_a_browser_is_one_finding": e1d2c9ffe7b9bd53
+      statement: c053ab6d3fda2139
+      zachman/how: a60928993cb74af3
+      zachman/what: 753539363244fc2f
+      zachman/when: be1db305b1f0fea1
+      zachman/where: 89ae1b94e3bc3fe9
+      zachman/who: 583c1cc565d7ae90
+      zachman/why: 0927792fc69417a2
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/components/walkthrough.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:01:42.904616052Z
+      rev: 8ae796e18fd9a2c7e61170d7b5df97192250becf
+      text_changed_at: 2026-11-17T14:33:54+05:30
+      why: The component doc says press is the browser step (none is no-browser) and lists runbook.rs and person.rs responsibilities; FTR-063 made a step's press a list pressed in turn (0bda6d6, 8d54c26), which extends but does not contradict those lines.
+      prepared: 20261124T050142Z-text-check
+      edits:
+      - 5af878c3ae5dff6246caee97bc4a5da597b8a576
+      - 8c3c2586e0eac3775e5c0f4a872c58e6bd6000a2
+    - target: item:DEF-087
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:01:46.946513547Z
+      rev: 8ae796e18fd9a2c7e61170d7b5df97192250becf
+      text_changed_at: 2026-11-17T05:57:32+05:30
+      why: "DEF-087's runbook.rs, person.rs and mod.rs claims (expect.talk since key, lint warning for a subject-less press on the Review page) still hold: FTR-063 changed press parsing to a list and kept the press-without-subject warning's rule."
+      prepared: 20261124T050146Z-text-check
+    - target: item:DEF-089
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:01:50.972172544Z
+      rev: 6396918d6e72787bfa3312404cdb42ee2f647288
+      text_changed_at: 2026-11-17T19:28:30+05:30
+      why: DEF-089 is about the commit named in a walkthrough's prepared results; FTR-063's mod.rs change handles a press list in a step and does not touch that.
+      prepared: 20261124T050150Z-text-check
+      edits:
+      - cdcd7cbd5828e442172e3faf68a51d0efb0b4d9f
+      - dcaf8dc61c191e826058e5b80ca4edade4c97917
+    - target: item:FTR-037
+      outcome: corrected
+      correction: FTR-063
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T20:21:17.801165951Z
+      rev: 8ae796e18fd9a2c7e61170d7b5df97192250becf
+      text_changed_at: 2026-11-24T12:03:07+05:30
+      prepared: 20261124T202117Z-text-check
+      edits:
+      - 60483c65081590f64b0960c754bf4a3063e00466
+      - ee54443f038b7e9f500149ce77faede90f810927
+    branch_heads:
+      feat/FTR-063-a-walkthrough-step-can-press-twice-on-on: 8ae796e18fd9a2c7e61170d7b5df97192250becf
+    position: 8ae796e18fd9a2c7e61170d7b5df97192250becf
   affects_docs:
   - design/components/walkthrough.md
 history:
@@ -213,4 +291,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T18:35:13.414617925Z
-updated_at: 2026-11-22T07:30:04.831027663Z
+updated_at: 2026-11-25T06:17:01.152412667Z

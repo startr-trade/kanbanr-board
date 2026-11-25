@@ -623,6 +623,235 @@ definition:
     spec_rev: 6924932df6556b79
     status: In Progress
     origin: terminal
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T06:17:03.352197074Z
+    rev: 30bb920ac40d5a85
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: f8be7626e2b9e805
+      "requirements/R-1/tests/web::check_board_every_item_is_in_exactly_one_group": 318714425b7c81bb
+      "requirements/R-1/tests/web::check_board_has_no_pager": 507675b5b57fa0c7
+      requirements/R-10: c5c622422342724c
+      "requirements/R-10/tests/readiness::tests::a_family_the_gate_does_not_ask_reads_as_not_asked": 05bf676ff7cdee58
+      "requirements/R-10/tests/readiness::tests::check_counts_add_up_to_what_the_stage_lacks": d199a1a6b66be0fc
+      "requirements/R-10/tests/web::check_board_card_draws_tasks_and_the_next_stage_checks": 4381486166bc355f
+      "requirements/R-10/tests/web::check_stepper_takes_its_words": 637103f499a35a35
+      requirements/R-11: ac715e116e20ee78
+      "requirements/R-11/tests/web::check_board_cards_say_it_in_words": 95407d4ebca75b84
+      requirements/R-12: 59f08e467e362ca5
+      "requirements/R-12/tests/readiness::tests::a_card_carries_its_last_change_its_proof_and_its_current_task": 75a453ec3b2171d0
+      "requirements/R-12/tests/web::check_board_card_fact_follows_the_priority_order": 122f000f407585c3
+      requirements/R-13: 3d22418654d7fe3c
+      "requirements/R-13/tests/web::check_board_last_look_is_kept_in_this_browser": 0cb8b1f80a11931f
+      requirements/R-14: 3ef3a72ef1d3925c
+      "requirements/R-14/tests/web::check_board_quiet_groups_draw_one_line_rows": b64e340235b1e001
+      requirements/R-15: 0fc6b8f92c5c05fd
+      "requirements/R-15/tests/web::check_board_groups_order_by_closeness_newest_or_priority": bdb616335a7d3ff8
+      requirements/R-16: c555a8f762864e0b
+      "requirements/R-16/tests/web::check_board_offers_no_move": 4c7e0ad0db57fbdc
+      "requirements/R-16/tests/web::standalone_is_read_only": 4f3b7ecf7bc6d62b
+      requirements/R-17: 969f43dea0979b6b
+      "requirements/R-17/tests/web::check_board_reads_an_older_daemon": f68e9c4ff70a1942
+      requirements/R-18: 56965bb3e04cd3c7
+      "requirements/R-18/tests/monitor_reads::the_board_page_reads_stay_within_their_byte_budget": 3556dbc36b83412f
+      "requirements/R-18/tests/view_daemon::the_board_reads_meet_their_budget": d548a543c16f9c62
+      requirements/R-19: b7064dfd57759e09
+      "requirements/R-19/tests/web::check_board_renders_450_items_within_budget": 598d013088f7a059
+      requirements/R-2: c6f3c2ad47eb1dbf
+      "requirements/R-2/tests/web::check_board_start_lane_groups_follow_their_rules": 480b43f9c7c23d16
+      "requirements/R-2/tests/web::check_board_waiting_on_you_agrees_with_the_card_hint": b9a23daf4dc7c2a8
+      requirements/R-20: afded63951e66dc4
+      "requirements/R-20/tests/web::check_board_is_keyboard_and_screen_reader_friendly": 5169af7a4e62a68e
+      "requirements/R-20/tests/web::check_contrast_pairs": 0ca18defb07a2370
+      "requirements/R-20/tests/web::check_ui_uses_tokens_only": 197aab187ad55d8d
+      requirements/R-21: 08c1b5643753de7e
+      "requirements/R-21/tests/manual: the person opens the Board cold and judges, from the lanes and cards alone, whether they can say where the work stands": 2bd88b2bea7be989
+      requirements/R-3: a16e384037edf146
+      "requirements/R-3/tests/web::check_board_active_lane_groups_follow_their_rules": 006d42546784ff06
+      requirements/R-4: a42efc1df0f53166
+      "requirements/R-4/tests/web::check_board_completed_is_finished_on_a_legacy_config": 9a71b592da33f8c7
+      "requirements/R-4/tests/web::check_board_finished_lane_shows_the_current_window_only": 0161583f68788df1
+      requirements/R-5: 6a3932c2ff74c79c
+      "requirements/R-5/tests/web::check_board_closed_group_shows_its_count_and_oldest": 6e02bf8e7bf2b927
+      "requirements/R-5/tests/web::check_board_groups_are_disclosure_buttons": 7406476e5d0edb36
+      requirements/R-6: c0db9b7753703cf3
+      "requirements/R-6/tests/web::check_board_state_lives_in_the_url": f584fc9a29bf955a
+      requirements/R-7: 45e49cd1397529fc
+      "requirements/R-7/tests/web::check_board_lane_bar_has_a_table_and_filters": 8f52f66914c94493
+      requirements/R-8: 65352781d5c291a5
+      "requirements/R-8/tests/monitorindex::tests::an_item_enters_its_status_on_its_last_move_into_it": 36427db4431cce10
+      "requirements/R-8/tests/monitorindex::tests::lane_flow_counts_moves_in_and_out_by_day": 8b67240b9cd313a5
+      "requirements/R-8/tests/web::check_board_flow_line_counts_the_last_seven_days": 1fc0a82040fe25c6
+      requirements/R-9: 70cc58ac8d38a980
+      "requirements/R-9/tests/web::check_board_insight_is_one_line_chosen_by_rule": 7e23b5f4ccf85972
+      statement: 17825208da3bc890
+      zachman/how: a7210f906efcfa24
+      zachman/what: 8c993594e8d9cc06
+      zachman/when: 4f1284f2fba0094f
+      zachman/where: 7dcd4b7a9909530c
+      zachman/who: 537e80258e5a05e2
+      zachman/why: eb1bbb9d53310c01
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/components/monitor.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T20:21:09.910160293Z
+      rev: 68f11138884d4994c53b596a9dd32f4c7fb1e601
+      text_changed_at: 2026-11-24T12:02:12+05:30
+      why: The Board section (boardModel.ts rules, groups, lane header, URL state) matches FTR-078; its last commit's Completed fallback inside laneKinds does not contradict "a terminal displayed status is finished"
+      prepared: 20261124T202109Z-text-check
+      edits:
+      - c369d13d8c2cfc8e3c790ecc696abe2f7f0df2c7
+    - target: doc:design/data-flow.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:48:31.278114376Z
+      rev: 68f11138884d4994c53b596a9dd32f4c7fb1e601
+      text_changed_at: 2026-11-17T19:22:48+05:30
+      why: Line 611 says the monitor counts its own last 7 days of flow in boardModel.ts, which flowCounts still does; the changed 68f1113 only added a terminalStates fallback. The words tests and docs at line 228 name test and doc file paths in the code-link rules, unrelated to the new check families.
+      prepared: 20261124T034831Z-text-check
+      edits:
+      - fd5e22ddb5bc83243af59eeb17e2a25f782339ca
+      - f10a9ae9bc26cc9950a9469a07e4d663f410bf4c
+      - d4c84fcb3cc42c0111df6eb6d13587444fce10b3
+      - 152fdfaf542228a053ae56f9dd010d439443a13c
+      - 54f6dcf578af0810c389a9db207dc18da27c1201
+      - 3fde543b6acc3a4c9d0c5707d978b1457300428c
+      - e167c637a947846ee2cb420dc7d7fc3fe44d9080
+      - b496945fb45efa25a6c9d4bf87a2de5b07a17152
+      - 297f6df496ecd6ab75e50c42b11979bd18939a80
+      - feb2834372e70efc83122ec32544abb23c5fec9e
+      - a0163d072269950982870aadc737c1af3aa53879
+      - b37c06543f51d278217b4470655e2f3c0e8faceb
+      - 8668bacc73567ec0be01b936632a5ad0066429e4
+      - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+      - 5fdae2825327dd6ee27c092fb944919b4c52060e
+      - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+    - target: doc:design/data-model.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T20:21:13.761346127Z
+      rev: 09a5c6167db22a71c58d2b3bedd91a126df25835
+      text_changed_at: 2026-11-24T12:03:47+05:30
+      why: The "What the index and the readiness read carry" section (entered_on, flow as LaneFlow, NextStage.checks as CheckTally, delegated as DelegatedGap) matches monitorindex.rs and readiness.rs on sprint/SP-004
+      prepared: 20261124T202113Z-text-check
+      edits:
+      - a6cdd365b560d9af71631d692f7bf34a6dc52854
+      - e3738bb02bdad92d3f472d02074ed29baf045222
+      - 40d0c3f9e935a09d24a9fe7d764f235c90bc8b0e
+      - 0a9bbbed3662c4aaed7cd2d08fced303a8a28e13
+      - d4b4c1269d96c72c1671725693f1243e37bfb2c0
+      - cc35d156f9d248f8a0ecb7315ad8499188942d3c
+      - 5ab9f6226d75be4dda4798ac561520de5963dc13
+      - c7e23de2d5dfaf824e550f514adaebf0c22ae010
+      - 023153bf2c2ff6aea122a179dd78472390c4725c
+      - f52db2e1323909d403379ede57776ba4d9d43011
+      - cbb03923b40127ceef1cb4fbc16868797c339085
+    - target: doc:design/overview.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:28:49.65721111Z
+      rev: 09a5c6167db22a71c58d2b3bedd91a126df25835
+      text_changed_at: 2026-11-17T18:53:04+05:30
+      why: Compared its FTR-078 bullet (entered_on on each card, flow on each lane, the next stage's checks by family and DEF-104's held gaps) with the built IndexItem, CompactIndex and NextStage fields
+      prepared: 20261117T132849Z-text-check
+      edits:
+      - 2f6abf323a102693e55000795eab76ec88174afa
+      - 9c1b7449b967ee3dbbd5607492efa202c1f30678
+      - 5d262f80bc3f6e167f0c2cf3d51bb2e27eb4f703
+      - 48bc48ea07abce74cff38f560ab2ec2390700414
+      - 4028a1dc09ab8a4df6243706e4cb5304516f54db
+    - target: doc:design/process-as-configuration.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:45:02.831653697Z
+      rev: 3c8951ae4a7fcea71c9deac0efab50167f280fde
+      text_changed_at: 2026-11-17T19:02:04+05:30
+      why: Re-read after a later edit to its docs_updated rule (DEF-105); the section 8 bullet on NextStage.checks by CheckFamily is unchanged and matches readiness.rs
+      prepared: 20261117T134502Z-text-check
+      edits:
+      - 8339d3fc6f11ac4dde29eeb7a899557845f56539
+      - 7781701ba1bc47550550b072988948e4c789a059
+      - 007ac34d375ef58a1038dff3bb71046dfc12c40f
+      - bb3ffc3fd21d57cfba9f41a4a85d90a5b50e7c6c
+    - target: item:DEF-081
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:48:36.332867008Z
+      rev: 9e9886dd820fa610c31a6ca10e5400f5f280e58b
+      text_changed_at: 2026-11-17T19:27:07+05:30
+      why: DEF-081 plans monitorindex.rs compact, the index route and the page conversions including BoardPage. FTR-078 added a CheckFamily tally (docs, tests, signoffs, definition, approval), Doing and req_proven fields in readiness.rs, a flow and entered-status day in monitorindex.rs, the board components and model, optional types and a urls entry, and a words prop on StageStepper; nothing existing was renamed or removed. It is a plan of its own moment and its tests still describe the original index.
+      prepared: 20261124T034836Z-text-check
+      edits:
+      - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+    - target: item:DEF-104
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:48:41.015099511Z
+      rev: e9459834d0e6333667b0cee4aa97cb16d6fec8fd
+      text_changed_at: 2026-11-17T19:28:50+05:30
+      why: DEF-104 plans NextStage.delegated, for_you, nextStageHint and the card hint styles with --text-muted. FTR-078 added a CheckFamily tally (docs, tests, signoffs, definition, approval), Doing and req_proven fields in readiness.rs, a flow and entered-status day in monitorindex.rs, the board components and model, optional types and a urls entry, and a words prop on StageStepper; nothing existing was renamed or removed. The card's for_you rule and hint design it records are untouched, and the cardText change was only an optional checks field.
+      prepared: 20261124T034841Z-text-check
+      edits:
+      - a2d4b9f08bce941db0311dafcccb61b4e34270ea
+      - 2662142c122ade1f57369ee75180da6edf547616
+    - target: item:FTR-046
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:49:00.61578658Z
+      rev: e9459834d0e6333667b0cee4aa97cb16d6fec8fd
+      text_changed_at: 2026-11-17T19:29:53+05:30
+      why: FTR-046 plans the kit and tokens (--accent, --text-muted, --r-1, --sp-1, check-ui-tokens, check-ui-charts). FTR-078 added a CheckFamily tally (docs, tests, signoffs, definition, approval), Doing and req_proven fields in readiness.rs, a flow and entered-status day in monitorindex.rs, the board components and model, optional types and a urls entry, and a words prop on StageStepper; nothing existing was renamed or removed. Only a words prop on StageStepper, one token-check tweak and board.css reading tokens were added, so its description of the kit at its moment still holds.
+      prepared: 20261124T034900Z-text-check
+      edits:
+      - 25eda99138853088d85c978bfe6ffb92987f8431
+    - target: item:FTR-048
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:49:09.57739869Z
+      rev: 3c8951ae4a7fcea71c9deac0efab50167f280fde
+      text_changed_at: 2026-11-17T19:31:15+05:30
+      why: FTR-048 plans the Overview (attention, overview.rs, types.ts, urls.ts) and its words approval, definition, docs, signoffs, tests are plain prose. FTR-078 added a CheckFamily tally (docs, tests, signoffs, definition, approval), Doing and req_proven fields in readiness.rs, a flow and entered-status day in monitorindex.rs, the board components and model, optional types and a urls entry, and a words prop on StageStepper; nothing existing was renamed or removed. They are additive, so the plan holds.
+      prepared: 20261124T034909Z-text-check
+      edits:
+      - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+    - target: item:FTR-076
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:49:18.637140888Z
+      rev: e9459834d0e6333667b0cee4aa97cb16d6fec8fd
+      text_changed_at: 2026-11-17T19:31:24+05:30
+      why: FTR-076 plans the Charter page using --accent, check-ui-charts, types.ts and urls.ts. FTR-078 added a CheckFamily tally (docs, tests, signoffs, definition, approval), Doing and req_proven fields in readiness.rs, a flow and entered-status day in monitorindex.rs, the board components and model, optional types and a urls entry, and a words prop on StageStepper; nothing existing was renamed or removed. Its additions to those files are separate entries, so the Charter plan holds.
+      prepared: 20261124T034918Z-text-check
+      edits:
+      - 17711ae446e046c2910579fe736252a8d0b8088c
+    - target: item:FTR-077
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:30:56.992260068Z
+      rev: 09a5c6167db22a71c58d2b3bedd91a126df25835
+      text_changed_at: 2026-11-17T12:52:21+05:30
+      why: Compared its line listing the Board's grouped lanes among the v0.8.0 reads to cover with the built Board, which adds fields to /index and /readiness and reads /scopes and /critical-path but adds no route, so the scope sentence holds
+      prepared: 20261117T133056Z-text-check
+    branch_heads:
+      feat/FTR-078-the-board-shows-where-the-work-stands-la: 68f11138884d4994c53b596a9dd32f4c7fb1e601
+      fix/FTR-078-typed-responses-golden: 2546d15b4c8d346aa09e598d8b316e502bf03ba4
   affects_docs:
   - design/components/monitor.md
   - design/data-flow.md
@@ -631,4 +860,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-22T07:30:04.834215738Z
+updated_at: 2026-11-25T06:17:03.353316786Z

@@ -185,6 +185,157 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T06:16:06.319656803Z
+    rev: 98965bb4b9eb40bc
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 810c5364ac297580
+      "requirements/R-1/tests/releases::tests::a_blocked_branch_step_reaches_the_plans_missing_list": fda5f5d11edc7781
+      "requirements/R-1/tests/web::release_disabled_button_says_why": 341fcc20ad973588
+      requirements/R-2: 2f495b5115e58493
+      "requirements/R-2/tests/local_mode::release_promote_adopts_an_identical_hand_made_branch": 64e11ab671a15845
+      "requirements/R-2/tests/releases::tests::an_existing_branch_at_the_base_lines_tip_is_adopted_not_blocked": cf35d2f418ce2c78
+      requirements/R-3: 32fe34288b1690d3
+      "requirements/R-3/tests/releases::tests::an_existing_branch_that_differs_from_the_base_is_refused_with_how_it_differs": 3e8abf3a20da641d
+      requirements/R-4: "208154410e329202"
+      "requirements/R-4/tests/releases::tests::undo_keeps_an_adopted_release_branch": c11effadbbe56be6
+      statement: e1470b6645d97b23
+      zachman/how: f0c7f3392bc71ab8
+      zachman/what: daa7d1a273ca460d
+      zachman/when: c4904bb378aa70b6
+      zachman/where: 1201bf66c4716cfa
+      zachman/who: 785a0bb01cb2c5a4
+      zachman/why: eeffecab14382b59
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:06:23.405172113Z
+      rev: cfc8942e372f3d66d172a78f548478b3bc90281a
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: names a file DEF-071 changed (releases.rs, releaseAction.ts, ReleasesPage.tsx, main.rs or local_mode.rs) but states nothing about adopting an existing release branch or the disabled button's reason that the merged code contradicts
+      prepared: 20261117T090623Z-text-check
+    - target: item:DEF-034
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:08:24.10780756Z
+      rev: 92a0510a8d011352a0ddd786a5d45485dc5e67c0
+      text_changed_at: 2026-11-17T01:03:50+05:30
+      why: DEF-034 says release undo keeps an adopted branch, with DEF-071 T2 adding the keep condition; the merged undo_stage keeps it (Undone.branch_kept) and prints it
+      prepared: 20261117T090824Z-text-check
+    - target: item:DEF-057
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:06:38.722045402Z
+      rev: 92a0510a8d011352a0ddd786a5d45485dc5e67c0
+      text_changed_at: 2026-11-16T19:55:11+05:30
+      why: names a file DEF-071 changed (releases.rs, releaseAction.ts, ReleasesPage.tsx, main.rs or local_mode.rs) but states nothing about adopting an existing release branch or the disabled button's reason that the merged code contradicts
+      prepared: 20261117T090638Z-text-check
+    - target: item:DEF-077
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:07:11.753996019Z
+      rev: 92a0510a8d011352a0ddd786a5d45485dc5e67c0
+      text_changed_at: 2026-11-17T03:31:25+05:30
+      why: names a file DEF-071 changed (releases.rs, releaseAction.ts, ReleasesPage.tsx, main.rs or local_mode.rs) but states nothing about adopting an existing release branch or the disabled button's reason that the merged code contradicts
+      prepared: 20261117T090711Z-text-check
+    - target: item:DEF-078
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:59:59.105027331Z
+      rev: cfc8942e372f3d66d172a78f548478b3bc90281a
+      text_changed_at: 2026-11-17T19:27:46+05:30
+      why: DEF-078 is about patch release notes listing only their own items; DEF-071 changed only the branch-adoption rule in releases.rs and main.rs (exact-tip existing branches), which that text never states.
+      prepared: 20261124T045959Z-text-check
+      edits:
+      - 70dbde7b36031bcaf532835eaa3d6fb4cfb43622
+    - target: item:DEF-088
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:07:32.923563566Z
+      rev: cfc8942e372f3d66d172a78f548478b3bc90281a
+      text_changed_at: 2026-11-17T06:00:10+05:30
+      why: names a file DEF-071 changed (releases.rs, releaseAction.ts, ReleasesPage.tsx, main.rs or local_mode.rs) but states nothing about adopting an existing release branch or the disabled button's reason that the merged code contradicts
+      prepared: 20261117T090732Z-text-check
+    - target: item:DEF-095
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:07:43.195943269Z
+      rev: cfc8942e372f3d66d172a78f548478b3bc90281a
+      text_changed_at: 2026-11-17T04:58:33+05:30
+      why: names a file DEF-071 changed (releases.rs, releaseAction.ts, ReleasesPage.tsx, main.rs or local_mode.rs) but states nothing about adopting an existing release branch or the disabled button's reason that the merged code contradicts
+      prepared: 20261117T090743Z-text-check
+    - target: item:FEAT-212
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:08:34.26645702Z
+      rev: 92a0510a8d011352a0ddd786a5d45485dc5e67c0
+      text_changed_at: 2026-11-15T18:55:37+05:30
+      why: FEAT-212 R-12 asks the page to say what is missing; DEF-071 puts the first missing reason beside the disabled button as well (disabledWhy), which keeps R-12 true
+      prepared: 20261117T090834Z-text-check
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:00:10.600576548Z
+      rev: cfc8942e372f3d66d172a78f548478b3bc90281a
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: FTR-033's 'adopted' wording is about adopting a pack version, and its releases.rs change (baseline stage gates) is separate from DEF-071's branch-adoption refusal.
+      prepared: 20261124T050010Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-041
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:00:25.497135127Z
+      rev: 92a0510a8d011352a0ddd786a5d45485dc5e67c0
+      text_changed_at: 2026-11-17T19:31:29+05:30
+      why: FTR-041's Releases page tabs and accordions are unchanged by DEF-071, which only adds a disabled-button reason and an exact-tip rule for adopting an existing release branch.
+      prepared: 20261124T050025Z-text-check
+      edits:
+      - a85739a621bc4414cce4d5002cad0a76c84d265f
+    - target: item:FTR-057
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T20:19:18.720045781Z
+      rev: 04d499e94dac27ad7af06d43f044feb7a68a2b7e
+      text_changed_at: 2026-11-24T12:04:18+05:30
+      why: FTR-057's "What exists" describes the later_tests_green loop and button_for in work_out; DEF-071 changed the branch step and the Releases page's disabledWhy text, and FTR-057 lists it only as a predecessor
+      prepared: 20261124T201918Z-text-check
+      edits:
+      - 59c2c928435a6cb1ded373999754a33dcac8e81f
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:08:13.723781125Z
+      rev: cfc8942e372f3d66d172a78f548478b3bc90281a
+      text_changed_at: 2026-11-17T00:45:38+05:30
+      why: names a file DEF-071 changed (releases.rs, releaseAction.ts, ReleasesPage.tsx, main.rs or local_mode.rs) but states nothing about adopting an existing release branch or the disabled button's reason that the merged code contradicts
+      prepared: 20261117T090813Z-text-check
+    branch_heads:
+      fix/DEF-071-the-releases-page-disables-a-promotion-b: ace9ec09f75ae0310146e99888c7a37a5cb3fbb0
+    position: ace9ec09f75ae0310146e99888c7a37a5cb3fbb0
+    docs_read:
+      CHANGELOG.md: fe54c6b51375ccd69871d018801ccd79b4723971
+      docs/guide/reference/openapi.json: 9dc9152a7c5b413bdc9c9976d230ad9338c6d4e4
+      docs/guide/using/processes.md: 8cd55f397dc2a606898f9c2779163194365c7c0a
+      docs/guide/using/the-monitor.md: d86ea67786cac1ea3cdd9ba682f5823d91de5935
   affects_docs:
   - design/data-model.md
 history:
@@ -192,4 +343,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T19:03:59.206619428Z
-updated_at: 2026-11-22T07:30:04.75991071Z
+updated_at: 2026-11-25T06:16:06.320655459Z

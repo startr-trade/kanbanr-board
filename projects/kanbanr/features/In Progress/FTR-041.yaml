@@ -394,6 +394,343 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T06:16:39.672704609Z
+    rev: 583b7f43129a472d
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 437417aa3235cb49
+      "requirements/R-1/tests/releases::tests::releases_fall_into_current_planned_and_past": 6f2c700de8d088f9
+      "requirements/R-1/tests/view_daemon::the_releases_summary_counts_each_tab": bb5cf18c8de44b6f
+      "requirements/R-1/tests/web::check_releases_tabs_carry_counts_and_open_current_first": 05cb1308a257f48c
+      requirements/R-10: c08d587a9f9b906e
+      "requirements/R-10/tests/web::check_releases_filter_reads_no_closed_table": d5126698237f741b
+      "requirements/R-10/tests/web::check_releases_filter_wears_the_kit_search_style": a0c15fb69da0663c
+      requirements/R-2: f0687d0a2e4f383a
+      "requirements/R-2/tests/view_daemon::a_releases_tab_lists_only_its_releases_newest_first": 3709dbd6e550e44a
+      "requirements/R-2/tests/web::check_releases_first_release_is_open_unless_the_url_names_others": 23b96479ae16823f
+      requirements/R-3: 0e33431619c8d4e6
+      "requirements/R-3/tests/web::check_release_blocking_reason_is_shown_once": a387baba2ef5715f
+      "requirements/R-3/tests/web::check_release_header_carries_chips_stepper_and_next_step": baffbc32284fd944
+      requirements/R-4: d31c3570022ede33
+      "requirements/R-4/tests/releases::tests::a_release_item_table_lists_its_items_with_tests_and_signoffs": c18a874ae9285b13
+      "requirements/R-4/tests/view_daemon::a_release_items_route_returns_only_that_release": 0bfa36df4f6b76d0
+      "requirements/R-4/tests/web::check_release_item_table_sorts_filters_and_narrows": c3d0e750164a1be1
+      requirements/R-5: b7b35b97d4966c94
+      "requirements/R-5/tests/web::check_releases_url_names_the_tab_and_open_releases": 9f22b80bf7253b0d
+      requirements/R-6: d016e83fbe459993
+      "requirements/R-6/tests/manual: a release's accordion reads at a glance: its next step, its stage and its items without wrapping": 736c686761481bde
+      "requirements/R-6/tests/web::check_releases_page_reads_only_what_is_open": b0ac3905551562f2
+      requirements/R-7: dbc3fdb23aab3481
+      "requirements/R-7/tests/view_daemon::the_releases_summary_and_a_tab_slice_meet_their_budgets": 2dc594b6f5fb5425
+      requirements/R-8: 4df46de6261e2e8c
+      "requirements/R-8/tests/web::check_release_header_is_two_lines_with_a_dot_stepper": cb9d6b268fe427e4
+      requirements/R-9: 7fdea4966c4845c6
+      "requirements/R-9/tests/web::check_releases_read_plans_only_for_current_and_open_releases": 22b2ed155b6f9abb
+      statement: 68158c68c7a5288f
+      zachman/how: 7b2f27580c45e32d
+      zachman/what: 26c35546dcc90eb1
+      zachman/when: 7566f5c3ee5818e0
+      zachman/where: 77ab432a6e0d35b4
+      zachman/who: 95c3d3f24d568493
+      zachman/why: a8b965af0a57f219
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/data-flow.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:07:05.130983224Z
+      rev: 1b6c3002136275eaf26081175e6ef0f8b53ef64d
+      text_changed_at: 2026-11-17T19:22:48+05:30
+      why: Line 67 names release add --patch-of <parent> --from-failed-tag, a CLI flag pair; FTR-041's only edits that mention these strings are the moved ReleasesPage code and a test in main.rs, so the flags and what they do are unchanged.
+      prepared: 20261124T040705Z-text-check
+      edits:
+      - 28feb974a17879c16bba05ce4335bc080ca1a8fd
+      - 81ce0e427a4668ae959d26b689298c4148cfe350
+      - 344fa138861768d137cecd9236feb5378a405dc6
+      - cbe762dce8cb3f3f6f50aeb3b0ffe5c3e729edf5
+      - fd5e22ddb5bc83243af59eeb17e2a25f782339ca
+      - f10a9ae9bc26cc9950a9469a07e4d663f410bf4c
+      - d4c84fcb3cc42c0111df6eb6d13587444fce10b3
+      - 152fdfaf542228a053ae56f9dd010d439443a13c
+      - 54f6dcf578af0810c389a9db207dc18da27c1201
+      - 3fde543b6acc3a4c9d0c5707d978b1457300428c
+      - e167c637a947846ee2cb420dc7d7fc3fe44d9080
+      - b496945fb45efa25a6c9d4bf87a2de5b07a17152
+      - 297f6df496ecd6ab75e50c42b11979bd18939a80
+      - feb2834372e70efc83122ec32544abb23c5fec9e
+      - a0163d072269950982870aadc737c1af3aa53879
+      - b37c06543f51d278217b4470655e2f3c0e8faceb
+      - 8668bacc73567ec0be01b936632a5ad0066429e4
+      - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+      - 5fdae2825327dd6ee27c092fb944919b4c52060e
+      - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+    - target: doc:notes/monitor-ui-audit-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:07:43.1557912Z
+      rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+      text_changed_at: 2026-11-16T13:26:21+05:30
+      why: The note's styles.css line (16 class names used by Review and Releases have no rule) records the audit on 16 Nov; FTR-041 added rules for its own classes afterwards, so the dated note still records its moment accurately.
+      prepared: 20261124T040743Z-text-check
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:08:05.193697679Z
+      rev: b762d726490649d160858d795ddb4debdccfb174
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: The plan's X2 chain (releases.rs), X3 chain (ReleasesPage.tsx to pages/releases/*) and FTR-041 task rows name the same files FTR-041 changed (releases.rs, dispatch.rs, openapi.rs, routes.rs, ReleasesPage.tsx, styles.css); it is a dated plan and matches what was built.
+      prepared: 20261124T040805Z-text-check
+    - target: item:DEF-034
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:08:53.516517025Z
+      rev: b762d726490649d160858d795ddb4debdccfb174
+      text_changed_at: 2026-11-17T01:03:50+05:30
+      why: DEF-034 plans newest-first order, the confirmation and ReleaseButton edits in ReleasesPage.tsx and releases.rs; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. Those pieces survive the move and its tests are cited by the new files, so the plan records its moment accurately.
+      prepared: 20261124T040853Z-text-check
+    - target: item:DEF-049
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:09:42.839862732Z
+      rev: b762d726490649d160858d795ddb4debdccfb174
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: DEF-049 names the release tag-workflow CLI flags --commit, --passed and --patch-of and the ReleasesPage.tsx panel; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. The flags are unchanged and the code moved without edits.
+      prepared: 20261124T040942Z-text-check
+    - target: item:DEF-057
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:10:07.879142371Z
+      rev: b762d726490649d160858d795ddb4debdccfb174
+      text_changed_at: 2026-11-16T19:55:11+05:30
+      why: DEF-057 plans a promote-again control on the Releases page and its check-release-again script; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. The control still exists in ReleaseActions.tsx and the check reads the new file.
+      prepared: 20261124T041007Z-text-check
+    - target: item:DEF-071
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:10:56.297545178Z
+      rev: b762d726490649d160858d795ddb4debdccfb174
+      text_changed_at: 2026-11-17T19:31:08+05:30
+      why: DEF-071 plans the blocked-branch reason in releases.rs work_out and the ReleaseButton text; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. work_out is untouched and the button moved unchanged.
+      prepared: 20261124T041056Z-text-check
+      edits:
+      - da9644c71e95c55ca69344715db18d1ecfaf4327
+    - target: item:DEF-077
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:12:01.970022418Z
+      rev: b762d726490649d160858d795ddb4debdccfb174
+      text_changed_at: 2026-11-17T03:31:25+05:30
+      why: DEF-077 plans the patch-release ready state (--patch-of, releaseAction.ts, the Promote button); FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. Those pieces are unchanged and its predecessor order with FTR-041 is stated in FTR-041's X2/X3.
+      prepared: 20261124T041201Z-text-check
+    - target: item:DEF-078
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:12:33.620113114Z
+      rev: c1a9640c303929b9d72a55c70a180570a2fcb32e
+      text_changed_at: 2026-11-17T19:27:46+05:30
+      why: DEF-078 plans the patch notes draft in releases.rs notes and main.rs; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. The notes functions are not touched, and ReleaseNotesSection moved to its own file unchanged.
+      prepared: 20261124T041233Z-text-check
+      edits:
+      - 70dbde7b36031bcaf532835eaa3d6fb4cfb43622
+    - target: item:DEF-081
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:14:11.848155196Z
+      rev: b762d726490649d160858d795ddb4debdccfb174
+      text_changed_at: 2026-11-17T19:27:07+05:30
+      why: DEF-081 plans the compact index and its exempt list for check-whole-board.mjs, naming ReleasesPage as rebuilt by FTR-041, which removes its entry; ef8a810 removed exactly that entry. FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed.
+      prepared: 20261124T041411Z-text-check
+      edits:
+      - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+    - target: item:DEF-088
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:14:27.385196876Z
+      rev: c1a9640c303929b9d72a55c70a180570a2fcb32e
+      text_changed_at: 2026-11-17T06:00:10+05:30
+      why: DEF-088 plans the changelog repair in releases.rs set_release_notes and main.rs; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. Neither the repair nor its CLI line changed.
+      prepared: 20261124T041427Z-text-check
+    - target: item:DEF-095
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:14:42.574982435Z
+      rev: b762d726490649d160858d795ddb4debdccfb174
+      text_changed_at: 2026-11-17T04:58:33+05:30
+      why: DEF-095 plans the Prepared, not required panel and --commit/--passed gate results; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. 1b6c300 moved that panel into ReleaseBody.tsx unchanged and check-releases-prepared now reads that file.
+      prepared: 20261124T041442Z-text-check
+    - target: item:FTR-016
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:15:43.116427486Z
+      rev: b762d726490649d160858d795ddb4debdccfb174
+      text_changed_at: 2026-11-17T12:37:32+05:30
+      why: FTR-016 plans the katalogr snapshot in releases.rs, dispatch routes and a ReleaseBody/ReleasesPage panel; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. The release-tag snapshot step is untouched and its panel can sit in the accordion body.
+      prepared: 20261124T041543Z-text-check
+    - target: item:FTR-022
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:15:54.917537812Z
+      rev: b762d726490649d160858d795ddb4debdccfb174
+      text_changed_at: 2026-11-08T11:29:24+05:30
+      why: FTR-022 plans sprint and release remove routes and a Remove button on a release row in ReleasesPage.tsx; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. The Remove button now sits in ReleaseBody.tsx with its handler in ReleasesPage.tsx, with the same conditions; the plan records its own moment.
+      prepared: 20261124T041554Z-text-check
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:16:23.767791615Z
+      rev: ef8a810bba50ab6d1f3454588c3c41a3272404bb
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: FTR-033 plans stage-gate judgement in plan_promotion and a Releases page gate display; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. plan_promotion is untouched, --passed is unchanged and its page parts moved unchanged.
+      prepared: 20261124T041623Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:16:36.173011007Z
+      rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+      text_changed_at: 2026-11-17T19:27:21+05:30
+      why: FTR-038 plans the Review page and the check-whole-board exempt entry for ReviewPage only, and the prepared record checks; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. Only ReleasesPage's own exempt entry was removed and check-prepared reads the moved files.
+      prepared: 20261124T041636Z-text-check
+      edits:
+      - 6c1b159dff898aff408d62c1b96e847389969b31
+    - target: item:FTR-039
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:18:08.918635802Z
+      rev: f10fa95d7f316fae0c781ef221f00b75cb50e343
+      text_changed_at: 2026-11-17T19:29:44+05:30
+      why: FTR-039 plans the cut list in releases.rs untested, a main.rs rule and types; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. untested and the cut condition are untouched, and the added item-table pills read existing fields.
+      prepared: 20261124T041808Z-text-check
+      edits:
+      - 21172a87bc63e19505ef32a88ae7c3206536c262
+    - target: item:FTR-040
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:18:39.326355875Z
+      rev: ef8a810bba50ab6d1f3454588c3c41a3272404bb
+      text_changed_at: 2026-11-17T06:10:00+05:30
+      why: FTR-040 plans boards.rs, routes.rs store_for and a ?board= read; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. The routes.rs edit only added the new releases routes to the code-repo list and does not change how a store is chosen.
+      prepared: 20261124T041839Z-text-check
+    - target: item:FTR-043
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:58:54.959104894Z
+      rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+      text_changed_at: 2026-11-17T09:35:01+05:30
+      why: FTR-043 plans the Plan page and check-whole-board entries for the pages it deletes; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. FTR-041 removed only the Releases entry, so FTR-043's X10 entries remain accurate.
+      prepared: 20261124T045854Z-text-check
+    - target: item:FTR-045
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T20:20:22.092581416Z
+      rev: 1db01f2f93ff1c9f9c8206b1c9683c0d1fab1870
+      text_changed_at: 2026-11-24T12:07:02+05:30
+      why: FTR-041 added the releases/summary route to warm_routes; FTR-045's T2 says warm_routes returns the index "for now" and that other items add routes, so it claims no complete list
+      prepared: 20261124T202022Z-text-check
+      edits:
+      - cc7da6ba2eb6c9169919261a7d65f4470f9e57c5
+      - 249a7a1525645577099304bb5d565bc32ec7cc4b
+    - target: item:FTR-046
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:21:52.081542094Z
+      rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+      text_changed_at: 2026-11-17T19:29:53+05:30
+      why: FTR-046 plans the kit and tokens; FTR-041 changed DataTable.tsx so useNarrow reads the width on first draw and used --sp-1 and --text-muted in new styles.css rules; the 720 px collapse, the details row and the token names FTR-046 describes are unchanged.
+      prepared: 20261124T042152Z-text-check
+      edits:
+      - 25eda99138853088d85c978bfe6ffb92987f8431
+    - target: item:FTR-047
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:59:28.767610971Z
+      rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+      text_changed_at: 2026-11-17T19:30:08+05:30
+      why: FTR-047 plans grouped navigation and a mobile menu with its styles.css and render.mjs checks; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. FTR-041 added a render helper and its own css rules without touching nav rules.
+      prepared: 20261124T045928Z-text-check
+      edits:
+      - 6de2cffe88c03184dd8ce6745a4e6daedb14dcc4
+    - target: item:FTR-048
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:24:17.752187922Z
+      rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+      text_changed_at: 2026-11-17T19:31:15+05:30
+      why: FTR-048 plans the Overview and names releases.rs, background.rs warm_routes, routes.rs and styles.css; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. Its use of release data and warm routes is additive to FTR-041's.
+      prepared: 20261124T042417Z-text-check
+      edits:
+      - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+    - target: item:FTR-049
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:24:48.249310266Z
+      rev: 1db01f2f93ff1c9f9c8206b1c9683c0d1fab1870
+      text_changed_at: 2026-11-17T19:31:16+05:30
+      why: FTR-049 plans planning decisions and says the Releases item table offers Move to..., naming ReleaseBody.tsx and releases.rs; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. ReleaseBody.tsx is where FTR-049 later adds it, as its plan says.
+      prepared: 20261124T042448Z-text-check
+      edits:
+      - 0b653f6aa2bb73d7910d7eb18db1b519971904de
+    - target: item:FTR-057
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T20:20:26.397388178Z
+      rev: fc501186505bcdf99b0f6ea5791ef6ffad3760a5
+      text_changed_at: 2026-11-24T12:04:18+05:30
+      why: FTR-041 added the releases summary and plan reads to releases.rs, which FTR-057 lists as a predecessor, and the later_tests_green loop it describes is untouched
+      prepared: 20261124T202026Z-text-check
+      edits:
+      - 59c2c928435a6cb1ded373999754a33dcac8e81f
+    - target: item:FTR-060
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:59:43.780780727Z
+      rev: f10fa95d7f316fae0c781ef221f00b75cb50e343
+      text_changed_at: 2026-11-17T04:33:53+05:30
+      why: FTR-060 plans task dependencies in dispatch.rs, openapi.rs and main.rs; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. The main.rs edit is one test string and the dispatch and openapi edits add only the releases routes.
+      prepared: 20261124T045943Z-text-check
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:00:06.917904457Z
+      rev: ef8a810bba50ab6d1f3454588c3c41a3272404bb
+      text_changed_at: 2026-11-17T00:45:38+05:30
+      why: MNT-002 plans the docs layout move and names the same files for path rewrites; FTR-041 added releases.rs Scope/summary/slice/items_table, a ?scope= filter and two GET routes with their OpenAPI entries and warm-up, the Releases page tabs and accordion (ReleaseRow, ReleaseBody), moved ReleaseButton, TagPanel and RecordResult unchanged into pages/releases/ReleaseActions.tsx, and a narrow-width table; no CLI flag or existing route changed. It ordered itself after FTR-041 on releases.rs (M5) and the docs paths it renames are untouched.
+      prepared: 20261124T050006Z-text-check
+    branch_heads:
+      feat/FTR-041-the-releases-page-groups-releases-into-c: b762d726490649d160858d795ddb4debdccfb174
+      fix/FTR-041-gate-text-test-reads-release-actions: 251e4dfb6b07103edf853f746da029cc8a1656b7
   affects_docs:
   - design/data-flow.md
 history:
@@ -401,4 +738,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:07:38.862067635Z
-updated_at: 2026-11-24T20:34:17.925202629Z
+updated_at: 2026-11-25T06:16:39.673741056Z

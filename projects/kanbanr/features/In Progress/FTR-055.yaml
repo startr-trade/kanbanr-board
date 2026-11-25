@@ -187,9 +187,140 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T06:16:56.00198127Z
+    rev: 0441ea2d65c8fe55
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: e7fd75ad2a40e9fb
+      "requirements/R-1/tests/local_mode::every_prepare_command_takes_a_batch": ea5b7660113090d7
+      requirements/R-2: fc331129cef3838e
+      "requirements/R-2/tests/manual: the person judges that two ratifications prepared with --batch read as one batch on the Review page, that the page asks first, and that its one confirmation ratifies both": 43cb65f715ae98e4
+      "requirements/R-2/tests/prepared::tests::a_batch_of_ratifications_is_confirmed_in_one_action": ef7c7056cb941c63
+      requirements/R-3: ddb0f3219266d00d
+      "requirements/R-3/tests/local_mode::every_prepare_command_takes_a_batch": ea5b7660113090d7
+      statement: 06fa9baf89532eda
+      zachman/how: 6abed189a801b1d5
+      zachman/what: fe01261207b4f8b1
+      zachman/when: 0cb961a265ab60e3
+      zachman/where: ad1bce13039a118e
+      zachman/who: c02d71713a159693
+      zachman/why: a678e8ef4e40917c
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/data-model.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T20:20:58.293887022Z
+      rev: 9c3d2bdaee146a8cc14da39bb9de88ed84cb1296
+      text_changed_at: 2026-11-24T12:03:47+05:30
+      why: The batch bullet already says the agent passes --batch to prepare test, signoff, promotion, gate and ratify, which is what FTR-055 built
+      prepared: 20261124T202058Z-text-check
+      edits:
+      - a6cdd365b560d9af71631d692f7bf34a6dc52854
+      - e3738bb02bdad92d3f472d02074ed29baf045222
+      - 40d0c3f9e935a09d24a9fe7d764f235c90bc8b0e
+      - 0a9bbbed3662c4aaed7cd2d08fced303a8a28e13
+      - d4b4c1269d96c72c1671725693f1243e37bfb2c0
+      - cc35d156f9d248f8a0ecb7315ad8499188942d3c
+      - 5ab9f6226d75be4dda4798ac561520de5963dc13
+      - c7e23de2d5dfaf824e550f514adaebf0c22ae010
+      - 023153bf2c2ff6aea122a179dd78472390c4725c
+      - f52db2e1323909d403379ede57776ba4d9d43011
+      - cbb03923b40127ceef1cb4fbc16868797c339085
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:57:31.225962663Z
+      rev: 999fa70320d7048b19a7d0cee13ee5a620dbcfbd
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: "names main.rs, local_mode.rs, prepared.rs, SKILL.md or cli.md but says nothing contradicting FTR-055: --batch on prepare signoff/promotion/gate/ratify (and test), none on prepare text; compared with main.rs batch_of as merged"
+      prepared: 20261117T085731Z-text-check
+    - target: doc:notes/v080-design-decisions-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:57:49.111156048Z
+      rev: 999fa70320d7048b19a7d0cee13ee5a620dbcfbd
+      text_changed_at: 2026-11-16T23:39:06+05:30
+      why: "B-29: --batch allowed on gate and promotion, none on prepare text; matches batch_of (Text and List return None)"
+      prepared: 20261117T085749Z-text-check
+    - target: item:DEF-064
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:57:54.022307871Z
+      rev: 9c3d2bdaee146a8cc14da39bb9de88ed84cb1296
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: DEF-064's batched ratification is now possible through prepare ratify --batch; DEF-064's text plans it and states nothing FTR-055 contradicts
+      prepared: 20261117T085754Z-text-check
+    - target: item:DEF-095
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:57:35.672691274Z
+      rev: 9c3d2bdaee146a8cc14da39bb9de88ed84cb1296
+      text_changed_at: 2026-11-17T04:58:33+05:30
+      why: "names main.rs, local_mode.rs, prepared.rs, SKILL.md or cli.md but says nothing contradicting FTR-055: --batch on prepare signoff/promotion/gate/ratify (and test), none on prepare text; compared with main.rs batch_of as merged"
+      prepared: 20261117T085735Z-text-check
+    - target: item:DEF-096
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:57:40.00081993Z
+      rev: 999fa70320d7048b19a7d0cee13ee5a620dbcfbd
+      text_changed_at: 2026-11-17T02:15:33+05:30
+      why: "names main.rs, local_mode.rs, prepared.rs, SKILL.md or cli.md but says nothing contradicting FTR-055: --batch on prepare signoff/promotion/gate/ratify (and test), none on prepare text; compared with main.rs batch_of as merged"
+      prepared: 20261117T085740Z-text-check
+    - target: item:FTR-006
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:45:43.245201805Z
+      rev: 9c3d2bdaee146a8cc14da39bb9de88ed84cb1296
+      text_changed_at: 2026-11-17T19:31:07+05:30
+      why: FTR-006's lines name prepared.rs's system-baseline kind and PrepareCmd::SystemBaseline {note, sources, batch} added to FTR-055's batch_of; FTR-055 added batch_of and only tests to prepared.rs, so that plan still fits.
+      prepared: 20261124T034543Z-text-check
+      edits:
+      - 9de0b0e2781821806718d729491b3b4778adfb61
+    - target: item:FTR-035
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:45:46.42020244Z
+      rev: 9c3d2bdaee146a8cc14da39bb9de88ed84cb1296
+      text_changed_at: 2026-11-17T19:31:26+05:30
+      why: FTR-035 names main.rs for --pass on approve, ratify and signoff and the guard functions; FTR-055 added a separate --batch option to prepare subcommands and batch_of, leaving those arms and verdict_refusal alone.
+      prepared: 20261124T034546Z-text-check
+      edits:
+      - 75a076d4891c2e8f87dd28f6e373dea46d74cbfc
+    - target: item:FTR-037
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T20:21:01.843698356Z
+      rev: 9c3d2bdaee146a8cc14da39bb9de88ed84cb1296
+      text_changed_at: 2026-11-24T12:03:07+05:30
+      why: FTR-037 says core prepare accepts batch in the body and a walkthrough prepares one batch; it does not say which CLI prepare commands take --batch, and FTR-055 only added the flag to four
+      prepared: 20261124T202101Z-text-check
+      edits:
+      - 60483c65081590f64b0960c754bf4a3063e00466
+      - ee54443f038b7e9f500149ce77faede90f810927
+    branch_heads:
+      feat/FTR-055-kanbanr-prepare-ratify-and-the-other-pre: 47e2cd42412cc170f0a59c679f9c4a1faea29288
+    position: 47e2cd42412cc170f0a59c679f9c4a1faea29288
+    docs_read:
+      CHANGELOG.md: c9eb4097ced4f1a602262598920a47784cb8205a
+      docs/guide/reference/cli.md: 5d749f0816d5708284fc3a5d504306bcf64b2b9b
+      skill/kanbanr/SKILL.md: 4ea7332c715c7080f83bbf4a129dc53d8fc83bba
 history:
 - at: 2026-11-16T22:36:47.21306013Z
   from: Planned
   to: In Progress
 created_at: 2026-11-16T12:51:00.308584065Z
-updated_at: 2026-11-24T06:32:46.052909517Z
+updated_at: 2026-11-25T06:16:56.003042526Z

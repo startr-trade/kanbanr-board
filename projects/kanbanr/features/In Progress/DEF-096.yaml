@@ -142,6 +142,145 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T06:16:25.706935417Z
+    rev: f853c1203457187e
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 6955ededa9d1bfab
+      "requirements/R-1/tests/gitdrift::tests::a_finished_items_branch_held_only_by_its_own_scope_is_listed": cd17802449cb7128
+      "requirements/R-1/tests/local_mode::git_tidy_names_the_scope_left_on_a_finished_item": 13da1580ae390cb4
+      requirements/R-2: 75e8c61b482f49d1
+      "requirements/R-2/tests/gitdrift::tests::a_live_scope_on_unfinished_work_still_holds_its_branch": a2ae14cc96408d10
+      requirements/R-3: b633205fa36da1b9
+      "requirements/R-3/tests/gitdrift::tests::an_item_branch_merged_through_a_release_is_listed": 2a7d93884db6b8c7
+      requirements/R-4: e93a308699c77da5
+      "requirements/R-4/tests/local_mode::git_tidy_names_the_scope_left_on_a_finished_item": 13da1580ae390cb4
+      statement: f6fafb26f079fbf2
+      zachman/how: 1b235fecd49d903f
+      zachman/what: 9cc9e7effe18d290
+      zachman/when: 97559932696a0132
+      zachman/where: d055e709637d9fb1
+      zachman/who: eed64c2be7a7a65c
+      zachman/why: 6fbb5869583e66fb
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: item:DEF-049
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:52:21.301686149Z
+      rev: a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: names a file DEF-096 changed (gitdrift.rs, main.rs, local_mode.rs, SKILL.md or cli.md) but states nothing about git tidy's live-scope skip or the held_by note; compared with the merged gitdrift::tidy_candidates and the tidy printer
+      prepared: 20261117T085221Z-text-check
+    - target: item:DEF-051
+      outcome: corrected
+      correction: DEF-096
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:56:03.506936865Z
+      rev: a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      prepared: 20261117T085603Z-text-check
+    - target: item:DEF-057
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:52:39.634679655Z
+      rev: a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+      text_changed_at: 2026-11-16T19:55:11+05:30
+      why: names a file DEF-096 changed (gitdrift.rs, main.rs, local_mode.rs, SKILL.md or cli.md) but states nothing about git tidy's live-scope skip or the held_by note; compared with the merged gitdrift::tidy_candidates and the tidy printer
+      prepared: 20261117T085239Z-text-check
+    - target: item:DEF-061
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:53:00.804455559Z
+      rev: a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: names a file DEF-096 changed (gitdrift.rs, main.rs, local_mode.rs, SKILL.md or cli.md) but states nothing about git tidy's live-scope skip or the held_by note; compared with the merged gitdrift::tidy_candidates and the tidy printer
+      prepared: 20261117T085300Z-text-check
+    - target: item:DEF-063
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:53:14.123606184Z
+      rev: a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: names a file DEF-096 changed (gitdrift.rs, main.rs, local_mode.rs, SKILL.md or cli.md) but states nothing about git tidy's live-scope skip or the held_by note; compared with the merged gitdrift::tidy_candidates and the tidy printer
+      prepared: 20261117T085314Z-text-check
+    - target: item:DEF-067
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:53:26.084604357Z
+      rev: a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+      text_changed_at: 2026-11-16T17:15:54+05:30
+      why: names a file DEF-096 changed (gitdrift.rs, main.rs, local_mode.rs, SKILL.md or cli.md) but states nothing about git tidy's live-scope skip or the held_by note; compared with the merged gitdrift::tidy_candidates and the tidy printer
+      prepared: 20261117T085326Z-text-check
+    - target: item:DEF-068
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:53:40.915292901Z
+      rev: a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: names a file DEF-096 changed (gitdrift.rs, main.rs, local_mode.rs, SKILL.md or cli.md) but states nothing about git tidy's live-scope skip or the held_by note; compared with the merged gitdrift::tidy_candidates and the tidy printer
+      prepared: 20261117T085340Z-text-check
+    - target: item:FEAT-214
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:00:36.713925273Z
+      rev: a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+      text_changed_at: 2026-11-17T19:26:46+05:30
+      why: FEAT-214 only says git tidy is an Outside command and that scope revoke takes --reason; DEF-096 changed tidy to hold a branch for a live scope only while its item is unfinished and to print 'scope revoke <id> --reason', which does not contradict those lines.
+      prepared: 20261124T050036Z-text-check
+      edits:
+      - 86bb00dda2f5694158ff7bba15383d05cc15b562
+    - target: item:FTR-003
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:00:45.154219078Z
+      rev: a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+      text_changed_at: 2026-11-17T19:27:59+05:30
+      why: FTR-003's main.rs mention is the Position/View commands and exit 6; DEF-096 edited the git tidy output in main.rs only.
+      prepared: 20261124T050045Z-text-check
+      edits:
+      - 21f5ec683932fe928f60ee4ced05acd21b51bd10
+    - target: item:FTR-055
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T20:19:53.074347334Z
+      rev: a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+      text_changed_at: 2026-11-24T12:02:46+05:30
+      why: DEF-096 changed git tidy's scope-hold rule in gitdrift.rs and the tidy listing, which FTR-055's prepare --batch design does not touch
+      prepared: 20261124T201953Z-text-check
+      edits:
+      - a8aea4d119b84f01cb29942adb765a8d9a3bd5d9
+      - 150d684717134c5b85812aab10dd52f0c8c1418c
+    - target: item:MNT-001
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:55:51.150169434Z
+      rev: a41a7f9c18be240a0b26587c2a5ab5cc5c7cabb8
+      text_changed_at: 2026-11-17T08:09:09+05:30
+      why: MNT-001 says git tidy after DEF-096 removes merged item branches, including those that reached the line through a release; the merged tidy_candidates lists them (R-3 test an_item_branch_merged_through_a_release_is_listed)
+      prepared: 20261117T085551Z-text-check
+    branch_heads:
+      fix/DEF-096-kanbanr-git-tidy-leaves-the-branches-of: 9494a85ad8794937e4d5f710c90b9d81a9d6707f
+    position: 9494a85ad8794937e4d5f710c90b9d81a9d6707f
+    docs_read:
+      CHANGELOG.md: f961929336d684a1360b5a76ca2f439f0c519fd2
+      docs/guide/reference/cli.md: 2a8c7e25e39ef0dd1bf1001d25c5aa196fb6b3d6
+      skill/kanbanr/SKILL.md: 7f1492484c258b485db57970b850d02a7993c0c1
 defect:
   found_in: v0.7.0
   escaped: false
@@ -150,4 +289,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T17:15:54.87880067Z
-updated_at: 2026-11-22T07:30:04.769231954Z
+updated_at: 2026-11-25T06:16:25.707772037Z

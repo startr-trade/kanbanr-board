@@ -246,6 +246,149 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T06:16:23.198623091Z
+    rev: 143729fda3592c77
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: c997dd4e61a26a52
+      "requirements/R-1/tests/local_mode::prepare_gate_warns_when_no_stage_asks_for_it": 30cdacee7d13c42e
+      "requirements/R-1/tests/prepared::tests::preparing_a_gate_no_stage_asks_for_warns_and_names_the_stages": cb8d3b3c3235ca7c
+      "requirements/R-1/tests/releasegates::tests::a_stage_gate_from_the_baseline_counts_as_asking_for_the_gate": a9cb706cf515b428
+      "requirements/R-1/tests/releasegates::tests::stages_asking_a_gate_follow_gate_passed_and_tag_passed": c42f8be820c5b5a3
+      requirements/R-2: cd9b3061775cf2ea
+      "requirements/R-2/tests/prepared::tests::a_gate_result_is_listed_with_its_release_and_the_stages_that_ask_for_it": 331c836151b197a1
+      "requirements/R-2/tests/web::check_releases_page_lists_prepared_records_no_form_shows": bf3f2b60c7cc6f2f
+      requirements/R-3: d389f3dd0a07313e
+      "requirements/R-3/tests/prepared::tests::a_gate_result_for_a_commit_the_branch_moved_past_reads_as_stale": 6c12fed058b02e61
+      "requirements/R-3/tests/prepared::tests::a_gate_result_from_before_the_cut_reads_as_stale": bfcbf6b687486d01
+      requirements/R-4: 294c40d0aae2dd86
+      "requirements/R-4/tests/local_mode::prepare_gate_warns_when_no_stage_asks_for_it": 30cdacee7d13c42e
+      "requirements/R-4/tests/prepared::tests::preparing_a_gate_no_stage_asks_for_warns_and_names_the_stages": cb8d3b3c3235ca7c
+      requirements/R-5: 57f23737777328e2
+      "requirements/R-5/tests/web::check_releases_page_lists_prepared_records_no_form_shows": bf3f2b60c7cc6f2f
+      statement: de468367347fea49
+      zachman/how: 426d5ccfbcf699ed
+      zachman/what: 45903e16af14ba72
+      zachman/when: 644d91f5b03e9c99
+      zachman/where: 71cdb51892c18d88
+      zachman/who: cb373c9c76ea75dc
+      zachman/why: fff4177b9c6e9ed6
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/data-model.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T20:19:45.642015931Z
+      rev: ee89e61ecd696d6b1374b438d5049e8be6d9eca9
+      text_changed_at: 2026-11-24T12:03:47+05:30
+      why: The gate-result bullet describes release, required_by, stale after a cut, "has moved past {sha7}" and "Prepared, not required"; the strings match prepared.rs on sprint/SP-004
+      prepared: 20261124T201945Z-text-check
+      edits:
+      - a6cdd365b560d9af71631d692f7bf34a6dc52854
+      - e3738bb02bdad92d3f472d02074ed29baf045222
+      - 40d0c3f9e935a09d24a9fe7d764f235c90bc8b0e
+      - 0a9bbbed3662c4aaed7cd2d08fced303a8a28e13
+      - d4b4c1269d96c72c1671725693f1243e37bfb2c0
+      - cc35d156f9d248f8a0ecb7315ad8499188942d3c
+      - 5ab9f6226d75be4dda4798ac561520de5963dc13
+      - c7e23de2d5dfaf824e550f514adaebf0c22ae010
+      - 023153bf2c2ff6aea122a179dd78472390c4725c
+      - f52db2e1323909d403379ede57776ba4d9d43011
+      - cbb03923b40127ceef1cb4fbc16868797c339085
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:00:14.755659671Z
+      rev: a8e6acc76dd832f620b239e5ac7913c5848572e3
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: names a file DEF-095 changed (prepared.rs, releasegates.rs, dispatch.rs, main.rs, ReleasesPage.tsx or types.ts) but states nothing about a gate result's release, required_by, its staleness or the unrequired-gate warning; compared with the merged code
+      prepared: 20261117T090014Z-text-check
+    - target: item:DEF-034
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:00:19.020444043Z
+      rev: a8e6acc76dd832f620b239e5ac7913c5848572e3
+      text_changed_at: 2026-11-17T01:03:50+05:30
+      why: names a file DEF-095 changed (prepared.rs, releasegates.rs, dispatch.rs, main.rs, ReleasesPage.tsx or types.ts) but states nothing about a gate result's release, required_by, its staleness or the unrequired-gate warning; compared with the merged code
+      prepared: 20261117T090019Z-text-check
+    - target: item:DEF-071
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:50:48.73469062Z
+      rev: a8e6acc76dd832f620b239e5ac7913c5848572e3
+      text_changed_at: 2026-11-17T19:31:08+05:30
+      why: DEF-071 names main.rs's promote output and ReleasesPage.tsx's ReleaseButton and disabled sentence; DEF-095 (a8e6acc, da8ee12) added a 'Prepared, not required' section and a stderr warning for prepare gate, not those.
+      prepared: 20261124T045048Z-text-check
+      edits:
+      - da9644c71e95c55ca69344715db18d1ecfaf4327
+    - target: item:DEF-077
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:00:27.6030702Z
+      rev: a8e6acc76dd832f620b239e5ac7913c5848572e3
+      text_changed_at: 2026-11-17T03:31:25+05:30
+      why: names a file DEF-095 changed (prepared.rs, releasegates.rs, dispatch.rs, main.rs, ReleasesPage.tsx or types.ts) but states nothing about a gate result's release, required_by, its staleness or the unrequired-gate warning; compared with the merged code
+      prepared: 20261117T090027Z-text-check
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:50:37.994053523Z
+      rev: a8e6acc76dd832f620b239e5ac7913c5848572e3
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: FTR-033's ci.yml, ci_local.py, package.json, main.rs, dispatch.rs, releasegates.rs and types.ts mentions are its baseline plan's file lists; DEF-095 adds a check step, a warning on prepare gate and stages_asking_gate there, none of which the plan contradicts.
+      prepared: 20261124T045037Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-034
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:00:36.348812187Z
+      rev: a8e6acc76dd832f620b239e5ac7913c5848572e3
+      text_changed_at: 2026-11-16T02:02:52+05:30
+      why: FTR-034 defines the prepared records; DEF-095 adds derived release/required_by and two stale reasons to the gate-result view without changing a stored field or anything FTR-034 states
+      prepared: 20261117T090036Z-text-check
+    - target: item:FTR-041
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:51:32.677317028Z
+      rev: a8e6acc76dd832f620b239e5ac7913c5848572e3
+      text_changed_at: 2026-11-17T19:31:29+05:30
+      why: FTR-041 describes the Releases page as tabs of release rows and bodies with 'Today ... every release is a tile' as its starting point; DEF-095 (a8e6acc) adds a 'Prepared, not required' list in ReleasesPage.tsx below the button and above the notes, which sits within a release's body.
+      prepared: 20261124T045132Z-text-check
+      edits:
+      - a85739a621bc4414cce4d5002cad0a76c84d265f
+    - target: item:FTR-055
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T20:19:49.577435775Z
+      rev: a8e6acc76dd832f620b239e5ac7913c5848572e3
+      text_changed_at: 2026-11-24T12:02:46+05:30
+      why: FTR-055 says prepare gate takes --batch and sends it in the body; DEF-095 added only a stderr warning to the same command and left batch handling alone
+      prepared: 20261124T201949Z-text-check
+      edits:
+      - a8aea4d119b84f01cb29942adb765a8d9a3bd5d9
+      - 150d684717134c5b85812aab10dd52f0c8c1418c
+    branch_heads:
+      fix/DEF-095-a-prepared-gate-result-is-shown-nowhere: 5e6a6c41eb5e8104615788db8e5a0339f0794f22
+    position: 5e6a6c41eb5e8104615788db8e5a0339f0794f22
+    docs_read:
+      CHANGELOG.md: dc5f25682f9da9499fa6034801624873881ce2d1
+      docs/guide/using/the-monitor.md: def3c62d76201b5fd4f40210d43256125645c94f
+      skill/kanbanr/SKILL.md: 1c193195f04786516de36545706f57917829277f
 defect:
   found_in: v0.7.0
   escaped: false
@@ -254,4 +397,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T16:44:02.338686391Z
-updated_at: 2026-11-22T07:30:04.769011547Z
+updated_at: 2026-11-25T06:16:23.19949777Z

@@ -390,6 +390,322 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T06:16:53.256076538Z
+    rev: f096c09df70ddd15
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-1: ca544db09b8002e6
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 258802a41bf9401d
+      "requirements/R-1/tests/planning::a_planning_decision_from_the_monitor_is_recorded_as_the_person_in_one_commit": a32fc9ada95d8c8a
+      "requirements/R-1/tests/planning::tests::a_planning_decision_is_kept_as_a_file_and_changes_no_plan": 200e3e11193391f5
+      "requirements/R-1/tests/web::check_planning_action_asks_first_and_posts_one_decision": 02076f0ebfb0789a
+      requirements/R-2: a9232063c9623c32
+      "requirements/R-2/tests/origin::tests::a_planning_decision_is_refused_to_claude": 9fadd4c8fae01799
+      "requirements/R-2/tests/planning::claude_cannot_record_a_planning_decision": c14e5b22854958db
+      requirements/R-3: fc88b2aa6ca1fe33
+      "requirements/R-3/tests/attention::tests::pending_planning_decisions_are_listed_but_not_counted": 3bdfa66cfb111c2d
+      "requirements/R-3/tests/local_mode::board_lists_pending_planning_decisions": 8cddc61b163bb67c
+      "requirements/R-3/tests/planning::tests::pending_lists_decisions_with_no_outcome": d5057e199a9231e4
+      "requirements/R-3/tests/web::check_plan_rows_show_pending_planning_decisions": cfd1451e5504bc39
+      requirements/R-4: 70ad73129c707952
+      "requirements/R-4/tests/local_mode::a_plan_command_that_does_not_match_its_decision_is_refused": 7232ed494891ee95
+      "requirements/R-4/tests/local_mode::sprint_plan_with_a_decision_carries_it_out": 4fd8f337cf52f42f
+      "requirements/R-4/tests/planning::tests::carrying_out_records_the_outcome_with_the_change": 2966cacd87502147
+      requirements/R-5: 7fe3187dae492b8e
+      "requirements/R-5/tests/planning::tests::a_decline_keeps_its_reason_and_nearest_move": 29bab9085defaa27
+      "requirements/R-5/tests/web::check_a_declined_planning_decision_offers_the_nearest_move": 8d480d5c4726f90c
+      requirements/R-6: 0e91fb060b5cff42
+      "requirements/R-6/tests/planning::tests::assess_names_frozen_scope_dependencies_and_dates": fc640dc3ea8211e0
+      requirements/R-7: 5480305f308d1cca
+      "requirements/R-7/tests/web::check_plan_drag_drafts_a_request_and_moves_nothing": bfd2b271d1764f74
+      requirements/R-8: 3fb9c9e56713cf46
+      "requirements/R-8/tests/manual: planning from the pages is convincing enough to recommend kanbanr to others, and the person judges that a planning decision made on the Plan page reads as pending, then as landed once Claude carries it out, and that a declined one gives its reason": 044a5d0f86e7ec97
+      "requirements/R-8/tests/skill::tests::skill_says_claude_carries_out_planning_decisions_and_never_records_one": 896f8c4e942b635c
+      requirements/R-9: b6f49c92ae0daa98
+      "requirements/R-9/tests/local_mode::the_person_may_carry_out_their_own_planning_decision": 8093e5a04dd5aa55
+      statement: aedce7c205428fe0
+      zachman/how: 11333570ba201a48
+      zachman/what: 850df30dbf017dcb
+      zachman/when: b2ca4e25b284f388
+      zachman/where: ac52d5e2bbe2ed55
+      zachman/who: f6e36cc170dd9afa
+      zachman/why: 659b346bc4a93680
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/data-flow.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:01:42.29018716Z
+      rev: 8dc7bafb48bce3b0b521f5e6f7068ecbd28aca1e
+      text_changed_at: 2026-11-17T19:22:48+05:30
+      why: "Lines 728-743 describe a planning decision as built: POST /projects/{p}/planning records it as the person's alone, kanbanr planning check, sprint plan and release plan with --decision, and decline; that matches 8dc7baf and 6c8c1e4. Line 388 lists is_verdict_route's routes and the planning route is a verdict route covered by that heading."
+      prepared: 20261124T040142Z-text-check
+      edits:
+      - 28feb974a17879c16bba05ce4335bc080ca1a8fd
+      - 81ce0e427a4668ae959d26b689298c4148cfe350
+      - 344fa138861768d137cecd9236feb5378a405dc6
+      - cbe762dce8cb3f3f6f50aeb3b0ffe5c3e729edf5
+      - fd5e22ddb5bc83243af59eeb17e2a25f782339ca
+      - f10a9ae9bc26cc9950a9469a07e4d663f410bf4c
+      - d4c84fcb3cc42c0111df6eb6d13587444fce10b3
+      - 152fdfaf542228a053ae56f9dd010d439443a13c
+      - 54f6dcf578af0810c389a9db207dc18da27c1201
+      - 3fde543b6acc3a4c9d0c5707d978b1457300428c
+      - e167c637a947846ee2cb420dc7d7fc3fe44d9080
+      - b496945fb45efa25a6c9d4bf87a2de5b07a17152
+      - 297f6df496ecd6ab75e50c42b11979bd18939a80
+      - feb2834372e70efc83122ec32544abb23c5fec9e
+      - a0163d072269950982870aadc737c1af3aa53879
+      - b37c06543f51d278217b4470655e2f3c0e8faceb
+      - 8668bacc73567ec0be01b936632a5ad0066429e4
+      - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+      - 5fdae2825327dd6ee27c092fb944919b4c52060e
+      - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+    - target: doc:design/data-model.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T20:20:54.650896981Z
+      rev: 8dc7bafb48bce3b0b521f5e6f7068ecbd28aca1e
+      text_changed_at: 2026-11-24T12:03:47+05:30
+      why: The planning/PD-<n>.yaml row (fields, 50-item cap, derived pending, carried and declined state) matches planning.rs as built
+      prepared: 20261124T202054Z-text-check
+      edits:
+      - a6cdd365b560d9af71631d692f7bf34a6dc52854
+      - e3738bb02bdad92d3f472d02074ed29baf045222
+      - 40d0c3f9e935a09d24a9fe7d764f235c90bc8b0e
+      - 0a9bbbed3662c4aaed7cd2d08fced303a8a28e13
+      - d4b4c1269d96c72c1671725693f1243e37bfb2c0
+      - cc35d156f9d248f8a0ecb7315ad8499188942d3c
+      - 5ab9f6226d75be4dda4798ac561520de5963dc13
+      - c7e23de2d5dfaf824e550f514adaebf0c22ae010
+      - 023153bf2c2ff6aea122a179dd78472390c4725c
+      - f52db2e1323909d403379ede57776ba4d9d43011
+      - cbb03923b40127ceef1cb4fbc16868797c339085
+    - target: doc:notes/monitor-recommendation-2026-11-16.md
+      outcome: corrected
+      correction: FTR-049
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:45:09.253143512Z
+      rev: 8dc7bafb48bce3b0b521f5e6f7068ecbd28aca1e
+      text_changed_at: 2026-11-17T19:08:58+05:30
+      prepared: 20261117T134509Z-text-check
+      edits:
+      - 93309d8d98ac6e55f1b72cdfb6d6413f674f1816
+      - 83a93f56ce0d7749f4a3a9f55d8da091b7765f67
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:51:18.112735598Z
+      rev: 8dc7bafb48bce3b0b521f5e6f7068ecbd28aca1e
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: a dated plan; FTR-049's lane order, file chains and agent-hours are a record of the plan, none restated as fact about the built code
+      prepared: 20261117T095118Z-text-check
+    - target: doc:notes/v080-design-decisions-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:51:31.48700638Z
+      rev: 04a291349abc292db8ddfe9c86c49bd93dc58ee3
+      text_changed_at: 2026-11-16T23:39:06+05:30
+      why: a dated record of the person's decisions (Q1 option B, Q2/Q3 out of scope, B-17, B-53, B-55); the build followed them
+      prepared: 20261117T095131Z-text-check
+    - target: adr:ADR-0026
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T20:22:31.973400488Z
+      rev: 9bad03db4d337fb9705fa10a20748ed35cf280ce
+      text_changed_at: 2026-11-25T01:47:06+05:30
+      why: ADR-0026 changed today only by its new Compliance section, which names FTR-049's own tests (planning::tests, origin::tests, local_mode and check-planning.mjs) as checked in the line worktree; its Decision (PD-n files, pending/carried/declined, refused to the agent) matches planning.rs as built
+      prepared: 20261124T202231Z-text-check
+      edits:
+      - 9c7685deaa334459b5394b6d5c9dcff0d2c6d79f
+      - a1cbcc7965da74c4e286025036fb89fb2ea53c8b
+    - target: item:DEF-028
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:52:03.69597477Z
+      rev: 8dc7bafb48bce3b0b521f5e6f7068ecbd28aca1e
+      text_changed_at: 2026-11-16T02:02:52+05:30
+      why: its origin rule covers every verdict; FTR-049's planning routes are stamped with origin (stamps_origin) the same way, nothing it states changes
+      prepared: 20261117T095203Z-text-check
+    - target: item:DEF-034
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:52:23.159856009Z
+      rev: 9bad03db4d337fb9705fa10a20748ed35cf280ce
+      text_changed_at: 2026-11-17T01:03:50+05:30
+      why: AskFirst is reused by FTR-049's PlanningAction as planned (it gained an optional asking prop; behaviour and test unchanged)
+      prepared: 20261117T095223Z-text-check
+    - target: item:DEF-076
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:01:56.395124018Z
+      rev: 8dc7bafb48bce3b0b521f5e6f7068ecbd28aca1e
+      text_changed_at: 2026-11-17T19:31:13+05:30
+      why: "DEF-076 names dispatch.rs only for the tests route and manual check wording; FTR-049 added planning decisions: planning.rs, four planning routes, a PlanningDecision verdict (ALL grows by one), a --decision option on sprint plan, sprint unplan and release plan, a planning list|show|check|decline CLI, Plan page and Overview lines The tests route, openapi entry for it and types.ts fields it names are unchanged."
+      prepared: 20261124T040156Z-text-check
+      edits:
+      - 8151d66898483e33410a252eead4a35adc773ea6
+    - target: item:DEF-081
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:02:18.653340878Z
+      rev: 8dc7bafb48bce3b0b521f5e6f7068ecbd28aca1e
+      text_changed_at: 2026-11-17T19:27:07+05:30
+      why: "DEF-081 plans watcher tags (X20: items that add board files add their own row and tag) and the page reads; FTR-049 added planning decisions: planning.rs, four planning routes, a PlanningDecision verdict (ALL grows by one), a --decision option on sprint plan, sprint unplan and release plan, a planning list|show|check|decline CLI, Plan page and Overview lines The watcher tags planning/ changes, which is the pattern DEF-081 describes."
+      prepared: 20261124T040218Z-text-check
+      edits:
+      - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+    - target: item:DEF-090
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:53:05.0000288Z
+      rev: 685e457b1af3dda6efb1c00962123bd8fae1467c
+      text_changed_at: 2026-11-17T04:00:43+05:30
+      why: names FTR-049 T5 as a later user of guardInFlight in ReviewPage ordering; nothing it states changed
+      prepared: 20261117T095305Z-text-check
+    - target: item:FEAT-185
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:03:01.467278448Z
+      rev: 5ea28bbcb10c522b283a6123312c396a5b2066dd
+      text_changed_at: 2026-11-17T19:29:16+05:30
+      why: "FEAT-185 plans the monitor adding an item to a release and promoting it through dispatch routes for release plan; FTR-049 added planning decisions: planning.rs, four planning routes, a PlanningDecision verdict (ALL grows by one), a --decision option on sprint plan, sprint unplan and release plan, a planning list|show|check|decline CLI, Plan page and Overview lines The release plan route keeps its old behaviour when no decision is named."
+      prepared: 20261124T040301Z-text-check
+      edits:
+      - af0cfc7644b9b96f6084f4a34da176234ce7785e
+    - target: item:FTR-006
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:03:25.221293624Z
+      rev: b41c3141f99473085e864b28ebefc10d888a32b5
+      text_changed_at: 2026-11-17T19:31:07+05:30
+      why: "FTR-006 asserts Verdict::ALL is counted relatively, and that every monitor write path has a row in person.rs; FTR-049 added planning decisions: planning.rs, four planning routes, a PlanningDecision verdict (ALL grows by one), a --decision option on sprint plan, sprint unplan and release plan, a planning list|show|check|decline CLI, Plan page and Overview lines The ALL count grew by one (test iterates ALL), and FTR-049 added the planning write row to person.rs, as FTR-006's plan expects of any new write."
+      prepared: 20261124T040325Z-text-check
+      edits:
+      - 9de0b0e2781821806718d729491b3b4778adfb61
+    - target: item:FTR-016
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:53:49.84411148Z
+      rev: 6eed909a70fd285037e43a97dc23befb63cd37b7
+      text_changed_at: 2026-11-17T12:37:32+05:30
+      why: touches releases.rs and ReleasesPage after FTR-049 per the chain; FTR-049 changes nothing FTR-016 states
+      prepared: 20261117T095349Z-text-check
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:03:36.676580671Z
+      rev: b41c3141f99473085e864b28ebefc10d888a32b5
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: "FTR-033 plans Verdict::AcceptBaseline (ALL grows by one, asserted through ALL.len()), dispatch, releases.rs plan_promotion and the CLI commands; FTR-049 added planning decisions: planning.rs, four planning routes, a PlanningDecision verdict (ALL grows by one), a --decision option on sprint plan, sprint unplan and release plan, a planning list|show|check|decline CLI, Plan page and Overview lines The release plan change touched releases.rs outside plan_promotion's gate judgement."
+      prepared: 20261124T040336Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-035
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:04:17.080912266Z
+      rev: 9bad03db4d337fb9705fa10a20748ed35cf280ce
+      text_changed_at: 2026-11-17T19:31:26+05:30
+      why: "FTR-035 plans decisions heard in the conversation, the pass and verdict_refusal in main.rs and origin.rs; FTR-049 added planning decisions: planning.rs, four planning routes, a PlanningDecision verdict (ALL grows by one), a --decision option on sprint plan, sprint unplan and release plan, a planning list|show|check|decline CLI, Plan page and Overview lines The PlanningDecision refusal text is separate from the conversation-mode rules FTR-035 adds and no count in FTR-035 depends on ALL's size."
+      prepared: 20261124T040417Z-text-check
+      edits:
+      - 75a076d4891c2e8f87dd28f6e373dea46d74cbfc
+    - target: item:FTR-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:04:43.856770086Z
+      rev: 04a291349abc292db8ddfe9c86c49bd93dc58ee3
+      text_changed_at: 2026-11-17T19:27:21+05:30
+      why: "FTR-038 plans GroupDecision, reviewgroups and AskFirst reuse, with tests through ALL.len(); FTR-049 added planning decisions: planning.rs, four planning routes, a PlanningDecision verdict (ALL grows by one), a --decision option on sprint plan, sprint unplan and release plan, a planning list|show|check|decline CLI, Plan page and Overview lines AskFirst gained a small prop for the planning drag and its Review use is unchanged."
+      prepared: 20261124T040443Z-text-check
+      edits:
+      - 6c1b159dff898aff408d62c1b96e847389969b31
+    - target: item:FTR-041
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:05:14.040925092Z
+      rev: 6eed909a70fd285037e43a97dc23befb63cd37b7
+      text_changed_at: 2026-11-17T19:31:29+05:30
+      why: "FTR-041 plans the Releases page, releases.rs summary and ReleaseBody's item table; FTR-049 added planning decisions: planning.rs, four planning routes, a PlanningDecision verdict (ALL grows by one), a --decision option on sprint plan, sprint unplan and release plan, a planning list|show|check|decline CLI, Plan page and Overview lines ReleaseBody gained a Move to... selection action and the releases.rs additions are separate functions, so the table plan holds."
+      prepared: 20261124T040514Z-text-check
+      edits:
+      - a85739a621bc4414cce4d5002cad0a76c84d265f
+    - target: item:FTR-043
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:39:33.204525327Z
+      rev: 04a291349abc292db8ddfe9c86c49bd93dc58ee3
+      text_changed_at: 2026-11-17T09:35:01+05:30
+      why: Its PlacedItem.pending and Band.pending fields, left empty until FTR-049, are filled by planview.rs from planning::list pending decisions and drawn in RowItems.tsx, as the text says FTR-049 does
+      prepared: 20261117T133933Z-text-check
+    - target: item:FTR-046
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:05:54.25373552Z
+      rev: 685e457b1af3dda6efb1c00962123bd8fae1467c
+      text_changed_at: 2026-11-17T19:29:53+05:30
+      why: FTR-046 names ci.yml and package.json only for its own check scripts; FTR-049 added a check:planning line to the same files, which does not change FTR-046's own entries.
+      prepared: 20261124T040554Z-text-check
+      edits:
+      - 25eda99138853088d85c978bfe6ffb92987f8431
+    - target: item:FTR-048
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:06:25.086112822Z
+      rev: 4419a51052295ba8a44f76ddbd36fc625e1501ef
+      text_changed_at: 2026-11-17T19:31:15+05:30
+      why: "FTR-048 line 149 says FTR-049's T6 adds one line to attention.rs, 'Planning decisions waiting for Claude N', section Decisions, yours: false, linked to the Plan page; attention.rs now does exactly that (pending planning decisions are listed but not counted). The rest of its plan is untouched."
+      prepared: 20261124T040625Z-text-check
+      edits:
+      - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+    - target: item:FTR-063
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:39:43.929780221Z
+      rev: b41c3141f99473085e864b28ebefc10d888a32b5
+      text_changed_at: 2026-11-17T07:04:13+05:30
+      why: Its two-press step on one page for FTR-049's walkthrough matches the runbook press list FTR-049's step uses, and nothing in it names a different planning flow
+      prepared: 20261117T133943Z-text-check
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:39:28.18817134Z
+      rev: 9bad03db4d337fb9705fa10a20748ed35cf280ce
+      text_changed_at: 2026-11-17T00:45:38+05:30
+      why: MNT-002 is about the docs/src to docs/guide move and release-prepare path fallback; FTR-049 adds nothing to those paths, and its doc and walkthrough edits (agile.md step, the-monitor.md) go to the docs/guide layout MNT-002 describes
+      prepared: 20261117T133928Z-text-check
+    branch_heads:
+      feat/FTR-049-the-person-s-planning-decisions-from-the: 9bad03db4d337fb9705fa10a20748ed35cf280ce
+      fix/FTR-049-api-types-checks-the-planning-check: 6c6930aa5997dcff54b999406ef29b568a5076c2
   affects_docs:
   - design/data-model.md
   - design/data-flow.md
@@ -399,4 +715,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:08.488993913Z
-updated_at: 2026-11-22T07:30:04.812108676Z
+updated_at: 2026-11-25T06:16:53.257175784Z

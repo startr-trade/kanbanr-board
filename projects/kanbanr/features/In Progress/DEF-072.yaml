@@ -171,9 +171,140 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T06:16:08.601669324Z
+    rev: 5ddc98eb1c2508fd
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: ed3e3342ab9eec4c
+      "requirements/R-1/tests/docsbuilt::tests::a_commit_to_shipped_code_or_a_named_doc_lapses_docs_folded": bc3ab08366353e95
+      "requirements/R-1/tests/docsbuilt::tests::a_test_only_commit_keeps_docs_folded": aa11e4bc635a29da
+      "requirements/R-1/tests/readiness::tests::a_docs_folded_signoff_lapses_when_the_branch_moves_on": 7fdf609f47484827
+      requirements/R-2: 72a9e0dc835eab86
+      "requirements/R-2/tests/docsbuilt::tests::a_rewritten_branch_still_lapses_docs_folded": 9f7dfb33d0686bc7
+      requirements/R-3: c127bd955c8a0a42
+      "requirements/R-3/tests/docdrift::tests::a_test_only_commit_names_nothing": 704da6164d914cf5
+      requirements/R-4: 6df56a670a193ad1
+      "requirements/R-4/tests/docdrift::tests::test_paths_are_told_by_folder_and_file_name": a368134c4cebfcf5
+      requirements/R-5: b90f20bc4876146f
+      "requirements/R-5/tests/docdrift::tests::test_paths_are_told_by_folder_and_file_name": a368134c4cebfcf5
+      statement: 8a8ff1bd9e172711
+      zachman/how: 7ab1a0c093e47c5b
+      zachman/what: 31b17984a344577c
+      zachman/when: 0336d433801c17d6
+      zachman/where: c587b3676f1f17a1
+      zachman/who: baa55e030fb03b46
+      zachman/why: 884f7dc3855d6e15
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/data-flow.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:48:20.520029531Z
+      rev: 6d950a1eb2a796db4a91dfc8e88786a8949ea729
+      text_changed_at: 2026-11-17T19:22:48+05:30
+      why: "Lines 211-226 already describe DEF-072's lapse as built: changed_between answers None for a rewritten branch (a180ad6), git diff --name-only over the tips, lapses_signoff, is_test_path with the same folder and file-name constants as 979f06c, and the 'was rewritten' / 'changed {path}' reasons from 17ccd48."
+      prepared: 20261124T034820Z-text-check
+      edits:
+      - 28feb974a17879c16bba05ce4335bc080ca1a8fd
+      - 81ce0e427a4668ae959d26b689298c4148cfe350
+      - 344fa138861768d137cecd9236feb5378a405dc6
+      - cbe762dce8cb3f3f6f50aeb3b0ffe5c3e729edf5
+      - fd5e22ddb5bc83243af59eeb17e2a25f782339ca
+      - f10a9ae9bc26cc9950a9469a07e4d663f410bf4c
+      - d4c84fcb3cc42c0111df6eb6d13587444fce10b3
+      - 152fdfaf542228a053ae56f9dd010d439443a13c
+      - 54f6dcf578af0810c389a9db207dc18da27c1201
+      - 3fde543b6acc3a4c9d0c5707d978b1457300428c
+      - e167c637a947846ee2cb420dc7d7fc3fe44d9080
+      - b496945fb45efa25a6c9d4bf87a2de5b07a17152
+      - 297f6df496ecd6ab75e50c42b11979bd18939a80
+      - feb2834372e70efc83122ec32544abb23c5fec9e
+      - a0163d072269950982870aadc737c1af3aa53879
+      - b37c06543f51d278217b4470655e2f3c0e8faceb
+      - 8668bacc73567ec0be01b936632a5ad0066429e4
+      - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+      - 5fdae2825327dd6ee27c092fb944919b4c52060e
+      - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+    - target: doc:design/data-model.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T20:19:22.309139901Z
+      rev: 6d950a1eb2a796db4a91dfc8e88786a8949ea729
+      text_changed_at: 2026-11-24T12:03:47+05:30
+      why: The "What a docs-folded sign-off checked" section already says a later commit that changes shipped code or a doc the item names lapses the sign-off, which is what DEF-072 built
+      prepared: 20261124T201922Z-text-check
+      edits:
+      - a6cdd365b560d9af71631d692f7bf34a6dc52854
+      - e3738bb02bdad92d3f472d02074ed29baf045222
+      - 40d0c3f9e935a09d24a9fe7d764f235c90bc8b0e
+      - 0a9bbbed3662c4aaed7cd2d08fced303a8a28e13
+      - d4b4c1269d96c72c1671725693f1243e37bfb2c0
+      - cc35d156f9d248f8a0ecb7315ad8499188942d3c
+      - 5ab9f6226d75be4dda4798ac561520de5963dc13
+      - c7e23de2d5dfaf824e550f514adaebf0c22ae010
+      - 023153bf2c2ff6aea122a179dd78472390c4725c
+      - f52db2e1323909d403379ede57776ba4d9d43011
+      - cbb03923b40127ceef1cb4fbc16868797c339085
+    - target: doc:design/process-as-configuration.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:48:49.429408791Z
+      rev: 17ccd4887332a05a33d30f473428a79bcee2d2ce
+      text_changed_at: 2026-11-17T19:02:04+05:30
+      why: Section 7 (lines 274-300) describes docsbuilt's offer via changed_since_fork and, at 296-300, the branch_heads lapse on shipped code or named docs, tests-only staying, rewritten branch lapsing; that matches 17ccd48's lapses_signoff and a180ad6's changed_between (None when not an ancestor).
+      prepared: 20261124T034849Z-text-check
+      edits:
+      - be5310368855d364602c8f798408fce1bf3ebd99
+      - b9523beb9085f4ae8814cf3c03a4776619f85ae6
+      - 8339d3fc6f11ac4dde29eeb7a899557845f56539
+      - 7781701ba1bc47550550b072988948e4c789a059
+      - 007ac34d375ef58a1038dff3bb71046dfc12c40f
+      - bb3ffc3fd21d57cfba9f41a4a85d90a5b50e7c6c
+    - target: item:DEF-046
+      outcome: corrected
+      correction: DEF-072
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:37:32.902567809Z
+      rev: 17ccd4887332a05a33d30f473428a79bcee2d2ce
+      text_changed_at: 2026-11-15T00:53:51+05:30
+      prepared: 20261117T083732Z-text-check
+    - target: item:DEF-091
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:37:41.201191681Z
+      rev: 17ccd4887332a05a33d30f473428a79bcee2d2ce
+      text_changed_at: 2026-11-17T01:42:57+05:30
+      why: DEF-091 describes repository_unbuilt over coderepo::changed_since_fork; DEF-072 added changed_between, lapses_signoff and named_repository_docs and left repository_unbuilt's fork diff unchanged (line docsbuilt.rs)
+      prepared: 20261117T083741Z-text-check
+    - target: item:FTR-004
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T08:37:49.585810599Z
+      rev: 17ccd4887332a05a33d30f473428a79bcee2d2ce
+      text_changed_at: 2026-11-17T01:47:39+05:30
+      why: FTR-004's docs_read_at reads 'the same set evaluate uses'; as built it calls DEF-072's named_repository_docs, which is that set by construction; no behaviour FTR-004 states changed
+      prepared: 20261117T083749Z-text-check
+    branch_heads:
+      fix/DEF-072-a-docs-folded-sign-off-lapses-on-a-commi: df017c93e15332b80647b49a5d5b6a0fb7b1f60d
+    position: df017c93e15332b80647b49a5d5b6a0fb7b1f60d
+    docs_read:
+      CHANGELOG.md: ace7fb9b794ff54c7528f396c9e9317f49b5e095
+      docs/guide/using/living-docs.md: 4ac082321b3d296728a7820e91c952e07e79f4e1
+      skill/kanbanr/SKILL.md: cecaa54a8ee71ee265ab890241a32d5b95764555
 history:
 - at: 2026-11-16T21:54:00.364702741Z
   from: Planned
   to: In Progress
 created_at: 2026-11-15T20:19:40.56415398Z
-updated_at: 2026-11-22T07:30:04.760169606Z
+updated_at: 2026-11-25T06:16:08.602545782Z

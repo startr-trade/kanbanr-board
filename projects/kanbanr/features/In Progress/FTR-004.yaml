@@ -480,6 +480,434 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-25T06:16:36.800380782Z
+    rev: 81b0556743a39dbe
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-4: ca6587b09b8ed8a7
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: ebdb9235f058cf54
+      "requirements/R-1/tests/picks::tests::a_closed_sprint_resolves_to_its_closing_commit_and_a_running_one_to_its_branch": 7a87be5c55d0530d
+      "requirements/R-1/tests/picks::tests::a_release_resolves_to_its_tag_commit_or_its_branch": 78883be1d7326eb1
+      "requirements/R-1/tests/picks::tests::an_item_resolves_to_its_merge_commit_then_its_branch_tip": 319a978ccef9c6f3
+      "requirements/R-1/tests/picks::tests::an_unresolvable_pick_says_why": 47ad1ba82ddc6878
+      "requirements/R-1/tests/picks::tests::main_and_the_working_tree_resolve_and_the_working_tree_carries_the_dirty_hash": aa3f643de55c4088
+      requirements/R-10: ee71d806709458cb
+      "requirements/R-10/tests/web::position_picker_sits_in_the_docs_page_header_as_a_select": caa1d6896dc3438b
+      requirements/R-2: a49754ac23a949cb
+      "requirements/R-2/tests/repodocs::tests::a_doc_at_the_working_tree_is_read_from_disk_and_says_so": 7e2455d2b392a301
+      "requirements/R-2/tests/repodocs::tests::a_doc_is_read_from_git_at_a_commit_with_nothing_checked_out": cc128d9982232a61
+      "requirements/R-2/tests/repodocs::tests::a_path_outside_the_repository_is_refused": ee4e15708de8b56d
+      "requirements/R-2/tests/view_daemon::repo_doc_routes_answer_at_a_position_and_say_what_they_read": 8a13118b987420d5
+      requirements/R-3: 07f9146c00630bd6
+      "requirements/R-3/tests/manual: the person opens a doc page at an earlier position and judges that the banner's wording tells them, without explanation, which version they are reading and how to return to the current one": 0b4bf071a11d30a7
+      "requirements/R-3/tests/web::position": 3015af6936c61632
+      requirements/R-4: a42dabd5787a812d
+      "requirements/R-4/tests/repodocs::tests::a_doc_missing_at_a_position_says_so_and_whether_main_has_it": 1cc34b85c42e5ce7
+      "requirements/R-4/tests/web::position": 3015af6936c61632
+      requirements/R-5: b20dd170e8dee7e1
+      "requirements/R-5/tests/coderepo::tests::merge_commit_for_finds_the_merge_naming_the_item": 7846693bfa811424
+      "requirements/R-5/tests/gitmodel::tests::closing_a_sprint_records_its_closing_commit": 7bf72fd18e67b3df
+      "requirements/R-5/tests/gitmodel::tests::integrating_an_item_records_its_merge_commit_on_the_transition": ce94fcdbf0473f6e
+      requirements/R-6: 00c0a0632ee15c6c
+      "requirements/R-6/tests/doctor::tests::a_repository_link_is_checked_at_the_items_position": 4a166123eaac48a0
+      "requirements/R-6/tests/doctor::tests::repository_links_are_not_checked_without_a_repository_and_doctor_says_so_once": 3fc23cfb35d68394
+      "requirements/R-6/tests/local_mode::doctor_checks_repository_links_at_the_items_position": 6a38ded600e772e5
+      "requirements/R-6/tests/refs::tests::a_relative_link_under_docs_is_a_repository_doc": 299165f86e2f0381
+      requirements/R-7: cfec97f77005a045
+      "requirements/R-7/tests/dispatch::tests::a_signoff_given_with_the_repository_records_its_position_and_each_docs_blob": 8084e7850efaff72
+      "requirements/R-7/tests/models::tests::a_signoff_without_a_position_reads_back_unchanged": edb5c7909c6b5e3d
+      "requirements/R-7/tests/web::position": 3015af6936c61632
+      requirements/R-8: 7497193a85aa13ca
+      "requirements/R-8/tests/local_mode::doc_show_at_reads_a_repository_doc_at_an_item_a_sprint_a_release_and_main": f84c220e0973b845
+      "requirements/R-8/tests/web::position": 3015af6936c61632
+      requirements/R-9: f46e079c21dd320d
+      "requirements/R-9/tests/repodocs::tests::a_failed_read_changes_nothing_and_names_the_reason": 23c4537d267e6723
+      statement: 7f40aa4225eb1798
+      zachman/how: fcae6d4792a34417
+      zachman/what: ea955e7e372afd75
+      zachman/when: 2f2dadc32c76cca0
+      zachman/where: ea769144d065ca5f
+      zachman/who: a7b6912d295481c9
+      zachman/why: dd52c1746beeace1
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/data-flow.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:21:15.322687008Z
+      rev: 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+      text_changed_at: 2026-11-17T19:22:48+05:30
+      why: The doc's '--at' lines say '--at' is a position text resolved by position::resolve_position and that 'kanbanr doc show <docs/path> --at <pick>' and the /repo-docs routes read at a pick; FTR-004's 3c008e4 added exactly that flag and 6842ab9 those routes, and its other 'position', '--json' and 'ok' mentions concern the views walk, answer_bytes and test output.
+      prepared: 20261124T042115Z-text-check
+      edits:
+      - 28feb974a17879c16bba05ce4335bc080ca1a8fd
+      - 81ce0e427a4668ae959d26b689298c4148cfe350
+      - 344fa138861768d137cecd9236feb5378a405dc6
+      - cbe762dce8cb3f3f6f50aeb3b0ffe5c3e729edf5
+      - fd5e22ddb5bc83243af59eeb17e2a25f782339ca
+      - f10a9ae9bc26cc9950a9469a07e4d663f410bf4c
+      - d4c84fcb3cc42c0111df6eb6d13587444fce10b3
+      - 152fdfaf542228a053ae56f9dd010d439443a13c
+      - 54f6dcf578af0810c389a9db207dc18da27c1201
+      - 3fde543b6acc3a4c9d0c5707d978b1457300428c
+      - e167c637a947846ee2cb420dc7d7fc3fe44d9080
+      - b496945fb45efa25a6c9d4bf87a2de5b07a17152
+      - 297f6df496ecd6ab75e50c42b11979bd18939a80
+      - feb2834372e70efc83122ec32544abb23c5fec9e
+      - a0163d072269950982870aadc737c1af3aa53879
+      - b37c06543f51d278217b4470655e2f3c0e8faceb
+      - 8668bacc73567ec0be01b936632a5ad0066429e4
+      - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+      - 5fdae2825327dd6ee27c092fb944919b4c52060e
+      - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+    - target: doc:design/data-model.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T20:20:13.81211083Z
+      rev: 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+      text_changed_at: 2026-11-24T12:03:47+05:30
+      why: The sections "A sign-off records where the item stood" (position, docs_read) and "Where an item, a sprint and a release stood" (merge_commit, closed_commit) match what FTR-004 built
+      prepared: 20261124T202013Z-text-check
+      edits:
+      - a6cdd365b560d9af71631d692f7bf34a6dc52854
+      - e3738bb02bdad92d3f472d02074ed29baf045222
+      - 40d0c3f9e935a09d24a9fe7d764f235c90bc8b0e
+      - 0a9bbbed3662c4aaed7cd2d08fced303a8a28e13
+      - d4b4c1269d96c72c1671725693f1243e37bfb2c0
+      - cc35d156f9d248f8a0ecb7315ad8499188942d3c
+      - 5ab9f6226d75be4dda4798ac561520de5963dc13
+      - c7e23de2d5dfaf824e550f514adaebf0c22ae010
+      - 023153bf2c2ff6aea122a179dd78472390c4725c
+      - f52db2e1323909d403379ede57776ba4d9d43011
+      - cbb03923b40127ceef1cb4fbc16868797c339085
+    - target: doc:design/overview.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:21:41.961583344Z
+      rev: 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+      text_changed_at: 2026-11-17T18:53:04+05:30
+      why: The overview already describes 'Docs at a position (FTR-004)' with picks.rs and repodocs.rs and says a doc is read there and never checked out, which is what be9ebc1 and 6842ab9 built; its --at/--json mentions are FTR-003's position and view commands.
+      prepared: 20261124T042141Z-text-check
+      edits:
+      - 2f6abf323a102693e55000795eab76ec88174afa
+      - 9c1b7449b967ee3dbbd5607492efa202c1f30678
+      - 5d262f80bc3f6e167f0c2cf3d51bb2e27eb4f703
+      - 48bc48ea07abce74cff38f560ab2ec2390700414
+      - 4028a1dc09ab8a4df6243706e4cb5304516f54db
+    - target: doc:notes/SPK-001-view-at-a-position.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:38:02.997436637Z
+      rev: 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+      text_changed_at: 2026-11-15T15:53:16+05:30
+      why: names a file, type or route FTR-004 changed (store.rs signoff_feature_pinned_as, doctor run_project, refs, position read_at/tree_at, --at, sprints, models) and what it states matches the merged picks.rs, repodocs.rs and the sign-off route; FTR-004's new fields are additive
+      prepared: 20261117T093802Z-text-check
+    - target: doc:notes/design-review-2026-11-15.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:38:21.243557179Z
+      rev: b3f17ffa197516ae630df382bdda1cb0cb89f536
+      text_changed_at: 2026-11-15T20:29:37+05:30
+      why: names a file, type or route FTR-004 changed (store.rs signoff_feature_pinned_as, doctor run_project, refs, position read_at/tree_at, --at, sprints, models) and what it states matches the merged picks.rs, repodocs.rs and the sign-off route; FTR-004's new fields are additive
+      prepared: 20261117T093821Z-text-check
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:38:40.151543045Z
+      rev: b3f17ffa197516ae630df382bdda1cb0cb89f536
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: names a file, type or route FTR-004 changed (store.rs signoff_feature_pinned_as, doctor run_project, refs, position read_at/tree_at, --at, sprints, models) and what it states matches the merged picks.rs, repodocs.rs and the sign-off route; FTR-004's new fields are additive
+      prepared: 20261117T093840Z-text-check
+    - target: doc:notes/v080-design-decisions-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:38:58.446036057Z
+      rev: b796d845a6eec433e6569990bf98479cb9956cef
+      text_changed_at: 2026-11-16T23:39:06+05:30
+      why: names a file, type or route FTR-004 changed (store.rs signoff_feature_pinned_as, doctor run_project, refs, position read_at/tree_at, --at, sprints, models) and what it states matches the merged picks.rs, repodocs.rs and the sign-off route; FTR-004's new fields are additive
+      prepared: 20261117T093858Z-text-check
+    - target: adr:ADR-0014
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:22:09.787180419Z
+      rev: 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+      text_changed_at: 2026-11-17T18:50:55+05:30
+      why: ADR-0014's decision 4 (a position is a commit plus a hash of uncommitted changes, both tools answer for the same position) and its 'Decision 4 is in the product' note are unchanged by FTR-004, which adds ways to pick a position (picks.rs, doc show --at, /positions) on top of it.
+      prepared: 20261124T042209Z-text-check
+      edits:
+      - c500b2984af2ebc1ed9160472a8e3df2fdd946fa
+      - 7ef6b62cc23ab9a37260a145b450aad168d5faaf
+    - target: item:DEF-046
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:39:35.379774985Z
+      rev: b3f17ffa197516ae630df382bdda1cb0cb89f536
+      text_changed_at: 2026-11-15T00:53:51+05:30
+      why: names a file, type or route FTR-004 changed (store.rs signoff_feature_pinned_as, doctor run_project, refs, position read_at/tree_at, --at, sprints, models) and what it states matches the merged picks.rs, repodocs.rs and the sign-off route; FTR-004's new fields are additive
+      prepared: 20261117T093935Z-text-check
+    - target: item:DEF-062
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:39:54.331694349Z
+      rev: 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+      text_changed_at: 2026-11-14T20:32:32+05:30
+      why: names a file, type or route FTR-004 changed (store.rs signoff_feature_pinned_as, doctor run_project, refs, position read_at/tree_at, --at, sprints, models) and what it states matches the merged picks.rs, repodocs.rs and the sign-off route; FTR-004's new fields are additive
+      prepared: 20261117T093954Z-text-check
+    - target: item:DEF-066
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:40:14.112362581Z
+      rev: 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: names a file, type or route FTR-004 changed (store.rs signoff_feature_pinned_as, doctor run_project, refs, position read_at/tree_at, --at, sprints, models) and what it states matches the merged picks.rs, repodocs.rs and the sign-off route; FTR-004's new fields are additive
+      prepared: 20261117T094014Z-text-check
+    - target: item:DEF-070
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:40:33.672069686Z
+      rev: b796d845a6eec433e6569990bf98479cb9956cef
+      text_changed_at: 2026-11-17T03:21:43+05:30
+      why: names a file, type or route FTR-004 changed (store.rs signoff_feature_pinned_as, doctor run_project, refs, position read_at/tree_at, --at, sprints, models) and what it states matches the merged picks.rs, repodocs.rs and the sign-off route; FTR-004's new fields are additive
+      prepared: 20261117T094033Z-text-check
+    - target: item:DEF-072
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:40:54.106856319Z
+      rev: 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+      text_changed_at: 2026-11-17T03:24:01+05:30
+      why: names a file, type or route FTR-004 changed (store.rs signoff_feature_pinned_as, doctor run_project, refs, position read_at/tree_at, --at, sprints, models) and what it states matches the merged picks.rs, repodocs.rs and the sign-off route; FTR-004's new fields are additive
+      prepared: 20261117T094054Z-text-check
+    - target: item:DEF-075
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:41:15.075548479Z
+      rev: b3f17ffa197516ae630df382bdda1cb0cb89f536
+      text_changed_at: 2026-11-17T01:04:03+05:30
+      why: names a file, type or route FTR-004 changed (store.rs signoff_feature_pinned_as, doctor run_project, refs, position read_at/tree_at, --at, sprints, models) and what it states matches the merged picks.rs, repodocs.rs and the sign-off route; FTR-004's new fields are additive
+      prepared: 20261117T094115Z-text-check
+    - target: item:DEF-081
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:22:34.474946448Z
+      rev: b3f17ffa197516ae630df382bdda1cb0cb89f536
+      text_changed_at: 2026-11-17T19:27:07+05:30
+      why: DEF-081's dispatch.rs, openapi.rs, routes.rs, store.rs, ci.yml, package.json, api.ts, FeaturePage.tsx and types.ts mentions are the file lists of its monitor read and cache design; FTR-004 added routes, a merge-commit field and a position picker beside them without changing those routes or the memo and ETag design.
+      prepared: 20261124T042234Z-text-check
+      edits:
+      - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+    - target: item:DEF-082
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:41:57.279954945Z
+      rev: b3f17ffa197516ae630df382bdda1cb0cb89f536
+      text_changed_at: 2026-11-17T05:07:54+05:30
+      why: names a file, type or route FTR-004 changed (store.rs signoff_feature_pinned_as, doctor run_project, refs, position read_at/tree_at, --at, sprints, models) and what it states matches the merged picks.rs, repodocs.rs and the sign-off route; FTR-004's new fields are additive
+      prepared: 20261117T094157Z-text-check
+    - target: item:DEF-091
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:42:19.571439538Z
+      rev: b796d845a6eec433e6569990bf98479cb9956cef
+      text_changed_at: 2026-11-17T01:42:57+05:30
+      why: names a file, type or route FTR-004 changed (store.rs signoff_feature_pinned_as, doctor run_project, refs, position read_at/tree_at, --at, sprints, models) and what it states matches the merged picks.rs, repodocs.rs and the sign-off route; FTR-004's new fields are additive
+      prepared: 20261117T094219Z-text-check
+    - target: item:DEF-103
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:42:42.706168667Z
+      rev: b796d845a6eec433e6569990bf98479cb9956cef
+      text_changed_at: 2026-11-17T08:31:47+05:30
+      why: names a file, type or route FTR-004 changed (store.rs signoff_feature_pinned_as, doctor run_project, refs, position read_at/tree_at, --at, sprints, models) and what it states matches the merged picks.rs, repodocs.rs and the sign-off route; FTR-004's new fields are additive
+      prepared: 20261117T094242Z-text-check
+    - target: item:FEAT-168
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:43:03.083237933Z
+      rev: 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+      text_changed_at: 2026-10-05T16:26:13+05:30
+      why: names a file, type or route FTR-004 changed (store.rs signoff_feature_pinned_as, doctor run_project, refs, position read_at/tree_at, --at, sprints, models) and what it states matches the merged picks.rs, repodocs.rs and the sign-off route; FTR-004's new fields are additive
+      prepared: 20261117T094303Z-text-check
+    - target: item:FEAT-183
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:43:25.223932622Z
+      rev: b3f17ffa197516ae630df382bdda1cb0cb89f536
+      text_changed_at: 2026-10-19T16:00:16+05:30
+      why: names a file, type or route FTR-004 changed (store.rs signoff_feature_pinned_as, doctor run_project, refs, position read_at/tree_at, --at, sprints, models) and what it states matches the merged picks.rs, repodocs.rs and the sign-off route; FTR-004's new fields are additive
+      prepared: 20261117T094325Z-text-check
+    - target: item:FEAT-212
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:43:53.69403002Z
+      rev: b3f17ffa197516ae630df382bdda1cb0cb89f536
+      text_changed_at: 2026-11-15T18:55:37+05:30
+      why: names a file, type or route FTR-004 changed (store.rs signoff_feature_pinned_as, doctor run_project, refs, position read_at/tree_at, --at, sprints, models) and what it states matches the merged picks.rs, repodocs.rs and the sign-off route; FTR-004's new fields are additive
+      prepared: 20261117T094353Z-text-check
+    - target: item:FTR-003
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:24:00.502434951Z
+      rev: b3f17ffa197516ae630df382bdda1cb0cb89f536
+      text_changed_at: 2026-11-17T19:27:59+05:30
+      why: FTR-003 defines PositionRef, the view ID, 'kanbanr position [--json]' and 'kanbanr view docs [--at P] [--json]' with exit 6; FTR-004 added 'doc show --at', /positions and /repo-docs routes beside them and did not change those commands, routes, schemas or reads_code_repo's two routes as FTR-003 planned them.
+      prepared: 20261124T042400Z-text-check
+      edits:
+      - 21f5ec683932fe928f60ee4ced05acd21b51bd10
+    - target: item:FTR-005
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:24:38.272032059Z
+      rev: b3f17ffa197516ae630df382bdda1cb0cb89f536
+      text_changed_at: 2026-11-17T19:27:59+05:30
+      why: FTR-005's 'docs_read' is CatalogStatus.docs_read, a count of written source docs read, a different field from FTR-004's Signoff.docs_read map; its main.rs, dispatch.rs, doctor.rs, lib.rs, routes.rs, ci.yml and web file lists are its own plan and FTR-004 only added to those files.
+      prepared: 20261124T042438Z-text-check
+      edits:
+      - 3ec351071a5a1e799fcb39de5b4f0ffe8141c6e4
+    - target: item:FTR-006
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:26:45.74185242Z
+      rev: 35aa3f12da1f580850577bc2f9bfc72cc7da2cc4
+      text_changed_at: 2026-11-17T19:31:07+05:30
+      why: FTR-006's main.rs, dispatch.rs, doctor.rs, lib.rs, models.rs and walkthrough lists are its own plan (catalog baseline, system-baseline prepare, affects_views); FTR-004's additions (doc show --at, repo-doc routes, doctor's scan_repository_links, picks.rs) sit beside them and its --json mention is catalog baseline's own output.
+      prepared: 20261124T042645Z-text-check
+      edits:
+      - 9de0b0e2781821806718d729491b3b4778adfb61
+    - target: item:FTR-016
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T10:08:52.28137262Z
+      rev: b3f17ffa197516ae630df382bdda1cb0cb89f536
+      text_changed_at: 2026-11-17T12:37:32+05:30
+      why: its note that stored-view is for FTR-004 and the docs/system follow-up after MNT-002 and FTR-004 still hold
+      prepared: 20261117T100852Z-text-check
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:29:22.562549949Z
+      rev: b3f17ffa197516ae630df382bdda1cb0cb89f536
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: FTR-033's main.rs, dispatch.rs, doctor.rs, lib.rs, openapi.rs, store.rs, ci.yml and web file lists are its profile and baseline plan, and its '--at'/'--json' mentions belong to profile commands and saved-process output; FTR-004's commits add position, doc-show and doctor link-scan code that does not change them.
+      prepared: 20261124T042922Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-035
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:28:35.250058737Z
+      rev: b3f17ffa197516ae630df382bdda1cb0cb89f536
+      text_changed_at: 2026-11-17T19:31:26+05:30
+      why: FTR-035's main.rs, hooks and web lists name its own decisions heard/question work and its '--json' is decisions question's output; FTR-004's changes to main.rs (doc show --at) and ci files are unrelated to them.
+      prepared: 20261124T042835Z-text-check
+      edits:
+      - 75a076d4891c2e8f87dd28f6e373dea46d74cbfc
+    - target: item:FTR-037
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T20:20:18.138976163Z
+      rev: 35aa3f12da1f580850577bc2f9bfc72cc7da2cc4
+      text_changed_at: 2026-11-24T12:03:07+05:30
+      why: FTR-004 only added an MT-11 check to the togaf.md walkthrough fixture and one runbook.rs test count; FTR-037's runbook format and its R-7 "eight v0.6.0 checks" refer to the board-doc runbooks, unchanged
+      prepared: 20261124T202018Z-text-check
+      edits:
+      - 60483c65081590f64b0960c754bf4a3063e00466
+      - ee54443f038b7e9f500149ce77faede90f810927
+    - target: item:FTR-040
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T10:11:34.80740012Z
+      rev: b3f17ffa197516ae630df382bdda1cb0cb89f536
+      text_changed_at: 2026-11-17T06:10:00+05:30
+      why: nothing it states names what FTR-004 changed; its HomePage and boards reads are untouched
+      prepared: 20261117T101134Z-text-check
+    - target: item:FTR-046
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:33:16.788451924Z
+      rev: b3f17ffa197516ae630df382bdda1cb0cb89f536
+      text_changed_at: 2026-11-17T19:29:53+05:30
+      why: FTR-046 names ci.yml/package.json steps and the --fs/--sp/--accent tokens; FTR-004's b3f17ff added a check:position script and step and a PositionPicker using existing tokens, leaving the token definitions and values as stated.
+      prepared: 20261124T043316Z-text-check
+      edits:
+      - 25eda99138853088d85c978bfe6ffb92987f8431
+    - target: item:FTR-056
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:32:42.213618985Z
+      rev: b3f17ffa197516ae630df382bdda1cb0cb89f536
+      text_changed_at: 2026-11-17T19:31:25+05:30
+      why: FTR-056's main.rs, dispatch.rs, doctor.rs, models.rs, refs.rs and store.rs lines describe aliases, recode and edit_feature_on; FTR-004's changes there are doctor's repository-link scan, Ref::RepoDoc, a merge-commit field on items and sprints, and doc show --at, none of which alter the rename or alias behaviour (its --json is feature show/recode).
+      prepared: 20261124T043242Z-text-check
+      edits:
+      - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T10:13:39.276188935Z
+      rev: b3f17ffa197516ae630df382bdda1cb0cb89f536
+      text_changed_at: 2026-11-17T00:45:38+05:30
+      why: its statement that docs/guide and docs/system are read at a position by FTR-004 holds
+      prepared: 20261117T101339Z-text-check
+    - target: item:MNT-011
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:32:50.305733782Z
+      rev: 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+      text_changed_at: 2026-11-17T19:29:45+05:30
+      why: MNT-011's only flagged name is '--json' in 'kanbanr feature show <CODE> --json must show tests_only_change true'; FTR-004's 3c008e4 added --json to doc show and does not change feature show --json.
+      prepared: 20261124T043250Z-text-check
+      edits:
+      - b332fef3f1bb7dcec87d4551a14ac9ef67411bf2
+    - target: item:SPK-001
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T10:14:48.34097748Z
+      rev: 3c008e4c34bc1b48a9dd8ff838d1f26dedcc3b52
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: its note that FTR-004 resolves every pick but the working tree to a clean position holds; a dirty text resolves only when it is the live position
+      prepared: 20261117T101448Z-text-check
+    branch_heads:
+      feat/FTR-004-read-docs-at-the-position-you-pick: 35aa3f12da1f580850577bc2f9bfc72cc7da2cc4
+      fix/FTR-004-nav-counts-repo-pages: 9831df33856cca6c79fd99b256f93dde327948e5
+      fix/FTR-004-one-doctor-arm: 7e2221623b349445c34507a11b815ef8d7a02969
   affects_docs:
   - design/data-model.md
   - design/overview.md
@@ -489,4 +917,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243319086Z
-updated_at: 2026-11-22T07:30:04.781060878Z
+updated_at: 2026-11-25T06:16:36.801380692Z

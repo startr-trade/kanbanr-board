@@ -1,0 +1,30 @@
+id: 20261126T073901Z-text-check
+kind: text-check
+subject:
+  item: DEF-126
+  target: item:FTR-035
+fields:
+  outcome: confirmed
+  why: "FTR-035's spec now describes DEF-126 as built: decisions asked (passes::seen) refuses a self-answered tagged question and marks the rest; listen(payload, marker) with take_marker; no transcript reading. Compared with passes.rs and main.rs at 92e741be"
+  covers:
+    text_changed_at: 2026-11-26T13:08:57+05:30
+    text_hash: 2afeb8ba934f93dc
+    commits:
+    - c1ce1da2f171a68eb711947d5e5eaf395033a96f
+    - c4dc51f8a1eb2feadbb2d2b8d57e0e7cacb0260c
+    - 63318b0ee0af8dc39470f1ea51d391b94ebaddc8
+    - 49d0a49b1723845af05cd009f1f2bf31659245fb
+    - 385e4f3444152fb944490633c9fbfcfe82796376
+    - 8e1a95e4b545244750885918197d91fd82b54d21
+    edits:
+    - 3114268998ffe999795685b6bc18c652b1ddecb0
+    - f7e5d6bef38d05b864c471ca62d4f19934d6f8bc
+sources:
+- label: Decisions taken in the conversation, through a one-time pass
+  url: item:FTR-035
+- label: DEF-126 change
+  url: commit:8e1a95e4b545244750885918197d91fd82b54d21
+by: Claude
+origin: conversation
+at: 2026-11-26T07:39:01.726994434Z
+rev: 8e1a95e4b545244750885918197d91fd82b54d21

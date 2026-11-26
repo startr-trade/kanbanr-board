@@ -60,8 +60,38 @@ definition:
       state: planned
     quality:
     - Usability
+  approval:
+    by: Venkatraman B
+    at: 2026-11-26T06:20:33.754810485Z
+    rev: a3aa245e69a971da
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: c284649c28b6ed4b
+      "requirements/R-1/tests/passes::tests::the_persons_answer_in_the_payload_as_claude_code_sends_it_makes_a_pass": 27a8b5128f9e5bb9
+      requirements/R-2: 9105fef6fe3d19b7
+      "requirements/R-2/tests/passes::tests::a_question_the_agents_own_call_answered_makes_no_pass": 20c9d50e291fe36c
+      "requirements/R-2/tests/passes::tests::a_question_whose_call_is_not_in_the_transcript_makes_no_pass": b739586b8d00f695
+      "requirements/R-2/tests/passes::tests::model_call_finds_the_tool_use_by_its_id": 60c7138b98bb1a38
+      requirements/R-3: 653d538671697352
+      "requirements/R-3/tests/local_mode::decisions_heard_says_why_no_pass_was_made_for_a_tagged_question": 324c0068499511a0
+      statement: 299f448f5c73978a
+      zachman/how: b6a6b21173c54367
+      zachman/what: bdf08d8c795c248d
+      zachman/when: 79207f6ba413b79c
+      zachman/where: c6dd7385886f56f3
+      zachman/who: fdbe580e212c82a9
+      zachman/why: 742f25036c768b2f
+    origin: monitor
+  approvals:
+  - at: 2026-11-26T06:20:33.754810485Z
+    by: Venkatraman B
+    verdict: approved
+    rev: a3aa245e69a971da
+    status: Planned
+    origin: monitor
 defect:
   found_in: v0.8.0
   escaped: false
 created_at: 2026-11-26T05:03:54.769702298Z
-updated_at: 2026-11-26T05:05:05.566777346Z
+updated_at: 2026-11-26T06:20:33.754810485Z

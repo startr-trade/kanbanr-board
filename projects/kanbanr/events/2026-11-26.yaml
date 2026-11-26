@@ -621,3 +621,19 @@
   detail:
     ready: kanbanr:FTR-065
     unblocked_by: kanbanr:FTR-033
+- time: 2026-11-26T04:32:22.596231639Z
+  project: kanbanr
+  kind: feature_completed
+  feature: FTR-039
+  message: feature FTR-039 completed Completed
+  detail:
+    status: Completed
+    terminal: true
+- time: 2026-11-26T04:32:22.778209903Z
+  project: kanbanr
+  kind: dependent_ready
+  feature: FTR-054
+  message: kanbanr:FTR-054 is now ready (dependency kanbanr:FTR-039 completed)
+  detail:
+    ready: kanbanr:FTR-054
+    unblocked_by: kanbanr:FTR-039

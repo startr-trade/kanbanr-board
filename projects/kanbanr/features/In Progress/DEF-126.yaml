@@ -88,6 +88,15 @@ todo_lists:
     - api/crates/kanbanr-cli/src/skill.rs
     - api/crates/kanbanr-cli/tests/local_mode.rs
     - skill/kanbanr/SKILL.md
+  - key: T9
+    text: The out-of-date hooks line carries the whole ask-first instruction (the agent answered from the summary without the skill and did not ask, MT-10 run 26 Nov); the generic PreToolUse line is dropped while it shows (c7b75422)
+    state: NotStarted
+    depends_on:
+    - T8
+    writes:
+    - api/crates/kanbanr-cli/src/hooks.rs
+    - api/crates/kanbanr-cli/src/recover.rs
+    - api/crates/kanbanr-cli/tests/local_mode.rs
   created_at: 2026-11-26T06:21:05.686663058Z
 definition:
   statement: A pass made from the person's own answer in conversation mode, for the person who takes decisions in the conversation, so that an approval or sign-off they give in the question dialog is recorded, while one the agent answered for them is not
@@ -249,4 +258,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-26T05:03:54.769702298Z
-updated_at: 2026-11-26T07:38:42.940515113Z
+updated_at: 2026-11-26T16:25:43.746877312Z

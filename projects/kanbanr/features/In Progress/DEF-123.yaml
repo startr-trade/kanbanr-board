@@ -43,7 +43,8 @@ definition:
     tests:
     - name: "walkthrough: make ci's supply-chain steps (cargo deny advisories, cargo audit) pass at the candidate tip"
       kind: walkthrough
-      state: planned
+      state: green
+      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
     quality:
     - Security
   approval:
@@ -124,4 +125,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-25T10:48:22.076683233Z
-updated_at: 2026-11-25T12:28:13.794905915Z
+updated_at: 2026-11-26T03:48:06.770390235Z

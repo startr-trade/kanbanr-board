@@ -1,0 +1,18 @@
+id: 20261126T182002Z-signoff
+kind: signoff
+subject:
+  item: DEF-126
+  signoff: docs-folded
+fields:
+  note: "DEF-126's design is folded where it changes text: CHANGELOG.md's Fixed line, docs/guide/using/with-claude.md (both decision hooks, hooks install once, the refresh offer) and skill/kanbanr/SKILL.md (the refresh offer), all on its branch (92e741be); FTR-035's spec now describes the PreToolUse marker design, settled as still right after c7b75422. No board doc names the hooks."
+sources:
+- label: commit
+  url: commit:92e741be
+- label: commit
+  url: commit:c7b75422
+- label: FTR-035
+  url: item:FTR-035
+by: Claude
+origin: conversation
+at: 2026-11-26T18:20:02.217128766Z
+rev: a7c7cea04b6161ae

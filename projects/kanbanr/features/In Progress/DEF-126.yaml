@@ -70,6 +70,12 @@ todo_lists:
     text: "T7: CHANGELOG Fixed line reworded; with-claude.md hook list if it has one. Depends on T6"
     state: Completed
     changed_at: 2026-11-26T07:37:51.450653545Z
+    depends_on:
+    - T8
+    writes:
+    - CHANGELOG.md
+    - docs/guide/project/changelog.md
+    - docs/guide/using/with-claude.md
   - key: T8
     text: "T8 (hooks.rs, the recover summary, skill/kanbanr/SKILL.md): hooks::missing; the summary line naming missing hooks and where the others are; the skill offers the person a refresh (AskUserQuestion), installs only on yes, then says to start a new session; R-5 tests. Depends on T6"
     state: Completed
@@ -243,4 +249,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-26T05:03:54.769702298Z
-updated_at: 2026-11-26T07:38:42.471945034Z
+updated_at: 2026-11-26T07:38:42.940515113Z

@@ -359,9 +359,41 @@ definition:
       docs/guide/project/changelog.md: b21ac75ce5dc574fbaac9d50c719fb666909072d
       docs/guide/using/the-monitor.md: c92545181e4018dc612e344700eb8f2d077062a8
       skill/kanbanr/SKILL.md: 1e3880937384b23fb1351f16d0385054ed5227e3
+  - id: design-review
+    by: Venkatraman B
+    at: 2026-11-26T03:43:35.577309562Z
+    rev: b5fa96562d75b5d4
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: 5a181116a8b8e036
+      "requirements/R-1/tests/manual::tests::a_manual_check_is_not_due_before_its_item_reaches_its_build_stage": 7a00c2a043699729
+      requirements/R-2: b842de5e12cd34b8
+      "requirements/R-2/tests/local_mode::a_manual_result_for_an_item_before_its_build_stage_is_refused": dc4de74b84530c99
+      "requirements/R-2/tests/prepared::tests::a_manual_test_record_is_not_prepared_for_an_item_before_its_build_stage": e8b164b0401cc1de
+      requirements/R-3: 4a3dbce00e270f35
+      "requirements/R-3/tests/walkthrough::runbook::tests::an_absent_offer_claim_passes_only_when_the_subject_has_no_such_button": 6e4a284b4cd0f48e
+      "requirements/R-3/tests/web::check_manual_check_offers_no_result_before_its_item_is_built": 42afa887217a549e
+      statement: 38357d05bc06a8a4
+      zachman/how: 5314ed16916fd610
+      zachman/what: cd3048df38b00e21
+      zachman/when: 3f5ad73b65c2ab51
+      zachman/where: 6991cb08169e5b98
+      zachman/who: 52e450d4d8a0b0db
+      zachman/why: e85e8565a5b43ada
+    spec_rev: 6cbfa85d8592172a
+    status: In Progress
+    origin: monitor
+    position: 678f22fe54a6f3cc8f3b52e36f9520347f721204
+    docs_read:
+      CHANGELOG.md: b21ac75ce5dc574fbaac9d50c719fb666909072d
+      docs/guide/project/changelog.md: b21ac75ce5dc574fbaac9d50c719fb666909072d
+      docs/guide/using/the-monitor.md: c92545181e4018dc612e344700eb8f2d077062a8
+      skill/kanbanr/SKILL.md: 1e3880937384b23fb1351f16d0385054ed5227e3
 history:
 - at: 2026-11-16T19:33:54.720637975Z
   from: Planned
   to: In Progress
 created_at: 2026-11-16T02:29:27.60629966Z
-updated_at: 2026-11-26T03:42:32.221936061Z
+updated_at: 2026-11-26T03:43:35.578117416Z

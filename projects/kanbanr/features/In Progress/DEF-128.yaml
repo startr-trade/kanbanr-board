@@ -16,7 +16,13 @@ depends_on: []
 todo_lists:
 - code: TL-001
   description: "Build: a Review row reads its own item"
-  tasks: []
+  tasks:
+  - key: T1
+    text: store.rs load_one; review.rs entry uses it with the FeatureNotFound fallback; the two unit tests, written first
+    state: NotStarted
+    writes:
+    - api/crates/kanbanr-core/src/store.rs
+    - api/crates/kanbanr-core/src/review.rs
   created_at: 2026-11-26T23:54:21.84422195Z
 definition:
   statement: A Review row that reads its own item alone, for the person opening a row on a large board, so that its evidence shows at once instead of after the whole project is loaded
@@ -101,4 +107,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-26T19:01:31.396774859Z
-updated_at: 2026-11-26T23:54:21.844224619Z
+updated_at: 2026-11-26T23:54:22.285922392Z

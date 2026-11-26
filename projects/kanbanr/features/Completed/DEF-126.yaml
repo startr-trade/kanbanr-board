@@ -100,7 +100,8 @@ todo_lists:
     - api/crates/kanbanr-cli/tests/local_mode.rs
   - key: T10
     text: The refresh line is said only where kanbanr's hooks were installed; a project with none keeps the doctor's not-registered findings (91b516ce; make ci on aa1fbbb0 failed local_mode::doctor_git_status_and_recover_name_a_hook_another_tool_replaced after T9)
-    state: NotStarted
+    state: Completed
+    changed_at: 2026-11-26T19:01:30.863161663Z
     depends_on:
     - T9
     writes:
@@ -322,4 +323,4 @@ history:
   to: Completed
   merge_commit: 6a4c6ae982e548ce72385d1c671469dac9c4cdf4
 created_at: 2026-11-26T05:03:54.769702298Z
-updated_at: 2026-11-26T19:01:30.386812087Z
+updated_at: 2026-11-26T19:01:30.864003485Z

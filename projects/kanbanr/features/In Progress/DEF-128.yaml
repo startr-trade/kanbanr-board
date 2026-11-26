@@ -48,7 +48,8 @@ definition:
     tests:
     - name: review::tests::one_items_entry_loads_no_project
       kind: unit
-      state: red
+      state: green
+      checked_rev: 727acddc
     - name: review::tests::one_items_entry_equals_its_entry_in_the_queue
       kind: unit
       state: red
@@ -113,4 +114,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-26T19:01:31.396774859Z
-updated_at: 2026-11-26T23:54:28.768614627Z
+updated_at: 2026-11-26T23:58:44.285315714Z

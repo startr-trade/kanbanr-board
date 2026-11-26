@@ -98,11 +98,11 @@ definition:
     - name: attention::tests::lines_cover_every_waiting_kind_with_counts_and_links
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: attention::tests::an_empty_board_needs_nothing
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL count in the Needs-you badge only the decisions that are the person's (review groups and releases at a stage), and SHALL give each review group the same count the Review page shows for it
@@ -110,11 +110,11 @@ definition:
     - name: attention::tests::the_badge_counts_only_the_persons_decisions
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: monitor_reads::attention_counts_match_the_review_groups
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: WHEN any project page is shown, THE SYSTEM SHALL show the monitor's Needs-you badge with its count, and, when the badge is pressed, SHALL open a drawer that lists the waiting lines by section, each leading to its page or offering its sentence
@@ -138,11 +138,11 @@ definition:
     - name: overview::tests::now_shows_the_running_sprint_the_release_in_flight_and_open_milestones
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: overview::tests::with_no_sprint_or_release_now_is_empty_not_an_error
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::check_overview_milestones_are_named
       kind: unit
       state: green
@@ -154,11 +154,11 @@ definition:
     - name: overview::tests::the_board_holds_counts_match_the_report
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: overview::tests::items_by_kind_count_untyped_apart
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-7
     kind: functional
     text: THE SYSTEM SHALL list each charter goal with the items serving it done and open, and their requirements proven of total
@@ -166,7 +166,7 @@ definition:
     - name: overview::tests::goals_count_items_done_open_and_requirements_proven
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-8
     kind: functional
     text: THE SYSTEM SHALL list the most recent ADRs, verdicts and release stages as a timeline in words, newest first, and the most recent activity in words naming the item and what happened
@@ -174,11 +174,11 @@ definition:
     - name: overview::tests::recent_lists_adrs_verdicts_and_releases_newest_first_in_words
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: activity::tests::a_message_reads_as_the_item_and_what_happened
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::check_timeline_marks_on_one_day_draw_as_one_mark
       kind: unit
       state: green
@@ -194,11 +194,11 @@ definition:
     - name: items::tests::filters_by_kind_status_goal_and_evidence
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: items::tests::evidence_uses_the_reports_rule
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::check_items_page_reads_its_filters_from_the_url
       kind: unit
       state: green
@@ -229,7 +229,7 @@ definition:
     - name: monitor_reads::overview_and_attention_stay_small
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: "manual: read cold, the Overview tells the person what needs them and where the work stands, and the person judges that every tile opens the list it counts"
       kind: manual
       state: green
@@ -750,4 +750,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T08:08:08.127420259Z
-updated_at: 2026-11-26T04:28:36.396445323Z
+updated_at: 2026-11-26T18:54:18.076213715Z

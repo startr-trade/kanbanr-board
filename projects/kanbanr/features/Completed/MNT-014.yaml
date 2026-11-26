@@ -69,39 +69,39 @@ definition:
     - name: git::tests::one_read_walks_history_once
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: git::tests::touches_list_exact_path_changes_newest_first
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: git::tests::blob_at_gives_the_tree_state_at_a_commit
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: git::tests::path_history_versions_ignore_merge_records
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: git::tests::shared_walk_gives_the_answers_of_file_versions
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: git::tests::doc_history_from_the_shared_walk_matches_the_single_walk
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: git::tests::a_history_with_merges_falls_back_to_the_full_walk
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: git::tests::a_new_commit_extends_the_walk
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: git::tests::a_rewritten_head_walks_in_full
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL give every history answer the full walk gives, on the same board
@@ -109,7 +109,7 @@ definition:
     - name: git::tests::shared_walk_gives_the_answers_of_file_history
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: nfr
     text: WHERE a board has 10,000 or more commits, THE SYSTEM SHALL answer `kanbanr board` and `kanbanr doctor` in a time that does not grow with the number of history questions
@@ -366,4 +366,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-17T06:59:51.99977916Z
-updated_at: 2026-11-26T04:30:24.501253867Z
+updated_at: 2026-11-26T18:54:18.103230631Z

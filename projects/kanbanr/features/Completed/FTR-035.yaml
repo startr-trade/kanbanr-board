@@ -74,19 +74,19 @@ definition:
     - name: passes::tests::an_approving_answer_makes_a_matching_one_time_pass
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: passes::tests::a_tag_is_read_by_its_tokens_and_nothing_else
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: hooks::tests::install_registers_the_ask_user_question_hook
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::decisions_heard_makes_a_pass_and_the_verdict_uses_it_once
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-2
     kind: functional
     text: WHILE a project is in conversation mode, THE SYSTEM SHALL accept a verdict from Claude only with a matching unused pass, SHALL keep the question and answer with the record, and SHALL refuse Claude making a pass
@@ -94,35 +94,35 @@ definition:
     - name: decisions::tests::a_conversation_verdict_needs_a_matching_pass_and_keeps_the_question_and_answer
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: decisions::tests::leaving_conversation_mode_drops_every_pass
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: models::tests::the_question_and_answer_survive_an_older_reader
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: tests::the_guard_refuses_claude_making_a_pass
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: tests::the_docs_guard_refuses_writing_a_pass
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::decisions_question_prints_the_tagged_question_only_in_conversation_mode
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: skill::tests::skill_asks_for_a_verdict_only_in_conversation_mode_with_the_boards_question
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: hooks::tests::status_warns_of_a_pre_tool_use_hook_on_ask_user_question_but_not_the_walkthroughs
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: "manual: in a scratch project in conversation mode, the person approves an item in Claude's question and judges that the question was clear and that the approval shows on the item with no monitor click"
       kind: manual
       state: green
@@ -130,7 +130,7 @@ definition:
     - name: local_mode::decisions_heard_makes_a_pass_and_the_verdict_uses_it_once
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   approval:
     by: Claude
     at: 2026-11-17T14:53:49.14573256Z
@@ -828,4 +828,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-12T12:40:34.664447235Z
-updated_at: 2026-11-26T18:21:20.252041379Z
+updated_at: 2026-11-26T18:54:18.062271664Z

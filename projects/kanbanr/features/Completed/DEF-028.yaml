@@ -74,7 +74,7 @@ definition:
     - name: origin::tests::an_approval_a_ratification_a_withdrawal_and_a_signoff_record_their_origin
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-2
     kind: functional
     text: WHEN a decision is accepted or rejected, THE SYSTEM SHALL record its origin in the decision's front matter beside who decided and when
@@ -82,7 +82,7 @@ definition:
     - name: origin::tests::an_adr_verdict_records_its_origin
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: WHEN a release is promoted, a stage after the tag is confirmed, a patch is started from a failed tag, or a release is cut, THE SYSTEM SHALL record who did it, when, and the origin, on the stage change and, for the cut, on the release
@@ -90,11 +90,11 @@ definition:
     - name: origin::tests::a_promotion_a_confirmation_a_patch_and_a_cut_record_their_origin
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: origin::tests::a_cut_made_by_promoting_to_the_last_stage_records_the_same_origin
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-4
     kind: functional
     text: "WHEN a verdict arrives at a front end, THE SYSTEM SHALL take its origin from that front end (the monitor's server: monitor; the CLI: conversation when run inside a Claude Code session, else terminal) and SHALL ignore an origin the request itself carries"
@@ -102,15 +102,15 @@ definition:
     - name: origin::tests::the_front_end_names_the_origin_not_the_request
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: view_daemon::a_verdict_posted_to_the_monitor_is_recorded_as_monitor
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::a_verdict_from_a_terminal_and_one_inside_a_claude_session_differ_in_origin
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-5
     kind: functional
     text: WHEN an item, a release or a decision is shown, THE SYSTEM SHALL show the origin of each verdict on it, in the monitor, in `feature show`, `release show` and `adr show`, and in their `--json`, reading a record that has none as origin unknown
@@ -129,11 +129,11 @@ definition:
     - name: origin::tests::an_old_record_reads_as_unknown_and_reading_does_not_rewrite_it
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: origin::tests::an_origin_an_older_kanbanr_does_not_know_is_kept_when_it_writes
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-7
     kind: functional
     text: IF a verdict is identical to the latest verdict on the same text (the same approval, ratification or sign-off on an item whose definition has not changed since), THEN THE SYSTEM SHALL record nothing, make no activity entry, event or commit, and answer who recorded it first, when and from where
@@ -141,19 +141,19 @@ definition:
     - name: origin::tests::a_second_identical_approval_records_nothing
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: origin::tests::a_second_identical_signoff_records_nothing_but_a_new_note_or_doc_does
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: origin::tests::the_same_verdict_on_changed_text_is_recorded
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::a_monitor_click_then_a_command_records_one_approval
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-8
     kind: functional
     text: IF a decision, a promotion, a cut or a withdrawal is asked for a second time and is refused as already done, THEN THE SYSTEM SHALL name in the refusal who recorded the first, when, and from where
@@ -161,7 +161,7 @@ definition:
     - name: origin::tests::an_already_done_refusal_names_who_when_and_from_where
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-9
     kind: functional
     text: WHEN a verdict is recorded, THE SYSTEM SHALL carry its origin on the activity entry and on the event it produces
@@ -169,7 +169,7 @@ definition:
     - name: origin::tests::the_activity_entry_and_the_event_carry_the_origin
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   approval:
     by: Venkatraman B
     at: 2026-11-08T03:15:13.678993575Z
@@ -202,4 +202,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-07T12:52:59.05613104Z
-updated_at: 2026-11-25T19:34:32.33806617Z
+updated_at: 2026-11-26T18:54:18.002154236Z

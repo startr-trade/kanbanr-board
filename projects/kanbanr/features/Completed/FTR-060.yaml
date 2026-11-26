@@ -71,15 +71,15 @@ definition:
     - name: store::tests::a_tasks_dependencies_footprint_and_estimate_are_recorded
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: models::tests::a_tasks_new_fields_are_skipped_when_empty_and_round_trip
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::task_add_and_edit_record_dependencies_files_and_estimate
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-2
     kind: functional
     text: IF a task's dependency names a task that does not exist, or would close a cycle, THEN THE SYSTEM SHALL refuse the write, naming the reference or the cycle, and change nothing
@@ -87,7 +87,7 @@ definition:
     - name: taskgraph::tests::an_unknown_or_cyclic_task_dependency_is_refused
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: WHEN `kanbanr ready --tasks` runs, THE SYSTEM SHALL list each not-started task whose dependencies are all Completed, whose item is at its build stage, and whose written files overlap no task in progress, and SHALL say for every other open task what it waits on
@@ -95,19 +95,19 @@ definition:
     - name: taskgraph::tests::a_task_is_ready_when_its_dependencies_are_done_its_item_is_at_build_and_no_running_task_writes_its_files
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: taskgraph::tests::cross_item_task_dependencies_refine_the_item_dependency
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: taskgraph::tests::a_task_without_a_footprint_runs_alone_within_its_item
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::ready_tasks_lists_the_tasks_free_to_start_and_why_others_wait
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-4
     kind: functional
     text: WHEN `kanbanr ready --tasks --lanes N` runs, THE SYSTEM SHALL propose at most N ready tasks whose written files do not overlap one another, taking tasks on the critical path first, then the longest remaining chain
@@ -115,11 +115,11 @@ definition:
     - name: taskgraph::tests::lanes_proposes_conflict_free_tasks_critical_path_first
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: taskgraph::tests::the_task_critical_path_follows_estimates_across_items
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-5
     kind: functional
     text: WHEN a build scope is issued with `--task`, THE SYSTEM SHALL record the task on the scope, make the task's own branch from the item's branch, allow state changes on that task only, and refuse the scope while the task waits on another, its files overlap a live task scope, or an item-wide build scope is live for the item
@@ -127,19 +127,19 @@ definition:
     - name: agentscope::tests::a_task_scope_records_its_task_on_its_own_branch
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: agentscope::tests::a_task_scope_allows_only_its_own_task_state
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: agentscope::tests::a_task_scope_is_refused_while_its_task_waits_or_conflicts
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::two_task_scopes_build_one_item_on_separate_branches
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-6
     kind: functional
     text: WHEN `kanbanr scope drift` or `kanbanr git doctor` runs, THE SYSTEM SHALL name each task whose commits touched files its footprint does not declare, and each Completed task that declares files its commits never touched
@@ -147,11 +147,11 @@ definition:
     - name: agentscope::tests::a_tasks_undeclared_and_untouched_files_are_named
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::scope_drift_names_a_tasks_footprint_drift
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-7
     kind: functional
     text: WHEN `kanbanr todo from-design <CODE>` runs, THE SYSTEM SHALL read the item's Design implementation-task list and print, for each task, whether it is new, changed or unchanged on the board with its dependencies, files and estimate, and with `--apply` SHALL add and edit those tasks in one batch without changing any task's state
@@ -159,11 +159,11 @@ definition:
     - name: designtasks::tests::a_designs_task_list_is_read_with_dependencies_files_and_estimates
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::todo_from_design_mirrors_the_design_and_changes_no_state
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-8
     kind: nfr
     text: WHERE a board holds 3,000 tasks, THE SYSTEM SHALL build the task graph and answer the ready set and four lanes within 100 ms in a debug build
@@ -178,7 +178,7 @@ definition:
     - name: taskgraph::tests::ready_and_lanes_stay_within_budget_on_3000_tasks
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   approval:
     by: Venkatraman B
     at: 2026-11-16T19:21:15.399588236Z
@@ -506,4 +506,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T18:15:21.761566411Z
-updated_at: 2026-11-26T04:29:15.787995878Z
+updated_at: 2026-11-26T18:54:18.091203337Z

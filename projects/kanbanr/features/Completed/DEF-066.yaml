@@ -75,15 +75,15 @@ definition:
     - name: position::tests::shared_file_cases_match
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: position::tests::shared_file_covers_required_cases
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: position::tests::shared_file_is_katalogrs_copy
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     violates: FTR-003/R-3
   - id: R-2
     kind: functional
@@ -92,35 +92,35 @@ definition:
     - name: position::tests::crlf_checkout_is_clean
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: position::tests::real_edit_in_a_crlf_checkout_has_the_stored_id
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: position::tests::binary_with_crlf_is_not_converted
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: position::tests::crlf_in_the_index_is_not_normalised
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: position::tests::repository_form_ids_match_what_git_add_stores
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: position::tests::safecrlf_does_not_fail_a_read
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: repoform::tests::driver_filters_are_not_run
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: repoform::tests::identity_without_conversion
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     violates: FTR-003/R-2
   - id: R-3
     kind: functional
@@ -129,11 +129,11 @@ definition:
     - name: position::tests::read_at_serves_the_repository_form_of_a_crlf_file
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: views::tests::a_crlf_checkout_gives_the_lf_checkouts_view
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-4
     kind: functional
     text: THE SYSTEM SHALL give, on a checkout with no line-ending conversion configured, positions byte-identical to the raw-bytes reading; SHALL convert no tracked file whose raw bytes hash to its HEAD blob; and SHALL give the same position whatever the number of threads that read the checkout
@@ -141,15 +141,15 @@ definition:
     - name: position::tests::lf_checkout_ids_are_raw_bytes_ids
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: position::tests::an_lf_checkout_converts_nothing
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: position::tests::workers_do_not_change_the_position
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-5
     kind: nfr
     text: WHERE a checkout holds 10,000 tracked text files, THE SYSTEM SHALL read its clean position within 200 ms with LF line endings (FTR-003 R-10, unchanged) and within 300 ms when core.autocrlf=true has checked every file out with CRLF (release build, warm, three reads, median; twice the budget above a load average of 4)
@@ -164,11 +164,11 @@ definition:
     - name: position::tests::read_position_10k_files_within_budget
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: position::tests::read_position_10k_crlf_files_within_budget
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   approval:
     by: Venkatraman B
     at: 2026-11-15T17:53:31.870307863Z
@@ -353,4 +353,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-15T17:19:33.854031862Z
-updated_at: 2026-11-25T19:34:32.343538407Z
+updated_at: 2026-11-26T18:54:18.008137913Z

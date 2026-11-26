@@ -79,15 +79,15 @@ definition:
     - name: docsbuilt::tests::board_docs_repository_docs_and_docs_tasks_are_each_needed
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: docsbuilt::tests::repository_docs_are_read_from_the_affects_docs_section_only
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: docsbuilt::tests::a_task_writes_docs_when_it_names_a_listed_document
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: WHEN an item names no board docs, lists no repository docs and has no docs task, THE SYSTEM SHALL offer docs-folded once the item has tasks and all are complete, and SHALL say the item changes no documents
@@ -95,7 +95,7 @@ definition:
     - name: docsbuilt::tests::an_item_with_no_documents_is_offered_the_signoff_once_its_tasks_are_done
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: the_review_queue_says_an_item_changes_no_documents
       kind: unit
       state: green
@@ -107,7 +107,7 @@ definition:
     - name: readiness::tests::next_gate_holds_docs_folded_and_names_the_unbuilt_documents
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: signing_off_docs_folded_before_the_documents_are_built_is_refused
       kind: unit
       state: green
@@ -115,7 +115,7 @@ definition:
     - name: local_mode::check_names_the_documents_still_unbuilt
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-5
     kind: functional
     text: IF the repository docs cannot be read, because no code repository is attached or the item has no branch in it, THEN THE SYSTEM SHALL hold docs-folded and say which, and SHALL NOT treat the repository docs as built
@@ -123,7 +123,7 @@ definition:
     - name: docsbuilt::tests::unreadable_repository_docs_hold_the_signoff_and_say_why
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-6
     kind: functional
     text: WHEN a docs-folded sign-off was given before this check existed, THE SYSTEM SHALL keep it recorded and counted, and SHALL NOT rewrite it when reading
@@ -172,4 +172,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-08T04:10:17.249552037Z
-updated_at: 2026-11-25T19:34:32.338907446Z
+updated_at: 2026-11-26T18:54:18.002858743Z

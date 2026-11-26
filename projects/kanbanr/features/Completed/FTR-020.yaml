@@ -63,11 +63,11 @@ definition:
     - name: config::tests::turning_releases_on_sets_the_recommended_stages
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::releases_on_gives_candidate_main_and_tag
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-2
     kind: functional
     text: WHERE a project's cadence says has_ci, THE SYSTEM SHALL have the recommended tag stage also require gate_passed with ci as the commit gate, and WHERE it does not, THE SYSTEM SHALL have tag require only main at the release and pushed; WHEN has_ci is set later on a board whose stages are still exactly the recommended ones, THE SYSTEM SHALL add that requirement, and on any other board SHALL change no gate and say which command adds it
@@ -75,15 +75,15 @@ definition:
     - name: config::tests::has_ci_adds_the_ci_requirement_to_the_recommended_tag_stage
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: config::tests::without_has_ci_tag_requires_only_pushed
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::config_cadence_has_ci_sets_the_flag
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL leave unchanged the stages and gates of a board that has releases on already, or that names its own stages or stage gates, and a board with releases on and no stages named SHALL keep reading the four stages candidate, test, staging and production
@@ -91,15 +91,15 @@ definition:
     - name: config::tests::a_board_with_no_stages_keeps_the_four_it_always_had
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: config::tests::naming_stages_while_turning_releases_on_keeps_them
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: config::tests::cadence_write_on_a_board_with_releases_already_on_adds_nothing
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-4
     kind: functional
     text: WHEN a project's release stages are changed to a list different from the recommended three, while its stage gates are still exactly the recommended ones, THE SYSTEM SHALL drop those untouched gates and take the defaults for the new stages instead of refusing the change
@@ -107,11 +107,11 @@ definition:
     - name: config::tests::renaming_untouched_recommended_stages_drops_their_gates
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: config::tests::a_customised_gate_still_blocks_a_rename
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-5
     kind: functional
     text: WHEN a release stage with no condition, no earlier-stage requirement and no action is configured, THE SYSTEM SHALL say so in the same response, naming the stage and what to do about it, and still accept the configuration
@@ -119,11 +119,11 @@ definition:
     - name: releasegates::tests::a_stage_asking_and_doing_nothing_is_inert
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::config_release_stage_warns_about_a_stage_that_does_nothing
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-6
     kind: functional
     text: WHEN release stages are listed, by `kanbanr release stages`, the release-stages route or the monitor, THE SYSTEM SHALL mark each stage that asks and does nothing as such
@@ -131,7 +131,7 @@ definition:
     - name: releasegates::tests::the_stage_view_marks_an_inert_stage
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: "manual: on a board with the four old stages open Releases and see that promoting to test says nothing happens"
       kind: manual
       state: planned
@@ -173,4 +173,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-05T16:29:53.887157002Z
-updated_at: 2026-11-25T19:34:32.356781455Z
+updated_at: 2026-11-26T18:54:18.051840854Z

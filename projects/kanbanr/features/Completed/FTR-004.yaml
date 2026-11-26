@@ -77,23 +77,23 @@ definition:
     - name: picks::tests::an_item_resolves_to_its_merge_commit_then_its_branch_tip
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: picks::tests::a_closed_sprint_resolves_to_its_closing_commit_and_a_running_one_to_its_branch
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: picks::tests::a_release_resolves_to_its_tag_commit_or_its_branch
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: picks::tests::main_and_the_working_tree_resolve_and_the_working_tree_carries_the_dirty_hash
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: picks::tests::an_unresolvable_pick_says_why
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-2
     kind: functional
     text: WHEN a repository doc is read at a position, THE SYSTEM SHALL read it from git objects at that commit, or from disk only for the working tree, and SHALL leave every branch and the working tree unchanged
@@ -101,19 +101,19 @@ definition:
     - name: repodocs::tests::a_doc_is_read_from_git_at_a_commit_with_nothing_checked_out
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: repodocs::tests::a_doc_at_the_working_tree_is_read_from_disk_and_says_so
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: repodocs::tests::a_path_outside_the_repository_is_refused
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: view_daemon::repo_doc_routes_answer_at_a_position_and_say_what_they_read
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: WHILE a doc page is shown, THE SYSTEM SHALL say which path it read, at which position, and whether from git, from disk or from the board
@@ -133,7 +133,7 @@ definition:
     - name: repodocs::tests::a_doc_missing_at_a_position_says_so_and_whether_main_has_it
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::position
       kind: unit
       state: green
@@ -145,15 +145,15 @@ definition:
     - name: gitmodel::tests::integrating_an_item_records_its_merge_commit_on_the_transition
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: gitmodel::tests::closing_a_sprint_records_its_closing_commit
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: coderepo::tests::merge_commit_for_finds_the_merge_naming_the_item
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-6
     kind: functional
     text: WHEN doctor runs with the code repository, THE SYSTEM SHALL check each repository doc link in a spec at that item's position and report one that is not there; IF no repository is available, THEN it SHALL say once that repository links were not checked
@@ -161,19 +161,19 @@ definition:
     - name: refs::tests::a_relative_link_under_docs_is_a_repository_doc
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: doctor::tests::a_repository_link_is_checked_at_the_items_position
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: doctor::tests::repository_links_are_not_checked_without_a_repository_and_doctor_says_so_once
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::doctor_checks_repository_links_at_the_items_position
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-7
     kind: functional
     text: WHEN a sign-off is given with the code repository, THE SYSTEM SHALL record the position it read the item's repository docs at and the blob of each one it found there
@@ -181,11 +181,11 @@ definition:
     - name: dispatch::tests::a_signoff_given_with_the_repository_records_its_position_and_each_docs_blob
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: models::tests::a_signoff_without_a_position_reads_back_unchanged
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::position
       kind: unit
       state: green
@@ -197,7 +197,7 @@ definition:
     - name: local_mode::doc_show_at_reads_a_repository_doc_at_an_item_a_sprint_a_release_and_main
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::position
       kind: unit
       state: green
@@ -216,7 +216,7 @@ definition:
     - name: repodocs::tests::a_failed_read_changes_nothing_and_names_the_reason
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-10
     kind: functional
     text: "WHERE the monitor offers the position picker, THE SYSTEM SHALL show it in the Docs page header as a select in the style of the UI kit's tabs, and on no other page (the person's choice, 16 Nov 2026: the Docs page is where a reader chooses what to read, and one place keeps the pages calm)"
@@ -921,4 +921,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T14:27:48.243319086Z
-updated_at: 2026-11-26T04:32:00.261369868Z
+updated_at: 2026-11-26T18:54:18.039735608Z

@@ -75,11 +75,11 @@ definition:
     - name: katalogr::query::tests::the_shared_query_block_file_is_accepted_and_rejected_as_marked
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: katalogr::query::tests::query_blocks_are_found_with_their_lines_and_not_inside_other_fences
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-2
     kind: functional
     text: WHEN a markdown doc is written (doc add, batch doc.write) or `kanbanr doctor` runs, THE SYSTEM SHALL report each query block that does not parse with its doc, line and reason, and complete the write.
@@ -87,11 +87,11 @@ definition:
     - name: dispatch::tests::a_doc_write_reports_bad_query_blocks_and_still_writes
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: doctor::tests::doctor_lists_bad_query_blocks
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: WHEN the monitor opens a doc holding query blocks, THE SYSTEM SHALL ask the katalogr API for each block at the current position, through the daemon, and return per block the Mermaid, the positions it reflects, whether it is exact and its view ID when exact.
@@ -99,11 +99,11 @@ definition:
     - name: katalogr::docviews::tests::doc_views_ask_each_block_at_the_position_and_keep_the_answer
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: view_daemon::the_doc_views_route_answers_through_a_fake_katalogr
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-4
     kind: functional
     text: THE SYSTEM SHALL decide what katalogr can do from the capability names in `GET /api/v1/meta` (`views`, `web-view`), never from a version number, and ignore fields it does not know.
@@ -111,7 +111,7 @@ definition:
     - name: katalogr::client::tests::capabilities_are_read_by_name_and_unknown_fields_are_ignored
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-5
     kind: functional
     text: IF katalogr is absent, too old (no `/api/v1/meta` or no `views` capability) or answers 409 position-unavailable, THEN THE SYSTEM SHALL say so plainly per block, keep the block's source as written, and carry on.
@@ -119,11 +119,11 @@ definition:
     - name: katalogr::client::tests::an_absent_or_older_katalogr_is_reported_plainly
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: katalogr::docviews::tests::a_position_no_context_holds_names_the_missing_position
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::doc_views_show_source_when_katalogr_is_absent
       kind: integration
       state: green
@@ -143,11 +143,11 @@ definition:
     - name: releases::tests::the_cut_stores_a_katalogr_snapshot_in_the_cut_commit
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::a_cut_with_a_stub_katalogr_saves_the_snapshot_and_names_its_repos
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-8
     kind: functional
     text: IF katalogr is not on PATH, the code repository or the tag is absent, or the snapshot fails or exceeds its time budget, THEN THE SYSTEM SHALL complete the promotion, record why no snapshot was saved, and warn, never block.
@@ -155,15 +155,15 @@ definition:
     - name: releases::tests::a_cut_without_katalogr_ships_and_records_why_there_is_no_snapshot
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: releases::tests::a_snapshot_that_fails_or_times_out_leaves_the_cut_whole
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::a_cut_without_katalogr_ships_with_a_warning
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-9
     kind: functional
     text: THE SYSTEM SHALL store no absolute path in a snapshot and show the repos the snapshot names, on the Releases page and in the promote output, so they can be checked before the board is pushed.
@@ -171,7 +171,7 @@ definition:
     - name: releases::tests::a_stored_snapshot_holds_no_absolute_path_and_lists_its_repos
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::releases_page_names_the_snapshot_repos
       kind: integration
       state: green
@@ -183,11 +183,11 @@ definition:
     - name: katalogr::client::tests::the_shared_views_file_parses_as_a_view_answer
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::kanbanr_works_with_no_katalogr_anywhere
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-11
     kind: nfr
     text: WHERE katalogr answers a view from its store, THE SYSTEM SHALL add at most 50 ms per block in the daemon over katalogr's own answer, and WHERE katalogr is absent, THE SYSTEM SHALL say so within 300 ms per doc.
@@ -202,11 +202,11 @@ definition:
     - name: katalogr::client::tests::an_absent_katalogr_is_detected_within_the_connect_budget
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: katalogr::docviews::tests::a_stored_view_costs_the_daemon_at_most_fifty_milliseconds
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-12
     kind: nfr
     text: "THE SYSTEM SHALL keep the katalogr routes, fields and files outside the 1.0 stability promise until the link has been used: the routes are internal, not in the published OpenAPI document, and the stability page says so."
@@ -221,7 +221,7 @@ definition:
     - name: katalogr::tests::the_link_is_outside_the_stability_promise
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-13
     kind: functional
     text: "THE SYSTEM SHALL draw a katalogr view on a doc page with the monitor's shared design tokens only, laid out as the UI kit's Section, with the position line and the query's source line under the diagram (the person's choice, 16 Nov 2026: it reads like the rest of the monitor, needs no new tokens, and keeps what a view reflects next to the view)."
@@ -1119,4 +1119,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T14:27:48.243604913Z
-updated_at: 2026-11-26T04:27:48.737942212Z
+updated_at: 2026-11-26T18:54:18.050789206Z

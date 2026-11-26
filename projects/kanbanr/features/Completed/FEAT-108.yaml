@@ -39,7 +39,7 @@ definition:
     - name: tests::a_heredoc_body_is_not_a_commit
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-2
     kind: functional
     text: WHILE a heredoc is present, THE SYSTEM SHALL still check a git commit that appears outside it.
@@ -47,7 +47,7 @@ definition:
     - name: tests::a_heredoc_body_is_not_a_commit
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   approval:
     by: Venkatraman B
     at: 2026-09-29T09:01:17.89192236Z
@@ -76,4 +76,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T07:41:04.8011067Z
-updated_at: 2026-11-25T19:34:32.346528982Z
+updated_at: 2026-11-26T18:54:18.027239508Z

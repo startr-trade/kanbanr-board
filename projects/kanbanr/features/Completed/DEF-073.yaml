@@ -58,7 +58,7 @@ definition:
     - name: skill::tests::skill_keeps_walkthrough_tests_to_what_a_runbook_can_observe
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-2
     kind: functional
     text: WHEN the person names a test's kind or wording, THE SYSTEM SHALL have the skill record that test with the kind and name the person gave, and never change either without the person's agreement
@@ -66,7 +66,7 @@ definition:
     - name: skill::tests::skill_keeps_the_kind_and_name_of_a_test_the_person_named
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: WHEN Claude asks the person to approve a definition, THE SYSTEM SHALL have the skill first settle each test's name in the form the project's test runner prints and capture reads
@@ -74,7 +74,7 @@ definition:
     - name: skill::tests::skill_settles_test_names_in_runner_form_before_approval
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   approval:
     by: Venkatraman B
     at: 2026-11-16T06:09:49.142383908Z
@@ -161,4 +161,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T02:29:26.558716876Z
-updated_at: 2026-11-25T19:34:32.344177964Z
+updated_at: 2026-11-26T18:54:18.009380343Z

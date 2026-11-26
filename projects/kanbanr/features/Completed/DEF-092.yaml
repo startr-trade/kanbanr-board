@@ -58,15 +58,15 @@ definition:
     - name: claude::tests::a_change_confined_to_any_generated_block_is_a_block_only_change
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: coderepo::tests::a_katalogr_block_refresh_is_read_from_the_index_and_the_tree
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::a_katalogr_block_refresh_commits_on_main_and_an_author_edit_does_not
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     violates: DEF-083/R-1
   - id: R-2
     kind: functional
@@ -75,15 +75,15 @@ definition:
     - name: claude::tests::a_generated_block_is_read_by_its_whole_markers
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::a_katalogr_block_refresh_commits_on_main_and_an_author_edit_does_not
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: claude::tests::a_block_only_change_leaves_the_authors_text_alone
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: "THE SYSTEM SHALL recognise a generated block by the shared marker form alone, with no list of tool names, and SHALL document in design/data-flow.md that a change wrapped in a block passes as a refresh (the person's choice, 16 Nov 2026: the rule is about the reference, not the content)"
@@ -91,7 +91,7 @@ definition:
     - name: claude::tests::a_change_confined_to_any_generated_block_is_a_block_only_change
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   approval:
     by: Claude
     at: 2026-11-16T18:33:26.973029514Z
@@ -262,4 +262,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T15:09:51.255695264Z
-updated_at: 2026-11-26T04:25:31.018300765Z
+updated_at: 2026-11-26T18:54:18.017077374Z

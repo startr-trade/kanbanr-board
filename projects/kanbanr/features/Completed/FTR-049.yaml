@@ -76,11 +76,11 @@ definition:
     - name: planning::tests::a_planning_decision_is_kept_as_a_file_and_changes_no_plan
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: planning::a_planning_decision_from_the_monitor_is_recorded_as_the_person_in_one_commit
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::check_planning_action_asks_first_and_posts_one_decision
       kind: unit
       state: green
@@ -92,11 +92,11 @@ definition:
     - name: origin::tests::a_planning_decision_is_refused_to_claude
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: planning::claude_cannot_record_a_planning_decision
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: WHILE a planning decision has no outcome, THE SYSTEM SHALL show it as pending on its target's row and on each item's row on the Plan page, list it in the Overview's Needs-you drawer without counting it in the badge, and list it in kanbanr board and kanbanr planning list, so that a new session recovers it
@@ -104,11 +104,11 @@ definition:
     - name: planning::tests::pending_lists_decisions_with_no_outcome
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::board_lists_pending_planning_decisions
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::check_plan_rows_show_pending_planning_decisions
       kind: unit
       state: green
@@ -116,7 +116,7 @@ definition:
     - name: attention::tests::pending_planning_decisions_are_listed_but_not_counted
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-4
     kind: functional
     text: WHEN kanbanr sprint plan, sprint unplan or release plan runs with --decision PD-n, THE SYSTEM SHALL make the plan change and record the decision as carried out, naming the change, in the same commit, and SHALL refuse and change nothing when the command's items or target differ from the decision's or the decision is not pending
@@ -124,15 +124,15 @@ definition:
     - name: planning::tests::carrying_out_records_the_outcome_with_the_change
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::sprint_plan_with_a_decision_carries_it_out
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::a_plan_command_that_does_not_match_its_decision_is_refused
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-5
     kind: functional
     text: WHEN Claude runs kanbanr planning decline PD-n with a reason and optionally the nearest valid move, THE SYSTEM SHALL record the decline, and the page SHALL show the reason and offer the nearest move as a new request in one press
@@ -140,7 +140,7 @@ definition:
     - name: planning::tests::a_decline_keeps_its_reason_and_nearest_move
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::check_a_declined_planning_decision_offers_the_nearest_move
       kind: unit
       state: green
@@ -152,7 +152,7 @@ definition:
     - name: planning::tests::assess_names_frozen_scope_dependencies_and_dates
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-7
     kind: functional
     text: WHEN the person drags an item onto a sprint or release row on the Plan timeline, THE SYSTEM SHALL open the same ask-first request for that item and target and SHALL move nothing by itself
@@ -168,7 +168,7 @@ definition:
     - name: skill::tests::skill_says_claude_carries_out_planning_decisions_and_never_records_one
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: "manual: planning from the pages is convincing enough to recommend kanbanr to others, and the person judges that a planning decision made on the Plan page reads as pending, then as landed once Claude carries it out, and that a declined one gives its reason"
       kind: manual
       state: planned
@@ -179,7 +179,7 @@ definition:
     - name: local_mode::the_person_may_carry_out_their_own_planning_decision
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   approval:
     by: Claude
     at: 2026-11-17T13:03:10.887650572Z
@@ -718,4 +718,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T08:08:08.488993913Z
-updated_at: 2026-11-26T04:32:45.855417935Z
+updated_at: 2026-11-26T18:54:18.078098953Z

@@ -70,7 +70,7 @@ definition:
     - name: skill::tests::skill_sends_decisions_to_the_monitor
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-2
     kind: functional
     text: IF no monitor with writes is running when a verdict is due, THEN THE SYSTEM SHALL have the skill direct Claude to offer to start one with `kanbanr review --ui` in the background, or name the command the person can run in their own terminal, and SHALL NOT have Claude record the verdict
@@ -78,7 +78,7 @@ definition:
     - name: skill::tests::skill_sends_decisions_to_the_monitor
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: WHEN `kanbanr open --check` is run, THE SYSTEM SHALL report, without opening a browser, the monitor's address, whether it is up, whether it accepts writes, and the Review and Releases page addresses for the project, as text or with --json
@@ -86,11 +86,11 @@ definition:
     - name: tests::monitor_status_reads_writes_from_meta
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::open_check_reports_a_monitor_that_is_down
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-4
     kind: functional
     text: "IF Claude runs a command that records or withdraws a verdict (`kanbanr approve`, `ratify`, `unapprove`, `signoff` given or withdrawn, `adr accept`, `adr reject`, `release promote` without --plan, `release cut`, and the confirmation of a stage after the tag) in a folder that keeps a board, THEN THE SYSTEM SHALL refuse it before it runs and name the page where the person decides, unless the project's decision mode lets Claude take it: a verdict that a granted delegation covers (delegated mode), or an item approval, ratification or sign-off whose one-time pass comes from the person's own answer to a tagged question (conversation mode)"
@@ -98,11 +98,11 @@ definition:
     - name: tests::the_guard_refuses_a_verdict_claude_would_record
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::the_git_guard_refuses_claude_recording_a_verdict
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-5
     kind: functional
     text: WHEN Claude runs a kanbanr command that is not a verdict (`kanbanr review --pending`, `release promote --plan`, `signoff --help`, `sprint close`, `release plan`), THE SYSTEM SHALL let it run
@@ -110,7 +110,7 @@ definition:
     - name: tests::the_guard_refuses_a_verdict_claude_would_record
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-6
     kind: functional
     text: WHEN Claude would enter plan mode, THE SYSTEM SHALL have the skill limit it to the setup interview and to designing or changing the process, and forbid it while a sub-agent is running
@@ -118,7 +118,7 @@ definition:
     - name: skill::tests::skill_keeps_plan_mode_for_setup_and_process
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-7
     kind: functional
     text: WHEN a background agent, build or monitor reports, THE SYSTEM SHALL have the skill direct Claude to tell the person only what changed (a task landed, a failure, a stall, a decision waiting) and to send no message for a report that repeats one already given
@@ -126,7 +126,7 @@ definition:
     - name: skill::tests::skill_reports_changes_not_events
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-8
     kind: functional
     text: WHEN rework starts on an item, THE SYSTEM SHALL have the skill direct Claude to add it to the item's todo-list before anyone works on it
@@ -134,7 +134,7 @@ definition:
     - name: skill::tests::skill_adds_rework_before_starting_it
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-9
     kind: functional
     text: IF a build scope is issued for an item with no task that is not completed, THEN THE SYSTEM SHALL refuse it, saying to add the work as tasks first
@@ -142,7 +142,7 @@ definition:
     - name: agentscope::tests::a_build_scope_needs_an_open_task
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-10
     kind: functional
     text: WHEN a guide for working with Claude explains how decisions are taken, THE SYSTEM SHALL say they are taken on the Review and Releases pages, that Claude says what is waiting there, and that Claude records one only under a delegation the person granted or from the person's own answer to one tagged question in conversation mode
@@ -268,4 +268,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-05T16:29:53.887247703Z
-updated_at: 2026-11-25T19:34:32.358140151Z
+updated_at: 2026-11-26T18:54:18.05317902Z

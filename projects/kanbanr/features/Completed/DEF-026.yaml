@@ -66,11 +66,11 @@ definition:
     - name: origin::tests::writes_on_a_reachable_bind_are_refused_with_the_reason
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: origin::writes_on_a_non_local_bind_refuse_to_start
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-2
     kind: functional
     text: WHEN the monitor is started with writes on and a non-loopback bind, and the person passed --allow-remote-writes to serve or set KANBANR_ALLOW_REMOTE_WRITES, THE SYSTEM SHALL start and print a warning that names the address and says that anyone who can reach it can take decisions
@@ -78,11 +78,11 @@ definition:
     - name: view_daemon::an_accepted_non_local_bind_starts_and_says_so
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: origin::tests::the_acceptance_is_read_from_the_flag_or_the_variable
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: WHEN the bind address is 127.0.0.0/8, ::1 or localhost, THE SYSTEM SHALL start as before without any acceptance
@@ -90,7 +90,7 @@ definition:
     - name: origin::tests::loopback_binds_are_local
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-4
     kind: functional
     text: WHEN the monitor is started without writes, THE SYSTEM SHALL start on any bind address as before
@@ -98,7 +98,7 @@ definition:
     - name: origin::a_read_only_monitor_binds_anywhere
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-5
     kind: functional
     text: WHEN kanbanr review --ui starts the monitor and KANBANR_BIND is not a loopback address, THE SYSTEM SHALL refuse in the same way
@@ -106,7 +106,7 @@ definition:
     - name: view_daemon::review_ui_on_a_non_local_bind_is_refused
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-6
     kind: functional
     text: WHEN writes are on and the bind address or KANBANR_ALLOW_REMOTE_WRITES cannot be read, THE SYSTEM SHALL refuse to start and say what was wrong
@@ -114,11 +114,11 @@ definition:
     - name: origin::tests::an_unreadable_bind_is_refused_when_writes_are_on
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: origin::tests::an_unreadable_acceptance_value_is_refused
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-7
     kind: functional
     text: WHEN a write carries the monitor's token, a Host the monitor answers for, and an Origin that the person named in KANBANR_ALLOWED_ORIGINS, THE SYSTEM SHALL accept it, whether that origin is http or https
@@ -126,11 +126,11 @@ definition:
     - name: view_daemon::a_named_https_origin_is_accepted
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: origin::tests::a_named_origin_matches_as_a_browser_writes_it
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-8
     kind: functional
     text: WHEN a write carries an Origin that is neither the monitor's own http origin nor one the person named, THE SYSTEM SHALL refuse it with 403 and change nothing, including an https origin whose host the person allowed only in KANBANR_ALLOWED_HOSTS
@@ -138,7 +138,7 @@ definition:
     - name: view_daemon::an_https_origin_that_was_not_named_is_refused
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-9
     kind: functional
     text: WHEN KANBANR_ALLOWED_ORIGINS holds an entry that is not an http or https origin (scheme, host, optional port, nothing else), THE SYSTEM SHALL refuse to start and name the entry
@@ -146,7 +146,7 @@ definition:
     - name: origin::tests::a_malformed_origin_is_refused_at_start
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-10
     kind: functional
     text: THE SYSTEM SHALL describe in SECURITY.md and the monitor docs the non-loopback refusal, the acceptance, and how to take writes through a TLS proxy with KANBANR_ALLOWED_ORIGINS
@@ -185,4 +185,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-06T03:08:49.106936118Z
-updated_at: 2026-11-25T19:34:32.33738172Z
+updated_at: 2026-11-26T18:54:18.001585643Z

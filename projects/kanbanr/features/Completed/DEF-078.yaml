@@ -67,11 +67,11 @@ definition:
     - name: releases::tests::patch_release_notes_show_parent_and_additions
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: releaseprep::tests::a_relative_link_reaches_the_parents_notes
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     violates: FEAT-184/R-2
   - id: R-2
     kind: functional
@@ -80,11 +80,11 @@ definition:
     - name: releases::tests::a_merge_into_the_release_drafts_untouched_notes_again
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: releases::tests::notes_written_by_hand_are_never_drafted_again
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: WHEN a release is prepared and its notes are an untouched draft that no longer names what would ship, THE SYSTEM SHALL draft them again instead of keeping them
@@ -92,7 +92,7 @@ definition:
     - name: releases::tests::preparing_again_replaces_a_stale_untouched_draft
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-4
     kind: functional
     text: WHILE a release's notes are an untouched draft that names other items than would ship, THE SYSTEM SHALL warn in the promotion plan, naming the items missing from the draft and those it names that would not ship
@@ -100,7 +100,7 @@ definition:
     - name: releases::tests::the_plan_warns_when_the_draft_notes_are_stale
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-5
     kind: functional
     text: "THE SYSTEM SHALL word a patch's parent line as 'Patch of <P>. Everything in [<P>](<link to P's notes>) is included; this patch adds:', and without the link where P's notes are not known (the person's choice, 16 Nov 2026: shorter, with the link on the version)"
@@ -108,7 +108,7 @@ definition:
     - name: releases::tests::patch_release_notes_show_parent_and_additions
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   approval:
     by: Claude
     at: 2026-11-16T18:33:05.355730167Z
@@ -404,4 +404,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T05:54:56.381247291Z
-updated_at: 2026-11-26T04:24:18.501256154Z
+updated_at: 2026-11-26T18:54:18.011294685Z

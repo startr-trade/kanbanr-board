@@ -46,11 +46,11 @@ definition:
     - name: git::tests::the_baseline_is_the_newest_of_commits_made_in_the_same_second
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: readiness::tests::docs_updated_gate
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL judge a doc's change the same way in DocHistory and in its single-walk reference, including for commits that share a second
@@ -58,7 +58,7 @@ definition:
     - name: git::tests::doc_history_agrees_with_the_single_walk_on_same_second_commits
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   approval:
     by: Venkatraman B
     at: 2026-11-09T13:48:15.510745163Z
@@ -88,4 +88,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-09T13:34:45.115507504Z
-updated_at: 2026-11-25T19:34:32.338950279Z
+updated_at: 2026-11-26T18:54:18.003462016Z

@@ -77,11 +77,11 @@ definition:
     - name: planview::tests::rows_fall_into_current_planned_and_past
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: view_daemon::the_plan_summary_counts_each_tab
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::check_plan_tabs_carry_counts_and_open_current_when_work_runs
       kind: unit
       state: green
@@ -93,7 +93,7 @@ definition:
     - name: planview::tests::the_current_window_centres_on_today_and_covers_the_running_sprint
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: WHEN a row is opened, THE SYSTEM SHALL read that row's items alone and draw each within its sprint's dates when it is in one, at the dates of its own moves when it is finished, at its start and estimate when it has them, and SHALL list the rest as undated rather than at a made-up date, marking the items on the dependency critical path
@@ -101,11 +101,11 @@ definition:
     - name: planview::tests::an_item_is_placed_by_its_sprint_its_moves_or_its_start_and_never_at_a_made_up_date
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: planview::tests::a_rows_items_mark_the_critical_path
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-4
     kind: functional
     text: WHEN the Planned tab is shown, THE SYSTEM SHALL draw the upcoming sprints, unshipped releases at no stage and open milestones on a quarter timeline, soonest first, a milestone placed by the latest target of the releases its items are planned into, else listed undated, and a milestone row SHALL open to its items by status as the Schedule showed them
@@ -113,7 +113,7 @@ definition:
     - name: planview::tests::planned_rows_are_soonest_first_and_milestones_carry_their_items_by_status
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-5
     kind: functional
     text: WHEN the Past tab is shown, THE SYSTEM SHALL list closed sprints and shipped releases newest first, each compact with what was planned against what was delivered and what was carried over, and where it went
@@ -121,7 +121,7 @@ definition:
     - name: planview::tests::past_rows_are_newest_first_with_planned_delivered_and_carried
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-6
     kind: functional
     text: THE SYSTEM SHALL serve the Plan page in place of the Gantt and Schedule pages, the old addresses opening the Plan page's matching tab, and SHALL keep the open tab and the opened rows in the URL
@@ -141,7 +141,7 @@ definition:
     - name: planview::tests::the_portfolio_timeline_has_one_row_per_project
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::check_portfolio_timeline_has_one_row_per_project
       kind: unit
       state: green
@@ -172,7 +172,7 @@ definition:
     - name: view_daemon::the_plan_summary_and_a_tab_slice_meet_their_budgets
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-10
     kind: nfr
     text: THE SYSTEM SHALL draw sprints on the Plan page and milestones as tall bands labelled beside them with their progress as a filled part, releases as diamonds on their own lane, and today as one solid accent line, because the person chose to read a sprint's progress without opening it and to keep releases clear of the bands (decided 16 Nov 2026)
@@ -787,4 +787,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T06:21:45.218479505Z
-updated_at: 2026-11-26T04:32:39.575401157Z
+updated_at: 2026-11-26T18:54:18.071707224Z

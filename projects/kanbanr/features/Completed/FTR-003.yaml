@@ -88,15 +88,15 @@ definition:
     - name: position::tests::text_roundtrip
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: position::tests::bad_text_is_error
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::cli_view_refuses_a_bad_at_text_with_exit_2
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL compute the dirty hash as the SHA-256 of the sorted lines of path and raw blob id, or `-` for a deleted path, for every path whose raw worktree bytes differ from HEAD and every untracked path not ignored; staging and file modes SHALL not change it, and a repository with no commit yet SHALL have commit null
@@ -104,35 +104,35 @@ definition:
     - name: position::tests::hash_matches_spec_vector
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: position::tests::edit_changes_hash
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: position::tests::staging_alone_changes_nothing
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: position::tests::untracked_counts_ignored_does_not
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: position::tests::deleted_uses_dash
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: position::tests::revert_to_head_is_clean
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: position::tests::mode_change_does_not_count
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: position::tests::unborn_head_has_no_commit
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL compute, for every case of the shared file `fixtures/contract/position-v1.json`, exactly its expected position text, and the file SHALL stay plain data identical to katalogr's copy
@@ -140,11 +140,11 @@ definition:
     - name: position::tests::shared_file_cases_match
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: position::tests::shared_file_covers_required_cases
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-4
     kind: functional
     text: WHEN an answer is exact, THE SYSTEM SHALL carry a view ID in chain decision CD-3's format whose facts part is the SHA-256 of the board's HEAD commit and the project's facts revision, so that the same question at the same position with the same board commit repeats its ID, a different position, question, board commit or facts record gives another, and the binary's version takes no part
@@ -152,15 +152,15 @@ definition:
     - name: position::tests::view_id_matches_the_shared_vector
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: views::tests::id_changes_with_position_question_and_facts
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: views::tests::facts_cover_board_commit_and_facts_record_not_the_binary
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-5
     kind: functional
     text: "THE SYSTEM SHALL make a view a function of its position, the board and the project's facts alone: two exact answers to one question at one position with one board commit SHALL be byte-identical, and the body SHALL hold no clock, host name, watermark or absolute path"
@@ -168,11 +168,11 @@ definition:
     - name: views::tests::docs_view_repeats_byte_for_byte
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: views::tests::docs_view_body_holds_no_clock_host_or_absolute_path
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-6
     kind: functional
     text: WHEN a read names a position with `--at` (or `at=`), THE SYSTEM SHALL answer a clean position from the commit's objects with nothing checked out, and a dirty position only while the checkout is at it; IF neither holds, THEN THE SYSTEM SHALL answer nothing, exit 6 (HTTP 409), and name the position it does hold
@@ -180,19 +180,19 @@ definition:
     - name: views::tests::at_a_clean_commit_answers_from_objects
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: views::tests::at_the_live_dirty_position_answers
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: views::tests::at_an_unavailable_position_lists_the_live_one
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::cli_view_at_an_unknown_position_exits_6
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-7
     kind: functional
     text: THE SYSTEM SHALL say on every view answer which position it reflects and whether it is exact; IF an uncommitted file changes while a view is read, THEN THE SYSTEM SHALL read the position again once and, failing that, answer not exact with no view ID and a warning
@@ -200,11 +200,11 @@ definition:
     - name: views::tests::a_file_changed_during_the_read_gives_no_id
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: views::tests::id_only_when_exact
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-8
     kind: functional
     text: THE SYSTEM SHALL offer `kanbanr position [--json]`, printing the checkout's live position with no board needed, and `kanbanr view docs [--root R] [--max-nodes N] [--at P] [--json]`, and SHALL serve both through the daemon at GET /projects/{p}/position and GET /projects/{p}/views/docs, reading the repository the daemon was started in
@@ -212,19 +212,19 @@ definition:
     - name: local_mode::cli_position_prints_the_checkout_position_without_a_board
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::cli_view_docs_prints_mermaid_and_the_id
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: view_daemon::the_daemon_serves_the_position_and_the_docs_view
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::cli_position_and_view_docs_repeat_at_main_a_branch_and_uncommitted
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-9
     kind: functional
     text: THE SYSTEM SHALL carry warnings with a view answer and show them wherever the answer is shown (one `warning:` line each on stderr, the `warnings` field in JSON), including, for a view answered for a repository with no checkout on this machine, the warning that its position is an imported snapshot's commit and uncommitted changes there cannot be seen
@@ -232,11 +232,11 @@ definition:
     - name: views::tests::warnings_travel_with_the_answer
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::cli_view_prints_warnings_on_stderr_and_in_json
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-10
     kind: nfr
     text: WHERE a checkout holds 10,000 tracked files, THE SYSTEM SHALL read its position within the budget SPK-001's result sets (proposed 200 ms, warm, idle machine), and SHALL compute a view ID within 100 µs
@@ -251,11 +251,11 @@ definition:
     - name: position::tests::read_position_10k_files_within_budget
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: position::tests::view_id_under_100_microseconds
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-11
     kind: nfr
     text: THE SYSTEM SHALL add the position and view routes additively under the published read API, regenerate the OpenAPI document, keep every board file and schema unchanged, and add no C build dependency
@@ -695,4 +695,4 @@ history:
   from: Completed
   to: Completed
 created_at: 2026-11-03T14:27:48.243275136Z
-updated_at: 2026-11-25T19:34:32.355363398Z
+updated_at: 2026-11-26T18:54:18.036274541Z

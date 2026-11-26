@@ -66,15 +66,15 @@ definition:
     - name: skill::tests::the_first_release_proposes_release_prepare_and_the_pipeline
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: releases::tests::the_first_release_names_the_release_files_and_the_pipeline_claude_prepares
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::release_add_says_what_the_first_release_still_needs
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-2
     kind: functional
     text: WHEN Claude is about to override a gate THE SYSTEM SHALL have it run kanbanr check again first
@@ -82,11 +82,11 @@ definition:
     - name: skill::tests::an_override_follows_a_fresh_check
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: tests::an_override_the_gate_did_not_need_is_not_recorded
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: WHEN Claude files a chore itself, THE SYSTEM SHALL have it ask the once-only questions (a statement, a goal and an EARS requirement) as for a chore the person asks for
@@ -94,7 +94,7 @@ definition:
     - name: skill::tests::a_chore_claude_files_asks_the_once_only_questions
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   approval:
     by: Venkatraman B
     at: 2026-11-15T06:50:15.196534639Z
@@ -345,4 +345,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-14T06:57:45.630341299Z
-updated_at: 2026-11-25T19:34:32.341194655Z
+updated_at: 2026-11-26T18:54:18.005950025Z

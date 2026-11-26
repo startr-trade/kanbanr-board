@@ -79,11 +79,11 @@ definition:
     - name: evidence::tests::nextest_output_is_read_as_the_boards_test_names
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: evidence::tests::nextest_lines_keep_their_durations
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-2
     kind: functional
     text: WHEN a run's output holds Vitest 5 verbose lines or Playwright list-reporter lines that end in a duration, THE SYSTEM SHALL keep that duration in milliseconds with the result it already reads
@@ -91,7 +91,7 @@ definition:
     - name: evidence::tests::vitest_and_playwright_lines_keep_their_durations
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: WHEN cargo test prints a Running tests/<file>.rs header, THE SYSTEM SHALL read the bare test names that follow as <file>::name until the next Running header, so an integration test has one board name under either runner
@@ -99,7 +99,7 @@ definition:
     - name: evidence::tests::cargo_test_integration_output_is_read_as_the_boards_test_names
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-4
     kind: functional
     text: "WHEN a captured run gives a tracked test a duration, THE SYSTEM SHALL keep it, with the test's item, requirement, result, the run's time and revision, in one file per run under the project's timings folder, written once in the same commit as the results, and SHALL leave the item's file untouched for a test whose state and revision did not change; the file keeps tracked tests only (the person's choice, 16 Nov 2026: untracked tests' times stay in the JUnit report make ci keeps)"
@@ -107,15 +107,15 @@ definition:
     - name: timings::tests::a_run_file_is_written_once_and_read_back
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: store::tests::a_timed_result_is_kept_in_a_run_file_and_an_unchanged_state_leaves_the_item_alone
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::capture_records_results_from_a_nextest_run
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-5
     kind: functional
     text: IF a run's runner prints no duration, THEN THE SYSTEM SHALL record its results as before and write no timings file
@@ -123,11 +123,11 @@ definition:
     - name: evidence::tests::a_run_without_durations_records_results_and_no_timing
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::a_cargo_test_run_records_results_and_keeps_no_timing
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-6
     kind: functional
     text: WHILE a capture runs as a build agent, THE SYSTEM SHALL keep durations only for the tests of the agent's own item, as it records only their results
@@ -135,7 +135,7 @@ definition:
     - name: tests::an_agents_capture_keeps_only_its_own_items_durations
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-7
     kind: functional
     text: WHEN kanbanr capture --junit <report> is run, THE SYSTEM SHALL read the cargo-nextest JUnit report's testcases as the board's test names with their results and durations, at the revision --rev names or else the folder's, and record them as a hook capture records them
@@ -143,11 +143,11 @@ definition:
     - name: evidence::tests::a_nextest_junit_report_is_read_with_names_results_and_durations
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::capture_reads_a_junit_report_into_results_and_durations
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-8
     kind: functional
     text: THE SYSTEM SHALL show each tracked test's last kept duration in kanbanr feature show, the slowest of an item's timed tests in kanbanr check, and each test's last duration on the monitor's item page as muted text after the test name in the form '· 4 ms' (the person's choice, 16 Nov 2026), derived from the timings files alone
@@ -155,11 +155,11 @@ definition:
     - name: timings::tests::the_last_duration_is_the_newest_kept_one
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::feature_show_and_check_name_the_last_durations
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::check_item_page_shows_a_tests_last_duration
       kind: unit
       state: green
@@ -171,15 +171,15 @@ definition:
     - name: timings::tests::the_report_ranks_slowest_and_slowing_from_kept_runs_only
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: timings::tests::with_no_shipped_release_the_report_says_there_is_no_baseline
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: view_daemon::the_timings_routes_answer_last_durations_and_the_report
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-10
     kind: functional
     text: "WHEN make ci has kept a run's JUnit report and the working tree is clean, THE SYSTEM SHALL capture that report onto the board at HEAD, as one board commit recording the run's results and durations (the person's choice, 16 Nov 2026: the release gate's results reach the board), and SHALL treat a build agent's capture commit that adds a timings file as its own scoped write"
@@ -206,7 +206,7 @@ definition:
     - name: timings::tests::reads_stay_within_budget_on_500_runs
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-12
     kind: nfr
     text: "WHERE kanbanr capture --junit reads a report, THE SYSTEM SHALL read it with a bounded reader of nextest's form and no new dependency, and SHALL refuse a report holding a DOCTYPE or entity declaration (the person's choice, 16 Nov 2026: no XML crate for one machine-written format)"
@@ -221,7 +221,7 @@ definition:
     - name: evidence::tests::a_junit_report_with_a_doctype_or_entity_is_refused
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   approval:
     by: Claude
     at: 2026-11-16T18:34:25.480841207Z
@@ -612,4 +612,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T15:15:32.527469757Z
-updated_at: 2026-11-26T04:29:05.525236717Z
+updated_at: 2026-11-26T18:54:18.088248119Z

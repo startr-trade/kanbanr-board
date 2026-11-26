@@ -46,7 +46,7 @@ definition:
     - name: doctor::tests::a_path_that_leaves_docs_out_gets_no_docs_warning
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     violates: FTR-019/R-4
   - id: R-2
     kind: functional
@@ -55,11 +55,11 @@ definition:
     - name: doctor::tests::affects_docs_unknown_and_undeclared_reported
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: doctor::tests::an_item_that_links_docs_is_not_told_it_names_none
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   approval:
     by: Claude
     at: 2026-11-16T18:32:53.945896663Z
@@ -219,4 +219,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-15T18:28:20.512912114Z
-updated_at: 2026-11-26T04:23:43.885239639Z
+updated_at: 2026-11-26T18:54:18.008742079Z

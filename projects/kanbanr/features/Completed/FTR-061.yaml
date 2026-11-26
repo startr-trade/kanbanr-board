@@ -81,11 +81,11 @@ definition:
     - name: forecast::tests::the_critical_path_and_widest_parallelism_of_a_fixture_graph
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: forecast::tests::unestimated_tasks_and_untasked_items_are_named_not_invented
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-2
     kind: functional
     text: WHEN a forecast is asked for a number of lanes and build slots, THE SYSTEM SHALL give the hours from now until the last task finishes under a deterministic schedule that starts critical-path tasks first, never starts two tasks with overlapping written files together, and runs no more tasks at once than the build slots can serve
@@ -93,11 +93,11 @@ definition:
     - name: forecast::tests::the_forecast_for_one_four_and_eight_lanes
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: forecast::tests::build_slots_bound_the_lanes_that_help
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: WHEN a task changes state, THE SYSTEM SHALL keep the change with its time, and with the tokens, cost, model and build time the agent reports when it completes the task, in the project's task log, never trimmed
@@ -105,11 +105,11 @@ definition:
     - name: store::tests::a_task_state_change_is_logged_with_its_reported_cost
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::task_state_records_tokens_and_build_time_on_completion
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-4
     kind: functional
     text: WHEN actuals are read, THE SYSTEM SHALL derive each task's agent time, build time, time waiting for a build slot, rework count and reported cost from the task log alone, and SHALL compare estimates with actuals per kind of task
@@ -117,15 +117,15 @@ definition:
     - name: tasklog::tests::actuals_are_derived_from_recorded_task_events
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: tasklog::tests::estimates_are_compared_with_actuals_per_kind_of_task
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: tasklog::tests::a_task_of_another_project_with_the_same_local_id_is_never_paired
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-5
     kind: functional
     text: WHEN `kanbanr plan` runs, THE SYSTEM SHALL print the running, ready and blocked tasks with what each blocked task waits on, the critical path, the forecast for 1, 4 and 8 lanes and for the sprint's own lanes, and the estimate-to-actual ratios, and SHALL print the same as JSON with `--json`
@@ -133,7 +133,7 @@ definition:
     - name: local_mode::plan_shows_running_ready_blocked_the_critical_path_and_the_forecast
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-6
     kind: functional
     text: WHEN the Plan page's Current tab is shown, THE SYSTEM SHALL show a Flow panel with the running, ready and blocked tasks, the critical path, the widest parallelism and the forecast table, read through one route
@@ -141,7 +141,7 @@ definition:
     - name: view_daemon::the_plan_flow_route_answers_the_forecast
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::check_plan_flow_shows_running_ready_blocked_and_the_forecast
       kind: unit
       state: green
@@ -163,7 +163,7 @@ definition:
     - name: forecast::tests::a_forecast_is_in_hours_and_names_only_dates_a_person_set
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::check_plan_flow_quotes_no_calendar_days
       kind: unit
       state: green
@@ -175,7 +175,7 @@ definition:
     - name: sprints::tests::a_sprint_can_state_lanes_and_build_slots_and_day_capacity_still_works
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-9
     kind: nfr
     text: WHERE a plan covers 3,000 tasks, THE SYSTEM SHALL compute it with forecasts for four lane counts within 300 ms in a release build and within 900 ms in a debug build
@@ -190,7 +190,7 @@ definition:
     - name: forecast::tests::the_plan_stays_within_budget_on_3000_tasks
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   approval:
     by: Claude
     at: 2026-11-17T13:04:19.5892367Z
@@ -559,4 +559,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T18:15:22.298515794Z
-updated_at: 2026-11-26T04:32:58.785834353Z
+updated_at: 2026-11-26T18:54:18.092524896Z

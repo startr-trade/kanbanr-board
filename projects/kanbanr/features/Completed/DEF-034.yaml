@@ -70,11 +70,11 @@ definition:
     - name: releases::tests::releases_are_listed_newest_first_by_version
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::release_list_prints_newest_first
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-2
     kind: functional
     text: "THE SYSTEM SHALL name the release and the stage in a promotion plan's `button` and so on every release button and in the sent-back steps: `Promote v0.6.0 to candidate`, `Cut v0.6.0`, `Confirm production: ship v0.6.0`, `Promote v0.6.0 to main again`, `Move v0.6.0 back to candidate`"
@@ -82,7 +82,7 @@ definition:
     - name: releases::tests::the_plan_button_names_the_release_and_the_stage
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     violates: FEAT-212/R-12
   - id: R-3
     kind: functional
@@ -99,15 +99,15 @@ definition:
     - name: releases::tests::undo_steps_the_newest_stage_back_and_deletes_a_branch_only_kanbanr_wrote
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: releases::tests::undo_refuses_a_tagged_pushed_or_main_moving_stage_and_a_foreign_commit
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::release_undo_steps_a_mistaken_candidate_back_from_the_cli
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-5
     kind: functional
     text: IF Claude runs `kanbanr release undo` or posts POST /projects/{p}/releases/{v}/undo, THEN THE SYSTEM SHALL refuse it as it refuses `release promote`, and the stage change an undo records SHALL carry its origin
@@ -115,7 +115,7 @@ definition:
     - name: origin::tests::release_undo_is_a_verdict_refused_to_claude
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   approval:
     by: Claude
     at: 2026-11-17T12:55:52.791773645Z
@@ -586,4 +586,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-08T14:48:59.876747942Z
-updated_at: 2026-11-26T04:23:29.812249329Z
+updated_at: 2026-11-26T18:54:18.003342692Z

@@ -82,11 +82,11 @@ definition:
     - name: hookhealth::tests::a_replaced_missing_or_redirected_git_hook_is_named_with_its_fix
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::doctor_git_status_and_recover_name_a_hook_another_tool_replaced
       kind: integration
-      state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      state: red
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-2
     kind: functional
     text: WHEN kanbanr's git hook has chained an existing hook (`<name>.pre-kanbanr`), THE SYSTEM SHALL run the chained hook first with the same arguments, and its failure SHALL fail the commit
@@ -94,7 +94,7 @@ definition:
     - name: scm::tests::a_chained_hook_runs_first_and_its_failure_fails_the_commit
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: WHEN a guarded or captured command is run through a known wrapper (`rtk`, `rtk proxy`, `sudo`, `env`, `command`, `exec`, `nohup`, `time`, `nice`, or leading `NAME=value` assignments), THE SYSTEM SHALL judge it exactly as the command without the wrapper, recognising each wrapper as a whole word only
@@ -102,15 +102,15 @@ definition:
     - name: shellwrap::tests::known_wrappers_are_set_aside_by_whole_word
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: tests::the_guard_judges_a_wrapped_command_as_the_bare_one
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::a_wrapped_commit_is_judged_by_the_guard_like_a_bare_one
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-4
     kind: functional
     text: THE SYSTEM SHALL answer a Claude Code PreToolUse hook only by denying or by printing nothing (outside a walkthrough run's own answer hook), and SHALL never allow a call or rewrite its input, so that its verdict holds whatever other hooks on the same event run before, after or beside it
@@ -118,7 +118,7 @@ definition:
     - name: tests::kanbanr_guards_only_ever_deny_or_stay_silent
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-5
     kind: functional
     text: THE SYSTEM SHALL apply every commit rule the Claude Code guard applies in the git hooks too, so that a rule never depends on the guard seeing the command; the one rule only the guard can apply, refusing `--no-verify`, SHALL be named as such in the component docs
@@ -126,7 +126,7 @@ definition:
     - name: scm::tests::every_commit_rule_the_guard_applies_a_git_hook_applies_too
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-6
     kind: functional
     text: WHEN Claude Code reports that a stop is already continuing because of a Stop hook (`stop_hook_active`), whichever tool's hook blocked, THE SYSTEM SHALL not block that stop, and SHALL block a session's stops at most once per window for the same reason
@@ -134,7 +134,7 @@ definition:
     - name: hooks::tests::the_stop_check_blocks_once_and_never_after_another_hooks_block
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-7
     kind: functional
     text: WHEN kanbanr's Claude Code hooks are installed or removed, THE SYSTEM SHALL add or remove only entries whose command is a kanbanr CLI hook or runs a script in kanbanr's skill hooks folder, and SHALL leave every other entry on the same events and matchers, and their order, as they were
@@ -142,7 +142,7 @@ definition:
     - name: hooks::tests::install_and_uninstall_leave_other_tools_entries_in_place
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-8
     kind: functional
     text: IF kanbanr's Claude Code hook registrations are missing from every settings file that applies (the project's settings.json and settings.local.json, the user's settings.json) and the kanbanr plugin is not enabled, THEN THE SYSTEM SHALL name the missing events and `kanbanr hooks install` in `kanbanr doctor` and the session start
@@ -150,11 +150,11 @@ definition:
     - name: hookhealth::tests::kanbanr_claude_hooks_dropped_from_settings_are_named
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::doctor_git_status_and_recover_name_a_hook_another_tool_replaced
       kind: integration
-      state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      state: red
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-9
     kind: functional
     text: WHEN kanbanr adds its lines to a `.gitignore`, THE SYSTEM SHALL append only the lines missing and SHALL never remove, rewrite or reorder another line
@@ -162,7 +162,7 @@ definition:
     - name: git::tests::the_board_gitignore_gains_lines_and_never_loses_or_reorders_one
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-10
     kind: functional
     text: WHEN the capture hook reads a test run that went through a wrapper known to condense output (`rtk` without `proxy`), THE SYSTEM SHALL record whatever results it read, tell Claude how many it read (none included), name the wrapper, and say to run the tests bare or as `rtk proxy <command>`; and WHEN the wrapper passes output through, THE SYSTEM SHALL record the run as if it were bare
@@ -170,15 +170,15 @@ definition:
     - name: evidence::tests::test_runner_sees_through_known_wrappers
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: evidence::tests::a_condensed_test_run_names_the_wrapper_that_condensed_it
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::capture_says_when_a_wrapper_condensed_a_test_run
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-11
     kind: functional
     text: "THE SYSTEM SHALL recognise command wrappers from the fixed list named in R-3 only, compared as whole words, and SHALL treat any other leading word as the command itself, so that an unknown wrapper costs the guard's early feedback but never a rule the git hooks enforce (the person's choice, 16 Nov 2026: reading any word ending in `git` as the command would misread `echo git commit`)"
@@ -186,7 +186,7 @@ definition:
     - name: shellwrap::tests::known_wrappers_are_set_aside_by_whole_word
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   approval:
     by: Claude
     at: 2026-11-16T18:34:27.74786468Z
@@ -509,4 +509,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T15:27:47.964505745Z
-updated_at: 2026-11-26T04:32:52.295501988Z
+updated_at: 2026-11-26T18:54:18.089551052Z

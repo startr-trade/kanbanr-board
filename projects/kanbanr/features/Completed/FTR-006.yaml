@@ -72,11 +72,11 @@ definition:
     - name: systembaseline::tests::init_lists_the_applying_system_rows_and_needs_a_catalog
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::baseline_init_turns_the_build_gate_on
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-2
     kind: functional
     text: WHEN the person accepts the system baseline, THE SYSTEM SHALL append who, when, from where, a note and the content revision of every applying system row's source at that moment, and SHALL refuse the acceptance while an applying system row with a written source has none, naming the rows
@@ -84,11 +84,11 @@ definition:
     - name: systembaseline::tests::acceptance_pins_each_source_and_is_refused_while_a_row_has_none
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: system_baseline::accepting_the_system_baseline_on_the_monitor_records_the_person_and_the_pins
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: IF Claude tries to accept the system baseline, from the conversation or under any delegation, THEN THE SYSTEM SHALL refuse it and name kanbanr prepare system-baseline as the way
@@ -96,11 +96,11 @@ definition:
     - name: origin::tests::claude_is_refused_every_verdict_and_a_person_none
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: prepared::tests::a_prepared_system_baseline_confirms_into_the_acceptance_route_and_goes_stale_when_a_source_changes
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-4
     kind: functional
     text: WHERE a stage's gate requires system_baseline_accepted, THE SYSTEM SHALL refuse entry until the project's system baseline has been accepted at least once, SHALL name kanbanr catalog baseline init when the project has none, and SHALL warn, not refuse, when a pinned source changed since the acceptance
@@ -108,11 +108,11 @@ definition:
     - name: readiness::tests::system_system_baseline_accepted_gate
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: tests::the_first_build_waits_for_the_system_baseline
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-5
     kind: functional
     text: THE SYSTEM SHALL add system_baseline_accepted to the build role's gate of every built-in process through the method's system-baseline part, so a new project carries it, and SHALL leave an existing project's gates unchanged until kanbanr catalog baseline init or kanbanr config method --on system-baseline
@@ -120,11 +120,11 @@ definition:
     - name: method::tests::the_system_baseline_part_lands_on_the_build_role_and_leaves_an_existing_config_alone
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: method::tests::remove_all_restores_the_bare_preset
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-6
     kind: functional
     text: WHEN the system baseline is read, THE SYSTEM SHALL derive its state (not initialised, awaiting acceptance, accepted, or changed since) and, when changed, name each row whose source differs from its pinned revision, storing nothing
@@ -132,11 +132,11 @@ definition:
     - name: systembaseline::tests::state_is_derived_and_names_the_changed_rows
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: tests::the_system_baseline_route_answers_with_the_same_state_as_the_command
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-7
     kind: functional
     text: THE SYSTEM SHALL carry a Design skeleton per item kind, printed by kanbanr feature design --template --kind <kind>, and a check design_sections that passes when the spec's Design holds the subsections that kind asks for, listed in the check vocabulary and the guide's table
@@ -144,15 +144,15 @@ definition:
     - name: design::tests::every_kind_has_a_skeleton_whose_headings_are_its_required_sections
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: readiness::tests::design_sections_gate_scales_by_kind
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: readiness::tests::the_guides_check_table_matches_process_checks
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-8
     kind: functional
     text: WHEN an item's definition names catalog rows in affects_views or its design names docs in affects_docs or under Affects docs, THE SYSTEM SHALL derive the catalog views the item changes and show them on feature show, the item page and the Review page, and SHALL report in doctor a row id the catalog does not have
@@ -160,15 +160,15 @@ definition:
     - name: catalog::tests::views_changed_are_derived_from_docs_and_named_rows
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: doctor::tests::unknown_affects_views_reported
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: models::tests::affects_views_round_trips_and_does_not_lapse_approval
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-9
     kind: functional
     text: WHEN a design-review sign-off is offered for an item, THE SYSTEM SHALL list on its Review entry the system baseline rows the item changes, each with the revision the baseline pins and the source's revision now
@@ -176,7 +176,7 @@ definition:
     - name: review::tests::the_design_review_entry_names_the_system_baseline_rows_the_item_changes
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-10
     kind: functional
     text: WHEN the monitor shows a project with a system baseline, THE SYSTEM SHALL show its state on the Catalog page's system rows, an acceptance card on the Review page while it awaits acceptance or a prepared acceptance is open, and the views an item changes on its page
@@ -192,7 +192,7 @@ definition:
     - name: walkthrough::person::tests::every_monitor_write_path_has_a_row
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-11
     kind: functional
     text: THE SYSTEM SHALL state in the skill the setup order (facts, engineering baseline, catalog, draft the system docs, catalog baseline init, acceptance on the monitor), that a design uses its kind's skeleton and names the views it changes, and that Claude prepares the acceptance and never records it
@@ -200,7 +200,7 @@ definition:
     - name: design::tests::the_skill_names_the_setup_order_and_each_kinds_skeleton
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-12
     kind: functional
     text: "THE SYSTEM SHALL show the system baseline's acceptance on the Review page as its own group, keyed system-baseline, among the Review page's decision groups and never as a page-level panel (the person's choice, 16 Nov 2026: a project-level decision that holds every first build is not an item's, so it reads apart from the item groups and can be linked by its key)"
@@ -208,7 +208,7 @@ definition:
     - name: reviewgroups::tests::the_system_baseline_acceptance_is_its_own_group
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::system_baseline
       kind: unit
       state: green
@@ -1039,4 +1039,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T14:27:48.243367992Z
-updated_at: 2026-11-26T04:27:42.407726923Z
+updated_at: 2026-11-26T18:54:18.046646939Z

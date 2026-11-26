@@ -94,11 +94,11 @@ definition:
     - name: decisions::tests::a_decision_outside_the_projects_mode_is_refused
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::a_verdict_from_a_claude_session_is_refused_by_core
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-2
     kind: functional
     text: WHEN the person records a delegation naming verdicts, process steps, items or a milestone, and an end date, THE SYSTEM SHALL let Claude take those verdicts within it, and SHALL refuse Claude the same verdict outside it or after it ends
@@ -106,19 +106,19 @@ definition:
     - name: decisions::tests::a_delegated_verdict_is_accepted_within_the_delegation_and_refused_outside_it
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: decisions::tests::claude_cannot_record_or_widen_a_delegation
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: decisions::tests::under_from_a_terminal_is_refused
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: tests::the_guard_refuses_claude_managing_decisions
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: WHEN Claude takes a verdict under a delegation, THE SYSTEM SHALL record which delegation it used and SHALL list the decision for the person to keep or undo
@@ -126,7 +126,7 @@ definition:
     - name: decisions::tests::a_delegated_verdict_records_its_delegation
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: decisions_routes::delegated_decisions_are_listed_on_the_review_page_to_keep_or_undo
       kind: integration
       state: green
@@ -138,7 +138,7 @@ definition:
     - name: decisions::tests::switching_mode_lists_the_waiting_decisions_in_the_new_place
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-5
     kind: functional
     text: WHEN a project is set up, THE SYSTEM SHALL propose a decision mode and default delegations for its process, and the setup plan SHALL show them for the person to accept
@@ -150,11 +150,11 @@ definition:
     - name: decisions::tests::setup_proposes_defaults_for_each_process
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: skill::tests::skill_proposes_delegations_at_setup
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   approval:
     by: Venkatraman B
     at: 2026-11-13T04:40:32.703080256Z
@@ -230,4 +230,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-07T12:52:59.05620061Z
-updated_at: 2026-11-25T19:34:32.359130271Z
+updated_at: 2026-11-26T18:54:18.054444323Z

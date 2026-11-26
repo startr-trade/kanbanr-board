@@ -49,7 +49,7 @@ definition:
     - name: local_mode::why_names_the_branch_item_for_an_uncommitted_line
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-2
     kind: functional
     text: WHEN the line is uncommitted and the checkout is not on an item's branch, THE SYSTEM SHALL say the line is not yet committed and that no item is named, and SHALL NOT claim nothing explains it
@@ -57,7 +57,7 @@ definition:
     - name: local_mode::why_says_uncommitted_when_no_branch_names_an_item
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: WHEN a line is uncommitted but carries an annotation, THE SYSTEM SHALL answer from the annotation as before
@@ -73,7 +73,7 @@ definition:
     - name: local_mode::why_still_reports_a_committed_orphan_line
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   approval:
     by: Venkatraman B
     at: 2026-11-25T14:29:50.960605417Z
@@ -127,4 +127,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T14:27:48.243111396Z
-updated_at: 2026-11-25T19:34:32.335920925Z
+updated_at: 2026-11-26T18:54:18.000310131Z

@@ -63,7 +63,7 @@ definition:
     - name: releases::tests::patch_release_notes_show_parent_and_additions
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: WHEN a patch release is cut, THE SYSTEM SHALL list the commits that are not yet in the integration branch, so they can be merged forward.
@@ -71,7 +71,7 @@ definition:
     - name: local_mode::patch_release_reports_forward_merge
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-4
     kind: functional
     text: WHEN a release is promoted to any stage and has no release branch, THE SYSTEM SHALL first create `release/<VERSION>` from the release's base, so a single-stage process and a skipped first stage both work.
@@ -79,7 +79,7 @@ definition:
     - name: local_mode::promote_without_branch_makes_it_first
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-5
     kind: functional
     text: WHEN a patch of an older release reaches production and main has commits the patch lacks, THE SYSTEM SHALL tag the patch without moving main.
@@ -149,4 +149,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-17T08:15:34.298340055Z
-updated_at: 2026-11-25T19:34:32.347897461Z
+updated_at: 2026-11-26T18:54:18.028616108Z

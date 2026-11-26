@@ -82,15 +82,15 @@ definition:
     - name: config::tests::a_chore_path_skips_stages
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: config::tests::a_chore_cannot_enter_a_stage_off_its_path
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::a_chore_moves_straight_from_vision_to_implementation
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-2
     kind: functional
     text: WHEN an item on a path makes its first move off the starting stage, THE SYSTEM SHALL ask the path's own conditions (a statement, goals, requirements in EARS form) as well as the entered stage's gate, so that it records why it exists and how it is verified
@@ -98,11 +98,11 @@ definition:
     - name: tests::a_chore_without_a_statement_or_requirement_is_refused_its_first_move
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: tests::a_chore_with_a_statement_goals_and_requirements_moves_on
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: WHEN an item has a kind with no path, THE SYSTEM SHALL let it walk every stage with every gate exactly as before
@@ -110,7 +110,7 @@ definition:
     - name: tests::a_feature_still_walks_every_togaf_stage
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-4
     kind: functional
     text: WHEN a path names method parts as off, THE SYSTEM SHALL not ask an item of that kind for those parts, and SHALL still ask every other part and every approval and sign-off the entered stage requires
@@ -118,7 +118,7 @@ definition:
     - name: tests::a_chore_path_drops_design_review_and_keeps_approval_and_docs
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-5
     kind: functional
     text: WHEN the next stage is listed for an item on a path, THE SYSTEM SHALL list the next stage on its path and the conditions it adds, not the stages the path skips
@@ -126,7 +126,7 @@ definition:
     - name: readiness::tests::next_gates_for_a_chore_follow_its_path
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-6
     kind: functional
     text: WHEN a workflow whose path names an unknown stage, a no-op stage, a stage twice, stages out of workflow order, or a first stage other than the default state is saved or checked, THE SYSTEM SHALL refuse it and name the problem
@@ -134,7 +134,7 @@ definition:
     - name: config::tests::a_bad_path_is_refused_when_the_workflow_is_saved
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-7
     kind: functional
     text: WHEN the togaf, scrum, agile and design-control processes are used, THE SYSTEM SHALL give chores a lighter path, and every built-in process SHALL still check clean
@@ -142,7 +142,7 @@ definition:
     - name: config::tests::built_in_processes_give_chores_a_lighter_path
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-8
     kind: functional
     text: WHEN a board without paths is read, THE SYSTEM SHALL load it unchanged and write no `paths` key, and WHEN processes with and without paths are compared, THE SYSTEM SHALL name a path that differs
@@ -150,11 +150,11 @@ definition:
     - name: config::tests::a_board_without_paths_loads_and_saves_unchanged
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: library::tests::diff_names_a_changed_path
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-9
     kind: functional
     text: WHEN a chore reaches the stage that asks for a release sign-off or an approval, THE SYSTEM SHALL still require that sign-off or approval from the user and SHALL NOT let Claude record it
@@ -162,7 +162,7 @@ definition:
     - name: tests::a_chore_still_needs_the_users_approval_to_start_building
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-10
     kind: functional
     text: WHEN the Workflow page or `process show` describes a process with paths, THE SYSTEM SHALL show each kind's stages, the conditions it adds and the method parts it leaves out
@@ -170,7 +170,7 @@ definition:
     - name: config::tests::the_working_agreement_names_each_kinds_path
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: workflow_page_shows_the_chore_path
       kind: manual
       state: planned
@@ -207,4 +207,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-05T16:29:53.887114791Z
-updated_at: 2026-11-25T19:34:32.356504341Z
+updated_at: 2026-11-26T18:54:18.051572593Z

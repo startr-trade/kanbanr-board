@@ -82,11 +82,11 @@ definition:
     - name: releases::tests::releases_fall_into_current_planned_and_past
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: view_daemon::the_releases_summary_counts_each_tab
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::check_releases_tabs_carry_counts_and_open_current_first
       kind: unit
       state: green
@@ -98,7 +98,7 @@ definition:
     - name: view_daemon::a_releases_tab_lists_only_its_releases_newest_first
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::check_releases_first_release_is_open_unless_the_url_names_others
       kind: unit
       state: green
@@ -122,11 +122,11 @@ definition:
     - name: releases::tests::a_release_item_table_lists_its_items_with_tests_and_signoffs
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: view_daemon::a_release_items_route_returns_only_that_release
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::check_release_item_table_sorts_filters_and_narrows
       kind: unit
       state: green
@@ -165,7 +165,7 @@ definition:
     - name: view_daemon::the_releases_summary_and_a_tab_slice_meet_their_budgets
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-8
     kind: nfr
     text: THE SYSTEM SHALL draw the Releases page's release header on two lines, its chips and a stage stepper of dots joined by a line with the date and person under each stage reached on the first, and its next-step button with its one-line effect on the second, because the person chose to keep the button and its line, which are read first, from being squeezed (decided 16 Nov 2026)
@@ -1138,4 +1138,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T06:07:38.862067635Z
-updated_at: 2026-11-26T04:32:32.866275545Z
+updated_at: 2026-11-26T18:54:18.070168601Z

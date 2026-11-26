@@ -62,11 +62,11 @@ definition:
     - name: releases::tests::notes_are_read_at_the_path_they_were_written_to_after_the_path_changes
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::release_notes_survive_a_notes_path_change
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     violates: FEAT-216/R-1
   - id: R-2
     kind: functional
@@ -75,7 +75,7 @@ definition:
     - name: releases::tests::a_shipped_release_is_read_at_its_tag_then_main
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: WHEN a release recorded before notes paths were recorded is read, THE SYSTEM SHALL find its notes at any path the notes setting has named in the board's history
@@ -83,7 +83,7 @@ definition:
     - name: releases::tests::a_release_with_no_recorded_path_is_found_at_an_earlier_configured_path
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-4
     kind: functional
     text: WHEN no notes are found for a release, THE SYSTEM SHALL name every path and ref it looked at, and SHALL NOT say nothing has written them while a notes file for that version exists at one of them
@@ -91,7 +91,7 @@ definition:
     - name: releases::tests::missing_notes_name_every_path_tried
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   approval:
     by: Venkatraman B
     at: 2026-11-25T14:29:52.620058631Z
@@ -147,4 +147,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-09T13:44:53.447586267Z
-updated_at: 2026-11-25T19:34:32.339068506Z
+updated_at: 2026-11-26T18:54:18.003601226Z

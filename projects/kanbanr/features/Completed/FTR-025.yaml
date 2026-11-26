@@ -63,11 +63,11 @@ definition:
     - name: config::tests::togaf_counts_migration_as_done
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: sprints::tests::a_togaf_item_at_migration_is_not_carried_over
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-2
     kind: functional
     text: WHEN a project applied from a process that declares no sprints or releases switches them on, or names release stages, branches, gates or prepare steps, THE SYSTEM SHALL NOT report its workflow as edited
@@ -75,7 +75,7 @@ definition:
     - name: library::tests::drift_ignores_a_cadence_the_process_leaves_to_the_project
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: WHEN the same project's gates, statuses or transitions differ from its process, THE SYSTEM SHALL still report the workflow as edited, whatever its cadence
@@ -83,7 +83,7 @@ definition:
     - name: library::tests::drift_still_reports_a_gate_edit_when_cadence_is_on
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-4
     kind: functional
     text: WHEN a project applied from a process that declares its own cadence (scrum, agile, or a saved one) is compared with it, THE SYSTEM SHALL report exactly what it reported before, except that release stages, branches, git model, release gates and prepare steps are the project's own and are not an edit
@@ -91,7 +91,7 @@ definition:
     - name: library::tests::drift_of_a_process_with_its_own_cadence_is_unchanged
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-5
     kind: functional
     text: WHEN a board applied the togaf process before this change, THE SYSTEM SHALL load and run it as it did, and report the new Migration setting only as a newer version of the process, never rewriting the board
@@ -99,7 +99,7 @@ definition:
     - name: library::tests::an_older_togaf_project_sees_the_new_preset_as_newer_only
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-6
     kind: functional
     text: WHEN the TOGAF guides describe sprints and releases, THE SYSTEM SHALL not tell the reader to change the process to count Migration as done
@@ -139,4 +139,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-05T16:29:53.887310092Z
-updated_at: 2026-11-25T19:34:32.358294998Z
+updated_at: 2026-11-26T18:54:18.053305644Z

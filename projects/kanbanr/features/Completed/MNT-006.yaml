@@ -78,15 +78,15 @@ definition:
     - name: write::tests::a_write_applied_from_a_directory_is_recorded_under_that_directory_scope
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: agentscope::tests::capture_runs_in_the_directory_the_payload_names
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::capture_run_from_another_directory_commits_under_the_scope_of_the_payload_directory
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: WHEN the board gains a capture record during make ci that carries a build scope's trailer, THE SYSTEM SHALL pass the board check, and WHEN a capture record has no trailer, THE SYSTEM SHALL fail it as before
@@ -144,4 +144,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-08T04:37:31.885057588Z
-updated_at: 2026-11-25T19:34:32.362317817Z
+updated_at: 2026-11-26T18:54:18.101523687Z

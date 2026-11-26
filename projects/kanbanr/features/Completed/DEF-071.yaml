@@ -58,7 +58,7 @@ definition:
     - name: releases::tests::a_blocked_branch_step_reaches_the_plans_missing_list
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::release_disabled_button_says_why
       kind: unit
       state: green
@@ -71,11 +71,11 @@ definition:
     - name: releases::tests::an_existing_branch_at_the_base_lines_tip_is_adopted_not_blocked
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: local_mode::release_promote_adopts_an_identical_hand_made_branch
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: "IF an existing unnamed release/<V> differs from the line kanbanr would make it from, THEN THE SYSTEM SHALL refuse the step, change nothing, and say how it differs (commits ahead, behind) and the two ways on: delete it if it is a leftover, or make it the base line's tip"
@@ -83,7 +83,7 @@ definition:
     - name: releases::tests::an_existing_branch_that_differs_from_the_base_is_refused_with_how_it_differs
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-4
     kind: functional
     text: WHEN kanbanr release undo steps back the stage that made a release's branch and that branch was adopted rather than made by kanbanr, THE SYSTEM SHALL keep the branch where it is and say that it was kept because it was adopted
@@ -91,7 +91,7 @@ definition:
     - name: releases::tests::undo_keeps_an_adopted_release_branch
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   approval:
     by: Claude
     at: 2026-11-16T18:32:55.883457324Z
@@ -346,4 +346,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-15T19:03:59.206619428Z
-updated_at: 2026-11-26T04:23:51.801421752Z
+updated_at: 2026-11-26T18:54:18.008969097Z

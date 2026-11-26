@@ -155,11 +155,11 @@ definition:
     - name: monitorindex::tests::lane_flow_counts_moves_in_and_out_by_day
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: monitorindex::tests::an_item_enters_its_status_on_its_last_move_into_it
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::check_board_flow_line_counts_the_last_seven_days
       kind: unit
       state: green
@@ -179,11 +179,11 @@ definition:
     - name: readiness::tests::check_counts_add_up_to_what_the_stage_lacks
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: readiness::tests::a_family_the_gate_does_not_ask_reads_as_not_asked
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::check_board_card_draws_tasks_and_the_next_stage_checks
       kind: unit
       state: green
@@ -207,7 +207,7 @@ definition:
     - name: readiness::tests::a_card_carries_its_last_change_its_proof_and_its_current_task
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::check_board_card_fact_follows_the_priority_order
       kind: unit
       state: green
@@ -270,11 +270,11 @@ definition:
     - name: monitor_reads::the_board_page_reads_stay_within_their_byte_budget
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: view_daemon::the_board_reads_meet_their_budget
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-19
     kind: nfr
     text: WHERE the board holds 450 items, THE SYSTEM SHALL group them within 20 ms and render the Board's first view within 250 ms, drawing at most 2,500 elements
@@ -864,4 +864,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-17T07:17:07.914182886Z
-updated_at: 2026-11-26T04:33:05.019975531Z
+updated_at: 2026-11-26T18:54:18.098614386Z

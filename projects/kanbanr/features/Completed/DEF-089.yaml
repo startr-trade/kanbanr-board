@@ -75,15 +75,15 @@ definition:
     - name: walkthrough::tests::the_evidence_rev_is_the_builds_commit_or_the_named_one
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: walkthrough::a_run_prepares_its_results_at_the_named_commit_not_the_checkout
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: walkthrough::a_run_without_rev_uses_the_builds_commit_or_refuses
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     violates: FTR-037/R-5
   - id: R-2
     kind: functional
@@ -92,11 +92,11 @@ definition:
     - name: walkthrough::tests::the_evidence_rev_is_the_builds_commit_or_the_named_one
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: walkthrough::a_run_without_rev_uses_the_builds_commit_or_refuses
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-3
     kind: functional
     text: WHEN a walkthrough run prepares a check's result, THE SYSTEM SHALL record the runbook's check id (`MT-n`) with it, and the Review page SHALL show that id with the result and list the batch's check ids in the batch's summary
@@ -104,11 +104,11 @@ definition:
     - name: prepared::tests::a_manual_test_record_carries_its_check_id
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: walkthrough::a_run_prepares_its_results_at_the_named_commit_not_the_checkout
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::check_review_page_shows_a_results_check_id
       kind: unit
       state: green
@@ -120,15 +120,15 @@ definition:
     - name: walkthrough::tests::checks_from_two_runs_merge_into_one_result_per_marker
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: walkthrough::two_runs_prepare_one_batch
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: walkthrough::a_rerun_skips_a_walkthrough_result_already_recorded_at_its_rev
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-5
     kind: functional
     text: "THE SYSTEM SHALL show a result's check id on the Review page as a plain field row labelled Check (\"Check MT-6\") with the record's other fields, and the batch's check ids in its summary as \"(checks MT-1, MT-4)\", with no new style (the person's choice, 16 Nov 2026: it follows the panel's existing layout)"
@@ -144,11 +144,11 @@ definition:
     - name: walkthrough::tests::the_evidence_rev_is_the_builds_commit_or_the_named_one
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: walkthrough::a_run_without_rev_uses_the_builds_commit_or_refuses
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   approval:
     by: Claude
     at: 2026-11-17T12:56:53.32499464Z
@@ -494,4 +494,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T12:14:40.143521872Z
-updated_at: 2026-11-26T04:25:12.129139517Z
+updated_at: 2026-11-26T18:54:18.016653738Z

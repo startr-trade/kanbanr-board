@@ -82,11 +82,11 @@ definition:
     - name: reviewgroups::tests::the_outline_names_every_group_the_config_can_have
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: review_groups::the_outline_answers_from_config_alone
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: web::check_review_tabs_merge_outline_and_counts
       kind: unit
       state: green
@@ -130,23 +130,23 @@ definition:
     - name: memo::tests::a_code_read_is_kept_while_the_code_repository_is_unchanged
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: memo::tests::an_uncommitted_code_edit_changes_the_stamp_at_the_next_recheck
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: memo::tests::a_read_slower_than_the_recheck_is_served_from_the_memo_next_time
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: coderepo::tests::fingerprint_moves_with_a_commit_a_ref_or_an_uncommitted_edit
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: coderepo::tests::fingerprint_is_stable_while_nothing_changes
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-5
     kind: functional
     text: WHEN the review reads of one board revision are answered, THE SYSTEM SHALL compute the review queue at most once and walk the board's history at most once, shared by the summary, every group's rows, the queue, the attention badge and the Overview
@@ -154,23 +154,23 @@ definition:
     - name: reviewgroups::tests::one_revision_computes_the_queue_once
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: reviewgroups::tests::a_board_or_code_change_computes_it_again
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: git::tests::one_revision_walks_history_once_for_every_path_asked
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: git::tests::a_new_head_walks_again
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: review::tests::the_queue_walks_board_history_once_for_every_docs_folded_item
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-6
     kind: functional
     text: THE SYSTEM SHALL give from the shared walk the same groups, rows, queue entries, docs-folded flags, settled texts and grant provenance that the per-item and per-file walks give
@@ -178,31 +178,31 @@ definition:
     - name: git::tests::path_history_last_change_matches_git_log_one
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: git::tests::path_history_versions_follow_renames_as_git_log_follow
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: docdrift::tests::shared_context_gives_the_flags_of_flags_for_item
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: docdrift::tests::one_code_log_attributes_changes_as_per_item_logs
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: decisions::tests::grant_provenance_from_shared_history_matches_file_history
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: reviewgroups::tests::summary_slices_and_queue_match_the_unshared_answers
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
     - name: manual::tests::is_manual_test_in_agrees_with_dispatch_is_manual_test
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-7
     kind: functional
     text: WHEN the prepared records are judged, THE SYSTEM SHALL judge every record against the project loaded once for that judgement
@@ -210,7 +210,7 @@ definition:
     - name: prepared::tests::judging_every_record_loads_the_board_once
       kind: unit
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-8
     kind: nfr
     text: THE SYSTEM SHALL answer a cold review summary on a board shaped like this one within 3 seconds, with at most one walk of the board's history and at most three loads of the board
@@ -240,7 +240,7 @@ definition:
     - name: review_groups::the_summary_and_a_group_slice_meet_their_budgets
       kind: integration
       state: green
-      checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
+      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
   - id: R-10
     kind: nfr
     text: THE SYSTEM SHALL answer the Review page's outline within 100 milliseconds cold, so the page draws its groups within a second of opening
@@ -711,4 +711,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-17T09:14:10.91457062Z
-updated_at: 2026-11-26T04:26:24.595497289Z
+updated_at: 2026-11-26T18:54:18.024414253Z

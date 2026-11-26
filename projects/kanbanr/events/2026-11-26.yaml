@@ -549,3 +549,35 @@
   detail:
     status: Completed
     terminal: true
+- time: 2026-11-26T04:31:49.630993761Z
+  project: kanbanr
+  kind: feature_completed
+  feature: DEF-081
+  message: feature DEF-081 completed Completed
+  detail:
+    status: Completed
+    terminal: true
+- time: 2026-11-26T04:31:49.809910016Z
+  project: kanbanr
+  kind: dependent_ready
+  feature: FTR-038
+  message: kanbanr:FTR-038 is now ready (dependency kanbanr:DEF-081 completed)
+  detail:
+    ready: kanbanr:FTR-038
+    unblocked_by: kanbanr:DEF-081
+- time: 2026-11-26T04:31:49.80991403Z
+  project: kanbanr
+  kind: dependent_ready
+  feature: FTR-041
+  message: kanbanr:FTR-041 is now ready (dependency kanbanr:DEF-081 completed)
+  detail:
+    ready: kanbanr:FTR-041
+    unblocked_by: kanbanr:DEF-081
+- time: 2026-11-26T04:31:49.809915797Z
+  project: kanbanr
+  kind: dependent_ready
+  feature: FTR-043
+  message: kanbanr:FTR-043 is now ready (dependency kanbanr:DEF-081 completed)
+  detail:
+    ready: kanbanr:FTR-043
+    unblocked_by: kanbanr:DEF-081

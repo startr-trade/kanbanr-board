@@ -477,3 +477,19 @@
   detail:
     status: Completed
     terminal: true
+- time: 2026-11-26T04:29:55.175845423Z
+  project: kanbanr
+  kind: feature_completed
+  feature: MNT-002
+  message: feature MNT-002 completed Completed
+  detail:
+    status: Completed
+    terminal: true
+- time: 2026-11-26T04:29:55.351019422Z
+  project: kanbanr
+  kind: dependent_ready
+  feature: FTR-004
+  message: kanbanr:FTR-004 is now ready (dependency kanbanr:MNT-002 completed)
+  detail:
+    ready: kanbanr:FTR-004
+    unblocked_by: kanbanr:MNT-002

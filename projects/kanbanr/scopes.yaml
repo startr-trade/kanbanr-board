@@ -7553,3 +7553,15 @@
   note: v0.8.0 lane
   worktree: .claude/worktrees/def-126
   claimed_at: 2026-11-26T06:21:08.179581644Z
+- id: SC-429
+  role: build
+  item: DEF-128
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: fix/DEF-128-a-review-row-loads-the-whole-project
+  base: 1298188eb162c20a8936fc4bd8128b640f3aa089
+  issued_by: Venkatraman B
+  issued_at: 2026-11-26T23:54:23.007305206Z
+  expires_at: 2026-11-27T07:54:23.007305206Z

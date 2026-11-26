@@ -517,3 +517,19 @@
   detail:
     status: Completed
     terminal: true
+- time: 2026-11-26T04:30:20.000511247Z
+  project: kanbanr
+  kind: feature_completed
+  feature: MNT-012
+  message: feature MNT-012 completed Completed
+  detail:
+    status: Completed
+    terminal: true
+- time: 2026-11-26T04:30:20.309157151Z
+  project: kanbanr
+  kind: dependent_ready
+  feature: MNT-013
+  message: kanbanr:MNT-013 is now ready (dependency kanbanr:MNT-012 completed)
+  detail:
+    ready: kanbanr:MNT-013
+    unblocked_by: kanbanr:MNT-012

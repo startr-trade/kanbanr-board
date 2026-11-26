@@ -124,7 +124,8 @@ definition:
       checked_rev: 96137504802a91efd49efa12ee25b8c4110fc264
     - name: "manual: in a scratch project in conversation mode, the person approves an item in Claude's question and judges that the question was clear and that the approval shows on the item with no monitor click"
       kind: manual
-      state: planned
+      state: green
+      checked_rev: 981eec4faea492d7f5061ce9b813b71f09ea4417
     - name: local_mode::decisions_heard_makes_a_pass_and_the_verdict_uses_it_once
       kind: integration
       state: green
@@ -392,4 +393,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-12T12:40:34.664447235Z
-updated_at: 2026-11-26T07:38:57.706643006Z
+updated_at: 2026-11-26T18:18:56.176250948Z

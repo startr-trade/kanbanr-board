@@ -437,3 +437,19 @@
   detail:
     ready: kanbanr:FTR-062
     unblocked_by: kanbanr:FTR-060
+- time: 2026-11-26T04:29:26.825063416Z
+  project: kanbanr
+  kind: feature_completed
+  feature: FTR-062
+  message: feature FTR-062 completed Completed
+  detail:
+    status: Completed
+    terminal: true
+- time: 2026-11-26T04:29:26.999892649Z
+  project: kanbanr
+  kind: dependent_ready
+  feature: DEF-122
+  message: kanbanr:DEF-122 is now ready (dependency kanbanr:FTR-062 completed)
+  detail:
+    ready: kanbanr:DEF-122
+    unblocked_by: kanbanr:FTR-062

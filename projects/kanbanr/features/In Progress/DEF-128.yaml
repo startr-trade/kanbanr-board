@@ -23,6 +23,11 @@ todo_lists:
     writes:
     - api/crates/kanbanr-core/src/store.rs
     - api/crates/kanbanr-core/src/review.rs
+  - key: T2
+    text: "Board doc design/data-flow.md: the Review reads name that a row reads its item alone"
+    state: NotStarted
+    depends_on:
+    - T1
   created_at: 2026-11-26T23:54:21.84422195Z
 definition:
   statement: A Review row that reads its own item alone, for the person opening a row on a large board, so that its evidence shows at once instead of after the whole project is loaded
@@ -107,4 +112,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-26T19:01:31.396774859Z
-updated_at: 2026-11-26T23:54:22.285922392Z
+updated_at: 2026-11-26T23:54:22.707148817Z

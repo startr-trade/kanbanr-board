@@ -77,7 +77,8 @@ definition:
     tests:
     - name: passes::tests::the_persons_answer_to_a_question_kanbanr_saw_makes_a_pass
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 63318b0e
     quality:
     - Functional suitability
   - id: R-2
@@ -208,4 +209,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-26T05:03:54.769702298Z
-updated_at: 2026-11-26T07:19:47.921327833Z
+updated_at: 2026-11-26T07:19:49.34827693Z

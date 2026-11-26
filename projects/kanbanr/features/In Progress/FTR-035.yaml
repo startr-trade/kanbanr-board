@@ -342,6 +342,46 @@ definition:
       docs/guide/using/the-monitor.md: 98f3c3daffd40c87d6865c37684444db1839ce97
       docs/guide/using/with-claude.md: 4b4ae5548ee005c708fe10b73fabada66d023f76
       skill/kanbanr/SKILL.md: 045e3aa703dc5ef0a5af4e1322ae5d79514badbc
+  - id: design-review
+    by: Venkatraman B
+    at: 2026-11-26T07:15:04.730889279Z
+    rev: 8394201dd0054ae7
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 8c61cec87b946c23
+      "requirements/R-1/tests/hooks::tests::install_registers_the_ask_user_question_hook": 36a6608db753b837
+      "requirements/R-1/tests/local_mode::decisions_heard_makes_a_pass_and_the_verdict_uses_it_once": 104b9dcb9bc43413
+      "requirements/R-1/tests/passes::tests::a_tag_is_read_by_its_tokens_and_nothing_else": 553aa6c2e435309f
+      "requirements/R-1/tests/passes::tests::an_approving_answer_makes_a_matching_one_time_pass": 7ee2ecb86ab1d623
+      requirements/R-2: 93f06adfb91ff67d
+      "requirements/R-2/tests/decisions::tests::a_conversation_verdict_needs_a_matching_pass_and_keeps_the_question_and_answer": 045fd15da760bf45
+      "requirements/R-2/tests/decisions::tests::leaving_conversation_mode_drops_every_pass": ac0249f746ae5302
+      "requirements/R-2/tests/hooks::tests::status_warns_of_a_pre_tool_use_hook_on_ask_user_question_but_not_the_walkthroughs": d27a6d638fb6a686
+      "requirements/R-2/tests/local_mode::decisions_heard_makes_a_pass_and_the_verdict_uses_it_once": 104b9dcb9bc43413
+      "requirements/R-2/tests/local_mode::decisions_question_prints_the_tagged_question_only_in_conversation_mode": d22490331b10717a
+      "requirements/R-2/tests/manual: in a scratch project in conversation mode, the person approves an item in Claude's question and judges that the question was clear and that the approval shows on the item with no monitor click": 0db5d3a701159877
+      "requirements/R-2/tests/models::tests::the_question_and_answer_survive_an_older_reader": 7eb7318dfced092f
+      "requirements/R-2/tests/skill::tests::skill_asks_for_a_verdict_only_in_conversation_mode_with_the_boards_question": 1804f276c072c7ea
+      "requirements/R-2/tests/tests::the_docs_guard_refuses_writing_a_pass": f4340449ed47477a
+      "requirements/R-2/tests/tests::the_guard_refuses_claude_making_a_pass": 2b9bd4669e026170
+      statement: 75a7faf559c8df06
+      zachman/how: 79a84a973fd8c78b
+      zachman/what: 0dc978da6e491ea1
+      zachman/when: 6a9ef007ac159177
+      zachman/where: 2cc1866e708f8b23
+      zachman/who: af95c10203786212
+      zachman/why: ea9d7b96dd1afb73
+    spec_rev: 60059020094920ad
+    status: In Progress
+    origin: monitor
+    position: 601381902e53a1011556e9746b8c22d4b5069baa
+    docs_read:
+      CHANGELOG.md: 7413d77ea4ee5bff3905b20fec863c876235b6d4
+      docs/guide/reference/cli.md: 8f45588db252d383d7acb5f0195514b2af91462a
+      docs/guide/using/the-monitor.md: 98f3c3daffd40c87d6865c37684444db1839ce97
+      docs/guide/using/with-claude.md: 4b4ae5548ee005c708fe10b73fabada66d023f76
+      skill/kanbanr/SKILL.md: 045e3aa703dc5ef0a5af4e1322ae5d79514badbc
   affects_docs:
   - design/data-model.md
   - design/data-flow.md
@@ -352,4 +392,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-12T12:40:34.664447235Z
-updated_at: 2026-11-26T06:34:05.004237251Z
+updated_at: 2026-11-26T07:15:04.730889279Z

@@ -115,6 +115,18 @@ definition:
       state: planned
     quality:
     - Maintainability
+  - id: R-5
+    kind: functional
+    text: WHEN the installed kanbanr registers a hook the project or user settings lack THE SYSTEM SHALL say so in the session summary, and the agent SHALL offer the person a refresh of the hooks, installing them only on their yes
+    tests:
+    - name: local_mode::the_session_summary_names_hooks_this_kanbanr_registers_that_are_missing
+      kind: integration
+      state: planned
+    - name: skill::tests::skill_offers_a_hook_refresh_when_the_summary_says_they_are_out_of_date
+      kind: unit
+      state: planned
+    quality:
+    - Usability
   approval:
     by: Venkatraman B
     at: 2026-11-26T06:20:33.754810485Z
@@ -179,4 +191,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-26T05:03:54.769702298Z
-updated_at: 2026-11-26T07:13:37.903375828Z
+updated_at: 2026-11-26T07:13:38.489057414Z

@@ -76,7 +76,8 @@ definition:
     tests:
     - name: local_mode::decisions_heard_says_why_no_pass_was_made_for_a_tagged_question
       kind: integration
-      state: planned
+      state: green
+      checked_rev: c4dc51f8
     quality:
     - Usability
   approval:
@@ -143,4 +144,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-26T05:03:54.769702298Z
-updated_at: 2026-11-26T06:32:13.550320109Z
+updated_at: 2026-11-26T06:32:14.754504023Z

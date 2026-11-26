@@ -235,6 +235,153 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-26T03:43:21.20851494Z
+    rev: 48e267f3d92cdfcd
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: c529c75c8bb337c5
+      requirements/R-1/tests/test_ci_local.TestScript.test_cargo_test_runs_when_nextest_is_absent: 995c736d5ff9fa96
+      requirements/R-1/tests/test_ci_local.TestScript.test_doctests_run_after_a_failed_nextest_run_and_the_script_fails: ae71fc77d6a76c78
+      requirements/R-1/tests/test_ci_local.TestScript.test_nextest_runs_when_it_answers_and_doctests_follow: 5f31fab4574bd9a1
+      requirements/R-1/tests/test_pipeline_practices.Tests.test_ci_make_test_and_make_ci_run_the_one_test_script: efb2b876955a8277
+      requirements/R-2: ee4da506ebe55de6
+      requirements/R-2/tests/test_ci_local.TestScript.test_the_runner_can_be_chosen: fa0b55e3bf239604
+      requirements/R-3: bfce3637686e9bd2
+      requirements/R-3/tests/test_ci_local.TestScript.test_the_ignored_suite_runs_through_the_script_both_ways: 55eac7c62e9246b7
+      requirements/R-4: c4c72c539ed65dde
+      requirements/R-4/tests/test_check_junit.JunitReport.test_a_report_missing_a_time_or_with_no_test_fails: 4ab19a228e1cbab9
+      requirements/R-4/tests/test_check_junit.JunitReport.test_a_report_with_a_time_on_every_test_passes: 846737099c44014e
+      requirements/R-4/tests/test_pipeline_practices.Tests.test_nextest_config_writes_junit_names_slow_tests_and_never_fails_fast: 0a0b201610d05e22
+      requirements/R-5: 9c86812907518ec3
+      requirements/R-5/tests/test_pipeline_practices.Tests.test_ci_installs_a_pinned_nextest_checks_and_uploads_each_systems_junit_report: 7a9280bbdb4fa61d
+      requirements/R-6: 5817a39703a122a5
+      requirements/R-6/tests/test_ci_local.KeptRuns.test_a_run_without_a_report_says_so_in_its_folder: b1b73ab753dccce4
+      requirements/R-6/tests/test_ci_local.KeptRuns.test_the_test_steps_output_and_report_are_kept_per_run: 6902d36a531c3f88
+      requirements/R-7: 60f8c7c1830ce4f3
+      "requirements/R-7/tests/project::tests::every_test_process_runs_inside_the_board_fence": f42418b1eb610bf8
+      requirements/R-7/tests/test_ci_local.WorkflowsAreClassified.test_ci_local_every_step_is_classified_and_every_vars_value_has_a_local_stand_in: 42570ba5259d6ec1
+      statement: 82c76e96b164f309
+      zachman/how: c53ca911469d6080
+      zachman/what: 7278915bc2fed409
+      zachman/when: 2e16f5af214017f4
+      zachman/where: 342a706fec3cda37
+      zachman/who: 71282a3e4f47c844
+      zachman/why: 37c63db8b0e86dcd
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:42:20.298380653Z
+      rev: 83453b5c6dba12c7634c3c84e617a823b9794c7c
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: A dated build plan (17 Nov 2026) naming MNT-010's files (scripts/test.sh, Makefile, ci.yml, ci_local.py, project.rs, KANBANR_TEST_RUNNER); the MNT-010 commits (a11cff5, 83453b5, 13e7b54) changed exactly those.
+      prepared: 20261124T044220Z-text-check
+    - target: doc:notes/v080-design-decisions-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:51:24.97522933Z
+      rev: 83453b5c6dba12c7634c3c84e617a823b9794c7c
+      text_changed_at: 2026-11-16T23:39:06+05:30
+      why: A dated decisions record (16 Nov 2026) naming KANBANR_TEST_RUNNER as the way to choose the runner; a11cff5's scripts/test.sh reads KANBANR_TEST_RUNNER and picks nextest or cargo test accordingly, as decided.
+      prepared: 20261124T045124Z-text-check
+    - target: item:DEF-079
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:53:32.48564787Z
+      rev: 83453b5c6dba12c7634c3c84e617a823b9794c7c
+      text_changed_at: 2026-11-26T01:10:24+05:30
+      why: The 26 Nov edit to DEF-079 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in DEF-079 is unchanged and still matches the code.
+      prepared: 20261125T195332Z-text-check
+      edits:
+      - c5791fcc357a0fdea6926b22fe2b20a111f0df8f
+    - target: item:FTR-030
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:53:36.214242319Z
+      rev: 83453b5c6dba12c7634c3c84e617a823b9794c7c
+      text_changed_at: 2026-11-26T01:11:47+05:30
+      why: The 26 Nov edit to FTR-030 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in FTR-030 is unchanged and still matches the code.
+      prepared: 20261125T195336Z-text-check
+      edits:
+      - bbf2e7d95b05eb4d3d88261de0f8420efcd07ed1
+      - 0e758012751c9402eef268f1d04e1f228ced816d
+      - f0d1a099bb1521c8c0c38aa67d70c08fa9f85eda
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:55:03.033188556Z
+      rev: 83453b5c6dba12c7634c3c84e617a823b9794c7c
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: FTR-033 names cargo test -p commands as targeted runs and --locked/ci.yml in its baseline design; MNT-010 adds scripts/test.sh, which still runs cargo test with the same filters when nextest is absent, so the commands it lists remain valid.
+      prepared: 20261124T045503Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-058
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:55:13.571281994Z
+      rev: 83453b5c6dba12c7634c3c84e617a823b9794c7c
+      text_changed_at: 2026-11-17T01:03:59+05:30
+      why: FTR-058 reads nextest lines and JUnit reports and names --locked and ci_local.py; a11cff5/f97628b/83453b5 produce those nextest lines and the JUnit report through scripts/test.sh, matching what FTR-058 reads.
+      prepared: 20261124T045513Z-text-check
+    - target: item:FTR-062
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:58:38.133543268Z
+      rev: 48b33b3a363cd2dacf50ca58f978d84d408995d2
+      text_changed_at: 2026-11-17T04:51:21+05:30
+      why: FTR-062 says MNT-010 provides scripts/test.sh [--ignored] [cargo args…] (nextest when installed, then doctests), that the Line/merge checks run scripts/test.sh -p a -p b and that api/.config/nextest.toml forces a full check; scripts/test.sh has exactly that usage header and passes extra args through, nextest.toml exists, and 48b33b3 only added a test in buildrun.rs (the new file FTR-062 describes), so every named statement holds.
+      prepared: 20261125T185838Z-text-check
+    - target: item:MNT-001
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:58:41.742174773Z
+      rev: 83453b5c6dba12c7634c3c84e617a823b9794c7c
+      text_changed_at: 2026-11-25T19:31:19+05:30
+      why: MNT-001 names the Makefile only in a test fixture example ('cargo deny check in a Makefile line is not a definition') and a 'checked against main at v0.7.0' snapshot; MNT-010's 83453b5 changed the Makefile's test/itest recipes to call scripts/test.sh, which does not affect either use.
+      prepared: 20261125T185841Z-text-check
+      edits:
+      - ac903f29f7f4258420760040d402078274a60bb6
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:53:40.09551168Z
+      rev: 83453b5c6dba12c7634c3c84e617a823b9794c7c
+      text_changed_at: 2026-11-26T01:10:27+05:30
+      why: The 26 Nov edit to MNT-002 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in MNT-002 is unchanged and still matches the code.
+      prepared: 20261125T195340Z-text-check
+      edits:
+      - 7579eaf5a27b2fbde70b1cb8b356912cea82b3ae
+    - target: item:MNT-007
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:56:17.753886499Z
+      rev: 72d8f659982ad8363aec417f9efd22f7c8389713
+      text_changed_at: 2026-11-17T03:22:28+05:30
+      why: MNT-007's audit marks nextest, fallback, doctests apart and --build-jobs as 'not met, built by MNT-010, not here' and cites ci.yml/Makefile lines at that moment; a11cff5 and 83453b5 then built them (scripts/test.sh with --build-jobs, doctests after nextest), as the row says.
+      prepared: 20261124T045617Z-text-check
+    branch_heads:
+      feat/MNT-010-run-the-rust-tests-with-cargo-nextest-lo: 48b33b3a363cd2dacf50ca58f978d84d408995d2
+    position: 48b33b3a363cd2dacf50ca58f978d84d408995d2
+    docs_read:
+      CHANGELOG.md: e0e8b4c370fd5beb84c479ce9206d66ddca54d75
+      docs/guide/project/contributing.md: 28636ca167207461081ee38ac0bd3e45f3e06c6c
+      skill/kanbanr/SKILL.md: ebd0549fc40e169aba9b4c86d2110c28ee9fda1c
   affects_docs:
   - design/pipeline.md
   - design/overview.md
@@ -243,4 +390,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T15:14:49.460413492Z
-updated_at: 2026-11-25T19:34:32.334421391Z
+updated_at: 2026-11-26T03:43:21.209792723Z

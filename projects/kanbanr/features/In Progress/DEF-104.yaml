@@ -220,6 +220,171 @@ definition:
     note: spec wording corrected to as built, 17 Nov; no requirement changed
     status: In Progress
     origin: terminal
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-26T03:42:44.700587918Z
+    rev: b51aa47400dc2b19
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 2b9fda4be55f405f
+      "requirements/R-1/tests/readiness::tests::a_delegated_signoff_is_not_counted_as_the_persons": fc04780a9783f34a
+      requirements/R-2: a5ae397b929aadf7
+      "requirements/R-2/tests/readiness::tests::an_expired_delegation_returns_the_gap_to_the_person": 27149a0050fddfab
+      requirements/R-3: 9d069728c67c27ea
+      "requirements/R-3/tests/web::check_card_shows_delegated_gaps_as_claudes": 64e2f581affcb350
+      requirements/R-4: b8a2927ee05634b4
+      "requirements/R-4/tests/local_mode::session_start_counts_only_the_persons_decisions": b815c2d7b2ee5518
+      "requirements/R-4/tests/web::check_needs_you_leaves_out_delegated_gaps": 9354ff526a0ce3e1
+      requirements/R-5: 69da6ca10eb8175b
+      "requirements/R-5/tests/web::check_needs_you_in_delegated_mode_reads_yours_decided_held": 5ecdef72ac090735
+      requirements/R-6: 54a2f4630dd95b9e
+      "requirements/R-6/tests/web::check_needs_you_warns_when_a_delegation_ends_soon": e3196ae8538cbd28
+      statement: 20dce288583849f1
+      zachman/how: de2daabb65107cfa
+      zachman/what: 9f71722be58c7245
+      zachman/when: 3949bec9197bac24
+      zachman/where: 91967c606bdeb92d
+      zachman/who: dd3fefb9beccfd3b
+      zachman/why: 9081b9d57adba596
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/components/monitor.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:26:34.643111983Z
+      rev: e3284e8feb1d6a3ec07138cadee6c5be40f3e1fb
+      text_changed_at: 2026-11-25T16:52:08+05:30
+      why: The 25 Nov edit to design/components/monitor.md changed only its Layout line (the 80-character markdown measure removed by FTR-046 T10); this item's lines in the doc are untouched and still match the code.
+      prepared: 20261125T112634Z-text-check
+      edits:
+      - 59c431aae37cc2b73701b42cf839c78923268d26
+      - c369d13d8c2cfc8e3c790ecc696abe2f7f0df2c7
+      - 1265e06f33ca1e4de4d0b8d1a95960c20f51ebd3
+    - target: doc:design/data-flow.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:46:07.296243522Z
+      rev: e3284e8feb1d6a3ec07138cadee6c5be40f3e1fb
+      text_changed_at: 2026-11-26T01:10:01+05:30
+      why: "The DEF-104 section (Who holds a decision) is unchanged by the DEF-113 edit, which added lines only to the guard and Review-groups sections; compared with the line: decisions::holder, attention ENDING_SOON_HOURS = 72 and DECIDED_MAX = 50 hold"
+      prepared: 20261125T194607Z-text-check
+      edits:
+      - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+      - 5fdae2825327dd6ee27c092fb944919b4c52060e
+      - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+      - 92bd1e5f2a5da30c6f4b39759278b6dd40db1ca9
+    - target: doc:design/overview.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:01:39.692987062Z
+      rev: 7cc0a91bff708ed1079f7f8b248af367e4a9bd8f
+      text_changed_at: 2026-11-25T15:26:55+05:30
+      why: The 25 Nov edit to design/overview.md only dropped 'proposed' after the ADR-0027 link (it is accepted); this item's lines in the overview are untouched and still match the code.
+      prepared: 20261125T100139Z-text-check
+      edits:
+      - 4028a1dc09ab8a4df6243706e4cb5304516f54db
+      - 01deebb79d76b36efc4f9f4c9ae3101fbeab15b5
+      - facd050bbdfd9a796a0237c0118d38a71af52c25
+    - target: doc:design/process-as-configuration.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:45:04.377081576Z
+      rev: 68cec39ec016c3f03f8573aff881332105437a37
+      text_changed_at: 2026-11-17T19:02:04+05:30
+      why: Re-read after a later edit to its docs_updated rule (DEF-105); the section 8 bullet on NextStage.delegated is unchanged and matches readiness.rs
+      prepared: 20261117T134504Z-text-check
+      edits:
+      - 007ac34d375ef58a1038dff3bb71046dfc12c40f
+      - bb3ffc3fd21d57cfba9f41a4a85d90a5b50e7c6c
+    - target: item:DEF-020
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:31:48.60030884Z
+      rev: 7bff2be850c443d3c91abda4cbfc6610095e466c
+      text_changed_at: 2026-11-08T00:02:59+05:30
+      why: R-3's rule (the user for a sign-off or an approval, Claude for the rest) still holds wherever no delegation is in force; DEF-104 refines it only in delegated mode, where readiness.rs subtracts delegated gaps from for_you and design/components/monitor.md (Needs you in delegated mode) records the split
+      prepared: 20261117T133148Z-text-check
+    - target: item:DEF-043
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:31:59.111234949Z
+      rev: 68cec39ec016c3f03f8573aff881332105437a37
+      text_changed_at: 2026-11-15T00:53:54+05:30
+      why: Compared its rule that an open override waits for the person's ratification (Bypass gap, Review page, the person confirms) with decisions::holder, which never lets a delegation hold a ratify while the item has open overrides
+      prepared: 20261117T133159Z-text-check
+    - target: item:FTR-028
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:57:24.710721397Z
+      rev: 68cec39ec016c3f03f8573aff881332105437a37
+      text_changed_at: 2026-11-17T19:30:22+05:30
+      why: FTR-028 says Claude's delegated verdicts go on a list for the person to keep or undo and that --under is Claude's; DEF-104 added decisions::holder (203a294, one line changed in decisions.rs) and views of what Claude holds, without changing who may take a verdict.
+      prepared: 20261124T045724Z-text-check
+      edits:
+      - 77e5a37896d6e1f7912d948bbaf604c243305f42
+    - target: item:FTR-041
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:57:58.203306193Z
+      rev: 421cf4e5ad11086047b33e85524fa976f7c8eb1b
+      text_changed_at: 2026-11-17T19:31:29+05:30
+      why: FTR-041 names urls.ts, styles.css and types.ts for the Releases page; DEF-104's changes add delegated types, a card link style and a Needs-you part, none of which alters the Releases tabs, accordions or tables it specifies.
+      prepared: 20261124T045758Z-text-check
+      edits:
+      - a85739a621bc4414cce4d5002cad0a76c84d265f
+    - target: item:FTR-048
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:58:22.064667631Z
+      rev: 421cf4e5ad11086047b33e85524fa976f7c8eb1b
+      text_changed_at: 2026-11-17T19:31:15+05:30
+      why: FTR-048 says the badge counts only the person's decisions and the drawer lists lines by section; DEF-104 keeps that and, with a delegation in force, reads the drawer in Yours, Claude decided and Claude holds parts (needsYouParts), the badge counting Yours only.
+      prepared: 20261124T045822Z-text-check
+      edits:
+      - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+    - target: item:FTR-076
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:59:09.273189932Z
+      rev: 421cf4e5ad11086047b33e85524fa976f7c8eb1b
+      text_changed_at: 2026-11-17T19:31:24+05:30
+      why: FTR-076 names --accent, styles.css, urls.ts and overviewLinks.ts for the Charter page's accent-hue charts and links; DEF-104 added card and Needs-you rules and one link form (review#DLG-n) without touching the Charter page or its colours.
+      prepared: 20261124T045909Z-text-check
+      edits:
+      - 17711ae446e046c2910579fe736252a8d0b8088c
+    - target: item:FTR-078
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:59:17.35301932Z
+      rev: e3284e8feb1d6a3ec07138cadee6c5be40f3e1fb
+      text_changed_at: 2026-11-17T19:29:08+05:30
+      why: FTR-078's Waiting on you group must agree with nextStageHint (R-2); DEF-104 makes both say 'waiting on you' only for the person's gaps (readiness for_you minus held), so groupOf==='you' still holds exactly when the hint is 'waiting'; the stepper and card claims are extended with a Claude-holds label, not contradicted.
+      prepared: 20261124T045917Z-text-check
+      edits:
+      - 7fc35cb20016eced21c26a6e3b70a2b2d57a789e
+      - aa6e0130001d038188a18d526a85255c3b537bb5
+    branch_heads:
+      fix/DEF-104-a-card-says-waiting-on-you-for-a-decisio: e3284e8feb1d6a3ec07138cadee6c5be40f3e1fb
+    position: e3284e8feb1d6a3ec07138cadee6c5be40f3e1fb
+    docs_read:
+      CHANGELOG.md: adfc3285ac3435aab486c0b39d5718696965f941
+      docs/guide/project/changelog.md: adfc3285ac3435aab486c0b39d5718696965f941
+      docs/guide/reference/openapi.json: b946c908f365cf72ff3b2cc88b1de3dff03be53f
+      docs/guide/using/the-monitor.md: 07367b495bd1a966649395a5ef395ece1e68a7a4
+      skill/kanbanr/SKILL.md: f541bf4ab188e0a1bf172823feb2f4ca46ffacf9
   affects_docs:
   - design/components/monitor.md
 history:
@@ -227,4 +392,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T07:24:43.564058326Z
-updated_at: 2026-11-25T19:40:25.200803952Z
+updated_at: 2026-11-26T03:42:44.701401994Z

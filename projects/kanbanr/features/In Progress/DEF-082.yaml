@@ -625,6 +625,183 @@ definition:
     position: d7eb2e83c68a18aa58ea71637506a31ecf9a2055
     docs_read:
       CHANGELOG.md: fc1b7ffe3abaa19c101d8e0702e9cceb78f020e4
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-26T03:42:42.105753997Z
+    rev: c03dda3c50a4794b
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 9fc705472016b0af
+      "requirements/R-1/tests/web::check_contrast_pairs": 0ca18defb07a2370
+      requirements/R-2: 2852b22587ced34f
+      "requirements/R-2/tests/web::check_min_font_size": 16301f1c326c82c4
+      requirements/R-3: 069125c8a6e2ed1f
+      "requirements/R-3/tests/web::check_focus_visible": d3c78e65593256ad
+      requirements/R-4: be8cf6992f6d9f20
+      "requirements/R-4/tests/web::check_markdown_demotes_headings_below_the_page_title": 9a6948657580e4f8
+      "requirements/R-4/tests/web::check_one_h1_per_page": c28dcada7a52d560
+      requirements/R-5: e8ca5261b3f4c364
+      "requirements/R-5/tests/web::check_cards_and_rows_have_headings": f47f7514cbfd46e8
+      requirements/R-6: 90726c6154866e88
+      "requirements/R-6/tests/web::check_text_alternatives_for_dot_icons_and_inputs": 887347208ddc121d
+      requirements/R-7: 8c3b57a332ad9afc
+      "requirements/R-7/tests/manual: the corrected colours and sizes still read as intended in both themes": 84a7e65c3231750e
+      "requirements/R-7/tests/walkthrough: every monitor page has one h1, no text under 13 px, no failing contrast and a visible focus ring, in both themes": c07b70e06dfa0749
+      requirements/R-8: fd38cfd76b91c1ac
+      "requirements/R-8/tests/web::check_contrast_fixes_are_the_chosen_values": 28afea72f2707565
+      requirements/R-9: 8cb2d948c476d470
+      "requirements/R-9/tests/web::check_live_dot_says_live_or_reconnecting": 653c8720dd1ca508
+      statement: 07fff6ed373170b7
+      zachman/how: 7d7d920b0839b292
+      zachman/what: 5e1058049782cb55
+      zachman/when: 7f5e32f9ee124938
+      zachman/where: 0b634a171760a552
+      zachman/who: 764fe2d599d282f3
+      zachman/why: 99bd4346bcc815dd
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/components/monitor.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:53:28.118523976Z
+      rev: af63dd1d9be74dcc9864e389372057099779530b
+      text_changed_at: 2026-11-25T16:52:08+05:30
+      why: "monitor.md lists the colour tokens --bg --surface --surface-2 --border --border-strong --text --text-muted --text-subtle --accent --accent-strong --on-accent --on-accent-strong and says type is --fs-1..5 at 13/14/16/18/22 px; web/src/ui/tokens.css has exactly these names (--border-strong #62666e dark/#8c8f94 light, --on-accent-strong added by b2c75d5, --fs-1 0.8125rem), and the doc states no hex values the DEF-082 changes altered."
+      prepared: 20261125T185328Z-text-check
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:53:31.906949375Z
+      rev: af63dd1d9be74dcc9864e389372057099779530b
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: The dated build plan names ci.yml, ci_local.py, package.json, FeaturePage.tsx, HomePage.tsx and styles.css as contention/lane facts and lists DEF-082 T2-T7 as their writers; DEF-082's commits (97bb0cf, 919b726, 216a5ab, d0c1e47) wrote exactly those files in those tasks, so the plan's record of that moment is accurate.
+      prepared: 20261125T185331Z-text-check
+    - target: doc:notes/v080-design-decisions-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:53:36.429552756Z
+      rev: 8b7861c4811daa1b33ad0bc370caae2020a0c6da
+      text_changed_at: 2026-11-16T23:39:06+05:30
+      why: "The 16 Nov decisions note records options as of its date: 'reuse --muted, losing the third grey step' and 'a filled pill (needs --on-accent at 4.5:1)'; DEF-082 later made --on-accent dark in the dark theme (5.97:1) and added --on-accent-strong for the active tab, which is the outcome of that option and does not contradict the dated note that records the choice as then framed."
+      prepared: 20261125T185336Z-text-check
+    - target: item:DEF-075
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:53:40.418167657Z
+      rev: 216a5abf76ad40b13ccf009c9917875eefd84807
+      text_changed_at: 2026-11-17T01:04:03+05:30
+      why: "DEF-075 says FeaturePage.tsx renders the plain line 'Changes no docs: <why>' under the Affects docs list; 216a5ab only shifted the spec's markdown heading level and the h1 count in FeaturePage.tsx and left that line untouched (still present in the page)."
+      prepared: 20261125T185340Z-text-check
+    - target: item:DEF-081
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:53:44.362426854Z
+      rev: af63dd1d9be74dcc9864e389372057099779530b
+      text_changed_at: 2026-11-17T19:27:07+05:30
+      why: DEF-081 names App.tsx, bits.tsx (FeatureCard takes a CardItem), BoardPage.tsx and FeaturePage.tsx as the shell and pages read through the compact index/useQuery; DEF-082's changes (aria-hidden breadcrumb separators in App.tsx, h3.card-title in FeatureCard/h2.col-title in BoardPage, heading offset in FeaturePage) altered markup and styling only, not the data reads or the CardItem signature the text describes.
+      prepared: 20261125T185344Z-text-check
+      edits:
+      - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+    - target: item:FTR-004
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:53:48.322704878Z
+      rev: af63dd1d9be74dcc9864e389372057099779530b
+      text_changed_at: 2026-11-17T01:47:39+05:30
+      why: "FTR-004 says Markdown.tsx takes a prop at?: string with the relative docs/ rewrite, DocPage has a board banner, and DocsPage/RepoDocPage host the PositionPicker; DEF-082 added a separate heading-offset prop and separator aria-hidden in those files and kept the at prop and picker placement, so the plan's statements hold (it even lists DEF-082 as a predecessor for DocPage/DocsPage/Markdown.tsx)."
+      prepared: 20261125T185348Z-text-check
+    - target: item:FTR-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:54:10.403857508Z
+      rev: af63dd1d9be74dcc9864e389372057099779530b
+      text_changed_at: 2026-11-25T14:37:38+05:30
+      why: FTR-038 says the review group header is sticky on var(--surface), the records line sits in --fs-1 muted text, and DecisionsHere.tsx moves into review/; styles.css still has .review-group-head sticky on --surface, --fs-1 still exists (0.8125rem), and af63dd1 only added .btn styling to two text buttons in DecisionsHere.tsx, so these statements hold.
+      prepared: 20261125T185410Z-text-check
+      edits:
+      - 6c1b159dff898aff408d62c1b96e847389969b31
+      - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+    - target: item:FTR-040
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:54:14.084489229Z
+      rev: d0c1e47147c6e077523ba3f229d85c32b01f2677
+      text_changed_at: 2026-11-25T14:40:26+05:30
+      why: FTR-040 says its headings and 'last changed' note use the existing --muted text style with no new token, and describes FeaturePage depends_on chips and HomePage grouping by board; --muted remains an alias in tokens.css, and DEF-082 only changed heading levels, the live-dot text and aria-hidden emoji in FeaturePage/HomePage, not the depends_on chips or board grouping.
+      prepared: 20261125T185414Z-text-check
+      edits:
+      - eb744323705694e5bcab32b09cdc691d6af2e492
+    - target: item:FTR-046
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:54:40.892475954Z
+      rev: af63dd1d9be74dcc9864e389372057099779530b
+      text_changed_at: 2026-11-25T16:56:12+05:30
+      why: "FTR-046's palette table (error #b3262f/#ff7b72, warn #875f00/#d29922, ok #177233/#3fb950, info = --accent, tone-bg = 12% over --surface, --text-subtle/--on-accent/--accent-strong 'DEF-082's values') matches web/src/ui/tokens.css after DEF-082 exactly, the --fs-1..5 steps are 0.8125..1.375rem, the old names (--panel, --muted, --todo, --accent-2) remain aliases, and the in-page tab rule (.ui-tab underline, no accent fill) is unchanged; DEF-082 changed only the shell's .tab.active to --accent-strong/--on-accent-strong and values it had said DEF-082 would set."
+      prepared: 20261125T185440Z-text-check
+      edits:
+      - 25eda99138853088d85c978bfe6ffb92987f8431
+      - f687232f0f74a1dc6465bbb5fc35be822bcef1a2
+    - target: item:FTR-047
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:54:18.196926143Z
+      rev: af63dd1d9be74dcc9864e389372057099779530b
+      text_changed_at: 2026-11-17T19:30:08+05:30
+      why: "FTR-047 says the shell renders one nav from nav.ts with a 720 px breakpoint 'the one styles.css already uses' and the .nav-* rules; styles.css still uses @media (max-width: 720px) and App.tsx still renders the nav from nav.ts (af63dd1 only marked breadcrumb separators aria-hidden), so the claims hold; the 'styles.css:515' line number in its what-exists note is a dated snapshot."
+      prepared: 20261125T185418Z-text-check
+      edits:
+      - 6de2cffe88c03184dd8ce6745a4e6daedb14dcc4
+    - target: item:FTR-048
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:54:21.915475924Z
+      rev: af63dd1d9be74dcc9864e389372057099779530b
+      text_changed_at: 2026-11-17T19:31:15+05:30
+      why: FTR-048 says the landing is the Board at /p/:project with links from App.tsx, HomePage.tsx ('Open dashboard') and that HomePage redirects with homeTarget when there is exactly one project; DEF-082 d0c1e47 only made HomePage's emoji aria-hidden and 919b726 changed font sizes in styles.css, neither changes routing, links or the redirect plan.
+      prepared: 20261125T185421Z-text-check
+      edits:
+      - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+    - target: item:FTR-057
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:54:25.775315648Z
+      rev: af63dd1d9be74dcc9864e389372057099779530b
+      text_changed_at: 2026-11-24T12:04:18+05:30
+      why: FTR-057 names styles.css as a file its ManualGroup task edits and the review/GroupView; 919b726 only replaced raw font sizes with --fs-N steps in styles.css, which does not alter the plan's statement of what it will add there.
+      prepared: 20261125T185425Z-text-check
+      edits:
+      - 59c2c928435a6cb1ded373999754a33dcac8e81f
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:51:53.490438043Z
+      rev: 216a5abf76ad40b13ccf009c9917875eefd84807
+      text_changed_at: 2026-11-26T01:10:27+05:30
+      why: The 26 Nov edit to MNT-002 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in MNT-002 is unchanged and still matches the code.
+      prepared: 20261125T195153Z-text-check
+      edits:
+      - 7579eaf5a27b2fbde70b1cb8b356912cea82b3ae
+    branch_heads:
+      fix/DEF-082-the-monitor-fails-contrast-uses-11-12-px: af63dd1d9be74dcc9864e389372057099779530b
+    position: af63dd1d9be74dcc9864e389372057099779530b
+    docs_read:
+      CHANGELOG.md: e0e8b4c370fd5beb84c479ce9206d66ddca54d75
   affects_docs:
   - design/components/monitor.md
 history:
@@ -632,4 +809,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:07.396205337Z
-updated_at: 2026-11-25T18:59:00.025333264Z
+updated_at: 2026-11-26T03:42:42.106679494Z

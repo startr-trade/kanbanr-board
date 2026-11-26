@@ -280,6 +280,386 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-26T03:43:05.835245058Z
+    rev: 92fb9e1f96fab31e
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: d0b3f7a9917c03ef
+      "requirements/R-1/tests/judgement::tests::a_second_manual_test_is_refused": 3c03ebe0ef208b15
+      "requirements/R-1/tests/judgement::tests::an_item_that_already_had_two_keeps_them_until_one_is_added_or_renamed": 12ad8df39950884d
+      "requirements/R-1/tests/local_mode::feature_define_refuses_a_second_manual_test": 0c9ca03798d0bdbd
+      requirements/R-2: 924e75c472fa6652
+      "requirements/R-2/tests/judgement::tests::a_manual_test_must_say_what_the_person_judges": e9f30220a5634626
+      "requirements/R-2/tests/judgement::tests::a_test_that_says_what_a_person_judges_is_accepted": fe401698f999e42d
+      "requirements/R-2/tests/judgement::tests::observable_wording_is_refused_with_the_kind_to_use": 80ad338aec2ea731
+      requirements/R-3: 8e1d2faecf3a36ce
+      "requirements/R-3/tests/local_mode::finish_completes_an_item_whose_only_open_test_is_a_judgement_test": 9967507f7957c370
+      "requirements/R-3/tests/readiness::tests::a_judgement_test_never_holds_an_items_gate": 124182bd33665311
+      requirements/R-4: 2662a7b429c57489
+      "requirements/R-4/tests/releases::tests::an_open_judgement_test_is_asked_at_the_cut": 0a1840f3498b6e88
+      requirements/R-5: 87ed8f9c7232c078
+      "requirements/R-5/tests/models::tests::a_change_to_tests_only_is_told_apart": aebed926fdf3eb53
+      "requirements/R-5/tests/review::tests::a_tests_only_change_is_marked_on_its_review_entry": c68f1de361c40580
+      "requirements/R-5/tests/store::tests::approving_a_tests_only_change_records_its_scope": d7f5cbe37313c66a
+      requirements/R-6: ea2bd9dad7383c9a
+      "requirements/R-6/tests/doctor::tests::doctor_reports_manual_tests_that_break_the_judgement_rule": 8da36e09381b85f2
+      "requirements/R-6/tests/judgement::tests::findings_name_an_item_with_two_manual_tests_or_observable_wording": d0fe479b3bfc0755
+      requirements/R-7: 914f07312d0b640d
+      "requirements/R-7/tests/models::tests::no_definition_template_offers_a_manual_test": 60c371e25e146ca2
+      statement: 06cdabf11d9862d2
+      zachman/how: 01972ff303a1fe8b
+      zachman/what: 6add08fcc034907b
+      zachman/when: c18b3202d63a956e
+      zachman/where: 6a06ac7f38532f7f
+      zachman/who: b9bbd095b9af354e
+      zachman/why: 625155c9eb1ba8ea
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/data-model.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:02:23.719860562Z
+      rev: 27406e3e2e6de75638f574d86930bfbc15416401
+      text_changed_at: 2026-11-25T15:26:54+05:30
+      why: The 25 Nov edit to design/data-model.md only added the four newer prepared-record kinds (text-check, manual-test, system-baseline, recode) to the kinds table and changed 'Four kinds' to 'Eight kinds', matching prepared::KINDS; this item's claims in the doc are untouched and still match the code.
+      prepared: 20261125T100223Z-text-check
+      edits:
+      - a6cdd365b560d9af71631d692f7bf34a6dc52854
+      - e3738bb02bdad92d3f472d02074ed29baf045222
+      - 40d0c3f9e935a09d24a9fe7d764f235c90bc8b0e
+      - 0a9bbbed3662c4aaed7cd2d08fced303a8a28e13
+      - d4b4c1269d96c72c1671725693f1243e37bfb2c0
+      - cc35d156f9d248f8a0ecb7315ad8499188942d3c
+      - 5ab9f6226d75be4dda4798ac561520de5963dc13
+      - c7e23de2d5dfaf824e550f514adaebf0c22ae010
+      - 023153bf2c2ff6aea122a179dd78472390c4725c
+      - f52db2e1323909d403379ede57776ba4d9d43011
+      - cbb03923b40127ceef1cb4fbc16868797c339085
+      - 39c2779a40750f6544671a8ad2e2f13e8da404ac
+    - target: doc:design/practice-pack-spec.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:46:51.675343282Z
+      rev: d49555fd305fda8ba5b99d5d7d64997805a339df
+      text_changed_at: 2026-11-17T19:11:41+05:30
+      why: V21 and the other 'manual:' lines say a pack has at most one manual test whose text starts with 'manual:' and names a judgement, which is the rule judgement.rs (c6933f0) enforces; its 'scope' mentions are unrelated to ApprovalEvent.scope.
+      prepared: 20261124T034651Z-text-check
+      edits:
+      - 32e2ca635a447aa92da89746ba4ed34ac473a4bb
+      - ebe056cf338ea01e801d1dc96d8225606f0781a5
+    - target: doc:notes/monitor-recommendation-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:47:00.914643641Z
+      rev: d49555fd305fda8ba5b99d5d7d64997805a339df
+      text_changed_at: 2026-11-17T19:08:58+05:30
+      why: Every 'scope' in the note is plan or sprint scope ('scope is frozen', '?scope=current'), not the ApprovalEvent.scope='tests' field FTR-039 added (d49555f); the note records its own moment (2026-11-16) accurately.
+      prepared: 20261124T034700Z-text-check
+      edits:
+      - 93309d8d98ac6e55f1b72cdfb6d6413f674f1816
+      - 83a93f56ce0d7749f4a3a9f55d8da091b7765f67
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:47:05.474762923Z
+      rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: Dated plan (2026-11-17) naming the files FTR-039 touched (doctor.rs, judgement.rs, manual.rs, readiness.rs, releases.rs, store.rs, types.ts); it records the plan at its moment and FTR-039's commits are those the plan scheduled.
+      prepared: 20261124T034705Z-text-check
+    - target: doc:notes/v080-design-decisions-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:47:12.568712173Z
+      rev: c6933f0a9f434ae445b5d52460610e1e8199f51f
+      text_changed_at: 2026-11-16T23:39:06+05:30
+      why: "A-K3 says FTR-039's one-judgement rule makes MNT-001 split its manual test into a walkthrough: test and a short 'manual:' test; judgement.rs (c6933f0) enforces exactly one 'manual:'-named judgement test per item, so the dated record is accurate."
+      prepared: 20261124T034712Z-text-check
+    - target: adr:ADR-0023
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:50:43.462590036Z
+      rev: c6933f0a9f434ae445b5d52460610e1e8199f51f
+      text_changed_at: 2026-11-25T11:47:20+05:30
+      why: "ADR-0023 says a board has at most one manual test per item named 'manual: …' with a refusal at every definition write, an item gate that never waits for a judgement test, and 'kanbanr check' naming an open one as asked at the cut or in a walkthrough; judgement.rs c6933f0, 27406e3 (check_write) and b2e8ee8 (note 'asked at the release's cut, or in a walkthrough') implement exactly that."
+      prepared: 20261125T095043Z-text-check
+      edits:
+      - 72cc4c98ed6056b51ab4b5d4b591d2a522dd812e
+      - 035385269866b4831ac8554f822ada074a847123
+    - target: item:DEF-003
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:48:03.53859163Z
+      rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb
+      text_changed_at: 2026-11-04T20:44:09+05:30
+      why: "DEF-003's design is a plan of 2026-11-04 recording check's note 'manual test not run: R-4: <name>' as a note, not a gap; FTR-039 (b2e8ee8) reworded the printed line to 'judgement test open: ... (asked at the release's cut, or in a walkthrough)' but kept it a note that leaves readiness and exit status unchanged, so the record is accurate for its moment (advisory: the line wording is superseded)."
+      prepared: 20261124T034803Z-text-check
+    - target: item:DEF-013
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:48:09.24539899Z
+      rev: d49555fd305fda8ba5b99d5d7d64997805a339df
+      text_changed_at: 2026-11-04T21:24:06+05:30
+      why: DEF-013 names review.rs and web/src/types.ts for review::pending listing finished items and PendingReview.finished; FTR-039 (d49555f) only added ReviewEntry.tests_only and a 'tests' scope on lapsed/added entries, leaving that listing and field as the item describes.
+      prepared: 20261124T034809Z-text-check
+    - target: item:DEF-043
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:48:14.954108012Z
+      rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb
+      text_changed_at: 2026-11-15T00:53:54+05:30
+      why: DEF-043's file list records what it changed (TestRef.at, Transition.origin, TestsGreen skipping later tests, accept-untested on release promote/cut); FTR-039 only added the judgement exemption to TestsGreen and a note line, additive to those, and the item's design is a plan of its own moment.
+      prepared: 20261124T034814Z-text-check
+    - target: item:DEF-050
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:48:46.941543903Z
+      rev: 1a70b19c5c69524772edd7b8b1b2c41581177ee4
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: DEF-050's 'scope' is the process scope (ProcessScope::Scoped) in write::current_item, and models.rs/prepared.rs/types.ts appear only in its file list; FTR-039's ApprovalEvent.scope='tests' (d49555f) and the prepared.rs test-fixture change (27406e3) do not touch that.
+      prepared: 20261124T034846Z-text-check
+    - target: item:DEF-072
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:49:12.361606047Z
+      rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb
+      text_changed_at: 2026-11-17T03:24:01+05:30
+      why: DEF-072 cites readiness::tests::a_docs_folded_signoff_lapses_when_the_branch_moves_on and readiness.rs Context.code_repo/branch_facts; FTR-039's readiness.rs change (b2e8ee8) only exempts judgement tests in TestsGreen, so those facts and the test still hold.
+      prepared: 20261124T034912Z-text-check
+    - target: item:DEF-073
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:49:27.087674707Z
+      rev: c6933f0a9f434ae445b5d52460610e1e8199f51f
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: "DEF-073's mention of a 'manual:' replacement test is a narrative of 2026-11-16 events; FTR-039's judgement rule (c6933f0) names tests 'manual: ...' too and does not alter what happened."
+      prepared: 20261124T034927Z-text-check
+    - target: item:DEF-076
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:52:41.542186659Z
+      rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb
+      text_changed_at: 2026-11-26T01:11:46+05:30
+      why: The 26 Nov edit to DEF-076 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in DEF-076 is unchanged and still matches the code.
+      prepared: 20261125T195241Z-text-check
+      edits:
+      - 8151d66898483e33410a252eead4a35adc773ea6
+      - 690c3bbc50307562c26fa019576792899d8d22ea
+      - 133bc300675a43cbb6e336dcc5069851f67f0116
+    - target: item:DEF-078
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:49:55.171458773Z
+      rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb
+      text_changed_at: 2026-11-17T19:27:46+05:30
+      why: DEF-078 names releases.rs (notes, ship_release, work_prepare) and main.rs (the move output prints notes_redrafted); FTR-039's releases.rs change (b2e8ee8) is only an added cut test and the main.rs change (1a70b19) is a doctor note line, so notes() and the move output are as described.
+      prepared: 20261124T034955Z-text-check
+      edits:
+      - 70dbde7b36031bcaf532835eaa3d6fb4cfb43622
+    - target: item:DEF-089
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:50:52.786624085Z
+      rev: 27406e3e2e6de75638f574d86930bfbc15416401
+      text_changed_at: 2026-11-17T19:28:30+05:30
+      why: DEF-089 names prepared.rs for one fixed 'check' field on the manual-test record (T2); FTR-039's prepared.rs change (27406e3) was only test fixtures spread one judgement test per item, so that field and its test still hold.
+      prepared: 20261124T035052Z-text-check
+      edits:
+      - cdcd7cbd5828e442172e3faf68a51d0efb0b4d9f
+      - dcaf8dc61c191e826058e5b80ca4edade4c97917
+    - target: item:DOC-010
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:52:11.108708821Z
+      rev: d49555fd305fda8ba5b99d5d7d64997805a339df
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: DOC-010 is about the agile guide's chore path and docs-folded waiting on a manual check; review.rs changed by FTR-039 (d49555f) only gained ReviewEntry.tests_only, which does not touch the guide claims.
+      prepared: 20261124T035211Z-text-check
+    - target: item:FTR-016
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:52:45.637245584Z
+      rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb
+      text_changed_at: 2026-11-26T01:10:26+05:30
+      why: The 26 Nov edit to FTR-016 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in FTR-016 is unchanged and still matches the code.
+      prepared: 20261125T195245Z-text-check
+      edits:
+      - 1155d9ed1b9077e2673917aad7ca626108d99ac1
+    - target: item:FTR-018
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:52:37.814237141Z
+      rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb
+      text_changed_at: 2026-11-08T09:29:59+05:30
+      why: "FTR-018's design of part hashes, approval_state Lapsed/added and the review queue is a plan of its own moment; FTR-039's changes are additive: ApprovalEvent.scope='tests' and tests_only_change (d49555f), judgement.rs and the check_write rule (c6933f0/27406e3), the TestsGreen judgement exemption and 'judgement test open' note (b2e8ee8/1a70b19), which leaves approval_state, content_rev and the parts logic as described (the new scope field only tags an approval of a tests-only change)."
+      prepared: 20261124T035237Z-text-check
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:52:48.56712961Z
+      rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: "FTR-033 says R-1 is the item's one 'manual:' test and R-2's became a walkthrough: test (Q16); this agrees with the judgement rule (c6933f0). Its main.rs/doctor.rs/readiness.rs/releases.rs/store.rs/types.ts mentions are file lists for baseline and profile work that FTR-039's additive changes do not contradict."
+      prepared: 20261124T035248Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-037
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:50:47.46396126Z
+      rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb
+      text_changed_at: 2026-11-24T12:03:07+05:30
+      why: FTR-037 quotes 'manual:' test names and says the harness prepares them as manual-test records and the skill limits manual tests to a person's judgement; FTR-039 now enforces that limit and changed manual.rs/prepared.rs/person.rs only in tests and fixtures, so the design still stands.
+      prepared: 20261125T095047Z-text-check
+      edits:
+      - 60483c65081590f64b0960c754bf4a3063e00466
+      - ee54443f038b7e9f500149ce77faede90f810927
+    - target: item:FTR-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:50:51.028094428Z
+      rev: 27406e3e2e6de75638f574d86930bfbc15416401
+      text_changed_at: 2026-11-25T14:37:38+05:30
+      why: FTR-038 says Manual checks hold judgement tests only after FTR-039, that FTR-039 T4 (tests_only on the review entry) lands before its T5 and an approval without parts shows no pill; d49555f added ReviewEntry.tests_only and ApprovalEvent.scope exactly so, and reviewgroups.rs changed by one line.
+      prepared: 20261125T095051Z-text-check
+      edits:
+      - 6c1b159dff898aff408d62c1b96e847389969b31
+      - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+    - target: item:FTR-041
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:53:18.958930927Z
+      rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb
+      text_changed_at: 2026-11-17T19:31:29+05:30
+      why: FTR-041's 'scope' is the releases tab scope (current|planned|past, releases::slice(scope)), unrelated to ApprovalEvent.scope; its R-6 manual test already is a single 'manual:' judgement; releases.rs gained only a cut test and types.ts only tests_only fields.
+      prepared: 20261124T035318Z-text-check
+      edits:
+      - a85739a621bc4414cce4d5002cad0a76c84d265f
+    - target: item:FTR-054
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:53:39.106149784Z
+      rev: c6933f0a9f434ae445b5d52460610e1e8199f51f
+      text_changed_at: 2026-11-17T09:19:37+05:30
+      why: FTR-054's 'manual:' mention is a description of how a walkthrough puts its checks on the target board as a batch; FTR-039's judgement rule (c6933f0) constrains only definition writes, not that batch.
+      prepared: 20261124T035339Z-text-check
+    - target: item:FTR-056
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:04:04.602763752Z
+      rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb
+      text_changed_at: 2026-11-26T00:29:39+05:30
+      why: The 26 Nov edit to FTR-056 changed one line of its design (FeaturePage reads one item through useQuery(urls.feature) and the compact index, DEF-081); what this item relies on in FTR-056 is unchanged and still matches the code.
+      prepared: 20261125T190404Z-text-check
+      edits:
+      - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+      - d8dba2813f6e7e54b641d0d32c9e98eb52103aff
+      - d30d48887f76e1e62d759d8ccb42e5ba4f4e6b5e
+    - target: item:FTR-057
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:50:58.757792315Z
+      rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb
+      text_changed_at: 2026-11-24T12:04:18+05:30
+      why: "FTR-057's description of what holds a release (later_tests_green in work_out) and of manual::waiting is unchanged by FTR-039: b2e8ee8's releases.rs diff adds only a test that an open judgement test is asked at the cut, and manual.rs changes are test fixtures."
+      prepared: 20261125T095058Z-text-check
+      edits:
+      - 59c2c928435a6cb1ded373999754a33dcac8e81f
+    - target: item:FTR-058
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:54:44.308056491Z
+      rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb
+      text_changed_at: 2026-11-17T01:03:59+05:30
+      why: FTR-058 names main.rs and web/src/types.ts for capture --junit/--rev, check, report --tests and TestTiming; FTR-039 only reworded check's manual-test note line (b2e8ee8) and added doctor and tests_only fields, none of which concern test timings.
+      prepared: 20261124T035444Z-text-check
+    - target: item:MNT-001
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:55:28.545616889Z
+      rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb
+      text_changed_at: 2026-11-25T19:31:19+05:30
+      why: "MNT-001 names the 'manual:' prefix (classify: kind manual or a name starting manual: is Manual, R-9's one manual test 'manual: the person judges the renames…'), main.rs run_tests/doctor, doctor.rs and models.rs; FTR-039 added a judgement rule (at most one manual: test per item, naming only what a person judges) and a separate doctor note, but left classification, run_tests and the one evidence warning untouched, and MNT-001's R-9 manual test and the R-8 fixture 'manual: the cart reads clearly' already satisfy the rule."
+      prepared: 20261125T185528Z-text-check
+      edits:
+      - ac903f29f7f4258420760040d402078274a60bb6
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:52:49.503979854Z
+      rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb
+      text_changed_at: 2026-11-26T01:10:27+05:30
+      why: The 26 Nov edit to MNT-002 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in MNT-002 is unchanged and still matches the code.
+      prepared: 20261125T195249Z-text-check
+      edits:
+      - 7579eaf5a27b2fbde70b1cb8b356912cea82b3ae
+    - target: item:MNT-007
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:55:31.457881102Z
+      rev: d49555fd305fda8ba5b99d5d7d64997805a339df
+      text_changed_at: 2026-11-17T03:22:28+05:30
+      why: MNT-007's 'scope' is 'systemd-run --user --scope' for the local build lock, unrelated to ApprovalEvent.scope that FTR-039 added.
+      prepared: 20261124T035531Z-text-check
+    - target: item:MNT-009
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:39:35.946792529Z
+      rev: b2e8ee885f602201ed23878048d8f793cfa2e3cb
+      text_changed_at: 2026-11-25T16:04:47+05:30
+      why: The 25 Nov edit to MNT-009's spec only replaced its Affects-docs line naming docs/guide/reference/cli.md with a note that the hand-written command reference is unchanged; this item's claims in MNT-009 are untouched and still hold.
+      prepared: 20261125T103935Z-text-check
+      edits:
+      - 7d5c50d3ee74e60b19cdd703a40109aaa958656f
+    - target: item:MNT-011
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:56:40.153351537Z
+      rev: d49555fd305fda8ba5b99d5d7d64997805a339df
+      text_changed_at: 2026-11-17T19:29:45+05:30
+      why: "MNT-011 says each edited item records tests-only approval with scope 'tests' and that a kept manual test is the item's one judgement test worded 'manual: ...'; this is exactly what d49555f (ApprovalEvent.scope='tests') and c6933f0 (the rule) built."
+      prepared: 20261124T035640Z-text-check
+      edits:
+      - b332fef3f1bb7dcec87d4551a14ac9ef67411bf2
+    branch_heads:
+      feat/FTR-039-a-manual-check-is-only-for-a-person-s-ju: 01f500921e979989628be8ecc955d0a1fcc4664d
+      fix/FTR-039-review-groups-fixture: 3b334a13afcb098432d1b64f632d9b18129a7bf6
   affects_docs:
   - design/data-model.md
   - notes/feature-definition-method.md
@@ -288,4 +668,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T17:43:08.799193711Z
-updated_at: 2026-11-25T19:44:29.690280419Z
+updated_at: 2026-11-26T03:43:05.836192588Z

@@ -295,6 +295,542 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-26T03:43:14.825881345Z
+    rev: d27452a3fad78a9d
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 86013b86f7f36b7b
+      requirements/R-1/tests/test_docs_layout.TestLayout.test_book_source_is_docs_guide: 182e7d94bed63d78
+      requirements/R-1/tests/test_docs_layout.TestLayout.test_summary_paths_match_the_pre_rename_summary: 57e3388d8c268eee
+      requirements/R-2: 96641e41664d320a
+      "requirements/R-2/tests/diagrams::tests::the_books_diagrams_pass_the_lint": 2d5d9939ffeb82c9
+      "requirements/R-2/tests/server::contract_matches_openapi": 9b9c44a5b2234c1d
+      requirements/R-2/tests/test_docs_layout.TestLayout.test_no_live_reference_to_docs_src_remains: e1ab073f6899f40c
+      requirements/R-3: 58f75da9c5c53822
+      "requirements/R-3/tests/releaseprep::tests::resolve_on_branch_prefers_todays_path_then_the_newest_earlier_one": deef0cca7cb4a239
+      "requirements/R-3/tests/releases::tests::a_listing_missing_on_the_branch_falls_back_to_an_earlier_configured_path": ccdf58211a423583
+      "requirements/R-3/tests/releases::tests::a_patch_links_its_parent_notes_from_the_template_its_own_notes_came_from": c9a94e1a570da0c0
+      "requirements/R-3/tests/releases::tests::a_patch_of_an_older_release_prepares_at_the_paths_its_branch_has": 354143a899a89d08
+      "requirements/R-3/tests/releases::tests::a_pre_move_patch_draft_is_redrafted_when_stale": 2687d82c253d90e0
+      "requirements/R-3/tests/releases::tests::prepare_paths_fall_back_only_when_todays_path_is_absent_on_the_branch": 522ee5055a0ed697
+      requirements/R-4: ee9e2067634bfd9f
+      "requirements/R-4/tests/local_mode::release_notes_of_a_release_shipped_before_the_move_still_print": 28212f07dbd816da
+      "requirements/R-4/tests/releases::tests::a_release_with_no_recorded_path_is_found_at_an_earlier_configured_path": f8d54701c50fe26d
+      "requirements/R-4/tests/releases::tests::missing_notes_name_every_path_tried": 68abef8e8fdc21c1
+      "requirements/R-4/tests/releases::tests::notes_are_read_at_the_path_they_were_written_to_after_the_path_changes": f1cf90389cf9f279
+      requirements/R-5: 570e5cb9703cf5d1
+      "requirements/R-5/tests/diagrams::tests::the_books_diagrams_pass_the_lint": 2d5d9939ffeb82c9
+      requirements/R-5/tests/test_docs_layout.TestLayout.test_docs_system_exists_and_is_not_in_the_book: a0dea942e85eb5a8
+      statement: 8b0c809f103ed67a
+      zachman/how: cfb3ed16120589e7
+      zachman/what: 9043f12100b5d5d5
+      zachman/when: e238a1e00a9a28df
+      zachman/where: 236b4996093d6ccf
+      zachman/who: 8e68cb1de338e283
+      zachman/why: 935ab0163b0a369e
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/overview.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:03:25.034195197Z
+      rev: 15e5561579db1049939cc964df82f54cd2445b74
+      text_changed_at: 2026-11-25T15:26:55+05:30
+      why: The 25 Nov edit to design/overview.md only dropped 'proposed' after the ADR-0027 link (it is accepted); this item's lines in the overview are untouched and still match the code.
+      prepared: 20261125T100325Z-text-check
+      edits:
+      - d01d62d57b5414472f6057616900b1f76dad8797
+      - 2f6abf323a102693e55000795eab76ec88174afa
+      - 9c1b7449b967ee3dbbd5607492efa202c1f30678
+      - 5d262f80bc3f6e167f0c2cf3d51bb2e27eb4f703
+      - 48bc48ea07abce74cff38f560ab2ec2390700414
+      - 4028a1dc09ab8a4df6243706e4cb5304516f54db
+      - 01deebb79d76b36efc4f9f4c9ae3101fbeab15b5
+      - facd050bbdfd9a796a0237c0118d38a71af52c25
+    - target: doc:notes/design-review-2026-11-15-b.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:37:52.865678622Z
+      rev: 43ebf640a84ce813b1a98cb08908fea2a9568777
+      text_changed_at: 2026-11-15T20:29:26+05:30
+      why: "Read the note's two docs/src mentions: it records that the staged specs of 15 Nov kept docs/src because they landed before MNT-002, which was true of that review and is a dated record, not a statement of today's layout."
+      prepared: 20261117T133752Z-text-check
+    - target: doc:notes/design-review-2026-11-15.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:37:59.446644634Z
+      rev: 43ebf640a84ce813b1a98cb08908fea2a9568777
+      text_changed_at: 2026-11-15T20:29:37+05:30
+      why: "Read the dated review note's MNT-002 rows and the docs/src paths finding (MNT-002 builds first, later items say docs/guide, FTR-033's approved where text kept): it describes the plan of 15 Nov and matches MNT-002 as built, which landed first."
+      prepared: 20261117T133759Z-text-check
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:38:10.761670012Z
+      rev: 43ebf640a84ce813b1a98cb08908fea2a9568777
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: "Read the build plan's X7 rule and the MNT-002 lines (M1-M4, M6a, M7a first and alone, M5 inside the releases.rs chain) against MNT-002's tasks: T1-T7 and T9 are completed in that order and only the M6b board switch is left."
+      prepared: 20261117T133810Z-text-check
+    - target: item:DEF-034
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:38:19.376162961Z
+      rev: 43ebf640a84ce813b1a98cb08908fea2a9568777
+      text_changed_at: 2026-11-17T01:03:50+05:30
+      why: DEF-034 names its docs as docs/src paths but says twice (Corrections and Wave and order) to read them as docs/guide once MNT-002 M1-M4 lands, and MNT-002 landed M1-M4 first as it states.
+      prepared: 20261117T133819Z-text-check
+    - target: item:DEF-036
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:38:26.196422891Z
+      rev: 43ebf640a84ce813b1a98cb08908fea2a9568777
+      text_changed_at: 2026-11-10T21:14:09+05:30
+      why: DEF-036's notes-path record and fall-back through the config's history are the base MNT-002 generalises (notes_templates is now a projection of past_prepare_configs in releases.rs); its docs/src mention is the dated 9 Nov incident, not a claim about today's layout.
+      prepared: 20261117T133826Z-text-check
+    - target: item:DEF-066
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:38:32.20982504Z
+      rev: 1f4623df3ca76892962e59da6137b48878065b8e
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: DEF-066 lists its repository docs at docs/src and itself says they are docs/guide after MNT-002; it was a v0.7.0 item, so those paths record what shipped then and the gloss matches the move.
+      prepared: 20261117T133832Z-text-check
+    - target: item:DEF-068
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:38:38.798055048Z
+      rev: 89fc67cbb9feec4d43e159171f51a8913c22be02
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: DEF-068 (shipped in v0.7.0) records its docs at docs/src as they were then and says capture reads unittest's id form, which is the form MNT-002's test_docs_layout tests rely on and use; nothing it states changed.
+      prepared: 20261117T133838Z-text-check
+    - target: item:DEF-071
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:15:31.663408349Z
+      rev: 43ebf640a84ce813b1a98cb08908fea2a9568777
+      text_changed_at: 2026-11-17T19:31:08+05:30
+      why: MNT-002 moved the book from docs/src to docs/guide and added tools/docs/sync.sh; DEF-071 writes its docs paths as docs/guide/... (lines 90, 139, 178-187), and its one old docs/src/reference/openapi.json is a completed task's record, not a live instruction.
+      prepared: 20261124T041531Z-text-check
+      edits:
+      - da9644c71e95c55ca69344715db18d1ecfaf4327
+    - target: item:DEF-077
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:38:55.075501783Z
+      rev: 43ebf640a84ce813b1a98cb08908fea2a9568777
+      text_changed_at: 2026-11-17T03:31:25+05:30
+      why: DEF-077 already names its docs as docs/guide and places itself fifth in the releases.rs chain before MNT-002 M5, which is where the plan and MNT-002's build order put it.
+      prepared: 20261117T133855Z-text-check
+    - target: item:DEF-078
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:17:08.562527138Z
+      rev: 43ebf640a84ce813b1a98cb08908fea2a9568777
+      text_changed_at: 2026-11-17T19:27:46+05:30
+      why: DEF-078's docs targets are docs/guide/using/processes.md and tools/docs/sync.sh, the layout MNT-002 made; its release-notes path examples (docs/guide/releases/v0.6.1.md) match the moved book.
+      prepared: 20261124T041708Z-text-check
+      edits:
+      - 70dbde7b36031bcaf532835eaa3d6fb4cfb43622
+    - target: item:DEF-079
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:43:47.100546245Z
+      rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+      text_changed_at: 2026-11-26T01:10:24+05:30
+      why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+      prepared: 20261125T194347Z-text-check
+      edits:
+      - c5791fcc357a0fdea6926b22fe2b20a111f0df8f
+    - target: item:DEF-080
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:43:51.07539579Z
+      rev: 43ebf640a84ce813b1a98cb08908fea2a9568777
+      text_changed_at: 2026-11-26T01:10:24+05:30
+      why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+      prepared: 20261125T194351Z-text-check
+      edits:
+      - 952802daea05ae7b89edf3f012598f7d5f970000
+      - de2b8074cc4bfc7ec2ac69d18f4e876d660e0471
+    - target: item:DEF-081
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:20:22.095858976Z
+      rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+      text_changed_at: 2026-11-17T19:27:07+05:30
+      why: DEF-081 says every path is docs/guide/... once MNT-002 M1-M4 land and lists docs/guide/reference/http-api.md; the single docs/src/reference/openapi.json flag is no longer in its text.
+      prepared: 20261124T042022Z-text-check
+      edits:
+      - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+    - target: item:DEF-082
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:40:20.544565581Z
+      rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+      text_changed_at: 2026-11-17T05:07:54+05:30
+      why: DEF-082 names the-monitor.md under docs/src in its Where and Affects lists but says in Wave and order to read docs/src as docs/guide once MNT-002 M1-M4 lands, which it did.
+      prepared: 20261117T134020Z-text-check
+    - target: item:DEF-085
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:40:29.853416505Z
+      rev: 1f4623df3ca76892962e59da6137b48878065b8e
+      text_changed_at: 2026-11-17T02:51:19+05:30
+      why: DEF-085 names the changelog mirror as docs/guide/project/changelog.md and says user docs live under docs/guide, which is where MNT-002 put sync.sh's mirror; nothing it states about scm hints is touched.
+      prepared: 20261117T134029Z-text-check
+    - target: item:DEF-086
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:40:31.695524585Z
+      rev: 89fc67cbb9feec4d43e159171f51a8913c22be02
+      text_changed_at: 2026-11-17T04:26:02+05:30
+      why: DEF-086 states its docs live under docs/guide per MNT-002 and its change is skill wording and a changelog line; the move leaves both true.
+      prepared: 20261117T134031Z-text-check
+    - target: item:DEF-087
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:40:39.057727973Z
+      rev: 1f4623df3ca76892962e59da6137b48878065b8e
+      text_changed_at: 2026-11-17T05:57:32+05:30
+      why: DEF-087 says its user docs live under docs/guide (walkthrough.md) per MNT-002, whose M2 moved the walkthrough fixtures' guide paths; its runbook 'since' rule is unaffected.
+      prepared: 20261117T134039Z-text-check
+    - target: item:DEF-088
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:40:46.927166872Z
+      rev: 43ebf640a84ce813b1a98cb08908fea2a9568777
+      text_changed_at: 2026-11-17T06:00:10+05:30
+      why: DEF-088 says MNT-002 M5 later routes set_release_notes through PreparePaths and rebases on it; set_release_notes in releases.rs does take its paths from PreparePaths and MNT-002's T5 is completed after DEF-088's chain position.
+      prepared: 20261117T134046Z-text-check
+    - target: item:DEF-089
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:20:33.559888578Z
+      rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+      text_changed_at: 2026-11-17T19:28:30+05:30
+      why: DEF-089 states 'Per MNT-002 (conflicts X7), the user docs live under docs/guide/' and names docs/guide/reference/cli.md and docs/guide/project/walkthrough.md, matching the layout MNT-002 made.
+      prepared: 20261124T042033Z-text-check
+      edits:
+      - cdcd7cbd5828e442172e3faf68a51d0efb0b4d9f
+      - dcaf8dc61c191e826058e5b80ca4edade4c97917
+    - target: item:DEF-092
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:40:54.622350022Z
+      rev: 89fc67cbb9feec4d43e159171f51a8913c22be02
+      text_changed_at: 2026-11-17T02:10:52+05:30
+      why: DEF-092 states its user docs live under docs/guide per MNT-002 and concerns the generated-block convention in CLAUDE.md and data-flow.md, which MNT-002's path move does not touch.
+      prepared: 20261117T134054Z-text-check
+    - target: item:DEF-093
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:41:02.50750847Z
+      rev: 43ebf640a84ce813b1a98cb08908fea2a9568777
+      text_changed_at: 2026-11-17T01:35:49+05:30
+      why: DEF-093 names its docs under docs/guide (cli.md, with-claude.md) and says so per MNT-002; its recover-summary design touches nothing MNT-002 moved.
+      prepared: 20261117T134102Z-text-check
+    - target: item:DEF-097
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:41:09.033254316Z
+      rev: 89fc67cbb9feec4d43e159171f51a8913c22be02
+      text_changed_at: 2026-11-17T04:26:05+05:30
+      why: DEF-097 says MNT-002's claude.rs comment edits had already landed before its change; MNT-002's M2 lists claude.rs comments at :199 and :247, both completed, so the order it states holds.
+      prepared: 20261117T134109Z-text-check
+    - target: item:DOC-011
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:41:19.164447988Z
+      rev: 1f4623df3ca76892962e59da6137b48878065b8e
+      text_changed_at: 2026-11-17T01:48:56+05:30
+      why: DOC-011 quotes the guides at docs/src as they stood on main at 981eec4 and says MNT-002 moves them to docs/guide, which edits the guides there; test_guides.py as built has GUIDES = docs/guide/guides, the path it expects.
+      prepared: 20261117T134119Z-text-check
+    - target: item:FTR-003
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:21:30.429421399Z
+      rev: 89fc67cbb9feec4d43e159171f51a8913c22be02
+      text_changed_at: 2026-11-17T19:27:59+05:30
+      why: FTR-003 names docs/guide/reference/openapi.json, docs/guide/reference/cli.md and docs/guide/architecture/overview.md, all paths of MNT-002's layout, and its other flagged names (openapi.rs, check-api-types.mjs) were not changed by MNT-002 in meaning.
+      prepared: 20261124T042130Z-text-check
+      edits:
+      - 21f5ec683932fe928f60ee4ced05acd21b51bd10
+    - target: item:FTR-004
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:41:35.222640652Z
+      rev: 15e5561579db1049939cc964df82f54cd2445b74
+      text_changed_at: 2026-11-17T01:47:39+05:30
+      why: FTR-004 names docs/guide and docs/system as MNT-002's layout and reads the repository docs root as docs/; docs/guide, docs/system and its README exist as built, so every path it states holds.
+      prepared: 20261117T134135Z-text-check
+    - target: item:FTR-005
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:43:55.143609972Z
+      rev: 43ebf640a84ce813b1a98cb08908fea2a9568777
+      text_changed_at: 2026-11-26T01:11:11+05:30
+      why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+      prepared: 20261125T194355Z-text-check
+      edits:
+      - 3ec351071a5a1e799fcb39de5b4f0ffe8141c6e4
+      - 4494444ed73af6068abaadf1518d1416c84acfc5
+    - target: item:FTR-006
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:43:59.331627044Z
+      rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+      text_changed_at: 2026-11-26T01:10:26+05:30
+      why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+      prepared: 20261125T194359Z-text-check
+      edits:
+      - 9de0b0e2781821806718d729491b3b4778adfb61
+      - 9bff4706d173163cc0a10b782f5f571076343654
+    - target: item:FTR-016
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:44:03.706212425Z
+      rev: 43ebf640a84ce813b1a98cb08908fea2a9568777
+      text_changed_at: 2026-11-26T01:10:26+05:30
+      why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+      prepared: 20261125T194403Z-text-check
+      edits:
+      - 1155d9ed1b9077e2673917aad7ca626108d99ac1
+    - target: item:FTR-030
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:44:07.836430705Z
+      rev: 15e5561579db1049939cc964df82f54cd2445b74
+      text_changed_at: 2026-11-26T01:11:47+05:30
+      why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+      prepared: 20261125T194407Z-text-check
+      edits:
+      - bbf2e7d95b05eb4d3d88261de0f8420efcd07ed1
+      - 0e758012751c9402eef268f1d04e1f228ced816d
+      - f0d1a099bb1521c8c0c38aa67d70c08fa9f85eda
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:23:06.687597969Z
+      rev: 43ebf640a84ce813b1a98cb08908fea2a9568777
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: FTR-033 line 201 says the book's source moves from docs/src to docs/guide (MNT-002 M1-M4) so every docs path is docs/guide/..., and its openapi.json and baseline.md paths use that layout.
+      prepared: 20261124T042306Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-035
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:23:37.63903062Z
+      rev: 43ebf640a84ce813b1a98cb08908fea2a9568777
+      text_changed_at: 2026-11-17T19:31:26+05:30
+      why: FTR-035 states its docs paths are in the layout after MNT-002 (docs/src -> docs/guide) and runs tools/docs/sync.sh, the script MNT-002 added; the paths it lists exist.
+      prepared: 20261124T042337Z-text-check
+      edits:
+      - 75a076d4891c2e8f87dd28f6e373dea46d74cbfc
+    - target: item:FTR-039
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:53:17.317868831Z
+      rev: 43ebf640a84ce813b1a98cb08908fea2a9568777
+      text_changed_at: 2026-11-26T01:14:29+05:30
+      why: The 26 Nov edit to FTR-039's spec only dropped docs/guide/using/with-claude.md from its Affects docs (the guide needed no change); what this item relies on in FTR-039 is unchanged and still matches the code.
+      prepared: 20261125T195317Z-text-check
+      edits:
+      - 21172a87bc63e19505ef32a88ae7c3206536c262
+      - 793c0da604bfcd343ce6d4e8e29a77d449215355
+      - 942705a697d53f7907e3b0ce64843f47a2259354
+    - target: item:FTR-041
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:27:50.927012669Z
+      rev: 43ebf640a84ce813b1a98cb08908fea2a9568777
+      text_changed_at: 2026-11-17T19:31:29+05:30
+      why: FTR-041 still lists docs/src/... in some task lines, but its wave line says 'Read docs/src/... as docs/guide/... (X7)' and its docs commit changed docs/guide/using/the-monitor.md, so the text is right against MNT-002's move.
+      prepared: 20261124T042750Z-text-check
+      edits:
+      - a85739a621bc4414cce4d5002cad0a76c84d265f
+    - target: item:FTR-046
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:32:12.374008198Z
+      rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+      text_changed_at: 2026-11-25T16:56:12+05:30
+      why: The 25 Nov edits to FTR-046 changed only R-11 (markdown at full width, the person's decision) and the spec lines naming the old 80ch measure and the renamed check; what this item relies on in FTR-046 (the shared components and tokens) is unchanged.
+      prepared: 20261125T113212Z-text-check
+      edits:
+      - 25eda99138853088d85c978bfe6ffb92987f8431
+      - f687232f0f74a1dc6465bbb5fc35be822bcef1a2
+    - target: item:FTR-049
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:30:12.89000042Z
+      rev: 43ebf640a84ce813b1a98cb08908fea2a9568777
+      text_changed_at: 2026-11-17T19:31:16+05:30
+      why: FTR-049 names docs/guide/using/the-monitor.md, docs/guide/reference/cli.md and docs/guide/reference/data-layout.md, the MNT-002 layout; the docs/src openapi flag is no longer in its text.
+      prepared: 20261124T043012Z-text-check
+      edits:
+      - 0b653f6aa2bb73d7910d7eb18db1b519971904de
+    - target: item:FTR-057
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:54:51.530852823Z
+      rev: 43ebf640a84ce813b1a98cb08908fea2a9568777
+      text_changed_at: 2026-11-24T12:04:18+05:30
+      why: FTR-057 names docs/src/reference/openapi.json, tools/docs/sync.sh and the-monitor.md and says in its wave note 'Read docs/src/… as docs/guide/… (X7)'; MNT-002 1f4623d/89fc67c did exactly that move (sync.sh still exists), so the text plus its own note is accurate.
+      prepared: 20261125T095451Z-text-check
+      edits:
+      - 59c2c928435a6cb1ded373999754a33dcac8e81f
+    - target: item:FTR-059
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:43:07.868897112Z
+      rev: 89fc67cbb9feec4d43e159171f51a8913c22be02
+      text_changed_at: 2026-11-17T03:20:47+05:30
+      why: FTR-059 says its user docs live under docs/guide per MNT-002 and its hook-rules design is unrelated to the move.
+      prepared: 20261117T134307Z-text-check
+    - target: item:FTR-060
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:43:09.688977699Z
+      rev: 89fc67cbb9feec4d43e159171f51a8913c22be02
+      text_changed_at: 2026-11-17T04:33:53+05:30
+      why: FTR-060 states its docs paths as docs/guide because MNT-002 renames docs/src on day 1, which is how MNT-002 was built; its task-graph design does not touch the layout.
+      prepared: 20261117T134309Z-text-check
+    - target: item:FTR-061
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:43:11.521358972Z
+      rev: 43ebf640a84ce813b1a98cb08908fea2a9568777
+      text_changed_at: 2026-11-17T03:45:19+05:30
+      why: FTR-061 names docs/guide paths and says MNT-002 renames docs/src on day 1, matching the landed move; the plan and forecast design is independent of it.
+      prepared: 20261117T134311Z-text-check
+    - target: item:FTR-062
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:43:13.335858491Z
+      rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+      text_changed_at: 2026-11-17T04:51:21+05:30
+      why: FTR-062 lists docs/guide paths and the same day-1 rename note, which holds; the build-slot coordination it describes does not depend on the layout.
+      prepared: 20261117T134313Z-text-check
+    - target: item:FTR-063
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:43:15.265994611Z
+      rev: 1f4623df3ca76892962e59da6137b48878065b8e
+      text_changed_at: 2026-11-17T07:04:13+05:30
+      why: FTR-063 writes docs/guide/project/walkthrough.md and says the guide lives under docs/guide by build time; that path exists on the line after MNT-002.
+      prepared: 20261117T134315Z-text-check
+    - target: item:MNT-001
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:56:07.048919726Z
+      rev: 89fc67cbb9feec4d43e159171f51a8913c22be02
+      text_changed_at: 2026-11-25T19:31:19+05:30
+      why: MNT-001 already writes its doc paths as docs/guide/… and says MNT-002 renames docs/src before any other branch is cut (line 120); MNT-002's 1f4623d/89fc67c only repointed docs/src to docs/guide in docs.yml, Makefile, sync.sh and doc comments/include_str! in main.rs, models.rs, so its statements about main.rs run_tests, dispatch.rs, routes.rs and models.rs are unaffected and its 'docs.yml build' mention is a test-name description.
+      prepared: 20261125T185607Z-text-check
+      edits:
+      - ac903f29f7f4258420760040d402078274a60bb6
+    - target: item:MNT-007
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:43:34.392863381Z
+      rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+      text_changed_at: 2026-11-17T03:22:28+05:30
+      why: MNT-007 says its and MNT-002's tracked test names stay as they are and that it builds after MNT-002 because both edit ci.yml; test_docs_layout.TestLayout names are unchanged and MNT-002 landed first.
+      prepared: 20261117T134334Z-text-check
+    - target: item:MNT-008
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:43:39.647292847Z
+      rev: 89fc67cbb9feec4d43e159171f51a8913c22be02
+      text_changed_at: 2026-11-13T19:12:48+05:30
+      why: MNT-008 is the whole-second commit-time lesson (L-45) MNT-002 cites for committing the config change as its own commit; its fix to docs_board and the readiness test says nothing about the docs layout and still holds.
+      prepared: 20261117T134339Z-text-check
+    - target: item:MNT-010
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:56:10.930293554Z
+      rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+      text_changed_at: 2026-11-25T21:40:09+05:30
+      why: MNT-010 names ci.yml's rust job, release.yml, Makefile:41-42 (test/itest), ci_local.py and sync.sh; MNT-002's commits only rewrote docs/src paths to docs/guide in ci.yml/release.yml/Makefile (the changelog diff check, same line count) and added a 'docs layout holds' step and PLAN entry, so the Makefile test/itest lines, the rust job and its 'at main (981eec4)' snapshot are still accurate.
+      prepared: 20261125T185610Z-text-check
+      edits:
+      - 7c4ab77b86d2f21d91d6c7c5ae708f1c20e219fc
+    - target: item:MNT-012
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:30:53.019571756Z
+      rev: 3394c9acbcbe9f6f33ab4cab1d541a60402898ef
+      text_changed_at: 2026-11-21T09:28:09+05:30
+      why: MNT-012 says 'per MNT-002 (X7) the user docs live under docs/guide/' and puts hosting.md at docs/guide/using/hosting.md and runs tools/docs/sync.sh, matching MNT-002's layout.
+      prepared: 20261124T043053Z-text-check
+      edits:
+      - 56e2262997fd835bdf24ddf04629e289675f9957
+    branch_heads:
+      feat/MNT-002-lay-out-docs-guide-and-docs-system: 43ebf640a84ce813b1a98cb08908fea2a9568777
+    position: 43ebf640a84ce813b1a98cb08908fea2a9568777
+    docs_read:
+      CHANGELOG.md: 1485771661e1bdb6fcd6fe2aca6ba52e60237df5
+      CONTRIBUTING.md: f1c666af07f372532300655f62ac15e414e36f84
+      README.md: f2614b4d808ca220339045e6376e9e210221b451
+      docs/guide/architecture/overview.md: 4f436c5521353d7353838853724081a2cc80d9aa
+      docs/guide/project/contributing.md: c061d38df0da77b838cc2f4a610593ddfc2dee97
+      docs/guide/reference/cli.md: f03ecbd23faac459ee684ed276e73e4fd0e53d69
+      docs/guide/reference/http-api.md: 968ad17029dba77eda29c67f61a55ac2975a4c2f
+      docs/guide/using/processes.md: c12069971837ece8d8282830e7cb934841bd1c4c
+      docs/system/README.md: 27de036974652278562fac684043cfc4afbf0a2a
+      skill/kanbanr/SKILL.md: 30440bb4245a72ac41c2b68f5e04712d1ee5cf13
   affects_docs:
   - design/overview.md
 history:
@@ -302,4 +838,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243298163Z
-updated_at: 2026-11-25T19:40:27.155943887Z
+updated_at: 2026-11-26T03:43:14.826983254Z

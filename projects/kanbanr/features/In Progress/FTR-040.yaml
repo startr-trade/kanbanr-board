@@ -382,6 +382,292 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-26T03:43:08.641284285Z
+    rev: b6c31ccbf080ef30
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 1fd5427c74ab5a65
+      "requirements/R-1/tests/boards::tests::open_lists_each_boards_projects_in_list_order": 5252fe626bd44fca
+      "requirements/R-1/tests/several_boards::a_project_route_answers_from_its_own_board": 8937c366c4e99a90
+      "requirements/R-1/tests/several_boards::one_server_lists_both_boards_projects": ae25628816ba6e5e
+      requirements/R-10: ca989ddcc2c40f33
+      "requirements/R-10/tests/several_boards::a_list_of_one_board_serves_as_the_data_folder_did": c1bd2bba45f07191
+      "requirements/R-10/tests/view_daemon::view_daemon_serves_local_data_without_auth": 44bb18c0bad42a53
+      requirements/R-11: 7171190baa724811
+      "requirements/R-11/tests/several_boards::a_global_read_answers_the_first_board_unless_one_is_named": 6bee1585bcac5b02
+      requirements/R-2: e8009f9a028c4a06
+      "requirements/R-2/tests/several_boards::no_board_folder_changes_while_served": 44cb14dd1a298892
+      "requirements/R-2/tests/several_boards::write_routes_are_absent_with_boards": 623ec4439b60a291
+      "requirements/R-2/tests/view_daemon::serve_with_board_refuses_allow_writes": 9babdba17c32c92f
+      requirements/R-3: 05e213e8c35f46a2
+      "requirements/R-3/tests/boards::tests::a_folder_without_projects_is_refused": d7e95e461808b431
+      "requirements/R-3/tests/boards::tests::a_project_on_two_boards_is_refused_naming_both": 5a462b6bc1a2cf38
+      "requirements/R-3/tests/boards::tests::two_boards_with_one_name_are_refused": 94d93af356f37fc1
+      "requirements/R-3/tests/view_daemon::serve_with_board_and_data_dir_is_refused": 4baa54e5fc6c452d
+      requirements/R-4: 7d459e763b7b32d2
+      "requirements/R-4/tests/boards::tests::each_boards_store_reads_its_own_folder": f9b5dcee9c1b3057
+      "requirements/R-4/tests/several_boards::each_projects_activity_comes_from_its_own_board": b16f7523236dfd75
+      requirements/R-5: f6f4dfe0cd9c3a92
+      "requirements/R-5/tests/several_boards::a_dependency_on_another_boards_project_is_not_resolved": f4996ffbd173127a
+      "requirements/R-5/tests/web::check_feature_page_marks_a_dependency_on_another_board_external": db16f955e6451354
+      requirements/R-6: 8be647b76dee5caf
+      "requirements/R-6/tests/several_boards::a_change_on_the_second_board_fires_its_projects_event": 71255b5a604c6f58
+      requirements/R-7: 4aa3196bddd0c85f
+      "requirements/R-7/tests/boards::tests::a_project_added_later_to_a_second_board_is_served_from_the_first": e2764236b6686475
+      "requirements/R-7/tests/several_boards::the_board_list_reports_a_later_conflict": 73a785470ca8425c
+      requirements/R-8: a2e4c563016d6ffb
+      "requirements/R-8/tests/boards::tests::a_board_that_is_not_a_repository_is_served_and_says_why_it_has_no_history": a7f2d1263ad9e610
+      "requirements/R-8/tests/server::contract_matches_openapi": 9b9c44a5b2234c1d
+      "requirements/R-8/tests/several_boards::the_board_list_names_each_boards_projects_and_last_commit": 1af318aede9f3c87
+      requirements/R-9: 30d4f523a3aea3df
+      "requirements/R-9/tests/manual: the person judges whether, on a two-board site's home page, they can tell without help which board each project comes from and how recent each board is": 4149dbb9f8f69153
+      "requirements/R-9/tests/web::check_home_groups_projects_by_board": ee9e3bddc785edf6
+      statement: 783fda1c61a8482e
+      zachman/how: b10cd6a359c5b232
+      zachman/what: d5ba6dfc6905b027
+      zachman/when: 1c5c4b4b8aed0a28
+      zachman/where: 36db23df69eaad1e
+      zachman/who: b498071ebd5c7718
+      zachman/why: 0435cfc4d46642b9
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/overview.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:02:27.64771241Z
+      rev: e1888672c83c7c967affcfc990065a5108ceebb0
+      text_changed_at: 2026-11-25T15:26:55+05:30
+      why: The 25 Nov edit to design/overview.md only dropped 'proposed' after the ADR-0027 link (it is accepted); this item's lines in the overview are untouched and still match the code.
+      prepared: 20261125T100227Z-text-check
+      edits:
+      - 2f6abf323a102693e55000795eab76ec88174afa
+      - 9c1b7449b967ee3dbbd5607492efa202c1f30678
+      - 5d262f80bc3f6e167f0c2cf3d51bb2e27eb4f703
+      - 48bc48ea07abce74cff38f560ab2ec2390700414
+      - 4028a1dc09ab8a4df6243706e4cb5304516f54db
+      - 01deebb79d76b36efc4f9f4c9ae3101fbeab15b5
+      - facd050bbdfd9a796a0237c0118d38a71af52c25
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:56:26.760555123Z
+      rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: A dated build plan (17 Nov 2026) naming FTR-040's touch points (ci.yml, dispatch.rs, openapi.rs, routes.rs, FeaturePage/HomePage, types.ts); the FTR-040 commits changed exactly those files, so the note records its moment accurately.
+      prepared: 20261124T035626Z-text-check
+    - target: adr:ADR-0025
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:51:32.510162985Z
+      rev: e1888672c83c7c967affcfc990065a5108ceebb0
+      text_changed_at: 2026-11-25T11:47:20+05:30
+      why: ADR-0025 decides one server run as 'kanbanr serve --board /boards/<name>' once per board over read-only checkouts, and says a wrong owner or shallow clone shows as 'history can't be read' in /api/boards; FTR-040 e188867/f8fd209/a294640 built the repeatable --board flag and GET /api/boards with history_unreadable, and HomePage.tsx:43 prints that exact phrase.
+      prepared: 20261125T095132Z-text-check
+      edits:
+      - 9bd4d8a1e08caf2f98304d70ab8e930ae8114987
+      - 035385269866b4831ac8554f822ada074a847123
+    - target: item:DEF-067
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:57:36.272522639Z
+      rev: e1888672c83c7c967affcfc990065a5108ceebb0
+      text_changed_at: 2026-11-16T17:15:54+05:30
+      why: DEF-067 names KANBANR_DATA_DIR only as an env var its integration test removes (env_remove); e188867 changes how serve treats that variable with --board and not the setup/commit path, so the claim holds.
+      prepared: 20261124T035736Z-text-check
+    - target: item:DEF-080
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:52:53.527032381Z
+      rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+      text_changed_at: 2026-11-26T01:10:24+05:30
+      why: The 26 Nov edit to DEF-080 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in DEF-080 is unchanged and still matches the code.
+      prepared: 20261125T195253Z-text-check
+      edits:
+      - 952802daea05ae7b89edf3f012598f7d5f970000
+      - de2b8074cc4bfc7ec2ac69d18f4e876d660e0471
+    - target: item:DEF-081
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:00:11.79210542Z
+      rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+      text_changed_at: 2026-11-17T19:27:07+05:30
+      why: DEF-081's X11 and its store_for note say FTR-040 makes store_for per board; eb5abe0 did (memo::store_for takes the project's board), and the item's other claims on dispatch.rs/routes.rs/api.ts are its own design.
+      prepared: 20261124T040011Z-text-check
+      edits:
+      - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+    - target: item:DEF-082
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:00:59.083782717Z
+      rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+      text_changed_at: 2026-11-17T05:07:54+05:30
+      why: DEF-082 names HomePage.tsx and FeaturePage.tsx only for ordering its build chain (DEF-082 then FTR-048 then FTR-040 T6); aa7ef9f edited both after it, as the order says.
+      prepared: 20261124T040059Z-text-check
+    - target: item:FEAT-183
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:02:06.135727631Z
+      rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+      text_changed_at: 2026-10-19T16:00:16+05:30
+      why: FEAT-183's release-stage spec of 19 Oct does not mention serve flags or boards; the FTR-040 changes to main.rs, dispatch.rs and types.ts are in the serve and project-list paths, so its release-stage claims are untouched.
+      prepared: 20261124T040206Z-text-check
+    - target: item:FTR-004
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:02:24.495916738Z
+      rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+      text_changed_at: 2026-11-17T01:47:39+05:30
+      why: FTR-004 (docs at a chosen position) names dispatch.rs, openapi.rs, routes.rs and types.ts for its own routes; FTR-040 added /api/boards and a board field to ProjectSummary without changing those routes.
+      prepared: 20261124T040224Z-text-check
+    - target: item:FTR-006
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:52:57.416228904Z
+      rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+      text_changed_at: 2026-11-26T01:10:26+05:30
+      why: The 26 Nov edit to FTR-006 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in FTR-006 is unchanged and still matches the code.
+      prepared: 20261125T195257Z-text-check
+      edits:
+      - 9de0b0e2781821806718d729491b3b4778adfb61
+      - 9bff4706d173163cc0a10b782f5f571076343654
+    - target: item:FTR-016
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:53:01.239088075Z
+      rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+      text_changed_at: 2026-11-26T01:10:26+05:30
+      why: The 26 Nov edit to FTR-016 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in FTR-016 is unchanged and still matches the code.
+      prepared: 20261125T195301Z-text-check
+      edits:
+      - 1155d9ed1b9077e2673917aad7ca626108d99ac1
+    - target: item:FTR-030
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:53:05.287241847Z
+      rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+      text_changed_at: 2026-11-26T01:11:47+05:30
+      why: The 26 Nov edit to FTR-030 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in FTR-030 is unchanged and still matches the code.
+      prepared: 20261125T195305Z-text-check
+      edits:
+      - bbf2e7d95b05eb4d3d88261de0f8420efcd07ed1
+      - 0e758012751c9402eef268f1d04e1f228ced816d
+      - f0d1a099bb1521c8c0c38aa67d70c08fa9f85eda
+    - target: item:FTR-041
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:06:46.011531283Z
+      rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+      text_changed_at: 2026-11-17T19:31:29+05:30
+      why: FTR-041 mentions FTR-040 only as a reason for deep links to one release and for dispatch/openapi/urls.ts edits; FTR-040 added /api/boards and ?board= without touching the releases routes, so its claims hold.
+      prepared: 20261124T040646Z-text-check
+      edits:
+      - a85739a621bc4414cce4d5002cad0a76c84d265f
+    - target: item:FTR-043
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:07:56.043988541Z
+      rev: 6cbdfd98b719277100755133336c711140493dda
+      text_changed_at: 2026-11-17T09:35:01+05:30
+      why: FTR-043's names (dispatch.rs, openapi.rs, background.rs, urls.ts, PortfolioPage.tsx, check-plan-page.mjs) are its own plan; 6cbdfd9 only lets check-plan-page accept urls.portfolioPlan(board), which does not change what FTR-043 states about the Plan page.
+      prepared: 20261124T040756Z-text-check
+    - target: item:FTR-045
+      outcome: corrected
+      correction: FTR-040
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T06:37:06.347695722Z
+      rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+      text_changed_at: 2026-11-24T12:07:02+05:30
+      prepared: 20261124T063706Z-text-check
+      edits:
+      - cc7da6ba2eb6c9169919261a7d65f4470f9e57c5
+      - 249a7a1525645577099304bb5d565bc32ec7cc4b
+    - target: item:FTR-046
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:32:08.482744689Z
+      rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+      text_changed_at: 2026-11-25T16:56:12+05:30
+      why: The 25 Nov edits to FTR-046 changed only R-11 (markdown at full width, the person's decision) and the spec lines naming the old 80ch measure and the renamed check; what this item relies on in FTR-046 (the shared components and tokens) is unchanged.
+      prepared: 20261125T113208Z-text-check
+      edits:
+      - 25eda99138853088d85c978bfe6ffb92987f8431
+      - f687232f0f74a1dc6465bbb5fc35be822bcef1a2
+    - target: item:FTR-048
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:09:05.632028498Z
+      rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+      text_changed_at: 2026-11-17T19:31:15+05:30
+      why: FTR-048 says the home redirect applies to one project on one board and that FTR-040 T6 adds the board half through groupByBoard and homeTarget; HomePage.tsx now computes groups = groupByBoard(...) and keeps homeTarget(projects) for the single-board case.
+      prepared: 20261124T040905Z-text-check
+      edits:
+      - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+    - target: item:FTR-056
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:04:12.160049525Z
+      rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+      text_changed_at: 2026-11-26T00:29:39+05:30
+      why: The 26 Nov edit to FTR-056 changed one line of its design (FeaturePage reads one item through useQuery(urls.feature) and the compact index, DEF-081); what this item relies on in FTR-056 is unchanged and still matches the code.
+      prepared: 20261125T190412Z-text-check
+      edits:
+      - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+      - d8dba2813f6e7e54b641d0d32c9e98eb52103aff
+      - d30d48887f76e1e62d759d8ccb42e5ba4f4e6b5e
+    - target: item:FTR-058
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:09:16.617498373Z
+      rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+      text_changed_at: 2026-11-17T01:03:59+05:30
+      why: FTR-058 names FTR-040 T6 as a predecessor on FeaturePage.tsx (line 311); aa7ef9f edited FeaturePage.tsx first, as the order says, and the timings routes and test list it describes are not changed.
+      prepared: 20261124T040916Z-text-check
+    - target: item:FTR-059
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:09:23.017300089Z
+      rev: e1888672c83c7c967affcfc990065a5108ceebb0
+      text_changed_at: 2026-11-17T03:20:47+05:30
+      why: FTR-059 names KANBANR_DATA_DIR only in a hook test's environment (stale board via KANBANR_DATA_DIR); FTR-040 changed how serve treats it with --board, not how the CLI or the hooks resolve the board.
+      prepared: 20261124T040923Z-text-check
+    - target: item:MNT-012
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:10:28.674820124Z
+      rev: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+      text_changed_at: 2026-11-21T09:28:09+05:30
+      why: "MNT-012 says FTR-040 and FTR-030 host both boards read-only on a public address (B-33), which is what serve --board does (no write routes, writes: false); its ci.yml/ci_local.py line is its own T3 edit."
+      prepared: 20261124T041028Z-text-check
+      edits:
+      - 56e2262997fd835bdf24ddf04629e289675f9957
+    branch_heads:
+      feat/FTR-040-one-read-only-server-shows-several-board: aa7ef9f64bb3dc7de57d9c8b85b05949d0ba67b3
+      fix/FTR-040-plan-check-reads-one-board: 6cbdfd98b719277100755133336c711140493dda
   affects_docs:
   - design/overview.md
   - decisions/0007-a-data-folder-is-the-sharing-boundary.md
@@ -390,4 +676,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T05:53:06.779654382Z
-updated_at: 2026-11-25T19:34:32.306969491Z
+updated_at: 2026-11-26T03:43:08.642526935Z

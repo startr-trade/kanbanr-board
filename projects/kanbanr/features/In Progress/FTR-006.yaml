@@ -464,6 +464,502 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-26T03:42:53.103208497Z
+    rev: 73fc8423a94b4254
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-4: ca6587b09b8ed8a7
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 8056b5ecc6495db3
+      "requirements/R-1/tests/local_mode::baseline_init_turns_the_build_gate_on": c449bca0c4965ab2
+      "requirements/R-1/tests/systembaseline::tests::init_lists_the_applying_system_rows_and_needs_a_catalog": 0e6c909fa174fef5
+      requirements/R-10: 452eae45ab7e8ade
+      "requirements/R-10/tests/manual: the Review page's acceptance card tells the person what accepting the system baseline commits them to, and the person judges that a new project's first build waits until that acceptance and then proceeds": f51686ec09591829
+      "requirements/R-10/tests/walkthrough::person::tests::every_monitor_write_path_has_a_row": 1afa6a1b9879745d
+      "requirements/R-10/tests/web::system_baseline": 23d3414690f33a4e
+      requirements/R-11: 3974a1a545940c8c
+      "requirements/R-11/tests/design::tests::the_skill_names_the_setup_order_and_each_kinds_skeleton": a1535aa55fc4d8a7
+      requirements/R-12: 4dc2ad6a22a34f15
+      "requirements/R-12/tests/reviewgroups::tests::the_system_baseline_acceptance_is_its_own_group": 1234829d019321a2
+      "requirements/R-12/tests/web::system_baseline": 23d3414690f33a4e
+      requirements/R-2: 54bb251d3ce5907e
+      "requirements/R-2/tests/system_baseline::accepting_the_system_baseline_on_the_monitor_records_the_person_and_the_pins": 455bcfbced7eceb7
+      "requirements/R-2/tests/systembaseline::tests::acceptance_pins_each_source_and_is_refused_while_a_row_has_none": 3e61490b23f6bdc9
+      requirements/R-3: fb9b88245c0adf30
+      "requirements/R-3/tests/origin::tests::claude_is_refused_every_verdict_and_a_person_none": 96e5f49a10e1b2bb
+      "requirements/R-3/tests/prepared::tests::a_prepared_system_baseline_confirms_into_the_acceptance_route_and_goes_stale_when_a_source_changes": 8f92e1f68f683263
+      requirements/R-4: fcebe6619fb21a87
+      "requirements/R-4/tests/readiness::tests::system_system_baseline_accepted_gate": a51664b59d5647dd
+      "requirements/R-4/tests/tests::the_first_build_waits_for_the_system_baseline": 122a4a71a2eeeab0
+      requirements/R-5: 991b34071d761983
+      "requirements/R-5/tests/method::tests::remove_all_restores_the_bare_preset": 10c0b98066742810
+      "requirements/R-5/tests/method::tests::the_system_baseline_part_lands_on_the_build_role_and_leaves_an_existing_config_alone": d94c86dc9bed8123
+      requirements/R-6: 59be634ac8069633
+      "requirements/R-6/tests/systembaseline::tests::state_is_derived_and_names_the_changed_rows": 96b52d72539fca96
+      "requirements/R-6/tests/tests::the_system_baseline_route_answers_with_the_same_state_as_the_command": c6372f4d264b9886
+      requirements/R-7: c1d320adab66bba2
+      "requirements/R-7/tests/design::tests::every_kind_has_a_skeleton_whose_headings_are_its_required_sections": a82b24fd136c21b5
+      "requirements/R-7/tests/readiness::tests::design_sections_gate_scales_by_kind": c75040398e535700
+      "requirements/R-7/tests/readiness::tests::the_guides_check_table_matches_process_checks": fa4da53df164f54f
+      requirements/R-8: 71c42e555971248c
+      "requirements/R-8/tests/catalog::tests::views_changed_are_derived_from_docs_and_named_rows": 599ac5b2754fdc58
+      "requirements/R-8/tests/doctor::tests::unknown_affects_views_reported": 705a159f94072f33
+      "requirements/R-8/tests/models::tests::affects_views_round_trips_and_does_not_lapse_approval": 0d9030e51ab3b15f
+      requirements/R-9: 077cd370781386ce
+      "requirements/R-9/tests/review::tests::the_design_review_entry_names_the_system_baseline_rows_the_item_changes": 5d4ccdad1f3d93f3
+      statement: c03a295bf151bc10
+      zachman/how: c833637229664667
+      zachman/what: 9b3ad5e7f6b3f938
+      zachman/when: b92c450c000e1087
+      zachman/where: 42f78530a9601bbe
+      zachman/who: affbc63a6965e29b
+      zachman/why: 536478645ab2f7be
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/data-flow.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:46:11.245846251Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-26T01:10:01+05:30
+      why: "The FTR-006 section (How the first build waits for the system baseline) is unchanged by the DEF-113 edit; compared with the line: systembaseline::state and can_accept, Check::SystemBaselineAccepted and DesignSections, config method --on, watcher tags system-baseline.yaml as catalog"
+      prepared: 20261125T194611Z-text-check
+      edits:
+      - 28feb974a17879c16bba05ce4335bc080ca1a8fd
+      - 81ce0e427a4668ae959d26b689298c4148cfe350
+      - 344fa138861768d137cecd9236feb5378a405dc6
+      - cbe762dce8cb3f3f6f50aeb3b0ffe5c3e729edf5
+      - fd5e22ddb5bc83243af59eeb17e2a25f782339ca
+      - f10a9ae9bc26cc9950a9469a07e4d663f410bf4c
+      - d4c84fcb3cc42c0111df6eb6d13587444fce10b3
+      - 152fdfaf542228a053ae56f9dd010d439443a13c
+      - 54f6dcf578af0810c389a9db207dc18da27c1201
+      - 3fde543b6acc3a4c9d0c5707d978b1457300428c
+      - e167c637a947846ee2cb420dc7d7fc3fe44d9080
+      - b496945fb45efa25a6c9d4bf87a2de5b07a17152
+      - 297f6df496ecd6ab75e50c42b11979bd18939a80
+      - feb2834372e70efc83122ec32544abb23c5fec9e
+      - a0163d072269950982870aadc737c1af3aa53879
+      - b37c06543f51d278217b4470655e2f3c0e8faceb
+      - 8668bacc73567ec0be01b936632a5ad0066429e4
+      - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+      - 5fdae2825327dd6ee27c092fb944919b4c52060e
+      - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+      - 92bd1e5f2a5da30c6f4b39759278b6dd40db1ca9
+    - target: doc:design/data-model.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:01:55.411263555Z
+      rev: c250d7210b113e2025063805114a8c5c99eeee8f
+      text_changed_at: 2026-11-25T15:26:54+05:30
+      why: The 25 Nov edit to design/data-model.md only added the four newer prepared-record kinds (text-check, manual-test, system-baseline, recode) to the kinds table and changed 'Four kinds' to 'Eight kinds', matching prepared::KINDS; this item's claims in the doc are untouched and still match the code.
+      prepared: 20261125T100155Z-text-check
+      edits:
+      - a6cdd365b560d9af71631d692f7bf34a6dc52854
+      - e3738bb02bdad92d3f472d02074ed29baf045222
+      - 40d0c3f9e935a09d24a9fe7d764f235c90bc8b0e
+      - 0a9bbbed3662c4aaed7cd2d08fced303a8a28e13
+      - d4b4c1269d96c72c1671725693f1243e37bfb2c0
+      - cc35d156f9d248f8a0ecb7315ad8499188942d3c
+      - 5ab9f6226d75be4dda4798ac561520de5963dc13
+      - c7e23de2d5dfaf824e550f514adaebf0c22ae010
+      - 023153bf2c2ff6aea122a179dd78472390c4725c
+      - f52db2e1323909d403379ede57776ba4d9d43011
+      - cbb03923b40127ceef1cb4fbc16868797c339085
+      - 39c2779a40750f6544671a8ad2e2f13e8da404ac
+    - target: doc:design/overview.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:01:59.532135885Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-25T15:26:55+05:30
+      why: The 25 Nov edit to design/overview.md only dropped 'proposed' after the ADR-0027 link (it is accepted); this item's lines in the overview are untouched and still match the code.
+      prepared: 20261125T100159Z-text-check
+      edits:
+      - 2f6abf323a102693e55000795eab76ec88174afa
+      - 9c1b7449b967ee3dbbd5607492efa202c1f30678
+      - 5d262f80bc3f6e167f0c2cf3d51bb2e27eb4f703
+      - 48bc48ea07abce74cff38f560ab2ec2390700414
+      - 4028a1dc09ab8a4df6243706e4cb5304516f54db
+      - 01deebb79d76b36efc4f9f4c9ae3101fbeab15b5
+      - facd050bbdfd9a796a0237c0118d38a71af52c25
+    - target: doc:design/process-as-configuration.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:47:21.041233333Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-17T19:02:04+05:30
+      why: Compared section 8's sixth-part bullet (Part::SystemBaseline puts system_baseline_accepted in the @build gate, one of five GATES with links the only non-gate part, Part::ALL six, existing projects opt in via catalog baseline init or config method --on system-baseline, warning per changed row never a block, exempt asked nothing) with method.rs Part::ALL/GATES and readiness.rs system_baseline_gaps; as built
+      prepared: 20261117T134721Z-text-check
+      edits:
+      - be5310368855d364602c8f798408fce1bf3ebd99
+      - b9523beb9085f4ae8814cf3c03a4776619f85ae6
+      - 8339d3fc6f11ac4dde29eeb7a899557845f56539
+      - 7781701ba1bc47550550b072988948e4c789a059
+      - 007ac34d375ef58a1038dff3bb71046dfc12c40f
+      - bb3ffc3fd21d57cfba9f41a4a85d90a5b50e7c6c
+    - target: doc:notes/design-review-2026-11-15.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:47:22.941551457Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-15T20:29:37+05:30
+      why: A dated log of the 15 Nov review; its FTR-006 rows (system-baseline identifiers, catalog baseline init/accept routes, Check::SystemBaselineAccepted, Part::Design unchanged, Part::ALL 6, system-baseline.yaml guarded) match the built code; its planned ADR number 0023 was later renumbered to ADR-0028 (reported to the coordinator), the log keeping that day's numbers
+      prepared: 20261117T134722Z-text-check
+    - target: doc:notes/monitor-recommendation-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:47:24.80730312Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-17T19:08:58+05:30
+      why: Its FTR-006 lines call it 'the design baseline' among v0.8.0 items and suggest items might carry a TOGAF layer and phase as an open question that 'fits FTR-006 or FTR-014'; FTR-006 built no layer or phase field (affects_views only), which leaves the question open as the note says
+      prepared: 20261117T134724Z-text-check
+      edits:
+      - 93309d8d98ac6e55f1b72cdfb6d6413f674f1816
+      - 83a93f56ce0d7749f4a3a9f55d8da091b7765f67
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:47:39.378350019Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: Compared the plan's FTR-006 task references (T1-T8 across models.rs, lib.rs, store, doctor.rs T5, origin.rs T4 after FTR-049 T2, ReviewPage T7 after FTR-057 T4, FeaturePage T7, SKILL.md T8, local_mode T6) with FTR-006's eight tasks T1-T8, all completed; the single-writer chains name them as built
+      prepared: 20261117T134739Z-text-check
+    - target: doc:notes/v080-design-decisions-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:47:41.253659672Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-16T23:39:06+05:30
+      why: Compared the log's FTR-006 rows (kept in v0.8.0 under A-S1, the acceptance card in its own group keyed system-baseline, 'design at three levels, system level accepted once' accepted with the item, A-K1 undoing the doubled rename while keeping the approved test name readiness::tests::system_system_baseline_accepted_gate) with FTR-006's R-4, R-12 test names and reviewgroups.rs's SYSTEM_BASELINE key; the what-line fix A-K1 asked for is in the current definition
+      prepared: 20261117T134741Z-text-check
+    - target: adr:ADR-0010
+      outcome: corrected
+      correction: FTR-006
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:42:03.827239431Z
+      rev: af095d62cfc2c3657c10c119798d8c0b4762d357
+      text_changed_at: 2026-11-26T01:11:50+05:30
+      prepared: 20261125T194203Z-text-check
+      edits:
+      - 41cdb13e559a663e20edfbbcab476016f39bdd1b
+    - target: adr:ADR-0028
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:38:57.045931636Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-25T16:04:20+05:30
+      why: The 25 Nov MNT-009 T5 commit changed only this ADR's front-matter Zachman column spelling to the canonical capitalised form (and nothing in its prose); this item's claims in the ADR are untouched and still hold.
+      prepared: 20261125T103857Z-text-check
+      edits:
+      - 15a88bdf0570d24278b354bc2e7a0fb9cb8d0485
+    - target: item:DEF-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:32:01.954580504Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-17T19:27:06+05:30
+      why: DEF-033's docs-folded sign-off gating (readiness.rs, review.rs, ReviewPage) is unchanged in meaning by FTR-006, which added the system-baseline entry rows and group beside it without touching the unbuilt-documents rule.
+      prepared: 20261124T043201Z-text-check
+      edits:
+      - 65e6035d01849e0bd7b4485334dd6c9d13e32ae7
+    - target: item:DEF-034
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:48:52.734395919Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-17T01:03:50+05:30
+      why: DEF-034 edits origin.rs (T6) first in the X14 chain, ahead of FTR-006 T4's AcceptSystemBaseline; its text names no system-baseline verdict, and its Releases-page confirmation rules do not touch the build gate FTR-006 changed
+      prepared: 20261117T134852Z-text-check
+    - target: item:DOC-011
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:48:54.746918205Z
+      rev: c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+      text_changed_at: 2026-11-17T01:48:56+05:30
+      why: DOC-011 is one sentence about a granted delegation doing nothing until the mode changes in four process guides; FTR-006's changes to processes.md and living-docs.md describe the system baseline and do not alter that delegation sentence
+      prepared: 20261117T134854Z-text-check
+    - target: item:FEAT-180
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:48:56.749421139Z
+      rev: b43057788291d081ff760bf7369ad4b4fddc1871
+      text_changed_at: 2026-11-15T00:53:51+05:30
+      why: FEAT-180 says a feature's Design is the change folded into component docs and that the spec names the docs and views it affects via affects_docs; FTR-006 adds affects_views beside affects_docs without changing the fold-in rule, and component docs stay 'as built' per ADR-0028 decision 2
+      prepared: 20261117T134856Z-text-check
+    - target: item:FEAT-193
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:48:58.695368633Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-10-19T19:34:28+05:30
+      why: FEAT-193 says every built-in preset carries spec_sections Design and design-review at build and docs_updated and docs-folded at integrate, with config method --off removing them; method.rs still has those four parts unchanged and FTR-006's system-baseline is a sixth part added beside them (Part::ALL 6), so FEAT-193's list is a true subset
+      prepared: 20261117T134858Z-text-check
+    - target: item:FEAT-197
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:49:00.591229129Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-10-21T18:29:27+05:30
+      why: FEAT-197's coverage rules and its skill line (add the project's view docs to affects_docs at the design stage) stay true; FTR-006's affects_views is an additional way to name catalog rows and the compliance review it describes is unchanged
+      prepared: 20261117T134900Z-text-check
+    - target: item:FTR-004
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:49:18.419599495Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-17T01:47:39+05:30
+      why: FTR-004's sign-off and docs-reading text does not name the system baseline or design_sections; its only shared surface with FTR-006 is the sign-off record fields (position, docs_read), which FTR-006 leaves alone
+      prepared: 20261117T134918Z-text-check
+    - target: item:FTR-005
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:43:11.427726953Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-26T01:11:11+05:30
+      why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+      prepared: 20261125T194311Z-text-check
+      edits:
+      - 3ec351071a5a1e799fcb39de5b4f0ffe8141c6e4
+      - 4494444ed73af6068abaadf1518d1416c84acfc5
+    - target: item:FTR-016
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:43:15.644866855Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-26T01:10:26+05:30
+      why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+      prepared: 20261125T194315Z-text-check
+      edits:
+      - 1155d9ed1b9077e2673917aad7ca626108d99ac1
+    - target: item:FTR-018
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:49:24.253379618Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-08T09:29:59+05:30
+      why: FTR-018 says adding to a definition does not lapse an approval and the addition is reviewed at the next stage decision such as design-review; FTR-006's affects_views is zeroed in content_rev like affects_docs, so naming rows lapses nothing, as FTR-018's rule needs
+      prepared: 20261117T134924Z-text-check
+    - target: item:FTR-019
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:49:26.295612485Z
+      rev: b43057788291d081ff760bf7369ad4b4fddc1871
+      text_changed_at: 2026-11-08T11:26:27+05:30
+      why: "FTR-019's lighter chore path turns off method parts per kind (method_off: design, design-review) and FTR-006's design_sections check scales by kind, asking chores the smaller Design; FTR-019's text names no check FTR-006 renamed or removed"
+      prepared: 20261117T134926Z-text-check
+    - target: item:FTR-023
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:49:28.304868941Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-08T09:29:58+05:30
+      why: FTR-023 records a spec hash with a design-review sign-off and flags it changed on any later spec change; FTR-006 adds no change to sign-off hashing, and the design review entry it extends (listing baseline rows) sits beside the changed-since-sign-off flag
+      prepared: 20261117T134928Z-text-check
+    - target: item:FTR-028
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:32:29.787594837Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-17T19:30:22+05:30
+      why: FTR-028's decision modes and delegations are unchanged; FTR-006's AcceptSystemBaseline is another verdict in is_person_only (no delegation covers it), which does not contradict FTR-028's text.
+      prepared: 20261124T043229Z-text-check
+      edits:
+      - 77e5a37896d6e1f7912d948bbaf604c243305f42
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:34:15.732975556Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: FTR-033 names FTR-006's AcceptSystemBaseline and its system_baseline_accepted and design_sections checks (lines 404, 413, 604) exactly as FTR-006 built them, and keeps the engineering baseline a separate record.
+      prepared: 20261124T043415Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-034
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:49:48.828979037Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-16T02:02:52+05:30
+      why: FTR-034 defines the prepared-record flow (Claude prepares, the person confirms, Claude's confirmation refused); FTR-006's system-baseline kind in prepared.rs follows that flow and the guard test 'a prepared system baseline confirms into the acceptance route', so FTR-034's text is consistent
+      prepared: 20261117T134948Z-text-check
+    - target: item:FTR-035
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:35:16.143317604Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-17T19:31:26+05:30
+      why: FTR-035's table lists the system-baseline and engineering-baseline acceptances among monitor-only verdicts, which matches FTR-006's person-only AcceptSystemBaseline route.
+      prepared: 20261124T043516Z-text-check
+      edits:
+      - 75a076d4891c2e8f87dd28f6e373dea46d74cbfc
+    - target: item:FTR-037
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:43:43.013533751Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-24T12:03:07+05:30
+      why: FTR-037's plan names walkthrough person.rs/runbook.rs/truth.rs and a route table with a row for every api.ts write path; FTR-006 c69f7ea only added a SystemBaselineAccepted board claim and one route row (POST catalog/baseline/accept), plus a prepared system-baseline kind that rides the existing batch; nothing the item says is contradicted.
+      prepared: 20261125T094343Z-text-check
+      edits:
+      - 60483c65081590f64b0960c754bf4a3063e00466
+      - ee54443f038b7e9f500149ce77faede90f810927
+    - target: item:FTR-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:43:47.363737397Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-25T14:37:38+05:30
+      why: "FTR-038's fixed group order already says 'as built: system-baseline first' (l.325) and X4 expects FTR-006 to add its card as a group via reviewgroups; FTR-006 657a7d9/c69f7ea did that in reviewgroups.rs, GroupView.tsx and EntryEvidence.tsx, and the built skill lists system-baseline among the keys."
+      prepared: 20261125T094347Z-text-check
+      edits:
+      - 6c1b159dff898aff408d62c1b96e847389969b31
+      - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+    - target: item:FTR-040
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:43:51.441989029Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-25T14:40:26+05:30
+      why: FTR-040 describes the read-only multi-board server (store per request, /api/boards, ProjectSummary.board, Serve.board, chips on FeaturePage); FTR-006's changes to routes.rs (one read route listed), store.rs (a warn-never-block message at gate check) and FeaturePage (a Views changed row) do not alter any of that.
+      prepared: 20261125T094351Z-text-check
+      edits:
+      - eb744323705694e5bcab32b09cdc691d6af2e492
+    - target: item:FTR-046
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:31:56.885107993Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-25T16:56:12+05:30
+      why: The 25 Nov edits to FTR-046 changed only R-11 (markdown at full width, the person's decision) and the spec lines naming the old 80ch measure and the renamed check; what this item relies on in FTR-046 (the shared components and tokens) is unchanged.
+      prepared: 20261125T113156Z-text-check
+      edits:
+      - 25eda99138853088d85c978bfe6ffb92987f8431
+      - f687232f0f74a1dc6465bbb5fc35be822bcef1a2
+    - target: item:FTR-047
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:37:45.610354177Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-17T19:30:08+05:30
+      why: FTR-047's navigation as data is unchanged by FTR-006, which added catalog chips and a baseline group but no area or page.
+      prepared: 20261124T043745Z-text-check
+      edits:
+      - 6de2cffe88c03184dd8ce6745a4e6daedb14dcc4
+    - target: item:FTR-048
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:38:41.238072166Z
+      rev: c69f7eaef1a76243ec88c3d56840ef98cbdcf495
+      text_changed_at: 2026-11-17T19:31:15+05:30
+      why: FTR-048's Project Overview and Needs-you slot read reviewgroups.rs; FTR-006's new system-baseline group is one more group in the same list and changes no rule the item states.
+      prepared: 20261124T043841Z-text-check
+      edits:
+      - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+    - target: item:FTR-049
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:39:11.362429013Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-17T19:31:16+05:30
+      why: FTR-049's planning decisions and its verdict list are unchanged; FTR-006's AcceptSystemBaseline is another verdict that FTR-049's X14 order accommodates (variants added, tests via Verdict::ALL.len()).
+      prepared: 20261124T043911Z-text-check
+      edits:
+      - 0b653f6aa2bb73d7910d7eb18db1b519971904de
+    - target: item:FTR-055
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:43:56.018898571Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-24T12:02:46+05:30
+      why: FTR-055 specifies --batch on prepare signoff, promotion, gate, ratify and not text; FTR-006 added prepare system-baseline with --batch (main.rs batch_of lists it) and left text without one, so the spec holds; its 'five variants' line records the plan at that moment.
+      prepared: 20261125T094356Z-text-check
+      edits:
+      - a8aea4d119b84f01cb29942adb765a8d9a3bd5d9
+      - 150d684717134c5b85812aab10dd52f0c8c1418c
+    - target: item:FTR-058
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:51:01.807893004Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-17T01:03:59+05:30
+      why: FTR-058's text never names the system baseline; its FeaturePage task T8 comes before FTR-006 T7 in the plan's page chain as built, and its capture and timings rules are unaffected by FTR-006's gate
+      prepared: 20261117T135101Z-text-check
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:43:19.685121444Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-26T01:10:27+05:30
+      why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+      prepared: 20261125T194319Z-text-check
+      edits:
+      - 7579eaf5a27b2fbde70b1cb8b356912cea82b3ae
+    - target: item:MNT-011
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:40:22.965893157Z
+      rev: b7e2628b04dead9f7178563e74a3ee1e32d0e139
+      text_changed_at: 2026-11-17T19:29:45+05:30
+      why: MNT-011's pass over open manual tests uses kanbanr feature show on items; FTR-006 added a Views changed line to that output without changing what the item relies on.
+      prepared: 20261124T044022Z-text-check
+      edits:
+      - b332fef3f1bb7dcec87d4551a14ac9ef67411bf2
+    branch_heads:
+      feat/FTR-006-a-system-design-baseline-and-design-at-s: b43057788291d081ff760bf7369ad4b4fddc1871
+    position: b43057788291d081ff760bf7369ad4b4fddc1871
+    docs_read:
+      CHANGELOG.md: ea42a684631aa0eeafdfeb3509483b1503b15b13
+      docs/guide/reference/cli.md: 3a5f5467fe6d68d17344d3fa58b4aa540467ddb3
+      docs/guide/reference/data-layout.md: 41e9923a57c5888db19ecfd3ae32ff1148147a3a
+      docs/guide/reference/openapi.json: 93c6409688105a42e9f1de9b68aec314a94ac551
+      docs/guide/using/living-docs.md: f9f19104d669cea16dafa5be9a1a446dd076577b
+      docs/guide/using/processes.md: 23ee1f7d4951937a8f59e693290b5c03c31b4dfb
+      docs/guide/using/the-method.md: 3f85c378d706d41baf8ff84793c61cd18e4856d7
+      docs/guide/using/the-monitor.md: 60f8529f55de6fa413e8248c27175aa15f96576a
+      skill/kanbanr/SKILL.md: a1ad958b94d46b2e71f40662a1d0ca4caccfbd44
   affects_docs:
   - design/data-model.md
   - design/overview.md
@@ -473,4 +969,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243367992Z
-updated_at: 2026-11-25T19:40:25.859761713Z
+updated_at: 2026-11-26T03:42:53.104289116Z

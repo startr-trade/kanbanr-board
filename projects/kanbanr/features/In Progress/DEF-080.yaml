@@ -211,6 +211,155 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-26T03:42:36.925710369Z
+    rev: 1f108ad536a89dd9
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-3: ca5b55b09b862f2c
+      requirements/R-1: f9ac80b71c78e1ca
+      "requirements/R-1/tests/git::tests::a_repository_with_no_commits_has_an_empty_history": db829c8059145596
+      "requirements/R-1/tests/git::tests::a_walk_that_cannot_read_a_commit_is_reported_incomplete": 6dbfe8819b4bd1a6
+      "requirements/R-1/tests/git::tests::an_owner_refusal_is_named_as_another_users_repository": 549b686667955994
+      "requirements/R-1/tests/git::tests::file_history_names_the_folder_and_says_it_is_not_a_repository": b016768d43a08ad6
+      requirements/R-2: b27e5e1ca01b62d2
+      "requirements/R-2/tests/decisions::tests::a_verdict_under_a_grant_whose_history_cannot_be_read_is_refused_naming_the_reason": ae1ebc1eee41fae3
+      "requirements/R-2/tests/decisions::tests::an_unreadable_history_reads_as_unverifiable_not_as_not_granted": 9cfb39e475a9454a
+      "requirements/R-2/tests/web::check_review_page_says_a_grant_cannot_be_checked_and_why": 0a18749874fa1011
+      requirements/R-3: 0a2e8d45207134c3
+      "requirements/R-3/tests/releases::tests::notes_templates_fall_back_to_todays_when_the_history_cannot_be_read": fba9b584c8999b99
+      requirements/R-4: c2a69ac452baa6ae
+      "requirements/R-4/tests/decisions::tests::a_verdict_under_a_grant_whose_history_cannot_be_read_is_refused_naming_the_reason": ae1ebc1eee41fae3
+      statement: 1c009118d9c897a0
+      zachman/how: 0e5b6adc6d19c5a5
+      zachman/what: 80b9a0810a7011d3
+      zachman/when: 4f00da0fde5dacd0
+      zachman/where: 7ef45d401b381a12
+      zachman/who: 7f10cf9c85055ff6
+      zachman/why: f0dad01ad36d3f00
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:40:46.992266769Z
+      rev: 750ed67d32e02c54e35d6cdcc60897078f0d6583
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: Dated plan (17 Nov) naming releases.rs, ReviewPage.tsx, types.ts, ci.yml and package.json for DEF-080's tasks; the commits 8ade773, 750ed67 and cce23ab are those tasks, so the record is accurate for its moment.
+      prepared: 20261124T044046Z-text-check
+    - target: item:DEF-076
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:42:55.585835686Z
+      rev: 750ed67d32e02c54e35d6cdcc60897078f0d6583
+      text_changed_at: 2026-11-26T01:11:46+05:30
+      why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+      prepared: 20261125T194255Z-text-check
+      edits:
+      - 8151d66898483e33410a252eead4a35adc773ea6
+      - 690c3bbc50307562c26fa019576792899d8d22ea
+      - 133bc300675a43cbb6e336dcc5069851f67f0116
+    - target: item:DEF-089
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:42:56.638434758Z
+      rev: 750ed67d32e02c54e35d6cdcc60897078f0d6583
+      text_changed_at: 2026-11-17T19:28:30+05:30
+      why: DEF-089 names ReviewPage.tsx, ci.yml, package.json and ci_local.py for showing each prepared result's runbook check id; DEF-080 added a separate check step and a delegation-panel line there, so DEF-089's claims hold.
+      prepared: 20261124T044256Z-text-check
+      edits:
+      - cdcd7cbd5828e442172e3faf68a51d0efb0b4d9f
+      - dcaf8dc61c191e826058e5b80ca4edade4c97917
+    - target: item:DEF-090
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:42:45.699497595Z
+      rev: 750ed67d32e02c54e35d6cdcc60897078f0d6583
+      text_changed_at: 2026-11-17T04:00:43+05:30
+      why: DEF-090 names ReviewPage.tsx, ci.yml, package.json and ci_local.py for the reject-outcome display and its check; DEF-080's additions to those files (a grant-unverifiable line and a check step) are unrelated.
+      prepared: 20261124T044245Z-text-check
+    - target: item:FTR-028
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:44:22.263341013Z
+      rev: 750ed67d32e02c54e35d6cdcc60897078f0d6583
+      text_changed_at: 2026-11-17T19:30:22+05:30
+      why: "FTR-028 says a delegation is honoured only when decisions.yaml is clean and its first commit carries Kanbanr-Origin monitor or terminal, otherwise refused with 'not granted through kanbanr'; DEF-080 keeps that for a grant made elsewhere and adds a separate 'could not be checked' refusal when the history cannot be read (decisions::grant_provenance, write.rs judge). Advisory: T9's 'file_history -> Vec<FileVersion>' is now Result<Vec<FileVersion>, HistoryError> (git.rs:1439), a plan signature of its moment."
+      prepared: 20261124T044422Z-text-check
+      edits:
+      - 77e5a37896d6e1f7912d948bbaf604c243305f42
+    - target: item:FTR-030
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:42:59.171855432Z
+      rev: 750ed67d32e02c54e35d6cdcc60897078f0d6583
+      text_changed_at: 2026-11-26T01:11:47+05:30
+      why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+      prepared: 20261125T194259Z-text-check
+      edits:
+      - bbf2e7d95b05eb4d3d88261de0f8420efcd07ed1
+      - 0e758012751c9402eef268f1d04e1f228ced816d
+      - f0d1a099bb1521c8c0c38aa67d70c08fa9f85eda
+    - target: item:FTR-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:38:32.451524598Z
+      rev: 750ed67d32e02c54e35d6cdcc60897078f0d6583
+      text_changed_at: 2026-11-25T14:37:38+05:30
+      why: FTR-038 names write.rs, ci.yml, ci_local.py, package.json, ReviewPage.tsx and types.ts as files it edits, and X4 orders DEF-080 T5 before FTR-038; DEF-080 only made an unreadable delegation history 'unverifiable' (grant_unverifiable, a note on Review, a new check script), which FTR-038 does not contradict.
+      prepared: 20261125T093832Z-text-check
+      edits:
+      - 6c1b159dff898aff408d62c1b96e847389969b31
+      - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+    - target: item:FTR-040
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:38:35.801506694Z
+      rev: 750ed67d32e02c54e35d6cdcc60897078f0d6583
+      text_changed_at: 2026-11-25T14:40:26+05:30
+      why: FTR-040 lists git.rs head_time as built on DEF-080's open_history, reason_text and warn_once, and names main.rs, ci.yml, ci_local.py, package.json, types.ts as files it edits; DEF-080 did add exactly open_history/reason_text/warn_once in git.rs and only added a grant_unverifiable line in CLI decisions show, so the text still holds.
+      prepared: 20261125T093835Z-text-check
+      edits:
+      - eb744323705694e5bcab32b09cdc691d6af2e492
+    - target: item:FTR-059
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:48:40.593647531Z
+      rev: cce23abec8390499bce3ab8d53bc4be1f3585466
+      text_changed_at: 2026-11-17T03:20:47+05:30
+      why: FTR-059 names main.rs functions (commit_invocation, run_doctor) and git.rs's ensure_secret_ignored/the_board_gitignore test; DEF-080 (cce23ab, 8ade773) changed decisions show output and the history reads in git.rs, not those.
+      prepared: 20261124T044840Z-text-check
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:43:02.708555188Z
+      rev: 750ed67d32e02c54e35d6cdcc60897078f0d6583
+      text_changed_at: 2026-11-26T01:10:27+05:30
+      why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+      prepared: 20261125T194302Z-text-check
+      edits:
+      - 7579eaf5a27b2fbde70b1cb8b356912cea82b3ae
+    branch_heads:
+      fix/DEF-080-git-history-reads-return-nothing-when-li: e83fb2df8bc385832df39799d0f1dc8a748465e2
+    position: e83fb2df8bc385832df39799d0f1dc8a748465e2
+    docs_read:
+      CHANGELOG.md: 95cb94b9bc5a60d58dbad3adf6de19d7a5bf3f23
+      docs/guide/project/changelog.md: 95cb94b9bc5a60d58dbad3adf6de19d7a5bf3f23
+      docs/guide/reference/openapi.json: 9ad23571dc9d1a4b07e348767a984dabac829d9a
+      docs/guide/using/the-monitor.md: a5c25d41c6084bfddd91a9db07a114a45eeba7bd
+      docs/guide/using/with-claude.md: cc3126703237233117973eca6b0463ac4a8e7756
   affects_docs:
   - decisions/0004-a-guardrail-that-cannot-run-steps-aside.md
 history:
@@ -218,4 +367,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:04:10.215882358Z
-updated_at: 2026-11-25T19:40:47.08515579Z
+updated_at: 2026-11-26T03:42:36.926473116Z

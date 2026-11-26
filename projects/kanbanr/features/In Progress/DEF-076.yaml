@@ -209,9 +209,159 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-26T03:42:32.221159414Z
+    rev: b5fa96562d75b5d4
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: 5a181116a8b8e036
+      "requirements/R-1/tests/manual::tests::a_manual_check_is_not_due_before_its_item_reaches_its_build_stage": 7a00c2a043699729
+      requirements/R-2: b842de5e12cd34b8
+      "requirements/R-2/tests/local_mode::a_manual_result_for_an_item_before_its_build_stage_is_refused": dc4de74b84530c99
+      "requirements/R-2/tests/prepared::tests::a_manual_test_record_is_not_prepared_for_an_item_before_its_build_stage": e8b164b0401cc1de
+      requirements/R-3: 4a3dbce00e270f35
+      "requirements/R-3/tests/walkthrough::runbook::tests::an_absent_offer_claim_passes_only_when_the_subject_has_no_such_button": 6e4a284b4cd0f48e
+      "requirements/R-3/tests/web::check_manual_check_offers_no_result_before_its_item_is_built": 42afa887217a549e
+      statement: 38357d05bc06a8a4
+      zachman/how: 5314ed16916fd610
+      zachman/what: cd3048df38b00e21
+      zachman/when: 3f5ad73b65c2ab51
+      zachman/where: 6991cb08169e5b98
+      zachman/who: 52e450d4d8a0b0db
+      zachman/why: e85e8565a5b43ada
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:41:04.313095082Z
+      rev: 11ab9344ec08e193d083792181526ec87083b32d
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: A dated plan recording the v0.8.0 build order of 17 Nov; DEF-076's change (manual checks open at the item's build stage, refused earlier) is a later fix and does not make the plan's record of its moment inaccurate.
+      prepared: 20261124T044104Z-text-check
+    - target: item:DEF-040
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:41:13.832765147Z
+      rev: 11ab9344ec08e193d083792181526ec87083b32d
+      text_changed_at: 2026-11-13T11:09:20+05:30
+      why: DEF-040 records Passed or Failed as a person on the Review page, 'green' or 'red' through the tests route; DEF-076 only refuses that result before the item's build stage and leaves the route, the record and the refusal to Claude as DEF-040 states.
+      prepared: 20261124T044113Z-text-check
+    - target: item:DEF-043
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:41:34.246787248Z
+      rev: 11ab9344ec08e193d083792181526ec87083b32d
+      text_changed_at: 2026-11-15T00:53:54+05:30
+      why: DEF-043 is about checks that need a push blocking Promote to main and ratifying overrides; DEF-076's readiness.rs/store.rs change adds a build-stage helper for manual checks and leaves those rules untouched.
+      prepared: 20261124T044134Z-text-check
+    - target: item:DEF-080
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:42:44.337507603Z
+      rev: 11ab9344ec08e193d083792181526ec87083b32d
+      text_changed_at: 2026-11-26T01:10:24+05:30
+      why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+      prepared: 20261125T194244Z-text-check
+      edits:
+      - 952802daea05ae7b89edf3f012598f7d5f970000
+      - de2b8074cc4bfc7ec2ac69d18f4e876d660e0471
+    - target: item:DEF-089
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:42:10.012845531Z
+      rev: 11ab9344ec08e193d083792181526ec87083b32d
+      text_changed_at: 2026-11-17T19:28:30+05:30
+      why: DEF-089's walkthrough-prepared results naming the build's commit are unchanged; DEF-076 only makes prepare and confirm refuse a manual-test record before the item's build stage.
+      prepared: 20261124T044210Z-text-check
+      edits:
+      - cdcd7cbd5828e442172e3faf68a51d0efb0b4d9f
+      - dcaf8dc61c191e826058e5b80ca4edade4c97917
+    - target: item:DEF-090
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:42:27.538715719Z
+      rev: 11ab9344ec08e193d083792181526ec87083b32d
+      text_changed_at: 2026-11-17T04:00:43+05:30
+      why: DEF-090 is about the rejected prepared manual result showing an outcome; DEF-076 adds a 'Not due yet' section and hides Passed/Failed for not-due checks without changing the reject form's outcome display.
+      prepared: 20261124T044227Z-text-check
+    - target: item:FEAT-188
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:42:42.298029361Z
+      rev: 11ab9344ec08e193d083792181526ec87083b32d
+      text_changed_at: 2026-11-03T18:47:18+05:30
+      why: FEAT-188's stage roles (design, build, integrate, release) are what DEF-076's helper reads for 'the build stage'; store.rs gained the use, not a change to roles().
+      prepared: 20261124T044242Z-text-check
+    - target: item:FTR-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:38:18.930885085Z
+      rev: 11ab9344ec08e193d083792181526ec87083b32d
+      text_changed_at: 2026-11-25T14:37:38+05:30
+      why: FTR-038's spec names manual.rs, dispatch.rs, write.rs, ReviewPage.tsx and types.ts as files it changes and orders DEF-076 before itself in X4; DEF-076 only added opens_at/not-due refusal and a Not due yet section, which FTR-038 and FTR-057 already account for; no claim is contradicted.
+      prepared: 20261125T093818Z-text-check
+      edits:
+      - 6c1b159dff898aff408d62c1b96e847389969b31
+      - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+    - target: item:FTR-039
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:51:38.001898939Z
+      rev: 11ab9344ec08e193d083792181526ec87083b32d
+      text_changed_at: 2026-11-26T01:14:29+05:30
+      why: The 26 Nov edit to FTR-039's spec only dropped docs/guide/using/with-claude.md from its Affects docs (the guide needed no change); what this item relies on in FTR-039 is unchanged and still matches the code.
+      prepared: 20261125T195138Z-text-check
+      edits:
+      - 21172a87bc63e19505ef32a88ae7c3206536c262
+      - 793c0da604bfcd343ce6d4e8e29a77d449215355
+      - 942705a697d53f7907e3b0ce64843f47a2259354
+    - target: item:FTR-049
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:43:29.638630052Z
+      rev: 11ab9344ec08e193d083792181526ec87083b32d
+      text_changed_at: 2026-11-17T19:31:16+05:30
+      why: FTR-049's planning decisions and prepared-record flow are unchanged; DEF-076 touched prepared.rs and write.rs only to refuse manual-test records before the build stage.
+      prepared: 20261124T044329Z-text-check
+      edits:
+      - 0b653f6aa2bb73d7910d7eb18db1b519971904de
+    - target: item:FTR-057
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:38:25.738186014Z
+      rev: 11ab9344ec08e193d083792181526ec87083b32d
+      text_changed_at: 2026-11-24T12:04:18+05:30
+      why: FTR-057 names manual.rs, manualTests.ts, ReviewPage.tsx and types.ts and says DEF-076 adds opens_at and a collapsed 'Not due yet (N)' section after the others; that is exactly what DEF-076's commits did (manual::waiting opens_at, notDue in manualTests.ts).
+      prepared: 20261125T093825Z-text-check
+      edits:
+      - 59c2c928435a6cb1ded373999754a33dcac8e81f
+    branch_heads:
+      fix/DEF-076-the-review-page-offers-passed-on-a-manua: 678f22fe54a6f3cc8f3b52e36f9520347f721204
+    position: 678f22fe54a6f3cc8f3b52e36f9520347f721204
+    docs_read:
+      CHANGELOG.md: b21ac75ce5dc574fbaac9d50c719fb666909072d
+      docs/guide/project/changelog.md: b21ac75ce5dc574fbaac9d50c719fb666909072d
+      docs/guide/using/the-monitor.md: c92545181e4018dc612e344700eb8f2d077062a8
+      skill/kanbanr/SKILL.md: 1e3880937384b23fb1351f16d0385054ed5227e3
 history:
 - at: 2026-11-16T19:33:54.720637975Z
   from: Planned
   to: In Progress
 created_at: 2026-11-16T02:29:27.60629966Z
-updated_at: 2026-11-25T19:41:46.743148239Z
+updated_at: 2026-11-26T03:42:32.221936061Z

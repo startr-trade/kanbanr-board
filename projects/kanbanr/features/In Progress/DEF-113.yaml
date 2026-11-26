@@ -277,6 +277,164 @@ definition:
     spec_rev: aa3a426b6a702257
     status: Planned
     origin: terminal
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-26T03:42:47.09232204Z
+    rev: f2a2c6b175c96220
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: d66c5fff7814da06
+      "requirements/R-1/tests/web::check_manual_checks_say_what_they_are_for": 63196a13a9cd78dd
+      requirements/R-2: 99750b8303b0e406
+      "requirements/R-2/tests/manual: the person opens Manual checks on the kanbanr board, reads the line on top and the sections, retires the checks left on shipped releases with one reason, and judges that the group's purpose and what to judge first are plain, and that nothing retired reads as passed": 725f334c2062b1ed
+      "requirements/R-2/tests/reviewgroups::tests::the_manual_slice_names_the_shipped_releases": 339334c6ff17be89
+      "requirements/R-2/tests/web::check_manual_checks_split_the_rest_by_release": 171949b58b0b47ee
+      requirements/R-3: a64e7c56fe096b05
+      "requirements/R-3/tests/manual::tests::a_retired_check_is_not_waiting": a994440ebd111fa1
+      "requirements/R-3/tests/manual::tests::a_retired_check_keeps_its_reason_and_leaves_its_state": 7e4e5339dca1ce45
+      requirements/R-4: ccccc95e3cb149c3
+      "requirements/R-4/tests/manual::tests::a_check_is_retired_only_on_a_shipped_release_with_a_reason": 118a81e0cb170892
+      requirements/R-5: 058deb2be408f1de
+      "requirements/R-5/tests/manual::tests::a_retired_check_is_never_proven": 65d0d52fa7614ad7
+      requirements/R-6: f65dac64f6018269
+      "requirements/R-6/tests/origin::tests::retiring_a_manual_check_is_the_persons_own": a40993fbc0d4321f
+      requirements/R-6/tests/prepare_test_retired_needs_a_note_and_a_shipped_release: 4d6550eadfe9e7a6
+      "requirements/R-6/tests/prepared::tests::a_retirement_is_prepared_with_its_reason_and_confirmed_by_the_person": dbe6aa045757c944
+      requirements/R-7: 1369dc5c6870e7d6
+      "requirements/R-7/tests/reviewgroups::tests::retire_over_a_selection_keeps_one_reason_for_each": ae4e6b2dc2fa4198
+      "requirements/R-7/tests/web::check_manual_a_shipped_row_selects_for_retire": 745a7c5f2b8bd5cf
+      "requirements/R-7/tests/web::check_manual_shipped_checks_retire_together": 4a57142666bd618b
+      statement: cd2506892b811e48
+      zachman/how: 06f593d9ba34f98a
+      zachman/what: e5f3f0538dc13645
+      zachman/when: f81e30231d16f720
+      zachman/where: cddad92259e0886c
+      zachman/who: b26bf0c9b1b01769
+      zachman/why: 55c5a9426995d75b
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/components/monitor.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:26:37.866108648Z
+      rev: d4b845452f35b18bd56bb3ac8acd258fc8845e53
+      text_changed_at: 2026-11-25T16:52:08+05:30
+      why: The 25 Nov edit to design/components/monitor.md changed only its Layout line (the 80-character markdown measure removed by FTR-046 T10); this item's lines in the doc are untouched and still match the code.
+      prepared: 20261125T112637Z-text-check
+      edits:
+      - c369d13d8c2cfc8e3c790ecc696abe2f7f0df2c7
+      - 1265e06f33ca1e4de4d0b8d1a95960c20f51ebd3
+    - target: doc:design/data-flow.md
+      outcome: corrected
+      correction: DEF-113
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:40:22.274148395Z
+      rev: a8413a31df8bc28c36eef57c525be80b6046ca6d
+      text_changed_at: 2026-11-26T01:10:01+05:30
+      prepared: 20261125T194022Z-text-check
+      edits:
+      - 92bd1e5f2a5da30c6f4b39759278b6dd40db1ca9
+    - target: doc:design/data-model.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:01:43.120909945Z
+      rev: ed3c17b60ebb7da4c48fd9259718ffd06d8e07f0
+      text_changed_at: 2026-11-25T15:26:54+05:30
+      why: The 25 Nov edit to design/data-model.md only added the four newer prepared-record kinds (text-check, manual-test, system-baseline, recode) to the kinds table and changed 'Four kinds' to 'Eight kinds', matching prepared::KINDS; this item's claims in the doc are untouched and still match the code.
+      prepared: 20261125T100143Z-text-check
+      edits:
+      - cbb03923b40127ceef1cb4fbc16868797c339085
+      - 39c2779a40750f6544671a8ad2e2f13e8da404ac
+    - target: item:DEF-040
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:46:26.746472023Z
+      rev: d4b845452f35b18bd56bb3ac8acd258fc8845e53
+      text_changed_at: 2026-11-13T11:09:20+05:30
+      why: DEF-040 records Passed or Failed as the person through the tests route; DEF-113's retirement is a separate route and result state ('retired') that never sets the test's state, so DEF-040's green/red statements hold.
+      prepared: 20261124T044626Z-text-check
+    - target: item:DEF-076
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:51:57.299997493Z
+      rev: d4b845452f35b18bd56bb3ac8acd258fc8845e53
+      text_changed_at: 2026-11-26T01:11:46+05:30
+      why: The 26 Nov edit to DEF-076 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in DEF-076 is unchanged and still matches the code.
+      prepared: 20261125T195157Z-text-check
+      edits:
+      - 690c3bbc50307562c26fa019576792899d8d22ea
+      - 133bc300675a43cbb6e336dcc5069851f67f0116
+    - target: item:DEF-111
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:49:04.475486063Z
+      rev: d4b845452f35b18bd56bb3ac8acd258fc8845e53
+      text_changed_at: 2026-11-17T19:55:26+05:30
+      why: DEF-111's tests-only pill on the Review page is unchanged; DEF-113 edited reviewgroups.rs and GroupView.tsx for the manual slice's shipped names and retire action only.
+      prepared: 20261124T044904Z-text-check
+    - target: item:DEF-112
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:49:28.419526752Z
+      rev: 3bcd619a58b98d22d3b1a9c8bbdba6f8718f2fcb
+      text_changed_at: 2026-11-17T22:46:55+05:30
+      why: DEF-112's duplicate 'approval lapsed' text in reviewgroups.rs is untouched by DEF-113, whose changes sit in the manual slice.
+      prepared: 20261124T044928Z-text-check
+    - target: item:FTR-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:38:39.378925271Z
+      rev: d4b845452f35b18bd56bb3ac8acd258fc8845e53
+      text_changed_at: 2026-11-25T14:37:38+05:30
+      why: FTR-038 already says a manual row in 'Shipped without a judgement' selects for Retire only (DEF-113) and names origin.rs, reviewgroups.rs, GroupView.tsx and ManualEvidence.tsx as plan files; DEF-113's retire route, Retire decision and shipped section match that, nothing in the text is contradicted.
+      prepared: 20261125T093839Z-text-check
+      edits:
+      - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+    - target: item:FTR-039
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:52:01.127398401Z
+      rev: d4b845452f35b18bd56bb3ac8acd258fc8845e53
+      text_changed_at: 2026-11-26T01:14:29+05:30
+      why: The 26 Nov edit to FTR-039's spec only dropped docs/guide/using/with-claude.md from its Affects docs (the guide needed no change); what this item relies on in FTR-039 is unchanged and still matches the code.
+      prepared: 20261125T195201Z-text-check
+      edits:
+      - 793c0da604bfcd343ce6d4e8e29a77d449215355
+      - 942705a697d53f7907e3b0ce64843f47a2259354
+    - target: item:FTR-057
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:38:46.55005515Z
+      rev: 4a6428b82121ccdd53baa1a10e02f2ec9703faa5
+      text_changed_at: 2026-11-24T12:04:18+05:30
+      why: FTR-057 lists the collapsed sections 'Shipped without a judgement', 'Later releases', 'Not planned' then 'Not due yet (N)', and ManualGroup/manualGroups/styles; DEF-113's manualTests.ts and ManualGroup.tsx build exactly those sections (shipped/later/unplanned/notDue).
+      prepared: 20261125T093846Z-text-check
+      edits:
+      - 59c2c928435a6cb1ded373999754a33dcac8e81f
+    - target: item:FTR-080
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:38:49.967912307Z
+      rev: 4a6428b82121ccdd53baa1a10e02f2ec9703faa5
+      text_changed_at: 2026-11-21T11:10:02+05:30
+      why: FTR-080 plans ManualGroup.tsx with Passed/Failed and Confirm on the row and Retire in the bar and reruns check-manual-groups.mjs; DEF-113's 25 Nov commit only keeps a shipped row ticked into Retire even when Confirm refuses it, which fits that plan.
+      prepared: 20261125T093849Z-text-check
+    branch_heads:
+      fix/DEF-113-the-manual-checks-group-does-not-say-wha: 4a6428b82121ccdd53baa1a10e02f2ec9703faa5
+    position: 4a6428b82121ccdd53baa1a10e02f2ec9703faa5
   affects_docs:
   - design/data-model.md
   - design/data-flow.md
@@ -286,4 +444,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-17T16:00:14.37660951Z
-updated_at: 2026-11-25T19:34:32.291551079Z
+updated_at: 2026-11-26T03:42:47.093295992Z

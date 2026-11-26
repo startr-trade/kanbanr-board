@@ -467,6 +467,483 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-26T03:42:49.661447862Z
+    rev: 3389b3fc711a3129
+    parts:
+      goals/G-1: ca544db09b8002e6
+      goals/G-4: ca6587b09b8ed8a7
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 307a232e82915b18
+      "requirements/R-1/tests/facts::tests::a_facts_record_round_trips_and_refuses_unknown_values": 4d33d21aba662ea4
+      "requirements/R-1/tests/local_mode::facts_set_and_show_round_trip": ff5ea5525929c8f7
+      requirements/R-10: 7e0e24dc13d096d4
+      "requirements/R-10/tests/manual: the Catalog page reads as the list of what this project must document, not as a form to fill, and the person judges that setup asks the project facts once and that the plan drafts a source for each applying row, with the gaps first on the Catalog page": 2abf7e6ee351f889
+      "requirements/R-10/tests/web::catalog": d7422af60a3c5d84
+      requirements/R-11: 984c03baf150b6e8
+      "requirements/R-11/tests/catalog::tests::the_skill_and_the_guide_name_the_facts_questions_and_the_catalog_commands": f03c921dbb1e041a
+      requirements/R-12: 1d88112a7a63d0d8
+      "requirements/R-12/tests/catalog::tests::status_reads_each_source_once_within_budget": 271c6059c31aeb65
+      requirements/R-13: 34374fcd70e14a2c
+      "requirements/R-13/tests/web::catalog_sits_under_records_in_the_navigation": 2193eb99ba95592d
+      requirements/R-2: fb8f1e444dfb4031
+      "requirements/R-2/tests/facts::tests::the_same_answers_give_the_same_rev": 16469688f2c07c86
+      requirements/R-3: 024384415ae79502
+      "requirements/R-3/tests/local_mode::where_suggests_the_facts_and_asks_for_them": e76202a230f2962d
+      "requirements/R-3/tests/project::tests::manifests_suggest_the_facts": 76c3d6a41301da72
+      requirements/R-4: 03dafd7981659ed8
+      "requirements/R-4/tests/catalog::tests::rows_parse_and_validate": 1fa72413dd274465
+      "requirements/R-4/tests/tests::set_catalog_refuses_invalid_rows": 0b7cd90242427614
+      requirements/R-5: c92bcf21eee6cc1b
+      "requirements/R-5/tests/catalog::tests::the_starter_catalog_is_valid_and_every_question_has_a_row": 9ccb871674354fef
+      "requirements/R-5/tests/local_mode::catalog_init_writes_the_starter_and_refuses_twice": 3739a1cf850bc68e
+      requirements/R-6: 92e44317b1a41646
+      "requirements/R-6/tests/catalog::tests::applicability_follows_the_facts_and_overrides": f5f0b17c9738e2a7
+      "requirements/R-6/tests/catalog::tests::switching_a_row_off_needs_a_reason": 7b5d7ba876d2fc01
+      requirements/R-7: 7f5bba7892fb979b
+      "requirements/R-7/tests/catalog::tests::status_is_derived_from_board_files_and_names_the_gaps": 6fb0a720d5dc1b1f
+      "requirements/R-7/tests/catalog::tests::the_same_board_gives_the_same_status_bytes": cc11cb5f559addc3
+      "requirements/R-7/tests/tests::the_catalog_route_answers_with_the_same_status_as_the_command": 639aff668861c2a5
+      requirements/R-8: 11a5431fe25192e0
+      "requirements/R-8/tests/catalog::tests::no_catalog_no_effect": 2ab4973dc37e57f4
+      "requirements/R-8/tests/local_mode::catalog_is_silent_without_one": ab0dac0e31c8f5f6
+      requirements/R-9: 91c647133c4f18ed
+      "requirements/R-9/tests/doctor::tests::doctor_reports_missing_facts_and_unsourced_rows": 093bc5ef916c755c
+      statement: d2f5888e61152553
+      zachman/how: 7c7344d97bca8ab6
+      zachman/what: 95cd300c2f0f1b9c
+      zachman/when: 00e96f8b5a65fd71
+      zachman/where: 6ef43988ab662959
+      zachman/who: 5aae4b4fa30030fd
+      zachman/why: aa341b96ef98c12e
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/data-flow.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:46:51.824600816Z
+      rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+      text_changed_at: 2026-11-26T01:10:01+05:30
+      why: "Its lines are unchanged by the DEF-113 edit; compared with the line: views::project_facts passes Facts::content_rev, or an empty revision while no facts record exists, to facts_version, and catalog::generate is the generator the baseline pins hash"
+      prepared: 20261125T194651Z-text-check
+      edits:
+      - 28feb974a17879c16bba05ce4335bc080ca1a8fd
+      - 81ce0e427a4668ae959d26b689298c4148cfe350
+      - 344fa138861768d137cecd9236feb5378a405dc6
+      - cbe762dce8cb3f3f6f50aeb3b0ffe5c3e729edf5
+      - fd5e22ddb5bc83243af59eeb17e2a25f782339ca
+      - f10a9ae9bc26cc9950a9469a07e4d663f410bf4c
+      - d4c84fcb3cc42c0111df6eb6d13587444fce10b3
+      - 152fdfaf542228a053ae56f9dd010d439443a13c
+      - 54f6dcf578af0810c389a9db207dc18da27c1201
+      - 3fde543b6acc3a4c9d0c5707d978b1457300428c
+      - e167c637a947846ee2cb420dc7d7fc3fe44d9080
+      - b496945fb45efa25a6c9d4bf87a2de5b07a17152
+      - 297f6df496ecd6ab75e50c42b11979bd18939a80
+      - feb2834372e70efc83122ec32544abb23c5fec9e
+      - a0163d072269950982870aadc737c1af3aa53879
+      - b37c06543f51d278217b4470655e2f3c0e8faceb
+      - 8668bacc73567ec0be01b936632a5ad0066429e4
+      - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+      - 5fdae2825327dd6ee27c092fb944919b4c52060e
+      - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+      - 92bd1e5f2a5da30c6f4b39759278b6dd40db1ca9
+    - target: doc:design/data-model.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:01:47.303291114Z
+      rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+      text_changed_at: 2026-11-25T15:26:54+05:30
+      why: The 25 Nov edit to design/data-model.md only added the four newer prepared-record kinds (text-check, manual-test, system-baseline, recode) to the kinds table and changed 'Four kinds' to 'Eight kinds', matching prepared::KINDS; this item's claims in the doc are untouched and still match the code.
+      prepared: 20261125T100147Z-text-check
+      edits:
+      - a6cdd365b560d9af71631d692f7bf34a6dc52854
+      - e3738bb02bdad92d3f472d02074ed29baf045222
+      - 40d0c3f9e935a09d24a9fe7d764f235c90bc8b0e
+      - 0a9bbbed3662c4aaed7cd2d08fced303a8a28e13
+      - d4b4c1269d96c72c1671725693f1243e37bfb2c0
+      - cc35d156f9d248f8a0ecb7315ad8499188942d3c
+      - 5ab9f6226d75be4dda4798ac561520de5963dc13
+      - c7e23de2d5dfaf824e550f514adaebf0c22ae010
+      - 023153bf2c2ff6aea122a179dd78472390c4725c
+      - f52db2e1323909d403379ede57776ba4d9d43011
+      - cbb03923b40127ceef1cb4fbc16868797c339085
+      - 39c2779a40750f6544671a8ad2e2f13e8da404ac
+    - target: doc:design/overview.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:01:51.307041829Z
+      rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+      text_changed_at: 2026-11-25T15:26:55+05:30
+      why: The 25 Nov edit to design/overview.md only dropped 'proposed' after the ADR-0027 link (it is accepted); this item's lines in the overview are untouched and still match the code.
+      prepared: 20261125T100151Z-text-check
+      edits:
+      - 2f6abf323a102693e55000795eab76ec88174afa
+      - 9c1b7449b967ee3dbbd5607492efa202c1f30678
+      - 5d262f80bc3f6e167f0c2cf3d51bb2e27eb4f703
+      - 48bc48ea07abce74cff38f560ab2ec2390700414
+      - 4028a1dc09ab8a4df6243706e4cb5304516f54db
+      - 01deebb79d76b36efc4f9f4c9ae3101fbeab15b5
+      - facd050bbdfd9a796a0237c0118d38a71af52c25
+    - target: doc:design/practice-pack-spec.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:46:36.757578128Z
+      rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+      text_changed_at: 2026-11-17T19:11:41+05:30
+      why: The spec's facts references (line 95 'languages, runtimes, production, parts, data'; line 372 detect keys; line 678 the fact check) match facts.rs (FACTS_FILE, VOCABULARY, the five fields); its when/answers/level words are pack-area keys, unrelated to catalog.yaml's when clause.
+      prepared: 20261124T044636Z-text-check
+      edits:
+      - 32e2ca635a447aa92da89746ba4ed34ac473a4bb
+      - ebe056cf338ea01e801d1dc96d8225606f0781a5
+    - target: doc:notes/SPK-001-view-at-a-position.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:46:52.015931203Z
+      rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+      text_changed_at: 2026-11-15T15:53:16+05:30
+      why: "A dated spike note (15 Nov): it records views.rs facts_version and says the facts revision is '' until FTR-005's record exists (facts::content_rev), which was true of the spike; 39d6c09 later wires that exact function, as the note anticipates."
+      prepared: 20261124T044652Z-text-check
+    - target: doc:notes/design-review-2026-11-15-b.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:47:36.625261662Z
+      rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+      text_changed_at: 2026-11-15T20:29:26+05:30
+      why: "A dated review (15 Nov): row 8 says FTR-005 and FTR-033 add setup_questions entries and 'kanbanr where --json gains suggested_facts (FTR-005)'; 6e998ca did both (suggested_facts, count tests 6 -> 8), so the record matches what was built."
+      prepared: 20261124T044736Z-text-check
+    - target: doc:notes/design-review-2026-11-15.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:01:01.233477661Z
+      rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+      text_changed_at: 2026-11-15T20:29:37+05:30
+      why: "A dated review (15 Nov): it records the ADR order (0021 FTR-005), 'the starter catalog's 21 rows' and 'facts.yaml, kanbanr facts' as decisions; the build has 21 starter rows, projects/<id>/facts.yaml and kanbanr facts, matching what it records for its moment."
+      prepared: 20261124T050101Z-text-check
+    - target: doc:notes/monitor-recommendation-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:49:54.09446288Z
+      rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+      text_changed_at: 2026-11-17T19:08:58+05:30
+      why: A dated recommendation (16 Nov) that names the content catalog (FTR-005) among v0.8.0 items and uses 'facts' for retro facts; it records its own moment and is not contradicted by 4b324f6's Catalog page.
+      prepared: 20261124T044954Z-text-check
+      edits:
+      - 93309d8d98ac6e55f1b72cdfb6d6413f674f1816
+      - 83a93f56ce0d7749f4a3a9f55d8da091b7765f67
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:50:22.703606335Z
+      rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: "The plan's one-holder chains (X15 project.rs: FTR-033 P6 -> FTR-005 T4; shared ci.yml, nav.ts, main.tsx, dispatch.rs, routes.rs) match FTR-005's commits 6e998ca, 4b324f6, e1f9964 in those files; its dated task graph is accurate for its moment."
+      prepared: 20261124T045022Z-text-check
+    - target: doc:notes/v080-design-decisions-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:50:30.671353467Z
+      rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+      text_changed_at: 2026-11-16T23:39:06+05:30
+      why: B-47 says FTR-005's T1 names the views.rs wiring and its test, the generator is katalogr:structure, and T4 updates the two count tests; 39d6c09 wires views.rs with a test, catalog.rs Source::generator is kanbanr:/katalogr:<op>, and 6e998ca updates setup_questions counts 6 -> 8.
+      prepared: 20261124T045030Z-text-check
+    - target: adr:ADR-0002
+      outcome: corrected
+      correction: FTR-005
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:41:26.890283815Z
+      rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+      text_changed_at: 2026-11-26T01:10:58+05:30
+      prepared: 20261125T194126Z-text-check
+      edits:
+      - c22cf6c673c0f3983f850c04864b4c005a72de56
+    - target: adr:ADR-0014
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:51:10.967747036Z
+      rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+      text_changed_at: 2026-11-17T18:50:55+05:30
+      why: Decision 4's text says kanbanr's facts part of the view ID is SHA-256 of the board HEAD and the project's facts revision (Facts::content_rev(), '' until that record exists); 39d6c09 builds exactly this in views::project_facts.
+      prepared: 20261124T045110Z-text-check
+      edits:
+      - c500b2984af2ebc1ed9160472a8e3df2fdd946fa
+      - 7ef6b62cc23ab9a37260a145b450aad168d5faaf
+    - target: adr:ADR-0022
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:38:43.056224006Z
+      rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+      text_changed_at: 2026-11-25T16:04:20+05:30
+      why: The 25 Nov MNT-009 T5 commit changed only this ADR's front-matter Zachman column spelling to the canonical capitalised form (and nothing in its prose); this item's claims in the ADR are untouched and still hold.
+      prepared: 20261125T103843Z-text-check
+      edits:
+      - 15a88bdf0570d24278b354bc2e7a0fb9cb8d0485
+    - target: adr:ADR-0028
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:38:48.002757453Z
+      rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+      text_changed_at: 2026-11-25T16:04:20+05:30
+      why: The 25 Nov MNT-009 T5 commit changed only this ADR's front-matter Zachman column spelling to the canonical capitalised form (and nothing in its prose); this item's claims in the ADR are untouched and still hold.
+      prepared: 20261125T103848Z-text-check
+      edits:
+      - 15a88bdf0570d24278b354bc2e7a0fb9cb8d0485
+    - target: item:DEF-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:52:30.293110723Z
+      rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+      text_changed_at: 2026-11-17T19:27:06+05:30
+      why: "DEF-033 names dispatch.rs, types.ts and the generic words on/add/off/level/repo: in its own docs-folded design; FTR-005's catalog routes and a repo: source kind are additions elsewhere that do not change what DEF-033 specifies."
+      prepared: 20261124T045230Z-text-check
+      edits:
+      - 65e6035d01849e0bd7b4485334dd6c9d13e32ae7
+    - target: item:DEF-046
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:52:50.193974341Z
+      rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+      text_changed_at: 2026-11-15T00:53:51+05:30
+      why: DEF-046's mentions (on, repo:, when, dispatch.rs, types.ts) are about repository docs listed under Affects docs and sign-off timing; FTR-005 added catalog routes and the repo:<path> source for catalog rows only, leaving that logic as DEF-046 states.
+      prepared: 20261124T045250Z-text-check
+    - target: item:DEF-053
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:53:50.528549813Z
+      rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: DEF-053 line 161 says FTR-005 and FTR-033 rebase to setup_questions(tracked, git_identity, has_remote) and 'where --json' gains suggested_repository (DEF-053) and suggested_facts (FTR-005); 6e998ca keeps the three-argument form and adds suggested_facts and two questions (count 6 -> 8).
+      prepared: 20261124T045350Z-text-check
+    - target: item:DEF-081
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:54:18.325278161Z
+      rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+      text_changed_at: 2026-11-17T19:27:07+05:30
+      why: DEF-081 names dispatch.rs, openapi.rs, routes.rs, watcher.rs, api.ts, types.ts and CI files it adds to; FTR-005's facts/catalog routes, tags_for mapping of facts.yaml and catalog.yaml, and api.ts/types.ts entries are separate additions on its layer (e1f9964, 4b324f6).
+      prepared: 20261124T045418Z-text-check
+      edits:
+      - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+    - target: item:FEAT-168
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:54:44.114487586Z
+      rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+      text_changed_at: 2026-10-05T16:26:13+05:30
+      why: FEAT-168 (process files checked before apply) uses --from-file and 'vocabulary' for process-file checks; FTR-005's kanbanr facts vocabulary prints the facts vocabulary and is unrelated to those flags.
+      prepared: 20261124T045444Z-text-check
+    - target: item:FEAT-176
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:55:32.498598351Z
+      rev: e1f9964d60c54e74d5a280e44cfc787fefdd1fb5
+      text_changed_at: 2026-10-21T16:15:43+05:30
+      why: FEAT-176 names routes.rs as the server's single thin entry point (line 119); e1f9964 adds facts/catalog route arms there that call core (facts, catalog), consistent with the thin-wrapper rule.
+      prepared: 20261124T045532Z-text-check
+    - target: item:FEAT-180
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:55:58.955799559Z
+      rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+      text_changed_at: 2026-11-15T00:53:51+05:30
+      why: FEAT-180's component docs and docs_updated check are untouched; FTR-005's catalog rows map written sources to docs and doctor.rs gains scan_catalog (22add6e) beside the existing scans, with the generic 'when' word unrelated.
+      prepared: 20261124T045558Z-text-check
+    - target: item:FEAT-183
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:56:27.861193647Z
+      rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+      text_changed_at: 2026-10-19T16:00:16+05:30
+      why: FEAT-183's release stages (main.rs, dispatch.rs, types.ts) are unaffected by FTR-005's facts/catalog commands and routes; on/repo:/when are generic words.
+      prepared: 20261124T045627Z-text-check
+    - target: item:FEAT-197
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:56:46.547610285Z
+      rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+      text_changed_at: 2026-10-21T18:29:27+05:30
+      why: FEAT-197's coverage rules at lifecycle events and its affects_docs defaults are not changed by FTR-005; the catalog adds a separate derived status and doctor scan, and the flagged level/source/schema words are the catalog's own keys.
+      prepared: 20261124T045646Z-text-check
+    - target: item:FTR-003
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:57:05.270553439Z
+      rev: c2fb57ed217124f9517c55733beedc6c08d9108e
+      text_changed_at: 2026-11-17T19:27:59+05:30
+      why: FTR-003 line 307 is a dated 'As built (15 Nov)' note that project_facts passes '' until FTR-005 lands and wires facts::load(...).content_rev(); that was accurate at the time, and 39d6c09 did the one-line wiring it describes (lines 228, 311).
+      prepared: 20261124T045705Z-text-check
+      edits:
+      - 21f5ec683932fe928f60ee4ced05acd21b51bd10
+    - target: item:FTR-004
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:57:38.516508584Z
+      rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+      text_changed_at: 2026-11-17T01:47:39+05:30
+      why: FTR-004 line 305 says a catalog row's repo:<path> source is still read from the working tree, with reading it at a position a follow-up; catalog.rs (REPO_PREFIX, repo-doc reads in status) still takes the code repository path, not a picked position.
+      prepared: 20261124T045738Z-text-check
+    - target: item:FTR-006
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:52:05.205230653Z
+      rev: c2fb57ed217124f9517c55733beedc6c08d9108e
+      text_changed_at: 2026-11-26T01:10:26+05:30
+      why: The 26 Nov edit to FTR-006 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in FTR-006 is unchanged and still matches the code.
+      prepared: 20261125T195205Z-text-check
+      edits:
+      - 9de0b0e2781821806718d729491b3b4778adfb61
+      - 9bff4706d173163cc0a10b782f5f571076343654
+    - target: item:FTR-013
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:58:16.773826164Z
+      rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+      text_changed_at: 2026-11-09T18:49:09+05:30
+      why: FTR-013 names dispatch.rs, api.ts and types.ts for drift routes and the generic show/set/on/repo:/when words; FTR-005's facts/catalog additions in those files do not alter drift's design.
+      prepared: 20261124T045816Z-text-check
+    - target: item:FTR-016
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:52:09.224924457Z
+      rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+      text_changed_at: 2026-11-26T01:10:26+05:30
+      why: The 26 Nov edit to FTR-016 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in FTR-016 is unchanged and still matches the code.
+      prepared: 20261125T195209Z-text-check
+      edits:
+      - 1155d9ed1b9077e2673917aad7ca626108d99ac1
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:58:49.246590614Z
+      rev: c2fb57ed217124f9517c55733beedc6c08d9108e
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: "FTR-033 depends on FTR-005 T1 (facts.rs: Facts, facts::load, FACTS_FILE, VOCABULARY, read only) and Detect::Fact over facts::load (lines 317-325, 655-716); facts.rs has all of them (FACTS_FILE, VOCABULARY, load, save, content_rev), and project.rs's setup question order follows (facts after the charter, catalog last)."
+      prepared: 20261124T045849Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-037
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:41:51.235233223Z
+      rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+      text_changed_at: 2026-11-24T12:03:07+05:30
+      why: FTR-037's flagged names (init, on, off, set, answers, source, repo:) are walkthrough runbook words, not FTR-005's facts/catalog commands. Its W4 test needs every write path in web/src/api.ts to have a row; FTR-005 added only GET getCatalog/getFacts, and dispatch.rs/openapi.rs/project.rs changes (facts and catalog routes, suggested_facts) leave its fence and batch claims intact.
+      prepared: 20261125T094151Z-text-check
+      edits:
+      - 60483c65081590f64b0960c754bf4a3063e00466
+      - ee54443f038b7e9f500149ce77faede90f810927
+    - target: item:FTR-044
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:59:13.632481657Z
+      rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+      text_changed_at: 2026-11-21T09:40:00+05:30
+      why: FTR-044's 'add' hit is its practice-pack repository vocabulary; its Why (line 12) names FTR-005 (facts) as a prior item, which is accurate (facts.yaml and kanbanr facts exist as built).
+      prepared: 20261124T045913Z-text-check
+      edits:
+      - cc54dfbb95f8c00e6cb0f549a586f085ab4675fb
+    - target: item:FTR-046
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:31:53.305817942Z
+      rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+      text_changed_at: 2026-11-25T16:56:12+05:30
+      why: The 25 Nov edits to FTR-046 changed only R-11 (markdown at full width, the person's decision) and the spec lines naming the old 80ch measure and the renamed check; what this item relies on in FTR-046 (the shared components and tokens) is unchanged.
+      prepared: 20261125T113153Z-text-check
+      edits:
+      - 25eda99138853088d85c978bfe6ffb92987f8431
+      - f687232f0f74a1dc6465bbb5fc35be822bcef1a2
+    - target: item:FTR-047
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:59:36.502155848Z
+      rev: 4b324f63d59bb984ca2b22d7bc91a031f1d0059d
+      text_changed_at: 2026-11-17T19:30:08+05:30
+      why: FTR-047 line 156 lists the Records area's Catalog entry '/p/{p}/catalog, added by FTR-005 T6'; 4b324f6 adds that NavEntry in nav.ts and the route p/:project/catalog in main.tsx, as designed.
+      prepared: 20261124T045936Z-text-check
+      edits:
+      - 6de2cffe88c03184dd8ce6745a4e6daedb14dcc4
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:52:13.216125501Z
+      rev: c2fb57ed217124f9517c55733beedc6c08d9108e
+      text_changed_at: 2026-11-26T01:10:27+05:30
+      why: The 26 Nov edit to MNT-002 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in MNT-002 is unchanged and still matches the code.
+      prepared: 20261125T195213Z-text-check
+      edits:
+      - 7579eaf5a27b2fbde70b1cb8b356912cea82b3ae
+    - target: item:MNT-009
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:38:52.64485553Z
+      rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+      text_changed_at: 2026-11-25T16:04:47+05:30
+      why: The 25 Nov edit to MNT-009's spec only replaced its Affects-docs line naming docs/guide/reference/cli.md with a note that the hand-written command reference is unchanged; this item's claims in MNT-009 are untouched and still hold.
+      prepared: 20261125T103852Z-text-check
+      edits:
+      - 7d5c50d3ee74e60b19cdd703a40109aaa958656f
+    - target: item:MNT-011
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:00:03.177518134Z
+      rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+      text_changed_at: 2026-11-17T19:29:45+05:30
+      why: MNT-011 line 69 lists FTR-005 among items whose rows are out of scope because the sprint redefines them; it records its moment and FTR-005's build does not contradict it.
+      prepared: 20261124T050003Z-text-check
+      edits:
+      - b332fef3f1bb7dcec87d4551a14ac9ef67411bf2
+    - target: item:SPK-001
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:00:14.518496854Z
+      rev: 0ebad249ea965f968a2966f85eacf2ba6c5c5131
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: SPK-001 line 179 says the facts revision is '' until FTR-005's facts record exists (facts::content_rev), a dated spike plan; 39d6c09 wires that function into views::project_facts, matching what the spike anticipated.
+      prepared: 20261124T050014Z-text-check
+    branch_heads:
+      feat/FTR-005-a-content-catalog-and-the-project-s-fact: 0625f0aaf18dc537f05e2964d0bdbc1662c83505
+      fix/FTR-005-catalog-check-expects-config: 0f8791f549ac2f750f483f54298c2e20cbeb25cf
   affects_docs:
   - design/data-model.md
   - design/overview.md
@@ -475,4 +952,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243344775Z
-updated_at: 2026-11-25T19:41:11.299243521Z
+updated_at: 2026-11-26T03:42:49.662470097Z

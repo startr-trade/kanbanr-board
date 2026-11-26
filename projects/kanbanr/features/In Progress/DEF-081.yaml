@@ -769,6 +769,308 @@ definition:
     branch_heads:
       fix/DEF-081-every-monitor-page-fetches-the-whole-4-m: f833128d75fee32fdaa9836128d13fc3b3fec770
       fix/DEF-081-scope-drift-reads-the-code-repo: 1f16506acc06e36f19a6817c7a36571cfacb72a1
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-26T03:42:39.292763274Z
+    rev: 1e085aa53d679cfe
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: a3e5a4595598384d
+      "requirements/R-1/tests/monitor_reads::the_shell_and_link_index_read_only_the_compact_index": 07181f19300fd31c
+      "requirements/R-1/tests/web::check_pages_never_fetch_the_whole_board": 0602597db1492505
+      requirements/R-10: cfdedbc016d01673
+      "requirements/R-10/tests/monitor_reads::reads_on_a_board_this_size_stay_within_the_byte_budget": 9dda5be56ea808d3
+      requirements/R-11: 2d69c4cd542f5749
+      "requirements/R-11/tests/walkthrough: monitor reads on a copy of this board stay within their time budgets": fe5f9ae72203bc35
+      requirements/R-12: 3cda32e04b1f19b2
+      "requirements/R-12/tests/openapi::tests::the_monitor_read_routes_are_public_and_described": 3b516af2dc38da4b
+      requirements/R-13: 5a3069b13c10bb8e
+      "requirements/R-13/tests/memo::tests::a_code_read_is_kept_while_the_code_repository_is_unchanged": 1119a2d80edcf6d2
+      "requirements/R-13/tests/memo::tests::an_uncommitted_code_edit_changes_the_stamp_at_the_next_recheck": 53997af457c4e748
+      requirements/R-2: d1b07291acea21d7
+      "requirements/R-2/tests/monitorindex::tests::a_time_is_cut_to_the_second": e9b11e8e3f391d08
+      "requirements/R-2/tests/monitorindex::tests::an_empty_board_has_an_empty_index": a78382c0f32928f0
+      "requirements/R-2/tests/monitorindex::tests::one_item_reads_with_its_spec_and_a_status_slice_without_specs": 07ca6ba6d64ee356
+      "requirements/R-2/tests/monitorindex::tests::the_index_carries_card_fields_and_no_bodies": a1dd0f6ea46062a8
+      requirements/R-3: c53e008dce02fcbb
+      "requirements/R-3/tests/monitor_reads::json_reads_are_gzipped_when_asked_and_the_event_stream_is_not": b4e722fe412520cb
+      requirements/R-4: d7a90dfdf219b38a
+      "requirements/R-4/tests/memo::tests::a_stamp_changes_with_a_board_event_a_commit_or_the_day": db4ed7d3e8bd429f
+      "requirements/R-4/tests/monitor_reads::an_unchanged_read_revalidates_as_not_modified": 85f880044411165f
+      requirements/R-5: f873090ff4781c12
+      "requirements/R-5/tests/memo::tests::a_body_computed_before_a_change_is_never_served_after_it": 81f20fee5f6c762c
+      "requirements/R-5/tests/monitor_reads::a_board_write_changes_the_etag_of_its_project_only": 91ab4db0618b5d23
+      requirements/R-6: c5911afc6e5e5221
+      "requirements/R-6/tests/memo::tests::the_memo_evicts_the_least_recently_used_beyond_its_byte_cap": 2dedd74f2e0da075
+      "requirements/R-6/tests/memo::tests::two_requests_at_one_stamp_compute_once": d5239cfd80553376
+      requirements/R-7: 6de4b3c3c67ccf8d
+      "requirements/R-7/tests/monitor_reads::the_event_stream_still_sends_changed_and_adds_slices": 8625fea395967753
+      "requirements/R-7/tests/watcher::tests::a_burst_of_changes_sends_one_slices_event": cf529edf2b926524
+      "requirements/R-7/tests/watcher::tests::a_changed_path_maps_to_its_slice_tags": f818fe202ef4cda8
+      requirements/R-8: 20c604c2eb21261a
+      "requirements/R-8/tests/web::check_cache_rereads_only_matching_slices": 92a809e785fb244e
+      "requirements/R-8/tests/web::check_cache_shares_one_request_per_url": 56f96e7a6070b0ec
+      requirements/R-9: a97bf4116177a8ba
+      "requirements/R-9/tests/web::check_query_keeps_loading_apart_from_empty": a0c16e031db5c312
+      statement: 8262060c52eb2dc6
+      zachman/how: 06c15f396c6d2808
+      zachman/what: c1803bccab38de12
+      zachman/when: 4f0ae40edfc719ec
+      zachman/where: 8ef53777ae1ffc33
+      zachman/who: 78e4c7501cda7114
+      zachman/why: e8965bddecdd798b
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:49:48.349929529Z
+      rev: 1f16506acc06e36f19a6817c7a36571cfacb72a1
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: Dated 17 Nov build plan names ci.yml, dispatch.rs, monitorindex.rs, openapi.rs, store.rs, routes.rs, ci_local.py, package.json, FeaturePage.tsx and types.ts as contention/lane scheduling facts and lists DEF-081 T1/T2/T5/T7 as the writers of exactly those files; DEF-081's commits did write them as planned, so the record of that moment is accurate.
+      prepared: 20261125T184948Z-text-check
+    - target: item:DEF-022
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:49:52.391696118Z
+      rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245
+      text_changed_at: 2026-11-17T19:27:37+05:30
+      why: DEF-022 line 111 says live.ts keeps useLiveTick(sseUrl) unchanged and the Review page reads through the shared cache; DEF-081's 066e4ed only added a doc comment to useLiveTick (root-stream pages only), so the claim holds.
+      prepared: 20261125T184952Z-text-check
+      edits:
+      - cc59bca17d6b3006db107c31f4a7913a4f5d7884
+    - target: item:DEF-025
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:49:56.656575766Z
+      rev: 657049443a03ac1d87053f89bd001bc387143421
+      text_changed_at: 2026-11-08T20:22:08+05:30
+      why: DEF-025 (released v0.6.0) names store.rs write_yaml/persist_feature/restore_docs with line numbers as its own design at that time; DEF-081's 6570494 only added a new read-only load_feature to store.rs and left those writers alone, so the atomic-write plan is still accurate for its moment.
+      prepared: 20261125T184956Z-text-check
+    - target: item:DEF-082
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:50:19.068325507Z
+      rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245
+      text_changed_at: 2026-11-17T05:07:54+05:30
+      why: DEF-082 names ci.yml, web/package.json, App.tsx, bits.tsx, data/live.ts, BoardPage/DocPage/DocsPage/FeaturePage.tsx as files its own tasks T1-T8 add checks to or edit (and lists DEF-081 T5/T7 as predecessors for the shared pages); DEF-081 only rewired their data reads and added data/live.ts, so those statements and its dated audit lines (FeaturePage.tsx:45 h1, DocsPage emoji) record their moment accurately.
+      prepared: 20261125T185019Z-text-check
+    - target: item:FTR-004
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:50:22.988646183Z
+      rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245
+      text_changed_at: 2026-11-17T01:47:39+05:30
+      why: FTR-004 names dispatch.rs, openapi.rs, store.rs, routes.rs, DocPage/DocsPage.tsx, types.ts and ci.yml as files it adds position routes and a check to; 'What exists' says the monitor reads board docs via GET /docs, /docs/content, /docs/raw rendered by DocsPage/DocPage, which still holds (066e4ed only moved them onto the shared cache, same routes) and the T8 text already says it goes through DEF-081's useQuery.
+      prepared: 20261125T185022Z-text-check
+    - target: item:FTR-005
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:51:41.666072816Z
+      rev: 1f16506acc06e36f19a6817c7a36571cfacb72a1
+      text_changed_at: 2026-11-26T01:11:11+05:30
+      why: The 26 Nov edit to FTR-005's spec only corrected the ADR-0022 link path in four places; what this item relies on in FTR-005 is unchanged and still matches the code.
+      prepared: 20261125T195141Z-text-check
+      edits:
+      - 3ec351071a5a1e799fcb39de5b4f0ffe8141c6e4
+      - 4494444ed73af6068abaadf1518d1416c84acfc5
+    - target: item:FTR-030
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:51:45.602877739Z
+      rev: 1f16506acc06e36f19a6817c7a36571cfacb72a1
+      text_changed_at: 2026-11-26T01:11:47+05:30
+      why: The 26 Nov edit to FTR-030 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in FTR-030 is unchanged and still matches the code.
+      prepared: 20261125T195145Z-text-check
+      edits:
+      - bbf2e7d95b05eb4d3d88261de0f8420efcd07ed1
+      - 0e758012751c9402eef268f1d04e1f228ced816d
+      - f0d1a099bb1521c8c0c38aa67d70c08fa9f85eda
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:50:51.636826292Z
+      rev: f811b5805e71737d524e76adec8645b69cb6aa2a
+      text_changed_at: 2026-11-17T19:31:27+05:30
+      why: "FTR-033 names person.rs's every_monitor_write_path_has_a_row table (still present at person.rs:1946; 390d262 only adds a commit to one test's setup), watcher.rs tags_for with a baseline row (now present: baseline.yaml and packs map to the baseline tag in the table DEF-081 added) and ci.yml/package.json/types.ts/api.ts as files its Baseline page and check:baseline extend; the 'check:prepared at :250' line number is a dated snapshot (now :300) but the claim that it sits in ci.yml holds."
+      prepared: 20261125T185051Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:51:08.608802368Z
+      rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245
+      text_changed_at: 2026-11-25T14:37:38+05:30
+      why: FTR-038 says DEF-081 leaves ReviewPage.tsx on getProject exempt in check-whole-board.mjs (B-3) for T5 to remove, and that its new routes are plain core routes so DEF-081's memo applies and warm_routes in background.rs gains review/summary; f811b58 created that exempt map with Review/Releases and 6ab9844/f9c0dee added the memo layer as described (EXEMPT is empty now only because T5 removed it as planned), and its other names are files it extends.
+      prepared: 20261125T185108Z-text-check
+      edits:
+      - 6c1b159dff898aff408d62c1b96e847389969b31
+      - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+    - target: item:FTR-040
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:51:12.524581312Z
+      rev: 1f16506acc06e36f19a6817c7a36571cfacb72a1
+      text_changed_at: 2026-11-25T14:40:26+05:30
+      why: FTR-040 names --data-dir (3c45db3 only added tests/bench using it, flag unchanged), store_for(st,p) as 'DEF-081's existing helper' (it exists at server memo.rs:310 as pub(crate) fn store_for), the depends_on chips in FeaturePage.tsx (still rendered, f811b58 kept them), and ci.yml/package.json/api.ts/types.ts as files it extends; all claims hold.
+      prepared: 20261125T185112Z-text-check
+      edits:
+      - eb744323705694e5bcab32b09cdc691d6af2e492
+    - target: item:FTR-041
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:51:16.999645539Z
+      rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245
+      text_changed_at: 2026-11-17T19:31:29+05:30
+      why: FTR-041 says DEF-081 leaves ReleasesPage.tsx on getProject exempt in check-whole-board.mjs for its T5 to remove (f811b58 made exactly that exemption), and lists dispatch.rs, openapi.rs, background.rs warm_routes, urls.ts, api.ts, types.ts, ci.yml and package.json as files it extends; DEF-081's additive changes to them leave each statement accurate.
+      prepared: 20261125T185116Z-text-check
+      edits:
+      - a85739a621bc4414cce4d5002cad0a76c84d265f
+    - target: item:FTR-042
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:51:39.800814255Z
+      rev: c7a8e21e57c8226364b1f0fa9dbe8356565bb1bb
+      text_changed_at: 2026-11-16T11:52:13+05:30
+      why: FTR-042 says WorkflowPage.tsx draws one diagram (the item stages from config workflow --to-mermaid) then text sections; f811b58 changed only how the page reads its data (useQuery on the config alone instead of getProject), not what it draws, so the description stands.
+      prepared: 20261125T185139Z-text-check
+    - target: item:FTR-043
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:51:43.809989542Z
+      rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245
+      text_changed_at: 2026-11-17T09:35:01+05:30
+      why: FTR-043 says DEF-081 does not migrate SchedulePage.tsx/GanttPage.tsx and lists them as 'removed by FTR-043' in check-whole-board.mjs's exempt list, and that its plan routes are plain core GETs so the memo applies; f811b58 did create that exempt entry and f9c0dee/6ab9844 added the memo and warm_routes it extends, so all its statements about these files hold.
+      prepared: 20261125T185143Z-text-check
+    - target: item:FTR-045
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:51:48.179094412Z
+      rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245
+      text_changed_at: 2026-11-24T12:07:02+05:30
+      why: FTR-045 says warm_routes returns /projects/{p}/index (now with later routes FTR-048 adds, as the text predicts), that the daemon passes its code repo via reads_code_repo, and that monitor-reads.sh gains drift/latest; background.rs warm_routes starts with the index route DEF-081 added, and 3c45db3 created the bench script it extends, so each claim holds (dispatch.rs:938 is a dated line number).
+      prepared: 20261125T185148Z-text-check
+      edits:
+      - cc7da6ba2eb6c9169919261a7d65f4470f9e57c5
+      - 249a7a1525645577099304bb5d565bc32ec7cc4b
+    - target: item:FTR-046
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:51:52.153263555Z
+      rev: f811b5805e71737d524e76adec8645b69cb6aa2a
+      text_changed_at: 2026-11-25T16:56:12+05:30
+      why: FTR-046 lists bits.tsx's shared components as Loading, ErrorBox, LiveDot, ThemeToggle, TaskBadge, FeatureBadges and FeatureCard; f811b58 changed FeatureCard to take a CardItem but all seven are still exported from bits.tsx, so the inventory is accurate.
+      prepared: 20261125T185152Z-text-check
+      edits:
+      - 25eda99138853088d85c978bfe6ffb92987f8431
+      - f687232f0f74a1dc6465bbb5fc35be822bcef1a2
+    - target: item:FTR-047
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:51:56.42645352Z
+      rev: f811b5805e71737d524e76adec8645b69cb6aa2a
+      text_changed_at: 2026-11-17T19:30:08+05:30
+      why: FTR-047 says nav.ts lists areas whose visibility rules are read from the compact index and App.tsx renders one nav element from it; d5728e1 made the shell read the compact index through useBoardIndex/the shared cache instead of the whole board, which is the premise the text states, and its ci.yml/package.json check:nav tasks are additive.
+      prepared: 20261125T185156Z-text-check
+      edits:
+      - 6de2cffe88c03184dd8ce6745a4e6daedb14dcc4
+    - target: item:FTR-048
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:52:22.399456671Z
+      rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245
+      text_changed_at: 2026-11-17T19:31:15+05:30
+      why: FTR-048 says warm_routes in background.rs gains /overview and /attention, reads_code_repo in routes.rs gains the two routes, monitor-reads.sh gets the two routes, and CharterPage.tsx gets id=lessons for the Overview link; DEF-081 (6ab9844, f9c0dee, 3c45db3, f811b58) created or reworked those files additively and warm_routes now lists the index route first with the FTR-048 routes after, so each statement stands.
+      prepared: 20261125T185222Z-text-check
+      edits:
+      - 57e19571beb92bddeb8f3d5d84bf0f6e6808d5e7
+    - target: item:FTR-049
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:52:26.326065623Z
+      rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245
+      text_changed_at: 2026-11-17T19:31:16+05:30
+      why: FTR-049 names dispatch.rs/openapi.rs for its planning routes, watcher.rs for a planning/* -> planning tags_for row plus its tags test, and urls.ts/types.ts/ci_local.py/package.json for its check; DEF-081 added the slice-tag table in watcher.rs and the urls/types modules those rows and entries extend, so the plan's wording about them is accurate.
+      prepared: 20261125T185226Z-text-check
+      edits:
+      - 0b653f6aa2bb73d7910d7eb18db1b519971904de
+    - target: item:FTR-056
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:03:48.766271942Z
+      rev: c7a8e21e57c8226364b1f0fa9dbe8356565bb1bb
+      text_changed_at: 2026-11-26T00:29:39+05:30
+      why: The 26 Nov edit to FTR-056 changed one line of its design (FeaturePage reads one item through useQuery(urls.feature) and the compact index, DEF-081); what this item relies on in FTR-056 is unchanged and still matches the code.
+      prepared: 20261125T190348Z-text-check
+      edits:
+      - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+      - d8dba2813f6e7e54b641d0d32c9e98eb52103aff
+      - d30d48887f76e1e62d759d8ccb42e5ba4f4e6b5e
+    - target: item:FTR-058
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:52:30.418274533Z
+      rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245
+      text_changed_at: 2026-11-17T01:03:59+05:30
+      why: FTR-058 names dispatch.rs/openapi.rs/store.rs routes and Pending.timings, watcher.rs (waiting on DEF-081 T1-T4), ci_local.py scoped_write and FeaturePage.tsx reading timings through DEF-081's useQuery with the URL in urls.ts; FeaturePage now does read timings via useQuery(urls.timings), and DEF-081's store.rs change was an unrelated read-only load_feature, so the text is accurate (its ci_local.py/main.rs line numbers are dated).
+      prepared: 20261125T185230Z-text-check
+    - target: item:FTR-061
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:52:47.380214288Z
+      rev: 066e4ed46977a5d7ba7af1060720ecd1b8702245
+      text_changed_at: 2026-11-17T03:45:19+05:30
+      why: FTR-061 names dispatch.rs/openapi.rs/lib.rs/store.rs for its plan/flow route and task events, plus urls.ts/api.ts/types.ts/ci_local.py for its Flow panel; DEF-081's changes to these were an additive compact-index module, one read-only load_feature in store.rs and the shared urls/cache layer, none touching set_task_state_on or the PUT task route, so every statement still holds.
+      prepared: 20261125T185247Z-text-check
+    - target: item:MNT-001
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:52:51.074001734Z
+      rev: 1f16506acc06e36f19a6817c7a36571cfacb72a1
+      text_changed_at: 2026-11-25T19:31:19+05:30
+      why: MNT-001 says reads_code_repo in server routes.rs gains [projects,_,tests,reconcile] (now present at routes.rs:476) and dispatch.rs gets the reconcile route and doctor summary; its 'what exists' is explicitly 'checked against main at v0.7.0, 981eec4', and DEF-081 only added unrelated read routes and the memo layer, so the dated check and the plan stay accurate.
+      prepared: 20261125T185251Z-text-check
+      edits:
+      - ac903f29f7f4258420760040d402078274a60bb6
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:51:49.737726421Z
+      rev: 1f16506acc06e36f19a6817c7a36571cfacb72a1
+      text_changed_at: 2026-11-26T01:10:27+05:30
+      why: The 26 Nov edit to MNT-002 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in MNT-002 is unchanged and still matches the code.
+      prepared: 20261125T195149Z-text-check
+      edits:
+      - 7579eaf5a27b2fbde70b1cb8b356912cea82b3ae
+    branch_heads:
+      fix/DEF-081-every-monitor-page-fetches-the-whole-4-m: f833128d75fee32fdaa9836128d13fc3b3fec770
+      fix/DEF-081-scope-drift-reads-the-code-repo: 1f16506acc06e36f19a6817c7a36571cfacb72a1
   affects_docs:
   - design/components/monitor.md
   - design/data-flow.md
@@ -778,4 +1080,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-25T19:34:32.28261816Z
+updated_at: 2026-11-26T03:42:39.293785569Z

@@ -282,9 +282,231 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-26T03:43:18.321726616Z
+    rev: 16d4e634b7e24fd1
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: a47fc2683bd50e50
+      requirements/R-1/tests/test_ci_local.WorkflowsAreClassified.test_ci_local_every_step_is_classified_and_every_vars_value_has_a_local_stand_in: 42570ba5259d6ec1
+      requirements/R-2: dd3c69e257129d3e
+      requirements/R-2/tests/test_pipeline_practices.BuildEnvironment.test_every_compiling_job_sets_the_ci_build_environment: b273e13c262401fb
+      requirements/R-2/tests/test_pipeline_practices.Timeouts.test_every_job_has_a_timeout_and_compiling_jobs_get_sixty_minutes: 9146e3a8802d45cb
+      requirements/R-3: 8a63ad9d590d72d8
+      requirements/R-3/tests/test_pipeline_practices.Cache.test_rust_cache_saves_only_from_main_under_a_shared_key: f70b37ef0085ac57
+      requirements/R-5: f3344638f67abb5d
+      requirements/R-5/tests/test_ci_local.HeavySteps.test_heavy_steps_run_plainly_without_flock_or_systemd_run: 4a6b9302d1f627b7
+      requirements/R-5/tests/test_ci_local.HeavySteps.test_heavy_steps_take_the_lock_and_the_memory_cap_when_the_tools_exist: e6b5bc804406482c
+      requirements/R-6: c0dbd47828f11de3
+      requirements/R-6/tests/test_pipeline_practices.Tiers.test_ci_yml_holds_no_dependency_only_proof: d4df714e68bb9be7
+      requirements/R-6/tests/test_pipeline_practices.Tiers.test_dependency_proofs_run_on_dependency_changes_nightly_on_demand_and_at_release: 952545b4d95faa26
+      requirements/R-7: db43a393b1b77ff8
+      requirements/R-7/tests/test_pipeline_practices.Toolchain.test_every_workflow_and_the_dockerfile_name_the_pinned_toolchain: 628e2b85ee16ecde
+      requirements/R-8: 153c451dc4334be0
+      "requirements/R-8/tests/atomic::tests::a_symlinked_target_is_resolved_without_a_verbatim_prefix": cf7da3d0c9732c0e
+      "requirements/R-8/tests/git::tests::a_path_inside_the_workdir_is_relative_and_slash_joined_without_a_verbatim_prefix": 7bb06580cbabd68c
+      requirements/R-8/tests/test_pipeline_practices.Portability.test_unix_only_apis_are_behind_cfg_unix: dc862e716e8161d6
+      "requirements/R-8/tests/yaml::tests::a_path_with_backslashes_round_trips": 3d7eca1bcb02e2ce
+      requirements/R-9: 153d0c2089a3eacc
+      requirements/R-9/tests/test_ci_local.ImageBuild.test_the_dockerfile_declares_the_refresh_before_its_package_layer: c7afa85fcdea54c2
+      requirements/R-9/tests/test_pipeline_practices.Release.test_the_release_has_its_own_concurrency_group_and_a_layer_cache: 03429b114ec8c04e
+      statement: 58793d0b5acd02e5
+      zachman/how: d13d832470bd8dc8
+      zachman/what: 996364815fb46ccf
+      zachman/when: d9ede5459ab9e035
+      zachman/where: ece1bbde7d826216
+      zachman/who: 00b73cfa29ad8a26
+      zachman/why: 6d1b6ef5b87e9fe5
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/pipeline.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:04:19.845917828Z
+      rev: 87a8e166351b0e14c43a66f0b6ee22688defaf6f
+      text_changed_at: 2026-11-26T00:30:01+05:30
+      why: design/pipeline.md's heavy-step list now names deploy/tests/e2e-kind.sh and compose-smoke.sh, as scripts/ci_local.py HEAVY does, and the memory cap reads 7 GiB, as memory_cap() does since T9.
+      prepared: 20261125T190419Z-text-check
+      edits:
+      - 39f029be711e1aacb48f58980af780bebc32033e
+      - 3007ec75da87a07bf21a64d107ce05baa462f46d
+    - target: doc:notes/design-review-2026-11-15-b.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:56:46.254964916Z
+      rev: 87a8e166351b0e14c43a66f0b6ee22688defaf6f
+      text_changed_at: 2026-11-15T20:29:26+05:30
+      why: Dated 15 Nov review note says DEF-057/058/FTR-031 each add a ci.yml step and a ci_local.py PLAN entry and that MNT-007 re-tiers afterwards; it records that moment, and a2dbd4e (lock and memory cap in ci_local.py) is the later MNT-007 work it predicted, not a contradiction.
+      prepared: 20261125T185646Z-text-check
+    - target: doc:notes/design-review-2026-11-15.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:56:50.247993067Z
+      rev: 87a8e166351b0e14c43a66f0b6ee22688defaf6f
+      text_changed_at: 2026-11-15T20:29:37+05:30
+      why: Dated 15 Nov review note cites ci.yml/Dockerfile line numbers and says MNT-002 and MNT-007 edit the same pipeline files with MNT-007 rebasing; it records the review's moment accurately, and MNT-007's later commits (deps.yml tier, toolchain pin, Windows path prefix in atomic.rs/self_update.rs) are the work it anticipated.
+      prepared: 20261125T185650Z-text-check
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:56:53.921384551Z
+      rev: 87a8e166351b0e14c43a66f0b6ee22688defaf6f
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: The dated build plan names ci.yml, Makefile, Dockerfile, ci_local.py and the --locked/--all-targets cargo flags as shared files MNT-007 tasks write (append-style, rebase); b8575db/56f77d0/e3862fc/a2dbd4e changed exactly those, so the plan's lane facts for that moment stand.
+      prepared: 20261125T185653Z-text-check
+    - target: item:DEF-025
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:13:24.960528328Z
+      rev: 185d1039eb844c61afa28276f1900458362e1cb5
+      text_changed_at: 2026-11-08T20:22:08+05:30
+      why: DEF-025 plans atomic.rs (write through a link by canonicalize) and self_update.rs; 185d103 only strips Windows' verbatim prefix from the canonicalized target (target_of), leaving the temp-and-rename write and the unix link behaviour as specified.
+      prepared: 20261124T041324Z-text-check
+    - target: item:DEF-058
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:57:20.91425729Z
+      rev: 87a8e166351b0e14c43a66f0b6ee22688defaf6f
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: DEF-058 (completed 16 Nov) says its build-stamp step sits in ci.yml's rust job after Test with a ci_local.py PLAN entry, and that MNT-007 re-tiers ci.yml afterwards and rebases; the step is still in the rust job (ci.yml:168) with its PLAN entry, and MNT-007's changes (deps.yml move, build env, timeouts, lock/cap in ci_local.py) are the re-tiering the text anticipates; the exact command line is a dated design now run through scripts/test.sh by MNT-010, not by MNT-007.
+      prepared: 20261125T185720Z-text-check
+    - target: item:DEF-079
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:53:21.017668282Z
+      rev: 87a8e166351b0e14c43a66f0b6ee22688defaf6f
+      text_changed_at: 2026-11-26T01:10:24+05:30
+      why: The 26 Nov edit to DEF-079 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in DEF-079 is unchanged and still matches the code.
+      prepared: 20261125T195321Z-text-check
+      edits:
+      - c5791fcc357a0fdea6926b22fe2b20a111f0df8f
+    - target: item:FEAT-131
+      outcome: corrected
+      correction: MNT-007
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T06:37:47.941281574Z
+      rev: b8575db7a77e10414610ac1c94597370b659a1e3
+      text_changed_at: 2026-11-24T12:07:42+05:30
+      prepared: 20261124T063747Z-text-check
+      edits:
+      - bf27efea3631a70ae109893a671fd49956521c32
+    - target: item:FTR-030
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:53:24.89092968Z
+      rev: 87a8e166351b0e14c43a66f0b6ee22688defaf6f
+      text_changed_at: 2026-11-26T01:11:47+05:30
+      why: The 26 Nov edit to FTR-030 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in FTR-030 is unchanged and still matches the code.
+      prepared: 20261125T195324Z-text-check
+      edits:
+      - bbf2e7d95b05eb4d3d88261de0f8420efcd07ed1
+      - 0e758012751c9402eef268f1d04e1f228ced816d
+      - f0d1a099bb1521c8c0c38aa67d70c08fa9f85eda
+    - target: item:FTR-058
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:57:37.068736564Z
+      rev: 87a8e166351b0e14c43a66f0b6ee22688defaf6f
+      text_changed_at: 2026-11-17T01:03:59+05:30
+      why: FTR-058 names ci_local.py's scoped_write, capture_kept_run and call in main (a2dbd4e only added the build-lock/memory-cap wrapper functions and env handling, not those) and a '--locked' on the openapi regenerate command (b8575db's --locked changes are in deps.yml), so its plan for T6/T7 is unaffected.
+      prepared: 20261125T185737Z-text-check
+    - target: item:FTR-059
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:15:20.052461276Z
+      rev: 185d1039eb844c61afa28276f1900458362e1cb5
+      text_changed_at: 2026-11-17T03:20:47+05:30
+      why: FTR-059 names git.rs only for a test of the board .gitignore (ensure_secret_ignored); 185d103 changes git.rs's docs history path handling (verbatim prefix), not the gitignore appending the test pins.
+      prepared: 20261124T041520Z-text-check
+    - target: item:MNT-001
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:57:40.556191607Z
+      rev: e3862fcf155b8a1efe9d48cb22713d136470ff85
+      text_changed_at: 2026-11-25T19:31:19+05:30
+      why: MNT-001 names the Makefile only as an example ('cargo deny check in a Makefile line is not a definition' test fixture) and 'checked against main at v0.7.0'; MNT-007's e3862fc only edited a Makefile comment to name deps.yml, so the fixture example and the dated snapshot are unaffected.
+      prepared: 20261125T185740Z-text-check
+      edits:
+      - ac903f29f7f4258420760040d402078274a60bb6
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:53:28.733381105Z
+      rev: 87a8e166351b0e14c43a66f0b6ee22688defaf6f
+      text_changed_at: 2026-11-26T01:10:27+05:30
+      why: The 26 Nov edit to MNT-002 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in MNT-002 is unchanged and still matches the code.
+      prepared: 20261125T195328Z-text-check
+      edits:
+      - 7579eaf5a27b2fbde70b1cb8b356912cea82b3ae
+    - target: item:MNT-004
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:58:09.031445841Z
+      rev: 87a8e166351b0e14c43a66f0b6ee22688defaf6f
+      text_changed_at: 2026-11-08T09:36:35+05:30
+      why: MNT-004 (completed, released in v0.6.0) is a dated plan that puts --locked on cargo lines, npm ci, and adds three supply-chain steps in ci.yml's supply-chain job and a ci_local.py supply-chain map; that is what it did at the time, and MNT-007's b8575db later moved that job to deps.yml (still locked and classified LOCAL) without making the item's record of its own work inaccurate; its line numbers are snapshots.
+      prepared: 20261125T185809Z-text-check
+    - target: item:MNT-006
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:58:12.679793702Z
+      rev: 87a8e166351b0e14c43a66f0b6ee22688defaf6f
+      text_changed_at: 2026-11-24T12:07:23+05:30
+      why: "MNT-006 says release.yml gained cache-from: type=gha,scope=image in MNT-007 so both image builds pass KANBANR_APT_REFRESH with a per-run value; release.yml has cache-from type=gha,scope=image at lines 611 and 648 with KANBANR_APT_REFRESH=${{ github.run_id }}-${{ github.run_attempt }} at 616 and 653, and MNT-007's one-line Dockerfile change does not touch the ARG/package layer MNT-006 specifies."
+      prepared: 20261125T185812Z-text-check
+      edits:
+      - 41e119c9da7fc040521bad4102b8503d20dab606
+    - target: item:MNT-010
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:58:16.634432378Z
+      rev: 87a8e166351b0e14c43a66f0b6ee22688defaf6f
+      text_changed_at: 2026-11-25T21:40:09+05:30
+      why: "MNT-010 'what exists' is explicitly 'at main (981eec4)': Makefile:41-42 test with cargo test --locked, ci.yml rust job :31-134 with the Test step, ci_local.py run_workflow_steps/say line refs; MNT-007's later commits (deps.yml tier, build env and timeouts in ci.yml, lock/cap in ci_local.py, a Makefile comment) leave that dated snapshot an accurate record, and the nextest design builds on top of them."
+      prepared: 20261125T185816Z-text-check
+      edits:
+      - 7c4ab77b86d2f21d91d6c7c5ae708f1c20e219fc
+    - target: item:MNT-012
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:58:20.382073841Z
+      rev: 87a8e166351b0e14c43a66f0b6ee22688defaf6f
+      text_changed_at: 2026-11-21T09:28:09+05:30
+      why: MNT-012 says no scanner exists today, that unittest suites run from make ci (ci_local.py:755-759) and ci.yml (lines 466, 471, 579) and adds one line to each; those are dated line snapshots, and MNT-007's a2dbd4e added functions earlier in ci_local.py and b8575db/56f77d0 changed ci.yml, shifting lines only; the described mechanism (a test line after test_guides.py in ci_local.py and a step in ci.yml) still holds.
+      prepared: 20261125T185820Z-text-check
+      edits:
+      - 56e2262997fd835bdf24ddf04629e289675f9957
+    branch_heads:
+      feat/MNT-007-bring-kanbanr-s-pipeline-in-line-with-th: 87a8e166351b0e14c43a66f0b6ee22688defaf6f
+    position: 87a8e166351b0e14c43a66f0b6ee22688defaf6f
+    docs_read:
+      CHANGELOG.md: e0e8b4c370fd5beb84c479ce9206d66ddca54d75
+      docs/guide/guides/delivery-pipeline.md: 4dc6cdf5e73d9bbf77bc15fc6bd0397492c748c8
+      docs/guide/project/contributing.md: 28636ca167207461081ee38ac0bd3e45f3e06c6c
+      skill/kanbanr/SKILL.md: ebd0549fc40e169aba9b4c86d2110c28ee9fda1c
 history:
 - at: 2026-11-16T21:52:28.023973142Z
   from: Planned
   to: In Progress
 created_at: 2026-11-08T17:13:48.600786546Z
-updated_at: 2026-11-25T19:34:32.333765915Z
+updated_at: 2026-11-26T03:43:18.322611204Z

@@ -123,9 +123,92 @@ definition:
     status: Planned
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-26T03:42:34.619525956Z
+    rev: 089a10ee114367b9
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: 95f0d5fdc4cde04f
+      "requirements/R-1/tests/image: a serving monitor reports healthy": a1c4d6e070069c93
+      "requirements/R-1/tests/origin::the_image_health_check_request_passes_the_host_check": 9a71fe1f646f069e
+      requirements/R-2: 9fa6beb45cf8007a
+      "requirements/R-2/tests/origin::a_request_for_another_host_is_refused": 94d1b88ef6ce7587
+      "requirements/R-2/tests/origin::the_image_health_check_request_passes_the_host_check": 9a71fe1f646f069e
+      statement: 268ca48dcf4a086b
+      zachman/how: 622f96f0b7272f08
+      zachman/what: 9fe5c22996ea5be4
+      zachman/when: e02563c9cb10c705
+      zachman/where: 78374f8dd240c383
+      zachman/who: 5b7d2b74540dcca3
+      zachman/why: af0d86a00df01ef6
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:09:05.526651744Z
+      rev: 0493fe72ea9d9cb3f1bbfdd2096abccc25fcc1ac
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: "names a file DEF-079 changed (Dockerfile, tests/origin.rs, ci_local.py, release.yml or CHANGELOG.md) but states nothing about the HEALTHCHECK request that the merged Dockerfile (Host: localhost) contradicts"
+      prepared: 20261117T090905Z-text-check
+    - target: item:FTR-030
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:42:47.729403724Z
+      rev: 0493fe72ea9d9cb3f1bbfdd2096abccc25fcc1ac
+      text_changed_at: 2026-11-26T01:11:47+05:30
+      why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+      prepared: 20261125T194247Z-text-check
+      edits:
+      - bbf2e7d95b05eb4d3d88261de0f8420efcd07ed1
+      - 0e758012751c9402eef268f1d04e1f228ced816d
+      - f0d1a099bb1521c8c0c38aa67d70c08fa9f85eda
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:42:51.328624879Z
+      rev: 0493fe72ea9d9cb3f1bbfdd2096abccc25fcc1ac
+      text_changed_at: 2026-11-26T01:10:27+05:30
+      why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+      prepared: 20261125T194251Z-text-check
+      edits:
+      - 7579eaf5a27b2fbde70b1cb8b356912cea82b3ae
+    - target: item:MNT-007
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T09:09:28.38494562Z
+      rev: 0493fe72ea9d9cb3f1bbfdd2096abccc25fcc1ac
+      text_changed_at: 2026-11-17T03:22:28+05:30
+      why: "names a file DEF-079 changed (Dockerfile, tests/origin.rs, ci_local.py, release.yml or CHANGELOG.md) but states nothing about the HEALTHCHECK request that the merged Dockerfile (Host: localhost) contradicts"
+      prepared: 20261117T090928Z-text-check
+    - target: item:MNT-010
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:49:22.839426599Z
+      rev: 0493fe72ea9d9cb3f1bbfdd2096abccc25fcc1ac
+      text_changed_at: 2026-11-25T21:40:09+05:30
+      why: MNT-010 names release.yml (taiki-e pin, upload-artifact pin) and ci_local.py as a snapshot 'at main (981eec4)'; DEF-079 only added one release.yml step at line 575 and one PLAN entry plus one health call in ci_local.py, so the pins cited at 247/345 are unchanged in meaning and the snapshot stays accurate for its stated commit.
+      prepared: 20261125T184922Z-text-check
+      edits:
+      - 7c4ab77b86d2f21d91d6c7c5ae708f1c20e219fc
+    branch_heads:
+      fix/DEF-079-the-image-s-healthcheck-is-refused-by-th: 1277427ae2e77d138e2c6ae5d1b577142a7e95a8
+    position: 1277427ae2e77d138e2c6ae5d1b577142a7e95a8
+    docs_read:
+      CHANGELOG.md: 89baaade1d370b0292b103dc4fdc84ff380478a2
+      docs/guide/project/changelog.md: 89baaade1d370b0292b103dc4fdc84ff380478a2
+      docs/guide/using/the-monitor.md: ed8536e72c3edecc9a505cb779dc9d588ee1f93c
 history:
 - at: 2026-11-16T19:34:01.007149627Z
   from: Planned
   to: In Progress
 created_at: 2026-11-16T06:04:09.599835188Z
-updated_at: 2026-11-25T19:40:23.93887092Z
+updated_at: 2026-11-26T03:42:34.620319895Z

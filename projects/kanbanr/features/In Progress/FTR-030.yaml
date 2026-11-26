@@ -535,6 +535,254 @@ definition:
       docs/guide/project/changelog.md: 2ff6f788b9c7ca978455cc93abd916c22b50620c
       docs/guide/using/hosting.md: 1509def74fe75c618f3fba9c95f7fd92a0a64c6f
       docs/guide/using/the-monitor.md: e387dd57c747942a4f3314a1360b2bcaf0fa3396
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-26T03:42:59.570390795Z
+    rev: dc1a3daa896ef92d
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 859b7d7d5308cb3d
+      "requirements/R-1/tests/deploy e2e: one site serves two boards' projects": dfd3b192fa5d2083
+      "requirements/R-1/tests/deploy: the module, the example root and the e2e root validate under OpenTofu and Terraform": fe24970dec4bc687
+      requirements/R-1/tests/run "a_list_of_one_makes_one_deployment_and_one_sync_per_board"... pass: b2699a57f5097a11
+      requirements/R-1/tests/run "two_boards_make_two_clones_two_syncs_and_one_monitor"... pass: 8d6b95a34e4d5fe0
+      requirements/R-10: f829bbcd24e01517
+      "requirements/R-10/tests/compose: mode (a), remote URLs, validates": 6b4a3064a4f525bf
+      "requirements/R-10/tests/compose: mode (b) serves a local board read-only and reports healthy": 96767bd080f6fe8b
+      "requirements/R-10/tests/compose: mode (b), local board folders, validates": 79290a6439a1611a
+      "requirements/R-10/tests/deploy/tests/test_serve_sh.py::test_a_folder_without_projects_is_refused": fe02a129102e3ec7
+      "requirements/R-10/tests/deploy/tests/test_serve_sh.py::test_one_board_passes_one_board_flag": ac815f651078b489
+      "requirements/R-10/tests/deploy/tests/test_serve_sh.py::test_several_boards_pass_one_board_flag_each": 657ea0d43b92bdb4
+      requirements/R-11: 384ea45a10bce189
+      "requirements/R-11/tests/manual: the person follows \"Hosting a read-only monitor\" for their site on their own cluster and reads its boards through their ingress": b7750bf5d9c6e46d
+      requirements/R-12: c1e5892b152281b3
+      "requirements/R-12/tests/deploy e2e: a pushed board change shows on the page within one pull interval": e7a1208d1aa271f0
+      requirements/R-13: 9dd021cd01954a46
+      requirements/R-13/tests/run "a_named_pull_secret_is_given_to_the_pod"... pass: 0e3634381199027a
+      requirements/R-13/tests/run "no_pull_secret_is_named_by_default"... pass: 0729e8c14d404c1e
+      requirements/R-2: 097ace71c8c3db19
+      "requirements/R-2/tests/deploy/tests/test_sync_sh.py::test_a_failed_clone_leaves_no_partial_checkout": 740a79385486c858
+      "requirements/R-2/tests/deploy/tests/test_sync_sh.py::test_clone_all_clones_each_board_and_stops_at_a_failure": e75e78add06b7843
+      "requirements/R-2/tests/deploy/tests/test_sync_sh.py::test_clone_makes_a_full_checkout_owned_by_the_runner": 8ed6aa5b02536618
+      "requirements/R-2/tests/deploy/tests/test_sync_sh.py::test_clone_twice_keeps_the_first_checkout": c5c221395c740b00
+      requirements/R-3: 1d5ae41d2cc3a6af
+      "requirements/R-3/tests/deploy e2e: a pushed board change shows on the page within one pull interval": e7a1208d1aa271f0
+      "requirements/R-3/tests/deploy e2e: the page's live refresh fires for a pulled change": 45cf1280488459dc
+      "requirements/R-3/tests/deploy/tests/test_sync_sh.py::test_follow_all_runs_one_loop_per_board": 4acbe14853c3189e
+      "requirements/R-3/tests/deploy/tests/test_sync_sh.py::test_follow_fast_forwards_in_place": e37dd1ac70b19bee
+      requirements/R-4: badf91444aba1e41
+      "requirements/R-4/tests/deploy/tests/test_sync_sh.py::test_follow_backs_off_on_failed_fetches_and_recovers": 1ecf377e9465c36e
+      "requirements/R-4/tests/deploy/tests/test_sync_sh.py::test_follow_keeps_the_checkout_when_the_remote_is_not_a_fast_forward": 0d6d2bc181b4e81c
+      "requirements/R-4/tests/deploy/tests/test_sync_sh.py::test_follow_reports_a_stalled_loop_to_its_probe": 3008fe2c9f8ed763
+      requirements/R-5: b84b7f3843095489
+      "requirements/R-5/tests/deploy e2e: the monitor serves its boards from a read-only mount as a non-root user": c56c041818d431ab
+      requirements/R-5/tests/run "the_monitor_is_non_root_read_only_and_probes_as_localhost"... pass: 2c45832e63daf55e
+      "requirements/R-5/tests/store::tests::a_missing_index_on_a_read_only_board_is_built_in_memory": f556111bf25f5ead
+      requirements/R-6: cfbd0207a5c3c3ff
+      "requirements/R-6/tests/deploy e2e: the ingress host is answered and any other host is refused": 7c9f9ee72b2bdf90
+      requirements/R-7: 1ddbfe8a512feebf
+      requirements/R-7/tests/run "a_token_makes_one_secret_mounted_only_for_its_board"... pass: 4e789ddb00cdd230
+      requirements/R-7/tests/run "an_ssh_remote_needs_a_key_and_known_hosts"... pass: c221a3b6d6fed1a0
+      requirements/R-7/tests/run "anonymous_boards_create_no_secret"... pass: 49b37a3f08ea2ade
+      requirements/R-8: d77fbc830cca4ffc
+      "requirements/R-8/tests/deploy/tests/test_check_tfvars.py::test_a_committed_tfvars_setting_a_sensitive_variable_fails": 33e367bcf3ef7c3d
+      "requirements/R-8/tests/deploy/tests/test_check_tfvars.py::test_a_tracked_sensitive_tfvars_file_fails": 034e411a9fda6008
+      "requirements/R-8/tests/deploy/tests/test_check_tfvars.py::test_a_tracked_state_file_fails": 518c6d1c0871e0cc
+      "requirements/R-8/tests/deploy/tests/test_check_tfvars.py::test_gitignore_covers_secrets_and_state": 66c2982e01d61924
+      "requirements/R-8/tests/deploy/tests/test_check_tfvars.py::test_the_example_holds_only_placeholders": 0f38b76101bbc222
+      "requirements/R-8/tests/deploy/tests/test_check_tfvars.py::test_the_repository_passes": 0bbf18a09220a5bf
+      requirements/R-9: cb3ed379911eea2f
+      requirements/R-9/tests/run "the_network_policy_admits_only_the_ingress_controller"... pass: fae7f98398b20c79
+      statement: 7a7c5376840eedd0
+      zachman/how: 94de05f98b221053
+      zachman/what: e6c7d0ff1b4a4919
+      zachman/when: defc3e1e2df23aac
+      zachman/where: a3707affce684448
+      zachman/who: 182a212bdb9b6d9e
+      zachman/why: f2c1ee1b065228b3
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:11:35.875720519Z
+      rev: 29e6e47758329cc5cbb67eadef21cb3672735e5c
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: Dated plan (17 Nov) naming store.rs and scripts/ci_local.py for FTR-030's tasks; the commits ddcea34 (load_index on a read-only board) and 29e6e47 (deploy.yml classified in ci_local.py) are those tasks, so the record is accurate for its moment.
+      prepared: 20261124T041135Z-text-check
+    - target: adr:ADR-0025
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:42:21.407036749Z
+      rev: f782f5af0004e1be79f8e071691e2bb9de2eeb1a
+      text_changed_at: 2026-11-25T11:47:20+05:30
+      why: ADR-0025 says each board is updated in place by git fetch and merge --ff-only, a non-fast-forward never touches the checkout, and serving is kanbanr serve --board /boards/<name> once per board; FTR-030's sync.sh (e44ad44) and kanbanr-site module (c0d7d57) do exactly that.
+      prepared: 20261125T094221Z-text-check
+      edits:
+      - 9bd4d8a1e08caf2f98304d70ab8e930ae8114987
+      - 035385269866b4831ac8554f822ada074a847123
+    - target: item:DEF-024
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:12:30.553598857Z
+      rev: f782f5af0004e1be79f8e071691e2bb9de2eeb1a
+      text_changed_at: 2026-11-07T00:57:24+05:30
+      why: "DEF-024 says a reader behind a proxy needs KANBANR_ALLOWED_HOSTS (comma-separated name[:port]); FTR-030's module sets KANBANR_ALLOWED_HOSTS to var.ingress_host in the monitor container and probes with Host: localhost, which the guard always allows, so the described guard is used as designed."
+      prepared: 20261124T041230Z-text-check
+    - target: item:DEF-079
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:43:35.669388275Z
+      rev: 29e6e47758329cc5cbb67eadef21cb3672735e5c
+      text_changed_at: 2026-11-26T01:10:24+05:30
+      why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+      prepared: 20261125T194335Z-text-check
+      edits:
+      - c5791fcc357a0fdea6926b22fe2b20a111f0df8f
+    - target: item:DEF-080
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:43:39.201462358Z
+      rev: 29e6e47758329cc5cbb67eadef21cb3672735e5c
+      text_changed_at: 2026-11-26T01:10:24+05:30
+      why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+      prepared: 20261125T194339Z-text-check
+      edits:
+      - 952802daea05ae7b89edf3f012598f7d5f970000
+      - de2b8074cc4bfc7ec2ac69d18f4e876d660e0471
+    - target: item:DEF-081
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:14:37.312045442Z
+      rev: ddcea34a7566eb73c3c74f33645205a1852d78a9
+      text_changed_at: 2026-11-17T19:27:07+05:30
+      why: DEF-081 names store.rs for the board index read routes; FTR-030's ddcea34 only made load_index serve the in-memory index with a once-only warning when index.yaml cannot be written, leaving the compact index, memo and ETag design as described.
+      prepared: 20261124T041437Z-text-check
+      edits:
+      - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+    - target: item:FEAT-132
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:14:47.853120724Z
+      rev: 72306ff3ba4caf7743d9e83ff5a7842e7ba2c6c1
+      text_changed_at: 2026-10-01T07:01:04+05:30
+      why: FEAT-132 says Trivy must report nothing not recorded in .trivyignore.yaml with its reason and expiry; FTR-030's 72306ff adds one KSV-0023 misconfiguration entry for deploy/tests/e2e/remote.yaml with a statement and expired_at 2027-01-31, which is that recording.
+      prepared: 20261124T041447Z-text-check
+    - target: item:FTR-028
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:15:03.901108884Z
+      rev: ddcea34a7566eb73c3c74f33645205a1852d78a9
+      text_changed_at: 2026-11-17T19:30:22+05:30
+      why: FTR-028 names store.rs for the record functions taking delegation and heard; FTR-030's store.rs change (ddcea34) is only load_index tolerating an unwritable index, which does not touch those.
+      prepared: 20261124T041503Z-text-check
+      edits:
+      - 77e5a37896d6e1f7912d948bbaf604c243305f42
+    - target: item:FTR-040
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:42:24.895541534Z
+      rev: 29e6e47758329cc5cbb67eadef21cb3672735e5c
+      text_changed_at: 2026-11-25T14:40:26+05:30
+      why: FTR-040 says kanbanr serve --board is repeatable, sets no new env var, KANBANR_BIND/ALLOWED_HOSTS apply as before and KANBANR_DATA_DIR is ignored with --board; FTR-030's module passes one --board per board, sets only KANBANR_BIND/ALLOWED_HOSTS and no KANBANR_DATA_DIR, and its ci_local.py edit only adds deploy.yml steps, so FTR-040's plan stands. Its store.rs line cites are plan-time references.
+      prepared: 20261125T094224Z-text-check
+      edits:
+      - eb744323705694e5bcab32b09cdc691d6af2e492
+    - target: item:FTR-056
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:03:56.565983514Z
+      rev: 29e6e47758329cc5cbb67eadef21cb3672735e5c
+      text_changed_at: 2026-11-26T00:29:39+05:30
+      why: The 26 Nov edit to FTR-056 changed one line of its design (FeaturePage reads one item through useQuery(urls.feature) and the compact index, DEF-081); what this item relies on in FTR-056 is unchanged and still matches the code.
+      prepared: 20261125T190356Z-text-check
+      edits:
+      - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+      - d8dba2813f6e7e54b641d0d32c9e98eb52103aff
+      - d30d48887f76e1e62d759d8ccb42e5ba4f4e6b5e
+    - target: item:FTR-059
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:18:23.327234227Z
+      rev: 29ade53813eb0d4345f163e7f0e830fcf6d16daf
+      text_changed_at: 2026-11-17T03:20:47+05:30
+      why: FTR-059's '.gitignore' mentions are the board repo's ensure_secret_ignored that appends missing lines, and KANBANR_DATA_DIR is a test setup variable; FTR-030's 29ade53 only added terraform ignore lines to the project's own .gitignore, which that code does not write.
+      prepared: 20261124T041823Z-text-check
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:43:43.025626552Z
+      rev: 29e6e47758329cc5cbb67eadef21cb3672735e5c
+      text_changed_at: 2026-11-26T01:10:27+05:30
+      why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+      prepared: 20261125T194343Z-text-check
+      edits:
+      - 7579eaf5a27b2fbde70b1cb8b356912cea82b3ae
+    - target: item:MNT-007
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:20:25.338897622Z
+      rev: 29e6e47758329cc5cbb67eadef21cb3672735e5c
+      text_changed_at: 2026-11-17T03:22:28+05:30
+      why: "MNT-007 requires every run: step of every workflow, deps.yml included, to be classified in scripts/ci_local.py and the heavy steps to run under the lock; FTR-030's 29e6e47 classifies the new deploy.yml steps the same way and runs its e2e under the machine's build lock."
+      prepared: 20261124T042025Z-text-check
+    - target: item:MNT-009
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:39:04.990797633Z
+      rev: ddcea34a7566eb73c3c74f33645205a1852d78a9
+      text_changed_at: 2026-11-25T16:04:47+05:30
+      why: The 25 Nov edit to MNT-009's spec only replaced its Affects-docs line naming docs/guide/reference/cli.md with a note that the hand-written command reference is unchanged; this item's claims in MNT-009 are untouched and still hold.
+      prepared: 20261125T103904Z-text-check
+      edits:
+      - 7d5c50d3ee74e60b19cdd703a40109aaa958656f
+    - target: item:MNT-010
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:54:57.742060077Z
+      rev: 29e6e47758329cc5cbb67eadef21cb3672735e5c
+      text_changed_at: 2026-11-25T21:40:09+05:30
+      why: MNT-010 names scripts/ci_local.py (its PLAN, keep_run, run_workflow_steps/say line refs 'at main 981eec4') and 'cargo nextest --version'; FTR-030's 29e6e47 only added a deploy.yml PLAN block, a HEAVY pattern and a lock-held env var to ci_local.py, and c0d7d57's --version is in an unrelated OpenTofu module, so MNT-010's statements about the runner choice and PLAN mapping still hold and its line numbers are labelled snapshots.
+      prepared: 20261125T185457Z-text-check
+      edits:
+      - 7c4ab77b86d2f21d91d6c7c5ae708f1c20e219fc
+    - target: item:MNT-012
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:22:57.316317908Z
+      rev: 29e6e47758329cc5cbb67eadef21cb3672735e5c
+      text_changed_at: 2026-11-21T09:28:09+05:30
+      why: MNT-012 names ci_local.py for one added privacy-scan line after test_guides.py and '--board NAME=PATH' for scripts/privacy_scan.py; FTR-030's '--board' is kanbanr serve's flag in the site module, and its ci_local.py edits are elsewhere (deploy.yml classes, HEAVY, lock).
+      prepared: 20261124T042257Z-text-check
+      edits:
+      - 56e2262997fd835bdf24ddf04629e289675f9957
+    branch_heads:
+      feat/FTR-030-host-a-read-only-monitor-on-kubernetes-k: 72306ff3ba4caf7743d9e83ff5a7842e7ba2c6c1
+    position: 72306ff3ba4caf7743d9e83ff5a7842e7ba2c6c1
+    docs_read:
+      CHANGELOG.md: 2ff6f788b9c7ca978455cc93abd916c22b50620c
+      docs/guide/architecture/testing.md: cf45380b2e36a39b472cb1138cdef4cf95f9ddd0
+      docs/guide/project/changelog.md: 2ff6f788b9c7ca978455cc93abd916c22b50620c
+      docs/guide/using/hosting.md: 1509def74fe75c618f3fba9c95f7fd92a0a64c6f
+      docs/guide/using/the-monitor.md: e387dd57c747942a4f3314a1360b2bcaf0fa3396
   affects_docs:
   - design/overview.md
   - decisions/0025-a-hosted-site-follows-each-board-by.md
@@ -543,4 +791,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-08T03:31:49.92719643Z
-updated_at: 2026-11-25T19:44:53.216714307Z
+updated_at: 2026-11-26T03:42:59.571376384Z

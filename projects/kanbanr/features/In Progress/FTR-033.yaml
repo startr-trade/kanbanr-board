@@ -561,6 +561,647 @@ definition:
     status: In Progress
     origin: delegated
     delegation: DLG-001
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-26T03:43:02.631726245Z
+    rev: 2b498b714262787a
+    parts:
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 822a89f040df1ee0
+      "requirements/R-1/tests/local_mode::profile_ask_json_prefills_detected_answers_and_changes_nothing": 6e2a2edfddef8bf9
+      "requirements/R-1/tests/local_mode::setup_proposes_packs_from_the_facts": 3500b14e79072633
+      "requirements/R-1/tests/manual: the person judges whether a walkthrough's setup asks the open setup areas once and its plan shows where each answer is recorded": a1191486c272ee51
+      "requirements/R-1/tests/profile::tests::a_built_in_option_without_reasoning_is_refused": b08094ffeedd9707
+      "requirements/R-1/tests/profile::tests::ask_explains_an_area_with_why_fits_when_and_costs": c42396a93d44ff54
+      "requirements/R-1/tests/profile::tests::ask_lists_the_setup_areas_the_folder_does_not_answer_recommended_first_in_dialogs_of_four": f04eee7f31323b2b
+      "requirements/R-1/tests/project::tests::setup_questions_name_the_baseline_after_the_charter": c9e5769b745231c3
+      requirements/R-2: f4ffb82f26b014d4
+      "requirements/R-2/tests/baseline::tests::an_answered_area_is_never_asked_again_and_a_deferred_one_is_asked_at_the_next_design_that_touches_it": e36aba86aa3573e0
+      "requirements/R-2/tests/readiness::tests::design_review_is_held_while_the_design_touches_an_area_the_baseline_has_not_answered": 0899dc46e192e3b6
+      requirements/R-3: 11016a52c9bc94d7
+      "requirements/R-3/tests/baseline::tests::accepting_a_revision_writes_each_constraints_adr_and_supersedes_what_it_replaces": 117378f8a8262dbc
+      "requirements/R-3/tests/baseline::tests::an_accepted_entry_with_a_release_gate_requires_it_at_the_stage": f1809942a0819a7c
+      "requirements/R-3/tests/baseline::tests::an_answer_becomes_a_proposed_revision_in_effect_only_once_the_person_accepts_it": 1c826e2c437a37a2
+      "requirements/R-3/tests/baseline::tests::withdrawing_the_entry_removes_the_stage_requirement_it_added": b9e1cd42ccedacb0
+      "requirements/R-3/tests/decisions::tests::accepting_a_baseline_revision_is_the_persons_in_every_mode": 5aa718b13f72fd3f
+      "requirements/R-3/tests/local_mode::baseline_accept_from_a_claude_session_is_refused_by_core": 3796f92934587adb
+      "requirements/R-3/tests/local_mode::check_names_a_baseline_gate_nothing_records_yet": 9d0eeaf4415a84f7
+      "requirements/R-3/tests/local_mode::promote_is_refused_until_the_baselines_gate_has_passed": c09ee68f07176c32
+      "requirements/R-3/tests/local_mode::release_stages_show_the_baselines_stage_gate": e1640c7ba4c06d03
+      "requirements/R-3/tests/web::baseline": 1d19bd9474a0f2ea
+      "requirements/R-3/tests/web::baseline_page_shows_areas_and_accepts_a_revision": 2378e82e405f5ca8
+      requirements/R-4: 3176328580d827d2
+      "requirements/R-4/tests/baseline::tests::the_baseline_section_names_entries_with_a_test_or_a_reason": 9f95692258c6c417
+      "requirements/R-4/tests/profile::tests::touches_matches_file_tokens_by_path_boundary_and_words_whole": a615451b4aea25e7
+      "requirements/R-4/tests/readiness::tests::a_design_that_names_another_option_of_an_answered_area_is_flagged_at_design_review": 0b05e1c2c7b19d0f
+      "requirements/R-4/tests/readiness::tests::a_design_touching_a_baseline_entry_without_naming_it_is_not_ready": c575dbe53c4cf9f6
+      requirements/R-5: fb8150d5f14b1701
+      "requirements/R-5/tests/doctor::tests::a_stage_edited_away_from_the_baseline_is_reported": df19065c8661cc8c
+      "requirements/R-5/tests/doctor::tests::doctor_reports_a_newer_profile_and_its_new_areas": 681a9712c96b46a3
+      "requirements/R-5/tests/local_mode::profile_update_is_reported_and_adopted_only_on_request_with_answers_kept": 0b93b6d317fbfb0f
+      "requirements/R-5/tests/profile::tests::a_profile_name_resolves_board_then_personal_then_builtin_and_save_versions_a_change": 3045ce16597c006f
+      "requirements/R-5/tests/profile::tests::a_removed_pack_keeps_its_entries_and_stops_asking": c8cfa1de2fb0cba6
+      "requirements/R-5/tests/profile::tests::packs_compose_with_unique_area_names": b2dfa26db3f546f0
+      "requirements/R-5/tests/profile::tests::the_starter_profile_checks_clean_and_validation_names_each_problem": a8de520774308467
+      requirements/R-6: 03673325d87cc522
+      "requirements/R-6/tests/web::baseline_page_sits_under_the_architecture_area": 9a89f607240df84f
+      statement: 52efd3cf4eae2f52
+      zachman/how: 13102373ea38d3a8
+      zachman/what: 0f594e17ea5e7b86
+      zachman/when: 76a33dda429c1589
+      zachman/where: 048d9924d6312e82
+      zachman/who: b88d189748c354de
+      zachman/why: c78e8bb134968c80
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/data-model.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:02:12.051792207Z
+      rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+      text_changed_at: 2026-11-25T15:26:54+05:30
+      why: The 25 Nov edit to design/data-model.md only added the four newer prepared-record kinds (text-check, manual-test, system-baseline, recode) to the kinds table and changed 'Four kinds' to 'Eight kinds', matching prepared::KINDS; this item's claims in the doc are untouched and still match the code.
+      prepared: 20261125T100212Z-text-check
+      edits:
+      - a6cdd365b560d9af71631d692f7bf34a6dc52854
+      - e3738bb02bdad92d3f472d02074ed29baf045222
+      - 40d0c3f9e935a09d24a9fe7d764f235c90bc8b0e
+      - 0a9bbbed3662c4aaed7cd2d08fced303a8a28e13
+      - d4b4c1269d96c72c1671725693f1243e37bfb2c0
+      - cc35d156f9d248f8a0ecb7315ad8499188942d3c
+      - 5ab9f6226d75be4dda4798ac561520de5963dc13
+      - c7e23de2d5dfaf824e550f514adaebf0c22ae010
+      - 023153bf2c2ff6aea122a179dd78472390c4725c
+      - f52db2e1323909d403379ede57776ba4d9d43011
+      - cbb03923b40127ceef1cb4fbc16868797c339085
+      - 39c2779a40750f6544671a8ad2e2f13e8da404ac
+    - target: doc:design/practice-pack-examples/observability/README.md
+      outcome: corrected
+      correction: FTR-033
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T06:36:45.521101527Z
+      rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+      text_changed_at: 2026-11-24T12:06:41+05:30
+      prepared: 20261124T063645Z-text-check
+      edits:
+      - 33a1095f88358f933a31bec5dca01d7d10a28391
+    - target: doc:design/practice-pack-spec.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:47:54.557803195Z
+      rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+      text_changed_at: 2026-11-17T19:11:41+05:30
+      why: "The commands FTR-033 built (profile list|show|check|save|add|remove|ask|status|diff|update, baseline propose --answers, KANBANR_PROFILES_DIR, 'answers kept: N', the shadowing line in profile list) match what the spec says in 7.1, 7.2, 8.3 and 9; profile test, source and fetch are unbuilt but the spec marks them Proposed."
+      prepared: 20261124T034754Z-text-check
+      edits:
+      - 32e2ca635a447aa92da89746ba4ed34ac473a4bb
+      - ebe056cf338ea01e801d1dc96d8225606f0781a5
+    - target: doc:design/process-as-configuration.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:48:00.79111795Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-17T19:02:04+05:30
+      why: "A design written as a plan: FTR-033's changes are additive (a baseline check in the readiness vocabulary, StageGate entries in ReleaseGate, a ProfileCmd group); gate record flags --passed/--commit/--url/--note and the check vocabulary list describe the design's moment and the doc already names the baseline stage gates (line ~668)."
+      prepared: 20261124T034800Z-text-check
+      edits:
+      - be5310368855d364602c8f798408fce1bf3ebd99
+      - b9523beb9085f4ae8814cf3c03a4776619f85ae6
+      - 8339d3fc6f11ac4dde29eeb7a899557845f56539
+      - 7781701ba1bc47550550b072988948e4c789a059
+      - 007ac34d375ef58a1038dff3bb71046dfc12c40f
+      - bb3ffc3fd21d57cfba9f41a4a85d90a5b50e7c6c
+    - target: doc:design/process-library.md
+      outcome: corrected
+      correction: FTR-033
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:43:07.030840642Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-26T01:12:51+05:30
+      prepared: 20261125T194307Z-text-check
+      edits:
+      - c046ca20ab95ec1aa6e63a7edc189d41ab44a751
+    - target: doc:notes/design-review-2026-11-15-b.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:48:12.432894722Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-15T20:29:26+05:30
+      why: A dated note recording its own moment (before FTR-033 was built); what it says about the names it carries was accurate then and FTR-033's later additive change does not alter that record.
+      prepared: 20261124T034812Z-text-check
+    - target: doc:notes/design-review-2026-11-15.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:48:18.017435002Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-15T20:29:37+05:30
+      why: A dated note recording its own moment (before FTR-033 was built); what it says about the names it carries was accurate then and FTR-033's later additive change does not alter that record.
+      prepared: 20261124T034818Z-text-check
+    - target: doc:notes/monitor-recommendation-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:48:26.111571851Z
+      rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+      text_changed_at: 2026-11-17T19:08:58+05:30
+      why: A dated note recording its own moment (before FTR-033 was built); what it says about the names it carries was accurate then and FTR-033's later additive change does not alter that record.
+      prepared: 20261124T034826Z-text-check
+      edits:
+      - 93309d8d98ac6e55f1b72cdfb6d6413f674f1816
+      - 83a93f56ce0d7749f4a3a9f55d8da091b7765f67
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:48:44.32074816Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: A dated note recording its own moment (before FTR-033 was built); what it says about the names it carries was accurate then and FTR-033's later additive change does not alter that record.
+      prepared: 20261124T034844Z-text-check
+    - target: doc:notes/v080-design-decisions-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:48:58.126548585Z
+      rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+      text_changed_at: 2026-11-16T23:39:06+05:30
+      why: A dated note recording its own moment (before FTR-033 was built); what it says about the names it carries was accurate then and FTR-033's later additive change does not alter that record.
+      prepared: 20261124T034858Z-text-check
+    - target: adr:ADR-0019
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:39:09.634978519Z
+      rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+      text_changed_at: 2026-11-25T16:04:20+05:30
+      why: The 25 Nov MNT-009 T5 commit changed only this ADR's front-matter Zachman column spelling to the canonical capitalised form (and nothing in its prose); this item's claims in the ADR are untouched and still hold.
+      prepared: 20261125T103909Z-text-check
+      edits:
+      - c2ce8c8a343024cdadc2945369a19be40b721c57
+      - 15a88bdf0570d24278b354bc2e7a0fb9cb8d0485
+    - target: adr:ADR-0021
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:39:14.23085877Z
+      rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+      text_changed_at: 2026-11-25T16:04:20+05:30
+      why: The 25 Nov MNT-009 T5 commit changed only this ADR's front-matter Zachman column spelling to the canonical capitalised form (and nothing in its prose); this item's claims in the ADR are untouched and still hold.
+      prepared: 20261125T103914Z-text-check
+      edits:
+      - 15a88bdf0570d24278b354bc2e7a0fb9cb8d0485
+    - target: adr:ADR-0023
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:46:08.08251622Z
+      rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+      text_changed_at: 2026-11-25T11:47:20+05:30
+      why: ADR-0023 decision 3 says the item gate never waits for a judgement test and 'kanbanr check' names an open one as asked at the cut; FTR-033 0c84e1f only added a Check::Baseline gateable check and open-areas notes to check output, leaving the manual-test rule in readiness untouched.
+      prepared: 20261125T094608Z-text-check
+      edits:
+      - 72cc4c98ed6056b51ab4b5d4b591d2a522dd812e
+      - 035385269866b4831ac8554f822ada074a847123
+    - target: adr:ADR-0028
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:39:18.949283856Z
+      rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+      text_changed_at: 2026-11-25T16:04:20+05:30
+      why: The 25 Nov MNT-009 T5 commit changed only this ADR's front-matter Zachman column spelling to the canonical capitalised form (and nothing in its prose); this item's claims in the ADR are untouched and still hold.
+      prepared: 20261125T103918Z-text-check
+      edits:
+      - 15a88bdf0570d24278b354bc2e7a0fb9cb8d0485
+    - target: item:DEF-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:51:07.693432908Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-17T19:27:06+05:30
+      why: DEF-033's docs_built check, its kanbanr check output and the sign-off gate in dispatch.rs/readiness.rs are unchanged by FTR-033, which only added a Check::Baseline kind beside them and new baseline routes.
+      prepared: 20261124T035107Z-text-check
+      edits:
+      - 65e6035d01849e0bd7b4485334dd6c9d13e32ae7
+    - target: item:DEF-034
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:51:42.823765037Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-17T01:03:50+05:30
+      why: DEF-034 concerns release ordering by version and release undo --reason; FTR-033's releases.rs/dispatch.rs changes (baseline stage gates, gates_passed refactor) leave that ordering and the undo rules as the item states.
+      prepared: 20261124T035142Z-text-check
+    - target: item:DEF-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:51:53.644348863Z
+      rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+      text_changed_at: 2026-11-13T13:59:49+05:30
+      why: DEF-038 records the stray-folder fix as a plan at its moment (gates/ added to the expected list); FTR-033's doctor changes added baseline and pack drift reports and did not alter scan_stray_folders' treatment of gates/.
+      prepared: 20261124T035153Z-text-check
+    - target: item:DEF-053
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:52:03.372051204Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: "DEF-053's setup_questions(tracked, git_identity, has_remote) and the --description/--json/project edit behaviour hold: FTR-033 added setup questions after the charter without changing the three-parameter signature (project.rs:119)."
+      prepared: 20261124T035203Z-text-check
+    - target: item:DEF-071
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:52:16.3777908Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-17T19:31:08+05:30
+      why: DEF-071 is about the branch-adoption refusal text on the Releases page (disabledWhy); FTR-033's releases.rs and ReleasesPage.tsx changes only add baseline gate lines to stages and leave that branch rule untouched.
+      prepared: 20261124T035216Z-text-check
+      edits:
+      - da9644c71e95c55ca69344715db18d1ecfaf4327
+    - target: item:DEF-077
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:52:33.279745767Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-17T03:31:25+05:30
+      why: DEF-077's implied items_merged check on the main stage still holds; FTR-033 added declared baseline StageGates to ReleaseGate beside requires, shown on their own line, without changing implied_requires.
+      prepared: 20261124T035233Z-text-check
+    - target: item:DEF-078
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:53:06.644793699Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-17T19:27:46+05:30
+      why: DEF-078 concerns patch release notes in releases.rs and main.rs; FTR-033's edits there (gates_passed, baseline gate wiring) do not touch notes generation.
+      prepared: 20261124T035306Z-text-check
+      edits:
+      - 70dbde7b36031bcaf532835eaa3d6fb4cfb43622
+    - target: item:DEF-081
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:53:13.196939915Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-17T19:27:07+05:30
+      why: DEF-081's X20 says FTR-033 adds a baseline row and tag to watcher::tags_for; FTR-033 did add baseline files to tags_for (cef1465) and the data-cache design it describes is otherwise unchanged.
+      prepared: 20261124T035313Z-text-check
+      edits:
+      - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+    - target: item:DEF-088
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:53:28.098882731Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-17T06:00:10+05:30
+      why: DEF-088 is about release notes --changelog headings in releaseprep; FTR-033's main.rs and releases.rs changes do not touch fill_section or the changelog path.
+      prepared: 20261124T035328Z-text-check
+    - target: item:DEF-093
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:53:42.794130856Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-17T01:35:49+05:30
+      why: DEF-093's session summary Inputs and Waiting section stay as designed; FTR-033 only added baseline revisions waiting and drifted packs as further lines recover names.
+      prepared: 20261124T035342Z-text-check
+    - target: item:DEF-095
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:54:31.746101972Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-17T04:58:33+05:30
+      why: DEF-095 says no stage of kanbanr's own release stages names a gate and designs stages_asking_gate; FTR-033 added baseline StageGates and its test a_stage_gate_from_the_baseline_counts_as_asking_for_the_gate extends the same function, so the item's claim holds for its moment.
+      prepared: 20261124T035431Z-text-check
+    - target: item:DOC-008
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:54:53.940658893Z
+      rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+      text_changed_at: 2026-11-13T19:41:42+05:30
+      why: DOC-008 says which speed-ups apply come from the project's baseline once FTR-033 exists; FTR-033 now provides the baseline and the guides' interface wording is kept through it, so the sentence is accurate.
+      prepared: 20261124T035453Z-text-check
+    - target: item:FEAT-169
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:55:51.666612881Z
+      rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+      text_changed_at: 2026-10-05T16:54:15+05:30
+      why: FEAT-169's process save/list/show --personal --from-file are unchanged; FTR-033's profile save/list/show are separate commands for packs.
+      prepared: 20261124T035551Z-text-check
+    - target: item:FEAT-170
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:56:14.240487763Z
+      rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+      text_changed_at: 2026-10-05T17:47:26+05:30
+      why: FEAT-170's process diff, status and update are unchanged; FTR-033's profile diff/status/update are a parallel group for packs and do not alter the process commands.
+      prepared: 20261124T035614Z-text-check
+    - target: item:FEAT-171
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:57:16.036147025Z
+      rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+      text_changed_at: 2026-10-06T23:36:53+05:30
+      why: FEAT-171 designs process drafting with --from-file and process check --json; FTR-033 added profile check for packs only and left process check and --from-file untouched.
+      prepared: 20261124T035716Z-text-check
+    - target: item:FTR-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:57:49.983939501Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-08T10:31:20+05:30
+      why: FTR-002's gate_passed rule, commit_gates and gate record flags (--passed --commit --url --note) hold; FTR-033's StageGate list is additive and refuses a stage only when an accepted baseline promised gates.
+      prepared: 20261124T035749Z-text-check
+    - target: item:FTR-004
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:58:05.746383544Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-17T01:47:39+05:30
+      why: FTR-004's position picker and docs reading are untouched; FTR-033's main.tsx/types.ts/store.rs changes only add the Baseline route, types and records.
+      prepared: 20261124T035805Z-text-check
+    - target: item:FTR-005
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:44:12.135405473Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-26T01:11:11+05:30
+      why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+      prepared: 20261125T194412Z-text-check
+      edits:
+      - 3ec351071a5a1e799fcb39de5b4f0ffe8141c6e4
+      - 4494444ed73af6068abaadf1518d1416c84acfc5
+    - target: item:FTR-006
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:44:16.646011319Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-26T01:10:26+05:30
+      why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+      prepared: 20261125T194416Z-text-check
+      edits:
+      - 9de0b0e2781821806718d729491b3b4778adfb61
+      - 9bff4706d173163cc0a10b782f5f571076343654
+    - target: item:FTR-013
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:58:59.27722936Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-09T18:49:09+05:30
+      why: FTR-013's drift rule (names from non-merge commits, whole-token match, flags never judge prose) is unchanged; FTR-033 only exported name_on_line as pub(crate) in docdrift.rs and kept the check/--item/--json behaviour.
+      prepared: 20261124T035859Z-text-check
+    - target: item:FTR-027
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:59:26.43634469Z
+      rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+      text_changed_at: 2026-11-21T09:40:00+05:30
+      why: FTR-027 names kanbanr check only as a way to guide a project toward the fifteen factors; FTR-033's added baseline check kind does not change what it says.
+      prepared: 20261124T035926Z-text-check
+      edits:
+      - cc54dfbb95f8c00e6cb0f549a586f085ab4675fb
+    - target: item:FTR-028
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:59:38.982330917Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-17T19:30:22+05:30
+      why: FTR-028 says Claude may take only a verdict a delegation covers; FTR-033's AcceptBaseline is a further person-only verdict (decisions.rs ACCEPT_BASELINE_REFUSAL) that no delegation can name, so delegations still work as designed for the verdicts they cover.
+      prepared: 20261124T035938Z-text-check
+      edits:
+      - 77e5a37896d6e1f7912d948bbaf604c243305f42
+    - target: item:FTR-034
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T03:59:51.570119615Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-16T02:02:52+05:30
+      why: "FTR-034's prepared-record flow (Claude prepares, the person's click confirms; verdict commands refused to Claude) holds: FTR-033's Baseline page reuses the prepared panel and adds AcceptBaseline as another person-only verdict."
+      prepared: 20261124T035951Z-text-check
+    - target: item:FTR-035
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:00:21.20215393Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-17T19:31:26+05:30
+      why: FTR-035's conversation-mode pass rules are unchanged; FTR-033 added accept baseline as person-only in every mode, outside the pass mechanism, and the item's statements about verdicts Claude may record under a pass still hold.
+      prepared: 20261124T040021Z-text-check
+      edits:
+      - 75a076d4891c2e8f87dd28f6e373dea46d74cbfc
+    - target: item:FTR-037
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T06:41:12.304650509Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-24T12:03:07+05:30
+      why: Re-read after the 24 Nov correction ee54443f0, which reworded only the R-5 row to say the batch line's 'Select these N' selects the batch; the lines naming FTR-033's changes are unchanged and hold
+      prepared: 20261124T064112Z-text-check
+      edits:
+      - 60483c65081590f64b0960c754bf4a3063e00466
+      - ee54443f038b7e9f500149ce77faede90f810927
+    - target: item:FTR-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:46:12.110386307Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-25T14:37:38+05:30
+      why: FTR-038's X14 orders origin.rs verdicts as GroupDecision then FTR-033 P4 AcceptBaseline and says tests assert through Verdict::ALL.len(); 9667c8e added AcceptBaseline (ALL 18 to 19), person-only, waiting on the Baseline page not a Review group, so the group keys and decide route are unchanged.
+      prepared: 20261125T094612Z-text-check
+      edits:
+      - 6c1b159dff898aff408d62c1b96e847389969b31
+      - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+    - target: item:FTR-039
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:52:21.641933388Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-26T01:14:29+05:30
+      why: The 26 Nov edit to FTR-039's spec only dropped docs/guide/using/with-claude.md from its Affects docs (the guide needed no change); what this item relies on in FTR-039 is unchanged and still matches the code.
+      prepared: 20261125T195221Z-text-check
+      edits:
+      - 21172a87bc63e19505ef32a88ae7c3206536c262
+      - 793c0da604bfcd343ce6d4e8e29a77d449215355
+      - 942705a697d53f7907e3b0ce64843f47a2259354
+    - target: item:FTR-041
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:05:33.378335194Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-17T19:31:29+05:30
+      why: FTR-041's Current/Planned/Released tabs and accordion on the Releases page are unchanged; FTR-033 adds only 'requires <gate> (baseline B-n)' lines inside stages.
+      prepared: 20261124T040533Z-text-check
+      edits:
+      - a85739a621bc4414cce4d5002cad0a76c84d265f
+    - target: item:FTR-044
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:06:52.63558717Z
+      rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+      text_changed_at: 2026-11-21T09:40:00+05:30
+      why: FTR-044 designs the shared pack repository and its authoring spec; FTR-033 built the profile add/list/check commands it relies on without changing what FTR-044 says it will add.
+      prepared: 20261124T040652Z-text-check
+      edits:
+      - cc54dfbb95f8c00e6cb0f549a586f085ab4675fb
+    - target: item:FTR-046
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T11:32:05.006367227Z
+      rev: 90b7e73d58fbc760b4f939f6023150a4f957c043
+      text_changed_at: 2026-11-25T16:56:12+05:30
+      why: The 25 Nov edits to FTR-046 changed only R-11 (markdown at full width, the person's decision) and the spec lines naming the old 80ch measure and the renamed check; what this item relies on in FTR-046 (the shared components and tokens) is unchanged.
+      prepared: 20261125T113205Z-text-check
+      edits:
+      - 25eda99138853088d85c978bfe6ffb92987f8431
+      - f687232f0f74a1dc6465bbb5fc35be822bcef1a2
+    - target: item:FTR-047
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:08:18.910094953Z
+      rev: 90b7e73d58fbc760b4f939f6023150a4f957c043
+      text_changed_at: 2026-11-17T19:30:08+05:30
+      why: FTR-047 decides FTR-033's Baseline goes under Architecture via its own NavEntry in nav.ts; FTR-033 did exactly that (the Baseline page sits under the Architecture menu).
+      prepared: 20261124T040818Z-text-check
+      edits:
+      - 6de2cffe88c03184dd8ce6745a4e6daedb14dcc4
+    - target: item:FTR-049
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:08:26.383819355Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-17T19:31:16+05:30
+      why: FTR-049's planning-decision flow is unchanged; its X14 note orders AcceptBaseline before PlanningDecision and FTR-033 added AcceptBaseline as predicted.
+      prepared: 20261124T040826Z-text-check
+      edits:
+      - 0b653f6aa2bb73d7910d7eb18db1b519971904de
+    - target: item:FTR-056
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:04:00.875100285Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-26T00:29:39+05:30
+      why: The 26 Nov edit to FTR-056 changed one line of its design (FeaturePage reads one item through useQuery(urls.feature) and the compact index, DEF-081); what this item relies on in FTR-056 is unchanged and still matches the code.
+      prepared: 20261125T190400Z-text-check
+      edits:
+      - 97208b3abee2e4cc04352f65a67a4cb744d7e9e7
+      - d8dba2813f6e7e54b641d0d32c9e98eb52103aff
+      - d30d48887f76e1e62d759d8ccb42e5ba4f4e6b5e
+    - target: item:FTR-057
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T06:41:03.054546697Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-24T12:04:18+05:30
+      why: Re-read after the 24 Nov correction 59c2c9284, which replaced only the 'Other items' line with DEF-113's three sections; the lines naming FTR-033's changes are unchanged and hold as settled earlier today
+      prepared: 20261124T064103Z-text-check
+      edits:
+      - 59c2c928435a6cb1ded373999754a33dcac8e81f
+    - target: item:FTR-058
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:11:09.471861802Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-17T01:03:59+05:30
+      why: FTR-058's test durations in capture and the board's slow-tests view are untouched; FTR-033 added baseline records in store.rs and a doctor section without altering timings.
+      prepared: 20261124T041109Z-text-check
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:44:22.228633412Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-26T01:10:27+05:30
+      why: Read against the 26 Nov spec edit of the target, which only renamed Affects docs entries to the repository files its commits changed; nothing this text states changed
+      prepared: 20261125T194422Z-text-check
+      edits:
+      - 7579eaf5a27b2fbde70b1cb8b356912cea82b3ae
+    - target: item:MNT-009
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:39:23.700692385Z
+      rev: 76c8ce785e488609a782ee60296d5f772c7ddcc4
+      text_changed_at: 2026-11-25T16:04:47+05:30
+      why: The 25 Nov edit to MNT-009's spec only replaced its Affects-docs line naming docs/guide/reference/cli.md with a note that the hand-written command reference is unchanged; this item's claims in MNT-009 are untouched and still hold.
+      prepared: 20261125T103923Z-text-check
+      edits:
+      - 7d5c50d3ee74e60b19cdd703a40109aaa958656f
+    - target: item:MNT-010
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:55:10.942616447Z
+      rev: 90b7e73d58fbc760b4f939f6023150a4f957c043
+      text_changed_at: 2026-11-25T21:40:09+05:30
+      why: MNT-010 names ci.yml's rust job, ci_local.py's PLAN, project.rs's one test (every_test_process_runs_inside_the_board_fence, still present) and the generic cargo flags --locked/--ignored; FTR-033's commits added a web-job check:baseline step and one PLAN entry, and changes in project.rs setup_questions and baseline.rs, none touching the rust Test step, the nextest flags or that test, so MNT-010's statements hold.
+      prepared: 20261125T185510Z-text-check
+      edits:
+      - 7c4ab77b86d2f21d91d6c7c5ae708f1c20e219fc
+    - target: item:MNT-011
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:12:55.962390784Z
+      rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+      text_changed_at: 2026-11-17T19:29:45+05:30
+      why: MNT-011's pass over open manual tests used kanbanr check and show --json; FTR-033 added one readiness check kind and left those outputs' shape unchanged.
+      prepared: 20261124T041255Z-text-check
+      edits:
+      - b332fef3f1bb7dcec87d4551a14ac9ef67411bf2
+    - target: item:SPK-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:14:01.593179821Z
+      rev: 7dc998e0d4a2f3b5c37c298e8a2c643d619af1b0
+      text_changed_at: 2026-11-13T20:29:59+05:30
+      why: SPK-002 compares a developer's path (TOGAF and agile) to a release; FTR-033's origin.rs edit adds a verdict and does not change the comparison it records.
+      prepared: 20261124T041401Z-text-check
+    branch_heads:
+      feat/FTR-033-a-project-s-engineering-baseline-built-f: 5b71dd7e817dcd5f3f68e6e6f774c9e56f129835
+      fix/FTR-033-guides-keep-the-interface-question: 4e43866ecd3f2c68cc780f05c125da3dbdd8cf81
   affects_docs:
   - design/process-library.md
   - design/data-model.md
@@ -571,4 +1212,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-11T12:41:49.064067778Z
-updated_at: 2026-11-25T19:45:01.149431288Z
+updated_at: 2026-11-26T03:43:02.632743043Z

@@ -306,6 +306,240 @@ definition:
       docs/guide/reference/cli.md: 5a56bda126590d571137fe91409bb4dd07ece396
       docs/guide/using/the-method.md: a3365beef14a2a33f63fa46515173d92441ec697
       skill/kanbanr/SKILL.md: 489474503e49fb3d4d1d6a3e1d4bc8884042ec1d
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-26T03:43:11.6045294Z
+    rev: b3c11a3da3b6262e
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-2: ca5e7fb09b88ac61
+      goals/G-7: ca68edb09b91bbd0
+      requirements/R-1: 4ac74c844abcc172
+      "requirements/R-1/tests/evidence::tests::a_test_name_is_located_by_its_kind_and_never_by_substring": 8aa6bc12fdc8c178
+      "requirements/R-1/tests/local_mode::tests_locates_rust_python_web_and_file_names_in_the_project": 06f6db3268b11be2
+      requirements/R-2: 0059244b0dfb164b
+      "requirements/R-2/tests/evidence::tests::a_vanished_result_lists_its_revision_and_a_likely_rename": 94c493ca53bc3468
+      requirements/R-3: bef469fa7e760e1b
+      "requirements/R-3/tests/evidence::tests::a_green_at_a_revision_that_lacks_the_test_is_misattributed": 395a065fa2208d93
+      requirements/R-4: dd2bcacf4a9298c6
+      "requirements/R-4/tests/evidence::tests::never_run_and_failing_tests_are_split_by_whether_they_are_written": 6486c925b7064c0a
+      requirements/R-5: ec66ed664f4d1eb7
+      "requirements/R-5/tests/evidence::tests::open_manual_and_walkthrough_tests_are_counted_per_item_and_per_release": fa7496462c76dfb9
+      "requirements/R-5/tests/local_mode::tests_reports_open_manual_checks_per_release": 3054c8952366da6b
+      requirements/R-6: c0d8722bf3e65244
+      "requirements/R-6/tests/evidence::tests::finished_items_without_a_definition_are_split_at_the_charter_date": 3d76fc06fa6b0cae
+      requirements/R-7: 2a8dc579298a80fd
+      "requirements/R-7/tests/evidence::tests::a_vanished_test_with_a_result_goes_back_to_planned": ec4ac38f6e7a85cd
+      "requirements/R-7/tests/evidence::tests::write_returns_vanished_results_to_planned_and_names_their_revisions": 4c493ae4043b0140
+      requirements/R-8: 68f97f1dd38ef02f
+      "requirements/R-8/tests/local_mode::doctor_summarises_the_evidence_when_run_from_the_project_folder": fe84ed42e6808460
+      requirements/R-9: 10868b55a2857681
+      "requirements/R-9/tests/manual: the person judges the renames and the pre-method decision recorded on the kanbanr board": 022952d2b51b2125
+      "requirements/R-9/tests/walkthrough: on the kanbanr board, kanbanr tests lists no vanished and no misattributed result, and kanbanr doctor lists no merged item branch": 1b19c6cd05edcea2
+      statement: adf255d3cef20b0a
+      zachman/how: 0fae3e61586ac309
+      zachman/what: e18ead75effb62cf
+      zachman/when: 6189f1d5829ec909
+      zachman/where: 62c251227b732de9
+      zachman/who: 927769da64195178
+      zachman/why: daea73d67da65e1d
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:notes/design-review-2026-11-15.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:31:43.034539249Z
+      rev: debfce3558a22369d885d2659147ff96dcf83e05
+      text_changed_at: 2026-11-15T20:29:37+05:30
+      why: "A dated review (15 Nov): its checked line numbers for run_tests 5168, test_exists 5224 and walk_for 5245 and retro.rs record what the code held at that review; MNT-001 (efc34d8/945fa33 test kinds, Locator and plan_reconciliation in evidence.rs; 760a913 GitLocator, GET /projects/{p}/tests/reconcile and 'kanbanr tests' printing it, test_exists/walk_for removed from main.rs; 27a019d retro::run_in) replaced those later, and the review remains an accurate record of its moment."
+      prepared: 20261124T043143Z-text-check
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:32:05.30812023Z
+      rev: debfce3558a22369d885d2659147ff96dcf83e05
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: The plan (17 Nov) orders evidence.rs as FTR-058 T1 -> MNT-010 T3 -> FTR-059 T3 -> MNT-001 T1..T4 (line 269) and puts MNT-001 T6-T7 after the walkthrough runs; MNT-001's evidence.rs, dispatch.rs and routes.rs commits are those tasks, as the dated plan records.
+      prepared: 20261124T043205Z-text-check
+    - target: item:DEF-040
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:32:33.542986531Z
+      rev: b394d6556217779e71b86f25ace890023b943d17
+      text_changed_at: 2026-11-13T11:09:20+05:30
+      why: DEF-040 lines 66-83 describe the manual-test write path as at its moment (kanbanr test, the batch route, plan_capture skipping manual tests); MNT-001 leaves the route, batch and plan_capture alone (plan_capture is still in evidence.rs and skips Manual) and only adds the reconcile route and classify beside them.
+      prepared: 20261124T043233Z-text-check
+    - target: item:DEF-068
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:33:01.224543649Z
+      rev: b394d6556217779e71b86f25ace890023b943d17
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: DEF-068 plans read_unittest/parse_results/run_capture (evidence.rs, main.rs run_capture); MNT-001 adds the test-kind classifier and reconciliation planner and rewrites only run_tests, leaving parse_results and run_capture as DEF-068 specifies.
+      prepared: 20261124T043301Z-text-check
+    - target: item:DEF-081
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:55:41.297577173Z
+      rev: debfce3558a22369d885d2659147ff96dcf83e05
+      text_changed_at: 2026-11-17T19:27:07+05:30
+      why: DEF-081 says GET /api/projects/{p} goes through dispatch to ser(&store.load(p)?) (a dated line-number snapshot of the 4 MB read), that dispatch.rs gains four GET routes and routes.rs makes reads_code_repo pub(crate) for the memo; MNT-001's 760a913 only added one more GET arm (tests/reconcile) to dispatch.rs and one reads_code_repo pattern in routes.rs, leaving the whole-project route and these statements true.
+      prepared: 20261125T185541Z-text-check
+      edits:
+      - 63d26610b1d1b28056f3fa237cff4fa27400fd49
+    - target: item:DEF-096
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:33:47.23513394Z
+      rev: 27a019d429c65548edf265e9738f75176cef7d93
+      text_changed_at: 2026-11-17T02:15:33+05:30
+      why: DEF-096 names main.rs for the git tidy listing line and --is-ancestor for its branch check; 760a913 reworks run_tests in main.rs only, and the tidy printer and ancestor logic it describes are untouched.
+      prepared: 20261124T043347Z-text-check
+    - target: item:FEAT-053
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:34:01.441423994Z
+      rev: 760a913168e33d91b76abbe756a7a1fbf19ead3b
+      text_changed_at: 2026-09-28T12:28:07+05:30
+      why: FEAT-053's line 90 and T3 say 'kanbanr tests --write flags test names that no longer exist'; MNT-001 keeps --write returning vanished results to planned (main.rs run_tests doc comment), now with more categories, so the original claim still holds.
+      prepared: 20261124T043401Z-text-check
+    - target: item:FEAT-176
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:01:27.889943496Z
+      rev: debfce3558a22369d885d2659147ff96dcf83e05
+      text_changed_at: 2026-10-21T16:15:43+05:30
+      why: FEAT-176's table row 5 ('run_tests stale-evidence planning' moved to evidence::plan_stale_tests(repo_search)) is a Oct 2026 refactor plan; plan_stale_tests still exists as an adapter over the new planner (evidence.rs:1541), and routes.rs gains only the reconcile read, so the record of that refactor is accurate.
+      prepared: 20261124T050127Z-text-check
+    - target: item:FEAT-183
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T05:01:35.346002709Z
+      rev: b394d6556217779e71b86f25ace890023b943d17
+      text_changed_at: 2026-10-19T16:00:16+05:30
+      why: FEAT-183 names main.rs and dispatch.rs for release promote and the promote route; MNT-001's 760a913 touches run_tests and adds one GET tests/reconcile arm, leaving the promote route and command alone.
+      prepared: 20261124T050135Z-text-check
+    - target: item:FEAT-200
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T18:55:45.27346281Z
+      rev: b394d6556217779e71b86f25ace890023b943d17
+      text_changed_at: 2026-11-03T18:46:55+05:30
+      why: FEAT-200 names dispatch.rs for its GET/PUT config/diagrams routes; MNT-001's 760a913 added a separate GET projects/{p}/tests/reconcile arm and touched nothing about the diagrams routes, so the text is unaffected.
+      prepared: 20261125T185545Z-text-check
+    - target: item:FEAT-217
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:38:37.382952473Z
+      rev: b394d6556217779e71b86f25ace890023b943d17
+      text_changed_at: 2026-11-17T19:30:32+05:30
+      why: FEAT-217 names main.rs (definition_template) and dispatch.rs (codes literal, the write description) for code-prefix handling; MNT-001 only adds the reconcile GET arm and the run_tests rewrite, which do not touch code allocation.
+      prepared: 20261124T043837Z-text-check
+      edits:
+      - e22542f5a447390c1d59ba27677903df4127d34d
+    - target: item:FTR-013
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:39:18.683472396Z
+      rev: b394d6556217779e71b86f25ace890023b943d17
+      text_changed_at: 2026-11-09T18:49:09+05:30
+      why: FTR-013 names --no-color and dispatch.rs/main.rs for the drift command and routes (T9); MNT-001 adds an unrelated reconcile route and rewrites run_tests, leaving drift's command, routes and git log flags as FTR-013 designs.
+      prepared: 20261124T043918Z-text-check
+    - target: item:FTR-022
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:39:48.459427968Z
+      rev: b394d6556217779e71b86f25ace890023b943d17
+      text_changed_at: 2026-11-08T11:29:24+05:30
+      why: FTR-022 names dispatch.rs for the sprint/release routes and setup changes; MNT-001's single added GET arm for tests/reconcile does not alter them.
+      prepared: 20261124T043948Z-text-check
+    - target: item:FTR-037
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:43:02.601224307Z
+      rev: b394d6556217779e71b86f25ace890023b943d17
+      text_changed_at: 2026-11-24T12:03:07+05:30
+      why: FTR-037 says evidence.rs treats every test kind but manual as automated and that evidence.rs/readiness.rs and dispatch.rs gain the walkthrough kind's hint; MNT-001 added kind classification and a /tests/reconcile route, kept is_unsearchable for manual and walkthrough, and the WALKTHROUGH_HINT ('proved by a walkthrough run') is there, so a run still proves a walkthrough test.
+      prepared: 20261125T094302Z-text-check
+      edits:
+      - 60483c65081590f64b0960c754bf4a3063e00466
+      - ee54443f038b7e9f500149ce77faede90f810927
+    - target: item:FTR-039
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:53:09.18444878Z
+      rev: b394d6556217779e71b86f25ace890023b943d17
+      text_changed_at: 2026-11-26T01:14:29+05:30
+      why: The 26 Nov edit to FTR-039's spec only dropped docs/guide/using/with-claude.md from its Affects docs (the guide needed no change); what this item relies on in FTR-039 is unchanged and still matches the code.
+      prepared: 20261125T195309Z-text-check
+      edits:
+      - 21172a87bc63e19505ef32a88ae7c3206536c262
+      - 793c0da604bfcd343ce6d4e8e29a77d449215355
+      - 942705a697d53f7907e3b0ce64843f47a2259354
+    - target: item:FTR-058
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:41:41.294462847Z
+      rev: b394d6556217779e71b86f25ace890023b943d17
+      text_changed_at: 2026-11-17T01:03:59+05:30
+      why: FTR-058 plans parse_timed_results/READABLE_RUNNERS in evidence.rs and capture_plan/run_capture in main.rs, ordering its T4/T7 after MNT-001 T1-T5 (line 311); MNT-001's classifier and planner are added beside, leaving those functions as FTR-058 states.
+      prepared: 20261124T044141Z-text-check
+    - target: item:FTR-059
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:41:51.658803564Z
+      rev: b394d6556217779e71b86f25ace890023b943d17
+      text_changed_at: 2026-11-17T03:20:47+05:30
+      why: FTR-059's evidence.rs/main.rs references (test_runner, unread_run_notice, run_capture, the wrapper rule) are not touched by MNT-001, which adds test kinds, GitLocator and reworks run_tests; FTR-059 records itself as landing before MNT-001 in evidence.rs.
+      prepared: 20261124T044151Z-text-check
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:53:13.115117671Z
+      rev: debfce3558a22369d885d2659147ff96dcf83e05
+      text_changed_at: 2026-11-26T01:10:27+05:30
+      why: The 26 Nov edit to MNT-002 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in MNT-002 is unchanged and still matches the code.
+      prepared: 20261125T195313Z-text-check
+      edits:
+      - 7579eaf5a27b2fbde70b1cb8b356912cea82b3ae
+    - target: item:MNT-012
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:42:34.815961939Z
+      rev: 760a913168e33d91b76abbe756a7a1fbf19ead3b
+      text_changed_at: 2026-11-21T09:28:09+05:30
+      why: MNT-012's --no-color is a flag of its own git log scan in scripts/privacy_scan.py (line 112), unrelated to MNT-001's changes.
+      prepared: 20261124T044234Z-text-check
+      edits:
+      - 56e2262997fd835bdf24ddf04629e289675f9957
+    branch_heads:
+      feat/MNT-001-reconcile-kanbanr-s-evidence-against-its: 5f667616b9aa95ec2af054222f2d7fa8e2e38aee
+    position: 5f667616b9aa95ec2af054222f2d7fa8e2e38aee
+    docs_read:
+      CHANGELOG.md: 88b3f4fa59ee6f9cf58978ab914ed35a9f5f9b4c
+      docs/guide/reference/cli.md: 5a56bda126590d571137fe91409bb4dd07ece396
+      docs/guide/using/the-method.md: a3365beef14a2a33f63fa46515173d92441ec697
+      skill/kanbanr/SKILL.md: 489474503e49fb3d4d1d6a3e1d4bc8884042ec1d
   affects_docs:
   - design/data-flow.md
 history:
@@ -313,4 +547,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-03T14:27:48.243177075Z
-updated_at: 2026-11-25T19:34:32.333093303Z
+updated_at: 2026-11-26T03:43:11.605472007Z

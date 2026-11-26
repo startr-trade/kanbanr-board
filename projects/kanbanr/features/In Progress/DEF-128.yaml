@@ -52,7 +52,8 @@ definition:
       checked_rev: 727acddc
     - name: review::tests::one_items_entry_equals_its_entry_in_the_queue
       kind: unit
-      state: red
+      state: green
+      checked_rev: 727acddc
     - name: review_groups::a_rows_evidence_is_read_alone
       kind: integration
       state: red
@@ -114,4 +115,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-26T19:01:31.396774859Z
-updated_at: 2026-11-26T23:58:44.285315714Z
+updated_at: 2026-11-26T23:58:45.149459257Z

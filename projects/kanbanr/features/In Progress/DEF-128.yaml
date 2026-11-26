@@ -13,7 +13,11 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: "Build: a Review row reads its own item"
+  tasks: []
+  created_at: 2026-11-26T23:54:21.84422195Z
 definition:
   statement: A Review row that reads its own item alone, for the person opening a row on a large board, so that its evidence shows at once instead of after the whole project is loaded
   goals:
@@ -97,4 +101,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-26T19:01:31.396774859Z
-updated_at: 2026-11-26T23:54:04.888721873Z
+updated_at: 2026-11-26T23:54:21.844224619Z

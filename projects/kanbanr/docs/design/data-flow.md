@@ -689,7 +689,10 @@ The Review page opens on counts alone and reads more only as the person opens it
   proposed ADR's sections, a project whose decisions are taken in the conversation). The slice
   also carries each batch's waiting total, so the page knows when a selection is a whole batch.
 - `GET /projects/{p}/review/groups/{key}/rows/{row}` (`evidence`): one row's full evidence, read
-  when the row is opened.
+  when the row is opened. It reads only that item's files, the project's config and its milestones
+  (`review::entry` through `Store::load_one`), never the whole project, so a row opens at once on a
+  large board; an earlier code of a renamed item falls back to the full load
+  ([DEF-128](/p/kanbanr/feature/DEF-128)).
 
 All three are core GETs in `reads_code_repo`, memoised per board revision; the summary is warmed by
 the background pass. **One snapshot per revision** ([DEF-106](/p/kanbanr/feature/DEF-106)): the
@@ -1210,6 +1213,7 @@ the position picker, reached from Docs. A relative `docs/` link in a spec is a `
 board doc: the monitor links it at the item's position, and doctor's `scan_repository_links`
 reports one that is not in the code repository at the item's position (at main for an item with no
 branch yet).
+
 
 
 

@@ -49,38 +49,37 @@ definition:
   - G-5
   zachman:
     what: The rule that tells the person's answer from a pre-set one, in passes::listen
-    how: Read the agent's own call from the session transcript by tool_use_id; a call that carried answers makes no pass; the hook says why it made none
-    where: api/crates/kanbanr-core/src/passes.rs; api/crates/kanbanr-cli/src/main.rs run_decisions_heard
+    how: A PreToolUse hook (kanbanr decisions asked) refuses a tagged question the agent answered itself and marks the rest; the answer hook makes a pass only for a marked question, and says why when it makes none
+    where: api/crates/kanbanr-core/src/passes.rs; api/crates/kanbanr-cli/src/main.rs (decisions asked, run_decisions_heard); hooks.rs CLI_HOOKS; doctor.rs
     when: Before v0.8.0 is promoted to main
     who: The person in conversation mode; the agent that asks the question
-    why: The Claude Code release in use puts the person's answers into tool_input.answers, which the hook read as pre-set, so no pass was ever made (26 Nov 2026, the FTR-035 R-2 manual check)
+    why: The Claude Code release in use puts the person's answers into tool_input.answers, which the hook read as pre-set, so no pass was ever made (26 Nov 2026, the FTR-035 R-2 manual check); the first fix read the agent's call from the session transcript, which Claude Code writes only after the answer hook (probe, 26 Nov 2026)
   requirements:
   - id: R-1
     kind: functional
-    text: WHEN the person chooses the approving option of a tagged question in the question dialog THE SYSTEM SHALL make a one-time pass, with the payload Claude Code sends today
+    text: WHEN the person chooses the approving option of a tagged question kanbanr saw before it was shown THE SYSTEM SHALL make a one-time pass
     tests:
-    - name: passes::tests::the_persons_answer_in_the_payload_as_claude_code_sends_it_makes_a_pass
+    - name: passes::tests::the_persons_answer_to_a_question_kanbanr_saw_makes_a_pass
       kind: unit
-      state: green
-      checked_rev: c1ce1da2
+      state: planned
     quality:
     - Functional suitability
   - id: R-2
     kind: nfr
-    text: IF the agent's own call supplied the answers, or that call cannot be found in the session transcript, THEN THE SYSTEM SHALL make no pass
+    text: IF the agent answered a tagged question itself, or kanbanr did not see the question before it was shown, THEN THE SYSTEM SHALL make no pass, refusing the first before the person sees it
     tests:
-    - name: passes::tests::a_question_the_agents_own_call_answered_makes_no_pass
+    - name: passes::tests::a_question_the_agent_answered_itself_is_refused_before_it_is_shown
       kind: unit
-      state: green
-      checked_rev: c1ce1da2
-    - name: passes::tests::a_question_whose_call_is_not_in_the_transcript_makes_no_pass
+      state: planned
+    - name: passes::tests::an_answer_to_a_question_kanbanr_never_saw_makes_no_pass
       kind: unit
-      state: green
-      checked_rev: c1ce1da2
-    - name: passes::tests::model_call_finds_the_tool_use_by_its_id
+      state: planned
+    - name: passes::tests::a_marker_is_used_once_and_expires
       kind: unit
-      state: green
-      checked_rev: c1ce1da2
+      state: planned
+    - name: local_mode::decisions_asked_is_refused_to_the_agents_shell
+      kind: integration
+      state: planned
     quality:
     - Security
   - id: R-3
@@ -89,10 +88,21 @@ definition:
     tests:
     - name: local_mode::decisions_heard_says_why_no_pass_was_made_for_a_tagged_question
       kind: integration
-      state: green
-      checked_rev: c4dc51f8
+      state: planned
     quality:
     - Usability
+  - id: R-4
+    kind: functional
+    text: THE SYSTEM SHALL register the question hook with its other hooks, and doctor SHALL warn a project in conversation mode whose settings lack it
+    tests:
+    - name: hooks::tests::hooks_install_registers_decisions_asked
+      kind: unit
+      state: planned
+    - name: doctor::tests::conversation_mode_without_the_asked_hook_is_warned
+      kind: unit
+      state: planned
+    quality:
+    - Maintainability
   approval:
     by: Venkatraman B
     at: 2026-11-26T06:20:33.754810485Z
@@ -157,4 +167,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-26T05:03:54.769702298Z
-updated_at: 2026-11-26T07:11:52.92194024Z
+updated_at: 2026-11-26T07:12:06.872110831Z

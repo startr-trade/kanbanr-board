@@ -1,0 +1,23 @@
+id: 20261126T235951Z-text-check
+kind: text-check
+subject:
+  item: DEF-128
+  target: item:FTR-038
+fields:
+  outcome: confirmed
+  why: R-7 says an opened row reads its own evidence alone; review::entry now loads only that item, so the code meets the text as written
+  covers:
+    text_changed_at: 2026-11-25T14:37:38+05:30
+    text_hash: 37666fb12fd03934
+    commits:
+    - 727acddcc842ed8cc5e19bd43b15e2d3e786030b
+    edits: []
+sources:
+- label: The Review page groups waiting decisions by the decision, and the person selects within one group
+  url: item:FTR-038
+- label: DEF-128 change
+  url: commit:727acddcc842ed8cc5e19bd43b15e2d3e786030b
+by: Claude
+origin: conversation
+at: 2026-11-26T23:59:51.285493356Z
+rev: 727acddcc842ed8cc5e19bd43b15e2d3e786030b

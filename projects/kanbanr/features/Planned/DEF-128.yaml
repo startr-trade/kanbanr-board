@@ -14,8 +14,36 @@ team: null
 labels: []
 depends_on: []
 todo_lists: []
+definition:
+  statement: A Review row that reads its own item alone, for the person opening a row on a large board, so that its evidence shows at once instead of after the whole project is loaded
+  goals:
+  - G-5
+  zachman:
+    what: review::entry, which answers one row of an item group (GET /review/groups/<key>/rows/<CODE>)
+    how: Build the inputs from the project's config, milestones and the one item read by Store::load_feature, instead of Store::load_for_gates over every item
+    where: kanbanr-core review.rs (entry, Inputs); the review_groups integration test and a review unit test
+    when: Each time a row of an item group is opened on the Review page
+    who: The person reviewing on the monitor
+    why: On a 400-item board one row cost about 410 ms against 450 ms for the whole summary, because entry loaded every item first; the v0.8.0 release gate of 27 Nov 2026 failed twice on it
+  requirements:
+  - id: R-1
+    kind: functional
+    text: WHEN a row of an item group is opened, THE SYSTEM SHALL read that item's own files and the project's config, and not load the whole project
+    tests:
+    - name: review::tests::one_items_entry_loads_no_project
+      kind: unit
+      state: red
+    - name: review::tests::one_items_entry_equals_its_entry_in_the_queue
+      kind: unit
+      state: red
+    - name: review_groups::a_rows_evidence_is_read_alone
+      kind: integration
+      state: red
+    violates: FTR-038/R-7
+  affects_docs:
+  - design/data-flow.md
 defect:
   found_in: 0.8.0
   escaped: false
 created_at: 2026-11-26T19:01:31.396774859Z
-updated_at: 2026-11-26T19:25:30.347518143Z
+updated_at: 2026-11-26T19:25:30.94336133Z

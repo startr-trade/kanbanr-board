@@ -1,0 +1,25 @@
+id: 20261126T063424Z-text-check
+kind: text-check
+subject:
+  item: DEF-126
+  target: item:FTR-035
+fields:
+  outcome: confirmed
+  why: "FTR-035's spec now says, as built by DEF-126: the hook tells the person's answer from a pre-set one by the model's own call in the transcript (passes::model_call, listen(payload, model_input)), not by tool_input.answers; compared with passes.rs and run_decisions_heard on the DEF-126 branch"
+  covers:
+    text_changed_at: 2026-11-26T12:04:05+05:30
+    text_hash: 72948d6fc7427bc5
+    commits:
+    - c1ce1da2f171a68eb711947d5e5eaf395033a96f
+    - c4dc51f8a1eb2feadbb2d2b8d57e0e7cacb0260c
+    edits:
+    - 3114268998ffe999795685b6bc18c652b1ddecb0
+sources:
+- label: Decisions taken in the conversation, through a one-time pass
+  url: item:FTR-035
+- label: DEF-126 change
+  url: commit:c4dc51f8a1eb2feadbb2d2b8d57e0e7cacb0260c
+by: Claude
+origin: conversation
+at: 2026-11-26T06:34:24.016992722Z
+rev: c4dc51f8a1eb2feadbb2d2b8d57e0e7cacb0260c

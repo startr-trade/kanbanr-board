@@ -87,7 +87,8 @@ definition:
     tests:
     - name: passes::tests::a_question_the_agent_answered_itself_is_refused_before_it_is_shown
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 63318b0e
     - name: passes::tests::an_answer_to_a_question_kanbanr_never_saw_makes_no_pass
       kind: unit
       state: planned
@@ -209,4 +210,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-26T05:03:54.769702298Z
-updated_at: 2026-11-26T07:19:49.34827693Z
+updated_at: 2026-11-26T07:19:50.598885331Z

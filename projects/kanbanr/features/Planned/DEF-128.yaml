@@ -40,10 +40,35 @@ definition:
       kind: integration
       state: red
     violates: FTR-038/R-7
+  approval:
+    by: Venkatraman B
+    at: 2026-11-26T23:53:27.963695392Z
+    rev: 5477efaef0c654f4
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: e1a2514e6ca7518d
+      "requirements/R-1/tests/review::tests::one_items_entry_equals_its_entry_in_the_queue": 85d6a6cc89e5ad0e
+      "requirements/R-1/tests/review::tests::one_items_entry_loads_no_project": fa1c65d95c8a0040
+      "requirements/R-1/tests/review_groups::a_rows_evidence_is_read_alone": df1cec5d135e41c7
+      statement: dabdbe1bfd8ff486
+      zachman/how: 00416f34fec476a5
+      zachman/what: f17e75be2867d418
+      zachman/when: 37e8ae7087bf5bd6
+      zachman/where: 9e3e6de0a6830628
+      zachman/who: e229ce438114c4af
+      zachman/why: f12fb4669b86fd52
+    origin: monitor
+  approvals:
+  - at: 2026-11-26T23:53:27.963695392Z
+    by: Venkatraman B
+    verdict: approved
+    rev: 5477efaef0c654f4
+    status: Planned
+    origin: monitor
   affects_docs:
   - design/data-flow.md
 defect:
   found_in: 0.8.0
   escaped: false
 created_at: 2026-11-26T19:01:31.396774859Z
-updated_at: 2026-11-26T19:26:47.881386523Z
+updated_at: 2026-11-26T23:53:27.963695392Z

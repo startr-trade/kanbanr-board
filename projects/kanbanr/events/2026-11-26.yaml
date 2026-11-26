@@ -325,3 +325,27 @@
   detail:
     status: Completed
     terminal: true
+- time: 2026-11-26T04:27:57.053774781Z
+  project: kanbanr
+  kind: feature_completed
+  feature: FTR-030
+  message: feature FTR-030 completed Completed
+  detail:
+    status: Completed
+    terminal: true
+- time: 2026-11-26T04:27:57.230390248Z
+  project: kanbanr
+  kind: dependent_ready
+  feature: FTR-040
+  message: kanbanr:FTR-040 is now ready (dependency kanbanr:FTR-030 completed)
+  detail:
+    ready: kanbanr:FTR-040
+    unblocked_by: kanbanr:FTR-030
+- time: 2026-11-26T04:27:57.230398083Z
+  project: kanbanr
+  kind: dependent_ready
+  feature: MNT-020
+  message: kanbanr:MNT-020 is now ready (dependency kanbanr:FTR-030 completed)
+  detail:
+    ready: kanbanr:MNT-020
+    unblocked_by: kanbanr:FTR-030

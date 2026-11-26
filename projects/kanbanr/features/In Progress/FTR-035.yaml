@@ -384,6 +384,397 @@ definition:
       docs/guide/using/the-monitor.md: 98f3c3daffd40c87d6865c37684444db1839ce97
       docs/guide/using/with-claude.md: 4b4ae5548ee005c708fe10b73fabada66d023f76
       skill/kanbanr/SKILL.md: 045e3aa703dc5ef0a5af4e1322ae5d79514badbc
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-26T18:20:32.751398592Z
+    rev: 8394201dd0054ae7
+    parts:
+      goals/G-3: ca5b55b09b862f2c
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: 8c61cec87b946c23
+      "requirements/R-1/tests/hooks::tests::install_registers_the_ask_user_question_hook": 36a6608db753b837
+      "requirements/R-1/tests/local_mode::decisions_heard_makes_a_pass_and_the_verdict_uses_it_once": 104b9dcb9bc43413
+      "requirements/R-1/tests/passes::tests::a_tag_is_read_by_its_tokens_and_nothing_else": 553aa6c2e435309f
+      "requirements/R-1/tests/passes::tests::an_approving_answer_makes_a_matching_one_time_pass": 7ee2ecb86ab1d623
+      requirements/R-2: 93f06adfb91ff67d
+      "requirements/R-2/tests/decisions::tests::a_conversation_verdict_needs_a_matching_pass_and_keeps_the_question_and_answer": 045fd15da760bf45
+      "requirements/R-2/tests/decisions::tests::leaving_conversation_mode_drops_every_pass": ac0249f746ae5302
+      "requirements/R-2/tests/hooks::tests::status_warns_of_a_pre_tool_use_hook_on_ask_user_question_but_not_the_walkthroughs": d27a6d638fb6a686
+      "requirements/R-2/tests/local_mode::decisions_heard_makes_a_pass_and_the_verdict_uses_it_once": 104b9dcb9bc43413
+      "requirements/R-2/tests/local_mode::decisions_question_prints_the_tagged_question_only_in_conversation_mode": d22490331b10717a
+      "requirements/R-2/tests/manual: in a scratch project in conversation mode, the person approves an item in Claude's question and judges that the question was clear and that the approval shows on the item with no monitor click": 0db5d3a701159877
+      "requirements/R-2/tests/models::tests::the_question_and_answer_survive_an_older_reader": 7eb7318dfced092f
+      "requirements/R-2/tests/skill::tests::skill_asks_for_a_verdict_only_in_conversation_mode_with_the_boards_question": 1804f276c072c7ea
+      "requirements/R-2/tests/tests::the_docs_guard_refuses_writing_a_pass": f4340449ed47477a
+      "requirements/R-2/tests/tests::the_guard_refuses_claude_making_a_pass": 2b9bd4669e026170
+      statement: 75a7faf559c8df06
+      zachman/how: 79a84a973fd8c78b
+      zachman/what: 0dc978da6e491ea1
+      zachman/when: 6a9ef007ac159177
+      zachman/where: 2cc1866e708f8b23
+      zachman/who: af95c10203786212
+      zachman/why: ea9d7b96dd1afb73
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/data-flow.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:52:25.560846953Z
+      rev: 601381902e53a1011556e9746b8c22d4b5069baa
+      text_changed_at: 2026-11-26T01:10:01+05:30
+      why: design/data-flow.md gained DEF-113's Manual checks section on 26 Nov; this item's own lines in the doc are untouched and still match the code.
+      prepared: 20261125T195225Z-text-check
+      edits:
+      - 28feb974a17879c16bba05ce4335bc080ca1a8fd
+      - 81ce0e427a4668ae959d26b689298c4148cfe350
+      - 344fa138861768d137cecd9236feb5378a405dc6
+      - cbe762dce8cb3f3f6f50aeb3b0ffe5c3e729edf5
+      - fd5e22ddb5bc83243af59eeb17e2a25f782339ca
+      - f10a9ae9bc26cc9950a9469a07e4d663f410bf4c
+      - d4c84fcb3cc42c0111df6eb6d13587444fce10b3
+      - 152fdfaf542228a053ae56f9dd010d439443a13c
+      - 54f6dcf578af0810c389a9db207dc18da27c1201
+      - 3fde543b6acc3a4c9d0c5707d978b1457300428c
+      - e167c637a947846ee2cb420dc7d7fc3fe44d9080
+      - b496945fb45efa25a6c9d4bf87a2de5b07a17152
+      - 297f6df496ecd6ab75e50c42b11979bd18939a80
+      - feb2834372e70efc83122ec32544abb23c5fec9e
+      - a0163d072269950982870aadc737c1af3aa53879
+      - b37c06543f51d278217b4470655e2f3c0e8faceb
+      - 8668bacc73567ec0be01b936632a5ad0066429e4
+      - 4b2c9e22a5f67bc38998239156973c7c7d3d23f8
+      - 5fdae2825327dd6ee27c092fb944919b4c52060e
+      - 73c450ee65eba1109863d6a3523fbc82b520a0f4
+      - 92bd1e5f2a5da30c6f4b39759278b6dd40db1ca9
+    - target: doc:design/data-model.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:02:15.934976814Z
+      rev: 601381902e53a1011556e9746b8c22d4b5069baa
+      text_changed_at: 2026-11-25T15:26:54+05:30
+      why: The 25 Nov edit to design/data-model.md only added the four newer prepared-record kinds (text-check, manual-test, system-baseline, recode) to the kinds table and changed 'Four kinds' to 'Eight kinds', matching prepared::KINDS; this item's claims in the doc are untouched and still match the code.
+      prepared: 20261125T100215Z-text-check
+      edits:
+      - a6cdd365b560d9af71631d692f7bf34a6dc52854
+      - e3738bb02bdad92d3f472d02074ed29baf045222
+      - 40d0c3f9e935a09d24a9fe7d764f235c90bc8b0e
+      - 0a9bbbed3662c4aaed7cd2d08fced303a8a28e13
+      - d4b4c1269d96c72c1671725693f1243e37bfb2c0
+      - cc35d156f9d248f8a0ecb7315ad8499188942d3c
+      - 5ab9f6226d75be4dda4798ac561520de5963dc13
+      - c7e23de2d5dfaf824e550f514adaebf0c22ae010
+      - 023153bf2c2ff6aea122a179dd78472390c4725c
+      - f52db2e1323909d403379ede57776ba4d9d43011
+      - cbb03923b40127ceef1cb4fbc16868797c339085
+      - 39c2779a40750f6544671a8ad2e2f13e8da404ac
+    - target: doc:design/overview.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:02:19.885836361Z
+      rev: 601381902e53a1011556e9746b8c22d4b5069baa
+      text_changed_at: 2026-11-25T15:26:55+05:30
+      why: The 25 Nov edit to design/overview.md only dropped 'proposed' after the ADR-0027 link (it is accepted); this item's lines in the overview are untouched and still match the code.
+      prepared: 20261125T100219Z-text-check
+      edits:
+      - 2f6abf323a102693e55000795eab76ec88174afa
+      - 9c1b7449b967ee3dbbd5607492efa202c1f30678
+      - 5d262f80bc3f6e167f0c2cf3d51bb2e27eb4f703
+      - 48bc48ea07abce74cff38f560ab2ec2390700414
+      - 4028a1dc09ab8a4df6243706e4cb5304516f54db
+      - 01deebb79d76b36efc4f9f4c9ae3101fbeab15b5
+      - facd050bbdfd9a796a0237c0118d38a71af52c25
+    - target: doc:design/process-as-configuration.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:36:54.445201055Z
+      rev: 601381902e53a1011556e9746b8c22d4b5069baa
+      text_changed_at: 2026-11-17T19:02:04+05:30
+      why: Compared section 8's third-decision-mode bullet (conversation joins monitor and delegated, one-time pass from the person's answer, decisions::authorize returns Authorized::Heard, monitor refuses a person's verdict in this mode) with decisions.rs, where Authorized::Heard exists and authorize returns it; the origin list in section 2 already names conversation
+      prepared: 20261117T133654Z-text-check
+      edits:
+      - be5310368855d364602c8f798408fce1bf3ebd99
+      - b9523beb9085f4ae8814cf3c03a4776619f85ae6
+      - 8339d3fc6f11ac4dde29eeb7a899557845f56539
+      - 7781701ba1bc47550550b072988948e4c789a059
+      - 007ac34d375ef58a1038dff3bb71046dfc12c40f
+      - bb3ffc3fd21d57cfba9f41a4a85d90a5b50e7c6c
+    - target: doc:notes/design-review-2026-11-15-b.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:37:32.283518115Z
+      rev: 601381902e53a1011556e9746b8c22d4b5069baa
+      text_changed_at: 2026-11-15T20:29:26+05:30
+      why: Compared its FTR-035 rows (the settings-file guard reconciled with DEF-060's write, the FTR-035/FTR-037 fit and DEF-060's 'Fit with FTR-035' paragraph) with ADR-0029 decision 4 (Write|Edit guard refuses Claude Code's settings files; hooks status warns of an AskUserQuestion PreToolUse hook), which is built
+      prepared: 20261117T133732Z-text-check
+    - target: doc:notes/design-review-2026-11-15.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:37:29.087367397Z
+      rev: 601381902e53a1011556e9746b8c22d4b5069baa
+      text_changed_at: 2026-11-15T20:29:37+05:30
+      why: "A dated log of the 15 Nov review: its FTR-035 rows (hooking AskUserQuestion beside FTR-037, a pass refused for the updatedInput payload, question 19's settings-file guard with a hooks status warning, trailing heard parameter) were built as decided (ADR-0029, guards, hooks status); its planned ADR numbers 0023 and 0024 were later renumbered to ADR-0028 and ADR-0029, reported to the coordinator, the log keeping the numbers of that day"
+      prepared: 20261117T133729Z-text-check
+    - target: doc:notes/v080-build-plan-2026-11-17.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:37:10.497085681Z
+      rev: 73628de691ce83c086ab94b3deb401e77049ccf9
+      text_changed_at: 2026-11-17T00:43:15+05:30
+      why: Compared the plan's FTR-035 lines (X4 ReviewPage order after FTR-057, X14 origin.rs T3/T4 after FTR-006 T4, hooks.rs chain DEF-093 then FTR-059 then FTR-035, main.rs T1, store.rs/models.rs T3, local_mode T5, FeaturePage-free) with FTR-035's tasks T1-T9 as built; the order matches
+      prepared: 20261117T133710Z-text-check
+    - target: doc:notes/v080-design-decisions-2026-11-16.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:37:27.352362023Z
+      rev: 73628de691ce83c086ab94b3deb401e77049ccf9
+      text_changed_at: 2026-11-16T23:39:06+05:30
+      why: Compared the log's FTR-035 rows (kept in v0.8.0 under A-S1, 'a decision taken in the conversation is the person's answer carried by a one-time pass', the added hooks::tests::status_warns_of_a_pre_tool_use_hook_on_ask_user_question_but_not_the_walkthroughs under R-2, B-52 fixture from a recorded toolUseResult confirmed in T9, docs/guide paths) with FTR-035's spec; R-2 holds that test and T9 is still open as the log says
+      prepared: 20261117T133727Z-text-check
+    - target: doc:releases/v0.6.0.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:37:08.736495732Z
+      rev: 601381902e53a1011556e9746b8c22d4b5069baa
+      text_changed_at: 2026-11-14T21:53:54+05:30
+      why: The 'Conversation decision mode is not built' line sits under 'Does not meet yet' in the notes of the shipped 14 Nov 2026 v0.6.0 release and was true of that release (set_mode refused it until FTR-035); FTR-035 is planned for v0.8.0, so the shipped notes stay as written
+      prepared: 20261117T133708Z-text-check
+    - target: adr:ADR-0019
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:39:27.736588306Z
+      rev: 73628de691ce83c086ab94b3deb401e77049ccf9
+      text_changed_at: 2026-11-25T16:04:20+05:30
+      why: The 25 Nov MNT-009 T5 commit changed only this ADR's front-matter Zachman column spelling to the canonical capitalised form (and nothing in its prose); this item's claims in the ADR are untouched and still hold.
+      prepared: 20261125T103927Z-text-check
+      edits:
+      - c2ce8c8a343024cdadc2945369a19be40b721c57
+      - 15a88bdf0570d24278b354bc2e7a0fb9cb8d0485
+    - target: adr:ADR-0029
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T10:39:31.696802433Z
+      rev: 601381902e53a1011556e9746b8c22d4b5069baa
+      text_changed_at: 2026-11-25T16:04:20+05:30
+      why: The 25 Nov MNT-009 T5 commit changed only this ADR's front-matter Zachman column spelling to the canonical capitalised form (and nothing in its prose); this item's claims in the ADR are untouched and still hold.
+      prepared: 20261125T103931Z-text-check
+      edits:
+      - 15a88bdf0570d24278b354bc2e7a0fb9cb8d0485
+    - target: item:DEF-027
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:39:12.586717548Z
+      rev: 73628de691ce83c086ab94b3deb401e77049ccf9
+      text_changed_at: 2026-11-15T00:53:53+05:30
+      why: DEF-027's only conversation-related line is that its T9 coordinator stamp is not built and closed without code; FTR-035 does not add a stamp, and nothing in DEF-027 says conversation verdicts are unreachable
+      prepared: 20261117T133912Z-text-check
+    - target: item:DEF-028
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:39:14.337075542Z
+      rev: 601381902e53a1011556e9746b8c22d4b5069baa
+      text_changed_at: 2026-11-16T02:02:52+05:30
+      why: DEF-028 introduced the origin stamp (monitor, conversation, terminal, delegated) and says a CLI write inside a session records as origin conversation; FTR-035 keeps that origin and adds heard beside it, so every DEF-028 sentence still holds
+      prepared: 20261117T133914Z-text-check
+    - target: item:DEF-034
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:39:16.110660621Z
+      rev: 601381902e53a1011556e9746b8c22d4b5069baa
+      text_changed_at: 2026-11-26T09:53:31+05:30
+      why: DEF-034's origin.rs work (version_key, AskFirst, T6) names no conversation-mode behaviour; FTR-035 comes after it in the X14 origin.rs order and adds its own rows, leaving DEF-034's sentences intact
+      prepared: 20261117T133916Z-text-check
+    - target: item:DEF-060
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:39:19.553208692Z
+      rev: 601381902e53a1011556e9746b8c22d4b5069baa
+      text_changed_at: 2026-11-16T22:14:31+05:30
+      why: DEF-060 says FTR-035's guard question (does it refuse Claude's settings edits) is the person's and its own write is allowed either way; FTR-035 answered yes in ADR-0029 decision 4 with kanbanr claude permissions --write named as the way, so DEF-060's 'allowed either way' and the sanctioned write both hold
+      prepared: 20261117T133919Z-text-check
+    - target: item:DEF-093
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:39:21.296305519Z
+      rev: 601381902e53a1011556e9746b8c22d4b5069baa
+      text_changed_at: 2026-11-26T09:55:39+05:30
+      why: DEF-093's build-order line says hooks.rs goes DEF-093 then FTR-059 then FTR-035; the plan's hooks.rs chain and FTR-035's T1 (the AskUserQuestion CLI_HOOKS entry) agree
+      prepared: 20261117T133921Z-text-check
+    - target: item:FTR-004
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:39:22.991129725Z
+      rev: 601381902e53a1011556e9746b8c22d4b5069baa
+      text_changed_at: 2026-11-26T10:02:02+05:30
+      why: "FTR-004 says FTR-035 appends heard after position and docs_read on the sign-off functions; store.rs signoff_feature_located_as ends position, docs_read, heard: Option<&Heard>, exactly that order"
+      prepared: 20261117T133922Z-text-check
+    - target: item:FTR-006
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:52:29.563414255Z
+      rev: 601381902e53a1011556e9746b8c22d4b5069baa
+      text_changed_at: 2026-11-26T09:57:44+05:30
+      why: The 26 Nov edit to FTR-006 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in FTR-006 is unchanged and still matches the code.
+      prepared: 20261125T195229Z-text-check
+      edits:
+      - 9de0b0e2781821806718d729491b3b4778adfb61
+      - 9bff4706d173163cc0a10b782f5f571076343654
+    - target: item:FTR-016
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:52:33.55967773Z
+      rev: 601381902e53a1011556e9746b8c22d4b5069baa
+      text_changed_at: 2026-11-26T09:57:51+05:30
+      why: The 26 Nov edit to FTR-016 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in FTR-016 is unchanged and still matches the code.
+      prepared: 20261125T195233Z-text-check
+      edits:
+      - 1155d9ed1b9077e2673917aad7ca626108d99ac1
+    - target: item:FTR-024
+      outcome: corrected
+      correction: FTR-035
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:38:56.745847395Z
+      rev: 601381902e53a1011556e9746b8c22d4b5069baa
+      text_changed_at: 2026-11-08T00:08:25+05:30
+      prepared: 20261117T133856Z-text-check
+    - target: item:FTR-028
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:34:39.822133127Z
+      rev: 601381902e53a1011556e9746b8c22d4b5069baa
+      text_changed_at: 2026-11-17T19:30:22+05:30
+      why: "FTR-028 already reads 'As built by FTR-035' for the one-time pass: the AskUserQuestion PostToolUse hook 'kanbanr decisions heard', the --pass id on the verdict command, a pass matching project, code, verdict and rev, 15 minutes, and the new 'heard' field; passes.rs (TTL_MINUTES = 15, tag_text) and 83f918d implement exactly that, and its 'C1 moved to FTR-035' note matches."
+      prepared: 20261124T043439Z-text-check
+      edits:
+      - 77e5a37896d6e1f7912d948bbaf604c243305f42
+    - target: item:FTR-033
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:34:50.157427085Z
+      rev: 601381902e53a1011556e9746b8c22d4b5069baa
+      text_changed_at: 2026-11-26T10:02:16+05:30
+      why: FTR-033's main.rs, decisions.rs, dispatch.rs, origin.rs, readiness.rs, store.rs and write.rs mentions are its baseline and profile file lists, and its '--rev', '--under', 'question', '--json' words are those of its own commands; FTR-035's changes (pass argument to authorize, heard on records, decisions heard/question) leave them as planned.
+      prepared: 20261124T043450Z-text-check
+      edits:
+      - b2dc55933c6343d283227afe50a404cf79d7afd1
+    - target: item:FTR-034
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:39:52.996472685Z
+      rev: 601381902e53a1011556e9746b8c22d4b5069baa
+      text_changed_at: 2026-11-16T02:02:52+05:30
+      why: FTR-034 maps origin conversation and delegated to Taker Claude and refuses Claude's confirmation of a prepared record; ADR-0029 keeps prepared answers the person's in every mode and leaves origin::Taker::of_origin alone, so FTR-034 still holds
+      prepared: 20261117T133952Z-text-check
+    - target: item:FTR-037
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:47:35.86698273Z
+      rev: 601381902e53a1011556e9746b8c22d4b5069baa
+      text_changed_at: 2026-11-24T12:03:07+05:30
+      why: FTR-037 has a run-only PreToolUse AskUserQuestion hook 'kanbanr walkthrough answer' in the run project's settings; FTR-035 registers a separate PostToolUse hook and its hooks status names the walkthrough's own PreToolUse hook without warning (hooks.rs WALKTHROUGH_ANSWER), so FTR-037's design and the --yes/question/session_id names it quotes are untouched.
+      prepared: 20261125T094735Z-text-check
+      edits:
+      - 60483c65081590f64b0960c754bf4a3063e00466
+      - ee54443f038b7e9f500149ce77faede90f810927
+    - target: item:FTR-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:47:51.252178861Z
+      rev: ee6f9e7adfa76c2b1df825e3b908f20591993a2b
+      text_changed_at: 2026-11-25T14:37:38+05:30
+      why: FTR-038's GroupDecision is refused to Claude in every mode and a conversation-mode project blocks every item group with 'Decisions are taken in the conversation in this project'; FTR-035 changed apply_as only to accept a pass for Claude's own verdicts (Under::Pass), kept that sentence (reviewgroups.rs:48) and only added a conversation option to DecisionsHere's mode select.
+      prepared: 20261125T094751Z-text-check
+      edits:
+      - 6c1b159dff898aff408d62c1b96e847389969b31
+      - 9fe4699211fd53d9435fbdc51f0edc49fa292cbc
+    - target: item:FTR-049
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:35:22.637555202Z
+      rev: 601381902e53a1011556e9746b8c22d4b5069baa
+      text_changed_at: 2026-11-26T10:02:47+05:30
+      why: FTR-049 says a planning decision is refused to Claude in every mode through verdict_refusal; FTR-035's origin.rs/write.rs changes add a pass for conversation-mode verdicts only and remove a 'heard' key from request bodies, so 'refused in every mode' and its file lists still hold.
+      prepared: 20261124T043522Z-text-check
+      edits:
+      - 0b653f6aa2bb73d7910d7eb18db1b519971904de
+    - target: item:FTR-055
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T09:47:59.219870362Z
+      rev: 601381902e53a1011556e9746b8c22d4b5069baa
+      text_changed_at: 2026-11-26T09:58:48+05:30
+      why: "FTR-055's batch confirm (write.rs, expand then judge then dispatch, Claude refused by verdict_refusal) and prepare --batch flags are unaffected: FTR-035 83f918d adds Under::Pass and a stripped 'heard' to apply_as but leaves confirm_batch and the prepare commands as described."
+      prepared: 20261125T094759Z-text-check
+      edits:
+      - a8aea4d119b84f01cb29942adb765a8d9a3bd5d9
+      - 150d684717134c5b85812aab10dd52f0c8c1418c
+    - target: item:FTR-059
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-17T13:40:14.823471846Z
+      rev: 73628de691ce83c086ab94b3deb401e77049ccf9
+      text_changed_at: 2026-11-26T10:02:54+05:30
+      why: FTR-059's build order puts hooks.rs after DEF-093 and before FTR-035, and its hook-health text treats kanbanr's AskUserQuestion hook as one more registered kanbanr hook; FTR-035 added that CLI_HOOKS entry and hookhealth.rs lists registered events by CLI_HOOKS
+      prepared: 20261117T134014Z-text-check
+    - target: item:MNT-002
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-25T19:52:37.536801714Z
+      rev: 601381902e53a1011556e9746b8c22d4b5069baa
+      text_changed_at: 2026-11-26T09:59:55+05:30
+      why: The 26 Nov edit to MNT-002 only corrected its Affects docs to the repository files its commits changed (and, for FTR-033, reworded one judgement test name); what this item relies on in MNT-002 is unchanged and still matches the code.
+      prepared: 20261125T195237Z-text-check
+      edits:
+      - 7579eaf5a27b2fbde70b1cb8b356912cea82b3ae
+    - target: item:MNT-011
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-24T04:36:16.992540463Z
+      rev: 601381902e53a1011556e9746b8c22d4b5069baa
+      text_changed_at: 2026-11-17T19:29:45+05:30
+      why: MNT-011's only flagged name is '--json' in 'kanbanr feature show <CODE> --json must show tests_only_change true'; FTR-035's 34c47ce adds --json to decisions question only and does not change feature show --json.
+      prepared: 20261124T043616Z-text-check
+      edits:
+      - b332fef3f1bb7dcec87d4551a14ac9ef67411bf2
+    branch_heads:
+      feat/FTR-035-decisions-taken-in-the-conversation-thro: 601381902e53a1011556e9746b8c22d4b5069baa
+    position: 601381902e53a1011556e9746b8c22d4b5069baa
+    docs_read:
+      CHANGELOG.md: 7413d77ea4ee5bff3905b20fec863c876235b6d4
+      docs/guide/reference/cli.md: 8f45588db252d383d7acb5f0195514b2af91462a
+      docs/guide/using/the-monitor.md: 98f3c3daffd40c87d6865c37684444db1839ce97
+      docs/guide/using/with-claude.md: 4b4ae5548ee005c708fe10b73fabada66d023f76
+      skill/kanbanr/SKILL.md: 045e3aa703dc5ef0a5af4e1322ae5d79514badbc
   affects_docs:
   - design/data-model.md
   - design/data-flow.md
@@ -394,4 +785,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-12T12:40:34.664447235Z
-updated_at: 2026-11-26T18:20:17.916698614Z
+updated_at: 2026-11-26T18:20:32.752552261Z

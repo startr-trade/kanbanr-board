@@ -968,7 +968,8 @@ In `conversation` mode ([ADR-0029](/p/kanbanr/docs/file/decisions/0029-a-decisio
 ```mermaid
 flowchart LR
   Q["kanbanr decisions question<br/>prints the tagged question"] --> A["Claude asks it<br/>(AskUserQuestion)"]
-  A --> P["the person answers"]
+  A --> M["PreToolUse hook:<br/>kanbanr decisions asked<br/>marks it, or refuses one<br/>the agent answered itself"]
+  M --> P["the person answers"]
   P --> H["PostToolUse hook:<br/>kanbanr decisions heard"]
   H -->|"approving option, valid tag"| S["passes::issue: writes<br/>.git/kanbanr/passes/P-id.json<br/>(15 min)"]
   H -->|"anything else"| N["context line: nothing recorded"]
@@ -982,11 +983,19 @@ flowchart LR
   options (the approving label and "Not yet"), ending in a tag
   `[kanbanr approve <CODE> --rev <REV> --project <P>]` that is the command the pass stands in for.
   `passes::parse_tag` accepts only that exact token grammar in the last bracket group.
-- **The hook** (`kanbanr decisions heard`, a fourth `CLI_HOOKS` row: PostToolUse on `AskUserQuestion`)
-  reads the payload and `passes::listen` judges it purely. It hears nothing when the payload is
-  not a PostToolUse on AskUserQuestion, comes from a sub-agent (`agent_id`), or has
-  `tool_input.answers` set (a question answered by a PreToolUse hook is not the person's: a
-  walkthrough run answers that way and so never makes a pass). For each single-select tagged
+- **The marker** ([DEF-126](/p/kanbanr/feature/DEF-126)): `kanbanr decisions asked`, a PreToolUse
+  `CLI_HOOKS` row on `AskUserQuestion`, sees the agent's call before the question is shown
+  (`passes::seen`). A tagged question the agent already answered is denied there; any other tagged
+  question leaves a one-time marker, `<git dir>/kanbanr/passes/asked/<tool_use_id>.json`, holding the
+  questions as asked. The marker is needed because Claude Code also writes the person's own choice
+  into the PostToolUse payload's `tool_input.answers`, so that field no longer tells who answered,
+  and the session transcript records the call only after the answer hook has run.
+- **The hook** (`kanbanr decisions heard`, PostToolUse on `AskUserQuestion`) reads the payload and
+  `passes::listen(payload, marker)` judges it purely, with the marker `passes::take_marker` found and
+  removed for the payload's `tool_use_id`. It hears nothing when the payload is not a PostToolUse on
+  AskUserQuestion, comes from a sub-agent (`agent_id`), or has no marker holding that question (a
+  question answered by a hook, as a walkthrough run answers, never makes a pass); for a tagged
+  question it says why in one line. For each single-select tagged
   question, the answer is `Answered` when its trimmed text equals the verdict's approving label and
   that label was among the options; any other answer is `Declined`. As built, when one payload holds
   both kinds only the approved ones are acted on; a payload with no approval reports each declined
@@ -1201,6 +1210,7 @@ the position picker, reached from Docs. A relative `docs/` link in a spec is a `
 board doc: the monitor links it at the item's position, and doctor's `scan_repository_links`
 reports one that is not in the code repository at the item's position (at main for an item with no
 branch yet).
+
 
 
 

@@ -1,0 +1,18 @@
+at: 2026-11-26T18:54:38.774944138Z
+rev: 981eec4faea4
+tests:
+- code: FTR-038
+  requirement: R-7
+  test: review_groups::a_rows_evidence_is_read_alone
+  passed: false
+  ms: 31825
+- code: FTR-059
+  requirement: R-1
+  test: local_mode::doctor_git_status_and_recover_name_a_hook_another_tool_replaced
+  passed: false
+  ms: 507
+- code: FTR-059
+  requirement: R-8
+  test: local_mode::doctor_git_status_and_recover_name_a_hook_another_tool_replaced
+  passed: false
+  ms: 507

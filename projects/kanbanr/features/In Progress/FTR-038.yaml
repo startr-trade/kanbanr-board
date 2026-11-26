@@ -227,7 +227,7 @@ definition:
     - name: review_groups::a_rows_evidence_is_read_alone
       kind: integration
       state: red
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 981eec4faea4
   - id: R-8
     kind: nfr
     text: WHERE the board holds 400 items, THE SYSTEM SHALL answer the Review summary in under 50 ms and a group's rows in under 150 ms once the board revision is warm
@@ -1130,4 +1130,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T15:14:07.757743325Z
-updated_at: 2026-11-26T18:54:17.999901314Z
+updated_at: 2026-11-26T18:54:38.774295484Z

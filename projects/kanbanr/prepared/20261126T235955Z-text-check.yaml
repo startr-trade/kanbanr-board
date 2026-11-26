@@ -1,0 +1,23 @@
+id: 20261126T235955Z-text-check
+kind: text-check
+subject:
+  item: DEF-128
+  target: item:FTR-056
+fields:
+  outcome: confirmed
+  why: "an earlier code still opens its row: entry falls back to the full load on FeatureNotFound, pinned by one_items_entry_equals_its_entry_in_the_queue"
+  covers:
+    text_changed_at: 2026-11-26T09:58:54+05:30
+    text_hash: 800e99e696cdf0b6
+    commits:
+    - 727acddcc842ed8cc5e19bd43b15e2d3e786030b
+    edits: []
+sources:
+- label: Rename an item's code and keep the old code as an alias
+  url: item:FTR-056
+- label: DEF-128 change
+  url: commit:727acddcc842ed8cc5e19bd43b15e2d3e786030b
+by: Claude
+origin: conversation
+at: 2026-11-26T23:59:55.242428554Z
+rev: 727acddcc842ed8cc5e19bd43b15e2d3e786030b

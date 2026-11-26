@@ -21,6 +21,8 @@ todo_lists:
     text: "T1 (passes.rs): model_call(transcript, tool_use_id); listen(payload, model_input) replaces the tool_input.answers check; update existing listen tests; tests the_persons_answer_in_the_payload_as_claude_code_sends_it_makes_a_pass, a_question_the_agents_own_call_answered_makes_no_pass, a_question_whose_call_is_not_in_the_transcript_makes_no_pass, model_call_finds_the_tool_use_by_its_id"
     state: Completed
     changed_at: 2026-11-26T06:27:11.574727921Z
+    writes:
+    - api/crates/kanbanr-core/src/passes.rs
   - key: T2
     text: "T2 (main.rs run_decisions_heard): read transcript_path and tool_use_id, call model_call, pass to listen; one quiet-reason line for a tagged question; test local_mode::decisions_heard_says_why_no_pass_was_made_for_a_tagged_question. Depends on T1"
     state: Completed
@@ -145,4 +147,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-26T05:03:54.769702298Z
-updated_at: 2026-11-26T06:32:51.026962095Z
+updated_at: 2026-11-26T06:40:48.305214142Z

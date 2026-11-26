@@ -389,7 +389,7 @@ Nothing here is a board file: a position and a view are computed on every read a
 
 In `conversation` mode ([ADR-0029](/p/kanbanr/docs/file/decisions/0029-a-decision-taken-in-the-conversatio.md)) Claude asks the person with the question `kanbanr decisions question <verdict> <CODE>` prints, which ends in a tag: the verdict command in brackets. Claude Code's PostToolUse hook on AskUserQuestion (`kanbanr decisions heard`) reads the person's answer from the tool's response and, when it is the approving option, writes a **pass**. The verdict then goes through its own route, as Claude, with every check that route makes, and the pass is used up with it.
 
-- **A pass is not board data.** It is one JSON file under the board's git directory (`<git dir>/kanbanr/passes/`, the `Pass` struct in `passes.rs`): `id` (`P-…`), `project`, `code`, `verdict` (`approve`, `ratify` or `signoff:<name>`), `rev`, `question`, `answer`, `tool_use_id`, `session_id`, `at` and `expires`. It lasts 15 minutes, is matched to the project, item, verdict and revision, and is used once; expired and used passes are deleted. `git status` never sees one and no commit carries one.
+- **A pass is not board data.** It is one JSON file under the board's git directory (`<git dir>/kanbanr/passes/`, the `Pass` struct in `passes.rs`): `id` (`P-…`), `project`, `code`, `verdict` (`approve`, `ratify` or `signoff:<name>`), `rev`, `question`, `answer`, `tool_use_id`, `session_id`, `at` and `expires`. It lasts 15 minutes, is matched to the project, item, verdict and revision, and is used once; expired and used passes are deleted. `git status` never sees one and no commit carries one. Beside the passes, `asked/<tool_use_id>.json` is the one-time marker the PreToolUse hook leaves for a tagged question it saw unanswered: the questions as the agent asked them and when; the answer hook takes and removes it, and a pass is made only for a question it holds ([DEF-126](/p/kanbanr/feature/DEF-126)).
 - **What stays on the board is `heard`**, on the record the pass made: `question` (tag included), `answer` (the option label), `pass`, `heard_at`, and `tool_use_id` and `session_id` when known. It is omitted when empty and kept through `extra` by an older kanbanr, which then reads the record as a plain Claude verdict.
 - **Which verdicts.** Only `approve`, `ratify` and sign-offs; the person-only routes stay person-only.
 
@@ -416,6 +416,7 @@ A rename keeps the old code in the item's own file as `aliases`, a top-level lis
 ## What the index and the readiness read carry ([FTR-078](/p/kanbanr/feature/FTR-078), [DEF-104](/p/kanbanr/feature/DEF-104))
 
 Derived, never stored. `IndexItem.entered_on` is the day (`YYYY-MM-DD`) the item entered its current status, absent when no time is known. The index's `flow` is one `LaneFlow {status, days: [{day, entered, left}]}` per displayed lane for the last days (counted when the index is built; only days on which something moved). `NextStage` gained `checks`, a `CheckTally {family, asked, missing}` for each of the five families (`definition`, `approval`, `signoffs`, `tests`, `docs`), and `delegated`, the sign-off and approval gaps a delegation in force holds for Claude (`DelegatedGap {check, name, delegation, until}`); those gaps count in `missing` and stay out of `for_you`. Both are omitted when empty and additive.
+
 
 
 

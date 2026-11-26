@@ -132,26 +132,33 @@ definition:
     - Usability
   approval:
     by: Venkatraman B
-    at: 2026-11-26T06:20:33.754810485Z
-    rev: a3aa245e69a971da
+    at: 2026-11-26T07:14:56.84920651Z
+    rev: a7c7cea04b6161ae
     parts:
       goals/G-3: ca5b55b09b862f2c
       goals/G-5: ca61e5b09b8b8f8a
-      requirements/R-1: c284649c28b6ed4b
-      "requirements/R-1/tests/passes::tests::the_persons_answer_in_the_payload_as_claude_code_sends_it_makes_a_pass": 27a8b5128f9e5bb9
-      requirements/R-2: 9105fef6fe3d19b7
-      "requirements/R-2/tests/passes::tests::a_question_the_agents_own_call_answered_makes_no_pass": 20c9d50e291fe36c
-      "requirements/R-2/tests/passes::tests::a_question_whose_call_is_not_in_the_transcript_makes_no_pass": b739586b8d00f695
-      "requirements/R-2/tests/passes::tests::model_call_finds_the_tool_use_by_its_id": 60c7138b98bb1a38
+      requirements/R-1: 0d60eb466e6d6d49
+      "requirements/R-1/tests/passes::tests::the_persons_answer_to_a_question_kanbanr_saw_makes_a_pass": 59fb77e6d0ba2091
+      requirements/R-2: 1f962e21b51cfa44
+      "requirements/R-2/tests/local_mode::decisions_asked_is_refused_to_the_agents_shell": 40449aa251b0e496
+      "requirements/R-2/tests/passes::tests::a_marker_is_used_once_and_expires": a10eb7ec3bd1116d
+      "requirements/R-2/tests/passes::tests::a_question_the_agent_answered_itself_is_refused_before_it_is_shown": c989bcf259eb3568
+      "requirements/R-2/tests/passes::tests::an_answer_to_a_question_kanbanr_never_saw_makes_no_pass": f75ad10f18582c29
       requirements/R-3: 653d538671697352
       "requirements/R-3/tests/local_mode::decisions_heard_says_why_no_pass_was_made_for_a_tagged_question": 324c0068499511a0
+      requirements/R-4: 780d4f5416654906
+      "requirements/R-4/tests/doctor::tests::conversation_mode_without_the_asked_hook_is_warned": e69551ff56c2ce07
+      "requirements/R-4/tests/hooks::tests::hooks_install_registers_decisions_asked": d93ea8693cc120ae
+      requirements/R-5: 1bb6b7f7c3df3f6c
+      "requirements/R-5/tests/local_mode::the_session_summary_names_hooks_this_kanbanr_registers_that_are_missing": d62766b00029bd2f
+      "requirements/R-5/tests/skill::tests::skill_offers_a_hook_refresh_when_the_summary_says_they_are_out_of_date": be34978da135374d
       statement: 299f448f5c73978a
-      zachman/how: b6a6b21173c54367
+      zachman/how: feb342e83c2c48e3
       zachman/what: bdf08d8c795c248d
       zachman/when: 79207f6ba413b79c
-      zachman/where: c6dd7385886f56f3
+      zachman/where: 36167e044b196597
       zachman/who: fdbe580e212c82a9
-      zachman/why: 742f25036c768b2f
+      zachman/why: 2a90381e387af85d
     origin: monitor
   approvals:
   - at: 2026-11-26T06:20:33.754810485Z
@@ -159,6 +166,12 @@ definition:
     verdict: approved
     rev: a3aa245e69a971da
     status: Planned
+    origin: monitor
+  - at: 2026-11-26T07:14:56.84920651Z
+    by: Venkatraman B
+    verdict: approved
+    rev: a7c7cea04b6161ae
+    status: In Progress
     origin: monitor
   signoffs:
   - id: design-review
@@ -194,4 +207,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-26T05:03:54.769702298Z
-updated_at: 2026-11-26T07:13:39.233589346Z
+updated_at: 2026-11-26T07:14:56.84920651Z

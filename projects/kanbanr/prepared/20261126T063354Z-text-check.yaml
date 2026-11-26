@@ -1,0 +1,24 @@
+id: 20261126T063354Z-text-check
+kind: text-check
+subject:
+  item: DEF-126
+  target: item:FTR-035
+fields:
+  outcome: corrected
+  correction: DEF-126
+  covers:
+    text_changed_at: 2026-11-17T19:31:26+05:30
+    text_hash: f8406f5b14b72933
+    commits:
+    - c1ce1da2f171a68eb711947d5e5eaf395033a96f
+    - c4dc51f8a1eb2feadbb2d2b8d57e0e7cacb0260c
+    edits: []
+sources:
+- label: Decisions taken in the conversation, through a one-time pass
+  url: item:FTR-035
+- label: DEF-126 change
+  url: commit:c4dc51f8a1eb2feadbb2d2b8d57e0e7cacb0260c
+by: Claude
+origin: conversation
+at: 2026-11-26T06:33:54.951578652Z
+rev: c4dc51f8a1eb2feadbb2d2b8d57e0e7cacb0260c

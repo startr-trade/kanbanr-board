@@ -1,0 +1,23 @@
+id: 20261126T235947Z-text-check
+kind: text-check
+subject:
+  item: DEF-128
+  target: item:DEF-081
+fields:
+  outcome: confirmed
+  why: DEF-081's single-item read is what a Review row now uses through Store::load_one; its text about the monitor's reads still holds
+  covers:
+    text_changed_at: 2026-11-26T10:01:49+05:30
+    text_hash: bf0ad2241c715b32
+    commits:
+    - 727acddcc842ed8cc5e19bd43b15e2d3e786030b
+    edits: []
+sources:
+- label: Every monitor page fetches the whole 4 MB board two or three times, uncompressed and uncached
+  url: item:DEF-081
+- label: DEF-128 change
+  url: commit:727acddcc842ed8cc5e19bd43b15e2d3e786030b
+by: Claude
+origin: conversation
+at: 2026-11-26T23:59:47.591771413Z
+rev: 727acddcc842ed8cc5e19bd43b15e2d3e786030b

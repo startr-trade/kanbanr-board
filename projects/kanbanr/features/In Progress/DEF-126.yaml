@@ -53,6 +53,9 @@ todo_lists:
   - key: T7
     text: "T7: CHANGELOG Fixed line reworded; with-claude.md hook list if it has one. Depends on T6"
     state: NotStarted
+  - key: T8
+    text: "T8 (hooks.rs, the recover summary, skill/kanbanr/SKILL.md): hooks::missing; the summary line naming missing hooks and where the others are; the skill offers the person a refresh (AskUserQuestion), installs only on yes, then says to start a new session; R-5 tests. Depends on T6"
+    state: NotStarted
   created_at: 2026-11-26T06:21:05.686663058Z
 definition:
   statement: A pass made from the person's own answer in conversation mode, for the person who takes decisions in the conversation, so that an approval or sign-off they give in the question dialog is recorded, while one the agent answered for them is not
@@ -191,4 +194,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-26T05:03:54.769702298Z
-updated_at: 2026-11-26T07:13:38.489057414Z
+updated_at: 2026-11-26T07:13:39.233589346Z

@@ -7538,3 +7538,18 @@
   revoked_at: 2026-11-25T18:36:15.340756955Z
   revoked_by: Venkatraman B
   revoked_reason: DEF-082 T8 merged
+- id: SC-428
+  role: build
+  item: DEF-126
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: fix/DEF-126-conversation-mode-makes-no-pass-the-hook
+  base: cf27652efb585a191d05a8797e4242eab6a9da04
+  issued_by: Venkatraman B
+  issued_at: 2026-11-26T06:21:08.179581644Z
+  expires_at: 2026-11-27T06:21:08.179581644Z
+  note: v0.8.0 lane
+  worktree: .claude/worktrees/def-126
+  claimed_at: 2026-11-26T06:21:08.179581644Z

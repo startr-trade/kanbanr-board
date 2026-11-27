@@ -7573,3 +7573,15 @@
   revoked_at: 2026-11-27T00:00:43.571745423Z
   revoked_by: Venkatraman B
   revoked_reason: revoked
+- id: SC-430
+  role: build
+  item: DEF-129
+  operations:
+  - task.state
+  - test.state
+  - commit
+  branch: feat/DEF-129-v0-8-0-s-ci-on-main-fails-12-tests-on-th
+  base: d68c628bfeabca064acc3e538669ba9a185a99d9
+  issued_by: Venkatraman B
+  issued_at: 2026-11-27T03:30:20.05552928Z
+  expires_at: 2026-11-27T11:30:20.05552928Z

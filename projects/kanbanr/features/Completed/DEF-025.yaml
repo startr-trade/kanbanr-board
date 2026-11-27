@@ -94,7 +94,7 @@ definition:
     - name: atomic_writes::a_save_leaves_no_temporary_file_behind
       kind: integration
       state: green
-      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
+      checked_rev: d68c628bfeab
   - id: R-4
     kind: functional
     text: THE SYSTEM SHALL have no write path into a board, or into a file kanbanr edits beside it, that does not go through the atomic write, except those the guard test lists with a reason
@@ -175,4 +175,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-06T03:08:48.745389347Z
-updated_at: 2026-11-27T04:50:35.234553216Z
+updated_at: 2026-11-27T04:50:45.206282338Z

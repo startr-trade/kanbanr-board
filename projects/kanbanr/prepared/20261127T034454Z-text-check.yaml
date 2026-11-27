@@ -1,0 +1,25 @@
+id: 20261127T034454Z-text-check
+kind: text-check
+subject:
+  item: DEF-129
+  target: item:DEF-102
+fields:
+  outcome: corrected
+  correction: DEF-129
+  covers:
+    text_changed_at: 2026-11-26T10:01:55+05:30
+    text_hash: 411e31bf35f81165
+    commits:
+    - b42de96175e684f65cea3c804d51b885d7799d19
+    - 395bdb87a54e12bf2fddd9f703e84326bfaf7c22
+    - 2ce95f65c990bcdc698d85df465b9f0fdab2810c
+    edits: []
+sources:
+- label: A board write can land without its commit when several kanbanr processes write at once, and every later write is refused
+  url: item:DEF-102
+- label: DEF-129 change
+  url: commit:2ce95f65c990bcdc698d85df465b9f0fdab2810c
+by: Claude
+origin: conversation
+at: 2026-11-27T03:44:54.049853065Z
+rev: 2ce95f65c990bcdc698d85df465b9f0fdab2810c

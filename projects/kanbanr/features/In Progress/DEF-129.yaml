@@ -126,7 +126,8 @@ definition:
       checked_rev: 2ce95f65
     - name: watcher::tests::a_burst_of_changes_sends_one_slices_event
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 2ce95f65
     violates: DEF-081/R-7
   - id: R-4
     kind: nfr
@@ -233,4 +234,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-27T03:19:30.355824015Z
-updated_at: 2026-11-27T03:44:01.744872221Z
+updated_at: 2026-11-27T03:44:02.72747269Z

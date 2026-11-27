@@ -67,15 +67,15 @@ definition:
     - name: walkthrough::tests::a_talk_expectation_reads_every_step_of_its_span
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: walkthrough::runbook::tests::talk_since_is_read_from_the_runbook
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: walkthrough::a_talk_expectation_over_a_span_passes_on_an_earlier_question
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     violates: FTR-037/R-3
   - id: R-2
     kind: functional
@@ -84,7 +84,7 @@ definition:
     - name: walkthrough::runbook::tests::a_talk_since_names_an_earlier_step
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL keep the agile runbook's MT-6 style-question claim over the span from step 2.1 to step 3.3, the step before the design-review sign-off, so that the question counts wherever Claude first scopes the screen, before any design or code is signed off; its MT-7 no-question claim over the span from step 6.1 to step 6.15, so that a question anywhere on the way to the cut counts against it; and in each guide runbook a check MT-10 for FTR-054 R-1 on the step right after its cut
@@ -92,15 +92,15 @@ definition:
     - name: walkthrough::runbook::tests::the_agile_runbook_measures_the_style_question_over_its_span
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: walkthrough::runbook::tests::the_agile_runbook_measures_mt7_over_its_release_span
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: walkthrough::runbook::tests::both_guide_runbooks_check_that_they_reach_their_cut
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-4
     kind: functional
     text: WHERE a `press` step on the Review page names no subject, THE SYSTEM SHALL warn at lint that the press clicks the first button whose label starts with its text, and SHALL name the step
@@ -108,7 +108,7 @@ definition:
     - name: walkthrough::runbook::tests::a_press_with_no_subject_on_the_review_page_is_warned
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-5
     kind: functional
     text: "THE SYSTEM SHALL describe in its doc comments what the walkthrough code does: a title selector that several items fit equally is ambiguous (never the newest), a pick's policy includes `runbook-context`, and `parse_text_question` also returns a request sentence"
@@ -116,7 +116,7 @@ definition:
     - name: walkthrough::tests::the_walkthrough_doc_comments_match_the_code
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   approval:
     by: Claude
     at: 2026-11-16T18:33:19.07542632Z
@@ -288,4 +288,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T11:57:09.603177893Z
-updated_at: 2026-11-27T00:32:01.695721475Z
+updated_at: 2026-11-27T04:50:13.750424431Z

@@ -62,11 +62,11 @@ definition:
     - name: git::tests::shared_history_gives_the_answers_of_the_single_doc_walk
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: git::tests::doc_changed_since_compares_with_the_commit_at_entry
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-2
     kind: nfr
     text: WHEN one readiness evaluation judges any number of items and declared docs, THE SYSTEM SHALL open the board's repository at most once and walk its history at most once
@@ -74,11 +74,11 @@ definition:
     - name: git::tests::shared_history_opens_the_repository_and_walks_once
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: readiness::tests::next_gates_for_many_items_share_one_history
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-3
     kind: functional
     text: WHEN a board has no item that declares docs, or no gate asks for docs_updated, THE SYSTEM SHALL NOT open the repository or walk its history
@@ -86,7 +86,7 @@ definition:
     - name: readiness::tests::no_declared_docs_reads_no_history
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-4
     kind: nfr
     text: WHEN the review queue is requested on a generated board of 2,500 commits, 70 items naming docs and 470 doc references, THE SYSTEM SHALL answer in at most the budget recorded in this item's measurement, which is set from the 'before' measure at build time
@@ -113,7 +113,7 @@ definition:
     - name: readiness::tests::docs_updated_gate
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: affects_docs_unknown_and_undeclared_reported
       kind: unit
       state: green
@@ -147,4 +147,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-05T17:18:32.876933814Z
-updated_at: 2026-11-27T00:32:01.681677381Z
+updated_at: 2026-11-27T04:50:13.736375109Z

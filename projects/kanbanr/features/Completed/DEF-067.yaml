@@ -58,15 +58,15 @@ definition:
     - name: scm::tests::the_setup_commit_lands_on_the_default_branch_once
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: coderepo::tests::setup_is_pending_until_the_marker_is_committed
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: local_mode::setup_commits_its_marker_in_a_repository_with_history
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-2
     kind: functional
     text: IF a commit on the default branch while the marker is not yet committed stages any other path, does not stage .kanbanr, or carries no `[no-ref] <why>`, THEN THE SYSTEM SHALL refuse it as before and SHALL add to the refusal which files and which message the setup commit takes
@@ -74,11 +74,11 @@ definition:
     - name: scm::tests::the_setup_window_takes_only_the_setup_files
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: local_mode::setup_commits_its_marker_in_a_repository_with_history
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-3
     kind: functional
     text: WHEN the repository's HEAD holds the .kanbanr marker, THE SYSTEM SHALL apply the default-branch and line-of-integration rules to every commit exactly as before
@@ -86,11 +86,11 @@ definition:
     - name: scm::tests::the_setup_commit_lands_on_the_default_branch_once
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: local_mode::setup_commits_its_marker_in_a_repository_with_history
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   approval:
     by: Venkatraman B
     at: 2026-11-15T18:31:20.539723361Z
@@ -220,4 +220,4 @@ history:
   from: Completed
   to: Completed
 created_at: 2026-11-15T17:58:22.954235269Z
-updated_at: 2026-11-27T00:32:01.68847249Z
+updated_at: 2026-11-27T04:50:13.743157169Z

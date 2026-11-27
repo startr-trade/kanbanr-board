@@ -63,15 +63,15 @@ definition:
     - name: readiness::tests::affects_no_docs_silences_the_undeclared_docs_warning
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: models::tests::affects_no_docs_round_trips_and_is_outside_the_content
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: export::tests::feature_show_prints_why_an_item_changes_no_docs
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-2
     kind: functional
     text: WHEN an item's next stage asks for docs_updated and the item names no doc in affects_docs, links none under its Design's Affects docs, is not exempt and records no affects_no_docs, THE SYSTEM SHALL warn in that next stage's check, before the move, and again at the move
@@ -79,11 +79,11 @@ definition:
     - name: readiness::tests::the_next_stage_warns_before_the_move_when_no_docs_are_declared
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: tests::the_move_into_a_docs_stage_warns_when_no_docs_are_declared
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     violates: FEAT-180/R-4
   - id: R-3
     kind: functional
@@ -92,7 +92,7 @@ definition:
     - name: doctor::tests::undeclared_docs_warning_names_affects_no_docs
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-4
     kind: functional
     text: WHEN Claude meets the 'declares no docs' warning, THE SYSTEM SHALL direct it in its skill to ask the person whether the item changes no doc before the move, and to record the answer as affects_no_docs
@@ -108,11 +108,11 @@ definition:
     - name: tests::the_move_into_a_docs_stage_warns_when_no_docs_are_declared
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: readiness::tests::the_next_stage_warns_before_the_move_when_no_docs_are_declared
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-6
     kind: functional
     text: "THE SYSTEM SHALL show an item's affects_no_docs reason on its monitor page as a plain line, 'Changes no docs: <why>', directly under its Affects docs list, never as a chip (the person's choice, 16 Nov 2026: the item page is already dense, and a chip would read as a doc)"
@@ -406,4 +406,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T02:29:27.263233334Z
-updated_at: 2026-11-27T03:52:45.679896661Z
+updated_at: 2026-11-27T04:50:13.744821857Z

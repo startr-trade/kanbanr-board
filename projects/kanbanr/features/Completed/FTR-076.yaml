@@ -79,11 +79,11 @@ definition:
     - name: charterview::tests::goal_progress_matches_the_overview_goal_counts
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: charterview::tests::a_goal_no_item_serves_reads_as_unserved
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: web::check_charter_goal_rows_link_to_their_items
       kind: unit
       state: green
@@ -103,15 +103,15 @@ definition:
     - name: charterview::tests::the_way_travelled_lists_shipped_releases_in_ship_order_and_the_next_one
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: charterview::tests::an_undated_next_release_carries_no_date
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: charterview::tests::goal_marks_per_release_count_what_the_items_list_shows
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-5
     kind: functional
     text: "WHERE the project works in releases, THE SYSTEM SHALL give each goal one point per shipped release: the requirements proven, of total, of the items serving the goal that shipped in that release or an earlier one, read from the evidence recorded today, and THE monitor SHALL draw it as one single-series chart per goal on one axis, captioned as read from today's evidence"
@@ -119,7 +119,7 @@ definition:
     - name: charterview::tests::goal_series_rises_with_each_release_from_todays_evidence
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: web::check_growth_chart_has_a_table_and_one_axis
       kind: unit
       state: green
@@ -131,15 +131,15 @@ definition:
     - name: charterview::tests::lesson_counts_match_the_lessons_list
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: charterview::tests::a_citation_is_a_whole_token_never_a_substring
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: charterview::tests::lessons_fall_into_the_release_cycle_they_were_learned_in
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-7
     kind: functional
     text: THE SYSTEM SHALL give each charter goal the lessons that name it (their count, the themes they fall in and a link to them), and THE monitor SHALL show that count on the goal's row and each lesson's goals beside it, so the lessons serving a goal are found from the goal and from the lesson
@@ -147,7 +147,7 @@ definition:
     - name: charterview::tests::each_goal_carries_the_lessons_that_name_it
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: web::check_charter_goal_rows_show_their_lessons
       kind: unit
       state: green
@@ -159,7 +159,7 @@ definition:
     - name: charterview::tests::recent_wins_are_the_latest_finished_items_that_serve_a_goal
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: web::check_charter_since_last_visit_counts_what_changed
       kind: unit
       state: green
@@ -171,7 +171,7 @@ definition:
     - name: charterview::tests::a_fresh_project_has_empty_sections_not_errors
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: web::check_charter_fresh_project_says_so_plainly
       kind: unit
       state: green
@@ -202,11 +202,11 @@ definition:
     - name: monitor_reads::the_charter_page_reads_stay_within_their_byte_budget
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: view_daemon::the_charter_progress_read_meets_its_budget
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-12
     kind: functional
     text: WHEN the person opens the Charter page to see the project moving forward, THE SYSTEM SHALL read as encouragement, not as a form
@@ -511,4 +511,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-17T06:16:46.6844283Z
-updated_at: 2026-11-27T00:32:01.770245122Z
+updated_at: 2026-11-27T04:50:13.824343195Z

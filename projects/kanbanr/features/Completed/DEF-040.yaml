@@ -71,7 +71,7 @@ definition:
     - name: manual::tests::waiting_lists_manual_tests_not_green_with_their_requirement
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-2
     kind: functional
     text: WHEN the person records a manual test as passed or failed on a write-enabled monitor, THE SYSTEM SHALL record it as kanbanr test does, as that person, and SHALL refuse the same record from Claude
@@ -87,19 +87,19 @@ definition:
     - name: write::tests::a_manual_result_from_claude_is_refused
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: manual::tests::a_manual_result_is_kept_with_who_when_and_the_note
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: prepared::tests::a_manual_result_stated_in_conversation_is_prepared_and_confirmed_by_the_person
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: evidence::tests::capture_never_records_a_manual_test
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   approval:
     by: Venkatraman B
     at: 2026-11-13T04:40:28.676888703Z
@@ -139,4 +139,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-11T12:28:03.622634765Z
-updated_at: 2026-11-27T00:32:01.684537665Z
+updated_at: 2026-11-27T04:50:13.739229649Z

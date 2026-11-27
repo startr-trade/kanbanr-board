@@ -45,7 +45,7 @@ definition:
     - name: sprints::tests::a_stage_marked_done_burns_down_the_day_it_is_reached
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-2
     kind: functional
     text: WHERE no stage is marked as done, THE SYSTEM SHALL count the end statuses, as before.
@@ -53,7 +53,7 @@ definition:
     - name: sprints::tests::without_a_marked_stage_the_end_statuses_count
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL mark Done as counting for the burndown in the scrum preset.
@@ -61,7 +61,7 @@ definition:
     - name: config::tests::the_scrum_preset_counts_done_for_the_burndown
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   approval:
     by: Venkatraman B
     at: 2026-10-01T06:37:06.871602132Z
@@ -80,4 +80,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-01T06:25:17.145587622Z
-updated_at: 2026-11-27T00:32:01.708046399Z
+updated_at: 2026-11-27T04:50:13.762476485Z

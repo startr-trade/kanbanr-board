@@ -57,7 +57,7 @@ definition:
     - name: evidence::tests::capture_reads_vitest5_lines_with_durations
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-2
     kind: functional
     text: WHEN a captured run prints pytest -v result lines (`<node id> PASSED|FAILED|ERROR|SKIPPED|XFAIL|XPASS`, followed or not by the progress `[ 25%]`), THE SYSTEM SHALL record PASSED as green and FAILED or ERROR as red under the node id as printed (`tests/test_repository.py::test_x`), and SHALL record nothing for SKIPPED, XFAIL and XPASS
@@ -65,7 +65,7 @@ definition:
     - name: evidence::tests::pytest_verbose_lines_are_read_as_node_ids
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-3
     kind: functional
     text: WHEN a captured run prints Playwright list-reporter result lines (`✓|✘|-  <n> [<project>] › <file>:<line>:<col> › <titles> (<duration>)`), THE SYSTEM SHALL record ✓ as green and ✘ as red under `<file> › <titles>` and under `<titles>` (project, location, retry mark and duration dropped), SHALL record nothing for `-`, and SHALL record a name red when any of its lines in the run failed
@@ -73,7 +73,7 @@ definition:
     - name: evidence::tests::playwright_list_lines_are_read_as_file_and_titles
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   approval:
     by: Venkatraman B
     at: 2026-11-15T06:50:33.243075116Z
@@ -206,4 +206,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-14T11:07:32.340716213Z
-updated_at: 2026-11-27T00:32:01.686461893Z
+updated_at: 2026-11-27T04:50:13.741147585Z

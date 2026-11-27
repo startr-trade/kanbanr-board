@@ -60,7 +60,7 @@ definition:
     - name: tests::release_stage_recorded_with_history
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-2
     kind: functional
     text: WHEN a release is promoted to candidate, THE SYSTEM SHALL create the branch `release/<VERSION>` from the project's integration branch.
@@ -68,7 +68,7 @@ definition:
     - name: local_mode::promote_candidate_creates_branch
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-3
     kind: functional
     text: WHEN a release is promoted to production, THE SYSTEM SHALL cut it, tag the code repository with its version, and merge the release branch into the main branch.
@@ -76,7 +76,7 @@ definition:
     - name: local_mode::promote_production_cuts_tags_merges
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-4
     kind: functional
     text: IF the release branch cannot merge cleanly into the main branch, THE SYSTEM SHALL refuse the production promotion and change nothing.
@@ -84,7 +84,7 @@ definition:
     - name: local_mode::promote_production_refuses_unclean_merge
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-5
     kind: functional
     text: WHEN a release is promoted to an earlier stage, THE SYSTEM SHALL require a reason and record it, and SHALL refuse any move back from production.
@@ -92,7 +92,7 @@ definition:
     - name: tests::promote_back_requires_reason_and_not_from_production
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   approval:
     by: Venkatraman B
     at: 2026-11-25T14:30:14.118375987Z
@@ -138,4 +138,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-17T08:15:34.298296598Z
-updated_at: 2026-11-27T00:32:01.70865905Z
+updated_at: 2026-11-27T04:50:13.763080379Z

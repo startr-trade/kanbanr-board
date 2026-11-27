@@ -57,7 +57,7 @@ definition:
     - name: origin::a_request_for_another_host_is_refused
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-2
     kind: functional
     text: WHEN a request carries an Origin other than the monitor's own, THE SYSTEM SHALL answer without any header that lets that origin read the response
@@ -65,7 +65,7 @@ definition:
     - name: origin::another_origin_gets_no_cross_origin_headers
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-3
     kind: functional
     text: WHEN a write reaches the monitor without the token its own page was given at this start, or with an Origin other than its own, THE SYSTEM SHALL refuse it with 403 and change nothing on the board
@@ -73,11 +73,11 @@ definition:
     - name: origin::a_write_without_the_token_is_refused
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: origin::a_write_from_another_origin_is_refused
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-4
     kind: functional
     text: WHEN the monitor's own page writes, THE SYSTEM SHALL accept it as before
@@ -85,11 +85,11 @@ definition:
     - name: origin::the_monitors_own_page_writes_as_before
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: view_daemon::writes_from_the_page_record_a_signoff
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-5
     kind: functional
     text: WHEN the monitor starts, THE SYSTEM SHALL make a new random token and give it only to its own page
@@ -97,7 +97,7 @@ definition:
     - name: origin::each_start_gets_a_new_token_in_the_page
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-6
     kind: functional
     text: THE SYSTEM SHALL describe in SECURITY.md that the monitor can take writes, and how they are limited to its own page
@@ -135,4 +135,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-06T03:07:11.553378824Z
-updated_at: 2026-11-27T00:32:01.681827309Z
+updated_at: 2026-11-27T04:50:13.736525743Z

@@ -124,7 +124,7 @@ definition:
     - name: reviewgroups::tests::the_manual_slice_names_the_shipped_releases
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: "manual: the person opens Manual checks on the kanbanr board, reads the line on top and the sections, retires the checks left on shipped releases with one reason, and judges that the group's purpose and what to judge first are plain, and that nothing retired reads as passed"
       kind: manual
       state: green
@@ -136,11 +136,11 @@ definition:
     - name: manual::tests::a_retired_check_keeps_its_reason_and_leaves_its_state
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: manual::tests::a_retired_check_is_not_waiting
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-4
     kind: functional
     text: IF a retirement names a check that is not a manual test, is green, is already retired, belongs to an item outside a shipped release, or gives no reason, THEN THE SYSTEM SHALL refuse it, saying why, and keep nothing
@@ -148,7 +148,7 @@ definition:
     - name: manual::tests::a_check_is_retired_only_on_a_shipped_release_with_a_reason
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-5
     kind: nfr
     text: THE SYSTEM SHALL count a retired check as not proven, never green, in readiness and in the evidence of manual checks owed
@@ -156,7 +156,7 @@ definition:
     - name: manual::tests::a_retired_check_is_never_proven
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-6
     kind: functional
     text: IF Claude records a retirement, in any decision mode or under any delegation, THEN THE SYSTEM SHALL refuse it and name `kanbanr prepare test --retired --note`, and a retirement Claude prepared SHALL be recorded only when the person confirms it
@@ -164,11 +164,11 @@ definition:
     - name: origin::tests::retiring_a_manual_check_is_the_persons_own
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: prepared::tests::a_retirement_is_prepared_with_its_reason_and_confirmed_by_the_person
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: prepare_test_retired_needs_a_note_and_a_shipped_release
       kind: integration
       state: green
@@ -180,7 +180,7 @@ definition:
     - name: reviewgroups::tests::retire_over_a_selection_keeps_one_reason_for_each
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: web::check_manual_shipped_checks_retire_together
       kind: unit
       state: green
@@ -447,4 +447,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-17T16:00:14.37660951Z
-updated_at: 2026-11-27T00:32:01.705106491Z
+updated_at: 2026-11-27T04:50:13.75919195Z

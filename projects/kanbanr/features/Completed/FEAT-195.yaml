@@ -65,7 +65,7 @@ definition:
     - name: local_mode::tests_run_inside_the_fence
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-3
     kind: functional
     text: WHEN make ci runs on a machine with a board, THE SYSTEM SHALL fail the run if that board's commits or working tree changed during it.
@@ -114,4 +114,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-19T11:33:53.206681562Z
-updated_at: 2026-11-27T00:32:01.709023684Z
+updated_at: 2026-11-27T04:50:13.763446306Z

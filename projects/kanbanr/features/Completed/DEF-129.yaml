@@ -82,31 +82,31 @@ definition:
     - name: git::tests::restore_to_head_ignores_autocrlf_and_leaves_the_board_clean
       kind: unit
       state: green
-      checked_rev: 2ce95f65
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: git::tests::restore_to_head_puts_back_changed_and_removes_new_files
       kind: unit
       state: green
-      checked_rev: 2ce95f65
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: write::tests::a_write_whose_commit_cannot_be_made_leaves_the_board_as_it_was
       kind: unit
       state: green
-      checked_rev: 2ce95f65
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: write::tests::a_write_after_a_dead_one_reports_what_was_put_back
       kind: unit
       state: green
-      checked_rev: 2ce95f65
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: writejournal::tests::recover_restores_only_what_the_dead_write_changed
       kind: unit
       state: green
-      checked_rev: 2ce95f65
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: writejournal::tests::an_unreadable_journal_still_recovers
       kind: unit
       state: green
-      checked_rev: 2ce95f65
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: local_mode::a_write_that_cannot_commit_exits_non_zero_and_changes_nothing
       kind: integration
       state: green
-      checked_rev: 2ce95f65
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     violates: DEF-102/R-2
   - id: R-2
     kind: functional
@@ -115,11 +115,11 @@ definition:
     - name: write::tests::a_write_waits_for_the_lock_at_most_its_bound_and_names_the_holder
       kind: unit
       state: green
-      checked_rev: 2ce95f65
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: write::tests::the_lock_holder_is_kept_out_of_the_board
       kind: unit
       state: green
-      checked_rev: 2ce95f65
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     violates: DEF-102/R-4
   - id: R-3
     kind: functional
@@ -128,11 +128,11 @@ definition:
     - name: watcher::tests::a_folder_modify_event_names_no_slice
       kind: unit
       state: green
-      checked_rev: 2ce95f65
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: watcher::tests::a_burst_of_changes_sends_one_slices_event
       kind: unit
       state: green
-      checked_rev: 2ce95f65
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     violates: DEF-081/R-7
   - id: R-4
     kind: nfr
@@ -141,19 +141,19 @@ definition:
     - name: local_mode::build_bench_records_before_and_after_rows_for_each_scenario
       kind: integration
       state: green
-      checked_rev: 2ce95f65
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: writejournal::tests::the_journal_lives_in_the_git_dir_and_is_never_tracked
       kind: unit
       state: green
-      checked_rev: 2ce95f65
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: local_mode::coverage_silent_without_rules
       kind: integration
       state: green
-      checked_rev: 2ce95f65
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: local_mode::the_session_summary_of_a_400_item_board_stays_under_budget
       kind: integration
       state: green
-      checked_rev: 2ce95f65
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   approval:
     by: Venkatraman B
     at: 2026-11-27T03:48:10.671517205Z
@@ -320,4 +320,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-27T03:19:30.355824015Z
-updated_at: 2026-11-27T03:48:49.607980811Z
+updated_at: 2026-11-27T04:50:13.760493578Z

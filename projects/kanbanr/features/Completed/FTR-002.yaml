@@ -66,11 +66,11 @@ definition:
     - name: gates::tests::a_result_is_kept_beside_earlier_ones
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: local_mode::gate_record_writes_a_result_and_gate_list_shows_it
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-2
     kind: functional
     text: WHERE a release stage requires gate_passed, WHEN a release is promoted into or past that stage, THE SYSTEM SHALL require the newest result of every gate in commit_gates for the release tip to be passed, and otherwise refuse, naming the gate and what was found
@@ -78,19 +78,19 @@ definition:
     - name: gates::tests::newest_result_for_the_commit_decides
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: releases::tests::gate_passed_holds_on_a_recorded_pass
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: releases::tests::gate_passed_refuses_without_a_pass
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: releases::tests::a_pass_for_another_commit_does_not_count
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-3
     kind: functional
     text: IF the promotion itself would add a commit to the release branch, THEN THE SYSTEM SHALL treat gate_passed as not held, because a result cannot cover a commit that does not exist yet
@@ -98,7 +98,7 @@ definition:
     - name: releases::tests::gate_passed_does_not_cover_the_preparation_commit
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-4
     kind: functional
     text: WHEN `make ci` finishes, THE SYSTEM SHALL record its verdict as the local gate for HEAD with source local, a failure always and a pass only when the working tree is clean
@@ -118,7 +118,7 @@ definition:
     - name: local_mode::gate_record_refuses_a_pass_on_a_dirty_tree
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-6
     kind: functional
     text: WHERE no stage requires gate_passed and commit_gates is empty, THE SYSTEM SHALL behave as it did before gates existed
@@ -126,7 +126,7 @@ definition:
     - name: releases::tests::no_gate_required_changes_nothing
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-7
     kind: functional
     text: WHEN the Releases page shows a promotion lacking a gate result, THE SYSTEM SHALL offer a form on a writable monitor to record the result (passed or failed, the run's link, a note) for the commit the promotion needs, and on a read-only monitor show the command
@@ -137,7 +137,7 @@ definition:
     - name: local_mode::gates_route_records_what_the_page_posts
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-8
     kind: functional
     text: WHEN Claude runs `kanbanr gate record`, THE SYSTEM SHALL refuse it through the guard hook, as it refuses any verdict, and SHALL never read or record a CI result from a server
@@ -145,11 +145,11 @@ definition:
     - name: local_mode::the_guard_refuses_gate_record_from_claude
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: releases::tests::gate_passed_reads_only_recorded_results
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-9
     kind: nfr
     text: THE SYSTEM SHALL name no CI product, git host or workflow file in its gate commands, pages, messages or guides
@@ -164,7 +164,7 @@ definition:
     - name: tests::gate_text_names_no_ci_product
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   approval:
     by: Venkatraman B
     at: 2026-11-06T02:57:01.561466692Z
@@ -196,4 +196,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T14:27:48.243206716Z
-updated_at: 2026-11-27T00:32:01.711887501Z
+updated_at: 2026-11-27T04:50:13.766328666Z

@@ -63,15 +63,15 @@ definition:
     - name: releasegates::tests::the_stage_that_moves_main_implies_items_merged
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: releases::tests::promote_to_main_is_not_ready_while_a_finished_fix_is_unmerged
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: releases::tests::a_patch_with_its_fix_merged_is_ready_for_main
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     violates: FTR-021/R-1
   - id: R-2
     kind: functional
@@ -80,7 +80,7 @@ definition:
     - name: releases::tests::the_unmerged_fix_names_the_move_that_integrates_it
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-3
     kind: functional
     text: WHEN a planned item is moved to the status that merges its branch into its own release's branch, and that release is not tagged, THE SYSTEM SHALL make the move without asking for a cut-wait reason
@@ -88,11 +88,11 @@ definition:
     - name: tests::integrating_a_planned_item_into_its_open_release_needs_no_reason
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: tests::a_planned_item_with_no_branch_still_needs_a_reason_to_end
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     violates: DEF-019/R-5
   - id: R-4
     kind: functional
@@ -101,7 +101,7 @@ definition:
     - name: local_mode::release_stages_show_the_implied_items_merged
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-5
     kind: functional
     text: "WHERE a release check is implied by kanbanr rather than named by the project's stages, THE SYSTEM SHALL label it '(implied)' wherever it is shown: release stages, the promotion plan and the Releases page (the person's choice, 16 Nov 2026: the word the CLI uses, so one word means one thing on every surface)"
@@ -109,11 +109,11 @@ definition:
     - name: releases::tests::an_implied_condition_is_marked_implied_on_the_plan
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: local_mode::release_stages_show_the_implied_items_merged
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: web::check_release_action_marks_an_implied_check
       kind: unit
       state: green
@@ -451,4 +451,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T05:37:30.711200742Z
-updated_at: 2026-11-27T00:32:01.690903403Z
+updated_at: 2026-11-27T04:50:13.745594328Z

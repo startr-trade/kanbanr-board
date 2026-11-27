@@ -63,15 +63,15 @@ definition:
     - name: releases::tests::items_merged_holds_when_every_planned_item_is_integrated
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: releases::tests::items_merged_refuses_an_item_still_in_implementation
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: releases::tests::items_merged_ignores_an_item_in_a_no_op_status
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-2
     kind: functional
     text: WHERE a release stage lists earlier stages in after, WHEN a release is promoted into or past it, THE SYSTEM SHALL require the release's stage history to show a forward move into each listed stage, and otherwise refuse, naming the stage not entered and the promotion that enters it
@@ -79,15 +79,15 @@ definition:
     - name: releases::tests::after_holds_once_the_named_stage_was_entered
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: releases::tests::a_named_promotion_cannot_jump_over_a_stage_listed_in_after
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: releases::tests::moving_back_to_a_stage_is_not_entering_it
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-3
     kind: functional
     text: WHEN a promotion is planned, THE SYSTEM SHALL show items_merged and each after stage as conditions with whether they hold, what was found and what to do, without reading the code repository
@@ -95,11 +95,11 @@ definition:
     - name: releases::tests::items_merged_and_after_are_judged_without_a_repository
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: local_mode::release_promote_plan_names_the_unmerged_items
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-4
     kind: functional
     text: IF a release stage names in after a stage that is not one of the project's, or is not earlier than itself, or requires a check this version does not know, THEN THE SYSTEM SHALL refuse the configuration and say why
@@ -107,11 +107,11 @@ definition:
     - name: releasegates::tests::after_must_name_an_earlier_stage_of_the_project
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: releasegates::tests::an_unknown_check_lists_items_merged
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-5
     kind: functional
     text: WHEN releases are turned on and the recommended stages are recorded, THE SYSTEM SHALL have the candidate stage require items_merged, and SHALL leave the gates of existing boards unchanged
@@ -119,11 +119,11 @@ definition:
     - name: config::tests::the_recommended_candidate_requires_items_merged
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: config::tests::existing_gates_gain_no_condition_by_reading
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-6
     kind: functional
     text: WHEN a release stage is configured through `kanbanr config release-stage`, the config route or an older binary reads a board that uses them, THE SYSTEM SHALL accept --requires items_merged and --after, show them in `release stages`, and keep the keys an older binary does not know unchanged
@@ -131,11 +131,11 @@ definition:
     - name: local_mode::release_stage_accepts_items_merged_and_after
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: releasegates::tests::after_survives_a_round_trip_through_an_older_gate
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-7
     kind: functional
     text: WHEN the Releases page shows what a promotion lacks, THE SYSTEM SHALL list an unmet items_merged or after condition, with its fix, even where the monitor has no code repository
@@ -181,4 +181,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-05T16:29:53.88718073Z
-updated_at: 2026-11-27T00:32:01.730007248Z
+updated_at: 2026-11-27T04:50:13.784380333Z

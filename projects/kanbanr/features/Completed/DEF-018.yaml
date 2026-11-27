@@ -62,11 +62,11 @@ definition:
     - name: sprints::tests::unplan_takes_an_item_out_of_its_sprint_and_leaves_the_rest
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: local_mode::sprint_unplan_removes_one_item_and_says_so
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-2
     kind: functional
     text: IF an item named in `sprint unplan` is in no sprint, THEN THE SYSTEM SHALL say so by name instead of reporting it removed
@@ -74,7 +74,7 @@ definition:
     - name: sprints::tests::unplan_names_an_item_that_was_in_no_sprint
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-3
     kind: functional
     text: IF an item named in `sprint unplan` is in a closed sprint, or does not exist, THEN THE SYSTEM SHALL refuse the whole command, name the item and change nothing
@@ -82,7 +82,7 @@ definition:
     - name: sprints::tests::unplan_refuses_a_closed_sprint_and_an_unknown_item_before_changing_anything
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-4
     kind: functional
     text: WHEN sprints are off for the project, THE SYSTEM SHALL refuse `sprint unplan` as it refuses `sprint plan`
@@ -90,7 +90,7 @@ definition:
     - name: sprints::tests::unplan_needs_sprints_switched_on
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-5
     kind: functional
     text: IF a batch operation carries a field it does not accept, THEN THE SYSTEM SHALL refuse the whole batch, name the operation by position and kind and the field, and write nothing, in a dry run as in a real one
@@ -98,15 +98,15 @@ definition:
     - name: batch::tests::an_unknown_field_refuses_the_batch_and_names_it
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: dispatch::tests::a_batch_with_an_unknown_field_writes_nothing
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: local_mode::batch_feature_edit_with_a_sprint_is_refused_not_applied
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-6
     kind: functional
     text: WHEN a batch is refused for the `sprint` field, THE SYSTEM SHALL say where sprint membership is changed (`kanbanr sprint plan` and `kanbanr sprint unplan`)
@@ -114,7 +114,7 @@ definition:
     - name: batch::tests::the_refusal_for_sprint_points_to_sprint_plan_and_unplan
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-7
     kind: functional
     text: WHEN a batch uses only the fields its operations accept, including every shape the skill, the book, the evidence capture and the mirror send, THE SYSTEM SHALL apply it exactly as before
@@ -122,7 +122,7 @@ definition:
     - name: batch::tests::every_field_in_the_books_batch_examples_is_still_accepted
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   approval:
     by: Venkatraman B
     at: 2026-11-08T03:49:34.60662774Z
@@ -152,4 +152,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-05T05:57:34.147887741Z
-updated_at: 2026-11-27T00:32:01.681334632Z
+updated_at: 2026-11-27T04:50:13.736040105Z

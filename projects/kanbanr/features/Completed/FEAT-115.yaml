@@ -54,7 +54,7 @@ definition:
     - name: local_mode::finish_reaches_a_terminal_through_an_allowed_edge
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-3
     kind: functional
     text: WHEN every task completes and the terminal gate fails, THE SYSTEM SHALL leave the item where it is and report why.
@@ -62,7 +62,7 @@ definition:
     - name: tests::auto_advance_respects_the_gate
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   approval:
     by: Venkatraman B
     at: 2026-11-25T14:30:03.469290774Z
@@ -103,4 +103,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T17:32:38.854203312Z
-updated_at: 2026-11-27T00:32:01.707623716Z
+updated_at: 2026-11-27T04:50:13.762082214Z

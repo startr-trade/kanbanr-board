@@ -66,11 +66,11 @@ definition:
     - name: readiness::tests::a_working_stage_waits_for_the_sprint_to_start
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: tests::a_first_move_waits_for_a_started_sprint
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-2
     kind: functional
     text: WHILE a sprint's start date is in the future, THE SYSTEM SHALL show and report it as planned, not active
@@ -78,19 +78,19 @@ definition:
     - name: sprints::tests::a_sprint_before_its_start_date_is_planned
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: sprints::tests::starting_a_sprint_before_its_first_day_starts_it_today
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: doctor::tests::a_sprint_started_before_its_first_day_is_reported
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: dispatch::tests::the_sprint_list_reports_a_future_sprint_as_planned
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-3
     kind: functional
     text: WHEN Claude asks for a new sprint's first day, THE SYSTEM SHALL recommend today unless the person names another day (skill)
@@ -98,7 +98,7 @@ definition:
     - name: sprints::tests::a_sprint_can_start_today
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: SkillTests.the_skill_recommends_a_sprint_starting_today
       kind: unit
       state: green
@@ -137,4 +137,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-11T12:28:03.964933302Z
-updated_at: 2026-11-27T00:32:01.684656665Z
+updated_at: 2026-11-27T04:50:13.739338744Z

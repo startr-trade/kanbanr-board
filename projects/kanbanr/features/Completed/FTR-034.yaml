@@ -83,19 +83,19 @@ definition:
     - name: prepared::tests::claude_records_a_prepared_ci_result_with_its_run_link_commit_and_conclusion
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: prepared::tests::a_prepared_record_needs_a_source_and_known_fields
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: prepared::tests::sources_are_links_or_board_references_only
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: local_mode::prepare_gate_records_a_prepared_result_and_list_shows_it
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-2
     kind: functional
     text: WHILE a decision has a prepared record, THE SYSTEM SHALL show it filled in on the monitor beside the decision's button, with its sources as links, and SHALL let the person edit or reject it before confirming
@@ -115,23 +115,23 @@ definition:
     - name: prepared::tests::confirming_each_kind_makes_the_same_record_as_its_verdict_route
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: prepared::tests::only_a_kinds_editable_fields_can_be_changed_and_each_change_is_kept
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: prepared::tests::rejecting_keeps_the_record_and_makes_no_verdict
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: prepared::tests::a_newer_record_supersedes_an_open_one_and_a_decided_one_reads_stale
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: releases::tests::a_confirmed_prepared_promotion_records_what_was_checked
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-4
     kind: functional
     text: IF Claude tries to confirm a prepared record or make the decision itself, THEN THE SYSTEM SHALL refuse it, as it refuses Claude the verdict today
@@ -139,11 +139,11 @@ definition:
     - name: prepared::tests::claudes_confirmation_of_a_prepared_record_is_refused
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: origin::tests::claude_is_refused_every_verdict_and_a_person_none
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: the_guard_refuses_a_verdict_claude_would_record
       kind: unit
       state: green
@@ -195,4 +195,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-12T10:24:24.061742737Z
-updated_at: 2026-11-27T00:32:01.737711235Z
+updated_at: 2026-11-27T04:50:13.791989883Z

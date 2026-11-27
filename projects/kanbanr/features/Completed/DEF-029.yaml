@@ -66,15 +66,15 @@ definition:
     - name: releases::tests::the_stage_that_tags_holds_a_merged_item_that_would_carry
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: releases::tests::the_stage_that_ships_holds_a_merged_item_that_would_carry
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: local_mode::release_promote_names_the_merged_item_and_what_it_lacks
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-2
     kind: functional
     text: WHEN the cut would carry over an item whose work is not done or not merged, THE SYSTEM SHALL carry it with its reason, as before, and SHALL NOT hold the promotion for it
@@ -82,7 +82,7 @@ definition:
     - name: releases::tests::an_unfinished_item_is_still_carried_by_the_cut
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-3
     kind: functional
     text: WHEN doctor finds an item planned into a release that has shipped and not at an end status, THE SYSTEM SHALL warn, naming the item, the release and its date, the item's status and what holds it, and SHALL NOT warn about an item the cut carried into another release
@@ -90,11 +90,11 @@ definition:
     - name: doctor::tests::doctor_names_an_item_a_shipped_release_left_unfinished
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: doctor::tests::doctor_is_quiet_about_a_carried_item
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-4
     kind: functional
     text: WHEN doctor finds, while a sprint is running, a live item planned into a release that has not shipped and into no sprint, THE SYSTEM SHALL warn, naming the item, the release, the sprint and the command that plans it in
@@ -102,11 +102,11 @@ definition:
     - name: doctor::tests::doctor_names_a_release_item_missing_from_the_running_sprint
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: doctor::tests::doctor_is_quiet_when_no_sprint_runs
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-5
     kind: functional
     text: WHEN items are planned into a release while a sprint is running, THE SYSTEM SHALL say, in the same reply, which of them are in no sprint and the command that plans them in, and SHALL NOT plan them into the sprint itself
@@ -114,11 +114,11 @@ definition:
     - name: sprints::tests::planning_into_a_release_names_items_outside_the_running_sprint
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: local_mode::release_plan_says_which_items_are_in_no_sprint
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-6
     kind: functional
     text: THE SYSTEM SHALL tell Claude, in the skill and the TOGAF guides, to plan an item into the running sprint when it plans it into a release, and to leave the sign-off that holds a merged item to the person
@@ -126,7 +126,7 @@ definition:
     - name: skill::tests::skill_plans_release_items_into_the_running_sprint
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: "manual: read the Releasing section of togaf-with-claude.md and togaf-cli.md; each says what a held promotion lists and where the sign-off is given"
       kind: manual
       state: planned
@@ -162,4 +162,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-07T12:52:59.05617968Z
-updated_at: 2026-11-27T00:32:01.683098528Z
+updated_at: 2026-11-27T04:50:13.737825648Z

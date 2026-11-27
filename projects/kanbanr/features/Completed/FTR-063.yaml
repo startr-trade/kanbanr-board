@@ -67,7 +67,7 @@ definition:
     - name: walkthrough::runbook::tests::a_press_list_is_read_as_presses_on_one_page
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-2
     kind: functional
     text: IF a press list is empty, names a press with no button, has a first press with no page, or names a later press on a page other than the first press's, THEN THE SYSTEM SHALL report it as a lint error naming the step and the press's place in the list
@@ -75,7 +75,7 @@ definition:
     - name: walkthrough::runbook::tests::a_press_list_that_leaves_its_page_is_refused
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-3
     kind: functional
     text: WHEN a step's presses run, THE SYSTEM SHALL open the page once and click each named button in turn on that same page, waiting for the page to settle between presses, so that a confirmation armed by the first press is pressed by the second
@@ -83,7 +83,7 @@ definition:
     - name: walkthrough::person::tests::two_presses_on_one_page_confirm_what_the_first_asked
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-4
     kind: functional
     text: WHEN the second press of a step is Cancel, THE SYSTEM SHALL leave the board as it was before the first press
@@ -91,7 +91,7 @@ definition:
     - name: walkthrough::person::tests::cancel_after_the_first_press_changes_nothing
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-5
     kind: functional
     text: IF a press in a list finds no such button, or a disabled one, THEN THE SYSTEM SHALL press none of the presses after it and SHALL record one `press-failed` finding that names the press's place in the list and what the page offered
@@ -99,7 +99,7 @@ definition:
     - name: walkthrough::person::tests::a_later_press_the_page_does_not_offer_names_its_place
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-6
     kind: functional
     text: WHILE no browser is open, THE SYSTEM SHALL record one `no-browser` finding for a step with a press list, never one per press, and the step's check SHALL fail
@@ -107,7 +107,7 @@ definition:
     - name: walkthrough::a_press_list_without_a_browser_is_one_finding
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   approval:
     by: Venkatraman B
     at: 2026-11-16T19:21:27.490878049Z
@@ -294,4 +294,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T18:35:13.414617925Z
-updated_at: 2026-11-27T00:32:01.769114892Z
+updated_at: 2026-11-27T04:50:13.823197305Z

@@ -78,7 +78,7 @@ definition:
     - name: local_mode::setup_cadence_question_asks_no_details
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: skill_setup_plan_creates_no_sprint_or_release
       kind: manual
       state: planned
@@ -89,7 +89,7 @@ definition:
     - name: local_mode::where_json_offers_name_and_description_from_the_repository
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: skill_setup_reads_name_and_description_before_asking
       kind: manual
       state: planned
@@ -100,7 +100,7 @@ definition:
     - name: local_mode::where_names_the_questions_setup_must_ask
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-4
     kind: functional
     text: WHEN setup reaches the charter, THE SYSTEM SHALL have Claude draft it from the repository, show it as a draft, and ask for one confirmation of the whole, and the charter SHALL be adopted only on that confirmation
@@ -111,7 +111,7 @@ definition:
     - name: local_mode::setup_asks_the_charter_as_one_confirmation
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-5
     kind: functional
     text: WHEN a setup is planned with releases on, THE SYSTEM SHALL ask once whether the project has CI and record the answer as `cadence.has_ci` (the flag defined in FTR-020; the name must match), and SHALL NOT ask it when releases are off
@@ -119,7 +119,7 @@ definition:
     - name: local_mode::setup_asks_once_whether_the_project_has_ci
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-6
     kind: functional
     text: WHEN the user first asks to start a sprint or plan an item into a release and none is suitable, THE SYSTEM SHALL ask the sprint's goal and dates (or the release's version and target) at that moment, and only then create it
@@ -134,11 +134,11 @@ definition:
     - name: sprints::tests::a_planned_sprint_can_be_edited
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: local_mode::sprint_edit_changes_a_planned_sprint
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-8
     kind: functional
     text: WHEN a sprint is active or closed, THE SYSTEM SHALL refuse an edit and say the sprint has started, and WHEN an edit gives a date that is not YYYY-MM-DD or an end before the start, THE SYSTEM SHALL refuse it and change nothing
@@ -146,11 +146,11 @@ definition:
     - name: sprints::tests::a_started_sprint_refuses_edits
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: sprints::tests::an_edit_with_bad_dates_changes_nothing
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-9
     kind: functional
     text: WHEN a planned sprint holds no item, THE SYSTEM SHALL remove it on request, and WHEN it is started, closed or holds an item, THE SYSTEM SHALL refuse and name why (listing the items it holds)
@@ -158,11 +158,11 @@ definition:
     - name: sprints::tests::an_empty_planned_sprint_can_be_removed
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: sprints::tests::a_sprint_with_items_or_a_start_is_not_removed
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-10
     kind: functional
     text: WHEN a release is planned, has no stage, no branch, no patch and no item planned into it, THE SYSTEM SHALL remove it on request, and WHEN any of those holds, THE SYSTEM SHALL refuse and name which
@@ -170,15 +170,15 @@ definition:
     - name: releases::tests::an_empty_unstarted_release_can_be_removed
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: releases::tests::a_release_with_items_a_stage_or_a_patch_is_not_removed
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: local_mode::release_remove_deletes_an_empty_release
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-11
     kind: functional
     text: WHEN the Releases page lists a release that can be removed, THE SYSTEM SHALL offer removing it, and the page SHALL not offer it for a release that cannot
@@ -193,7 +193,7 @@ definition:
     - name: sprints::tests::an_edit_keeps_unknown_fields_and_other_sprints
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   approval:
     by: Venkatraman B
     at: 2026-11-06T02:58:05.662819726Z
@@ -225,4 +225,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-05T16:29:53.887200543Z
-updated_at: 2026-11-27T00:32:01.73035096Z
+updated_at: 2026-11-27T04:50:13.784725085Z

@@ -39,7 +39,7 @@ definition:
     - name: claude::tests::the_docs_guard_ignores_paths_outside_the_repo
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-2
     kind: functional
     text: WHEN the guard refuses an in-repo file, THE SYSTEM SHALL suggest a board path built from the repo-relative path.
@@ -47,7 +47,7 @@ definition:
     - name: claude::tests::the_docs_guard_suggests_a_usable_board_path
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   approval:
     by: Venkatraman B
     at: 2026-11-25T14:30:00.601795547Z
@@ -97,4 +97,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T17:32:38.853476088Z
-updated_at: 2026-11-27T00:32:01.707401041Z
+updated_at: 2026-11-27T04:50:13.761909403Z

@@ -83,15 +83,15 @@ definition:
     - name: store::tests::a_renamed_item_keeps_its_old_code_as_an_alias
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: store::tests::a_rename_rewrites_dependencies_on_the_old_code_across_the_board
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: store::tests::renaming_back_to_an_earlier_code_keeps_every_code
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-2
     kind: functional
     text: "WHEN a code that is one of an item's aliases is used, in `kanbanr feature show`, any item route, `kanbanr why`, a commit's `Refs: kanbanr:<code>` trailer, or a link in a spec or doc, THE SYSTEM SHALL resolve it to the item that carries the alias"
@@ -99,63 +99,63 @@ definition:
     - name: aliases::tests::an_alias_resolves_to_the_item_that_carries_it
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: local_mode::feature_show_answers_an_old_code_with_the_renamed_item
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: local_mode::why_traces_a_commit_trailer_naming_an_old_code
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: refs::tests::a_link_to_an_old_code_resolves_and_points_at_the_new_code
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: docdrift::tests::item_changes_finds_commits_that_name_an_earlier_code
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: tests::an_earlier_code_in_the_scope_still_records_the_items_tests
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: agentscope::tests::commit_verdict_accepts_an_earlier_code_of_the_scoped_item
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: retro::tests::a_sprint_retro_finds_a_carried_item_under_its_earlier_code
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: coderepo::tests::merge_commit_for_finds_a_merge_under_an_earlier_code
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: reviewgroups::tests::a_manual_row_keyed_by_an_earlier_code_still_finds_its_evidence
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: scm::tests::a_branch_under_an_earlier_code_names_the_item
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: sprints::tests::an_earlier_code_still_finds_an_item_outside_the_running_sprint
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: sprints::tests::an_earlier_code_still_finds_the_item_a_sprint_carried_out
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: timings::tests::an_earlier_code_still_finds_the_run_rows_of_the_item
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: trace::tests::a_doc_naming_an_earlier_code_traces_to_the_item
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-3
     kind: functional
     text: WHEN the monitor opens `/p/<project>/feature/<code>` for a code that is an alias, THE SYSTEM SHALL replace the address with the item's current code, keeping any `#` fragment
@@ -171,15 +171,15 @@ definition:
     - name: store::tests::a_rename_keeps_the_items_approval_and_sign_offs_current
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: store::tests::a_sign_off_pin_kept_under_an_earlier_code_is_found
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: aliases::tests::records_naming_an_earlier_code_count_for_the_item
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-5
     kind: functional
     text: IF a code given to a new item, or a rename's new code, is the code or an alias of any item in the project, THEN THE SYSTEM SHALL refuse it, naming that item, and the code counter SHALL skip numbers held as aliases
@@ -187,15 +187,15 @@ definition:
     - name: store::tests::an_earlier_code_is_never_given_to_a_new_item
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: store::tests::the_counter_skips_numbers_held_as_aliases
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: store::tests::renaming_to_another_items_earlier_code_is_refused
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-6
     kind: functional
     text: WHEN `kanbanr feature recode` runs without `--apply`, THE SYSTEM SHALL list every item whose code's prefix is not its kind's configured prefix, with the code it would get (the next number of that prefix's counter not held as a code or alias, in creation order; the old number is not kept), and SHALL write nothing
@@ -203,15 +203,15 @@ definition:
     - name: aliases::tests::the_recode_plan_gives_each_mismatched_item_its_kinds_next_code
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: aliases::tests::the_recode_plan_is_empty_when_every_code_fits
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: local_mode::feature_recode_prints_the_plan_and_writes_nothing
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-7
     kind: functional
     text: WHEN the person confirms a prepared recode plan on the monitor, or applies it in their own terminal with its revision, THE SYSTEM SHALL apply every rename of the plan in one board commit; IF the plan no longer matches the board, or Claude applies it in any decision mode, a delegation included, THEN THE SYSTEM SHALL refuse and change nothing
@@ -219,23 +219,23 @@ definition:
     - name: store::tests::applying_a_recode_plan_renames_every_item_in_one_write
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: store::tests::a_stale_recode_plan_is_refused_and_changes_nothing
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: write::tests::claude_cannot_apply_a_recode_plan
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: prepared::tests::confirming_a_recode_plan_applies_it_as_the_person
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: local_mode::feature_recode_apply_makes_one_board_commit
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: web::check_review_page_shows_a_recode_plan_to_confirm
       kind: unit
       state: green
@@ -243,7 +243,7 @@ definition:
     - name: reviewgroups::tests::a_prepared_recode_plan_is_its_own_group
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-8
     kind: functional
     text: THE SYSTEM SHALL document the alias format as part of the board's data contract (where it is, its type, its rules), with an example board the format's readers can test against
@@ -251,7 +251,7 @@ definition:
     - name: aliases::tests::the_contract_example_resolves_as_documented
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-9
     kind: functional
     text: IF a board's aliases break the rule that a code names one item (an alias that is another item's code, an alias on two items, or an alias not shaped as a code), THEN THE SYSTEM SHALL have `kanbanr doctor` report each, naming the items
@@ -259,7 +259,7 @@ definition:
     - name: doctor::tests::an_alias_that_breaks_one_code_one_item_is_reported
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-10
     kind: functional
     text: THE SYSTEM SHALL keep an item's aliases in the item's own file as an additive key within board schema 5, with no schema version bump and no separate alias file, so that a board without aliases and a 0.7.0 reader stay readable
@@ -267,7 +267,7 @@ definition:
     - name: aliases::tests::an_aliased_board_needs_no_new_schema_version
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-11
     kind: functional
     text: WHEN a prepared recode plan waits for the person, THE SYSTEM SHALL show it as the Review page's `recode` group, its evidence a two-column table of each code and the code it becomes, with the number of renames in the heading
@@ -1156,4 +1156,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T14:22:10.573701353Z
-updated_at: 2026-11-27T00:32:01.759986216Z
+updated_at: 2026-11-27T04:50:13.814195425Z

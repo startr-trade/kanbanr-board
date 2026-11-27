@@ -62,19 +62,19 @@ definition:
     - name: git::tests::file_history_names_the_folder_and_says_it_is_not_a_repository
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: git::tests::an_owner_refusal_is_named_as_another_users_repository
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: git::tests::a_repository_with_no_commits_has_an_empty_history
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: git::tests::a_walk_that_cannot_read_a_commit_is_reported_incomplete
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     violates: FTR-028/R-2
   - id: R-2
     kind: functional
@@ -83,11 +83,11 @@ definition:
     - name: decisions::tests::an_unreadable_history_reads_as_unverifiable_not_as_not_granted
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: decisions::tests::a_verdict_under_a_grant_whose_history_cannot_be_read_is_refused_naming_the_reason
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: web::check_review_page_says_a_grant_cannot_be_checked_and_why
       kind: unit
       state: green
@@ -100,7 +100,7 @@ definition:
     - name: releases::tests::notes_templates_fall_back_to_todays_when_the_history_cannot_be_read
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-4
     kind: functional
     text: IF a delegation's provenance cannot be checked, THEN THE SYSTEM SHALL fail closed, never honouring the grant for a verdict by Claude, rather than step aside as a guardrail does under ADR-0004
@@ -108,7 +108,7 @@ definition:
     - name: decisions::tests::a_verdict_under_a_grant_whose_history_cannot_be_read_is_refused_naming_the_reason
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   approval:
     by: Claude
     at: 2026-11-16T18:33:09.18591945Z
@@ -407,4 +407,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T06:04:10.215882358Z
-updated_at: 2026-11-27T00:32:01.691898371Z
+updated_at: 2026-11-27T04:50:13.746596435Z

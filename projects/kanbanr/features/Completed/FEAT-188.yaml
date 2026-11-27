@@ -70,7 +70,7 @@ definition:
     - name: config::tests::roles_assigned_once
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL declare roles in every built-in preset.
@@ -78,7 +78,7 @@ definition:
     - name: config::tests::presets_declare_roles
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-3
     kind: functional
     text: WHERE a gate or action names a role, THE SYSTEM SHALL apply it to the status that holds that role.
@@ -86,7 +86,7 @@ definition:
     - name: tests::role_addressed_gates_apply
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-4
     kind: functional
     text: IF a workflow assigns one role to two statuses, THE SYSTEM SHALL refuse it on save, naming both.
@@ -94,7 +94,7 @@ definition:
     - name: config::tests::duplicate_role_refused
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   approval:
     by: Venkatraman B
     at: 2026-11-25T14:30:16.210263337Z
@@ -138,4 +138,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-19T04:40:11.079589826Z
-updated_at: 2026-11-27T00:32:01.708893744Z
+updated_at: 2026-11-27T04:50:13.763315451Z

@@ -57,7 +57,7 @@ definition:
     - name: self_update::tests::a_rebuilt_release_at_the_same_version_is_an_update
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-2
     kind: functional
     text: WHEN an update is reported, THE SYSTEM SHALL say whether it is a new version or a rebuild of the running one.
@@ -65,7 +65,7 @@ definition:
     - name: self_update::tests::a_rebuilt_release_at_the_same_version_is_an_update
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-3
     kind: functional
     text: IF a downloaded archive or the binary extracted from it does not match its published checksum, THEN THE SYSTEM SHALL abort without installing, and SHALL offer no way to proceed.
@@ -73,7 +73,7 @@ definition:
     - name: self_update::tests::a_checksum_mismatch_aborts_and_leaves_the_binary_alone
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-4
     kind: functional
     text: WHEN a new binary is installed, THE SYSTEM SHALL put it in place by an atomic rename, so that an interrupted update cannot leave a partly written executable on the path.
@@ -81,7 +81,7 @@ definition:
     - name: self_update::tests::the_replacement_is_staged_beside_the_target_and_renamed
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-5
     kind: functional
     text: THE SYSTEM SHALL check for updates only when asked, and SHALL NOT check as a side effect of another command or on a schedule.
@@ -89,7 +89,7 @@ definition:
     - name: self_update::tests::nothing_checks_for_updates_unless_asked
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-7
     kind: functional
     text: WHEN the binary reports its version, THE SYSTEM SHALL also name the commit it was built from, so that an installed binary can be matched against the release page without running anything.
@@ -104,7 +104,7 @@ definition:
     - name: self_update::tests::a_rebuilt_release_at_the_same_version_is_an_update
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-6
     kind: nfr
     text: WHEN the binary makes an outbound HTTPS request, THE SYSTEM SHALL verify the server's certificate against a bundled root store.
@@ -146,4 +146,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-28T16:57:32.036471598Z
-updated_at: 2026-11-27T00:32:01.707081724Z
+updated_at: 2026-11-27T04:50:13.761678774Z

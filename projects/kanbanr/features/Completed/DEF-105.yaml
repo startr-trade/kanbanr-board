@@ -50,15 +50,15 @@ definition:
     - name: docsbuilt::tests::a_doc_written_in_an_earlier_merged_wave_reads_as_built
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: docsbuilt::tests::a_doc_touched_by_a_refs_commit_on_another_branch_reads_as_built
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: docsbuilt::tests::a_commit_under_an_earlier_code_counts_for_the_item
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-2
     kind: functional
     text: WHEN an item's repository docs are judged, THE SYSTEM SHALL also count as changed a doc its branches change against its line today, as before
@@ -66,11 +66,11 @@ definition:
     - name: docsbuilt::tests::a_branch_merged_into_its_release_still_reads_its_changed_docs_as_built
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: docsbuilt::tests::an_unmerged_commit_without_a_trailer_on_the_branch_still_counts
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL NOT count as changed a doc that only commits before the item first entered its build stage, or commits for other items, touched
@@ -78,15 +78,15 @@ definition:
     - name: docsbuilt::tests::a_merged_branch_that_changed_nothing_still_reads_as_not_built
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: docsbuilt::tests::a_refs_commit_before_the_build_stage_does_not_count
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: docsbuilt::tests::another_items_commit_through_a_catch_up_merge_does_not_count
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-4
     kind: functional
     text: WHEN a listed repository path is not in the item's line or on its branches and the line's history renamed it, THE SYSTEM SHALL judge and name the doc by its path today, saying the name it was listed under
@@ -94,15 +94,15 @@ definition:
     - name: docsbuilt::tests::a_doc_listed_under_its_old_path_is_judged_at_its_new_path
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: docsbuilt::tests::a_signoff_pins_and_lapses_on_the_moved_path
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
     - name: docsbuilt::tests::a_chain_of_renames_is_followed_to_the_path_today
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-5
     kind: functional
     text: WHEN a listed repository path is not a file in the code repository under any name, THE SYSTEM SHALL say so in its own words, not that it has not changed
@@ -110,7 +110,7 @@ definition:
     - name: docsbuilt::tests::a_name_that_is_no_file_says_so
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-6
     kind: nfr
     text: THE SYSTEM SHALL judge an item's repository docs with one Refs log of the code repository and at most one log of its renames, made only when a listed name is missing
@@ -125,7 +125,7 @@ definition:
     - name: docsbuilt::tests::the_repository_docs_cost_one_log_and_at_most_one_rename_log
       kind: unit
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-7
     kind: functional
     text: WHEN the person runs kanbanr check on an item of SP-004 whose branch is merged into the sprint, THE SYSTEM SHALL list under still needed only the documents really not written
@@ -454,4 +454,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-17T08:28:45.281157488Z
-updated_at: 2026-11-27T00:32:01.701389837Z
+updated_at: 2026-11-27T04:50:13.756081208Z

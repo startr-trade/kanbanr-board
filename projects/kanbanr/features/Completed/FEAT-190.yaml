@@ -65,7 +65,7 @@ definition:
     - name: local_mode::integrate_merges_item_branch
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-2
     kind: functional
     text: IF that merge has conflicts, THE SYSTEM SHALL abort it, leave the item in its previous status, and report the conflicting paths.
@@ -81,7 +81,7 @@ definition:
     - name: local_mode::carry_over_catch_up_merge
       kind: integration
       state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
   - id: R-4
     kind: functional
     text: WHEN a release branch receives a fix, THE SYSTEM SHALL report or perform its forward merge into the line of integration.
@@ -133,4 +133,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-19T04:40:11.081894319Z
-updated_at: 2026-11-27T00:32:01.708985163Z
+updated_at: 2026-11-27T04:50:13.763408706Z

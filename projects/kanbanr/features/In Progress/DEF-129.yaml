@@ -63,7 +63,8 @@ todo_lists:
     - design/components/monitor.md
   - key: T7
     text: "atomic_writes: the write lock's exception names the lock file's open as it now reads (no holder written into it)"
-    state: NotStarted
+    state: Completed
+    changed_at: 2026-11-27T06:39:05.364270947Z
     writes:
     - api/crates/kanbanr-core/tests/atomic_writes.rs
   created_at: 2026-11-27T03:30:18.232322405Z
@@ -331,4 +332,4 @@ history:
   override: the person re-signed design-review in conversation on 27 Nov 2026; the Review page did not offer the lapsed sign-off on a Completed item. Reopened for a one-line test-list fix after gate 10; the design is unchanged since re-approval
   origin: conversation
 created_at: 2026-11-27T03:19:30.355824015Z
-updated_at: 2026-11-27T06:38:41.731609805Z
+updated_at: 2026-11-27T06:39:05.365047985Z

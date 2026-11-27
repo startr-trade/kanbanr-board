@@ -1,0 +1,24 @@
+id: 20261127T034502Z-text-check
+kind: text-check
+subject:
+  item: DEF-129
+  target: doc:design/components/monitor.md
+fields:
+  outcome: confirmed
+  why: the slices-event section now says folder modify events are skipped (counts); the rest of the watcher and memo text matches watcher.rs
+  covers:
+    text_changed_at: 2026-11-27T09:14:33+05:30
+    text_hash: b2045eec79c23eac
+    commits:
+    - f89316d9302f11111c6f881eabc48981ff7f034f
+    edits:
+    - f66e86ae405bb7a9d41e8b577513019f58b15c89
+sources:
+- label: The monitor
+  url: doc:design/components/monitor.md
+- label: DEF-129 change
+  url: commit:f89316d9302f11111c6f881eabc48981ff7f034f
+by: Claude
+origin: conversation
+at: 2026-11-27T03:45:02.339435301Z
+rev: f89316d9302f11111c6f881eabc48981ff7f034f

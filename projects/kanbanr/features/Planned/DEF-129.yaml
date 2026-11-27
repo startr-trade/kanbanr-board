@@ -13,7 +13,49 @@ assignee: null
 team: null
 labels: []
 depends_on: []
-todo_lists: []
+todo_lists:
+- code: TL-001
+  description: Build (from the Design's implementation tasks)
+  tasks:
+  - key: T1
+    text: "D1: `git.rs` `restore_to_head` with `disable_filters(true)`; the autocrlf regression test, written first. Writes `api/crates/kanbanr-core/src/git.rs`."
+    state: NotStarted
+    writes:
+    - git.rs
+    - api/crates/kanbanr-core/src/git.rs
+  - key: T2
+    text: "D2: `WRITE_HOLDER_FILE` in `git.rs` and the ignore list; `write.rs` `with_lock_for` writes, reads and removes it; its test and the ignore-list test. Writes"
+    state: NotStarted
+    writes:
+    - git.rs
+    - write.rs
+    - api/crates/kanbanr-core/src/git.rs
+    - api/crates/kanbanr-core/src/write.rs
+  - key: T3
+    text: "D3: `watcher.rs` `counts` with the folder skip; the new unit test, written first; drain in the burst test. Writes `api/crates/kanbanr-server/src/watcher.rs`."
+    state: NotStarted
+    writes:
+    - watcher.rs
+    - api/crates/kanbanr-server/src/watcher.rs
+  - key: T4
+    text: "`writejournal.rs` test compares canonicalised paths. Writes `api/crates/kanbanr-core/src/writejournal.rs`."
+    state: NotStarted
+    writes:
+    - writejournal.rs
+    - api/crates/kanbanr-core/src/writejournal.rs
+  - key: T5
+    text: the three `local_mode.rs` test fixes. Writes `api/crates/kanbanr-cli/tests/local_mode.rs`.
+    state: NotStarted
+    writes:
+    - local_mode.rs
+    - api/crates/kanbanr-cli/tests/local_mode.rs
+  - key: T6
+    text: "Board docs: `design/data-flow.md` says the holder lives in `.kanbanr.lock.holder` and the restore ignores git's filters; `design/components/monitor.md` says"
+    state: NotStarted
+    writes:
+    - design/data-flow.md
+    - design/components/monitor.md
+  created_at: 2026-11-27T03:30:18.232322405Z
 definition:
   statement: A v0.8.0 that behaves on Windows and macOS as it does on Linux, for the people who run kanbanr there, so that a failed write leaves the board as it was, a busy board names who holds it, and the monitor refreshes only what changed
   goals:
@@ -176,4 +218,4 @@ defect:
   found_in: 0.8.0
   escaped: false
 created_at: 2026-11-27T03:19:30.355824015Z
-updated_at: 2026-11-27T03:26:22.01188174Z
+updated_at: 2026-11-27T03:30:18.241224243Z

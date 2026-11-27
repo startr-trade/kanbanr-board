@@ -74,11 +74,11 @@ definition:
     - name: releases::tests::send_back_returns_a_promoted_release_to_its_first_stage_and_records_the_item
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::moving_an_item_into_a_promoted_release_sends_it_back_to_candidate
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: WHEN an item is merged into the branch of a release that is at its first stage, has no stage, or has shipped, or the branch already held the item, THE SYSTEM SHALL change nothing about the release
@@ -86,7 +86,7 @@ definition:
     - name: releases::tests::send_back_leaves_a_candidate_a_shipped_release_and_a_release_without_a_stage
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-3
     kind: functional
     text: IF an item would be merged into the branch of a release that has been tagged and has not shipped, THEN THE SYSTEM SHALL refuse the move before merging or changing anything, naming the tag and the patch release that takes the change
@@ -94,11 +94,11 @@ definition:
     - name: releases::tests::a_tagged_unshipped_release_refuses_a_merge
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::moving_an_item_into_a_tagged_release_is_refused_before_merging
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-4
     kind: functional
     text: "WHILE a release sent back by an item has not been cut, THE SYSTEM SHALL show in its plan, on the Releases page and in release promote --plan, the item that sent it back and the steps from candidate in order: update the notes, run the gate again, promote to main, push and wait for CI, cut, keeping only the steps this project's stages have"
@@ -106,11 +106,11 @@ definition:
     - name: releases::tests::the_plan_of_a_returned_release_names_the_item_and_the_steps
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: releases::tests::returned_steps_follow_the_projects_stages
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: web::release_returned_banner
       kind: unit
       state: green
@@ -122,11 +122,11 @@ definition:
     - name: releases::tests::notes_list_the_items_they_do_not_mention
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: releases::tests::an_item_code_inside_a_longer_code_is_not_mentioned
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: web::release_notes_section_lists_unmentioned_items
       kind: unit
       state: green
@@ -138,19 +138,19 @@ definition:
     - name: gates::tests::a_pass_carries_over_a_docs_only_change
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: gates::tests::a_pass_does_not_carry_over_a_code_change
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: gates::tests::a_failed_result_never_carries_over
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::gate_passed_names_the_earlier_commit_it_carries_from
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-7
     kind: functional
     text: WHILE a release was sent back and has not been cut, THE SYSTEM SHALL refuse to enter the stage that tags until main is at the release tip and the tip is on main's remote-tracking branch, and until the gate passed where the project names commit gates, whatever that stage requires
@@ -158,7 +158,7 @@ definition:
     - name: releases::tests::a_returned_release_needs_main_and_a_push_before_the_cut_whatever_its_stages_say
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-8
     kind: functional
     text: WHEN a release's notes are saved, THE SYSTEM SHALL move main with them as it does now and SHALL NOT send the release back
@@ -166,11 +166,11 @@ definition:
     - name: releases::tests::saving_notes_moves_main_that_holds_the_release
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: releases::tests::saving_notes_does_not_send_the_release_back
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-9
     kind: functional
     text: THE SYSTEM SHALL describe in the TOGAF guides and the skill that a merge into a promoted release returns it to candidate and what the person does from there, and that Claude reports it and confirms no stage
@@ -178,7 +178,7 @@ definition:
     - name: skill::tests::skill_reports_a_release_sent_back_and_confirms_no_stage
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: "manual: read Releasing in togaf-with-claude.md and togaf-cli.md; each lists the five steps after a release is sent back"
       kind: manual
       state: planned
@@ -214,4 +214,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-07T17:30:40.825207152Z
-updated_at: 2026-11-26T18:54:18.002708523Z
+updated_at: 2026-11-27T00:32:01.683484104Z

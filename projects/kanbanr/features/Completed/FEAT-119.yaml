@@ -46,7 +46,7 @@ definition:
     - name: tests::closing_a_sprint_carries_unfinished_work
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: WHEN a sprint is shown, THE SYSTEM SHALL derive its burndown from the items' move history.
@@ -54,7 +54,7 @@ definition:
     - name: tests::burndown_is_derived_from_history
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-3
     kind: functional
     text: IF items planned into a sprint exceed its capacity, THEN THE SYSTEM SHALL warn.
@@ -62,7 +62,7 @@ definition:
     - name: tests::sprint_planning_warns_over_capacity
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-4
     kind: functional
     text: WHERE sprints are off for a project, THE SYSTEM SHALL omit burndown and velocity from its reports and retros.
@@ -70,7 +70,7 @@ definition:
     - name: tests::burn_rate_reports_only_where_sprints_are_on
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   approval:
     by: Venkatraman B
     at: 2026-11-25T14:30:05.580345602Z
@@ -113,4 +113,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-29T17:32:38.855494318Z
-updated_at: 2026-11-26T18:54:18.027584473Z
+updated_at: 2026-11-27T00:32:01.707740766Z

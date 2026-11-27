@@ -75,11 +75,11 @@ definition:
     - name: evidence::tests::a_test_name_is_located_by_its_kind_and_never_by_substring
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::tests_locates_rust_python_web_and_file_names_in_the_project
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: WHEN a recorded result (green or red) names a test not defined at HEAD, THE SYSTEM SHALL list it as vanished with its item, requirement, state, `checked_rev`, whether the test was defined at that revision, and the test defined at HEAD with the same last segment under another path when there is one
@@ -87,7 +87,7 @@ definition:
     - name: evidence::tests::a_vanished_result_lists_its_revision_and_a_likely_rename
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-3
     kind: functional
     text: WHEN a green result names no revision, a revision the repository does not have, or a revision at which its test was not defined, THE SYSTEM SHALL list it as misattributed with the reason, and SHALL count how many commits behind HEAD a known revision is
@@ -95,7 +95,7 @@ definition:
     - name: evidence::tests::a_green_at_a_revision_that_lacks_the_test_is_misattributed
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-4
     kind: functional
     text: WHEN a tracked test is `planned` or `red`, THE SYSTEM SHALL list it as never run or failing, saying whether it is defined at HEAD, and SHALL count the requirements of finished items that no green test proves
@@ -103,7 +103,7 @@ definition:
     - name: evidence::tests::never_run_and_failing_tests_are_split_by_whether_they_are_written
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-5
     kind: functional
     text: THE SYSTEM SHALL count the manual and walkthrough tests not green per item and per release (planned into it or shipped in it) and in total, in the report's text and JSON
@@ -111,11 +111,11 @@ definition:
     - name: evidence::tests::open_manual_and_walkthrough_tests_are_counted_per_item_and_per_release
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::tests_reports_open_manual_checks_per_release
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-6
     kind: functional
     text: THE SYSTEM SHALL list the finished items with no definition, split by whether they were created before the charter was adopted
@@ -123,7 +123,7 @@ definition:
     - name: evidence::tests::finished_items_without_a_definition_are_split_at_the_charter_date
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-7
     kind: functional
     text: WHEN `kanbanr tests --write` runs, THE SYSTEM SHALL return each vanished result to `planned` as it does today and SHALL name every such test with the revision it was last green at in the batch message, so the board's history keeps it, and SHALL change nothing else
@@ -131,11 +131,11 @@ definition:
     - name: evidence::tests::write_returns_vanished_results_to_planned_and_names_their_revisions
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: evidence::tests::a_vanished_test_with_a_result_goes_back_to_planned
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-8
     kind: functional
     text: WHEN `kanbanr doctor` runs from the project folder, THE SYSTEM SHALL add one warning with the counts of vanished and misattributed results and of open manual checks, naming `kanbanr tests`, and none when all three are zero
@@ -143,7 +143,7 @@ definition:
     - name: local_mode::doctor_summarises_the_evidence_when_run_from_the_project_folder
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-9
     kind: functional
     text: "THE SYSTEM SHALL reconcile its own board: the suite re-run on main so every green names the revision it ran at, each vanished green renamed to the test's current name (approved by the person) or returned to planned with a defect filed where a shipped requirement lost its proof, every merged item branch `kanbanr doctor` lists deleted locally, and the decision on pre-method items recorded in this spec"
@@ -596,4 +596,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T14:27:48.243177075Z
-updated_at: 2026-11-26T18:54:18.099754413Z
+updated_at: 2026-11-27T00:32:01.772285226Z

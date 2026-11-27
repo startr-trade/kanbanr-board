@@ -70,19 +70,19 @@ definition:
     - name: releases::tests::a_cut_release_reads_as_tagged_until_its_tag_workflow_passes
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: releases::tests::a_tag_stage_that_is_last_waits_only_when_a_gate_judges_the_tag
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: releases::tests::a_passed_result_from_before_the_tag_or_for_another_commit_does_not_ship
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: releases::tests::the_awaiting_plan_ships_by_promote_when_the_result_is_passed
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: IF the tag workflow result is recorded as failed, THEN THE SYSTEM SHALL keep the release tagged and name the patch release as the way on
@@ -90,7 +90,7 @@ definition:
     - name: releases::tests::a_failed_tag_workflow_keeps_the_release_tagged_and_names_a_patch
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   approval:
     by: Venkatraman B
     at: 2026-11-13T15:10:58.186232135Z
@@ -145,4 +145,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-13T14:58:03.63688479Z
-updated_at: 2026-11-26T18:54:18.004910263Z
+updated_at: 2026-11-27T00:32:01.685254262Z

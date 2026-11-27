@@ -71,7 +71,7 @@ definition:
     - name: skill::tests::skill_asks_the_styling_approach_even_when_the_look_is_given
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     violates: DOC-008/R-1
   - id: R-2
     kind: functional
@@ -80,7 +80,7 @@ definition:
     - name: skill::tests::skill_has_build_agents_format_and_lint_before_each_commit
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-3
     kind: functional
     text: WHEN Claude tells the person what waits for them, THE SYSTEM SHALL have the skill read the pending queue, or `kanbanr check` for one item, in the same turn first, name a sign-off only when it is offered, say what a held one waits for, and never list a decision or manual check already recorded as waiting
@@ -88,7 +88,7 @@ definition:
     - name: skill::tests::skill_reads_the_queue_before_saying_what_waits
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     violates: FTR-024/R-1
   - id: R-4
     kind: functional
@@ -97,7 +97,7 @@ definition:
     - name: skill::tests::skill_links_pages_with_the_project_prefix
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     violates: FTR-024/R-1
   - id: R-5
     kind: functional
@@ -106,7 +106,7 @@ definition:
     - name: skill::tests::skill_names_no_kanbanr_command_as_a_test
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     violates: DEF-073/R-3
   approval:
     by: Venkatraman B
@@ -253,4 +253,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T10:47:12.093909113Z
-updated_at: 2026-11-26T18:54:18.015163498Z
+updated_at: 2026-11-27T00:32:01.695286096Z

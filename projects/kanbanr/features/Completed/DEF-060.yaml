@@ -61,19 +61,19 @@ definition:
     - name: local_mode::granted_delegation_offers_its_permission_rule
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: claude::tests::permission_rules_follow_the_delegations_in_force_in_delegated_mode
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: claude::tests::a_rule_is_added_to_settings_local_without_touching_the_rest
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: decisions::tests::the_view_names_each_granted_delegations_permission_rules_and_whether_they_are_allowed
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: web::check_review_page_names_the_permission_rule_of_a_granted_delegation
       kind: unit
       state: green
@@ -81,7 +81,7 @@ definition:
     - name: skill::tests::skill_offers_the_permission_rule_for_a_granted_delegation
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   approval:
     by: Venkatraman B
     at: 2026-11-15T06:50:29.686821834Z
@@ -206,4 +206,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-14T11:07:31.822959565Z
-updated_at: 2026-11-26T18:54:18.006146422Z
+updated_at: 2026-11-27T00:32:01.686356766Z

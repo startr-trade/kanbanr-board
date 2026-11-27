@@ -64,7 +64,7 @@ definition:
     - name: gitmodel::tests::git_model_follows_cadence
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: WHEN `kanbanr start` creates an item branch, THE SYSTEM SHALL branch from the current line of integration.
@@ -96,7 +96,7 @@ definition:
     - name: gitmodel::tests::git_model_never_pushes
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   approval:
     by: Venkatraman B
     at: 2026-11-25T14:30:16.907333574Z
@@ -142,4 +142,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-19T04:40:11.0810027Z
-updated_at: 2026-11-26T18:54:18.028852752Z
+updated_at: 2026-11-27T00:32:01.708946849Z

@@ -54,7 +54,7 @@ definition:
     - name: tests::agreement_after_the_work_is_recorded_as_a_different_verdict
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: WHERE an item did not start under a recorded bypass, THE SYSTEM SHALL refuse to ratify it, so that ratification cannot become a shortcut around review.
@@ -62,7 +62,7 @@ definition:
     - name: tests::agreement_after_the_work_is_recorded_as_a_different_verdict
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-3
     kind: functional
     text: WHILE a recorded bypass is unanswered, THE SYSTEM SHALL report it even after the item reaches a terminal status, so that finishing does not silence the question.
@@ -70,7 +70,7 @@ definition:
     - name: doctor::tests::an_unreconciled_bypass_outlives_the_terminal_gate
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-4
     kind: functional
     text: WHEN a ratified definition changes afterwards, THE SYSTEM SHALL lapse the agreement exactly as it lapses an approval, because it no longer covers what was built.
@@ -78,7 +78,7 @@ definition:
     - name: tests::agreement_after_the_work_is_recorded_as_a_different_verdict
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-5
     kind: functional
     text: WHEN a verdict is recorded from the command line without an explicit author, THE SYSTEM SHALL attribute it to the data folder's commit identity, and SHALL refuse when there is none.
@@ -86,7 +86,7 @@ definition:
     - name: tests::agreement_after_the_work_is_recorded_as_a_different_verdict
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   approval:
     by: Venkatraman B
     at: 2026-09-28T17:58:53.993940972Z
@@ -105,4 +105,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-28T12:24:22.038510663Z
-updated_at: 2026-11-26T18:54:18.02683326Z
+updated_at: 2026-11-27T00:32:01.706897411Z

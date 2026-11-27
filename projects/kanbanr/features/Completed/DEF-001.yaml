@@ -54,7 +54,7 @@ definition:
     - name: releases::tests::move_main_redates_the_release
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: WHEN the cut is planned and the notes or changelog heading are dated before today, THE SYSTEM SHALL warn, naming both dates and the redate command, without refusing the cut
@@ -62,7 +62,7 @@ definition:
     - name: releases::tests::cut_plan_warns_of_a_stale_date
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-3
     kind: functional
     text: WHEN kanbanr release redate runs before the cut, THE SYSTEM SHALL commit today's date onto the release branch, move main with it if main holds the release, and say to push again; once shipped it SHALL refuse
@@ -70,7 +70,7 @@ definition:
     - name: local_mode::cli_release_redate
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   approval:
     by: Venkatraman B
     at: 2026-11-25T14:29:47.951287444Z
@@ -123,4 +123,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T13:15:56.237214384Z
-updated_at: 2026-11-26T18:54:18.000153995Z
+updated_at: 2026-11-27T00:32:01.68086614Z

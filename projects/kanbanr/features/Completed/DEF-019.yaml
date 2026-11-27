@@ -62,7 +62,7 @@ definition:
     - name: tests::signing_off_a_planned_item_waits_for_the_cut
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     violates: FEAT-204/R-1
   - id: R-2
     kind: functional
@@ -71,11 +71,11 @@ definition:
     - name: tests::finishing_the_last_task_of_a_planned_item_waits_for_the_cut
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: tests::a_batch_that_ticks_the_last_task_waits_for_the_cut
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-3
     kind: functional
     text: WHEN a release is cut, THE SYSTEM SHALL move each planned item whose work is done and whose end gate holds to its end status, including an item that waited for the cut
@@ -83,7 +83,7 @@ definition:
     - name: tests::the_cut_moves_an_item_that_waited_for_it
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-4
     kind: functional
     text: WHERE a project has releases switched off, or an item is planned into no release or into a release already cut, THE SYSTEM SHALL finish the item on its last task or sign-off as before
@@ -91,11 +91,11 @@ definition:
     - name: tests::an_item_in_no_release_still_finishes_on_its_last_task
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: tests::auto_advance_respects_the_gate
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-5
     kind: functional
     text: IF a person moves an item planned into a release that has not been cut to an end status, by move, finish, a batch or the monitor, and gives no reason, THEN THE SYSTEM SHALL refuse and say how to proceed; WHEN a reason is given, THE SYSTEM SHALL make the move and keep the reason on the item
@@ -103,11 +103,11 @@ definition:
     - name: tests::a_planned_item_cannot_be_moved_to_its_end_without_a_reason
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: tests::a_reason_lets_a_person_move_it_and_stays_on_the_item
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-6
     kind: functional
     text: WHEN a release is cut, THE SYSTEM SHALL move its planned items to their end status without asking for a reason
@@ -115,7 +115,7 @@ definition:
     - name: tests::the_cut_moves_a_held_item_without_a_reason
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-7
     kind: functional
     text: WHERE the TOGAF process is used, THE SYSTEM SHALL offer no move from Implementation straight to Operations, so that an item passes Migration, where its branch is merged and its docs sign-off is asked
@@ -123,7 +123,7 @@ definition:
     - name: config::tests::togaf_has_no_edge_from_implementation_to_operations
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-8
     kind: functional
     text: WHEN an item is held for the cut, THE SYSTEM SHALL name the release and the end status in the held reason shown by the CLI after `task` and `signoff`, in the same words every surface uses
@@ -131,7 +131,7 @@ definition:
     - name: local_mode::signoff_release_says_the_item_waits_for_the_cut
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-9
     kind: functional
     text: THE SYSTEM SHALL describe in the TOGAF, agile and Scrum guides, the processes page and the skill that a sign-off or the last task leaves a planned item in place and that the cut moves it to its end status
@@ -170,4 +170,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-05T16:29:53.887135337Z
-updated_at: 2026-11-26T18:54:18.000801261Z
+updated_at: 2026-11-27T00:32:01.681505362Z

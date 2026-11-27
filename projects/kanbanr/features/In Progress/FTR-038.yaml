@@ -123,11 +123,11 @@ definition:
     - name: reviewgroups::tests::waiting_decisions_are_grouped_by_the_decision_they_need
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: review_groups::the_summary_counts_each_group_and_hides_the_empty_ones
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: web::check_review_tabs_carry_counts_and_open_the_largest_group
       kind: unit
       state: green
@@ -147,7 +147,7 @@ definition:
     - name: reviewgroups::tests::a_manual_check_not_yet_due_is_not_counted_in_its_group
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: web::check_review_select_all_ticks_and_unticks_without_error
       kind: unit
       state: green
@@ -167,11 +167,11 @@ definition:
     - name: write::tests::a_group_decision_records_one_verdict_per_item_in_one_commit
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: review_groups::a_group_decision_from_the_monitor_records_each_verdict_as_the_person
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: web::check_review_group_action_asks_first_naming_the_items
       kind: unit
       state: green
@@ -183,7 +183,7 @@ definition:
     - name: reviewgroups::tests::a_row_the_page_blocks_on_drift_is_refused_by_the_decision
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-4
     kind: functional
     text: IF a group decision names items that need different decisions, or Claude sends it, THEN THE SYSTEM SHALL refuse the whole request and change nothing
@@ -191,11 +191,11 @@ definition:
     - name: review_groups::a_group_decision_that_mixes_decisions_or_comes_from_claude_is_refused
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: origin::tests::a_group_decision_is_a_verdict_refused_to_claude
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-5
     kind: functional
     text: "WHILE a group holds open records Claude prepared, THE SYSTEM SHALL show each in its decision's row with its fields and sources and SHALL leave every row unselected when the group loads, so that a selection holds only rows the person ticked, a whole batch selectable with one press of its own button (decided 18 Nov 2026: never preselect); WHEN the person's selection is exactly one prepared batch, the button SHALL read Confirm all N, ask first like every group action, and on the second press confirm the batch through FTR-037's batch route in one commit"
@@ -226,8 +226,8 @@ definition:
     tests:
     - name: review_groups::a_rows_evidence_is_read_alone
       kind: integration
-      state: red
-      checked_rev: 981eec4faea4
+      state: green
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-8
     kind: nfr
     text: WHERE the board holds 400 items, THE SYSTEM SHALL answer the Review summary in under 50 ms and a group's rows in under 150 ms once the board revision is warm
@@ -242,7 +242,7 @@ definition:
     - name: review_groups::the_summary_and_a_group_slice_meet_their_budgets
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-9
     kind: nfr
     text: THE SYSTEM SHALL draw each waiting decision on the Review page as a single-line row 36 px high with its properties as pills, and SHALL keep the open group's header with its selection and action button in view at the top of the group while its rows scroll, because the person chose dense rows over cards (the page measured 17,200 px) and an action bar beside the selection it acts on (decided 16 Nov 2026)
@@ -1130,4 +1130,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-15T15:14:07.757743325Z
-updated_at: 2026-11-26T18:54:38.774295484Z
+updated_at: 2026-11-27T00:32:01.680600431Z

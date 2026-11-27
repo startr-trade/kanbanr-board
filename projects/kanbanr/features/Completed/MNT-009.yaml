@@ -63,15 +63,15 @@ definition:
     - name: vocab::tests::iso_tags_are_stored_in_their_canonical_spelling
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: vocab::tests::a_tag_carried_unchanged_is_kept_as_stored
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::feature_define_stores_the_canonical_iso_spelling
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: IF a definition write adds or changes an ISO 25010 tag that is not one of the nine characteristics, THEN THE SYSTEM SHALL refuse the write, naming the nine, and naming Flexibility for Portability
@@ -79,7 +79,7 @@ definition:
     - name: vocab::tests::an_unknown_iso_tag_is_refused_with_the_nine_and_portability_names_flexibility
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-3
     kind: functional
     text: WHEN adr new writes a decision, THE SYSTEM SHALL store its Zachman columns as What, How, Where, Who, When or Why, its quality tags in canonical ISO 25010 spelling and its layer as conceptual, logical or physical, and SHALL refuse any other value, naming the known ones
@@ -87,11 +87,11 @@ definition:
     - name: adr::tests::adr_new_writes_one_spelling_and_refuses_an_unknown_value
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::adr_new_refuses_an_unknown_zachman_column
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-4
     kind: functional
     text: THE SYSTEM SHALL read an ADR's Zachman columns, quality tags and layer in their canonical form whatever their case in the file, keeping a value it does not know as written
@@ -99,7 +99,7 @@ definition:
     - name: adr::tests::an_adr_is_read_in_canonical_form_whatever_its_case
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-5
     kind: functional
     text: THE SYSTEM SHALL count requirement and ADR quality tags and ADR Zachman columns by their canonical form in every derived count, so that two spellings of one value count once
@@ -107,11 +107,11 @@ definition:
     - name: doctor::tests::a_quality_spelled_two_ways_counts_as_one
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: vocab::tests::the_tallies_count_each_value_once_whatever_its_spelling
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-6
     kind: functional
     text: "WHEN the doctor runs, THE SYSTEM SHALL warn of each ADR that names a Zachman column other than What, How, Where, Who, When or Why, naming the ADR and the value, and SHALL never hold anything for it (the person's choice, 16 Nov 2026: an unknown value is kept as written so the board loads, so it must be shown)"
@@ -119,7 +119,7 @@ definition:
     - name: doctor::tests::doctor_warns_of_an_adr_naming_an_unknown_zachman_column
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   approval:
     by: Claude
     at: 2026-11-16T18:34:36.372435033Z
@@ -430,4 +430,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T08:08:10.320667042Z
-updated_at: 2026-11-26T18:54:18.102433327Z
+updated_at: 2026-11-27T00:32:01.774717787Z

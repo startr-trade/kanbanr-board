@@ -65,19 +65,19 @@ definition:
     - name: background::tests::a_burst_of_triggers_runs_drift_once_more_after_the_current_run
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: background::tests::a_code_head_change_triggers_a_run
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: background::tests::a_slices_event_for_the_project_triggers_a_run
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: background::tests::a_pass_triggers_no_second_pass_through_its_own_drift_event
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL keep each project's latest finished drift result with the board revision and code revision it was computed at, when it finished and how long it took, and SHALL serve it without computing
@@ -85,19 +85,19 @@ definition:
     - name: background::tests::the_latest_result_carries_its_revisions_and_time
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: monitor_reads::drift_latest_answers_from_the_last_run_without_computing
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: memo::tests::drift_latest_is_never_memoised
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: background::tests::a_finished_run_sends_a_drift_slices_event
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-3
     kind: functional
     text: WHILE a newer drift run is going, THE SYSTEM SHALL serve the last finished result marked as recomputing, and before any run has finished it SHALL answer computing with no flags
@@ -105,11 +105,11 @@ definition:
     - name: background::tests::a_run_in_progress_is_reported_beside_the_last_result
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: background::tests::before_the_first_run_finishes_the_state_is_computing
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-4
     kind: functional
     text: IF the daemon has no code repository for a project, THEN THE SYSTEM SHALL answer that project's latest drift as unavailable with the reason, and SHALL start no run for it
@@ -117,7 +117,7 @@ definition:
     - name: background::tests::without_a_code_repository_drift_is_unavailable_and_never_runs
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-5
     kind: functional
     text: IF a drift run fails, THEN THE SYSTEM SHALL keep serving the previous result and SHALL report the error and when it happened
@@ -125,7 +125,7 @@ definition:
     - name: background::tests::a_failed_run_keeps_the_last_result_and_names_the_error
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-6
     kind: functional
     text: THE SYSTEM SHALL never write a background result to the board
@@ -133,7 +133,7 @@ definition:
     - name: background::tests::a_run_writes_nothing_to_the_board
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-7
     kind: functional
     text: WHEN a background pass runs, THE SYSTEM SHALL first compute the registered summary reads of the project into the memo, and only then run drift
@@ -141,7 +141,7 @@ definition:
     - name: background::tests::a_pass_warms_the_summary_routes_before_drift
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-8
     kind: functional
     text: WHEN the monitor shows a drift result, THE SYSTEM SHALL label it with the revision and age it was computed at, say recomputing while a newer run is going, and say that drift is unavailable when the monitor has no code repository
@@ -168,7 +168,7 @@ definition:
     - name: routes::tests::drift_latest_loads_no_board
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-10
     kind: functional
     text: THE SYSTEM SHALL keep background drift results in memory only, writing no cache file inside or outside the board, so that a restarted daemon answers computing until its first run finishes
@@ -176,7 +176,7 @@ definition:
     - name: background::tests::a_new_worker_starts_computing_and_reads_no_earlier_result
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   approval:
     by: Claude
     at: 2026-11-25T09:51:18.476858291Z
@@ -860,4 +860,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T08:08:06.663147461Z
-updated_at: 2026-11-26T18:54:18.07437239Z
+updated_at: 2026-11-27T00:32:01.749924825Z

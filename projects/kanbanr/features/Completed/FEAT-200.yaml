@@ -80,7 +80,7 @@ definition:
     - name: dispatch::tests::write_reports_diagram_warnings
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: WHILE `diagrams.strict` is off (the default), THE SYSTEM SHALL complete the write and return findings as `diagram_warnings`, which the CLI prints on stderr.
@@ -88,11 +88,11 @@ definition:
     - name: dispatch::tests::write_reports_diagram_warnings
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::cli_feature_add_prints_diagram_warning
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-3
     kind: functional
     text: WHILE `diagrams.strict` is on, IF the written text has a finding, THE SYSTEM SHALL refuse the write, change nothing (for a batch, nothing at all), and name each finding.
@@ -100,11 +100,11 @@ definition:
     - name: store::tests::strict_diagrams_refuse_the_write
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: store::tests::strict_diagrams_refuse_the_whole_batch
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-4
     kind: functional
     text: THE SYSTEM SHALL report an empty block (`empty_block`) and a first significant line naming no diagram type Pele knows (`unknown_type`).
@@ -200,7 +200,7 @@ definition:
     - name: doctor::tests::doctor_lists_diagram_findings
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-12
     kind: functional
     text: THE SYSTEM SHALL accept `diagrams_valid` in any gate's `requires` or `warns` (`process check`, workflow save) and list it with its meaning in `process checks`.
@@ -208,15 +208,15 @@ definition:
     - name: readiness::tests::diagrams_valid_in_vocabulary
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: readiness::tests::the_guides_check_table_matches_process_checks
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::cli_process_check_accepts_diagrams_valid
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-13
     kind: functional
     text: WHEN an item moves into a status whose gate requires `diagrams_valid`, THE SYSTEM SHALL lint its spec and each `affects_docs` doc at that moment and, IF any finding exists, refuse the move naming file, block, line and rule for each.
@@ -224,7 +224,7 @@ definition:
     - name: readiness::tests::diagrams_valid_gate_blocks_and_names_findings
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-14
     kind: functional
     text: WHEN the review page shows an item, THE SYSTEM SHALL parse every block of its spec and `affects_docs` with Pele, list each error with file, block, line and a link to the source, and keep Approve/Ratify disabled until all parse.
@@ -292,11 +292,11 @@ definition:
     - name: config::tests::diagrams_config_defaults_off_and_round_trips
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::cli_config_diagrams_strict_toggles
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-18
     kind: functional
     text: "THE SYSTEM SHALL carry diagram guidance in the skill: quote flowchart labels; keep sequence messages to plain words; never use `end` as an id; run `kanbanr doctor` after writing diagrams."
@@ -304,7 +304,7 @@ definition:
     - name: skill::tests::skill_carries_diagram_guidance
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   approval:
     by: Venkatraman B
     at: 2026-11-25T14:30:20.514650357Z
@@ -434,4 +434,4 @@ history:
   from: Completed
   to: Completed
 created_at: 2026-10-20T08:37:04.774863548Z
-updated_at: 2026-11-26T18:54:18.030552925Z
+updated_at: 2026-11-27T00:32:01.710573938Z

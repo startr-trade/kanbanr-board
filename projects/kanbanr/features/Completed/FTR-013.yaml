@@ -86,15 +86,15 @@ definition:
     - name: docdrift::tests::names_are_read_from_a_diff_by_pattern
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: docdrift::tests::documentation_files_contribute_no_names
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: docdrift::tests::item_changes_come_from_commits_that_reference_the_item
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: WHEN the docs and items linked to an item are listed, THE SYSTEM SHALL include the docs its affects_docs names, the docs whose front matter items or refs name it, the ADRs whose affects name it, the docs and items whose text links it, and the docs and items its own spec links
@@ -102,7 +102,7 @@ definition:
     - name: docdrift::tests::linked_texts_come_from_affects_front_matter_adr_and_links
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-3
     kind: functional
     text: WHEN a linked text contains one of the names as a whole token (a config key, check or status name only inside a code span; a subcommand only on a line that says kanbanr) and held that name when the commit that changed it was made, THE SYSTEM SHALL flag it with the names found and their lines, and SHALL keep the flag open through later edits to the text until a recorded check covers the commit and those edits (DEF-050)
@@ -110,15 +110,15 @@ definition:
     - name: docdrift::tests::a_text_naming_a_changed_name_is_flagged_with_its_lines
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: docdrift::tests::a_text_changed_after_the_commit_is_not_flagged
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: docdrift::tests::code_span_only_names_are_not_matched_in_prose
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-4
     kind: functional
     text: "THE SYSTEM SHALL flag by the same input and rule every time and SHALL NOT judge prose: a flag says which text names which changed name, never that the text is wrong"
@@ -126,7 +126,7 @@ definition:
     - name: docdrift::tests::the_same_board_and_history_give_the_same_flags
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-5
     kind: functional
     text: WHEN the docs-folded sign-off is offered for an item with flags, THE SYSTEM SHALL list each flag on its Review entry, and SHALL accept the sign-off only when each flag is settled by a check Claude recorded (still right, with why, or a filed correction) or by the request
@@ -149,7 +149,7 @@ definition:
     - name: models::tests::a_signoff_records_what_was_checked_and_reads_without_it
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-7
     kind: functional
     text: WHEN an item is merged by kanbanr, THE SYSTEM SHALL list the flags for it in the move's result, on stderr for the CLI
@@ -165,7 +165,7 @@ definition:
     - name: local_mode::drift_lists_flags_for_the_board_as_text_and_json
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: the_drift_route_answers_with_the_same_flags_as_the_command
       kind: unit
       state: green
@@ -264,4 +264,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T14:27:48.243534452Z
-updated_at: 2026-11-26T18:54:18.047134186Z
+updated_at: 2026-11-27T00:32:01.725349119Z

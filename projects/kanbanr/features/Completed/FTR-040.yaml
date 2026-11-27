@@ -67,15 +67,15 @@ definition:
     - name: boards::tests::open_lists_each_boards_projects_in_list_order
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: several_boards::one_server_lists_both_boards_projects
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: several_boards::a_project_route_answers_from_its_own_board
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: "THE SYSTEM SHALL serve boards given with `--board` read-only: it SHALL refuse `--board` together with `--allow-writes` or `--allow-remote-writes`, mount no write route, report `writes: false` in `/api/meta`, and write nothing into any board folder"
@@ -83,15 +83,15 @@ definition:
     - name: view_daemon::serve_with_board_refuses_allow_writes
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: several_boards::write_routes_are_absent_with_boards
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: several_boards::no_board_folder_changes_while_served
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-3
     kind: functional
     text: IF a `--board` path has no `projects/` folder, two paths end in the same folder name, two boards hold a project of the same id, or `--data-dir` is given with `--board`, THEN THE SYSTEM SHALL exit non-zero before it binds, with one message naming the boards and the project concerned
@@ -99,19 +99,19 @@ definition:
     - name: boards::tests::a_folder_without_projects_is_refused
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: boards::tests::two_boards_with_one_name_are_refused
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: boards::tests::a_project_on_two_boards_is_refused_naming_both
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: view_daemon::serve_with_board_and_data_dir_is_refused
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-4
     kind: functional
     text: WHILE several boards are served, THE SYSTEM SHALL answer each project's git-backed reads (activity, approval and sign-off revisions, drift, retros, view IDs) from that project's own board repository
@@ -119,11 +119,11 @@ definition:
     - name: boards::tests::each_boards_store_reads_its_own_folder
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: several_boards::each_projects_activity_comes_from_its_own_board
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-5
     kind: functional
     text: WHEN an item depends on a project that another served board holds, THE SYSTEM SHALL show the dependency as external, as its chip followed by the text '(board <name>, not resolved here)', and SHALL NOT resolve it against that board
@@ -131,7 +131,7 @@ definition:
     - name: several_boards::a_dependency_on_another_boards_project_is_not_resolved
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: web::check_feature_page_marks_a_dependency_on_another_board_external
       kind: unit
       state: green
@@ -143,7 +143,7 @@ definition:
     - name: several_boards::a_change_on_the_second_board_fires_its_projects_event
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-7
     kind: functional
     text: IF a board gains, after the server started, a project that an earlier board in the list already holds, THEN THE SYSTEM SHALL keep serving it from the earlier board, say so once on standard error, and report the conflict in the board list
@@ -151,11 +151,11 @@ definition:
     - name: boards::tests::a_project_added_later_to_a_second_board_is_served_from_the_first
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: several_boards::the_board_list_reports_a_later_conflict
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-8
     kind: functional
     text: WHEN `GET /api/boards` is requested, THE SYSTEM SHALL answer every served board in list order with its name, its projects, its last commit and that commit's time, the kanbanr that last wrote it, and why its history cannot be read when it cannot, and no server path
@@ -163,11 +163,11 @@ definition:
     - name: several_boards::the_board_list_names_each_boards_projects_and_last_commit
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: boards::tests::a_board_that_is_not_a_repository_is_served_and_says_why_it_has_no_history
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: server::contract_matches_openapi
       kind: integration
       state: green
@@ -191,11 +191,11 @@ definition:
     - name: several_boards::a_list_of_one_board_serves_as_the_data_folder_did
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: view_daemon::view_daemon_serves_local_data_without_auth
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-11
     kind: functional
     text: "WHILE several boards are served, THE SYSTEM SHALL answer a read that spans projects (portfolio, doctor, ready, blocked, graph, gantt, critical path, query) from one board only: the board named by `?board=<name>`, else the first board given, and SHALL merge nothing across boards"
@@ -203,7 +203,7 @@ definition:
     - name: several_boards::a_global_read_answers_the_first_board_unless_one_is_named
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   approval:
     by: Claude
     at: 2026-11-25T09:13:58.663694472Z
@@ -679,4 +679,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T05:53:06.779654382Z
-updated_at: 2026-11-26T18:54:18.069095382Z
+updated_at: 2026-11-27T00:32:01.745526166Z

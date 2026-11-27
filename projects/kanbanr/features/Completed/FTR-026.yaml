@@ -68,11 +68,11 @@ definition:
     - name: releases::tests::the_tag_stage_tags_but_does_not_ship_when_stages_follow
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: releases::tests::items_stay_held_between_the_tag_and_the_last_stage
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: WHEN a release is promoted into a stage after the cut, THE SYSTEM SHALL record the stage with who confirmed it, when and an optional note of what they checked, and SHALL run no action
@@ -80,11 +80,11 @@ definition:
     - name: releases::tests::a_confirmation_records_who_when_and_the_note
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::release_promote_note_is_kept_on_the_stage_change
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-3
     kind: functional
     text: "WHEN the last stage is entered, THE SYSTEM SHALL ship the release: move each planned item whose end gate holds to its end status, write the release notes, record shipped_at, and carry what could not ship"
@@ -92,11 +92,11 @@ definition:
     - name: releases::tests::the_last_stage_ships_the_release_and_moves_the_items
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: releases::tests::a_project_whose_tag_stage_is_last_ships_at_the_tag_as_before
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-4
     kind: functional
     text: WHEN a release has been tagged and not shipped, THE SYSTEM SHALL show on the Releases page the newest recorded result of the tag gate for the tag commit, with its link and note, or say that none is recorded and offer to record one
@@ -104,7 +104,7 @@ definition:
     - name: releases::tests::the_plan_carries_the_tag_result
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: "manual: after a cut with stages following, the Releases page shows the recorded result for the tag, or Record result when there is none"
       kind: manual
       state: planned
@@ -115,7 +115,7 @@ definition:
     - name: releases::tests::a_red_tag_result_withholds_the_next_stage
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: "manual: record a failed result for the tag, see Run again and Start a patch release and no confirm button; record a passed one and see the confirm button"
       kind: manual
       state: planned
@@ -126,11 +126,11 @@ definition:
     - name: releases::tests::a_patch_from_a_red_tag_files_a_defect_and_supersedes_the_parent
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::release_patch_from_a_failed_tag_result
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-7
     kind: functional
     text: THE SYSTEM SHALL treat a stage confirmation, the tag promotion and Start a patch release as verdicts the user gives on the monitor, which the guard refuses when Claude runs them
@@ -138,7 +138,7 @@ definition:
     - name: local_mode::the_guard_refuses_release_confirmation_from_claude
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-8
     kind: functional
     text: "WHERE a project's stages have no stage after the tag and no gate judges the tag, THE SYSTEM SHALL behave as before: tagging ships the release; WHERE a gate judges the tag, THE SYSTEM SHALL leave the release tagged until a passed result for the tag's commit is recorded, which ships it (DEF-049)"
@@ -146,11 +146,11 @@ definition:
     - name: releases::tests::a_project_whose_tag_stage_is_last_ships_at_the_tag_as_before
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: releases::tests::an_older_board_reads_without_change
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-9
     kind: nfr
     text: THE SYSTEM SHALL name no CI product, git host or workflow file in the stage, page or guide text this item adds
@@ -165,7 +165,7 @@ definition:
     - name: tests::gate_text_names_no_ci_product
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   approval:
     by: Venkatraman B
     at: 2026-11-15T02:47:11.166528099Z
@@ -237,4 +237,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-06T02:44:22.337350976Z
-updated_at: 2026-11-26T18:54:18.053915824Z
+updated_at: 2026-11-27T00:32:01.731533291Z

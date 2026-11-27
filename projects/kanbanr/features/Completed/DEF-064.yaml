@@ -59,15 +59,15 @@ definition:
     - name: origin::tests::a_ratification_after_a_second_override_at_the_same_revision_is_not_a_repeat
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: origin::tests::ratifying_a_second_override_at_a_ratified_revision_records_it_and_leaves_the_queue
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::a_second_override_at_a_ratified_revision_is_ratified_again_from_the_terminal
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: IF a ratification repeats the latest one on an unchanged definition and no override Claude made waits for one, THEN THE SYSTEM SHALL record nothing and answer who ratified it first, when and from where
@@ -75,11 +75,11 @@ definition:
     - name: origin::tests::ratifying_a_second_override_at_a_ratified_revision_records_it_and_leaves_the_queue
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: origin::tests::a_second_identical_approval_records_nothing
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-3
     kind: functional
     text: WHILE the Approve or Ratify button on the Review page is disabled, THE SYSTEM SHALL show beside it one sentence that says what is missing and who provides it
@@ -257,4 +257,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-15T07:49:43.365924463Z
-updated_at: 2026-11-26T18:54:18.006838584Z
+updated_at: 2026-11-27T00:32:01.686982118Z

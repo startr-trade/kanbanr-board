@@ -54,15 +54,15 @@ definition:
     - name: coderepo::tests::work_since_counts_only_a_branchs_own_non_merge_commits
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: gitmodel::tests::line_branches_names_main_integration_sprints_and_releases_that_exist
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: agentscope::tests::a_catch_up_merge_is_not_agent_work_ahead_of_the_board
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     violates: FEAT-214/R-9
   - id: R-2
     kind: functional
@@ -71,11 +71,11 @@ definition:
     - name: coderepo::tests::work_since_counts_only_a_branchs_own_non_merge_commits
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: agentscope::tests::a_catch_up_merge_is_not_agent_work_ahead_of_the_board
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     violates: FEAT-214/R-9
   - id: R-3
     kind: functional
@@ -84,15 +84,15 @@ definition:
     - name: agentscope::tests::a_catch_up_merge_is_not_agent_work_ahead_of_the_board
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::scope_drift_ignores_a_sprint_catch_up_merge
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::the_stop_hook_does_not_block_a_session_over_a_catch_up_merge
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     violates: FEAT-214/R-9
   approval:
     by: Venkatraman B
@@ -258,4 +258,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-14T18:55:11.869057951Z
-updated_at: 2026-11-26T18:54:18.006608628Z
+updated_at: 2026-11-27T00:32:01.686781271Z

@@ -73,15 +73,15 @@ definition:
     - name: git::tests::commit_write_waits_out_a_held_index_lock
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: git::tests::commit_write_retries_when_head_moved_under_it
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: write::tests::a_write_whose_commit_meets_a_locked_index_waits_and_commits
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: IF a board write's commit cannot be made, THEN THE SYSTEM SHALL put every file the write changed back as the last commit has it, report that nothing was changed and why, and exit non-zero
@@ -89,23 +89,23 @@ definition:
     - name: git::tests::commit_write_gives_up_after_its_wait_and_names_the_lock
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: git::tests::restore_to_head_puts_back_changed_and_removes_new_files
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: write::tests::a_write_whose_commit_cannot_be_made_leaves_the_board_as_it_was
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: write::tests::a_dispatch_that_fails_halfway_leaves_the_board_as_it_was
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::a_write_that_cannot_commit_exits_non_zero_and_changes_nothing
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-3
     kind: functional
     text: WHEN kanbanr runs git on a board to read it, THE SYSTEM SHALL run it without git's optional locks, so that a read never takes or rewrites the board's git index
@@ -113,7 +113,7 @@ definition:
     - name: coderepo::tests::a_read_never_rewrites_the_index
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-4
     kind: functional
     text: WHILE another kanbanr process holds the board's write lock, THE SYSTEM SHALL wait for it at most the lock wait (120 s unless KANBANR_LOCK_WAIT_SECS says otherwise), and IF the wait runs out THEN THE SYSTEM SHALL change nothing and name the holding process, its operation and since when it has held the lock
@@ -121,7 +121,7 @@ definition:
     - name: write::tests::a_write_waits_for_the_lock_at_most_its_bound_and_names_the_holder
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-5
     kind: functional
     text: IF a board write stops at any step before its commit (killed, crashed or power lost), THEN THE SYSTEM SHALL, at the next write, put that write's changes back as the last commit has them and say which write and files it put back; and IF it stopped after its commit, THEN THE SYSTEM SHALL keep that commit as the write's only record
@@ -129,23 +129,23 @@ definition:
     - name: local_mode::a_write_killed_at_each_step_is_committed_once_or_not_at_all
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: writejournal::tests::recover_after_a_commit_only_clears_the_journal
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: writejournal::tests::recover_restores_only_what_the_dead_write_changed
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: writejournal::tests::the_journal_lives_in_the_git_dir_and_is_never_tracked
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: write::tests::a_write_after_a_dead_one_reports_what_was_put_back
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-6
     kind: nfr
     text: WHILE several kanbanr processes write one board and other programs run git on it, THE SYSTEM SHALL commit every write that reports success exactly once, holding only that write's files, and leave the board with no uncommitted change
@@ -160,7 +160,7 @@ definition:
     - name: local_mode::concurrent_writers_and_readers_commit_every_write_exactly_once
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-7
     kind: functional
     text: WHEN an unscoped write commits on a board with changes not made through kanbanr, THE SYSTEM SHALL name those files in the commit's message and in the write's warnings
@@ -168,7 +168,7 @@ definition:
     - name: write::tests::changes_made_outside_kanbanr_are_named_in_the_commit_that_takes_them
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-8
     kind: functional
     text: WHEN a text check has been prepared for a flagged text, THE SYSTEM SHALL count it as settling that text for as long as the text is the one it checked and no later commit or edit names it again, whatever is written to the target item's tasks, tests, history or status
@@ -176,15 +176,15 @@ definition:
     - name: prepared::tests::a_text_check_still_settles_after_a_task_or_test_write_on_its_target
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: prepared::tests::a_text_check_lapses_when_its_target_text_changes
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: prepared::tests::a_text_check_still_settles_after_its_target_item_moves
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-9
     kind: functional
     text: WHERE a text check was prepared before text hashes were recorded, THE SYSTEM SHALL count it as settling its text while the text has not changed since the time the check recorded
@@ -192,11 +192,11 @@ definition:
     - name: prepared::tests::a_record_made_before_text_hashes_settles_while_the_text_is_unchanged
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: prepared::tests::a_settlement_made_before_this_version_covers_a_flag_with_no_edits
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   approval:
     by: Venkatraman B
     at: 2026-11-17T10:41:32.459816766Z
@@ -525,4 +525,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T23:19:40.449979573Z
-updated_at: 2026-11-26T18:54:18.0203033Z
+updated_at: 2026-11-27T00:32:01.700192338Z

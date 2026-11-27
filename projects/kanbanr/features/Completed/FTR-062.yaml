@@ -84,15 +84,15 @@ definition:
     - name: buildplan::tests::default_slots_leave_two_vcpus_free
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: buildrun::tests::a_job_waits_for_a_free_slot_and_no_more_than_the_slots_run_at_once
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::config_build_shows_and_sets_the_build_settings
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: WHEN several commands wait for a slot, THE SYSTEM SHALL give the next free slot to a task on the critical path first, then to any other task, then to a command for no task, each in order of arrival
@@ -100,11 +100,11 @@ definition:
     - name: buildplan::tests::waiting_jobs_are_served_by_priority_then_arrival
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: buildrun::tests::a_critical_path_task_takes_the_next_free_slot_first
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-3
     kind: functional
     text: WHEN a command run through `kanbanr build run` ends, THE SYSTEM SHALL append a row with its task, kind, tier, command, slot, time waiting, time running, exit status and compiler-cache hits and misses to the repository's build log, never trimmed
@@ -112,11 +112,11 @@ definition:
     - name: buildplan::tests::build_rows_are_appended_and_read_back_by_task
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: buildrun::tests::each_run_is_recorded_with_its_task_wait_and_run_time
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-4
     kind: functional
     text: WHERE sccache is installed and not turned off, THE SYSTEM SHALL compile every worktree's cargo commands through the project's own sccache server and cache, started with the main checkout and every worktree as base directories, restarting it for a new worktree only when no build of the project is running
@@ -124,15 +124,15 @@ definition:
     - name: buildplan::tests::the_build_env_points_cargo_at_the_projects_compiler_cache_with_every_worktree_as_a_base_dir
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: buildrun::tests::the_cache_server_is_restarted_for_new_worktrees_only_when_no_build_runs
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: buildrun::tests::the_cache_server_holds_no_lock_of_the_build_that_started_it
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-5
     kind: functional
     text: WHERE the project configures the mold linker and mold is on the PATH of a Linux machine, THE SYSTEM SHALL link through it, and otherwise SHALL leave the toolchain's linker
@@ -140,7 +140,7 @@ definition:
     - name: buildplan::tests::mold_is_used_only_where_configured_and_present
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-6
     kind: functional
     text: WHEN the monitor is built through `kanbanr build web`, THE SYSTEM SHALL key the bundle by the content of the web sources and package files, reuse a cached bundle with the same key from any worktree instead of building, and point cargo builds run through `kanbanr build run` at it
@@ -148,15 +148,15 @@ definition:
     - name: buildplan::tests::the_web_bundle_key_follows_its_sources_only
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::build_web_reuses_the_cached_bundle_for_unchanged_sources
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: buildrun::tests::a_kept_bundle_for_the_current_sources_goes_to_the_build
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-7
     kind: functional
     text: WHEN `kanbanr build affected` or `kanbanr build check` runs for a tier, THE SYSTEM SHALL choose, from the files changed since the base and cargo's dependency graph, the changed modules' tests and the dependents' compile checks for a task, the changed crates' and their dependents' tests for a merge into an item, and the full suite for a merge into the line or for a change to the lockfile, the toolchain, cargo's configuration or a build script
@@ -164,27 +164,27 @@ definition:
     - name: buildplan::tests::a_task_check_runs_the_changed_modules_tests_and_checks_dependents
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: buildplan::tests::a_merge_check_tests_the_changed_crates_and_their_dependents
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: buildplan::tests::a_lockfile_toolchain_or_build_script_change_runs_the_full_suite
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: buildplan::tests::web_and_docs_changes_run_their_checks_only
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: buildplan::tests::a_crate_with_a_library_runs_its_modules_through_the_library
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: buildplan::tests::a_line_check_without_a_rust_workspace_runs_no_cargo_checks
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-8
     kind: functional
     text: WHEN `kanbanr build queue run` processes queued branches, THE SYSTEM SHALL merge them onto their target's current tip one batch at a time, critical path first, run the tier's check on the merged result in a detached worktree, move the target only when the check passes and the tip has not moved, and IF the check fails or a branch conflicts THEN SHALL leave the target unchanged, refuse that branch with its reason and go on with the next
@@ -192,27 +192,27 @@ definition:
     - name: buildplan::tests::the_queue_takes_entries_by_priority_and_batches_one_target
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: buildplan::tests::a_red_batch_is_retried_one_entry_at_a_time
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::the_merge_queue_integrates_branches_one_at_a_time_on_the_last
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::the_merge_queue_refuses_a_red_or_conflicting_branch_and_leaves_the_line
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: mergequeue::tests::the_failed_checks_are_read_from_a_check_runs_summary
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::a_build_scoped_agent_may_not_run_the_merge_queue
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-9
     kind: functional
     text: WHEN `kanbanr build bench` runs, THE SYSTEM SHALL time a cold and a warm worktree build and a typical task's check, each without and with the co-ordination settings, and SHALL keep every timing as a raw row
@@ -220,7 +220,7 @@ definition:
     - name: local_mode::build_bench_records_before_and_after_rows_for_each_scenario
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: "walkthrough: build bench on the repository records cold, warm and task-check rows before and after, and the rows are kept in a board doc"
       kind: walkthrough
       state: planned
@@ -238,7 +238,7 @@ definition:
     - name: buildrun::tests::a_free_slot_adds_under_200_ms
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   approval:
     by: Claude
     at: 2026-11-17T13:04:34.222536385Z
@@ -681,4 +681,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T18:15:22.775171094Z
-updated_at: 2026-11-26T18:54:18.095827432Z
+updated_at: 2026-11-27T00:32:01.768806242Z

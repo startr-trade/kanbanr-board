@@ -70,19 +70,19 @@ definition:
     - name: local_mode::git_tidy_deletes_merged_branches_after_one_confirmation_and_keeps_unmerged_ones
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: gitdrift::tests::tidy_lists_finished_merged_item_branches_and_merged_agent_branches_only
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: coderepo::tests::delete_merged_branch_refuses_an_unmerged_or_checked_out_branch
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::sprint_close_says_when_merged_branches_can_go
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: WHEN a build scope is revoked and its agent branch is merged, THE SYSTEM SHALL delete that branch
@@ -90,15 +90,15 @@ definition:
     - name: agentscope::tests::revoking_a_scope_deletes_its_merged_agent_branch
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: agentscope::tests::revoking_a_scope_keeps_an_unmerged_agent_branch
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: agentscope::tests::claim_records_the_agent_branch_only_for_a_worktree_agent_name
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   approval:
     by: Venkatraman B
     at: 2026-11-13T15:11:06.880020115Z
@@ -155,4 +155,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-13T14:58:05.120618538Z
-updated_at: 2026-11-26T18:54:18.005375184Z
+updated_at: 2026-11-27T00:32:01.685712596Z

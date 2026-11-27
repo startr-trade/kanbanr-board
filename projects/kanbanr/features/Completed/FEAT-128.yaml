@@ -55,7 +55,7 @@ definition:
     - name: git::tests::the_first_commit_carries_the_users_identity
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL NOT write a placeholder identity into a data repository's git config.
@@ -63,7 +63,7 @@ definition:
     - name: git::tests::a_new_repository_gets_no_placeholder_identity
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-3
     kind: functional
     text: IF no identity is known for a data repository, THE SYSTEM SHALL refuse to commit and name the command that sets one.
@@ -71,7 +71,7 @@ definition:
     - name: git::tests::no_identity_refuses_to_commit
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-4
     kind: functional
     text: WHEN kanbanr init is given --author and --email, THE SYSTEM SHALL set that identity before the first commit.
@@ -79,7 +79,7 @@ definition:
     - name: tests::init_sets_the_identity_before_the_first_commit
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-5
     kind: functional
     text: WHILE a data repository's config holds the placeholder identity kanbanr <kanbanr@local>, THE SYSTEM SHALL treat it as no identity, and doctor SHALL report it with the fix.
@@ -87,7 +87,7 @@ definition:
     - name: doctor::tests::a_placeholder_identity_is_reported
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   approval:
     by: Venkatraman B
     at: 2026-09-30T16:01:58.268642649Z
@@ -112,4 +112,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-30T16:01:26.352592872Z
-updated_at: 2026-11-26T18:54:18.027799523Z
+updated_at: 2026-11-27T00:32:01.707959963Z

@@ -69,7 +69,7 @@ definition:
     - name: agentscope::tests::brief_names_item_branch_and_claim
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: scope_issue_records_and_prints_the_brief
       kind: integration
       state: green
@@ -89,15 +89,15 @@ definition:
     - name: agentscope::tests::build_scope_allows_only_own_item_task_and_test_states
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: agentscope::tests::design_scope_refuses_every_write
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: agentscope::tests::requested_maps_routes_and_batch_ops
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: scoped_agent_records_task_and_test_but_cannot_move
       kind: integration
       state: green
@@ -109,7 +109,7 @@ definition:
     - name: agentscope::tests::resolve_fails_closed
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: agent_worktree_without_scope_is_refused
       kind: integration
       state: green
@@ -117,7 +117,7 @@ definition:
     - name: agentscope::tests::a_board_holding_scopes_is_governed_wherever_it_is
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-5
     kind: functional
     text: IF a commit under a scope is on another branch, does not name the scope's item, or is made under a design, expired or revoked scope, THEN THE SYSTEM SHALL refuse it in the commit guard and the git hooks
@@ -125,7 +125,7 @@ definition:
     - name: agentscope::tests::commit_verdict_scoped
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: scoped_commits_only_on_item_branch
       kind: integration
       state: green
@@ -153,7 +153,7 @@ definition:
     - name: agentscope::tests::scope_state_derives_issued_active_expired_revoked
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: revoked_and_expired_scopes_refuse
       kind: integration
       state: green
@@ -165,7 +165,7 @@ definition:
     - name: agentscope::tests::drift_counts_commits_after_last_task_change
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: scope_drift_is_reported
       kind: integration
       state: green
@@ -181,7 +181,7 @@ definition:
     - name: dispatch::tests::scopes_route_lists_state
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-11
     kind: functional
     text: WHERE no scope applies, THE SYSTEM SHALL behave as before
@@ -197,7 +197,7 @@ definition:
     - name: skill::tests::skill_issues_a_scope_before_each_sub_agent
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: "manual: an orchestrated build agent records its own tasks and is refused a move"
       kind: manual
       state: green
@@ -213,7 +213,7 @@ definition:
     - name: architecture::tests::front_ends_are_thin
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-14
     kind: functional
     text: IF a task change under a scope would complete its item, THEN THE SYSTEM SHALL keep the item where it is and say the coordinator moves it
@@ -225,7 +225,7 @@ definition:
     - name: store::tests::hold_skips_auto_advance
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   approval:
     by: Venkatraman B
     at: 2026-10-21T19:53:54.224431916Z
@@ -256,4 +256,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-10-21T17:16:38.620410017Z
-updated_at: 2026-11-26T18:54:18.031289476Z
+updated_at: 2026-11-27T00:32:01.711170469Z

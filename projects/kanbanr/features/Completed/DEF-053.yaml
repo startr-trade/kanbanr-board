@@ -62,7 +62,7 @@ definition:
     - name: boardreadme::tests::readme_leads_with_the_project_and_links_its_repository
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: WHEN a project is set up in a folder with a git remote THE SYSTEM SHALL record that remote as the project's code repository
@@ -70,7 +70,7 @@ definition:
     - name: local_mode::setup_records_the_code_folders_remote_as_the_repository
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-3
     kind: functional
     text: WHERE a board has a remote and a project has no recorded repository THE SYSTEM SHALL name the project in doctor with the command to add one
@@ -78,7 +78,7 @@ definition:
     - name: doctor::tests::doctor_names_a_project_with_no_repository
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   approval:
     by: Venkatraman B
     at: 2026-11-15T06:50:03.079207432Z
@@ -203,4 +203,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-14T06:53:25.306344267Z
-updated_at: 2026-11-26T18:54:18.005514701Z
+updated_at: 2026-11-27T00:32:01.68585106Z

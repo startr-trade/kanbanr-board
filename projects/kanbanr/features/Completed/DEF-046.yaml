@@ -71,23 +71,23 @@ definition:
     - name: readiness::tests::docs_folded_is_not_offered_while_tasks_are_open_or_docs_unchanged
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: docsbuilt::tests::board_docs_linked_under_affects_docs_are_read
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: docsbuilt::tests::every_open_task_holds_the_signoff
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: tests::signing_off_docs_folded_before_the_documents_are_built_is_refused
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: docsbuilt::tests::board_docs_repository_docs_and_docs_tasks_are_each_needed
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: WHEN the item's branch gets a commit after its docs-folded sign-off, THE SYSTEM SHALL treat the sign-off as lapsed
@@ -95,19 +95,19 @@ definition:
     - name: readiness::tests::a_docs_folded_signoff_lapses_when_the_branch_moves_on
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: gitmodel::tests::a_move_after_the_branch_moves_on_needs_docs_folded_again
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: tests::the_review_queue_says_why_docs_folded_lapsed
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: models::tests::branch_heads_round_trip_and_stay_absent_when_empty
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   approval:
     by: Venkatraman B
     at: 2026-11-13T09:07:57.613028706Z
@@ -142,4 +142,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-13T05:44:52.039186932Z
-updated_at: 2026-11-26T18:54:18.004694089Z
+updated_at: 2026-11-27T00:32:01.685055253Z

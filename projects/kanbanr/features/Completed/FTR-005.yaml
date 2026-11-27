@@ -83,11 +83,11 @@ definition:
     - name: facts::tests::a_facts_record_round_trips_and_refuses_unknown_values
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::facts_set_and_show_round_trip
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL give a facts record a content revision that is the same for the same answers whatever their order, case or file layout, so a view computed from it keeps its ID
@@ -95,7 +95,7 @@ definition:
     - name: facts::tests::the_same_answers_give_the_same_rev
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-3
     kind: functional
     text: WHEN kanbanr where --json runs in a folder that is not yet tracked, THE SYSTEM SHALL read the facts record the folder's manifests suggest as suggested_facts and SHALL list the facts record among ask_the_user, after the charter question
@@ -103,11 +103,11 @@ definition:
     - name: project::tests::manifests_suggest_the_facts
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::where_suggests_the_facts_and_asks_for_them
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-4
     kind: functional
     text: WHEN a catalog is set, THE SYSTEM SHALL keep its rows in projects/<id>/catalog.yaml, each with an id, the questions it answers, the perspectives it is for, its level, its notation, its source and its drift protection, and SHALL refuse a row set that is invalid, naming the row and the problem
@@ -115,11 +115,11 @@ definition:
     - name: catalog::tests::rows_parse_and_validate
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: tests::set_catalog_refuses_invalid_rows
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-5
     kind: functional
     text: WHEN kanbanr catalog init runs on a project with no catalog, THE SYSTEM SHALL write the starter catalog kanbanr carries, and SHALL refuse to overwrite an existing catalog unless --force is given
@@ -127,11 +127,11 @@ definition:
     - name: catalog::tests::the_starter_catalog_is_valid_and_every_question_has_a_row
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::catalog_init_writes_the_starter_and_refuses_twice
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-6
     kind: functional
     text: THE SYSTEM SHALL read a row as applying when every key of its when clause intersects the facts record and no override switches it off, SHALL read a row with no when clause as always applying, and SHALL refuse to switch a row off without a reason
@@ -139,11 +139,11 @@ definition:
     - name: catalog::tests::applicability_follows_the_facts_and_overrides
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: catalog::tests::switching_a_row_off_needs_a_reason
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-7
     kind: functional
     text: WHEN the catalog is read, THE SYSTEM SHALL derive from the board's files alone each row's applicability, whether its source is present, which of its protections are in force, and the question-and-perspective cells no applying row answers, and SHALL store none of it
@@ -151,15 +151,15 @@ definition:
     - name: catalog::tests::status_is_derived_from_board_files_and_names_the_gaps
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: catalog::tests::the_same_board_gives_the_same_status_bytes
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: tests::the_catalog_route_answers_with_the_same_status_as_the_command
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-8
     kind: functional
     text: WHILE a project has neither a facts record nor a catalog, THE SYSTEM SHALL read no docs for the catalog, add no fields to any response, and report nothing beyond doctor's one hint
@@ -167,11 +167,11 @@ definition:
     - name: catalog::tests::no_catalog_no_effect
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::catalog_is_silent_without_one
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-9
     kind: functional
     text: THE SYSTEM SHALL report in doctor a project with no facts record (one hint), an invalid catalog (an error naming the row), and each applying row whose source is missing (a warning naming the row and its source)
@@ -179,7 +179,7 @@ definition:
     - name: doctor::tests::doctor_reports_missing_facts_and_unsourced_rows
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-10
     kind: functional
     text: WHEN the monitor shows a project with a catalog, THE SYSTEM SHALL show a Catalog page with the cells no row answers first, then the rows by level, each with its applicability, source and protections, and each source as a link to its doc or generator
@@ -199,7 +199,7 @@ definition:
     - name: catalog::tests::the_skill_and_the_guide_name_the_facts_questions_and_the_catalog_commands
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-12
     kind: nfr
     text: WHEN the catalog status is derived, THE SYSTEM SHALL read each written source once and answer within budget
@@ -214,7 +214,7 @@ definition:
     - name: catalog::tests::status_reads_each_source_once_within_budget
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-13
     kind: functional
     text: "WHERE the monitor lists a project's pages, THE SYSTEM SHALL list the Catalog page in the Records area, after Docs (the person's choice, 16 Nov 2026: the catalog is the list of what the project records, and Records already holds the charter and the docs it names)"
@@ -1009,4 +1009,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T14:27:48.243344775Z
-updated_at: 2026-11-26T18:54:18.042864198Z
+updated_at: 2026-11-27T00:32:01.721437915Z

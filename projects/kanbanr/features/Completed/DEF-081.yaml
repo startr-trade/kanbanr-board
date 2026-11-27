@@ -93,7 +93,7 @@ definition:
     - name: monitor_reads::the_shell_and_link_index_read_only_the_compact_index
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: THE SYSTEM SHALL serve, for each project, a compact index holding every item's code, title, kind, status, milestone, sprint, release, goals, requirement ids, task counts and dependencies, the milestones, sprints, releases, ADRs, doc paths and goals, and no specification, definition text, history or todo-list
@@ -101,19 +101,19 @@ definition:
     - name: monitorindex::tests::the_index_carries_card_fields_and_no_bodies
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: monitorindex::tests::an_empty_board_has_an_empty_index
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: monitorindex::tests::one_item_reads_with_its_spec_and_a_status_slice_without_specs
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: monitorindex::tests::a_time_is_cut_to_the_second
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-3
     kind: functional
     text: WHEN a client's request accepts gzip, THE SYSTEM SHALL send JSON and text responses gzip-compressed, and SHALL leave the event stream uncompressed
@@ -121,7 +121,7 @@ definition:
     - name: monitor_reads::json_reads_are_gzipped_when_asked_and_the_event_stream_is_not
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-4
     kind: functional
     text: WHEN a read is repeated with the ETag it was given and nothing it depends on has changed, THE SYSTEM SHALL answer 304 Not Modified with no body
@@ -129,11 +129,11 @@ definition:
     - name: monitor_reads::an_unchanged_read_revalidates_as_not_modified
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: memo::tests::a_stamp_changes_with_a_board_event_a_commit_or_the_day
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-5
     kind: functional
     text: IF a board file of a project changes or the board gains a commit, THEN THE SYSTEM SHALL give that project's reads a new ETag and a body computed after the change, and SHALL keep other projects' ETags
@@ -141,11 +141,11 @@ definition:
     - name: monitor_reads::a_board_write_changes_the_etag_of_its_project_only
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: memo::tests::a_body_computed_before_a_change_is_never_served_after_it
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-6
     kind: functional
     text: THE SYSTEM SHALL compute a read at most once per board revision, however many requests ask for it at once, and SHALL hold the kept bodies within a byte cap, dropping the least recently used first
@@ -153,11 +153,11 @@ definition:
     - name: memo::tests::two_requests_at_one_stamp_compute_once
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: memo::tests::the_memo_evicts_the_least_recently_used_beyond_its_byte_cap
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-7
     kind: functional
     text: WHEN board files of a project change, THE SYSTEM SHALL send one slices event per burst naming the slices that changed, and SHALL keep sending the changed event as before
@@ -165,15 +165,15 @@ definition:
     - name: watcher::tests::a_changed_path_maps_to_its_slice_tags
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: watcher::tests::a_burst_of_changes_sends_one_slices_event
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: monitor_reads::the_event_stream_still_sends_changed_and_adds_slices
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-8
     kind: functional
     text: WHEN a slices event arrives at the monitor, THE SYSTEM SHALL re-read only the cached reads whose slices it names, and two parts of a page asking for one URL SHALL share one request
@@ -208,7 +208,7 @@ definition:
     - name: monitor_reads::reads_on_a_board_this_size_stay_within_the_byte_budget
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-11
     kind: nfr
     text: WHERE the monitor serves this board on localhost, THE SYSTEM SHALL answer a warm summary read in under 50 ms and a tab's slice in under 150 ms, and a page SHALL show something useful in under 300 ms
@@ -231,7 +231,7 @@ definition:
     - name: openapi::tests::the_monitor_read_routes_are_public_and_described
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-13
     kind: nfr
     text: WHERE a read depends on the code repository, THE SYSTEM SHALL show a new commit there on the next read and an uncommitted change within 30 seconds
@@ -246,11 +246,11 @@ definition:
     - name: memo::tests::a_code_read_is_kept_while_the_code_repository_is_unchanged
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: memo::tests::an_uncommitted_code_edit_changes_the_stamp_at_the_next_recheck
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   approval:
     by: Claude
     at: 2026-11-25T13:10:59.535797893Z
@@ -1083,4 +1083,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-26T18:54:18.014647763Z
+updated_at: 2026-11-27T00:32:01.694781351Z

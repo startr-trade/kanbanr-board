@@ -75,35 +75,35 @@ definition:
     - name: position::tests::shared_file_cases_match
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: position::tests::shared_file_covers_required_cases
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: position::tests::hash_matches_spec_vector
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: position::tests::staging_alone_changes_nothing
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: position::tests::untracked_counts_ignored_does_not
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: position::tests::deleted_uses_dash
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: position::tests::mode_change_does_not_count
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: position::tests::unborn_head_has_no_commit
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: WHEN a file or a file list is asked for at a position, THE SYSTEM SHALL answer from the commit's objects for a clean path and from disk for an uncommitted path only while its raw blob id still equals the one the position recorded, SHALL say a path deleted or absent at that position is absent, and SHALL check nothing out
@@ -111,15 +111,15 @@ definition:
     - name: position::tests::read_at_serves_commit_disk_and_deleted
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: position::tests::read_at_refuses_a_moved_file
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: position::tests::tree_at_lists_the_position_not_the_disk
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL compute the view ID of chain decision CD-3 (`v1-` plus the first 32 hex of the SHA-256 of the compact, key-sorted JSON `{"facts","positions","query":{"args","op"},"view_format":1}`) byte-identical to katalogr's for the same inputs, as the shared vector `v1-096ec1a42f3e9b74ae0f0348152caeb2` shows
@@ -127,15 +127,15 @@ definition:
     - name: position::tests::view_id_matches_the_shared_vector
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: position::tests::text_roundtrip
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: position::tests::bad_text_is_error
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-4
     kind: functional
     text: WHEN the spike's view (the markdown docs under a folder at a position, with each file's blob id, size and Mermaid block count) is generated twice at one position with one board commit, THE SYSTEM SHALL give identical bytes and the same view ID; and WHEN the position differs (a commit on a branch, or an uncommitted edit), THE SYSTEM SHALL give a different ID
@@ -143,11 +143,11 @@ definition:
     - name: views::tests::docs_view_repeats_and_moves_with_position
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: views::tests::docs_view_mermaid_passes_the_lint
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-5
     kind: functional
     text: WHEN the proof script runs, THE SYSTEM SHALL show one written doc and the generated view at main, at a branch and at an uncommitted position, each with its position text and view ID, and SHALL show that a second run at each position repeats the bytes and the ID
@@ -155,7 +155,7 @@ definition:
     - name: views::tests::the_proof_table_shows_three_positions_each_repeating
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-6
     kind: nfr
     text: WHERE a checkout holds 10,000 tracked files, THE SYSTEM SHALL read its position within a budget set by this spike's measurement, proposed at 200 ms warm on an idle machine
@@ -170,7 +170,7 @@ definition:
     - name: position::tests::read_position_10k_files_within_budget
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-7
     kind: functional
     text: "THE SYSTEM SHALL leave a written result that says whether FTR-003 can build on this reading of git: the measured cost, the shared-file outcome, the line-ending case, the submodule gap, and the recommendation on a stat cache"
@@ -399,4 +399,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-03T14:27:48.243235058Z
-updated_at: 2026-11-26T18:54:18.10559298Z
+updated_at: 2026-11-27T00:32:01.77705382Z

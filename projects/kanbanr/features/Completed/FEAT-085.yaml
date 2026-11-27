@@ -45,7 +45,7 @@ definition:
     - name: local_mode::init_refuses_to_repoint_a_folder_that_already_has_a_board
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: WHERE an existing marker matches what init would write, THE SYSTEM SHALL proceed, so that re-running init stays idempotent.
@@ -53,7 +53,7 @@ definition:
     - name: local_mode::init_refuses_to_repoint_a_folder_that_already_has_a_board
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-3
     kind: functional
     text: WHEN init is given an explicit override, THE SYSTEM SHALL repoint the marker and SHALL report what it replaced.
@@ -61,7 +61,7 @@ definition:
     - name: local_mode::init_refuses_to_repoint_a_folder_that_already_has_a_board
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   approval:
     by: Venkatraman B
     at: 2026-09-28T16:38:43.80433093Z
@@ -86,4 +86,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-09-28T16:31:38.230257467Z
-updated_at: 2026-11-26T18:54:18.026929801Z
+updated_at: 2026-11-27T00:32:01.706981893Z

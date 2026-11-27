@@ -64,15 +64,15 @@ definition:
     - name: judgement::tests::a_second_manual_test_is_refused
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: judgement::tests::an_item_that_already_had_two_keeps_them_until_one_is_added_or_renamed
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::feature_define_refuses_a_second_manual_test
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-2
     kind: functional
     text: "IF a definition write adds or renames a manual test whose name does not begin with 'manual:', names something a run can observe, or names nothing a person judges, THEN THE SYSTEM SHALL refuse the write, naming the word it found and the kind of test to use instead, with no flag that lets the write through (the person's choice, 16 Nov 2026: the vocabularies are constants in the code, and a misjudged wording is reworded)"
@@ -80,15 +80,15 @@ definition:
     - name: judgement::tests::observable_wording_is_refused_with_the_kind_to_use
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: judgement::tests::a_manual_test_must_say_what_the_person_judges
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: judgement::tests::a_test_that_says_what_a_person_judges_is_accepted
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-3
     kind: functional
     text: THE SYSTEM SHALL not hold an item at any of its gates, Completed included, for a manual test that is not green, and SHALL name such a test in kanbanr check as a judgement test asked at the release's cut or in a walkthrough
@@ -96,11 +96,11 @@ definition:
     - name: readiness::tests::a_judgement_test_never_holds_an_items_gate
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: local_mode::finish_completes_an_item_whose_only_open_test_is_a_judgement_test
       kind: integration
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-4
     kind: functional
     text: WHEN a release is cut, THE SYSTEM SHALL list each requirement of its items whose judgement test is not green, and that has no other green test, among the requirements the person accepts untested at the cut
@@ -108,7 +108,7 @@ definition:
     - name: releases::tests::an_open_judgement_test_is_asked_at_the_cut
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-5
     kind: functional
     text: WHEN an item's definition has changed since its approval only in its tests, THE SYSTEM SHALL mark its review entry as tests-only, and WHEN the person then approves it, THE SYSTEM SHALL record the approval with the scope tests; an approval that predates parts is no baseline, so its item is never marked tests-only (the person's choice, 16 Nov 2026)
@@ -116,15 +116,15 @@ definition:
     - name: models::tests::a_change_to_tests_only_is_told_apart
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: review::tests::a_tests_only_change_is_marked_on_its_review_entry
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: store::tests::approving_a_tests_only_change_records_its_scope
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-6
     kind: functional
     text: THE SYSTEM SHALL report, in kanbanr check and kanbanr doctor and as a note that never holds the item, an item with more than one manual test or a manual test whose wording breaks the rule
@@ -132,11 +132,11 @@ definition:
     - name: judgement::tests::findings_name_an_item_with_two_manual_tests_or_observable_wording
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: doctor::tests::doctor_reports_manual_tests_that_break_the_judgement_rule
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   - id: R-7
     kind: functional
     text: THE SYSTEM SHALL offer no manual test in any definition template
@@ -144,7 +144,7 @@ definition:
     - name: models::tests::no_definition_template_offers_a_manual_test
       kind: unit
       state: green
-      checked_rev: aa1fbbb06c021f4c562efc045f381c33c88cc91d
+      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
   approval:
     by: Claude
     at: 2026-11-16T18:33:56.114197675Z
@@ -712,4 +712,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-15T17:43:08.799193711Z
-updated_at: 2026-11-26T18:54:18.066759724Z
+updated_at: 2026-11-27T00:32:01.743370658Z

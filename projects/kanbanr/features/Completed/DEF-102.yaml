@@ -92,8 +92,8 @@ definition:
       checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: git::tests::restore_to_head_puts_back_changed_and_removes_new_files
       kind: unit
-      state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      state: red
+      checked_rev: d68c628bfeab
     - name: write::tests::a_write_whose_commit_cannot_be_made_leaves_the_board_as_it_was
       kind: unit
       state: green
@@ -140,8 +140,8 @@ definition:
       checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: writejournal::tests::the_journal_lives_in_the_git_dir_and_is_never_tracked
       kind: unit
-      state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      state: red
+      checked_rev: d68c628bfeab
     - name: write::tests::a_write_after_a_dead_one_reports_what_was_put_back
       kind: unit
       state: green
@@ -525,4 +525,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T23:19:40.449979573Z
-updated_at: 2026-11-27T00:32:01.700192338Z
+updated_at: 2026-11-27T03:11:14.942263739Z

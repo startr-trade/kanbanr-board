@@ -168,8 +168,8 @@ definition:
       checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
     - name: watcher::tests::a_burst_of_changes_sends_one_slices_event
       kind: unit
-      state: green
-      checked_rev: 00fe4ed878d26821999d0330cb704e2578bc6897
+      state: red
+      checked_rev: d68c628bfeab
     - name: monitor_reads::the_event_stream_still_sends_changed_and_adds_slices
       kind: integration
       state: green
@@ -1083,4 +1083,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-16T08:08:06.266527129Z
-updated_at: 2026-11-27T00:32:01.694781351Z
+updated_at: 2026-11-27T03:11:14.94177041Z

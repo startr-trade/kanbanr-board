@@ -502,7 +502,7 @@ Every recording write (`write::apply_as`, and `apply_verdict_ops` around its one
 
 ```mermaid
 flowchart TD
-  L["1. lock: with_lock_for, bounded wait<br/>(holder = pid, op, since, in the lock file)"] --> R["2. writejournal::recover<br/>a dead write's journal"]
+  L["1. lock: with_lock_for, bounded wait<br/>(holder = pid, op, since, in the holder file)"] --> R["2. writejournal::recover<br/>a dead write's journal"]
   R --> S["3. scope checks, identity"]
   S --> J["4. before = changed_paths; journal begin<br/>(pid, op, HEAD, dirty_before)"]
   J --> X["5. dispatch"]
@@ -518,9 +518,12 @@ flowchart TD
 - **The lock is bounded.** `with_lock_for(data_dir, wait, op, f)` polls `try_lock_exclusive` on
   `.kanbanr.lock` every 50 ms for `LOCK_WAIT` (120 s, `KANBANR_LOCK_WAIT_SECS`), then returns
   `WriteError::Busy` (HTTP 503) naming the holder ("pid 1234, `PUT …`, since 23:18:27Z", read from the
-  lock file, or "a kanbanr process" when it is empty) and saying nothing was changed. The OS drops
+  holder file, or "a kanbanr process" when there is none) and saying nothing was changed. The OS drops
   the flock on a death, so a dead holder never blocks. The holder record is written after the lock is
-  taken and the file is never removed. `with_lock` (migrate, sync, push) keeps its signature and
+  taken, to `write::holder_path`: `<git dir>/kanbanr-lock-holder.json` beside the journal (or
+  `.kanbanr.lock.holder` in a data dir that is not a git repository), and removed on release; the
+  lock file itself is never written or removed. Not in the lock file, because on Windows a locked
+  file cannot be read by another process ([DEF-129](/p/kanbanr/feature/DEF-129)). `with_lock` (migrate, sync, push) keeps its signature and
   maps `Busy` to `WouldBlock`.
 - **The journal** is `<git dir>/kanbanr-write.json` (`writejournal::Journal`: version, pid, start
   time, HEAD before, the paths already dirty before, and the method and path of the operation, never a
@@ -543,7 +546,9 @@ flowchart TD
   write changed (`changed_paths` now minus the `before` list), ends the journal and returns
   `WriteError::NotCommitted` (503): "nothing was changed: the board's commit could not be made (…).
   Run the command again"; the CLI prints it and exits 1. A dispatch that fails halfway restores the
-  same way. `restore_to_head` puts a path back as HEAD has it, deletes a file HEAD lacks (and an empty
+  same way. `restore_to_head` puts a path back with HEAD's exact bytes, git's filters off, so
+  `core.autocrlf` (Git for Windows' default) never turns kanbanr's LF into CRLF and leaves the board
+  showing a change ([DEF-129](/p/kanbanr/feature/DEF-129)); it deletes a file HEAD lacks (and an empty
   folder kanbanr made), and refuses a path outside the board. With a locked index it puts files
   back only when the index already matches HEAD (`index_matches`). If the restore itself fails the
   message says the next write will put them back, and the journal is kept.
@@ -1213,6 +1218,7 @@ the position picker, reached from Docs. A relative `docs/` link in a spec is a `
 board doc: the monitor links it at the item's position, and doctor's `scan_repository_links`
 reports one that is not in the code repository at the item's position (at main for an item with no
 branch yet).
+
 
 
 

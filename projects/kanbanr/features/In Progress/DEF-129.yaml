@@ -156,8 +156,8 @@ definition:
       checked_rev: 2ce95f65
   approval:
     by: Venkatraman B
-    at: 2026-11-27T03:25:40.319064195Z
-    rev: bb3cf587e33da654
+    at: 2026-11-27T03:48:10.671517205Z
+    rev: e2b974a70a9e1f03
     parts:
       goals/G-0: ca57efb09b834c03
       goals/G-6: ca6c57b09b94a5c5
@@ -170,8 +170,8 @@ definition:
       "requirements/R-1/tests/writejournal::tests::an_unreadable_journal_still_recovers": 9bfe43539defe84a
       "requirements/R-1/tests/writejournal::tests::recover_restores_only_what_the_dead_write_changed": 86f95763be0f9938
       requirements/R-2: 507e5e19e25ceecb
-      "requirements/R-2/tests/git::tests::the_board_gitignore_gains_lines_and_never_loses_or_reorders_one": 659ca31f0f42ac9e
       "requirements/R-2/tests/write::tests::a_write_waits_for_the_lock_at_most_its_bound_and_names_the_holder": e4ce34fd5dd4e533
+      "requirements/R-2/tests/write::tests::the_lock_holder_is_kept_out_of_the_board": e9e48cacec145eef
       requirements/R-3: c1108d99d15f2496
       "requirements/R-3/tests/watcher::tests::a_burst_of_changes_sends_one_slices_event": cf529edf2b926524
       "requirements/R-3/tests/watcher::tests::a_folder_modify_event_names_no_slice": 70d509e448f38eee
@@ -181,7 +181,7 @@ definition:
       "requirements/R-4/tests/local_mode::the_session_summary_of_a_400_item_board_stays_under_budget": 45cfaa46319aff4f
       "requirements/R-4/tests/writejournal::tests::the_journal_lives_in_the_git_dir_and_is_never_tracked": a21614d96fc48d13
       statement: 773e558de99d3d84
-      zachman/how: 6206115f62ec9b19
+      zachman/how: bc826434f60e83f3
       zachman/what: 247e2010daaacbe3
       zachman/when: 44aaaef6280a50f9
       zachman/where: de59f35adeb82620
@@ -194,6 +194,12 @@ definition:
     verdict: approved
     rev: bb3cf587e33da654
     status: Planned
+    origin: monitor
+  - at: 2026-11-27T03:48:10.671517205Z
+    by: Venkatraman B
+    verdict: approved
+    rev: e2b974a70a9e1f03
+    status: In Progress
     origin: monitor
   signoffs:
   - id: design-review
@@ -243,4 +249,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-27T03:19:30.355824015Z
-updated_at: 2026-11-27T03:44:33.546585438Z
+updated_at: 2026-11-27T03:48:10.671517205Z

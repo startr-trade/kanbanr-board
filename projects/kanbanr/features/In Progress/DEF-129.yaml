@@ -64,7 +64,7 @@ definition:
   - G-6
   zachman:
     what: The write rollback (git::restore_to_head), the board write lock's holder record (write::with_lock_for), the monitor's file watcher (watcher::spawn) and six tests that assume Linux
-    how: Restore HEAD's exact bytes with git's filters off; keep the lock holder in an unlocked file beside the lock; skip folder modify events; compare resolved paths, take the CPU reserve into account, and measure the session summary against the board read instead of a fixed time
+    how: Restore HEAD's exact bytes with git's filters off; keep the lock holder in an unlocked file in the git dir, beside the write journal; skip folder modify events; compare resolved paths, take the CPU reserve into account, and measure the session summary against the board read instead of a fixed time
     where: kanbanr-core git.rs, write.rs, writejournal.rs; kanbanr-server watcher.rs; kanbanr-cli tests/local_mode.rs
     when: A board write whose commit fails or that a dead write left behind; a write that waits on another process; any board file change while the monitor runs; every CI run on main
     who: People running kanbanr on Windows or macOS; the release, whose tag waits for green CI on main
@@ -103,7 +103,7 @@ definition:
     - name: write::tests::a_write_waits_for_the_lock_at_most_its_bound_and_names_the_holder
       kind: unit
       state: planned
-    - name: git::tests::the_board_gitignore_gains_lines_and_never_loses_or_reorders_one
+    - name: write::tests::the_lock_holder_is_kept_out_of_the_board
       kind: unit
       state: planned
     violates: DEF-102/R-4
@@ -223,4 +223,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-27T03:19:30.355824015Z
-updated_at: 2026-11-27T03:43:39.550218561Z
+updated_at: 2026-11-27T03:43:40.302073925Z

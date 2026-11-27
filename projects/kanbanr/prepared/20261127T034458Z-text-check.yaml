@@ -1,0 +1,23 @@
+id: 20261127T034458Z-text-check
+kind: text-check
+subject:
+  item: DEF-129
+  target: item:DEF-081
+fields:
+  outcome: confirmed
+  why: R-7 asks one slices event per burst naming the changed slices; skipping folder modify events makes Windows meet it, and tags_for's table is unchanged
+  covers:
+    text_changed_at: 2026-11-26T10:01:49+05:30
+    text_hash: bf0ad2241c715b32
+    commits:
+    - f89316d9302f11111c6f881eabc48981ff7f034f
+    edits: []
+sources:
+- label: Every monitor page fetches the whole 4 MB board two or three times, uncompressed and uncached
+  url: item:DEF-081
+- label: DEF-129 change
+  url: commit:f89316d9302f11111c6f881eabc48981ff7f034f
+by: Claude
+origin: conversation
+at: 2026-11-27T03:44:58.019755431Z
+rev: f89316d9302f11111c6f881eabc48981ff7f034f

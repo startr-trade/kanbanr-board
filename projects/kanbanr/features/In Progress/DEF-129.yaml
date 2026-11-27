@@ -96,7 +96,8 @@ definition:
       checked_rev: 2ce95f65
     - name: writejournal::tests::an_unreadable_journal_still_recovers
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 2ce95f65
     - name: local_mode::a_write_that_cannot_commit_exits_non_zero_and_changes_nothing
       kind: integration
       state: planned
@@ -228,4 +229,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-27T03:19:30.355824015Z
-updated_at: 2026-11-27T03:43:56.160552314Z
+updated_at: 2026-11-27T03:43:57.17050331Z

@@ -114,7 +114,11 @@ the API and the monitor's files. Built assets under `/assets/` are sent with
 
 ### The `slices` event (kanbanr-server `watcher.rs`, `routes.rs`)
 
-The watcher still sends `changed` as before. For each changed path it also does two things:
+The watcher still sends `changed` as before. It skips an event that only says a folder was
+modified (`counts`): Windows reports a folder so when a file in it is created or renamed, and that
+file's own event carries the real tags, so a write never turns into `*`
+([DEF-129](/p/kanbanr/feature/DEF-129)). A folder's creation, removal or rename still counts. For each
+changed path it also does two things:
 
 - it bumps that project's generation at once, in the notify callback, so the memo misses at once;
 - it forwards `(project, tags_for(rel))` to a tokio task.
@@ -571,6 +575,7 @@ shared scale; Lessons, a growth chart of cycles and one accordion per theme; Rec
 non-goals, stakeholders and constraints. `GrowthChart` (`ui/growth.ts`, `ui/GrowthChart.tsx`) joined
 the kit, with a "Show as table" view; data marks are `--accent` only. Read budget: the progress read
 4.3 KB gzipped against 24 KB, warm median 5.9 ms against 50 ms.
+
 
 
 

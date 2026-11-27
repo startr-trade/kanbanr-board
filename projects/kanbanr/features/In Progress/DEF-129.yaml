@@ -238,6 +238,74 @@ definition:
     spec_rev: c2f43b594d82aa97
     status: Planned
     origin: monitor
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-27T03:48:23.391517125Z
+    rev: e2b974a70a9e1f03
+    parts:
+      goals/G-0: ca57efb09b834c03
+      goals/G-6: ca6c57b09b94a5c5
+      requirements/R-1: 032f9ba27612bca5
+      "requirements/R-1/tests/git::tests::restore_to_head_ignores_autocrlf_and_leaves_the_board_clean": 88a857a5f0829a18
+      "requirements/R-1/tests/git::tests::restore_to_head_puts_back_changed_and_removes_new_files": 7f69a80ab1a750a4
+      "requirements/R-1/tests/local_mode::a_write_that_cannot_commit_exits_non_zero_and_changes_nothing": 26a3837cd2b7c8ec
+      "requirements/R-1/tests/write::tests::a_write_after_a_dead_one_reports_what_was_put_back": 358be3d58e18daf0
+      "requirements/R-1/tests/write::tests::a_write_whose_commit_cannot_be_made_leaves_the_board_as_it_was": 1c15ec3358b63328
+      "requirements/R-1/tests/writejournal::tests::an_unreadable_journal_still_recovers": 9bfe43539defe84a
+      "requirements/R-1/tests/writejournal::tests::recover_restores_only_what_the_dead_write_changed": 86f95763be0f9938
+      requirements/R-2: 507e5e19e25ceecb
+      "requirements/R-2/tests/write::tests::a_write_waits_for_the_lock_at_most_its_bound_and_names_the_holder": e4ce34fd5dd4e533
+      "requirements/R-2/tests/write::tests::the_lock_holder_is_kept_out_of_the_board": e9e48cacec145eef
+      requirements/R-3: c1108d99d15f2496
+      "requirements/R-3/tests/watcher::tests::a_burst_of_changes_sends_one_slices_event": cf529edf2b926524
+      "requirements/R-3/tests/watcher::tests::a_folder_modify_event_names_no_slice": 70d509e448f38eee
+      requirements/R-4: 62aba574c2fddb6a
+      "requirements/R-4/tests/local_mode::build_bench_records_before_and_after_rows_for_each_scenario": ba03b4fcd147d562
+      "requirements/R-4/tests/local_mode::coverage_silent_without_rules": 207d6e65e041fd43
+      "requirements/R-4/tests/local_mode::the_session_summary_of_a_400_item_board_stays_under_budget": 45cfaa46319aff4f
+      "requirements/R-4/tests/writejournal::tests::the_journal_lives_in_the_git_dir_and_is_never_tracked": a21614d96fc48d13
+      statement: 773e558de99d3d84
+      zachman/how: bc826434f60e83f3
+      zachman/what: 247e2010daaacbe3
+      zachman/when: 44aaaef6280a50f9
+      zachman/where: de59f35adeb82620
+      zachman/who: b5a95bb1230071cd
+      zachman/why: 2cbacd61788f8273
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: doc:design/components/monitor.md
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-27T03:45:02.339435301Z
+      rev: f89316d9302f11111c6f881eabc48981ff7f034f
+      text_changed_at: 2026-11-27T09:14:33+05:30
+      why: the slices-event section now says folder modify events are skipped (counts); the rest of the watcher and memo text matches watcher.rs
+      prepared: 20261127T034502Z-text-check
+      edits:
+      - f66e86ae405bb7a9d41e8b577513019f58b15c89
+    - target: item:DEF-081
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-27T03:44:58.019755431Z
+      rev: f89316d9302f11111c6f881eabc48981ff7f034f
+      text_changed_at: 2026-11-26T10:01:49+05:30
+      why: R-7 asks one slices event per burst naming the changed slices; skipping folder modify events makes Windows meet it, and tags_for's table is unchanged
+      prepared: 20261127T034458Z-text-check
+    - target: item:DEF-102
+      outcome: corrected
+      correction: DEF-129
+      by: Claude
+      origin: conversation
+      at: 2026-11-27T03:44:54.049853065Z
+      rev: 2ce95f65c990bcdc698d85df465b9f0fdab2810c
+      text_changed_at: 2026-11-26T10:01:55+05:30
+      prepared: 20261127T034454Z-text-check
+    branch_heads:
+      feat/DEF-129-v0-8-0-s-ci-on-main-fails-12-tests-on-th: 2ce95f65c990bcdc698d85df465b9f0fdab2810c
+    position: 2ce95f65c990bcdc698d85df465b9f0fdab2810c
   affects_docs:
   - design/data-flow.md
   - design/components/monitor.md
@@ -249,4 +317,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-27T03:19:30.355824015Z
-updated_at: 2026-11-27T03:48:10.671517205Z
+updated_at: 2026-11-27T03:48:23.392432287Z

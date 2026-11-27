@@ -61,6 +61,11 @@ todo_lists:
     writes:
     - design/data-flow.md
     - design/components/monitor.md
+  - key: T7
+    text: "atomic_writes: the write lock's exception names the lock file's open as it now reads (no holder written into it)"
+    state: NotStarted
+    writes:
+    - api/crates/kanbanr-core/tests/atomic_writes.rs
   created_at: 2026-11-27T03:30:18.232322405Z
 definition:
   statement: A v0.8.0 that behaves on Windows and macOS as it does on Linux, for the people who run kanbanr there, so that a failed write leaves the board as it was, a busy board names who holds it, and the monitor refreshes only what changed
@@ -320,4 +325,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-27T03:19:30.355824015Z
-updated_at: 2026-11-27T04:50:13.760493578Z
+updated_at: 2026-11-27T04:50:55.233023486Z

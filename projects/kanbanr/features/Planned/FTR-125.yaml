@@ -1,5 +1,5 @@
 code: FTR-125
-title: "An incremental gate: green results stay valid until the code they cover changes, and a fix reruns only what failed and what it touches"
+title: "A change-impact pipeline: each stage declares its inputs, a change reruns only the stages it touches, and each unit is built once per target and reused for tests, packaging and release"
 status: Planned
 milestone: MS-004
 kind: feature
@@ -14,4 +14,4 @@ labels: []
 depends_on: []
 todo_lists: []
 created_at: 2026-11-27T10:41:27.503124651Z
-updated_at: 2026-11-27T10:41:28.67532715Z
+updated_at: 2026-11-27T12:24:41.513465952Z

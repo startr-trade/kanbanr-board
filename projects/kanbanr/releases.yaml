@@ -271,8 +271,88 @@
   parent: v0.5.0
 - version: v0.8.0
   name: "After the walkthrough defects: the practice profile, conversation decisions and the katalogr link"
-  state: planned
-  stage: main
+  state: shipped
+  shipped_at: 2026-11-27T12:16:25.387731926Z
+  shipped:
+  - DEF-034
+  - DEF-070
+  - DEF-071
+  - DEF-072
+  - DEF-075
+  - DEF-076
+  - DEF-077
+  - DEF-078
+  - DEF-079
+  - DEF-080
+  - DEF-081
+  - DEF-082
+  - DEF-085
+  - DEF-086
+  - DEF-087
+  - DEF-088
+  - DEF-089
+  - DEF-090
+  - DEF-091
+  - DEF-092
+  - DEF-093
+  - DEF-095
+  - DEF-096
+  - DEF-097
+  - DEF-101
+  - DEF-102
+  - DEF-104
+  - DEF-105
+  - DEF-106
+  - DEF-107
+  - DEF-109
+  - DEF-110
+  - DEF-111
+  - DEF-112
+  - DEF-113
+  - DEF-118
+  - DEF-119
+  - DEF-120
+  - DEF-123
+  - DEF-126
+  - DEF-128
+  - DEF-129
+  - DOC-011
+  - FTR-004
+  - FTR-005
+  - FTR-006
+  - FTR-016
+  - FTR-030
+  - FTR-033
+  - FTR-035
+  - FTR-039
+  - FTR-040
+  - FTR-041
+  - FTR-043
+  - FTR-045
+  - FTR-046
+  - FTR-047
+  - FTR-048
+  - FTR-055
+  - FTR-056
+  - FTR-057
+  - FTR-058
+  - FTR-059
+  - FTR-060
+  - FTR-061
+  - FTR-062
+  - FTR-063
+  - FTR-076
+  - FTR-078
+  - MNT-001
+  - MNT-002
+  - MNT-007
+  - MNT-009
+  - MNT-010
+  - MNT-012
+  - MNT-014
+  - MNT-019
+  notes_doc: releases/v0.8.0.md
+  stage: production
   stages:
   - stage: candidate
     by: Venkatraman B
@@ -287,7 +367,23 @@
     at: 2026-11-27T10:41:30.150148403Z
     reason: "again: move_main"
     origin: terminal
+  - stage: production
+    by: Venkatraman B
+    at: 2026-11-27T12:16:24.698088211Z
+    origin: monitor
   branch: release/v0.8.0
+  tagged_at: 2026-11-27T12:16:25.155663547Z
+  tag_commit: 1899448aa555fe00dc4d1cd1bdceeb0b5f3db246
+  snapshot:
+    state: skipped
+    dir: ""
+    at: ""
+    repos: []
+    blocks: 0
+    views: 0
+    reason: katalogr is not installed (nothing named katalogr on PATH)
+  shipped_by: Venkatraman B
+  shipped_origin: monitor
   notes_path: docs/guide/releases/v0.8.0.md
 - version: v0.9.0
   name: "The system view: design review in context, fold-in, why and the atlas"

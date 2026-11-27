@@ -1,6 +1,6 @@
 code: DEF-129
 title: v0.8.0's CI on main fails 12 tests on the hosted runners
-status: In Progress
+status: Completed
 milestone: MS-004
 kind: bug
 priority: null
@@ -207,7 +207,7 @@ definition:
     rev: e2b974a70a9e1f03
     status: In Progress
     origin: monitor
-  started_unapproved: the person re-signed design-review in conversation on 27 Nov 2026; the Review page did not offer the lapsed sign-off on a Completed item. Reopened for a one-line test-list fix after gate 10; the design is unchanged since re-approval
+  started_unapproved: both docs were folded before the reopen and signed off docs-folded on 27 Nov 2026; the reopen changed only a test list, which no doc describes
   signoffs:
   - id: design-review
     by: Venkatraman B
@@ -331,5 +331,10 @@ history:
   to: In Progress
   override: the person re-signed design-review in conversation on 27 Nov 2026; the Review page did not offer the lapsed sign-off on a Completed item. Reopened for a one-line test-list fix after gate 10; the design is unchanged since re-approval
   origin: conversation
+- at: 2026-11-27T10:37:07.991375948Z
+  from: In Progress
+  to: Completed
+  override: both docs were folded before the reopen and signed off docs-folded on 27 Nov 2026; the reopen changed only a test list, which no doc describes
+  origin: conversation
 created_at: 2026-11-27T03:19:30.355824015Z
-updated_at: 2026-11-27T06:39:05.365047985Z
+updated_at: 2026-11-27T10:37:07.991375948Z

@@ -107,6 +107,56 @@ definition:
     status: Planned
     origin: monitor
     position: 1298188eb162c20a8936fc4bd8128b640f3aa089
+  - id: docs-folded
+    by: Venkatraman B
+    at: 2026-11-27T00:00:10.787881707Z
+    rev: 5477efaef0c654f4
+    parts:
+      goals/G-5: ca61e5b09b8b8f8a
+      requirements/R-1: e1a2514e6ca7518d
+      "requirements/R-1/tests/review::tests::one_items_entry_equals_its_entry_in_the_queue": 85d6a6cc89e5ad0e
+      "requirements/R-1/tests/review::tests::one_items_entry_loads_no_project": fa1c65d95c8a0040
+      "requirements/R-1/tests/review_groups::a_rows_evidence_is_read_alone": df1cec5d135e41c7
+      statement: dabdbe1bfd8ff486
+      zachman/how: 00416f34fec476a5
+      zachman/what: f17e75be2867d418
+      zachman/when: 37e8ae7087bf5bd6
+      zachman/where: 9e3e6de0a6830628
+      zachman/who: e229ce438114c4af
+      zachman/why: f12fb4669b86fd52
+    status: In Progress
+    origin: monitor
+    checked:
+    - target: item:DEF-081
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-26T23:59:47.591771413Z
+      rev: 727acddcc842ed8cc5e19bd43b15e2d3e786030b
+      text_changed_at: 2026-11-26T10:01:49+05:30
+      why: DEF-081's single-item read is what a Review row now uses through Store::load_one; its text about the monitor's reads still holds
+      prepared: 20261126T235947Z-text-check
+    - target: item:FTR-038
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-26T23:59:51.285493356Z
+      rev: 727acddcc842ed8cc5e19bd43b15e2d3e786030b
+      text_changed_at: 2026-11-25T14:37:38+05:30
+      why: R-7 says an opened row reads its own evidence alone; review::entry now loads only that item, so the code meets the text as written
+      prepared: 20261126T235951Z-text-check
+    - target: item:FTR-056
+      outcome: confirmed
+      by: Claude
+      origin: conversation
+      at: 2026-11-26T23:59:55.242428554Z
+      rev: 727acddcc842ed8cc5e19bd43b15e2d3e786030b
+      text_changed_at: 2026-11-26T09:58:54+05:30
+      why: "an earlier code still opens its row: entry falls back to the full load on FeatureNotFound, pinned by one_items_entry_equals_its_entry_in_the_queue"
+      prepared: 20261126T235955Z-text-check
+    branch_heads:
+      fix/DEF-128-a-review-row-loads-the-whole-project: 727acddcc842ed8cc5e19bd43b15e2d3e786030b
+    position: 727acddcc842ed8cc5e19bd43b15e2d3e786030b
   affects_docs:
   - design/data-flow.md
 defect:
@@ -117,4 +167,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-26T19:01:31.396774859Z
-updated_at: 2026-11-26T23:59:27.439640905Z
+updated_at: 2026-11-27T00:00:10.788651504Z

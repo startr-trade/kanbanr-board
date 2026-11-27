@@ -1,0 +1,13 @@
+at: 2026-11-27T04:50:35.234594094Z
+rev: d68c628bfeab
+tests:
+- code: DEF-025
+  requirement: R-4
+  test: atomic_writes::no_other_write_path_remains
+  passed: false
+  ms: 416
+- code: DEF-025
+  requirement: R-4
+  test: atomic_writes::every_listed_exception_still_exists
+  passed: false
+  ms: 422

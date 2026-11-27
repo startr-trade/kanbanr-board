@@ -102,11 +102,11 @@ definition:
     - name: atomic_writes::no_other_write_path_remains
       kind: integration
       state: red
-      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
+      checked_rev: d68c628bfeab
     - name: atomic_writes::every_listed_exception_still_exists
       kind: integration
       state: red
-      checked_rev: 4728b67839555bae3454e794f6e6f6b7df59183d
+      checked_rev: d68c628bfeab
   - id: R-5
     kind: functional
     text: WHEN the atomic write replaces a file, THE SYSTEM SHALL keep the old file's permissions and, when the path is a symbolic link, replace the file it points to and keep the link
@@ -175,4 +175,4 @@ history:
   from: In Progress
   to: Completed
 created_at: 2026-11-06T03:08:48.745389347Z
-updated_at: 2026-11-27T04:50:13.736788782Z
+updated_at: 2026-11-27T04:50:35.234553216Z

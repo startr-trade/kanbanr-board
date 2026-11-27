@@ -88,7 +88,8 @@ definition:
       checked_rev: 2ce95f65
     - name: write::tests::a_write_after_a_dead_one_reports_what_was_put_back
       kind: unit
-      state: planned
+      state: green
+      checked_rev: 2ce95f65
     - name: writejournal::tests::recover_restores_only_what_the_dead_write_changed
       kind: unit
       state: planned
@@ -226,4 +227,4 @@ history:
   from: Planned
   to: In Progress
 created_at: 2026-11-27T03:19:30.355824015Z
-updated_at: 2026-11-27T03:43:54.07988Z
+updated_at: 2026-11-27T03:43:55.121333038Z
